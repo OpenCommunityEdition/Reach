@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "ticket_id": "cluster1-profiler-stopwatch-01",
+    "timestamp_utc": "2026-12-17T16:44:28.002585+00:00",
+    "worker": "agy",
+    "cluster": "profiler_stopwatch",
+    "allowed_files": [
+      "src/source/omaha/profiler/profiler_stopwatch.h",
+      "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 1 non-BYTE_MATCH function(s): c_stop_watch::cycles_to_seconds (UNMATCHED 82.5%: first diff @0x14: cand=0xF8610058 vs pe=0xF8610068)",
+    "touched_files": [
+      "src/source/omaha/profiler/profiler_stopwatch.cpp",
+      "src/source/omaha/profiler/profiler_stopwatch.h"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 225014,
+    "usage": {
+      "input_tokens": 69885,
+      "output_tokens": 33233,
+      "thinking_tokens": 29595,
+      "cache_read_tokens": 251558,
+      "total_tokens": 103118
+    },
+    "conversation_id": "69c0ee1a-fa13-4946-a9cb-996078e74d29",
+    "baseline_verified_text_bytes": 0,
+    "after_verified_text_bytes": 0,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
+  }
+]

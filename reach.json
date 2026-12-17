@@ -1,0 +1,43 @@
+{
+  "project": "Halo Reach Matching (tag_debug_untracked_jul_11_2011)",
+  "version": "tag_debug_untracked_jul_11_2011",
+  "target_pe": "orig/tag_debug_untracked_jul_11_2011/halo3_tag_debug.exe",
+  "target_pe_sha256": "dd9b94d5ce2dd9e1dc47c1520d363c444efdad538771c01b0854aa38d8148c93",
+  "target_map": "orig/tag_debug_untracked_jul_11_2011/halo3_tag_debug.map",
+  "target_map_sha256": "4dd6faf6c1bde14cc0c72a6f123313b734dcab3b1ea25443b2fb57593f11cc34",
+  "symbols_txt": "config/tag_debug_untracked_jul_11_2011/symbols.txt",
+  "symbols_txt_sha256": "e8d1e19d957a970d485cecf44ddf23a5c3bef4953d6375b753eec83e2a7bd53c",
+  "splits_txt": "config/tag_debug_untracked_jul_11_2011/splits.txt",
+  "splits_txt_sha256": "6be25f840f8bedf8b9e6783c8e8ee9e12f27ba1db24d2b39ed7ef70831c6fd7c",
+  "toolchain": {
+    "xdk_dir": "XDK/9328",
+    "cl_exe": "XDK/9328/bin/win32/cl.exe",
+    "cl_exe_sha256": "d84b543388ef6aa16434b438d6f33c61a5ca79dc1b6d3c7f1b4c2488e10b9a0f",
+    "compiler_version": "15.00.8153",
+    "xdk_include_rel": "XDK/9328/include/xbox"
+  },
+  "locked_compile_flags": [
+    "/Isrc",
+    "/Isrc\\source",
+    "/D_XBOX",
+    "/nologo",
+    "/c",
+    "/Od",
+    "/DWIN32",
+    "/D_DEBUG",
+    "/D_CONSOLE",
+    "/D_MBCS",
+    "/DNULL=0",
+    "/DNOT_IMPLEMENTED=__assume(0)",
+    "/Dmangled_ppc=(void)",
+    "/GF"
+  ],
+  "near_match_threshold_pct": 90.0,
+  "upstream_baseline": {
+    "source": "ChimpsAtSea/Reach@6da8988",
+    "matched_functions": 225,
+    "unique_bodies": 191,
+    "matched_text_bytes": 29468,
+    "note": "150 pdata-sized (26,376B) + 75 verified leaf (3,092B) TU-owned BYTE_MATCH functions across 22 active upstream TUs"
+  }
+}

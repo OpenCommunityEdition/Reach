@@ -1,0 +1,69 @@
+{
+  "cluster": "tag_group_streams",
+  "description": "Pilot Cluster #2: tag_files alternate stream helpers (multi-header tag_groups.h + tag_group_streams.h)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_group_streams.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_group_streams.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_get_alternate_stream",
+      "symbol": "?tag_get_alternate_stream@@YAPAXJK@Z",
+      "rva": "0x8362DFA8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    },
+    {
+      "name": "tag_try_and_get_alternate_stream",
+      "symbol": "?tag_try_and_get_alternate_stream@@YAPAXJK@Z",
+      "rva": "0x8362E040",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    },
+    {
+      "name": "tag_alternate_stream_exists",
+      "symbol": "?tag_alternate_stream_exists@@YA_NJK@Z",
+      "rva": "0x8362E0A8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    },
+    {
+      "name": "tag_alternate_stream_create",
+      "symbol": "?tag_alternate_stream_create@@YA_NJK@Z",
+      "rva": "0x8362E118",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    },
+    {
+      "name": "tag_alternate_stream_destroy",
+      "symbol": "?tag_alternate_stream_destroy@@YAXJK@Z",
+      "rva": "0x8362E1D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    },
+    {
+      "name": "tag_alternate_stream_reset",
+      "symbol": "?tag_alternate_stream_reset@@YA_NJK@Z",
+      "rva": "0x8362E258",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    },
+    {
+      "name": "tag_try_and_get_or_create_alternate_stream",
+      "symbol": "?tag_try_and_get_or_create_alternate_stream@@YAPAXJK@Z",
+      "rva": "0x8362E2F8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    },
+    {
+      "name": "tag_get_alternate_stream_root_block",
+      "symbol": "?tag_get_alternate_stream_root_block@@YAPAUs_tag_block@@JK@Z",
+      "rva": "0x8362E3B0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/tag_group_streams.cpp"
+    }
+  ]
+}

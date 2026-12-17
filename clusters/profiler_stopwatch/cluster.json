@@ -1,0 +1,103 @@
+{
+  "cluster": "profiler_stopwatch",
+  "description": "Pilot Cluster #1: c_stop_watch high-resolution profiler stopwatch TU",
+  "tus": [
+    "src/source/omaha/profiler/profiler_stopwatch.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/profiler/profiler_stopwatch.h"
+  ],
+  "functions": [
+    {
+      "name": "c_stop_watch::c_stop_watch()",
+      "symbol": "??0c_stop_watch@@QAA@XZ",
+      "rva": "0x82E18AC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::c_stop_watch(bool)",
+      "symbol": "??0c_stop_watch@@QAA@_N@Z",
+      "rva": "0x82E18B08",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::start",
+      "symbol": "?start@c_stop_watch@@QAA_JXZ",
+      "rva": "0x82E18B58",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::hold",
+      "symbol": "?hold@c_stop_watch@@QAA_JXZ",
+      "rva": "0x82E18BB0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::reset",
+      "symbol": "?reset@c_stop_watch@@QAA_JXZ",
+      "rva": "0x82E18C10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::stop",
+      "symbol": "?stop@c_stop_watch@@QAA_JXZ",
+      "rva": "0x82E18C48",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::paused",
+      "symbol": "?paused@c_stop_watch@@QBA_NXZ",
+      "rva": "0x82E18C88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::get_current_delta",
+      "symbol": "?get_current_delta@c_stop_watch@@ABA_JXZ",
+      "rva": "0x82E18C98",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::get_absolute_time",
+      "symbol": "?get_absolute_time@c_stop_watch@@CA_JXZ",
+      "rva": "0x82E18D40",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::cycles_per_second",
+      "symbol": "?cycles_per_second@c_stop_watch@@SA_JXZ",
+      "rva": "0x82E18D58",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::cycles_to_seconds",
+      "symbol": "?cycles_to_seconds@c_stop_watch@@SAM_J@Z",
+      "rva": "0x82E18D78",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::total_elapsed_time_in_cycles",
+      "symbol": "?total_elapsed_time_in_cycles@c_stop_watch@@QBA_JXZ",
+      "rva": "0x82E18E18",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    },
+    {
+      "name": "c_stop_watch::total_elapsed_time_in_seconds",
+      "symbol": "?total_elapsed_time_in_seconds@c_stop_watch@@QBAMXZ",
+      "rva": "0x82E18E70",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/profiler/profiler_stopwatch.cpp"
+    }
+  ]
+}

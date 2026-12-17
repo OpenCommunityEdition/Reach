@@ -935,9 +935,10 @@ def generate_build_ninja(
             # Add MSVC build rule
             lib_name = obj.options["lib"]
             build_rule = "msvc"
-            build_implcit = mwcc_implicit
+            xdk_path = Path(obj.options["xdk_path"])
+            build_implcit = [compilers_implicit or xdk_path / "bin" / "win32" / "cl.exe", wrapper_implicit]
             variables = {
-                "xdk_path": Path(obj.options["xdk_path"]),
+                "xdk_path": xdk_path,
                 "cflags": cflags_str,
                 "basedir": os.path.dirname(obj.src_obj_path),
                 "basefile": obj.src_obj_path.with_suffix(""),
@@ -1092,16 +1093,6 @@ def generate_build_ninja(
                     )
                 link_steps.append(module_link_step)
         n.newline()
-
-        # Check if compiler exists
-        msvc_path = compiler_path / "bin" / "win32" / "cl.exe"
-        if config.compilers_path and not os.path.exists(msvc_path):
-            sys.exit(f"Compiler {msvc_path} does not exist")
-
-        # Check if linker exists
-        msvc_path = compiler_path / "bin" / "win32" / "link.exe"
-        if config.compilers_path and not os.path.exists(msvc_path):
-            sys.exit(f"Linker {msvc_path} does not exist")
 
         # Add all build steps needed before we link and after compiling objects
         write_custom_step("post-compile", "pre-compile")

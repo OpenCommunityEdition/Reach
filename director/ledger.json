@@ -68,5 +68,42 @@
     "unique_bodies": 13,
     "commit_sha": "73b5cde236017a12ec8a3109d78286f8ef075700",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster2-tag-group-streams-01",
+    "timestamp_utc": "2026-12-17T16:57:31.679837+00:00",
+    "worker": "agy",
+    "cluster": "tag_group_streams",
+    "allowed_files": [
+      "src/source/omaha/tag_files/tag_groups.h",
+      "src/source/omaha/tag_files/tag_group_streams.h",
+      "src/source/omaha/tag_files/tag_group_streams.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 4 non-BYTE_MATCH function(s): tag_get_alternate_stream (UNMATCHED 86.49%: first diff @0x20: cand=0x90610050 vs pe=0x90610054); tag_try_and_get_alternate_stream (UNMATCHED 80.77%: first diff @0x20: cand=0x90610050 vs pe=0x90610054); tag_alternate_stream_reset (UNMATCHED 84.62%: first diff @0x20: cand=0x90610050 vs pe=0x90610054); tag_try_and_get_or_create_alternate_stream (UNMATCHED 84.44%: first diff @0x20: cand=0x90610050 vs pe=0x90610054)",
+    "touched_files": [
+      "src/source/omaha/tag_files/tag_group_streams.cpp",
+      "src/source/omaha/tag_files/tag_group_streams.h",
+      "src/source/omaha/tag_files/tag_groups.h"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 374808,
+    "usage": {
+      "input_tokens": 95290,
+      "output_tokens": 56217,
+      "thinking_tokens": 52882,
+      "cache_read_tokens": 365260,
+      "total_tokens": 151507
+    },
+    "conversation_id": "15cfd4a2-1828-4297-a4dd-d3f3a724567e",
+    "baseline_verified_text_bytes": 984,
+    "after_verified_text_bytes": 984,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

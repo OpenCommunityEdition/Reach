@@ -792,5 +792,38 @@
     "unique_bodies": 210,
     "commit_sha": "131dc47c62fac648c143ee3746542443eb6cdee9",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster17-tag-group-series-01",
+    "timestamp_utc": "2026-12-18T22:07:57.915507+00:00",
+    "worker": "agy",
+    "cluster": "tag_group_series",
+    "allowed_files": [
+      "src/source/omaha/tag_files/tag_group_series.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (240/240 BYTE_MATCH, 223 unique bodies, 53,552 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/tag_files/tag_group_series.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 139976,
+    "usage": {
+      "input_tokens": 46213,
+      "output_tokens": 23576,
+      "thinking_tokens": 20012,
+      "cache_read_tokens": 90831,
+      "total_tokens": 69789
+    },
+    "conversation_id": "f3191f89-c1b3-49e3-a26e-389239d73ea6",
+    "baseline_verified_text_bytes": 50696,
+    "after_verified_text_bytes": 53552,
+    "net_new_verified_text_bytes": 2856,
+    "unique_bodies": 223,
+    "commit_sha": "29084e8e2c38818649977f63b2185a1aefe79b50",
+    "worktree_cleaned": true
   }
 ]

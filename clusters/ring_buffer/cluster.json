@@ -1,0 +1,51 @@
+{
+  "cluster": "ring_buffer",
+  "description": "Cluster #11: c_ring_buffer, c_ring_stream, and c_coherent_ring_buffer container implementations (39 functions, 7,324B exact .text)",
+  "tus": [
+    "src/source/omaha/memory/ring_buffer.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/ring_buffer.h"
+  ],
+  "functions": [
+    { "name": "c_ring_buffer::size", "symbol": "?size@c_ring_buffer@@QBAJXZ", "rva": "0x8305BFD8", "size_bytes": 16, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::count", "symbol": "?count@c_ring_buffer@@QBAJXZ", "rva": "0x8305BFE8", "size_bytes": 144, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::available", "symbol": "?available@c_ring_buffer@@QBAJXZ", "rva": "0x8305C078", "size_bytes": 52, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::empty", "symbol": "?empty@c_ring_buffer@@QBA_NXZ", "rva": "0x8305C0B0", "size_bytes": 52, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::full", "symbol": "?full@c_ring_buffer@@QBA_NXZ", "rva": "0x8305C0E8", "size_bytes": 64, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::first_element", "symbol": "?first_element@c_ring_buffer@@QBAJXZ", "rva": "0x8305C128", "size_bytes": 80, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::next_element", "symbol": "?next_element@c_ring_buffer@@QBAJJ@Z", "rva": "0x8305C178", "size_bytes": 240, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::last_element", "symbol": "?last_element@c_ring_buffer@@QBAJXZ", "rva": "0x8305C268", "size_bytes": 152, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::current_element", "symbol": "?current_element@c_ring_buffer@@QBAJXZ", "rva": "0x8305C300", "size_bytes": 100, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::previous_element", "symbol": "?previous_element@c_ring_buffer@@QBAJJ@Z", "rva": "0x8305C368", "size_bytes": 336, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::nth_element", "symbol": "?nth_element@c_ring_buffer@@QBAJJ@Z", "rva": "0x8305C4B8", "size_bytes": 196, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::clear", "symbol": "?clear@c_ring_buffer@@QAAXXZ", "rva": "0x8305C580", "size_bytes": 32, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::add_element", "symbol": "?add_element@c_ring_buffer@@QAAJXZ", "rva": "0x8305C5A0", "size_bytes": 204, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::remove_element", "symbol": "?remove_element@c_ring_buffer@@QAAJXZ", "rva": "0x8305C670", "size_bytes": 156, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::add_elements", "symbol": "?add_elements@c_ring_buffer@@QAAJJ@Z", "rva": "0x8305C710", "size_bytes": 320, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_buffer::remove_elements", "symbol": "?remove_elements@c_ring_buffer@@QAAJJ@Z", "rva": "0x8305C850", "size_bytes": 264, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::attach", "symbol": "?attach@c_ring_stream@@QAAXJPAE@Z", "rva": "0x8305C958", "size_bytes": 308, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::detach", "symbol": "?detach@c_ring_stream@@QAAXXZ", "rva": "0x8305CA90", "size_bytes": 140, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::set_enforcement", "symbol": "?set_enforcement@c_ring_stream@@QAAX_N@Z", "rva": "0x8305CB20", "size_bytes": 132, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::attached", "symbol": "?attached@c_ring_stream@@QBA_NXZ", "rva": "0x8305CBA8", "size_bytes": 32, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::size", "symbol": "?size@c_ring_stream@@QBAJXZ", "rva": "0x8305CBC8", "size_bytes": 124, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::current_size", "symbol": "?current_size@c_ring_stream@@QBAJXZ", "rva": "0x8305CC48", "size_bytes": 228, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::empty", "symbol": "?empty@c_ring_stream@@QBA_NXZ", "rva": "0x8305CD30", "size_bytes": 136, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::can_add_block", "symbol": "?can_add_block@c_ring_stream@@QBA_NJ@Z", "rva": "0x8305CDB8", "size_bytes": 224, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::clear", "symbol": "?clear@c_ring_stream@@QAAXXZ", "rva": "0x8305CE98", "size_bytes": 160, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::add_block", "symbol": "?add_block@c_ring_stream@@QAAJJPBX@Z", "rva": "0x8305CF38", "size_bytes": 496, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::retrieve_block", "symbol": "?retrieve_block@c_ring_stream@@QAAXJJPAX@Z", "rva": "0x8305D128", "size_bytes": 500, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::remove_block", "symbol": "?remove_block@c_ring_stream@@QAAJJPAX@Z", "rva": "0x8305D320", "size_bytes": 392, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::write_data_internal", "symbol": "?write_data_internal@c_ring_stream@@AAAXJJPBX@Z", "rva": "0x8305D4A8", "size_bytes": 464, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::read_data_internal", "symbol": "?read_data_internal@c_ring_stream@@AAAXJJPAX@Z", "rva": "0x8305D678", "size_bytes": 380, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_ring_stream::write_garbage_internal", "symbol": "?write_garbage_internal@c_ring_stream@@AAAXJJ@Z", "rva": "0x8305D7F8", "size_bytes": 276, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::c_coherent_ring_buffer", "symbol": "??0c_coherent_ring_buffer@@QAA@XZ", "rva": "0x8305D910", "size_bytes": 44, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::~c_coherent_ring_buffer", "symbol": "??1c_coherent_ring_buffer@@QAA@XZ", "rva": "0x8305D940", "size_bytes": 8, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::clear", "symbol": "?clear@c_coherent_ring_buffer@@QAAXXZ", "rva": "0x8305D948", "size_bytes": 44, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::attach", "symbol": "?attach@c_coherent_ring_buffer@@QAAXJPAE@Z", "rva": "0x8305D978", "size_bytes": 148, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::detach", "symbol": "?detach@c_coherent_ring_buffer@@QAAXXZ", "rva": "0x8305DA10", "size_bytes": 32, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::allocate_block", "symbol": "?allocate_block@c_coherent_ring_buffer@@QAA_NJJPAPAXPAI@Z", "rva": "0x8305DA30", "size_bytes": 344, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::release_block", "symbol": "?release_block@c_coherent_ring_buffer@@QAAXJ@Z", "rva": "0x8305DBB8", "size_bytes": 96, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" },
+    { "name": "c_coherent_ring_buffer::can_allocate_block", "symbol": "?can_allocate_block@c_coherent_ring_buffer@@QBA_NJJ@Z", "rva": "0x8305DC18", "size_bytes": 208, "tu_file": "src/source/omaha/memory/ring_buffer.cpp" }
+  ]
+}

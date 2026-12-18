@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-18T16:45:00Z",
+  "sprint": "clusters_8_to_15",
+  "blockers": [
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "12/13 (2,428B)",
+      "blocked_function": "?tag_field_get_aggregate_definition@@YAPBUs_tag_struct_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5870",
+      "size_bytes": 428,
+      "oracle_verdict": "UNMATCHED (78.5%)",
+      "instruction_diff": "+0x8c: cand=0x3D800000 (lis r12, $LN17) vs pe=0x3D80833C; local .text switch jump-table ($LN17 @ 0x833C5914) payload mismatch (cand=00000000000000000000000000000000 vs pe=833c5978833c59c8833c59c8833c59c8) and +0xa4 ADDR32 '$LN8' mismatch (PE=0x833C5978)",
+      "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload compares raw unrelocated COFF intra-.text switch jump-table words against relocated PE jump-table VAs."
+    },
+    {
+      "tu_file": "src/source/omaha/memory/data_persist.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "9/10 (3,248B)",
+      "blocked_function": "?get_bs_definition@?$c_byte_swap_traits@Us_data_array_persist_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833CABD8",
+      "size_bytes": 40,
+      "oracle_verdict": "UNMATCHED (80.0%)",
+      "instruction_diff": "+0xc: cand=0x3D600000 vs pe=0x3D60852F; REFHI/REFLO '?g_bs_definition_internal@?$c_byte_swap_traits@Us_data_array_persist_header@@@@2Ubyte_swap_definition@@A' failed (local .data payload MISMATCH @ 0x852F25A4: cand=00000000000000340000000000000000 vs pe=822534540000003482253430822533e0)",
+      "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload compares raw unrelocated COFF .data words against relocated PE pointers (byte_swap_definition.name, .codes, .file)."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp",
+      "category": "frozen_oracle_symbol_alias",
+      "blocked_function": "?initialize@c_tag_resource_cache_stoler@@QAAXXZ",
+      "rva": "0x836107F8",
+      "size_bytes": 148,
+      "instruction_diff": "+0x04: bl __savegprlr_29 -> PE target 0x839B47CC named 'lbl_839B47CC' in symbols.txt",
+      "reason": "XDK 9328 CRT register-save/restore helpers are named lbl_839B47XX in symbols.txt rather than __savegprlr_* / __restgprlr_*."
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp",
+      "category": "frozen_oracle_symbol_alias",
+      "blocked_function": "save/restore CRT helper callee",
+      "rva": "0x839B47C8",
+      "size_bytes": 3892,
+      "instruction_diff": "bl __savegprlr_* -> PE target 0x839B47C8 named 'lbl_839B47C8' in symbols.txt",
+      "reason": "XDK 9328 CRT register-save/restore helpers are named lbl_839B47XX in symbols.txt rather than __savegprlr_* / __restgprlr_*."
+    }
+  ],
+  "sprint_clusters": [
+    { "cluster": "qsort", "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp", "functions": 8, "text_bytes": 4856, "status": "PENDING" },
+    { "cluster": "hash_table", "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp", "functions": 21, "text_bytes": 6448, "status": "PENDING" },
+    { "cluster": "tag_field_scan", "tu_file": "src/source/omaha/tag_files/tag_field_scan.cpp", "functions": 36, "text_bytes": 5128, "status": "PENDING" },
+    { "cluster": "event_log_cache", "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp", "functions": 28, "text_bytes": 3880, "status": "PENDING" },
+    { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "PENDING" },
+    { "cluster": "animation_interpolation", "tu_file": "src/source/omaha/animations/animation_interpolation.cpp", "functions": 29, "text_bytes": 3380, "status": "PENDING" },
+    { "cluster": "critical_section_windows", "tu_file": "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.cpp", "functions": 21, "text_bytes": 3244, "status": "PENDING" },
+    { "cluster": "tag_group_reporting", "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp", "functions": 36, "text_bytes": 3920, "status": "PENDING" }
+  ]
+}

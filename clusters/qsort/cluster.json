@@ -1,0 +1,69 @@
+{
+  "cluster": "qsort",
+  "description": "Cluster #8: Quick-sort and insertion-sort algorithm primitives (8 functions, 4,856B exact .text)",
+  "tus": [
+    "src/source/foundation/baselib/algorithms/qsort.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/foundation/baselib/algorithms/qsort.h"
+  ],
+  "functions": [
+    {
+      "name": "qsort_2byte",
+      "symbol": "?qsort_2byte@@YAXPAXJQ6A_NFFPBX@Z1@Z",
+      "rva": "0x83727DB0",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    },
+    {
+      "name": "qsort_4byte",
+      "symbol": "?qsort_4byte@@YAXPAXJQ6A_NJJPBX@Z1@Z",
+      "rva": "0x83727DF8",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    },
+    {
+      "name": "qsort_elements",
+      "symbol": "?qsort_elements@@YAXPAXJIQ6A_NPBX11@Z1@Z",
+      "rva": "0x83727E40",
+      "size_bytes": 2020,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    },
+    {
+      "name": "insertion_sort_elements",
+      "symbol": "?insertion_sort_elements@@YAXPAD0I_NQ6A_NPBX22@Z2@Z",
+      "rva": "0x83728628",
+      "size_bytes": 596,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    },
+    {
+      "name": "templated_sort<short>::qsort",
+      "symbol": "?qsort@?$templated_sort@F@@QAAXPAFJP6A_NFFPBX@Z1@Z",
+      "rva": "0x83728880",
+      "size_bytes": 828,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    },
+    {
+      "name": "templated_sort<long>::qsort",
+      "symbol": "?qsort@?$templated_sort@J@@QAAXPAJJP6A_NJJPBX@Z1@Z",
+      "rva": "0x83728BC0",
+      "size_bytes": 828,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    },
+    {
+      "name": "templated_sort<short>::shortsort",
+      "symbol": "?shortsort@?$templated_sort@F@@SAXPAF0P6A_NFFPBX@Z1@Z",
+      "rva": "0x83728F00",
+      "size_bytes": 224,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    },
+    {
+      "name": "templated_sort<long>::shortsort",
+      "symbol": "?shortsort@?$templated_sort@J@@SAXPAJ0P6A_NJJPBX@Z1@Z",
+      "rva": "0x83728FE0",
+      "size_bytes": 224,
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp"
+    }
+  ]
+}

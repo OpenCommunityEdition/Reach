@@ -4,7 +4,7 @@
 
 /* ---------- headers */
 
-#include "core\corelib\cseries\cseries.h"
+#include "omaha\cseries\cseries.h"
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "core\corelib\cseries\cseries_macros.h"
 #include "omaha\math\real_math.h"

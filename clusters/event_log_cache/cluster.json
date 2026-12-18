@@ -1,0 +1,47 @@
+{
+  "cluster": "event_log_cache",
+  "description": "Cluster #13: c_event_log_cache plus s_flags/s_static_array/c_static_stack instantiations (28 functions, 3,880B exact .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/event_log_cache.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/baselib/system_time_xenon.h",
+    "src/source/foundation/baselib/datatypes/flags.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/datatypes/static_stack.h",
+    "src/source/foundation/baselib/errors/events/event_log_interface.h",
+    "src/source/foundation/baselib/errors/events/event_log_manager.h",
+    "src/source/foundation/baselib/errors/events/event_log_cache.h"
+  ],
+  "functions": [
+    { "name": "c_event_log_cache::initialize", "symbol": "?initialize@c_event_log_cache@@QAAXPAVc_event_log_manager@@@Z", "rva": "0x83751280", "size_bytes": 184, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_event_log_cache::dispose", "symbol": "?dispose@c_event_log_cache@@QAAXXZ", "rva": "0x83751338", "size_bytes": 116, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_event_log_cache::is_empty", "symbol": "?is_empty@c_event_log_cache@@QBA_NXZ", "rva": "0x837513B0", "size_bytes": 44, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_event_log_cache::is_space_available", "symbol": "?is_space_available@c_event_log_cache@@QBA_NJ@Z", "rva": "0x837513E0", "size_bytes": 152, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_event_log_cache::add_to_cache", "symbol": "?add_to_cache@c_event_log_cache@@QAA_NJPBW4e_event_log_index@@PBDPA_N@Z", "rva": "0x83751478", "size_bytes": 948, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_event_log_cache::flush", "symbol": "?flush@c_event_log_cache@@QAAXXZ", "rva": "0x83751830", "size_bytes": 432, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "operator++(e_event_log_index&)", "symbol": "??E@YAAAW4e_event_log_index@@AAW40@@Z", "rva": "0x837519E0", "size_bytes": 32, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_event_log_cache::get_last_flush_time", "symbol": "?get_last_flush_time@c_event_log_cache@@QBAKXZ", "rva": "0x83751A00", "size_bytes": 16, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::empty", "symbol": "?empty@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QBA_NXZ", "rva": "0x83751A10", "size_bytes": 136, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::full", "symbol": "?full@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QBA_NXZ", "rva": "0x83751A98", "size_bytes": 140, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::count", "symbol": "?count@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QBAJXZ", "rva": "0x83751B28", "size_bytes": 16, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::clear", "symbol": "?clear@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QAAXXZ", "rva": "0x83751B38", "size_bytes": 20, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::push", "symbol": "?push@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QAAJXZ", "rva": "0x83751B50", "size_bytes": 152, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::get", "symbol": "?get@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QAAPAUs_cache_entry@c_event_log_cache@@J@Z", "rva": "0x83751BE8", "size_bytes": 144, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_static_array<char, 32768>::get_count", "symbol": "?get_count@?$s_static_array@D$0IAAA@@@SAJXZ", "rva": "0x83751C78", "size_bytes": 12, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::valid()", "symbol": "?valid@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QBA_NXZ", "rva": "0x83751C88", "size_bytes": 68, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "c_static_stack<s_cache_entry, 1024>::valid(long)", "symbol": "?valid@?$c_static_stack@Us_cache_entry@c_event_log_cache@@$0EAA@@@QBA_NJ@Z", "rva": "0x83751CD0", "size_bytes": 180, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::clear", "symbol": "?clear@?$s_flags@W4e_event_log_index@@K$0CA@@@QAAXXZ", "rva": "0x83751D88", "size_bytes": 20, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::test", "symbol": "?test@?$s_flags@W4e_event_log_index@@K$0CA@@@QBA_NW4e_event_log_index@@@Z", "rva": "0x83751DA0", "size_bytes": 160, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::set", "symbol": "?set@?$s_flags@W4e_event_log_index@@K$0CA@@@QAAXW4e_event_log_index@@_N@Z", "rva": "0x83751E40", "size_bytes": 284, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::operator|=", "symbol": "??_5?$s_flags@W4e_event_log_index@@K$0CA@@@QAAAAV0@ABV0@@Z", "rva": "0x83751F60", "size_bytes": 152, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_static_array<char, 32768>::operator[]", "symbol": "??$?AJ@?$s_static_array@D$0IAAA@@@QAAAADJ@Z", "rva": "0x83751FF8", "size_bytes": 132, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::valid_bit", "symbol": "?valid_bit@?$s_flags@W4e_event_log_index@@K$0CA@@@SA_NW4e_event_log_index@@@Z", "rva": "0x83752080", "size_bytes": 64, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::valid", "symbol": "?valid@?$s_flags@W4e_event_log_index@@K$0CA@@@QBA_NXZ", "rva": "0x837520C0", "size_bytes": 96, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::flag_size_type", "symbol": "?flag_size_type@?$s_flags@W4e_event_log_index@@K$0CA@@@CAKW4e_event_log_index@@@Z", "rva": "0x83752120", "size_bytes": 28, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_static_array<char, 32768>::valid", "symbol": "??$valid@J@?$s_static_array@D$0IAAA@@@SA_NJ@Z", "rva": "0x83752140", "size_bytes": 68, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::make_mask_with_all_valid_bits_on_size_type", "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_event_log_index@@K$0CA@@@CAKXZ", "rva": "0x83752188", "size_bytes": 44, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" },
+    { "name": "s_flags::make_N_bit_mask_size_type", "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_event_log_index@@K$0CA@@@CAKW4e_event_log_index@@@Z", "rva": "0x837521B8", "size_bytes": 40, "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp" }
+  ]
+}

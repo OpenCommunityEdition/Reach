@@ -68,17 +68,6 @@
       "oracle_verdict": "NEAR_MATCH (98.97%, 96/97 words, cand=388B vs ref=388B)",
       "instruction_diff": "+0x6c..+0x74: retail 16.0.11886.0 finishes lfs f12, 4(r7) (m_duration) before lfs f11, 148(r1) (duration) and emits fsubs f1, f11, f12 (0xEC2B6028), whereas XDK 9328 cl.exe 15.00.8153 evaluates LHS first and emits fsubs f1, f12, f11 (0xEC2C5828) on m_duration - duration.",
       "reason": "15.00.8153 vs 16.0.11886.0 /Od binary-subtraction tree-evaluation order; pre-flighted in scratch and moved to 100%-complete sprint TUs."
-    },
-    {
-      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.cpp",
-      "category": "compiler_version_codegen_mismatch",
-      "matched_without_blocker": "20/21 BYTE_MATCH (3,160B / 3,244B verified with TLS SECRELLO oracle)",
-      "blocked_function": "?critical_section_inside@@YA_NJ@Z",
-      "rva": "0x8371FDC8",
-      "size_bytes": 84,
-      "oracle_verdict": "UNMATCHED (cand=88B vs ref=84B)",
-      "instruction_diff": "+0x44: XDK 9328 cl.exe 15.00.8153 emits rlwinm r7,r8,27,31,31; clrlwi r6,r7,24; stb r6,0x54(r1) for bool local copy (88B), whereas retail 16.0.11886.0 omits clrlwi r6,r7,24 (84B) and direct return omits the 0x54(r1) bool spill (80B).",
-      "reason": "15.00.8153 vs 16.0.11886.0 /Od bool local-variable store lowering; TLS SECRELLO reloc in critical_section_enter_internal now passes 100%."
     }
   ],
   "sprint_clusters": [

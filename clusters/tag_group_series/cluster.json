@@ -1,0 +1,103 @@
+{
+  "cluster": "tag_group_series",
+  "description": "Cluster #17: tag_files s_tag_field aggregate and string-list accessors (13 functions, 2,856B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_group_series.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_group_series.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_field_is_non_custom_block_reference",
+      "symbol": "?tag_field_is_non_custom_block_reference@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x833C52F8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_is_block_reference",
+      "symbol": "?tag_field_is_block_reference@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x833C53A0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_get_block_reference_definition",
+      "symbol": "?tag_field_get_block_reference_definition@@YAPBUs_tag_block_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5458",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_is_aggregate",
+      "symbol": "?tag_field_is_aggregate@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x833C5558",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_is_inlined_aggregate",
+      "symbol": "?tag_field_is_inlined_aggregate@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x833C5610",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_is_external_aggregate",
+      "symbol": "?tag_field_is_external_aggregate@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x833C56B8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_get_inline_aggregate_count",
+      "symbol": "?tag_field_get_inline_aggregate_count@@YAJPBUs_tag_field@@@Z",
+      "rva": "0x833C5770",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_get_aggregate_definition",
+      "symbol": "?tag_field_get_aggregate_definition@@YAPBUs_tag_struct_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5870",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "tag_field_get_string_list_definition",
+      "symbol": "?tag_field_get_string_list_definition@@YAPBUs_string_list_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5A20",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "get_field_definition<5>",
+      "symbol": "??$get_field_definition@$04@@YAPBUs_tag_block_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5B20",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "get_field_definition<1>",
+      "symbol": "??$get_field_definition@$00@@YAPBUs_tag_block_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5BE8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "get_field_definition<4>",
+      "symbol": "??$get_field_definition@$03@@YAPBUs_string_list_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5CB0",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    },
+    {
+      "name": "get_field_definition<7>",
+      "symbol": "??$get_field_definition@$06@@YAPBUs_string_list_definition@@PBUs_tag_field@@@Z",
+      "rva": "0x833C5D78",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp"
+    }
+  ]
+}

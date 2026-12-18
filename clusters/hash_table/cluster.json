@@ -1,0 +1,162 @@
+{
+  "cluster": "hash_table",
+  "description": "Cluster #9: Dynamic hash table creation, rebase, lookup, insertion, and removal (21 functions, 6,448B exact .text)",
+  "tus": [
+    "src/source/foundation/baselib/datatypes/hash_table.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/foundation/baselib/datatypes/hash.h",
+    "src/source/foundation/baselib/datatypes/hash_table.h"
+  ],
+  "functions": [
+    {
+      "name": "hash_table_allocation_size",
+      "symbol": "?hash_table_allocation_size@@YAIIJJ@Z",
+      "rva": "0x8373BF00",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_create",
+      "symbol": "?hash_table_create@@YAPAUs_hash_table_internals@@PBDIJJQ6AKPBX@ZQ6A_N11@Z0JPAVc_allocation_interface@@@Z",
+      "rva": "0x8373BF30",
+      "size_bytes": 668,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_dispose",
+      "symbol": "?hash_table_dispose@@YAXPAUs_hash_table_internals@@PBDJ@Z",
+      "rva": "0x8373C1D0",
+      "size_bytes": 172,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_reset",
+      "symbol": "?hash_table_reset@@YAXPAUs_hash_table_internals@@@Z",
+      "rva": "0x8373C280",
+      "size_bytes": 348,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "get_buckets",
+      "symbol": "?get_buckets@@YAPAPAUs_hash_table_bucket@@PAUs_hash_table_internals@@@Z",
+      "rva": "0x8373C3E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "get_free_list_elements",
+      "symbol": "?get_free_list_elements@@YAPAUs_hash_table_bucket@@PAUs_hash_table_internals@@@Z",
+      "rva": "0x8373C3F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_verify",
+      "symbol": "?hash_table_verify@@YAXPBUs_hash_table_internals@@@Z",
+      "rva": "0x8373C428",
+      "size_bytes": 1016,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "get_free_list_elements_const",
+      "symbol": "?get_free_list_elements_const@@YAPBUs_hash_table_bucket@@PBUs_hash_table_internals@@@Z",
+      "rva": "0x8373C820",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_rebase",
+      "symbol": "?hash_table_rebase@@YAXPAUs_hash_table_internals@@_N@Z",
+      "rva": "0x8373C858",
+      "size_bytes": 608,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_add",
+      "symbol": "?hash_table_add@@YA_NPAUs_hash_table_internals@@PBX1@Z",
+      "rva": "0x8373CAB8",
+      "size_bytes": 732,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "get_user_data",
+      "symbol": "?get_user_data@@YAPAXPAUs_hash_table_bucket@@@Z",
+      "rva": "0x8373CD98",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_remove",
+      "symbol": "?hash_table_remove@@YA_NPAUs_hash_table_internals@@PBX@Z",
+      "rva": "0x8373CDA8",
+      "size_bytes": 688,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_find",
+      "symbol": "?hash_table_find@@YAPBXPBUs_hash_table_internals@@PBXPAX@Z",
+      "rva": "0x8373D058",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "get_user_data_const",
+      "symbol": "?get_user_data_const@@YAPBXPBUs_hash_table_bucket@@@Z",
+      "rva": "0x8373D0E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_set_data",
+      "symbol": "?hash_table_set_data@@YA_NPAUs_hash_table_internals@@PBX1@Z",
+      "rva": "0x8373D0F8",
+      "size_bytes": 212,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_set_functions",
+      "symbol": "?hash_table_set_functions@@YAXPAUs_hash_table_internals@@Q6AKPBX@ZQ6A_N11@Z@Z",
+      "rva": "0x8373D1D0",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "valid_bucket_pointer",
+      "symbol": "?valid_bucket_pointer@@YA_NPBUs_hash_table_internals@@PBUs_hash_table_bucket@@@Z",
+      "rva": "0x8373D260",
+      "size_bytes": 352,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "rebase_pointer",
+      "symbol": "?rebase_pointer@@YAXPAUs_hash_table_internals@@PAPAUs_hash_table_bucket@@@Z",
+      "rva": "0x8373D3C0",
+      "size_bytes": 480,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "hash_table_find_internal",
+      "symbol": "?hash_table_find_internal@@YAPBUs_hash_table_bucket@@PBUs_hash_table_internals@@PBX@Z",
+      "rva": "0x8373D5A0",
+      "size_bytes": 496,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "string_hash_table_hash_function",
+      "symbol": "?string_hash_table_hash_function@@YAKPBX@Z",
+      "rva": "0x8373D790",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    },
+    {
+      "name": "string_hash_table_compare_function",
+      "symbol": "?string_hash_table_compare_function@@YA_NPBX0@Z",
+      "rva": "0x8373D810",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    }
+  ]
+}

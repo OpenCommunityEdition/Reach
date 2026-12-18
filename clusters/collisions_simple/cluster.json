@@ -1,0 +1,49 @@
+{
+  "cluster": "collisions_simple",
+  "description": "Cluster #4: Simple geometric collision predicates (5 functions, 2,428B exact .text)",
+  "tus": [
+    "src/source/omaha/math/collisions_simple.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/collisions_simple.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/math/matrix_math.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_point_in_sphere",
+      "symbol": "?collision_point_in_sphere@@YA_NPBTreal_point3d@@0M@Z",
+      "rva": "0x832A9BC0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/math/collisions_simple.cpp"
+    },
+    {
+      "name": "collision_point_in_cylinder",
+      "symbol": "?collision_point_in_cylinder@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMPAM@Z",
+      "rva": "0x832A9CB8",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/math/collisions_simple.cpp"
+    },
+    {
+      "name": "collision_point_in_pill",
+      "symbol": "?collision_point_in_pill@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMPAM@Z",
+      "rva": "0x832A9EE8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/math/collisions_simple.cpp"
+    },
+    {
+      "name": "collision_point_in_box",
+      "symbol": "?collision_point_in_box@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@MMM@Z",
+      "rva": "0x832AA070",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/math/collisions_simple.cpp"
+    },
+    {
+      "name": "collision_point_in_cone",
+      "symbol": "?collision_point_in_cone@@YA_NPBTreal_point3d@@PBUreal_matrix4x3@@PBTvector3d@@MMPAM3@Z",
+      "rva": "0x832AA2D0",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/math/collisions_simple.cpp"
+    }
+  ]
+}

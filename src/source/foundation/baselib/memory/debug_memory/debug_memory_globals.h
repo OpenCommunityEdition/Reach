@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+void debug_memory_initialize_static(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -7,8 +7,7 @@
   "headers": [
     "src/source/foundation/baselib/errors/events/event_buffer.h",
     "src/source/foundation/baselib/datatypes/static_array.h",
-    "src/source/core/corelib/cseries/cseries_macros.h",
-    "src/source/core/corelib/cseries/cseries_memory.h"
+    "src/source/core/corelib/cseries/cseries_macros.h"
   ],
   "functions": [
     {

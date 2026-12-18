@@ -1,0 +1,157 @@
+{
+  "cluster": "constant_pool",
+  "description": "Cluster #14: constant_pool plus c_data_iterator/c_hash_table instantiations (20 functions, 3,764B exact .text)",
+  "tus": [
+    "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/datatypes/memory_pool.h",
+    "src/source/foundation/baselib/datatypes/hash_table.h",
+    "src/source/foundation/baselib/datatypes/constant_pool.h"
+  ],
+  "functions": [
+    {
+      "name": "constant_pool_new",
+      "symbol": "?constant_pool_new@@YAPAUs_constant_pool@@PBDJJQ6AIPBX@ZQ6AK1@ZQ6AXPAX@ZQ6A_N11@ZQ6AX1I4@ZPAVc_allocation_interface@@0J@Z",
+      "rva": "0x8373D850",
+      "size_bytes": 680,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_item_count",
+      "symbol": "?constant_pool_item_count@@YAJPBUs_constant_pool@@@Z",
+      "rva": "0x8373DAF8",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_used_size",
+      "symbol": "?constant_pool_used_size@@YAIPBUs_constant_pool@@@Z",
+      "rva": "0x8373DB70",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_dispose",
+      "symbol": "?constant_pool_dispose@@YAXPAUs_constant_pool@@PBDJ@Z",
+      "rva": "0x8373DBE8",
+      "size_bytes": 316,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_reset",
+      "symbol": "?constant_pool_reset@@YAXPAUs_constant_pool@@@Z",
+      "rva": "0x8373DD28",
+      "size_bytes": 204,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_add",
+      "symbol": "?constant_pool_add@@YAPBXPAUs_constant_pool@@PBX@Z",
+      "rva": "0x8373DDF8",
+      "size_bytes": 368,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_find",
+      "symbol": "?constant_pool_find@@YAPBXPBUs_constant_pool@@PBX@Z",
+      "rva": "0x8373DF68",
+      "size_bytes": 188,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_contains",
+      "symbol": "?constant_pool_contains@@YA_NPBUs_constant_pool@@PBX@Z",
+      "rva": "0x8373E028",
+      "size_bytes": 192,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_string_size_function",
+      "symbol": "?constant_pool_string_size_function@@YAIPBX@Z",
+      "rva": "0x8373E0E8",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_size",
+      "symbol": "?constant_pool_size@@YAIPBUs_constant_pool@@PBX@Z",
+      "rva": "0x8373E128",
+      "size_bytes": 212,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_simplify",
+      "symbol": "?constant_pool_simplify@@YAXPBUs_constant_pool@@PAX@Z",
+      "rva": "0x8373E200",
+      "size_bytes": 148,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "constant_pool_copy",
+      "symbol": "?constant_pool_copy@@YAXPBUs_constant_pool@@PBXIPAX@Z",
+      "rva": "0x8373E298",
+      "size_bytes": 204,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_constant_pool_element",
+      "symbol": "?begin@?$c_data_iterator@Us_constant_pool_element@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x8373E368",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_constant_pool_element",
+      "symbol": "?next@?$c_data_iterator@Us_constant_pool_element@@@@QAA_NXZ",
+      "rva": "0x8373E3A0",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "is_created@?$c_hash_table@JX",
+      "symbol": "?is_created@?$c_hash_table@JX@@QBA_NXZ",
+      "rva": "0x8373E3F0",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "create@?$c_hash_table@JX",
+      "symbol": "?create@?$c_hash_table@JX@@QAA_NPBDJJQ6AKPBX@ZQ6A_N11@Z0JPAVc_allocation_interface@@@Z",
+      "rva": "0x8373E410",
+      "size_bytes": 212,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "dispose@?$c_hash_table@JX",
+      "symbol": "?dispose@?$c_hash_table@JX@@QAAXPBDJ@Z",
+      "rva": "0x8373E4E8",
+      "size_bytes": 156,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "reset@?$c_hash_table@JX",
+      "symbol": "?reset@?$c_hash_table@JX@@QAAXXZ",
+      "rva": "0x8373E588",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "add@?$c_hash_table@JX",
+      "symbol": "?add@?$c_hash_table@JX@@QAA_NPBXPBJ@Z",
+      "rva": "0x8373E608",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    },
+    {
+      "name": "find@?$c_hash_table@JX",
+      "symbol": "?find@?$c_hash_table@JX@@QBAPBXPBXPAJ@Z",
+      "rva": "0x8373E698",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    }
+  ]
+}

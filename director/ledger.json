@@ -177,5 +177,44 @@
     "unique_bodies": 27,
     "commit_sha": "251be77ec77b46d87acd2889b69bf458c9d44500",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster4-collisions-simple-01",
+    "timestamp_utc": "2026-12-18T14:58:58.572366+00:00",
+    "worker": "agy",
+    "cluster": "collisions_simple",
+    "allowed_files": [
+      "src/source/omaha/math/real_math.h",
+      "src/source/omaha/math/matrix_math.h",
+      "src/source/omaha/math/collisions_simple.h",
+      "src/source/omaha/math/collisions_simple.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 1 non-BYTE_MATCH function(s): collision_point_in_cone (UNMATCHED 94.87%: +0x210: REL24 opcode mismatch 0x4bfff6e1 vs 0x419a0018 | first diff @0x1f4: cand=0x812100BC vs pe=0x38A10060)",
+    "touched_files": [
+      "src/source/omaha/math/collisions_simple.cpp",
+      "src/source/omaha/math/collisions_simple.h",
+      "src/source/omaha/math/matrix_math.h",
+      "src/source/omaha/math/real_math.h"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 54954,
+    "usage": {
+      "input_tokens": 46120,
+      "output_tokens": 14133,
+      "thinking_tokens": 9830,
+      "cache_read_tokens": 104329,
+      "total_tokens": 60253
+    },
+    "conversation_id": "06d26ec1-47d6-4268-814a-316bfd3f1721",
+    "baseline_verified_text_bytes": 3996,
+    "after_verified_text_bytes": 3996,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

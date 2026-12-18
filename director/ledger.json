@@ -955,5 +955,38 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster20-stoler-01",
+    "timestamp_utc": "2026-12-18T23:03:36.828572+00:00",
+    "worker": "agy",
+    "cluster": "tag_resource_cache_stoler",
+    "allowed_files": [
+      "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (289/289 BYTE_MATCH, 264 unique bodies, 61,360 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 202510,
+    "usage": {
+      "input_tokens": 68122,
+      "output_tokens": 31829,
+      "thinking_tokens": 28197,
+      "cache_read_tokens": 237512,
+      "total_tokens": 99951
+    },
+    "conversation_id": "98fae411-2a7f-4f09-84f0-090307732bdf",
+    "baseline_verified_text_bytes": 57292,
+    "after_verified_text_bytes": 61360,
+    "net_new_verified_text_bytes": 4068,
+    "unique_bodies": 264,
+    "commit_sha": "dc3163bcba44f3342566d58d48c743fadcee05eb",
+    "worktree_cleaned": true
   }
 ]

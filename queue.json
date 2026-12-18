@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T19:09:00Z",
-  "sprint": "clusters_8_to_16",
+  "updated_at": "2026-12-18T21:00:00Z",
+  "sprint": "queue_clear_sprint",
   "blockers": [
     {
-      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp",
-      "category": "frozen_oracle_limitation",
-      "matched_without_blocker": "12/13 (2,428B)",
-      "blocked_function": "?tag_field_get_aggregate_definition@@YAPBUs_tag_struct_definition@@PBUs_tag_field@@@Z",
-      "rva": "0x833C5870",
-      "size_bytes": 428,
-      "oracle_verdict": "UNMATCHED (78.5%)",
-      "instruction_diff": "+0x8c: cand=0x3D800000 (lis r12, $LN17) vs pe=0x3D80833C; local .text switch jump-table ($LN17 @ 0x833C5914) payload mismatch (cand=00000000000000000000000000000000 vs pe=833c5978833c59c8833c59c8833c59c8) and +0xa4 ADDR32 '$LN8' mismatch (PE=0x833C5978)",
-      "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload compares raw unrelocated COFF intra-.text switch jump-table words against relocated PE jump-table VAs."
+      "tu_file": "src/source/omaha/memory/data_persist.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "9/10 (3,372B / 4,528B verified with local .data oracle)",
+      "blocked_function": "?data_restore_with_header@@YA_NPAUs_data_array@@JPAUs_data_array_persist_header@@@Z",
+      "rva": "0x833CA470",
+      "size_bytes": 1156,
+      "oracle_verdict": "UNMATCHED (cand=1148B vs ref=1156B)",
+      "instruction_diff": "+0x94..+0xbc and +0x408..+0x460: retail 16.0.11886.0 stores clrlwi value to temp 0x94(r1)/0x9a(r1), writes data->flags, then copies temp to 0x96(r1)/0x9c(r1) (44B+40B), whereas XDK 9328 cl.exe 15.00.8153 writes data->flags directly then re-reads it for ternary |= / &= lvalue in SET_FLAG (40B+36B).",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od compound-assignment-in-ternary lowering difference in SET_FLAG; local .data reloc for data_array_persist_header byte-swap definition now passes."
     },
     {
-      "tu_file": "src/source/omaha/memory/data_persist.cpp",
-      "category": "frozen_oracle_limitation",
-      "matched_without_blocker": "9/10 (3,248B)",
-      "blocked_function": "?get_bs_definition@?$c_byte_swap_traits@Us_data_array_persist_header@@@@SAPAUbyte_swap_definition@@XZ",
-      "rva": "0x833CABD8",
-      "size_bytes": 40,
-      "oracle_verdict": "UNMATCHED (80.0%)",
-      "instruction_diff": "+0xc: cand=0x3D600000 vs pe=0x3D60852F; REFHI/REFLO '?g_bs_definition_internal@?$c_byte_swap_traits@Us_data_array_persist_header@@@@2Ubyte_swap_definition@@A' failed (local .data payload MISMATCH @ 0x852F25A4: cand=00000000000000340000000000000000 vs pe=822534540000003482253430822533e0)",
-      "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload compares raw unrelocated COFF .data words against relocated PE pointers (byte_swap_definition.name, .codes, .file)."
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "20/21 BYTE_MATCH (3,160B / 3,244B verified with TLS SECRELLO oracle)",
+      "blocked_function": "?critical_section_inside@@YA_NJ@Z",
+      "rva": "0x8371FDC8",
+      "size_bytes": 84,
+      "oracle_verdict": "UNMATCHED (cand=88B vs ref=84B)",
+      "instruction_diff": "+0x44: XDK 9328 cl.exe 15.00.8153 emits rlwinm r7,r8,27,31,31; clrlwi r6,r7,24; stb r6,0x54(r1) for `bool result = (x == y); return result;` (88B), whereas retail 16.0.11886.0 omits the redundant clrlwi r6,r7,24 (84B) and direct `return x == y;` omits the 0x54(r1) bool spill (80B).",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od bool local-variable store lowering; TLS SECRELLO reloc in critical_section_enter_internal now passes 100%."
     },
     {
       "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp",
@@ -92,10 +92,14 @@
     },
     {
       "tu_file": "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?critical_section_enter_internal@@YAXUs_critical_section@@W4e_critical_section_recursive@@@Z",
-      "rva": "0x8371FA20",
-      "reason": "__declspec(thread) g_synchronization_lock_tracker emits COFF relocation type 0xf (IMAGE_REL_PPC_SECRELLO), rejected as unsupported by frozen tools/ppc_coff_oracle.py."
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "20/21 BYTE_MATCH (3,160B / 3,244B verified with TLS SECRELLO oracle)",
+      "blocked_function": "?critical_section_inside@@YA_NJ@Z",
+      "rva": "0x8371FDC8",
+      "size_bytes": 84,
+      "oracle_verdict": "UNMATCHED (cand=88B vs ref=84B)",
+      "instruction_diff": "+0x44: XDK 9328 cl.exe 15.00.8153 emits rlwinm r7,r8,27,31,31; clrlwi r6,r7,24; stb r6,0x54(r1) for bool local copy (88B), whereas retail 16.0.11886.0 omits clrlwi r6,r7,24 (84B) and direct return omits the 0x54(r1) bool spill (80B).",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od bool local-variable store lowering; TLS SECRELLO reloc in critical_section_enter_internal now passes 100%."
     }
   ],
   "sprint_clusters": [
@@ -106,6 +110,7 @@
     { "cluster": "event_log_cache", "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp", "functions": 28, "text_bytes": 3880, "status": "ACCEPTED", "commit": "8ced708" },
     { "cluster": "constant_pool", "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp", "functions": 20, "text_bytes": 3764, "status": "ACCEPTED", "commit": "dd3d6c6" },
     { "cluster": "tag_struct_fixup", "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp", "functions": 18, "text_bytes": 3076, "status": "ACCEPTED", "commit": "1a51916" },
-    { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "ACCEPTED", "commit": "131dc47" }
+    { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "ACCEPTED", "commit": "131dc47" },
+    { "cluster": "tag_group_series", "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp", "functions": 13, "text_bytes": 2856, "status": "ACCEPTED", "commit": "29084e8" }
   ]
 }

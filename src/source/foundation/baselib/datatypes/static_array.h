@@ -23,12 +23,47 @@ public:
         return k_element_count;
     }
 
+    static unsigned int get_element_size(void)
+    {
+        return sizeof(t_type);
+    }
+
+    unsigned int get_total_element_size(void) const
+    {
+        return k_element_count * sizeof(t_type);
+    }
+
+    t_type const * get_elements(void) const
+    {
+        return m_elements;
+    }
+
+    t_type * get_elements(void)
+    {
+        return m_elements;
+    }
+
+    void set_all(t_type const & value)
+    {
+        for (long index = 0; index < k_element_count; index++)
+        {
+            m_elements[index] = value;
+        }
+    }
+
     typedef long int32;
 
     template<typename t_index>
     t_type & operator[](t_index index)
     {
         assert_tag_debug_untracked_jul_11_2011(31, valid(index));
+        return m_elements[index];
+    }
+
+    template<typename t_index>
+    t_type const & operator[](t_index index) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(30, valid(index));
         return m_elements[index];
     }
 

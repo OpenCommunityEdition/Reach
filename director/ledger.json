@@ -922,5 +922,38 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster19-array-02",
+    "timestamp_utc": "2026-12-18T22:58:24.762015+00:00",
+    "worker": "agy",
+    "cluster": "array",
+    "allowed_files": [
+      "src/source/omaha/memory/array.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 4 non-BYTE_MATCH function(s): dynamic_array_resize (UNMATCHED 35.71%: size 56B != 52B | +0x24: REL24 opcode mismatch 0x4bfffb65 vs 0x38210060 | first diff @0x14: cand=0x38C00001 vs pe=0x38A00000); dynamic_array_add_element (UNMATCHED 72.97%: size 740B != 736B | +0x22c: REL24 opcode mismatch 0x4bffeed5 vs 0x81610084; +0x250: REL24 opcode mismatch 0x4bffeeb1 vs 0x38800000 | first diff @0x1e4: cand=0x40980088 vs pe=0x40980084); dynamic_array_insert_element (UNMATCHED 92.63%: size 860B != 868B | +0x338: REL24 opcode mismatch 0x4bffeae1 vs 0x80c70000; +0x344: REL24 opcode mismatch 0x4bffead5 vs 0x38800000 | first diff @0x280: cand=0x419A00D0 vs pe=0x419A00D8); dynamic_array_swap_elements (UNMATCHED 45.35%: size 1808B != 1792B | +0x374: REL24 opcode mismatch 0x4bffe425 vs 0x7f071840; +0x394/+0x398: REFHI/REFLO opcode or register mismatch | first diff @0x334: cand=0x812120D4 vs pe=0x83E120D4)",
+    "touched_files": [
+      "src/source/omaha/memory/array.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 425775,
+    "usage": {
+      "input_tokens": 111448,
+      "output_tokens": 67679,
+      "thinking_tokens": 61726,
+      "cache_read_tokens": 331036,
+      "total_tokens": 179127
+    },
+    "conversation_id": "929201a1-b96d-4eef-ac19-094455b2d060",
+    "baseline_verified_text_bytes": 57292,
+    "after_verified_text_bytes": 57292,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

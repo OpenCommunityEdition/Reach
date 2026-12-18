@@ -413,5 +413,46 @@
     "unique_bodies": 69,
     "commit_sha": "a4c654bc294d69af831df1832c3649af5489ed8b",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster9-hash-table-01",
+    "timestamp_utc": "2026-12-18T17:11:14.942637+00:00",
+    "worker": "agy",
+    "cluster": "hash_table",
+    "allowed_files": [
+      "src/source/omaha/cseries/cseries_strings.h",
+      "src/source/foundation/baselib/memory/allocation_interface.h",
+      "src/source/foundation/baselib/datatypes/hash.h",
+      "src/source/foundation/baselib/datatypes/hash_table.h",
+      "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 8 non-BYTE_MATCH function(s): hash_table_create (UNMATCHED 0.0%: COFF extract failed: Expected 1 COFF definition for '?hash_table_create@@YAPAUs_hash_table_internals@@PBDIJJQ6AKPBX@ZQ6A_N11@Z0JPAVc_allocation_interface@@@Z', found 0); hash_table_rebase (UNMATCHED 57.24%: +0x28: REL24 opcode mismatch 0x4bfff681 vs 0x81090028; +0x70: REL24 opcode mismatch 0x4bfff639 vs 0x7f0b5000 | first diff @0x24: cand=0x80610094 vs pe=0x81210094); hash_table_add (UNMATCHED 53.68%: size 760B != 732B | +0x1ac: REL24 opcode mismatch 0x4bfff29d vs 0x38a0011d; +0x1c0/+0x1c4: REFHI/REFLO opcode or register mismatch | first diff @0xd4: cand=0x419A0208 vs pe=0x419A01EC); hash_table_remove (UNMATCHED 4.02%: size 696B != 688B | +0x2c/+0x30: REFHI/REFLO opcode or register mismatch; +0x34/+0x38: REFHI/REFLO opcode or register mismatch | first diff @0x1c: cand=0x81410084 vs pe=0x8061008C)",
+    "touched_files": [
+      "src/source/foundation/baselib/datatypes/hash.h",
+      "src/source/foundation/baselib/datatypes/hash_table.cpp",
+      "src/source/foundation/baselib/datatypes/hash_table.h",
+      "src/source/foundation/baselib/memory/allocation_interface.h",
+      "src/source/omaha/cseries/cseries_strings.h"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 422127,
+    "usage": {
+      "input_tokens": 113444,
+      "output_tokens": 69078,
+      "thinking_tokens": 60717,
+      "cache_read_tokens": 238290,
+      "total_tokens": 182522
+    },
+    "conversation_id": "5b0cb186-7d28-4de6-8918-994cfd330c85",
+    "baseline_verified_text_bytes": 20504,
+    "after_verified_text_bytes": 20504,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

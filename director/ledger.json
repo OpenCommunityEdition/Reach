@@ -255,5 +255,42 @@
     "unique_bodies": 32,
     "commit_sha": "4bde81f896499e35f16232198d9ec99afc7c960f",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster5-sliding-window-01",
+    "timestamp_utc": "2026-12-18T15:03:39.778907+00:00",
+    "worker": "agy",
+    "cluster": "sliding_window",
+    "allowed_files": [
+      "src/source/omaha/memory/ring_buffer.h",
+      "src/source/omaha/memory/sliding_window.h",
+      "src/source/omaha/memory/sliding_window.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (43/43 BYTE_MATCH, 43 unique bodies, 9,080 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/memory/ring_buffer.h",
+      "src/source/omaha/memory/sliding_window.cpp",
+      "src/source/omaha/memory/sliding_window.h"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 41169,
+    "usage": {
+      "input_tokens": 37798,
+      "output_tokens": 10907,
+      "thinking_tokens": 7976,
+      "cache_read_tokens": 84114,
+      "total_tokens": 48705
+    },
+    "conversation_id": "2baf0551-5dab-483f-878a-9d55e205b108",
+    "baseline_verified_text_bytes": 6424,
+    "after_verified_text_bytes": 9080,
+    "net_new_verified_text_bytes": 2656,
+    "unique_bodies": 43,
+    "commit_sha": "cdec340322345de284a2bcbd94e3ceed66d37e68",
+    "worktree_cleaned": true
   }
 ]

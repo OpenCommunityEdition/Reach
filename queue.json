@@ -92,6 +92,7 @@
     { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "ACCEPTED", "commit": "131dc47" },
     { "cluster": "tag_group_series", "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp", "functions": 13, "text_bytes": 2856, "status": "ACCEPTED", "commit": "29084e8" },
     { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "ACCEPTED", "commit": "a37c21d" },
-    { "cluster": "tag_resource_cache_stoler", "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp", "functions": 31, "text_bytes": 4068, "status": "ACCEPTED", "commit": "dc3163b" }
+    { "cluster": "tag_resource_cache_stoler", "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp", "functions": 31, "text_bytes": 4068, "status": "ACCEPTED", "commit": "dc3163b" },
+    { "cluster": "event_buffer", "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp", "functions": 21, "text_bytes": 3892, "status": "ACCEPTED", "commit": "99ed77d" }
   ]
 }

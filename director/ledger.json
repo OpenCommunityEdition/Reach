@@ -891,5 +891,36 @@
     "unique_bodies": 237,
     "commit_sha": "a37c21d5a243f5d3fbc6696806d276ffcde99429",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster19-array-01",
+    "timestamp_utc": "2026-12-18T22:50:34.906100+00:00",
+    "worker": "agy",
+    "cluster": "array",
+    "allowed_files": [
+      "src/source/omaha/memory/array.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "WORKER_ERROR",
+    "reason": "agy CLI error (ERROR): print timeout after 10m0s with the turn still in progress; the response is partial",
+    "touched_files": [],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 31780,
+    "usage": {
+      "input_tokens": 32157,
+      "output_tokens": 2236,
+      "thinking_tokens": 1575,
+      "cache_read_tokens": 109266,
+      "total_tokens": 34393
+    },
+    "conversation_id": "b7231955-5b18-466a-bdd7-ba94d1747a0a",
+    "baseline_verified_text_bytes": 57292,
+    "after_verified_text_bytes": 57292,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

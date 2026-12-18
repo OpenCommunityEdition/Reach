@@ -37,6 +37,11 @@ private:
 
 /* ---------- prototypes */
 
+/* ---------- prototypes */
+
+long pointer_distance32(void const * p0, void const * p1);
+long pointer_distance(void const * p0, void const * p1);
+
 /* ---------- globals */
 
 /* ---------- public code */

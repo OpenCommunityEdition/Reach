@@ -988,5 +988,38 @@
     "unique_bodies": 264,
     "commit_sha": "dc3163bcba44f3342566d58d48c743fadcee05eb",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster21-event-buffer-01",
+    "timestamp_utc": "2026-12-18T23:07:50.149534+00:00",
+    "worker": "agy",
+    "cluster": "event_buffer",
+    "allowed_files": [
+      "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "ANTI_CHEAT_GATE",
+    "reason": "Anti-cheat failed with 5 violation(s): not_implemented_stub @ src/source/core/corelib/cseries/cseries_memory.h:38 -> NOT_IMPLEMENTED;",
+    "touched_files": [
+      "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 176772,
+    "usage": {
+      "input_tokens": 63308,
+      "output_tokens": 26464,
+      "thinking_tokens": 23069,
+      "cache_read_tokens": 256390,
+      "total_tokens": 89772
+    },
+    "conversation_id": "9eb55f74-2145-40be-bd35-b3dcabaad83f",
+    "baseline_verified_text_bytes": 61360,
+    "after_verified_text_bytes": 61360,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

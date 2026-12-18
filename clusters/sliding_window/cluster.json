@@ -1,0 +1,90 @@
+{
+  "cluster": "sliding_window",
+  "description": "Cluster #5: Sequence-number sliding window over c_ring_buffer (11 functions, 2,656B exact .text)",
+  "tus": [
+    "src/source/omaha/memory/sliding_window.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/sliding_window.h",
+    "src/source/omaha/memory/ring_buffer.h"
+  ],
+  "functions": [
+    {
+      "name": "c_sliding_window::initialized",
+      "symbol": "?initialized@c_sliding_window@@QBA_NXZ",
+      "rva": "0x8312ECA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::current_size",
+      "symbol": "?current_size@c_sliding_window@@QBAJXZ",
+      "rva": "0x8312ECB8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::full",
+      "symbol": "?full@c_sliding_window@@QBA_NXZ",
+      "rva": "0x8312EDA8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::empty",
+      "symbol": "?empty@c_sliding_window@@QBA_NXZ",
+      "rva": "0x8312EE00",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::newest_sequence_number",
+      "symbol": "?newest_sequence_number@c_sliding_window@@QBAJXZ",
+      "rva": "0x8312EE38",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::oldest_sequence_number",
+      "symbol": "?oldest_sequence_number@c_sliding_window@@QBAJXZ",
+      "rva": "0x8312EEB0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::trailing_edge",
+      "symbol": "?trailing_edge@c_sliding_window@@QBAJXZ",
+      "rva": "0x8312EF80",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::get_storage_index",
+      "symbol": "?get_storage_index@c_sliding_window@@QBAJJ@Z",
+      "rva": "0x8312EFF8",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::reset",
+      "symbol": "?reset@c_sliding_window@@QAAX_NJ@Z",
+      "rva": "0x8312F280",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::close",
+      "symbol": "?close@c_sliding_window@@QAAXJ@Z",
+      "rva": "0x8312F2D8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    },
+    {
+      "name": "c_sliding_window::open",
+      "symbol": "?open@c_sliding_window@@QAAXJ@Z",
+      "rva": "0x8312F4F8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/memory/sliding_window.cpp"
+    }
+  ]
+}

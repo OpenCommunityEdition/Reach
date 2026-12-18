@@ -42,3 +42,7 @@ These 6 rules are **PERMANENT** and **ENFORCED IN CODE** by `tools/anti_cheat.py
   2. `ANTI_CHEAT_GATE`
   3. `VERIFIER_GATE`
 - **VERIFIER FREEZE RULE:** Agents are **STRICTLY FORBIDDEN** from weakening or modifying `reach.json`, `tools/`, or `director/` without explicit written user approval.
+
+## 7. Idiomatic Local Variable Naming & Stack-Slot Maps
+- When adjusting local variable names to match XDK 9328 `c1xx.dll` `/Od` hash-bucket stack slot order, ONLY use realistic, idiomatic C++ / Blam! variable names (`result`, `count`, `index`, `definition`, `stream`, `rate`, `whole`, `remainder`, `seconds`, etc.)—never artificial hash-gaming suffixes (`var_1`, `tmp_hash_a`, `slot_x`).
+- Every worker ticket prompt MUST include each function's exact retail stack-slot offset map from the disassembly to maximize first-shot `BYTE_MATCH` rate.

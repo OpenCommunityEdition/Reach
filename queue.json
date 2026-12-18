@@ -26,24 +26,6 @@
       "reason": "15.00.8153 vs 16.0.11886.0 /Od bool local-variable store lowering; TLS SECRELLO reloc in critical_section_enter_internal now passes 100%."
     },
     {
-      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp",
-      "category": "frozen_oracle_symbol_alias",
-      "blocked_function": "?initialize@c_tag_resource_cache_stoler@@QAAXXZ",
-      "rva": "0x836107F8",
-      "size_bytes": 148,
-      "instruction_diff": "+0x04: bl __savegprlr_29 -> PE target 0x839B47CC named 'lbl_839B47CC' in symbols.txt",
-      "reason": "XDK 9328 CRT register-save/restore helpers are named lbl_839B47XX in symbols.txt rather than __savegprlr_* / __restgprlr_*."
-    },
-    {
-      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp",
-      "category": "frozen_oracle_symbol_alias",
-      "blocked_function": "save/restore CRT helper callee",
-      "rva": "0x839B47C8",
-      "size_bytes": 3892,
-      "instruction_diff": "bl __savegprlr_* -> PE target 0x839B47C8 named 'lbl_839B47C8' in symbols.txt",
-      "reason": "XDK 9328 CRT register-save/restore helpers are named lbl_839B47XX in symbols.txt rather than __savegprlr_* / __restgprlr_*."
-    },
-    {
       "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp",
       "category": "worker_two_attempt_cap",
       "attempts": 2,
@@ -109,6 +91,7 @@
     { "cluster": "tag_struct_fixup", "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp", "functions": 18, "text_bytes": 3076, "status": "ACCEPTED", "commit": "1a51916" },
     { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "ACCEPTED", "commit": "131dc47" },
     { "cluster": "tag_group_series", "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp", "functions": 13, "text_bytes": 2856, "status": "ACCEPTED", "commit": "29084e8" },
-    { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "ACCEPTED", "commit": "a37c21d" }
+    { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "ACCEPTED", "commit": "a37c21d" },
+    { "cluster": "tag_resource_cache_stoler", "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp", "functions": 31, "text_bytes": 4068, "status": "ACCEPTED", "commit": "dc3163b" }
   ]
 }

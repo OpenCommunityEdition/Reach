@@ -1,0 +1,162 @@
+{
+  "cluster": "event_buffer",
+  "description": "Cluster #21: c_event_buffer circular event log ring storage and validation (21 functions, 3,892B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/events/event_buffer.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_memory.h"
+  ],
+  "functions": [
+    {
+      "name": "reset",
+      "symbol": "?reset@c_event_buffer@@QAAXXZ",
+      "rva": "0x837457d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "add_event",
+      "symbol": "?add_event@c_event_buffer@@QAAXPBD@Z",
+      "rva": "0x83745808",
+      "size_bytes": 456,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "verify",
+      "symbol": "?verify@c_event_buffer@@QBAXXZ",
+      "rva": "0x837459d0",
+      "size_bytes": 848,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_event_history",
+      "symbol": "?get_event_history@c_event_buffer@@QBAJPAPBUs_event_buffer_entry@@@Z",
+      "rva": "0x83745d20",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_empty_space",
+      "symbol": "?get_empty_space@c_event_buffer@@ABAXJJPAJ0@Z",
+      "rva": "0x83745db0",
+      "size_bytes": 824,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "make_entries",
+      "symbol": "?make_entries@c_event_buffer@@AAAXJ@Z",
+      "rva": "0x837460e8",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "make_space",
+      "symbol": "?make_space@c_event_buffer@@AAAXJ@Z",
+      "rva": "0x83746148",
+      "size_bytes": 460,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "delete_entries",
+      "symbol": "?delete_entries@c_event_buffer@@AAAXJ@Z",
+      "rva": "0x83746318",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_elements",
+      "symbol": "?get_elements@?$s_static_array@Us_event_buffer_entry@@$0IA@@@QBAPBUs_event_buffer_entry@@XZ",
+      "rva": "0x83746438",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_elements",
+      "symbol": "?get_elements@?$s_static_array@Us_event_buffer_entry@@$0IA@@@QAAPAUs_event_buffer_entry@@XZ",
+      "rva": "0x83746448",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@Us_event_buffer_entry@@$0IA@@@SAJXZ",
+      "rva": "0x83746458",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_element_size",
+      "symbol": "?get_element_size@?$s_static_array@Us_event_buffer_entry@@$0IA@@@SAIXZ",
+      "rva": "0x83746460",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_total_element_size",
+      "symbol": "?get_total_element_size@?$s_static_array@Us_event_buffer_entry@@$0IA@@@QBAIXZ",
+      "rva": "0x83746468",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_elements",
+      "symbol": "?get_elements@?$s_static_array@D$0BAAAA@@@QBAPBDXZ",
+      "rva": "0x83746478",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@D$0BAAAA@@@SAJXZ",
+      "rva": "0x83746488",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_event_buffer_entry@@$0IA@@@QAAAAUs_event_buffer_entry@@J@Z",
+      "rva": "0x83746490",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@D$0BAAAA@@@QAAAADJ@Z",
+      "rva": "0x83746518",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_event_buffer_entry@@$0IA@@@QBAABUs_event_buffer_entry@@J@Z",
+      "rva": "0x837465a0",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@D$0BAAAA@@@QBAABDJ@Z",
+      "rva": "0x83746628",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_event_buffer_entry@@$0IA@@@SA_NJ@Z",
+      "rva": "0x837466b0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@D$0BAAAA@@@SA_NJ@Z",
+      "rva": "0x837466f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp"
+    }
+  ]
+}

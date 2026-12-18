@@ -88,6 +88,16 @@ private:
     t_storage m_storage;
 };
 
+template<typename t_enum, typename t_storage, t_storage k_max>
+class c_flags_zero_init : public s_flags<t_enum, t_storage, k_max>
+{
+public:
+    c_flags_zero_init(void)
+    {
+        this->clear();
+    }
+};
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */

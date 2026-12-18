@@ -12,6 +12,7 @@
 
 bool memory_is_filled_with(void const * source, size_t size, unsigned char c);
 bool memory_is_zeroed(const void* source, size_t size);
+void * offset_pointer(void * pointer, long offset);
 void const * offset_pointer(const void* pointer, long offset); // $todo is this intptr_t equivelant?
 void memmove_guarded(void* destination, const void* source, size_t size, const void* bounds_start, size_t bounds_size);
 void * memcpy_big_crossplatform_internal(void * destination, void const * source, size_t size);

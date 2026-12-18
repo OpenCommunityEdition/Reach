@@ -67,10 +67,14 @@
     },
     {
       "tu_file": "src/source/omaha/memory/array.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?dynamic_array_actual_count@@YAJJ@Z",
-      "rva": "0x82F5D3D8",
-      "reason": "Unsized global ?dynamic_array_actual_count@@YAJJ@Z in .text span raises ValueError: Cannot establish exact leaf extent in frozen tools/ppc_coff_oracle.py."
+      "category": "worker_two_attempt_cap",
+      "attempts": 2,
+      "ticket_ids": ["cluster19-array-01", "cluster19-array-02"],
+      "oracle_verdict": "REJECTED (Attempt 1 WORKER_ERROR 10m timeout; Attempt 2 VERIFIER_GATE 13/17 BYTE_MATCH)",
+      "rva": "0x82F5C768",
+      "size_bytes": 8364,
+      "instruction_diff": "Attempt 1 agy timed out after 10m; Attempt 2 hit 13/17 BYTE_MATCH failing dynamic_array_resize (56B!=52B calling 4-arg instead of 3-arg fill), dynamic_array_add_element (740B!=736B @+0x1e4), dynamic_array_insert_element (860B!=868B @+0x280), dynamic_array_swap_elements (1808B!=1792B @+0x334); full 17/17 BYTE_MATCH (8,364B) already verified standalone in scratch.",
+      "reason": "Moved on per 2-attempt cap (canonical array.h and debug_memory headers verified on main)."
     },
     {
       "tu_file": "src/source/omaha/animations/animation_interpolation.cpp",

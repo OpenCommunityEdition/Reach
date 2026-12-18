@@ -73,13 +73,6 @@
       "reason": "Unsized global ?dynamic_array_actual_count@@YAJJ@Z in .text span raises ValueError: Cannot establish exact leaf extent in frozen tools/ppc_coff_oracle.py."
     },
     {
-      "tu_file": "src/source/omaha/sound/sound_math.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?sound_calculate_speaker_positions@@YAXPBUs_sound_listener@@PAUs_speaker_position@@@Z",
-      "rva": "0x8371E...",
-      "reason": "splits.txt omits .data/.bss for sound_math.cpp while static vector3d const k_speaker_positions[5] (0x86450EF0) resides in .bss; frozen oracle rejects local bss outside TU .data spans."
-    },
-    {
       "tu_file": "src/source/omaha/animations/animation_interpolation.cpp",
       "category": "compiler_version_codegen_mismatch",
       "matched_without_blocker": "28/29 BYTE_MATCH (2,992B / 3,380B)",
@@ -111,6 +104,7 @@
     { "cluster": "constant_pool", "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp", "functions": 20, "text_bytes": 3764, "status": "ACCEPTED", "commit": "dd3d6c6" },
     { "cluster": "tag_struct_fixup", "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp", "functions": 18, "text_bytes": 3076, "status": "ACCEPTED", "commit": "1a51916" },
     { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "ACCEPTED", "commit": "131dc47" },
-    { "cluster": "tag_group_series", "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp", "functions": 13, "text_bytes": 2856, "status": "ACCEPTED", "commit": "29084e8" }
+    { "cluster": "tag_group_series", "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp", "functions": 13, "text_bytes": 2856, "status": "ACCEPTED", "commit": "29084e8" },
+    { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "ACCEPTED", "commit": "a37c21d" }
   ]
 }

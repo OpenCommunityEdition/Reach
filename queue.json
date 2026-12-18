@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T17:23:00Z",
+  "updated_at": "2026-12-18T18:52:00Z",
   "sprint": "clusters_8_to_15",
   "blockers": [
     {
@@ -104,6 +104,7 @@
     { "cluster": "ring_buffer", "tu_file": "src/source/omaha/memory/ring_buffer.cpp", "functions": 39, "text_bytes": 7324, "status": "ACCEPTED", "commit": "d9dfdf5" },
     { "cluster": "simple_file", "tu_file": "src/source/foundation/baselib/files/simple_file.cpp", "functions": 25, "text_bytes": 4752, "status": "ACCEPTED", "commit": "895548e" },
     { "cluster": "event_log_cache", "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp", "functions": 28, "text_bytes": 3880, "status": "ACCEPTED", "commit": "8ced708" },
-    { "cluster": "constant_pool", "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp", "functions": 20, "text_bytes": 3764, "status": "IN_PROGRESS" }
+    { "cluster": "constant_pool", "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp", "functions": 20, "text_bytes": 3764, "status": "ACCEPTED", "commit": "dd3d6c6" },
+    { "cluster": "tag_struct_fixup", "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp", "functions": 18, "text_bytes": 3076, "status": "IN_PROGRESS" }
   ]
 }

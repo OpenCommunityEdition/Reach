@@ -1,0 +1,139 @@
+{
+  "cluster": "tag_struct_fixup",
+  "description": "Cluster #15: tag_struct_fixup plus s_static_array<c_basic_buffer<void>, 2> instantiations (18 functions, 3,076B exact .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/omaha/tag_files/tag_struct_fixup.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_struct_initialize",
+      "symbol": "?tag_struct_initialize@@YAXAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@@Z",
+      "rva": "0x837006B0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "tag_struct_dispose",
+      "symbol": "?tag_struct_dispose@@YAXAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@PAVc_tag_allocator@@@Z",
+      "rva": "0x837006E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "tag_struct_fixup_manually",
+      "symbol": "?tag_struct_fixup_manually@@YA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83700720",
+      "size_bytes": 1072,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "0c_tag_struct_fixup_iterator",
+      "symbol": "??0c_tag_struct_fixup_iterator@@QAA@AAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@@Z",
+      "rva": "0x83700B50",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "1c_tag_struct_fixup_iterator",
+      "symbol": "??1c_tag_struct_fixup_iterator@@QAA@XZ",
+      "rva": "0x83700DF0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "next",
+      "symbol": "?next@c_tag_struct_fixup_iterator@@QAA_NXZ",
+      "rva": "0x83700EC8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "get_dest_struct_definition",
+      "symbol": "?get_dest_struct_definition@c_tag_struct_fixup_iterator@@QBAPBUs_tag_struct_definition@@XZ",
+      "rva": "0x83700F48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "get_source_struct_definition",
+      "symbol": "?get_source_struct_definition@c_tag_struct_fixup_iterator@@QBAPBUs_tag_struct_definition@@XZ",
+      "rva": "0x83700F58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "get_source_struct",
+      "symbol": "?get_source_struct@c_tag_struct_fixup_iterator@@QAAAAV?$c_basic_buffer@X@@XZ",
+      "rva": "0x83700F68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "get_dest_struct",
+      "symbol": "?get_dest_struct@c_tag_struct_fixup_iterator@@QAAAAV?$c_basic_buffer@X@@XZ",
+      "rva": "0x83700FE0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "can_dispose_source_struct",
+      "symbol": "?can_dispose_source_struct@c_tag_struct_fixup_iterator@@QBA_NXZ",
+      "rva": "0x83701050",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "0?$s_static_array",
+      "symbol": "??0?$s_static_array@V?$c_basic_buffer@X@@$01@@QAA@XZ",
+      "rva": "0x83701070",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "$?A_N",
+      "symbol": "??$?A_N@?$s_static_array@V?$c_basic_buffer@X@@$01@@QAAAAV?$c_basic_buffer@X@@_N@Z",
+      "rva": "0x837010B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@V?$c_basic_buffer@X@@$01@@SAJXZ",
+      "rva": "0x83701138",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "$?AH",
+      "symbol": "??$?AH@?$s_static_array@V?$c_basic_buffer@X@@$01@@QAAAAV?$c_basic_buffer@X@@H@Z",
+      "rva": "0x83701140",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_basic_buffer@X@@$01@@QAAAAV?$c_basic_buffer@X@@J@Z",
+      "rva": "0x837011C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_basic_buffer@X@@$01@@SA_NJ@Z",
+      "rva": "0x83701250",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@H@?$s_static_array@V?$c_basic_buffer@X@@$01@@SA_NH@Z",
+      "rva": "0x83701290",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp"
+    }
+  ]
+}

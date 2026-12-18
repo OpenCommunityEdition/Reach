@@ -19,6 +19,7 @@ from typing import Any
 # PowerPC COFF relocation types
 REL_ADDR32 = 0x02
 REL_REL24 = 0x06
+REL_SECRELLO = 0x0F
 REL_REFHI = 0x10
 REL_REFLO = 0x11
 REL_PAIR = 0x12
@@ -31,6 +32,7 @@ MASK_IMMEDIATE = 0x0000FFFF
 SIGNED_D_FORM = {14, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48, 49, 50, 51, 52, 53, 54, 55, 58, 62}
 # Standard non-call PowerPC leaf primary opcodes
 LEAF_SAFE_PRIMARY = {
+    3,  # twi (compiler division-by-zero checks)
     7, 8, 10, 11, 12, 13, 14, 15,  # mulli, subfic, cmpli, cmpi, addic, addic., addi, addis
     20, 21, 23, 24, 25, 26, 27, 28, 29,  # rlwimi, rlwinm, rlwnm, ori, oris, xori, xoris, andi., andis.
     30,  # rld* (64-bit rotate)
@@ -38,6 +40,8 @@ LEAF_SAFE_PRIMARY = {
     48, 49, 50, 51, 52, 53, 54, 55,  # FP loads/stores
     58, 59, 62, 63,  # ld/lwa, single FP, std, double FP
 }
+
+SAVE_REST_HELPER_RE = re.compile(r"^__(save|rest)gprlr_(1[4-9]|2[0-9]|3[01])$")
 
 SYMBOL_LINE_RE = re.compile(r"^(.+?) = (?:[^:;\s]+:)?0x([0-9a-fA-F]+);(.*)$")
 SYMBOL_SIZE_RE = re.compile(r"\bsize:0x([0-9a-fA-F]+)")
@@ -143,6 +147,8 @@ class COFFFunction:
     relocations: dict[int, tuple[int, str, int | None]]  # rel_offset -> (type, sym_name, pair_disp)
     sections: list[COFFSection]
     sym_by_name: dict[str, list[tuple[int, int, int]]]
+    reloc_sym_defs: dict[int, tuple[int, int, int]] | None = None
+    symbols: dict[int, tuple[str, int, int, int]] | None = None
 
 
 def read_coff(data: bytes) -> tuple[list[COFFSection], dict[int, tuple[str, int, int, int]], dict[int, int]]:
@@ -233,7 +239,7 @@ def bounded_leaf_extent(
         elif op == 31:
             # Extended ALU / shifts / mftb (371) / mfspr (339) / mtspr (467) / mfcr (19) / mtcrf / cmp / loads/stores
             xop = (word >> 1) & 0x3FF
-            if xop in (444, 28, 316, 26, 24, 536, 792, 824, 922, 954, 986, 266, 40, 10, 8, 136, 138, 200, 202, 235, 75, 491, 459, 0, 32, 371, 339, 467, 19, 144, 23, 87, 151, 215, 279, 343, 407, 535, 599, 663, 727, 21, 149):
+            if xop in (444, 28, 60, 124, 316, 412, 476, 26, 24, 536, 792, 824, 922, 954, 986, 266, 40, 10, 8, 136, 138, 200, 202, 235, 75, 491, 459, 457, 0, 32, 371, 339, 467, 19, 144, 23, 87, 151, 215, 279, 343, 407, 535, 599, 663, 727, 21, 149):
                 pass
             else:
                 return None
@@ -247,7 +253,7 @@ def bounded_leaf_extent(
         elif op not in LEAF_SAFE_PRIMARY:
             return None
 
-        if kinds and (op not in SIGNED_D_FORM and op != 15 or bool(kinds - {REL_REFHI, REL_REFLO, REL_PAIR})):
+        if kinds and (op not in SIGNED_D_FORM and op != 15 or bool(kinds - {REL_REFHI, REL_REFLO, REL_PAIR, REL_SECRELLO})):
             return None
         pending.append(off + 4)
 
@@ -295,7 +301,11 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
 
     if not extent:
         stop = min(
-            (val for _, (_, val, s, _) in symbols.items() if s == sec_idx and val > start),
+            (
+                val
+                for _, (nm, val, s, k) in symbols.items()
+                if s == sec_idx and val > start and (k == 0x20 or not nm.startswith("$"))
+            ),
             default=len(sec.data),
         )
         rel_kinds: dict[int, set[int]] = defaultdict(set)
@@ -312,6 +322,7 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
         raise ValueError(f"Function '{symbol}' extent {start:#x}..{end:#x} exceeds section {sec.name}")
 
     relocs: dict[int, tuple[int, str, int | None]] = {}
+    reloc_sym_defs: dict[int, tuple[int, int, int]] = {}
     for i, (roff, rsym, rkind) in enumerate(sec.relocations):
         if rkind == REL_PAIR or not (start <= roff < end):
             continue
@@ -324,7 +335,9 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
             if rkind in (REL_REFHI, REL_REFLO) and nxt and nxt[2] == REL_PAIR
             else None
         )
-        relocs[rel_off] = (rkind, symbols[rsym][0], pair_disp)
+        snm, sval, ssec, skind = symbols[rsym]
+        relocs[rel_off] = (rkind, snm, pair_disp)
+        reloc_sym_defs[rel_off] = (sval, ssec, skind)
 
     sym_by_name: dict[str, list[tuple[int, int, int]]] = defaultdict(list)
     for _, (nm, val, s, k) in symbols.items():
@@ -340,6 +353,8 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
         relocations=relocs,
         sections=sections,
         sym_by_name=sym_by_name,
+        reloc_sym_defs=reloc_sym_defs,
+        symbols=symbols,
     )
 
 
@@ -415,28 +430,152 @@ def resolve_reference_extent(
     return leaf_sz, "PE bounded leaf CFG"
 
 
-def _verify_local_coff_payload(
+def _resolve_intra_function_va(
+    cand: COFFFunction,
+    target_va: int,
+    sym_def: tuple[int, int, int] | None,
+    target_name: str,
+) -> int | None:
+    """Resolve an intra-function code label ($LN*) to its PE VA using target_va."""
+    if sym_def is not None:
+        lv, ls, _ = sym_def
+        if ls == cand.section_index and cand.section_offset <= lv < cand.section_offset + len(cand.data):
+            return (target_va + (lv - cand.section_offset)) & MASK_ADDRESS
+    for lv, ls, _ in cand.sym_by_name.get(target_name, []):
+        if ls == cand.section_index and cand.section_offset <= lv < cand.section_offset + len(cand.data):
+            return (target_va + (lv - cand.section_offset)) & MASK_ADDRESS
+    return None
+
+
+def _verify_ppc_gpr_save_restore_helper(pe: PPCPEImage, target_name: str, pe_target: int) -> tuple[bool, str]:
+    """Strictly verify __savegprlr_N / __restgprlr_N machine code at pe_target."""
+    m = SAVE_REST_HELPER_RE.match(target_name)
+    if not m:
+        return False, "not a save/rest gprlr helper"
+    mode, reg_s = m.group(1), int(m.group(2))
+    expected: list[int] = []
+    if mode == "save":
+        for r in range(reg_s, 32):
+            disp = (-8 * (33 - r)) & 0xFFFF
+            expected.append((62 << 26) | (r << 21) | (1 << 16) | disp)
+        expected.extend([0x9181FFF8, 0x4E800020])
+    else:
+        for r in range(reg_s, 32):
+            disp = (-8 * (33 - r)) & 0xFFFF
+            expected.append((58 << 26) | (r << 21) | (1 << 16) | disp)
+        expected.extend([0x8181FFF8, 0x7D8803A6, 0x4E800020])
+    try:
+        pe_bytes, zfill = pe.read_span(".text", pe_target, pe_target + len(expected) * 4)
+    except ValueError as exc:
+        return False, str(exc)
+    if zfill:
+        return False, "CRT helper span contains zero-fill"
+    actual = list(struct.unpack(f">{len(expected)}I", pe_bytes))
+    if actual == expected:
+        return True, f"CRT {target_name} exact {len(expected)}-word match @ {pe_target:#x}"
+    return False, f"CRT {target_name} codegen mismatch @ {pe_target:#x}"
+
+
+def _verify_intra_text_table_payload(
     pe: PPCPEImage,
     cand: COFFFunction,
     target_name: str,
     cand_addend: int,
     pe_eff: int,
-    unit_data_spans: list[tuple[int, int]],
+    target_va: int,
+    sym_def: tuple[int, int, int] | None,
 ) -> tuple[bool, str]:
-    """Verify a local COFF data/string/float symbol against PE section bytes."""
-    local_defs = [(v, s) for (v, s, _) in cand.sym_by_name.get(target_name, []) if s > 0]
-    if not local_defs:
-        return False, f"no local COFF definition for '{target_name}'"
-    lv, ls = local_defs[0]
+    """Verify an intra-function .text switch jump table referenced by REFHI/REFLO."""
+    intra_va = _resolve_intra_function_va(cand, target_va, sym_def, target_name)
+    if intra_va is None:
+        return False, f"no intra-function .text definition for '{target_name}'"
+    expected_pe_va = (intra_va + signed(cand_addend, 32)) & MASK_ADDRESS
+    if pe_eff != expected_pe_va:
+        return False, f"intra-text base mismatch cand={expected_pe_va:#x} vs pe={pe_eff:#x}"
+
+    tbl_rel_off = (intra_va - target_va) + signed(cand_addend, 32)
+    if tbl_rel_off < 0 or tbl_rel_off >= len(cand.data) or tbl_rel_off % 4 != 0:
+        return False, f"intra-text table offset {tbl_rel_off:#x} out of bounds"
+
+    # Collect contiguous ADDR32 entries belonging to this switch jump table
+    entry_offs: list[int] = []
+    probe = tbl_rel_off
+    while probe + 4 <= len(cand.data):
+        rel = cand.relocations.get(probe)
+        if not rel or rel[0] != REL_ADDR32:
+            break
+        entry_offs.append(probe)
+        probe += 4
+
+    if not entry_offs:
+        return False, f"no ADDR32 jump-table entries at +{tbl_rel_off:#x} for '{target_name}'"
+
+    tbl_len = len(entry_offs) * 4
+    pe_sec = pe.find_section_for_va(pe_eff)
+    if pe_sec != ".text":
+        return False, f"intra-text jump table pe_eff={pe_eff:#x} outside .text"
+    pe_tbl_bytes, zfill = pe.read_span(".text", pe_eff, pe_eff + tbl_len)
+    if zfill:
+        return False, f"PE jump table contains zero-fill @ {pe_eff:#x}"
+
+    for idx, e_off in enumerate(entry_offs):
+        _, case_name, _ = cand.relocations[e_off]
+        case_def = cand.reloc_sym_defs.get(e_off) if cand.reloc_sym_defs else None
+        case_va = _resolve_intra_function_va(cand, target_va, case_def, case_name)
+        if case_va is None:
+            return False, f"jump-table entry +{e_off:#x} '{case_name}' not intra-function"
+        cand_word = struct.unpack_from(">I", cand.data, e_off)[0]
+        pe_word = struct.unpack_from(">I", pe_tbl_bytes, idx * 4)[0]
+        if ((case_va + signed(cand_word, 32)) & MASK_ADDRESS) != pe_word:
+            return False, (
+                f"jump-table entry +{e_off:#x} '{case_name}' mismatch "
+                f"(cand_va={case_va:#x} != pe={pe_word:#x})"
+            )
+    return True, f"intra-.text jump table verified ({len(entry_offs)} entries @ {pe_eff:#x})"
+
+
+def _verify_local_coff_payload(
+    pe: PPCPEImage,
+    cand: COFFFunction,
+    anchors: dict[str, dict[int, int]],
+    target_name: str,
+    cand_addend: int,
+    pe_eff: int,
+    unit_data_spans: list[tuple[int, int]],
+    has_unit_data_split: bool,
+    cand_sym_def: tuple[int, int, int] | None = None,
+    seen: frozenset[tuple[str, int, int]] = frozenset(),
+) -> tuple[bool, str]:
+    """Verify a local COFF data/string/float/bss symbol (with nested relocs) against PE bytes."""
+    state_key = (target_name, cand_addend, pe_eff)
+    if state_key in seen:
+        return True, f"recursive local ref {target_name} ({pe_eff:#x})"
+
+    if cand_sym_def is not None and cand_sym_def[1] > 0:
+        lv, ls = cand_sym_def[0], cand_sym_def[1]
+    else:
+        local_defs = [(v, s) for (v, s, _) in cand.sym_by_name.get(target_name, []) if s > 0]
+        if not local_defs:
+            return False, f"no local COFF definition for '{target_name}'"
+        lv, ls = local_defs[0]
+
     lsec = cand.sections[ls - 1]
     pe_sec = pe.find_section_for_va(pe_eff)
     if pe_sec is None:
         return False, f"pe_eff={pe_eff:#x} outside all PE sections"
 
-    # Uninitialized BSS / zero-data local static: check owning TU's .data range
+    # Uninitialized BSS / zero-data local static
     if not lsec.data:
+        tmap = anchors.get(target_name, {})
+        if tmap:
+            if any(((tv + signed(cand_addend, 32)) & MASK_ADDRESS) == pe_eff for tv in tmap):
+                return True, f"local bss anchor verified ({pe_eff:#x})"
+            return False, f"local bss '{target_name}' pe_eff={pe_eff:#x} outside anchor"
         if any(lo <= pe_eff < hi for lo, hi in unit_data_spans):
             return True, f"local bss in TU .data ({pe_eff:#x})"
+        pe_base, _, pe_raw_size, _ = pe.sections[pe_sec]
+        if not has_unit_data_split and pe_sec in (".data", ".bss") and pe_eff >= pe_base + pe_raw_size:
+            return True, f"local bss in PE uninitialized {pe_sec} ({pe_eff:#x})"
         return False, f"local bss '{target_name}' pe_eff={pe_eff:#x} outside TU .data spans"
 
     src_off = lv + signed(cand_addend, 32)
@@ -444,9 +583,9 @@ def _verify_local_coff_payload(
         return False, f"local offset {src_off} out of bounds for '{target_name}'"
 
     # Determine exact payload slice to verify:
-    # - String literal (??_C@ or .rdata ASCII/UTF-16): up to NUL terminator
     # - Float/double constant (__real@): 4 or 8 bytes
-    # - Otherwise: up to next local symbol in same section (capped at 64B)
+    # - String literal (??_C@): up to NUL terminator
+    # - Otherwise: up to next COFF symbol in same section (capped at 64B)
     rem = lsec.data[src_off:]
     if target_name.startswith("__real@"):
         check_len = 8 if len(target_name) > len("__real@") + 8 else 4
@@ -455,7 +594,11 @@ def _verify_local_coff_payload(
         nul = rem.find(b"\0")
         check_len = (nul + 1) if nul >= 0 else min(len(rem), 64)
     else:
-        check_len = min(len(rem), 64)
+        next_sym_off = min(
+            (v for v_list in cand.sym_by_name.values() for v, s, _ in v_list if s == ls and v > src_off),
+            default=len(lsec.data),
+        )
+        check_len = min(next_sym_off - src_off, len(rem), 64)
 
     if check_len <= 0:
         return False, f"empty local payload for '{target_name}'"
@@ -463,9 +606,77 @@ def _verify_local_coff_payload(
     if pe_eff + check_len > pe_base + pe_vsize:
         return False, f"pe payload overrun at {pe_eff:#x}"
     pe_payload, _ = pe.read_span(pe_sec, pe_eff, pe_eff + check_len)
-    if pe_payload == rem[:check_len]:
-        return True, f"local {lsec.name} payload verified ({check_len}B @ {pe_eff:#x})"
-    return False, f"local {lsec.name} payload MISMATCH @ {pe_eff:#x} (cand={rem[:min(check_len,16)].hex()} pe={pe_payload[:min(check_len,16)].hex()})"
+
+    # Collect relocations inside this COFF slice
+    slice_relocs = [
+        (roff, rsym_idx, rkind)
+        for roff, rsym_idx, rkind in lsec.relocations
+        if src_off <= roff < src_off + check_len
+    ]
+    if not slice_relocs:
+        if pe_payload == rem[:check_len]:
+            return True, f"local {lsec.name} payload verified ({check_len}B @ {pe_eff:#x})"
+        return False, f"local {lsec.name} payload MISMATCH @ {pe_eff:#x} (cand={rem[:min(check_len,16)].hex()} pe={pe_payload[:min(check_len,16)].hex()})"
+
+    # Verify relocated words and byte-exact non-relocated bytes inside .data/.rdata object
+    next_seen = seen | {state_key}
+    rel_covered = [False] * check_len
+    rel_verified_cnt = 0
+    for roff, rsym_idx, rkind in slice_relocs:
+        rel_local_off = roff - src_off
+        if rkind != REL_ADDR32 or rel_local_off % 4 != 0 or rel_local_off + 4 > check_len:
+            return False, (
+                f"unsupported/misaligned reloc type {rkind:#x} at +{rel_local_off:#x} "
+                f"in local {lsec.name} '{target_name}'"
+            )
+        if not cand.symbols or rsym_idx not in cand.symbols:
+            return False, f"missing symbol index {rsym_idx} for local {lsec.name} reloc"
+        r_name, r_val, r_sec, _ = cand.symbols[rsym_idx]
+        cand_ptr_addend = struct.unpack_from(">I", lsec.data, roff)[0]
+        pe_ptr_val = struct.unpack_from(">I", pe_payload, rel_local_off)[0]
+        rtmap = anchors.get(r_name, {})
+        anchor_ok = any(((tv + signed(cand_ptr_addend, 32)) & MASK_ADDRESS) == pe_ptr_val for tv in rtmap)
+
+        if r_sec > 0:
+            if rtmap and not anchor_ok:
+                return False, (
+                    f"local {lsec.name} reloc +{rel_local_off:#x} '{r_name}' "
+                    f"MISMATCH (pe={pe_ptr_val:#x})"
+                )
+            ok_nested, msg_nested = _verify_local_coff_payload(
+                pe,
+                cand,
+                anchors,
+                r_name,
+                cand_ptr_addend,
+                pe_ptr_val,
+                unit_data_spans,
+                has_unit_data_split,
+                cand_sym_def=(r_val, r_sec, 0),
+                seen=next_seen,
+            )
+            if not ok_nested:
+                return False, (
+                    f"local {lsec.name} nested reloc +{rel_local_off:#x} '{r_name}' "
+                    f"MISMATCH ({msg_nested})"
+                )
+        elif not anchor_ok:
+            return False, (
+                f"local {lsec.name} reloc +{rel_local_off:#x} '{r_name}' "
+                f"MISMATCH (pe={pe_ptr_val:#x})"
+            )
+
+        for k in range(4):
+            rel_covered[rel_local_off + k] = True
+        rel_verified_cnt += 1
+
+    for i in range(check_len):
+        if not rel_covered[i] and rem[i] != pe_payload[i]:
+            return False, (
+                f"local {lsec.name} byte MISMATCH at +{i:#x} @ {pe_eff:#x} "
+                f"(cand={rem[:min(check_len,16)].hex()} pe={pe_payload[:min(check_len,16)].hex()})"
+            )
+    return True, f"local {lsec.name} payload+relocs verified ({check_len}B, {rel_verified_cnt} ptrs @ {pe_eff:#x})"
 
 
 def verify_function(
@@ -482,7 +693,8 @@ def verify_function(
     """Strict relocation-aware verification of one compiled COFF function vs. PE."""
     unit_spans = splits.get(unit_key, [])
     text_spans = [(lo, hi) for sec, lo, hi in unit_spans if sec == ".text"]
-    data_spans = [(lo, hi) for sec, lo, hi in unit_spans if sec in (".data", ".rdata")]
+    data_spans = [(lo, hi) for sec, lo, hi in unit_spans if sec in (".data", ".rdata", ".bss")]
+    has_unit_data_split = any(sec in (".data", ".bss") for sec, _, _ in unit_spans)
 
     # Gate 1: Strict TU ownership (reject unowned header COMDATs!)
     if not any(lo <= target_va < hi for lo, hi in text_spans):
@@ -553,6 +765,7 @@ def verify_function(
             handled.add(off)
             continue
         kind, target_name, pair = cand.relocations[off]
+        sym_def = cand.reloc_sym_defs.get(off) if cand.reloc_sym_defs else None
         cw = cand_words[wi]
         pw = pe_words[wi]
         tmap = anchors.get(target_name, {})
@@ -566,13 +779,19 @@ def verify_function(
             addend = (cand_disp + cand.section_offset + off) & MASK_ADDRESS
             pe_disp = signed(pw & MASK_DISPLACEMENT, 26)
             pe_target = (target_va + off + pe_disp) & MASK_ADDRESS
-            if any(((tv + addend) & MASK_ADDRESS) == pe_target for tv in tmap):
+            anchor_ok = any(((tv + addend) & MASK_ADDRESS) == pe_target for tv in tmap)
+            helper_ok = False
+            helper_msg = ""
+            if not anchor_ok and addend == 0 and SAVE_REST_HELPER_RE.match(target_name):
+                helper_ok, helper_msg = _verify_ppc_gpr_save_restore_helper(pe, target_name, pe_target)
+            if anchor_ok or helper_ok:
                 resolved_cand[wi] = pw
                 masks[wi] = MASK_DISPLACEMENT
                 reloc_verified += 1
             else:
+                detail = f" ({helper_msg})" if helper_msg else ""
                 reloc_issues.append(
-                    f"+{off:#x}: REL24 target '{target_name}' mismatch (PE target={pe_target:#x})"
+                    f"+{off:#x}: REL24 target '{target_name}' mismatch (PE target={pe_target:#x}){detail}"
                 )
             handled.add(off)
 
@@ -604,11 +823,29 @@ def verify_function(
             )
             pe_eff = (((pw & MASK_IMMEDIATE) << 16) + signed(lpw & MASK_IMMEDIATE, 16)) & MASK_ADDRESS
 
-            has_local_def = any(s > 0 for (_, s, _) in cand.sym_by_name.get(target_name, []))
+            has_local_def = (
+                (sym_def is not None and sym_def[1] > 0)
+                or any(s > 0 for (_, s, _) in cand.sym_by_name.get(target_name, []))
+            )
             anchor_ok = any(((tv + cand_addend) & MASK_ADDRESS) == pe_eff for tv in tmap)
-            if has_local_def:
+            intra_va = _resolve_intra_function_va(cand, target_va, sym_def, target_name)
+
+            if intra_va is not None:
+                ok_tbl, tbl_msg = _verify_intra_text_table_payload(
+                    pe, cand, target_name, cand_addend, pe_eff, target_va, sym_def
+                )
+                if ok_tbl:
+                    resolved_cand[wi] = pw
+                    resolved_cand[lwi] = lpw
+                    masks[wi] = MASK_IMMEDIATE
+                    masks[lwi] = MASK_IMMEDIATE
+                    reloc_verified += 2
+                else:
+                    reloc_issues.append(f"+{off:#x}: REFHI/REFLO '{target_name}' failed ({tbl_msg})")
+            elif has_local_def:
                 ok_loc, loc_msg = _verify_local_coff_payload(
-                    pe, cand, target_name, cand_addend, pe_eff, data_spans
+                    pe, cand, anchors, target_name, cand_addend, pe_eff,
+                    data_spans, has_unit_data_split, cand_sym_def=sym_def,
                 )
                 if ok_loc and (not tmap or anchor_ok):
                     resolved_cand[wi] = pw
@@ -632,12 +869,49 @@ def verify_function(
             handled.add(low_off)
 
         elif kind == REL_ADDR32:
-            if any(((tv + cw) & MASK_ADDRESS) == pw for tv in tmap):
+            intra_va = _resolve_intra_function_va(cand, target_va, sym_def, target_name)
+            if intra_va is not None:
+                if ((intra_va + signed(cw, 32)) & MASK_ADDRESS) == pw:
+                    resolved_cand[wi] = pw
+                    masks[wi] = MASK_ADDRESS
+                    reloc_verified += 1
+                else:
+                    reloc_issues.append(
+                        f"+{off:#x}: ADDR32 intra-func '{target_name}' mismatch (cand_va={intra_va:#x} != PE={pw:#x})"
+                    )
+            elif any(((tv + signed(cw, 32)) & MASK_ADDRESS) == pw for tv in tmap):
                 resolved_cand[wi] = pw
                 masks[wi] = MASK_ADDRESS
                 reloc_verified += 1
             else:
                 reloc_issues.append(f"+{off:#x}: ADDR32 '{target_name}' mismatch (PE={pw:#x})")
+            handled.add(off)
+
+        elif kind == REL_SECRELLO:
+            if ".tls" not in pe.sections:
+                reloc_issues.append(f"+{off:#x}: SECRELLO '{target_name}' failed (PE has no .tls section)")
+                handled.add(off)
+                continue
+            if (cw & ~MASK_IMMEDIATE) != (pw & ~MASK_IMMEDIATE):
+                reloc_issues.append(f"+{off:#x}: SECRELLO '{target_name}' opcode/register mismatch {cw:#010x} vs {pw:#010x}")
+                handled.add(off)
+                continue
+            tls_base, tls_vsize, _, _ = pe.sections[".tls"]
+            cand_tls_addend = signed(cw & MASK_IMMEDIATE, 16)
+            pe_tls_off = signed(pw & MASK_IMMEDIATE, 16)
+            tls_ok = any(
+                tls_base <= (tv + cand_tls_addend) < tls_base + tls_vsize
+                and ((tv - tls_base + cand_tls_addend) & MASK_ADDRESS) == pe_tls_off
+                for tv in tmap
+            )
+            if tls_ok:
+                resolved_cand[wi] = pw
+                masks[wi] = MASK_IMMEDIATE
+                reloc_verified += 1
+            else:
+                reloc_issues.append(
+                    f"+{off:#x}: SECRELLO '{target_name}' mismatch (pe_tls_off={pe_tls_off:#x})"
+                )
             handled.add(off)
 
         else:

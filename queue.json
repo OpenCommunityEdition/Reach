@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T19:02:00Z",
-  "sprint": "clusters_8_to_15",
+  "updated_at": "2026-12-18T19:09:00Z",
+  "sprint": "clusters_8_to_16",
   "blockers": [
     {
       "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp",
@@ -106,6 +106,6 @@
     { "cluster": "event_log_cache", "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp", "functions": 28, "text_bytes": 3880, "status": "ACCEPTED", "commit": "8ced708" },
     { "cluster": "constant_pool", "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp", "functions": 20, "text_bytes": 3764, "status": "ACCEPTED", "commit": "dd3d6c6" },
     { "cluster": "tag_struct_fixup", "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp", "functions": 18, "text_bytes": 3076, "status": "ACCEPTED", "commit": "1a51916" },
-    { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "IN_PROGRESS" }
+    { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "ACCEPTED", "commit": "131dc47" }
   ]
 }

@@ -495,5 +495,38 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster10-visibility-test-01",
+    "timestamp_utc": "2026-12-18T17:47:48.329737+00:00",
+    "worker": "agy",
+    "cluster": "visibility_test",
+    "allowed_files": [
+      "src/source/omaha/visibility/visibility_test.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 2 non-BYTE_MATCH function(s): visibility_volume_test_box (UNMATCHED 4.06%: size 1044B != 1084B | +0x1d4: REL24 opcode mismatch 0x4bfffc0d vs 0x90e100c0 | first diff @0x2c: cand=0x4198007C vs pe=0x4098000C); visibility_volume_test_sphere_old (UNMATCHED 9.15%: size 616B != 656B | +0xec: REL24 opcode mismatch 0x4bfff7e5 vs 0xc0e10094; +0x118: REL24 opcode mismatch 0x4bfff7b9 vs 0xd0210054 | first diff @0x34: cand=0x419800A4 vs pe=0x4098000C)",
+    "touched_files": [
+      "src/source/omaha/visibility/visibility_test.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 138630,
+    "usage": {
+      "input_tokens": 48368,
+      "output_tokens": 20789,
+      "thinking_tokens": 17488,
+      "cache_read_tokens": 95911,
+      "total_tokens": 69157
+    },
+    "conversation_id": "8a554962-2006-47e7-9f3a-92f8db1607a1",
+    "baseline_verified_text_bytes": 20504,
+    "after_verified_text_bytes": 20504,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

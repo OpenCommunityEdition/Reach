@@ -1,0 +1,63 @@
+{
+  "cluster": "byte_swapping",
+  "description": "Cluster #7: Core engine endianness detection and byte-swapping framework (7 functions, 3,828B exact .text)",
+  "tus": [
+    "src/source/omaha/memory/byte_swapping.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/foundation/baselib/errors/output/output_globals.h",
+    "src/source/omaha/memory/byte_swapping.h"
+  ],
+  "functions": [
+    {
+      "name": "byte_swap_get_runtime_byte_order",
+      "symbol": "?byte_swap_get_runtime_byte_order@@YA?AW4e_byte_order@@XZ",
+      "rva": "0x82DAE1A8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/memory/byte_swapping.cpp"
+    },
+    {
+      "name": "byte_swap_data_explicit",
+      "symbol": "?byte_swap_data_explicit@@YAXPBDJPBJJPAX@Z",
+      "rva": "0x82DAE310",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/memory/byte_swapping.cpp"
+    },
+    {
+      "name": "byte_swap_codes_size",
+      "symbol": "?byte_swap_codes_size@@YAJPBDPBJ@Z",
+      "rva": "0x82DAE488",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/byte_swapping.cpp"
+    },
+    {
+      "name": "byte_swap_data",
+      "symbol": "?byte_swap_data@@YAXPAUbyte_swap_definition@@PAXJ@Z",
+      "rva": "0x82DAE500",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/memory/byte_swapping.cpp"
+    },
+    {
+      "name": "byte_swap_memory",
+      "symbol": "?byte_swap_memory@@YAXPAXJJ@Z",
+      "rva": "0x82DAE698",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/memory/byte_swapping.cpp"
+    },
+    {
+      "name": "byte_swap_definition_verify",
+      "symbol": "?byte_swap_definition_verify@@YAPAUbyte_swap_definition@@PAU1@@Z",
+      "rva": "0x82DAE9B8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/byte_swapping.cpp"
+    },
+    {
+      "name": "_byte_swap_data",
+      "symbol": "?_byte_swap_data@@YAXPAUbyte_swap_definition@@PAXPBJPAJ3@Z",
+      "rva": "0x82DAE9F0",
+      "size_bytes": 1716,
+      "tu_file": "src/source/omaha/memory/byte_swapping.cpp"
+    }
+  ]
+}

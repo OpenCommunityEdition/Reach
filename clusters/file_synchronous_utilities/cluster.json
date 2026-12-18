@@ -1,0 +1,171 @@
+{
+  "cluster": "file_synchronous_utilities",
+  "description": "Cluster #16: file_synchronous_utilities plus s_flags/c_flags_zero_init/c_file_path instantiations (22 functions, 4,872B exact .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/cseries/cseries_memory.h",
+    "src/source/foundation/baselib/datatypes/flags.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/files/file_path.h",
+    "src/source/foundation/baselib/files/file_synchronous_io.h",
+    "src/source/foundation/baselib/files/file_synchronous_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "file_is_readable",
+      "symbol": "?file_is_readable@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x83747B38",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "file_create_parent_directories",
+      "symbol": "?file_create_parent_directories@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x83747BA8",
+      "size_bytes": 484,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "file_read_into_memory",
+      "symbol": "?file_read_into_memory@@YA_NPBVc_file_path@@PAVc_allocation_interface@@IPAPAXPAI3@Z",
+      "rva": "0x83747D90",
+      "size_bytes": 800,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "file_read_into_buffer",
+      "symbol": "?file_read_into_buffer@@YA_NPBVc_file_path@@PAXIPAI2@Z",
+      "rva": "0x837480B0",
+      "size_bytes": 500,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "file_trim",
+      "symbol": "?file_trim@@YA_NPBVc_file_path@@I@Z",
+      "rva": "0x837482A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "file_trim_fast",
+      "symbol": "?file_trim_fast@@YA_NPBVc_file_path@@IPAXI@Z",
+      "rva": "0x837482E8",
+      "size_bytes": 640,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "directory_create_and_delete_contents",
+      "symbol": "?directory_create_and_delete_contents@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x83748568",
+      "size_bytes": 164,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "directory_create_recursive",
+      "symbol": "?directory_create_recursive@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x83748610",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "directory_copy_recursive",
+      "symbol": "?directory_copy_recursive@@YA_NPBVc_file_path@@0W4e_file_overwrite_mode@@@Z",
+      "rva": "0x83748638",
+      "size_bytes": 552,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "find_files",
+      "symbol": "?find_files@@YAJV?$s_flags@W4e_find_files_flags@@K$02@@PBVc_file_path@@PBDJPAV2@@Z",
+      "rva": "0x83748860",
+      "size_bytes": 392,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "0?$c_flags_zero_init",
+      "symbol": "??0?$c_flags_zero_init@W4e_file_open_flags@@K$07@@QAA@XZ",
+      "rva": "0x837489E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$s_flags@W4e_file_open_flags@@K$07@@QAAXXZ",
+      "rva": "0x83748A18",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$s_flags@W4e_file_open_flags@@K$07@@QAAXW4e_file_open_flags@@_N@Z",
+      "rva": "0x83748A30",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "$get_name",
+      "symbol": "??$get_name@$0BAA@@c_file_path@@QBAPADKPAV?$s_static_string@$0BAA@@@@Z",
+      "rva": "0x83748B50",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$s_flags@W4e_find_files_flags@@K$02@@QAAXW4e_find_files_flags@@_N@Z",
+      "rva": "0x83748BA8",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "$get_parent_directory",
+      "symbol": "??$get_parent_directory@$0BAA@@c_file_path@@QBAPADPAV?$s_static_string@$0BAA@@@@Z",
+      "rva": "0x83748CC8",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "get_parent_directory",
+      "symbol": "?get_parent_directory@c_file_path@@QBAPADPADJ@Z",
+      "rva": "0x83748D18",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$s_flags@W4e_file_open_flags@@K$07@@SA_NW4e_file_open_flags@@@Z",
+      "rva": "0x83748D58",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$s_flags@W4e_file_open_flags@@K$07@@QBA_NXZ",
+      "rva": "0x83748D98",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$s_flags@W4e_file_open_flags@@K$07@@CAKW4e_file_open_flags@@@Z",
+      "rva": "0x83748DF8",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_file_open_flags@@K$07@@CAKXZ",
+      "rva": "0x83748E18",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type",
+      "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_file_open_flags@@K$07@@CAKW4e_file_open_flags@@@Z",
+      "rva": "0x83748E48",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    }
+  ]
+}

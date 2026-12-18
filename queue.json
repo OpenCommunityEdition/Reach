@@ -53,16 +53,28 @@
       "size_bytes": 6448,
       "instruction_diff": "hash_table_create +0x60 REFHI/REFLO assert string mismatch ('user_data_size>0' vs 'bucket_count>0'), first diff @0x48: cand=0x8141008C vs pe=0x81410094; hash_table_dispose 176B != 172B (+0x18 cand=0x81610074 vs pe=0x80610074); get_free_list_elements +0x18 cand=0x5544103A vs pe=0x5549103A; hash_table_verify 1028B != 1016B (+0x1f0 cand=0x81630038 vs pe=0x81630034)",
       "reason": "21-function TU failed VERIFIER_GATE twice in headless dispatch (worker mis-ordered assert lines and struct layout across 5 headers); moved on per 2-attempt sprint cap."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_field_scan.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "34/36 BYTE_MATCH (3,408B), 35/36 with stack-slot name alignment (4,828B / 5,128B)",
+      "blocked_function": "?tag_field_scan_state_add_field_type@@YAXPAUtag_field_scan_state@@W4e_tag_field@@@Z",
+      "rva": "0x833C3FF0",
+      "size_bytes": 300,
+      "oracle_verdict": "UNMATCHED (37.04%, cand=324B vs ref=300B)",
+      "instruction_diff": "+0x98/+0xb0..+0xbc: retail saves bitwise-OR r4 to 80(r1) before stwx and copies 80(r1)->84(r1) without re-reading (300B), whereas XDK 9328 cl.exe 15.00.8153 emits stwx directly then re-reads lwzx->stw 80(r1) (324B) for ternary |= lvalue",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od compound-assignment-in-ternary lowering difference in BIT_VECTOR_SET_FLAG; logged and moved to 100%-complete sprint TUs."
     }
   ],
   "sprint_clusters": [
     { "cluster": "qsort", "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp", "functions": 8, "text_bytes": 4856, "status": "ACCEPTED", "commit": "a4c654b" },
-    { "cluster": "tag_field_scan", "tu_file": "src/source/omaha/tag_files/tag_field_scan.cpp", "functions": 36, "text_bytes": 5128, "status": "PENDING" },
+    { "cluster": "visibility_test", "tu_file": "src/source/omaha/visibility/visibility_test.cpp", "functions": 5, "text_bytes": 2524, "status": "IN_PROGRESS" },
     { "cluster": "event_log_cache", "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp", "functions": 28, "text_bytes": 3880, "status": "PENDING" },
     { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "PENDING" },
     { "cluster": "animation_interpolation", "tu_file": "src/source/omaha/animations/animation_interpolation.cpp", "functions": 29, "text_bytes": 3380, "status": "PENDING" },
     { "cluster": "critical_section_windows", "tu_file": "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.cpp", "functions": 21, "text_bytes": 3244, "status": "PENDING" },
     { "cluster": "simple_file", "tu_file": "src/source/foundation/baselib/files/simple_file.cpp", "functions": 25, "text_bytes": 4752, "status": "PENDING" },
-    { "cluster": "buffered_persist_streams", "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp", "functions": 20, "text_bytes": 4236, "status": "PENDING" }
+    { "cluster": "ring_buffer", "tu_file": "src/source/omaha/memory/ring_buffer.cpp", "functions": 39, "text_bytes": 7324, "status": "PENDING" },
+    { "cluster": "array", "tu_file": "src/source/omaha/memory/array.cpp", "functions": 16, "text_bytes": 8140, "status": "PENDING" }
   ]
 }

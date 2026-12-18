@@ -726,5 +726,38 @@
     "unique_bodies": 196,
     "commit_sha": "1a51916e81db1a30946ebc76745ecb8dd249c214",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster16-file-sync-utils-01",
+    "timestamp_utc": "2026-12-18T19:05:53.852839+00:00",
+    "worker": "agy",
+    "cluster": "file_synchronous_utilities",
+    "allowed_files": [
+      "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "ANTI_CHEAT_GATE",
+    "reason": "Anti-cheat failed with 5 violation(s): not_implemented_stub @ src/source/core/corelib/cseries/cseries_memory.h:37 -> NOT_IMPLEMENTED;",
+    "touched_files": [
+      "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 411303,
+    "usage": {
+      "input_tokens": 168455,
+      "output_tokens": 64842,
+      "thinking_tokens": 60103,
+      "cache_read_tokens": 340966,
+      "total_tokens": 233297
+    },
+    "conversation_id": "65b2c2ed-103f-4159-be61-2deb48e3a37c",
+    "baseline_verified_text_bytes": 45824,
+    "after_verified_text_bytes": 45824,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

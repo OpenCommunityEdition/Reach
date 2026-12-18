@@ -216,5 +216,44 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster4-collisions-simple-02",
+    "timestamp_utc": "2026-12-18T15:00:53.178866+00:00",
+    "worker": "agy",
+    "cluster": "collisions_simple",
+    "allowed_files": [
+      "src/source/omaha/math/real_math.h",
+      "src/source/omaha/math/matrix_math.h",
+      "src/source/omaha/math/collisions_simple.h",
+      "src/source/omaha/math/collisions_simple.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (32/32 BYTE_MATCH, 32 unique bodies, 6,424 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/math/collisions_simple.cpp",
+      "src/source/omaha/math/collisions_simple.h",
+      "src/source/omaha/math/matrix_math.h",
+      "src/source/omaha/math/real_math.h"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 33978,
+    "usage": {
+      "input_tokens": 41112,
+      "output_tokens": 9349,
+      "thinking_tokens": 5249,
+      "cache_read_tokens": 99781,
+      "total_tokens": 50461
+    },
+    "conversation_id": "fbbc53ec-cd7f-4864-8a78-ec8557163361",
+    "baseline_verified_text_bytes": 3996,
+    "after_verified_text_bytes": 6424,
+    "net_new_verified_text_bytes": 2428,
+    "unique_bodies": 32,
+    "commit_sha": "4bde81f896499e35f16232198d9ec99afc7c960f",
+    "worktree_cleaned": true
   }
 ]

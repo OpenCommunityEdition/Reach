@@ -1,0 +1,101 @@
+{
+  "cluster": "read_write_lock",
+  "description": "Cluster #6: Reader/writer synchronization lock over critical section & semaphore (12 functions, 2,740B exact .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.h",
+    "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.h",
+    "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.h",
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.h",
+    "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.h"
+  ],
+  "functions": [
+    {
+      "name": "c_read_write_lock::initialize_automatic",
+      "symbol": "?initialize_automatic@c_read_write_lock@@QAAXPBD0@Z",
+      "rva": "0x8373F608",
+      "size_bytes": 164,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::initialize_manual",
+      "symbol": "?initialize_manual@c_read_write_lock@@QAAXUs_critical_section@@Us_semaphore@@@Z",
+      "rva": "0x8373F6B0",
+      "size_bytes": 260,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::dispose",
+      "symbol": "?dispose@c_read_write_lock@@QAAXXZ",
+      "rva": "0x8373F7B8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::ready_for_use",
+      "symbol": "?ready_for_use@c_read_write_lock@@QBA_NXZ",
+      "rva": "0x8373F7D0",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::get_synchronization_objects",
+      "symbol": "?get_synchronization_objects@c_read_write_lock@@QBAXPAUs_critical_section@@PAUs_semaphore@@@Z",
+      "rva": "0x8373F830",
+      "size_bytes": 304,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::read_lock",
+      "symbol": "?read_lock@c_read_write_lock@@QAAXXZ",
+      "rva": "0x8373F960",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::read_try_and_lock",
+      "symbol": "?read_try_and_lock@c_read_write_lock@@QAA_NXZ",
+      "rva": "0x8373FA40",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::read_unlock",
+      "symbol": "?read_unlock@c_read_write_lock@@QAAXXZ",
+      "rva": "0x8373FB20",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::write_lock",
+      "symbol": "?write_lock@c_read_write_lock@@QAAXXZ",
+      "rva": "0x8373FBA8",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::write_try_and_lock",
+      "symbol": "?write_try_and_lock@c_read_write_lock@@QAA_NXZ",
+      "rva": "0x8373FCC8",
+      "size_bytes": 404,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::write_unlock",
+      "symbol": "?write_unlock@c_read_write_lock@@QAAXXZ",
+      "rva": "0x8373FE60",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    },
+    {
+      "name": "c_read_write_lock::declare_synchronization_objects",
+      "symbol": "?declare_synchronization_objects@c_read_write_lock@@SAXJJPBD0PAUs_critical_section@@PAUs_semaphore@@@Z",
+      "rva": "0x8373FF18",
+      "size_bytes": 460,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.cpp"
+    }
+  ]
+}

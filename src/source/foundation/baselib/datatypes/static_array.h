@@ -15,8 +15,9 @@
 /* ---------- definitions */
 
 template<typename t_type, long k_element_count>
-struct s_static_array
+class s_static_array
 {
+public:
     static long get_count(void)
     {
         return k_element_count;

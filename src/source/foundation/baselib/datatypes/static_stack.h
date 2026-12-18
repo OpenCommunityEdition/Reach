@@ -36,6 +36,12 @@ public:
         return m_count == k_maximum_count;
     }
 
+    long top(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(25, !empty());
+        return m_count - 1;
+    }
+
     long count(void) const
     {
         return m_count;
@@ -50,6 +56,23 @@ public:
     {
         assert_tag_debug_untracked_jul_11_2011(33, !full());
         return m_count++;
+    }
+
+    t_type const & operator[](long index) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(37, valid(index));
+        return m_elements[index];
+    }
+
+    t_type const * get(long index) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(41, valid(index));
+        return &m_elements[index];
+    }
+
+    t_type const * get_top(void) const
+    {
+        return get(top());
     }
 
     t_type * get(long index)

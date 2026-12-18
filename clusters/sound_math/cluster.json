@@ -1,0 +1,140 @@
+{
+  "cluster": "sound_math",
+  "description": "Cluster #18: sound positional speaker gain and transmission envelope distance attenuation (18 functions, 3,740B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_math.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_math.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/datatypes/static_stack.h"
+  ],
+  "functions": [
+    {
+      "name": "calculate_individual_positional_speaker_gain",
+      "symbol": "?calculate_individual_positional_speaker_gain@@YAMPBTvector3d@@W4e_sound_speaker@@_N@Z",
+      "rva": "0x8332f150",
+      "size_bytes": 688,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "calculate_individual_positional_speaker_gain_vap",
+      "symbol": "?calculate_individual_positional_speaker_gain_vap@@YAMPBTvector3d@@W4e_sound_speaker@@@Z",
+      "rva": "0x8332f400",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "calculate_positional_speaker_gain",
+      "symbol": "?calculate_positional_speaker_gain@@YAXPBTvector3d@@PAV?$s_static_array@M$03@@_N@Z",
+      "rva": "0x8332f4d0",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "calculate_positional_plus_center_speaker_gain",
+      "symbol": "?calculate_positional_plus_center_speaker_gain@@YAXPBTvector3d@@PAV?$s_static_array@M$04@@_N@Z",
+      "rva": "0x8332f640",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "calculate_distance_attenuation",
+      "symbol": "?calculate_distance_attenuation@@YAMABUs_sound_transmission_envelope@@M@Z",
+      "rva": "0x8332f718",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "calculate_positional_speaker_gain_internal",
+      "symbol": "?calculate_positional_speaker_gain_internal@@YAXPBTvector3d@@PAV?$s_static_array@M$04@@_NJ@Z",
+      "rva": "0x8332f8b0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "empty",
+      "symbol": "?empty@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBA_NXZ",
+      "rva": "0x8332fa18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "A?$c_static_stack",
+      "symbol": "??A?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAABUenvelope_point@s_sound_transmission_envelope@@J@Z",
+      "rva": "0x8332faa0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "get_top",
+      "symbol": "?get_top@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAPBUenvelope_point@s_sound_transmission_envelope@@XZ",
+      "rva": "0x8332fb30",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "top",
+      "symbol": "?top@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAJXZ",
+      "rva": "0x8332fb68",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAPBUenvelope_point@s_sound_transmission_envelope@@J@Z",
+      "rva": "0x8332fbe8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "$?AH",
+      "symbol": "??$?AH@?$s_static_array@M$03@@QAAAAMH@Z",
+      "rva": "0x8332fc78",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "$?AH",
+      "symbol": "??$?AH@?$s_static_array@M$04@@QAAAAMH@Z",
+      "rva": "0x8332fd00",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@M$04@@QAAAAMJ@Z",
+      "rva": "0x8332fd88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@H@?$s_static_array@M$03@@SA_NH@Z",
+      "rva": "0x8332fe10",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@H@?$s_static_array@M$04@@SA_NH@Z",
+      "rva": "0x8332fe50",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@M$04@@SA_NJ@Z",
+      "rva": "0x8332fe90",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    },
+    {
+      "name": "__Ek_speaker_positions",
+      "symbol": "??__Ek_speaker_positions@@YAXXZ",
+      "rva": "0x84fb62c0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/sound/sound_math.cpp"
+    }
+  ]
+}

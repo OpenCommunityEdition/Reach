@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\files\file_path.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+bool file_delete(c_file_path const * path);
 
 /* ---------- globals */
 

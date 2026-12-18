@@ -73,8 +73,8 @@
     { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "PENDING" },
     { "cluster": "animation_interpolation", "tu_file": "src/source/omaha/animations/animation_interpolation.cpp", "functions": 29, "text_bytes": 3380, "status": "PENDING" },
     { "cluster": "critical_section_windows", "tu_file": "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.cpp", "functions": 21, "text_bytes": 3244, "status": "PENDING" },
-    { "cluster": "simple_file", "tu_file": "src/source/foundation/baselib/files/simple_file.cpp", "functions": 25, "text_bytes": 4752, "status": "PENDING" },
-    { "cluster": "ring_buffer", "tu_file": "src/source/omaha/memory/ring_buffer.cpp", "functions": 39, "text_bytes": 7324, "status": "IN_PROGRESS" },
+    { "cluster": "simple_file", "tu_file": "src/source/foundation/baselib/files/simple_file.cpp", "functions": 25, "text_bytes": 4752, "status": "IN_PROGRESS" },
+    { "cluster": "ring_buffer", "tu_file": "src/source/omaha/memory/ring_buffer.cpp", "functions": 39, "text_bytes": 7324, "status": "ACCEPTED", "commit": "d9dfdf5" },
     { "cluster": "array", "tu_file": "src/source/omaha/memory/array.cpp", "functions": 16, "text_bytes": 8140, "status": "PENDING" }
   ]
 }

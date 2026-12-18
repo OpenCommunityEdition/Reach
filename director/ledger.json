@@ -454,5 +454,46 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster9-hash-table-02",
+    "timestamp_utc": "2026-12-18T17:22:09.408593+00:00",
+    "worker": "agy",
+    "cluster": "hash_table",
+    "allowed_files": [
+      "src/source/omaha/cseries/cseries_strings.h",
+      "src/source/foundation/baselib/memory/allocation_interface.h",
+      "src/source/foundation/baselib/datatypes/hash.h",
+      "src/source/foundation/baselib/datatypes/hash_table.h",
+      "src/source/foundation/baselib/datatypes/hash_table.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 11 non-BYTE_MATCH function(s): hash_table_create (UNMATCHED 89.22%: +0x60: REFHI/REFLO '??_C@_0BB@DKAGJPGA@user_data_size?$DO0?$AA@' failed (local .rdata payload MISMATCH @ 0x822ee7f0 (cand=757365725f646174615f73697a653e30 pe=6275636b65745f636f756e743e300000)); +0xac: REFHI/REFLO '??_C@_0P@HOPCDNED@bucket_count?$DO0?$AA@' failed (local .rdata payload MISMATCH @ 0x822ee7dc (cand=6275636b65745f636f756e743e3000 pe=6d6178696d756d5f656c656d656e74)) | first diff @0x48: cand=0x8141008C vs pe=0x81410094); hash_table_dispose (UNMATCHED 13.64%: size 176B != 172B | +0x38/+0x3c: REFHI/REFLO opcode or register mismatch; +0x40/+0x44: REFHI/REFLO opcode or register mismatch | first diff @0x18: cand=0x81610074 vs pe=0x80610074); get_free_list_elements (UNMATCHED 78.57%: first diff @0x18: cand=0x5544103A vs pe=0x5549103A); hash_table_verify (UNMATCHED 48.64%: size 1028B != 1016B | +0x204/+0x208: REFHI/REFLO opcode or register mismatch; +0x20c/+0x210: REFHI/REFLO opcode or register mismatch | first diff @0x1f0: cand=0x81630038 vs pe=0x81630034)",
+    "touched_files": [
+      "src/source/foundation/baselib/datatypes/hash.h",
+      "src/source/foundation/baselib/datatypes/hash_table.cpp",
+      "src/source/foundation/baselib/datatypes/hash_table.h",
+      "src/source/foundation/baselib/memory/allocation_interface.h",
+      "src/source/omaha/cseries/cseries_strings.h"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 589429,
+    "usage": {
+      "input_tokens": 91875,
+      "output_tokens": 98031,
+      "thinking_tokens": 89473,
+      "cache_read_tokens": 639094,
+      "total_tokens": 189906
+    },
+    "conversation_id": "b6f0f375-3c7a-4524-bc4f-4e2d53461436",
+    "baseline_verified_text_bytes": 20504,
+    "after_verified_text_bytes": 20504,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

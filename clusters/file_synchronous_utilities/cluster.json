@@ -5,7 +5,6 @@
     "src/source/foundation/baselib/files/file_synchronous_utilities.cpp"
   ],
   "headers": [
-    "src/source/core/corelib/cseries/cseries_memory.h",
     "src/source/foundation/baselib/datatypes/flags.h",
     "src/source/foundation/baselib/datatypes/static_string.h",
     "src/source/foundation/baselib/files/file_path.h",

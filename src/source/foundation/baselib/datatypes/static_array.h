@@ -22,10 +22,19 @@ struct s_static_array
         return k_element_count;
     }
 
+    typedef long int32;
+
     template<typename t_index>
     t_type & operator[](t_index index)
     {
         assert_tag_debug_untracked_jul_11_2011(31, valid(index));
+        return m_elements[index];
+    }
+
+    template<>
+    t_type & operator[](bool index)
+    {
+        assert_tag_debug_untracked_jul_11_2011(38, valid(static_cast<int32>(index)));
         return m_elements[index];
     }
 

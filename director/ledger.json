@@ -660,5 +660,38 @@
     "unique_bodies": 160,
     "commit_sha": "8ced70876654d19ab3b03a6a828e2e9a3018e9b1",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster14-constant-pool-01",
+    "timestamp_utc": "2026-12-18T18:32:42.662028+00:00",
+    "worker": "agy",
+    "cluster": "constant_pool",
+    "allowed_files": [
+      "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (187/187 BYTE_MATCH, 180 unique bodies, 42,748 net-new .text bytes).",
+    "touched_files": [
+      "src/source/foundation/baselib/datatypes/constant_pool.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 87848,
+    "usage": {
+      "input_tokens": 40363,
+      "output_tokens": 13140,
+      "thinking_tokens": 9759,
+      "cache_read_tokens": 119017,
+      "total_tokens": 53503
+    },
+    "conversation_id": "2adf778b-fe76-4746-aede-2ed64a3050ec",
+    "baseline_verified_text_bytes": 38984,
+    "after_verified_text_bytes": 42748,
+    "net_new_verified_text_bytes": 3764,
+    "unique_bodies": 180,
+    "commit_sha": "dd3d6c6d294f57cf13f55367adda0e6af95c3756",
+    "worktree_cleaned": true
   }
 ]

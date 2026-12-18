@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T16:45:00Z",
+  "updated_at": "2026-12-18T17:23:00Z",
   "sprint": "clusters_8_to_15",
   "blockers": [
     {
@@ -42,16 +42,27 @@
       "size_bytes": 3892,
       "instruction_diff": "bl __savegprlr_* -> PE target 0x839B47C8 named 'lbl_839B47C8' in symbols.txt",
       "reason": "XDK 9328 CRT register-save/restore helpers are named lbl_839B47XX in symbols.txt rather than __savegprlr_* / __restgprlr_*."
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp",
+      "category": "worker_two_attempt_cap",
+      "attempts": 2,
+      "ticket_ids": ["cluster9-hash-table-01", "cluster9-hash-table-02"],
+      "oracle_verdict": "REJECTED (VERIFIER_GATE, 10/21 BYTE_MATCH on Attempt 2)",
+      "rva": "0x8373BF30",
+      "size_bytes": 6448,
+      "instruction_diff": "hash_table_create +0x60 REFHI/REFLO assert string mismatch ('user_data_size>0' vs 'bucket_count>0'), first diff @0x48: cand=0x8141008C vs pe=0x81410094; hash_table_dispose 176B != 172B (+0x18 cand=0x81610074 vs pe=0x80610074); get_free_list_elements +0x18 cand=0x5544103A vs pe=0x5549103A; hash_table_verify 1028B != 1016B (+0x1f0 cand=0x81630038 vs pe=0x81630034)",
+      "reason": "21-function TU failed VERIFIER_GATE twice in headless dispatch (worker mis-ordered assert lines and struct layout across 5 headers); moved on per 2-attempt sprint cap."
     }
   ],
   "sprint_clusters": [
-    { "cluster": "qsort", "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp", "functions": 8, "text_bytes": 4856, "status": "PENDING" },
-    { "cluster": "hash_table", "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp", "functions": 21, "text_bytes": 6448, "status": "PENDING" },
+    { "cluster": "qsort", "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp", "functions": 8, "text_bytes": 4856, "status": "ACCEPTED", "commit": "a4c654b" },
     { "cluster": "tag_field_scan", "tu_file": "src/source/omaha/tag_files/tag_field_scan.cpp", "functions": 36, "text_bytes": 5128, "status": "PENDING" },
     { "cluster": "event_log_cache", "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp", "functions": 28, "text_bytes": 3880, "status": "PENDING" },
     { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "PENDING" },
     { "cluster": "animation_interpolation", "tu_file": "src/source/omaha/animations/animation_interpolation.cpp", "functions": 29, "text_bytes": 3380, "status": "PENDING" },
     { "cluster": "critical_section_windows", "tu_file": "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.cpp", "functions": 21, "text_bytes": 3244, "status": "PENDING" },
-    { "cluster": "tag_group_reporting", "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp", "functions": 36, "text_bytes": 3920, "status": "PENDING" }
+    { "cluster": "simple_file", "tu_file": "src/source/foundation/baselib/files/simple_file.cpp", "functions": 25, "text_bytes": 4752, "status": "PENDING" },
+    { "cluster": "buffered_persist_streams", "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp", "functions": 20, "text_bytes": 4236, "status": "PENDING" }
   ]
 }

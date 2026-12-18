@@ -13,12 +13,17 @@ orig/*/*
 *.dol
 *.rel
 *.elf
+*.xex
 *.o
+*.obj
+*.pdb
+*.i64
 *.map
 *.MAP
 
-# Build files
+# Build & director worktrees
 build/
+worktrees/
 .ninja_*
 build.ninja
 
@@ -30,9 +35,15 @@ ctx.*
 objdiff.json
 compile_commands.json
 
-# Miscellaneous
+# Miscellaneous & local temp/auth artifacts
 /*.txt
 *.exe
+*.tmp
+*.log
+.env
+.env.*
 
 # Xbox 360 SDK
-/XDK
+/XDK/
+!/XDK/9328/bin/
+!/XDK/9328/bin/.gitkeep

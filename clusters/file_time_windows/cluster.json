@@ -1,0 +1,54 @@
+{
+  "cluster": "file_time_windows",
+  "description": "Cluster #3: Windows/Xbox 360 FILETIME/SYSTEMTIME helpers (6 functions, 1,864B exact .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_time_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_time_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "file_time_compare",
+      "symbol": "?file_time_compare@@YAJPBUs_file_time@@0@Z",
+      "rva": "0x8373EEB8",
+      "size_bytes": 216,
+      "tu_file": "src/source/foundation/baselib/files/file_time_windows.cpp"
+    },
+    {
+      "name": "file_time_get_current_time",
+      "symbol": "?file_time_get_current_time@@YAXPAUs_file_time@@@Z",
+      "rva": "0x8373EF90",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/files/file_time_windows.cpp"
+    },
+    {
+      "name": "file_time_unpack",
+      "symbol": "?file_time_unpack@@YA_NPBUs_file_time@@W4e_file_time_unpack_mode@@PAUs_file_time_unpacked@@@Z",
+      "rva": "0x8373F018",
+      "size_bytes": 488,
+      "tu_file": "src/source/foundation/baselib/files/file_time_windows.cpp"
+    },
+    {
+      "name": "file_time_pack",
+      "symbol": "?file_time_pack@@YA_NPBUs_file_time_unpacked@@W4e_file_time_unpack_mode@@PAUs_file_time@@@Z",
+      "rva": "0x8373F200",
+      "size_bytes": 500,
+      "tu_file": "src/source/foundation/baselib/files/file_time_windows.cpp"
+    },
+    {
+      "name": "file_time_to_local_system_time",
+      "symbol": "?file_time_to_local_system_time@@YA_NPBU_FILETIME@@PAU_SYSTEMTIME@@@Z",
+      "rva": "0x8373F3F8",
+      "size_bytes": 264,
+      "tu_file": "src/source/foundation/baselib/files/file_time_windows.cpp"
+    },
+    {
+      "name": "local_system_time_to_file_time",
+      "symbol": "?local_system_time_to_file_time@@YA_NPBU_SYSTEMTIME@@PAU_FILETIME@@@Z",
+      "rva": "0x8373F500",
+      "size_bytes": 264,
+      "tu_file": "src/source/foundation/baselib/files/file_time_windows.cpp"
+    }
+  ]
+}

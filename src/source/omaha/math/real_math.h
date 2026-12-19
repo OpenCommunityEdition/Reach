@@ -495,5 +495,16 @@ extern real cosine(real angle);
 extern bool point_in_cone3d(real_point3d const * point, real_point3d const * cone_origin, vector3d const * cone_axis, real cone_length, real cone_cos_angle);
 extern vector3d * vector_from_points3d(real_point3d const * a, real_point3d const * b, vector3d * result);
 extern real point_to_line_distance3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction);
+extern vector3d * subtract_vectors3d(vector3d const * a, vector3d const * b, vector3d * result);
+extern vector3d * add_vectors3d(vector3d const * a, vector3d const * b, vector3d * result);
+extern real_point3d * point_from_line3d(real_point3d const * point, vector3d const * vector, real scale, real_point3d * result);
+extern real normalize3d(vector3d * v);
+extern vector3d * cross_product3d(vector3d const * a, vector3d const * b, vector3d * result);
+extern bool point_in_pill2d(real_point2d const * point, real_point2d const * p0, vector2d const * v, real radius);
+extern bool point_in_triangle2d(real_point2d const * point, real_point2d const * p0, real_point2d const * p1, real_point2d const * p2, real * out_u, real * out_v);
+extern bool ray_intersection2d(real_point2d const * origin0, vector2d const * dir0, real_point2d const * origin1, vector2d const * dir1, real * out_t0, real * out_t1);
+extern bool vector_intersects_triangle3d(real_point3d const * origin, vector3d const * ray, real_point3d const * p0, real_point3d const * p1, real_point3d const * p2, real * out_t, real * out_u, real * out_v);
+extern void closest_point_on_line2d(real_point2d const * point, real_point2d const * line_point, vector2d const * line_vector, real_point2d * closest_point, real * out_t);
+extern real point_to_line_distance_squared2d(real_point2d const * point, real_point2d const * line_point, vector2d const * line_vector);
 
 #endif // __REAL_MATH_H__

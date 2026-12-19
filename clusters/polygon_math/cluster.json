@@ -1,0 +1,119 @@
+{
+  "cluster": "polygon_math",
+  "description": "Cluster #22: omaha/math polygon_math 2D/3D polygon and triangle utilities (15 functions, 5,820B .text)",
+  "tus": [
+    "src/source/omaha/math/polygon_math.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/polygon_math.h",
+    "src/source/omaha/math/triangulation.h",
+    "src/source/omaha/math/ear_triangulation.h"
+  ],
+  "functions": [
+    {
+      "name": "triangle_is_cw",
+      "symbol": "?triangle_is_cw@@YA_NPBTreal_point3d@@00PBTvector3d@@@Z",
+      "rva": "0x82F906C8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "triangle_is_cw2d",
+      "symbol": "?triangle_is_cw2d@@YA_NPBTreal_point2d@@00@Z",
+      "rva": "0x82F90768",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "enlarge_polygon3d",
+      "symbol": "?enlarge_polygon3d@@YAXPBTreal_point3d@@PAT1@FPBTvector3d@@M@Z",
+      "rva": "0x82F90820",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "find_ear",
+      "symbol": "?find_ear@@YAJPBTreal_point2d@@FPBFF_N@Z",
+      "rva": "0x82F90A70",
+      "size_bytes": 1336,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "vector_intersects_polygon3d",
+      "symbol": "?vector_intersects_polygon3d@@YA_NPBTreal_point3d@@PBTvector3d@@0F1PAT1@PAM@Z",
+      "rva": "0x82F90FA8",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "polygon2d_find_closest_point",
+      "symbol": "?polygon2d_find_closest_point@@YA_NPBTreal_point2d@@F0PAT1@PAFPAM@Z",
+      "rva": "0x82F912B8",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "polygon2d_line_segment_intersection",
+      "symbol": "?polygon2d_line_segment_intersection@@YA_NPBTreal_point2d@@J00PAM@Z",
+      "rva": "0x82F914C0",
+      "size_bytes": 932,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "point_in_polygon2d_with_epsilon",
+      "symbol": "?point_in_polygon2d_with_epsilon@@YA_NPBTreal_point2d@@MJ0@Z",
+      "rva": "0x82F91868",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "point_in_polygon2d_with_stride",
+      "symbol": "?point_in_polygon2d_with_stride@@YA_NPBTreal_point2d@@MJJPBX@Z",
+      "rva": "0x82F918B0",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "is_left",
+      "symbol": "?is_left@@YAMPBTreal_point2d@@00@Z",
+      "rva": "0x82F91A38",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "point_in_polygon2d",
+      "symbol": "?point_in_polygon2d@@YA_NPBTreal_point2d@@J0@Z",
+      "rva": "0x82F91AA8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "polygon2d_circle_intersection",
+      "symbol": "?polygon2d_circle_intersection@@YA_NPBTreal_point2d@@J0M@Z",
+      "rva": "0x82F91AF0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "point_to_ray_distance2d",
+      "symbol": "?point_to_ray_distance2d@@YAMPBTreal_point2d@@0PBTvector2d@@@Z",
+      "rva": "0x82F91C38",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "point_to_line_distance2d",
+      "symbol": "?point_to_line_distance2d@@YAMPBTreal_point2d@@0PBTvector2d@@@Z",
+      "rva": "0x82F91CE8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    },
+    {
+      "name": "point_in_circle",
+      "symbol": "?point_in_circle@@YA_NPBTreal_point2d@@0M@Z",
+      "rva": "0x82F91D38",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/math/polygon_math.cpp"
+    }
+  ]
+}

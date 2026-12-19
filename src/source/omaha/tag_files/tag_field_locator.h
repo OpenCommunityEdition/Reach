@@ -34,7 +34,8 @@ struct s_tag_resource
 
 struct s_tag_interop
 {
-	unsigned char pad[8];
+	void *descriptor;
+	void *address;
 	s_tag_interop_definition const *definition;
 };
 

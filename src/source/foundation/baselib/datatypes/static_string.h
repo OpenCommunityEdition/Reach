@@ -24,6 +24,11 @@ public:
     operator char const *(void) const;
     char (&get_buffer(void))[k_maximum_count];
     static long max_length(void);
+    long length(void) const;
+    bool is_empty(void) const;
+    void replace(char find, char replace_char);
+    void strip_leading(char c);
+    void strip_trailing(char c);
 };
 
 /* ---------- prototypes */

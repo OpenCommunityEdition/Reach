@@ -11,6 +11,7 @@
 #include "foundation\baselib\memory\debug_memory\debug_memory_globals.h"
 #include "omaha\cseries\cseries.h"
 #include "omaha\cseries\cseries_strings.h"
+#include <algorithm>
 #include <limits.h>
 #include <string.h>
 
@@ -41,6 +42,9 @@ struct s_dynamic_array_sort_data
 };
 
 /* ---------- prototypes */
+
+template<typename t_type>
+bool operator!=(t_type const & lhs, e_none_sentinel const & rhs);
 
 void * dynamic_array_elements_get(struct dynamic_array * array);
 void * dynamic_array_inplace_memory_get(struct dynamic_array * array);

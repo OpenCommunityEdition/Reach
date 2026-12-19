@@ -90,6 +90,17 @@
       "oracle_verdict": "UNMATCHED in preflight (cand=204B/156B vs ref=188B)",
       "instruction_diff": "+0x40..+0x64: retail 16.0.11886.0 lowers BIT_VECTOR_SET_FLAG ternary compound assignment (enable ? |= : &=) by saving RHS result to -16(r1) before stwx and storing -16(r1)->-12(r1) (188B), whereas cl.exe 15.00.8153 re-fetches m_storage[bit>>5] via lwzx after stwx (204B).",
       "reason": "15.00.8153 vs 16.0.11886.0 /Od compound-assignment-in-ternary lowering difference; preflighted cleanly and parked to avoid retry waste."
+    },
+    {
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "6/8 BYTE_MATCH (1,920B); bitmap_group_add_xenon_bitmap (3,532B) instruction/reloc matched pending stack slots",
+      "blocked_function": "?bitmap_group_add_xenon_bitmap_from_pc_bitmap@@YAPAUbitmap_data@@PAUbitmap_group@@PBU1@E@Z",
+      "rva": "0x82F5B2D8",
+      "size_bytes": 3884,
+      "oracle_verdict": "UNMATCHED in preflight",
+      "instruction_diff": "+0x06cc..+0x0720 (destination_bitmap->flags) and +0x0ecc..+0x0f20 (destination_bitmap->more_flags): retail 16.0.11886.0 lowers SET_FLAG(ptr->uchar, ...) by storing clrlwi to stack temp 164(r1)/216(r1) before stb ptr->field then copying temp to 165(r1)/217(r1) (10 instrs/arm), whereas cl.exe 15.00.8153 stores directly via stb ptr->field then reloads lbz ptr->field for the ternary temp (9 instrs/arm).",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od SET_FLAG ternary on byte struct field codegen divergence; preflighted in scratch and parked without dispatching."
     }
   ],
   "sprint_clusters": [

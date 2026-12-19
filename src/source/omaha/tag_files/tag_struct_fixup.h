@@ -75,6 +75,7 @@ public:
 struct s_tag_struct_definition
 {
     long get_struct_size(void) const;
+    __int64 get_exploded_struct_size(void) const;
     long get_alignment_bits(void) const;
     c_tag_struct_vtable_interface const * get_struct_vtable(void) const;
     s_tag_struct_definition const * get_ancestor_definition(void) const;

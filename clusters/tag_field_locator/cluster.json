@@ -1,0 +1,267 @@
+{
+  "cluster": "tag_field_locator",
+  "description": "Cluster #25: omaha/tag_files tag_field_locator and c_tag_aggregate_wrapper (36 functions, 9740B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_field_locator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_field_locator.h",
+    "src/source/omaha/tag_files/tag_group_series.h",
+    "src/source/omaha/tag_files/tag_struct_fixup.h",
+    "src/source/omaha/memory/wrapped_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_get_next_link_in_definition_from_locator_offset",
+      "symbol": "?tag_get_next_link_in_definition_from_locator_offset@@YA_NPBUs_tag_struct_definition@@_JPAUs_tag_locator_next_link_in_definition@@@Z",
+      "rva": "0x83231748",
+      "size_bytes": 908,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_get_next_link_from_locator_offset",
+      "symbol": "?tag_get_next_link_from_locator_offset@@YA_NABVc_tag_aggregate_wrapper@@_JPAUs_tag_locator_next_link@@@Z",
+      "rva": "0x83231AD8",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_get_block_from_offset",
+      "symbol": "?tag_get_block_from_offset@@YA_NJ_JPAUs_tag_block_from_offset_result@@@Z",
+      "rva": "0x83231C00",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_get_block_from_aggregate_and_offset",
+      "symbol": "?tag_get_block_from_aggregate_and_offset@@YA_NABVc_tag_aggregate_wrapper@@_JPAUs_tag_block_from_offset_result@@@Z",
+      "rva": "0x83231CC0",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_field_locator_exists",
+      "symbol": "?tag_field_locator_exists@@YA_NJ_J@Z",
+      "rva": "0x83231F88",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "address_in_tag_struct",
+      "symbol": "?address_in_tag_struct@@YA_NPBXPBUs_tag_struct_definition@@0@Z",
+      "rva": "0x83232060",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "offset_to_element_field",
+      "symbol": "?offset_to_element_field@@YA_JABVc_tag_aggregate_wrapper@@PBX@Z",
+      "rva": "0x832320D8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_block_get_locator_offset_to_child_block_element",
+      "symbol": "?tag_block_get_locator_offset_to_child_block_element@@YA_JPBXPBUs_tag_struct_definition@@0J@Z",
+      "rva": "0x83232198",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "offset_to_first_field_of_external_memory_aggregate",
+      "symbol": "?offset_to_first_field_of_external_memory_aggregate@@YA_JPBUs_tag_field@@PBXJ@Z",
+      "rva": "0x832323A0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_update_locator_offset_for_index_resolve",
+      "symbol": "?tag_update_locator_offset_for_index_resolve@@YA_J_JPBXPBUs_tag_struct_definition@@PBVc_tag_aggregate_wrapper@@JPBUs_tag_block@@@Z",
+      "rva": "0x83232460",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_get_locator_offset_to_block_with_parent_block_chain",
+      "symbol": "?tag_get_locator_offset_to_block_with_parent_block_chain@@YA_JJPBVc_tag_aggregate_wrapper@@JPBUs_tag_block@@@Z",
+      "rva": "0x83232660",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_get_locator_offset_to_block",
+      "symbol": "?tag_get_locator_offset_to_block@@YA_JJPBUs_tag_block@@@Z",
+      "rva": "0x832326C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_aggregate_get_locator_to_element_field",
+      "symbol": "?tag_aggregate_get_locator_to_element_field@@YA_JABVc_tag_aggregate_wrapper@@PBX@Z",
+      "rva": "0x83232700",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "offset_to_first_field_of_element_of_aggregate",
+      "symbol": "?offset_to_first_field_of_element_of_aggregate@@YA_JABVc_tag_aggregate_wrapper@@@Z",
+      "rva": "0x83232760",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_is_field_locator_valid",
+      "symbol": "?tag_is_field_locator_valid@@YA_NJ_JPBX@Z",
+      "rva": "0x83232790",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_is_field_locator_valid_relative_to_aggregate",
+      "symbol": "?tag_is_field_locator_valid_relative_to_aggregate@@YA_NABVc_tag_aggregate_wrapper@@_JPBX@Z",
+      "rva": "0x83232820",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "build_path_from_locator_offset",
+      "symbol": "?build_path_from_locator_offset@@YAPADPBUs_tag_struct_definition@@_JPADJPAPBUs_tag_field@@@Z",
+      "rva": "0x832328A8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "0c_tag_aggregate_wrapper",
+      "symbol": "??0c_tag_aggregate_wrapper@@QAA@XZ",
+      "rva": "0x83232A88",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "0c_tag_aggregate_wrapper",
+      "symbol": "??0c_tag_aggregate_wrapper@@QAA@PBUs_tag_field@@PBXJ@Z",
+      "rva": "0x83232AA0",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "0c_tag_aggregate_wrapper",
+      "symbol": "??0c_tag_aggregate_wrapper@@QAA@PBXPBUs_tag_struct_definition@@@Z",
+      "rva": "0x83232C20",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "0c_tag_aggregate_wrapper",
+      "symbol": "??0c_tag_aggregate_wrapper@@QAA@PBUs_tag_block@@J@Z",
+      "rva": "0x83232D08",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "0c_tag_aggregate_wrapper",
+      "symbol": "??0c_tag_aggregate_wrapper@@QAA@PBUs_tag_resource@@@Z",
+      "rva": "0x83232E08",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "0c_tag_aggregate_wrapper",
+      "symbol": "??0c_tag_aggregate_wrapper@@QAA@PBUs_tag_interop@@@Z",
+      "rva": "0x83232EE8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "0c_tag_aggregate_wrapper",
+      "symbol": "??0c_tag_aggregate_wrapper@@QAA@ABV0@@Z",
+      "rva": "0x83232FC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@c_tag_aggregate_wrapper@@QBA_NXZ",
+      "rva": "0x83232FF8",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "get_external_aggregate",
+      "symbol": "?get_external_aggregate@c_tag_aggregate_wrapper@@QBAPBXXZ",
+      "rva": "0x832331B0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "get_element_address",
+      "symbol": "?get_element_address@c_tag_aggregate_wrapper@@QBAPBXXZ",
+      "rva": "0x83233280",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "get_element_definition",
+      "symbol": "?get_element_definition@c_tag_aggregate_wrapper@@QBAPBUs_tag_struct_definition@@XZ",
+      "rva": "0x832333D8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "get_element_index",
+      "symbol": "?get_element_index@c_tag_aggregate_wrapper@@QBAJXZ",
+      "rva": "0x83233530",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "get_element_locator_offset",
+      "symbol": "?get_element_locator_offset@c_tag_aggregate_wrapper@@QBA_JXZ",
+      "rva": "0x83233640",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_group_get_locator_upper_bound",
+      "symbol": "?tag_group_get_locator_upper_bound@@YA_JK@Z",
+      "rva": "0x83233770",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_stream_get_locator_upper_bound",
+      "symbol": "?tag_stream_get_locator_upper_bound@@YA_JK@Z",
+      "rva": "0x832337F8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_group_get_stream_locator_offset",
+      "symbol": "?tag_group_get_stream_locator_offset@@YA_JKK@Z",
+      "rva": "0x83233880",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "tag_get_root_block_containing_locator_offset",
+      "symbol": "?tag_get_root_block_containing_locator_offset@@YA_NJ_JPAPAUs_tag_block@@PA_J@Z",
+      "rva": "0x83233A38",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "$?0$0BA",
+      "symbol": "??$?0$0BA@@?$c_wrapped_array@K@@QAA@AAY0BA@K@Z",
+      "rva": "0x83233CD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    },
+    {
+      "name": "set_elements",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@K@@QAAXPAKJ@Z",
+      "rva": "0x83233D10",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/tag_files/tag_field_locator.cpp"
+    }
+  ]
+}

@@ -34,6 +34,7 @@ struct s_tag_block_definition
 {
     unsigned char pad[16];
     s_tag_struct_definition *struct_definition;
+    __int64 get_exploded_maximum_block_size(void) const;
 };
 
 struct s_tag_array_definition
@@ -52,6 +53,7 @@ struct s_tag_resource_definition
 
 struct s_tag_interop_definition
 {
+    s_tag_struct_definition const *get_descriptor_definition(void) const;
     s_tag_struct_definition *get_descriptor_definition(void);
 };
 
@@ -94,6 +96,8 @@ extern bool tag_field_is_inlined_aggregate(s_tag_field const *field);
 extern bool tag_field_is_external_aggregate(s_tag_field const *field);
 extern long tag_field_get_inline_aggregate_count(s_tag_field const *field);
 extern s_tag_struct_definition const *tag_field_get_aggregate_definition(s_tag_field const *field);
+extern long tag_field_get_external_element_count(s_tag_field const *field, void const *external_aggregate);
+extern long tag_field_get_external_maximum_element_count(s_tag_field const *field);
 extern s_string_list_definition const *tag_field_get_string_list_definition(s_tag_field const *field);
 
 /* ---------- globals */

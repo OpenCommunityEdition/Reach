@@ -1,0 +1,246 @@
+{
+  "cluster": "tag_api_interop",
+  "description": "Cluster #27: tag_files tag_api_interop descriptor/object/cache interop helpers (33 functions, 6744B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_api_interop.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_api_interop.h",
+    "src/source/omaha/tag_files/tag_field_locator.h",
+    "src/source/omaha/tag_files/tag_group_series.h",
+    "src/source/omaha/tag_files/tag_struct_fixup.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_interop_descriptor_exists",
+      "symbol": "?tag_interop_descriptor_exists@@YA_NPBUs_tag_interop@@@Z",
+      "rva": "0x82F80C28",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_fixup",
+      "symbol": "?tag_interop_fixup@@YA_NPAUs_tag_interop@@@Z",
+      "rva": "0x82F80D58",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_type_is_valid",
+      "symbol": "?tag_interop_type_is_valid@@YA_NABUs_tag_persistent_identifier@@@Z",
+      "rva": "0x82F80E60",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "?0c_tag_interop_allocator",
+      "symbol": "??0c_tag_interop_allocator@@QAA@XZ",
+      "rva": "0x82F80EA0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "allocate@c_tag_interop_allocator",
+      "symbol": "?allocate@c_tag_interop_allocator@@UAAPAXKK@Z",
+      "rva": "0x82F80EE0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "deallocate@c_tag_interop_allocator",
+      "symbol": "?deallocate@c_tag_interop_allocator@@UAAXPAXK@Z",
+      "rva": "0x82F80F28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "?0c_unchecked_tag_interop_verifier",
+      "symbol": "??0c_unchecked_tag_interop_verifier@@QAA@XZ",
+      "rva": "0x82F80F60",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "valid_buffer@c_unchecked_tag_interop_verifier",
+      "symbol": "?valid_buffer@c_unchecked_tag_interop_verifier@@UAA_NV?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x82F80FA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_teardown",
+      "symbol": "?tag_interop_teardown@@YAXPAUs_tag_interop@@@Z",
+      "rva": "0x82F80FB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_locked",
+      "symbol": "?tag_interop_locked@@YA_NPAUs_tag_interop@@@Z",
+      "rva": "0x82F80FF8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_type_get_object_unaligned_size",
+      "symbol": "?tag_interop_type_get_object_unaligned_size@@YAKABUs_tag_persistent_identifier@@@Z",
+      "rva": "0x82F81060",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_fixup_inline",
+      "symbol": "?tag_interop_fixup_inline@@YA_NPAUs_tag_interop@@PAVc_tag_interop_verifier@@@Z",
+      "rva": "0x82F81118",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_teardown_inline",
+      "symbol": "?tag_interop_teardown_inline@@YAXPAUs_tag_interop@@@Z",
+      "rva": "0x82F81258",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_initialize",
+      "symbol": "?tag_interop_initialize@@YAXPAUs_tag_interop@@PBUs_tag_interop_definition@@@Z",
+      "rva": "0x82F813D8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_create",
+      "symbol": "?tag_interop_create@@YA_NPAUs_tag_interop@@@Z",
+      "rva": "0x82F81470",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_descriptor_create",
+      "symbol": "?tag_interop_descriptor_create@@YA_NPAUs_tag_interop@@@Z",
+      "rva": "0x82F81540",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_destroy",
+      "symbol": "?tag_interop_destroy@@YAXPAUs_tag_interop@@@Z",
+      "rva": "0x82F81690",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_descriptor_destroy",
+      "symbol": "?tag_interop_descriptor_destroy@@YAXPAUs_tag_interop@@@Z",
+      "rva": "0x82F81710",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "get_descriptor_size@s_tag_interop_definition",
+      "symbol": "?get_descriptor_size@s_tag_interop_definition@@QBAJXZ",
+      "rva": "0x82F81770",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "get_interop_vtable@s_tag_interop_definition",
+      "symbol": "?get_interop_vtable@s_tag_interop_definition@@QBAPBVc_tag_interop_vtable_interface@@XZ",
+      "rva": "0x82F817F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "get_descriptor_definition@s_tag_interop_definition",
+      "symbol": "?get_descriptor_definition@s_tag_interop_definition@@QBAPBUs_tag_struct_definition@@XZ",
+      "rva": "0x82F81800",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "get_descriptor_definition@s_tag_interop_definition",
+      "symbol": "?get_descriptor_definition@s_tag_interop_definition@@QAAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x82F81810",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "get_interop_type_identifier@s_tag_interop_definition",
+      "symbol": "?get_interop_type_identifier@s_tag_interop_definition@@QBAABUs_tag_persistent_identifier@@XZ",
+      "rva": "0x82F81820",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "get_interop_name@s_tag_interop_definition",
+      "symbol": "?get_interop_name@s_tag_interop_definition@@QBAPBDXZ",
+      "rva": "0x82F81830",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_copy",
+      "symbol": "?tag_interop_copy@@YA_NPBUs_tag_interop@@PAU1@@Z",
+      "rva": "0x82F81840",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_fixup_manually",
+      "symbol": "?tag_interop_fixup_manually@@YA_NPAUs_tag_interop@@PAVc_aligned_allocator@@PAVc_tag_interop_verifier@@@Z",
+      "rva": "0x82F81998",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_teardown_manually",
+      "symbol": "?tag_interop_teardown_manually@@YAXPAUs_tag_interop@@PAVc_aligned_allocator@@@Z",
+      "rva": "0x82F81B78",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_fixup_manually_for_cache",
+      "symbol": "?tag_interop_fixup_manually_for_cache@@YA_NPAUs_tag_interop@@JPAVc_aligned_allocator@@PAVc_tag_interop_verifier@@@Z",
+      "rva": "0x82F81D38",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_teardown_manually_for_cache",
+      "symbol": "?tag_interop_teardown_manually_for_cache@@YAXPAUs_tag_interop@@JPAVc_aligned_allocator@@@Z",
+      "rva": "0x82F81F20",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_descriptor_get_with_size",
+      "symbol": "?tag_interop_descriptor_get_with_size@@YAPAXPBUs_tag_interop@@K@Z",
+      "rva": "0x82F820F0",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_descriptor_get_with_definition",
+      "symbol": "?tag_interop_descriptor_get_with_definition@@YAPAXPBUs_tag_interop@@PBUs_tag_struct_definition@@@Z",
+      "rva": "0x82F822B8",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_descriptor_get",
+      "symbol": "?tag_interop_descriptor_get@@YAPAXPBUs_tag_interop@@@Z",
+      "rva": "0x82F82480",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    },
+    {
+      "name": "tag_interop_object_exists",
+      "symbol": "?tag_interop_object_exists@@YA_NPBUs_tag_interop@@@Z",
+      "rva": "0x82F825E8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/tag_files/tag_api_interop.cpp"
+    }
+  ]
+}

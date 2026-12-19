@@ -51,10 +51,25 @@ struct s_tag_resource_definition
     s_tag_struct_definition *struct_definition;
 };
 
+struct s_tag_persistent_identifier
+{
+    unsigned long data[4];
+};
+
+class c_tag_interop_vtable_interface;
+
 struct s_tag_interop_definition
 {
+    s_tag_persistent_identifier identifier;
+    s_tag_struct_definition *descriptor_struct_definition;
+    c_tag_interop_vtable_interface const *interop_vtable;
+
+    long get_descriptor_size(void) const;
+    c_tag_interop_vtable_interface const *get_interop_vtable(void) const;
     s_tag_struct_definition const *get_descriptor_definition(void) const;
     s_tag_struct_definition *get_descriptor_definition(void);
+    s_tag_persistent_identifier const &get_interop_type_identifier(void) const;
+    char const *get_interop_name(void) const;
 };
 
 struct s_tag_field

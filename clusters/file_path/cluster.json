@@ -1,0 +1,232 @@
+{
+  "cluster": "file_path",
+  "description": "Cluster #26: foundation/baselib/files c_file_path and s_static_string/s_flags helpers (31 functions, 6184B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_path.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_path.h",
+    "src/source/foundation/baselib/files/file_location_manager.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/datatypes/flags.h"
+  ],
+  "functions": [
+    {
+      "name": "clear",
+      "symbol": "?clear@c_file_path@@QAAXXZ",
+      "rva": "0x8372DB30",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "set_root",
+      "symbol": "?set_root@c_file_path@@QAAXW4e_file_location@@@Z",
+      "rva": "0x8372DB60",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "set_file_path",
+      "symbol": "?set_file_path@c_file_path@@QAAXW4e_file_location@@PBD@Z",
+      "rva": "0x8372DBE8",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "set_directory_path",
+      "symbol": "?set_directory_path@c_file_path@@QAAXW4e_file_location@@PBD@Z",
+      "rva": "0x8372DCD0",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "copy",
+      "symbol": "?copy@c_file_path@@QAAXPBV1@@Z",
+      "rva": "0x8372DDB8",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "is_directory",
+      "symbol": "?is_directory@c_file_path@@QBA_NXZ",
+      "rva": "0x8372DE38",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "is_equal",
+      "symbol": "?is_equal@c_file_path@@QBA_NPBV1@@Z",
+      "rva": "0x8372DE78",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "get_location",
+      "symbol": "?get_location@c_file_path@@QBA?AW4e_file_location@@XZ",
+      "rva": "0x8372DF58",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "get_filename_direct",
+      "symbol": "?get_filename_direct@c_file_path@@QBAPBDXZ",
+      "rva": "0x8372DF68",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "add_directory",
+      "symbol": "?add_directory@c_file_path@@QAAXPBD@Z",
+      "rva": "0x8372DF90",
+      "size_bytes": 252,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "remove_directory",
+      "symbol": "?remove_directory@c_file_path@@QAAXXZ",
+      "rva": "0x8372E090",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "set_filename",
+      "symbol": "?set_filename@c_file_path@@QAAXPBD@Z",
+      "rva": "0x8372E118",
+      "size_bytes": 188,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "remove_filename",
+      "symbol": "?remove_filename@c_file_path@@QAAXXZ",
+      "rva": "0x8372E1D8",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "get_full_path",
+      "symbol": "?get_full_path@c_file_path@@QBAPADPADJ@Z",
+      "rva": "0x8372E238",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@c_file_path@@QBAPADKPADJ@Z",
+      "rva": "0x8372E368",
+      "size_bytes": 960,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "initialize",
+      "symbol": "?initialize@c_file_path@@AAAXW4e_file_location@@@Z",
+      "rva": "0x8372E728",
+      "size_bytes": 168,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "path_add_name",
+      "symbol": "?path_add_name@c_file_path@@CAXPADJPBD@Z",
+      "rva": "0x8372E7D0",
+      "size_bytes": 428,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "path_add_extension",
+      "symbol": "?path_add_extension@c_file_path@@CAXPADJPBD@Z",
+      "rva": "0x8372E980",
+      "size_bytes": 312,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "path_remove_name",
+      "symbol": "?path_remove_name@c_file_path@@CAXPAD@Z",
+      "rva": "0x8372EAB8",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "path_split",
+      "symbol": "?path_split@c_file_path@@CAXPADPAPAD111_N@Z",
+      "rva": "0x8372EB98",
+      "size_bytes": 888,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "replace",
+      "symbol": "?replace@?$s_static_string@$0BAA@@@QAAXDD@Z",
+      "rva": "0x8372EF10",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "strip_leading",
+      "symbol": "?strip_leading@?$s_static_string@$0BAA@@@QAAXD@Z",
+      "rva": "0x8372EF70",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "strip_trailing",
+      "symbol": "?strip_trailing@?$s_static_string@$0BAA@@@QAAXD@Z",
+      "rva": "0x8372F028",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@QAAXXZ",
+      "rva": "0x8372F0A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@QBA_NW4e_file_path_flags@c_file_path@@@Z",
+      "rva": "0x8372F0C0",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@QAAXW4e_file_path_flags@c_file_path@@_N@Z",
+      "rva": "0x8372F160",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@QBA_NXZ",
+      "rva": "0x8372F280",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@SA_NW4e_file_path_flags@c_file_path@@@Z",
+      "rva": "0x8372F2E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@CAKW4e_file_path_flags@c_file_path@@@Z",
+      "rva": "0x8372F320",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@CAKXZ",
+      "rva": "0x8372F340",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type",
+      "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_file_path_flags@c_file_path@@K$00@@CAKW4e_file_path_flags@c_file_path@@@Z",
+      "rva": "0x8372F370",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_path.cpp"
+    }
+  ]
+}

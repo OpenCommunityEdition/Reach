@@ -1,0 +1,105 @@
+{
+  "cluster": "debug_memory_allocators",
+  "description": "Cluster #24: foundation/baselib debug_memory_allocators heap & nonheap tracking (13 functions, 6020B .text)",
+  "tus": [
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.h",
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_globals.h",
+    "src/source/core/corelib/cseries/cseries_events.h"
+  ],
+  "functions": [
+    {
+      "name": "debug_malloc",
+      "symbol": "?debug_malloc@@YAPAXIW4e_debug_memory_flags@@PBDJJ111@Z",
+      "rva": "0x83719EA0",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_free",
+      "symbol": "?debug_free@@YAXPAXPBDJ@Z",
+      "rva": "0x83719F08",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_realloc",
+      "symbol": "?debug_realloc@@YAPAXPAXIW4e_debug_memory_flags@@PBDJJ222@Z",
+      "rva": "0x83719F40",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_malloc_aligned",
+      "symbol": "?debug_malloc_aligned@@YAPAXIJW4e_debug_memory_flags@@PBDJJ111@Z",
+      "rva": "0x83719FB0",
+      "size_bytes": 1012,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_free_aligned",
+      "symbol": "?debug_free_aligned@@YAXPAXPBDJ@Z",
+      "rva": "0x8371A3A8",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_realloc_aligned",
+      "symbol": "?debug_realloc_aligned@@YAPAXPAXIJW4e_debug_memory_flags@@PBDJJ222@Z",
+      "rva": "0x8371A470",
+      "size_bytes": 2024,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_pretrack_nonheap_alloc_static",
+      "symbol": "?debug_pretrack_nonheap_alloc_static@@YAXPBXI@Z",
+      "rva": "0x8371AC58",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_track_nonheap_alloc",
+      "symbol": "?debug_track_nonheap_alloc@@YAXPBXIW4e_debug_memory_flags@@PBDJJ222@Z",
+      "rva": "0x8371AC88",
+      "size_bytes": 1080,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_track_nonheap_free",
+      "symbol": "?debug_track_nonheap_free@@YAXPBXPBDJ@Z",
+      "rva": "0x8371B0C0",
+      "size_bytes": 684,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_begin_tracking_nonheap_allocation",
+      "symbol": "?debug_begin_tracking_nonheap_allocation@@YAXPAUs_base_memory_information@@@Z",
+      "rva": "0x8371B370",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_end_tracking_nonheap_allocation",
+      "symbol": "?debug_end_tracking_nonheap_allocation@@YAXPBUs_base_memory_information@@0PBXPBDJJ222@Z",
+      "rva": "0x8371B398",
+      "size_bytes": 460,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "debug_initialize_memory",
+      "symbol": "?debug_initialize_memory@@YAXPAXJI@Z",
+      "rva": "0x8371B568",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    },
+    {
+      "name": "add@?$c_hash_table@PAUs_pointer_header",
+      "symbol": "?add@?$c_hash_table@PAUs_pointer_header@@X@@QAA_NPBXPBQAUs_pointer_header@@@Z",
+      "rva": "0x8371B5A0",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.cpp"
+    }
+  ]
+}

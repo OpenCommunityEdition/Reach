@@ -1219,5 +1219,38 @@
     "unique_bodies": 296,
     "commit_sha": "8256e3b76d53188b51ddaaf99e6a1b60544e2afe",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster23-rasterizer-primitives-01",
+    "timestamp_utc": "2026-12-19T18:38:23.441706+00:00",
+    "worker": "agy",
+    "cluster": "rasterizer_primitives",
+    "allowed_files": [
+      "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (337/337 BYTE_MATCH, 307 unique bodies, 76,348 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 109583,
+    "usage": {
+      "input_tokens": 41088,
+      "output_tokens": 15705,
+      "thinking_tokens": 12836,
+      "cache_read_tokens": 92839,
+      "total_tokens": 56793
+    },
+    "conversation_id": "3178e993-249d-4566-884d-5c8c593d5e99",
+    "baseline_verified_text_bytes": 71072,
+    "after_verified_text_bytes": 76348,
+    "net_new_verified_text_bytes": 5276,
+    "unique_bodies": 307,
+    "commit_sha": "47f7ac32063bf5e2c90e91b825587668c436d139",
+    "worktree_cleaned": true
   }
 ]

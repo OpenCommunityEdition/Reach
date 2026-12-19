@@ -8,11 +8,24 @@
 
 /* ---------- constants */
 
-enum e_event_level;
+enum e_event_level
+{
+    _event_verbose = 0,
+    _event_status = 1,
+    _event_message = 2,
+    _event_warning = 3,
+    _event_error = 4,
+    _event_critical = 5,
+};
 
 /* ---------- definitions */
 
-struct s_event_properties;
+struct s_event_properties
+{
+    enum e_event_level level;
+    long context;
+    long category_index;
+};
 
 /* ---------- prototypes */
 

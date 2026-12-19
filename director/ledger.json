@@ -1153,5 +1153,38 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster22-polygon-math-01",
+    "timestamp_utc": "2026-12-19T18:21:50.195028+00:00",
+    "worker": "agy",
+    "cluster": "polygon_math",
+    "allowed_files": [
+      "src/source/omaha/math/polygon_math.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 3 non-BYTE_MATCH function(s): triangle_is_cw (UNMATCHED 85.0%: +0x28: REL24 target '?vector_from_points3d@@YAPATvector3d@@PBTreal_point3d@@0PAT1@@Z' mismatch (PE target=0x826abe90); +0x38: REL24 target '?vector_from_points3d@@YAPATvector3d@@PBTreal_point3d@@0PAT1@@Z' mismatch (PE target=0x826abe90) | first diff @0x20: cand=0x808100AC vs pe=0x808100A4); find_ear (UNMATCHED 7.19%: size 1332B != 1336B | +0x12c/+0x130: REFHI/REFLO opcode or register mismatch; +0x134/+0x138: REFHI/REFLO opcode or register mismatch | first diff @0x60: cand=0x409804BC vs pe=0x409804C0); point_in_polygon2d_with_stride (UNMATCHED 29.59%: size 384B != 392B | +0xf0: REL24 opcode mismatch 0x4bffed29 vs 0x80810054; +0x138: REL24 opcode mismatch 0x4bffece1 vs 0x80810054 | first diff @0x50: cand=0x40980108 vs pe=0x40980110)",
+    "touched_files": [
+      "src/source/omaha/math/polygon_math.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 230778,
+    "usage": {
+      "input_tokens": 79818,
+      "output_tokens": 41060,
+      "thinking_tokens": 35471,
+      "cache_read_tokens": 189796,
+      "total_tokens": 120878
+    },
+    "conversation_id": "cd412398-e4b5-4470-b7b0-b07271327d72",
+    "baseline_verified_text_bytes": 65252,
+    "after_verified_text_bytes": 65252,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

@@ -1,0 +1,96 @@
+{
+  "cluster": "rasterizer_primitives",
+  "description": "Cluster #23: omaha/rasterizer rasterizer_primitives D3D9 primitive draw wrappers & inline instantiations (12 functions, 5,276B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_primitives.h"
+  ],
+  "functions": [
+    {
+      "name": "c_rasterizer::draw_primitive",
+      "symbol": "?draw_primitive@c_rasterizer@@SAXW4e_primitive_type@@JJ@Z",
+      "rva": "0x826DBFA8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "c_rasterizer::draw_primitive_up",
+      "symbol": "?draw_primitive_up@c_rasterizer@@SAXW4e_primitive_type@@KPBXK@Z",
+      "rva": "0x826DC050",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "c_rasterizer::draw_vertices",
+      "symbol": "?draw_vertices@c_rasterizer@@SAXW4e_primitive_type@@JJ@Z",
+      "rva": "0x826DC0F0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "c_rasterizer::primitive_reset_enable",
+      "symbol": "?primitive_reset_enable@c_rasterizer@@SAX_N@Z",
+      "rva": "0x826DC198",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "c_rasterizer::draw_indexed_primitive",
+      "symbol": "?draw_indexed_primitive@c_rasterizer@@SAXPBVc_rasterizer_index_buffer@@JJJJ@Z",
+      "rva": "0x826DC1D0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "c_rasterizer_index_buffer::get_primitive_type",
+      "symbol": "?get_primitive_type@c_rasterizer_index_buffer@@QBA?AW4e_primitive_type@@XZ",
+      "rva": "0x826DC380",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "rasterizer_get_platform_primitive_type",
+      "symbol": "?rasterizer_get_platform_primitive_type@@YA?AW4_D3DPRIMITIVETYPE@@W4e_primitive_type@@@Z",
+      "rva": "0x826DC390",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "c_rasterizer::draw_indexed_tessellated_primitive",
+      "symbol": "?draw_indexed_tessellated_primitive@c_rasterizer@@SAXPBVc_rasterizer_index_buffer@@W4e_tessellation_primitive_type@@JJJ@Z",
+      "rva": "0x826DC420",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "D3DDevice_SetRenderState",
+      "symbol": "D3DDevice_SetRenderState",
+      "rva": "0x826DC710",
+      "size_bytes": 3056,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "D3DDevice::DrawVertices",
+      "symbol": "?DrawVertices@D3DDevice@@QAAJW4_D3DPRIMITIVETYPE@@II@Z",
+      "rva": "0x826DD300",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "D3DDevice::DrawIndexedPrimitive",
+      "symbol": "?DrawIndexedPrimitive@D3DDevice@@QAAJW4_D3DPRIMITIVETYPE@@HIIII@Z",
+      "rva": "0x826DD348",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    },
+    {
+      "name": "D3DDevice::DrawIndexedTessellatedPrimitive",
+      "symbol": "?DrawIndexedTessellatedPrimitive@D3DDevice@@QAAJW4_D3DTESSPRIMITIVETYPE@@HII@Z",
+      "rva": "0x826DD3D0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_primitives.cpp"
+    }
+  ]
+}

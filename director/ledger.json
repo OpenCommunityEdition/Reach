@@ -1186,5 +1186,38 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster22-polygon-math-02",
+    "timestamp_utc": "2026-12-19T18:25:21.009138+00:00",
+    "worker": "agy",
+    "cluster": "polygon_math",
+    "allowed_files": [
+      "src/source/omaha/math/polygon_math.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (325/325 BYTE_MATCH, 296 unique bodies, 71,072 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/math/polygon_math.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 157041,
+    "usage": {
+      "input_tokens": 79129,
+      "output_tokens": 12863,
+      "thinking_tokens": 7068,
+      "cache_read_tokens": 370474,
+      "total_tokens": 91992
+    },
+    "conversation_id": "28fcbcbb-9494-45c8-8c7e-500332353ea8",
+    "baseline_verified_text_bytes": 65252,
+    "after_verified_text_bytes": 71072,
+    "net_new_verified_text_bytes": 5820,
+    "unique_bodies": 296,
+    "commit_sha": "8256e3b76d53188b51ddaaf99e6a1b60544e2afe",
+    "worktree_cleaned": true
   }
 ]

@@ -50,13 +50,13 @@
     {
       "tu_file": "src/source/omaha/memory/array.cpp",
       "category": "worker_two_attempt_cap",
-      "attempts": 2,
-      "ticket_ids": ["cluster19-array-01", "cluster19-array-02"],
-      "oracle_verdict": "REJECTED (Attempt 1 WORKER_ERROR 10m timeout; Attempt 2 VERIFIER_GATE 13/17 BYTE_MATCH)",
+      "attempts": 4,
+      "ticket_ids": ["cluster19-array-01", "cluster19-array-02", "cluster19-array-03", "cluster19-array-04"],
+      "oracle_verdict": "REJECTED (Fresh Attempt 1 cluster19-array-03 15/17 BYTE_MATCH; Fresh Attempt 2 cluster19-array-04 14/17 BYTE_MATCH)",
       "rva": "0x82F5C768",
       "size_bytes": 8364,
-      "instruction_diff": "Attempt 1 agy timed out after 10m; Attempt 2 hit 13/17 BYTE_MATCH failing dynamic_array_resize (56B!=52B calling 4-arg instead of 3-arg fill), dynamic_array_add_element (740B!=736B @+0x1e4), dynamic_array_insert_element (860B!=868B @+0x280), dynamic_array_swap_elements (1808B!=1792B @+0x334); full 17/17 BYTE_MATCH (8,364B) already verified standalone in scratch.",
-      "reason": "Moved on per 2-attempt cap (canonical array.h and debug_memory headers verified on main)."
+      "instruction_diff": "Fresh Attempt 1 (cluster19-array-03) hit 15/17 failing dynamic_array_resize_fill (680B!=708B) and dynamic_array_realloc (1128B!=1152B); Attempt 2 (cluster19-array-04) fixed those two and missed dynamic_array_insert_element (860B!=868B), dynamic_array_delete_element (772B!=796B), and dynamic_array_swap_elements (1716B!=1792B). Standalone 17/17 BYTE_MATCH (8,364B) with array.h verified in scratch.",
+      "reason": "Re-parked per 2-attempt cap; canonical array.h kept on main."
     },
     {
       "tu_file": "src/source/omaha/animations/animation_interpolation.cpp",

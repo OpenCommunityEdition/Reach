@@ -68,6 +68,17 @@
       "oracle_verdict": "NEAR_MATCH (98.97%, 96/97 words, cand=388B vs ref=388B)",
       "instruction_diff": "+0x6c..+0x74: retail 16.0.11886.0 finishes lfs f12, 4(r7) (m_duration) before lfs f11, 148(r1) (duration) and emits fsubs f1, f11, f12 (0xEC2B6028), whereas XDK 9328 cl.exe 15.00.8153 evaluates LHS first and emits fsubs f1, f12, f11 (0xEC2C5828) on m_duration - duration.",
       "reason": "15.00.8153 vs 16.0.11886.0 /Od binary-subtraction tree-evaluation order; pre-flighted in scratch and moved to 100%-complete sprint TUs."
+    },
+    {
+      "tu_file": "src/source/omaha/math/integer_math.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "38/41 BYTE_MATCH (with 2 slots left on scale/bv_count/bv_low/bv_high/sqrt/req; 3 functions diverge on 15.00.8153 vs 16.0.11886.0)",
+      "blocked_function": "?adjust_rectangle2d@@YAPATshort_rectangle2d@@PBT1@0PAT1@F@Z / ?bit_vector_set_range_to_true@@YAXJPAKJJ@Z / ?bit_vector_set_range_to_false@@YAXJPAKJJ@Z",
+      "rva": "0x82D915B0 / 0x82D92AE8 / 0x82D93250",
+      "size_bytes": 2604,
+      "oracle_verdict": "REJECTED (cluster22-integer-math-01 VERIFIER_GATE 21/41; preflight isolated 3 genuine 15.00.8153 divergences)",
+      "instruction_diff": "adjust_rectangle2d (0x82D915B0) +0x144/+0x184: retail 16.0.11886.0 emits addi+mullw for *3/*2 while cl.exe 15.00.8153 strength-reduces to mulli 3 / slwi 1; bit_vector_set_range_to_true/false (0x82D92AE8/0x82D93250) +0x330..+0x350 dead else-loop emits retail 16.0.11886.0 temp-save-without-reload ternary compound assignment lowering vs 15.00.8153 lwzx reload.",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od strength-reduction & compound-assignment-in-ternary lowering differences; logged and moving to clean 100%-complete sprint TUs."
     }
   ],
   "sprint_clusters": [

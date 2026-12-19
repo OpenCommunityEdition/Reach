@@ -79,6 +79,17 @@
       "oracle_verdict": "REJECTED (cluster22-integer-math-01 VERIFIER_GATE 21/41; preflight isolated 3 genuine 15.00.8153 divergences)",
       "instruction_diff": "adjust_rectangle2d (0x82D915B0) +0x144/+0x184: retail 16.0.11886.0 emits addi+mullw for *3/*2 while cl.exe 15.00.8153 strength-reduces to mulli 3 / slwi 1; bit_vector_set_range_to_true/false (0x82D92AE8/0x82D93250) +0x330..+0x350 dead else-loop emits retail 16.0.11886.0 temp-save-without-reload ternary compound assignment lowering vs 15.00.8153 lwzx reload.",
       "reason": "15.00.8153 vs 16.0.11886.0 /Od strength-reduction & compound-assignment-in-ternary lowering differences; logged and moving to clean 100%-complete sprint TUs."
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_tracker.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "25/29 BYTE_MATCH on first preflight",
+      "blocked_function": "?set@?$s_static_bitarray@$0IA@@@QAAXJ_N@Z",
+      "rva": "0x8374C2B8",
+      "size_bytes": 188,
+      "oracle_verdict": "UNMATCHED in preflight (cand=204B/156B vs ref=188B)",
+      "instruction_diff": "+0x40..+0x64: retail 16.0.11886.0 lowers BIT_VECTOR_SET_FLAG ternary compound assignment (enable ? |= : &=) by saving RHS result to -16(r1) before stwx and storing -16(r1)->-12(r1) (188B), whereas cl.exe 15.00.8153 re-fetches m_storage[bit>>5] via lwzx after stwx (204B).",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od compound-assignment-in-ternary lowering difference; preflighted cleanly and parked to avoid retry waste."
     }
   ],
   "sprint_clusters": [

@@ -71,7 +71,8 @@ extern void stack_walk_print(s_file_reference * file, CONTEXT * context, long le
 extern void stack_walk_print_tty(CONTEXT * context, long levels, unsigned long const * addresses);
 extern void try_and_load_symbol_file(char const * map_filename, char const * smp_filename, debug_symbol_table * out_symbol_table);
 extern bool load_symbol_table(char const * filename, debug_symbol_table * out_symbol_table);
-extern "C" int symbol_sort_proc(void const * a, void const * b);
+extern int symbol_sort_proc(void const * a, void const * b);
+extern "C" void UnDecSymbol(char * out_buffer, char const * mangled_name, unsigned int buffer_size);
 extern void free_symbol_table(debug_symbol_table * symbol_table);
 extern char const * symbol_name_from_address(unsigned long address, debug_symbol_table const * symbol_table, long * out_offset);
 extern unsigned long base_address_from_symbol_name(char const * name, debug_symbol_table const * symbol_table);

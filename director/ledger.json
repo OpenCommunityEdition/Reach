@@ -1672,5 +1672,38 @@
     "unique_bodies": 631,
     "commit_sha": "7b4e183f0bab693baae173c04d629075c6eb4018",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster34-addr-01",
+    "timestamp_utc": "2026-12-20T20:19:59.464378+00:00",
+    "worker": "agy",
+    "cluster": "tag_resource_cache_address_cache",
+    "allowed_files": [
+      "src/source/omaha/tag_files/tag_resource_cache_address_cache.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (832/832 BYTE_MATCH, 683 unique bodies, 177,624 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/tag_files/tag_resource_cache_address_cache.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 81337,
+    "usage": {
+      "input_tokens": 119745,
+      "output_tokens": 9518,
+      "thinking_tokens": 2255,
+      "cache_read_tokens": 340491,
+      "total_tokens": 129263
+    },
+    "conversation_id": "41f50a88-44ec-4c86-a309-ceb98105ed2a",
+    "baseline_verified_text_bytes": 166896,
+    "after_verified_text_bytes": 177624,
+    "net_new_verified_text_bytes": 10728,
+    "unique_bodies": 683,
+    "commit_sha": "a2cd0042f4eb61424f454e818bc92f56319e487e",
+    "worktree_cleaned": true
   }
 ]

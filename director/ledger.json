@@ -1705,5 +1705,38 @@
     "unique_bodies": 683,
     "commit_sha": "a2cd0042f4eb61424f454e818bc92f56319e487e",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster35-threading-01",
+    "timestamp_utc": "2026-12-20T20:45:13.856987+00:00",
+    "worker": "agy",
+    "cluster": "tag_resource_threading",
+    "allowed_files": [
+      "src/source/omaha/tag_files/tag_resource_threading.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (892/892 BYTE_MATCH, 719 unique bodies, 184,104 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/tag_files/tag_resource_threading.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 51794,
+    "usage": {
+      "input_tokens": 56710,
+      "output_tokens": 6491,
+      "thinking_tokens": 1497,
+      "cache_read_tokens": 190023,
+      "total_tokens": 63201
+    },
+    "conversation_id": "c9125fd1-4fdf-49fc-aee2-605961302200",
+    "baseline_verified_text_bytes": 177624,
+    "after_verified_text_bytes": 184104,
+    "net_new_verified_text_bytes": 6480,
+    "unique_bodies": 719,
+    "commit_sha": "412ed282329bf8f4b7082031f7581b6ebeabf6fb",
+    "worktree_cleaned": true
   }
 ]

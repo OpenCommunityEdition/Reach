@@ -43,6 +43,16 @@ public:
         return m_elements;
     }
 
+    t_type * begin(void)
+    {
+        return m_elements;
+    }
+
+    t_type * end(void)
+    {
+        return m_elements + k_element_count;
+    }
+
     void set_all(t_type const & value)
     {
         for (long index = 0; index < k_element_count; index++)

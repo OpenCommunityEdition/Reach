@@ -123,6 +123,17 @@
       "oracle_verdict": "UNMATCHED size 60B != 88B (plus 11 c_tag_resource_thread_access methods)",
       "instruction_diff": "16.0.11886.0 calls template ctor ??$?0D@?$c_wrapped_array@D@@QAA@AAV0@@Z on by-value c_wrapped_array<char> copies (0x836C5188/0x836C5600/0x836C5BE0) whereas cl.exe 15.00.8153 uses bitwise member copy; also 16.0.11886.0 emits separate addi +64 then addi +8544 on 11 c_tag_resource_thread_access calls (0x836C6E50 etc.) whereas 15.00.8153 folds to +8608.",
       "reason": "15.00.8153 vs 16.0.11886.0 C++ copy-constructor & base-offset folding differences; preflighted in scratch and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "44/45 BYTE_MATCH (8,544B) in preflight",
+      "blocked_function": "??0c_wide_data_partition_recreater@@QAA@PAUs_wide_data_array@@PAUbyte_swap_definition@@PAVc_datum_restorer@@@Z",
+      "rva": "0x8370A5E0",
+      "size_bytes": 108,
+      "oracle_verdict": "UNMATCHED local .rdata nested reloc +0x0 '?restore_datum_from_load@c_wide_data_partition_recreater@@...' MISMATCH (unsupported/misaligned reloc type 0x6 at +0x4 in local .text)",
+      "instruction_diff": "Slot 0 of ??_7c_wide_data_partition_recreater@@6B@ points to ?restore_datum_from_load@c_wide_data_partition_recreater@@ (which itself is 100% BYTE_MATCH and calls __savegprlr_26 via REL24 at +0x4); frozen ppc_coff_oracle.py _verify_local_coff_payload recurses into .text and rejects REL24 inside the first symbol span.",
+      "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload recurses .rdata vtable slots into TU-local .text functions containing REL24; preflighted at 44/45 (8,544B) and parked without dispatching."
     }
   ],
   "sprint_clusters": [

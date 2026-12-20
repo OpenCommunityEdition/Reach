@@ -54,6 +54,81 @@ public:
 	}
 };
 
+template<typename t_type>
+class c_basic_buffer
+{
+public:
+	class c_basic_buffer_checked_caster
+	{
+	public:
+		template<typename t_cast_type>
+		operator t_cast_type *(void)
+		{
+			return m_buffer->get_as_type<t_cast_type>();
+		}
+
+	private:
+		c_basic_buffer<t_type> * m_buffer;
+	};
+
+	class c_basic_buffer_checked_caster_const
+	{
+	public:
+		template<typename t_cast_type>
+		operator t_cast_type const *(void)
+		{
+			return m_buffer->get_as_type<t_cast_type const>();
+		}
+
+	private:
+		c_basic_buffer<t_type> const * m_buffer;
+	};
+
+	c_basic_buffer(void);
+	c_basic_buffer(t_type * buffer, unsigned long size);
+	c_basic_buffer(c_basic_buffer<t_type> buffer, unsigned long offset, unsigned long size);
+	c_basic_buffer_checked_caster checked_cast(void);
+	c_basic_buffer_checked_caster_const checked_cast(void) const;
+	void set_buffer(t_type * buffer, unsigned long size);
+	t_type * begin(void) const;
+	bool empty(void) const;
+	unsigned long size(void) const;
+	t_type * get_range(unsigned long offset, unsigned long size);
+	t_type const * get_range(unsigned long offset, unsigned long size) const;
+
+	template<typename T>
+	T * get_as_type(void)
+	{
+#line 749
+		assert_tag_debug_untracked_jul_11_2011(749, size()==sizeof(T));
+		return get_as_type_from_offset<T>(0);
+	}
+
+	template<typename T>
+	T * get_as_type(void) const
+	{
+#line 755
+		assert_tag_debug_untracked_jul_11_2011(755, size()==sizeof(T));
+		return get_as_type_from_offset<T>(0);
+	}
+
+	template<typename t_cast_type>
+	t_cast_type * get_as_type_from_offset(unsigned long offset)
+	{
+		return static_cast<t_cast_type *>(get_range(offset, sizeof(t_cast_type)));
+	}
+
+	template<typename t_cast_type>
+	t_cast_type * get_as_type_from_offset(unsigned long offset) const
+	{
+		return static_cast<t_cast_type *>(get_range(offset, sizeof(t_cast_type)));
+	}
+
+private:
+	t_type * m_data;
+	unsigned long m_size;
+};
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */

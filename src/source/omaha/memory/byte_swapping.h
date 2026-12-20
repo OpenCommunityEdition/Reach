@@ -46,6 +46,19 @@ extern void byte_swap_memory(void * memory, long count, long code);
 extern byte_swap_definition * byte_swap_definition_verify(byte_swap_definition * definition);
 extern void _byte_swap_data(byte_swap_definition * definition, void * data, long const * codes, long * total_size, long * code_count);
 
+template<typename t_type>
+class c_byte_swap_traits
+{
+public:
+    static byte_swap_definition * get_bs_definition(void)
+    {
+        return byte_swap_definition_verify(&g_bs_definition_internal);
+    }
+
+    static byte_swap_definition * g_bs_definition;
+    static byte_swap_definition g_bs_definition_internal;
+};
+
 /* ---------- globals */
 
 /* ---------- public code */

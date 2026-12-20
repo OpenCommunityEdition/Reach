@@ -79,6 +79,12 @@ public:
         return m_elements[index];
     }
 
+    t_type & operator[](long index)
+    {
+        assert_tag_debug_untracked_jul_11_2011(38, valid(index));
+        return m_elements[index];
+    }
+
     t_type const * get(long index) const
     {
         assert_tag_debug_untracked_jul_11_2011(41, valid(index));
@@ -99,6 +105,11 @@ public:
     {
         assert_tag_debug_untracked_jul_11_2011(42, valid(index));
         return &m_elements[index];
+    }
+
+    t_type * get_elements(void)
+    {
+        return m_elements;
     }
 
     bool valid(void) const

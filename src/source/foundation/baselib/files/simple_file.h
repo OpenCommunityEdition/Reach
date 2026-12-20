@@ -53,6 +53,7 @@ public:
     bool is_silent(void) const;
     void set_debug_filename(char const * filename);
     void set_path(c_file_path const * path);
+    bool is_open(void) const { return m_file_handle != NULL; }
     bool open(long flags);
     void close(void);
     unsigned int get_position(void);

@@ -134,6 +134,17 @@
       "oracle_verdict": "UNMATCHED local .rdata nested reloc +0x0 '?restore_datum_from_load@c_wide_data_partition_recreater@@...' MISMATCH (unsupported/misaligned reloc type 0x6 at +0x4 in local .text)",
       "instruction_diff": "Slot 0 of ??_7c_wide_data_partition_recreater@@6B@ points to ?restore_datum_from_load@c_wide_data_partition_recreater@@ (which itself is 100% BYTE_MATCH and calls __savegprlr_26 via REL24 at +0x4); frozen ppc_coff_oracle.py _verify_local_coff_payload recurses into .text and rejects REL24 inside the first symbol span.",
       "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload recurses .rdata vtable slots into TU-local .text functions containing REL24; preflighted at 44/45 (8,544B) and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "19/38 BYTE_MATCH (1,460B) on first pass in preflight; remaining functions only blocked by static g_reporting_state .bss lookup or minor stack-slot tweaks",
+      "blocked_function": "?debug_memory_register_reporter@@YAXPAVc_debug_memory_reporter@@@Z",
+      "rva": "0x8372FCD0",
+      "size_bytes": 380,
+      "oracle_verdict": "UNMATCHED +0xe0: REFHI/REFLO 'g_reporting_state' failed (local bss 'g_reporting_state' pe_eff=0x86ad8cb0 outside TU .data spans)",
+      "instruction_diff": "splits.txt for debug_memory_reporting.cpp lists .data (0x853186F4..0x85318924) but omits .bss, and symbols.txt names 0x86AD8CB0 as lbl_86AD8CB0; frozen ppc_coff_oracle.py rejects local .bss statics when has_unit_data_split=True and no .bss range exists in splits.txt.",
+      "reason": "Frozen tools/ppc_coff_oracle.py local .bss check fails when TU has .data split in splits.txt, omitted .bss split, and unnamed lbl_ static symbol in symbols.txt; preflighted and parked without dispatching."
     }
   ],
   "sprint_clusters": [

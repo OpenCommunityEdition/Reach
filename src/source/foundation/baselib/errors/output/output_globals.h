@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern void output_debug(char const * format, ...);
+extern void output_debug_string(char const * string);
 
 /* ---------- globals */
 

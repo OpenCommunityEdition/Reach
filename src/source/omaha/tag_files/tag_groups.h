@@ -23,6 +23,9 @@ extern s_tag_block * tag_try_and_get_alternate_stream_block(long tag_index, unsi
 extern void * tag_block_get_element(s_tag_block const * block, long element_index);
 extern bool tag_block_resize(s_tag_block * block, long new_count);
 extern void tag_block_delete_all_elements(s_tag_block * block);
+extern void tag_block_delete_all_elements_internal(s_tag_block * block, bool unknown, char const * name);
+extern unsigned __int64 tag_groups_get_total_allocation_time(void);
+extern char const * tag_group_get_name(unsigned long group_tag);
 
 /* ---------- globals */
 

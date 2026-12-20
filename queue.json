@@ -222,6 +222,17 @@
       "oracle_verdict": "UNMATCHED (15.00.8153 ternary SET_FLAG unsigned short lowering probe fails at +0x570..+0x5c0)",
       "instruction_diff": "Same 15.00.8153 vs 16.0.11886.0 unsigned short info->flags ternary SET_FLAG divergence as files.cpp: retail emits sth 400(r1); lhz 400(r1); sth 4(r9); lhz 400(r1); sth 402(r1) whereas cl.exe 15.00.8153 writes sth 4(r9) directly before reloading lhz 4(r9) -> sth temp.",
       "reason": "15.00.8153 vs 16.0.11886.0 unsigned short ternary SET_FLAG lowering mismatch in file_open; pre-screened via 1s probe and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/cache/cache_file_codec_work.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "39/68 BYTE_MATCH (4,732B) on first pass in preflight",
+      "blocked_function": "??0c_cache_file_async_task_read_stream@@QAA@Us_file_handle@@KK@Z",
+      "rva": "0x8360F7C0",
+      "size_bytes": 120,
+      "oracle_verdict": "UNMATCHED +0x24: REFHI/REFLO '??_7c_cache_file_async_task_read_stream@@6B@' failed (local .rdata nested reloc +0x0 '?read@c_cache_file_async_task_read_stream@@...' MISMATCH (unsupported/misaligned reloc type 0x6 at +0x4 in local .text))",
+      "instruction_diff": "Slot 0 of ??_7c_cache_file_async_task_read_stream@@6B@ points to virtual ?read@... which calls __savegprlr_29 via REL24 (0x6) at +0x04; frozen ppc_coff_oracle.py _verify_local_coff_payload recurses into .text and rejects REL24 inside the first symbol span.",
+      "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload recurses .rdata vtable slots into TU-local .text virtual methods containing REL24; preflighted at 39/68 (4,732B) and parked without dispatching."
     }
   ],
   "sprint_clusters": [

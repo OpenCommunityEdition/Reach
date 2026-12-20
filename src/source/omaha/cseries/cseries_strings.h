@@ -14,7 +14,10 @@ template<long k_maximum_count>
 struct s_static_string
 {
     char m_string[k_maximum_count];
+    typedef char t_buffer[k_maximum_count];
     operator char const *(void) const { return m_string; }
+    t_buffer & get_buffer(void);
+    char const * get_string(void) const;
     void set(char const * string);
     bool is_equal(char const * string) const;
     char const * append(char const * string)

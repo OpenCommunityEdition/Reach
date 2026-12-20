@@ -178,6 +178,17 @@
       "oracle_verdict": "UNMATCHED +0x24: REL24 target '??_H@YAXPAXIHP6APAX0@Z@Z' mismatch (PE target=0x84cf908c) and ??__Fg_restricted_regions ??_I mismatch (0x84cf909c)",
       "instruction_diff": "MSVC EH vector constructor/destructor iterator helpers ??_H / ??_I are unnamed in symbols.txt (lbl_84CF908C / lbl_84CF909C); frozen tools/ppc_coff_oracle.py only aliases __savegprlr_N/__restgprlr_N lbl_* targets.",
       "reason": "Frozen tools/ppc_coff_oracle.py does not recognize unnamed CRT vector ctor/dtor helpers ??_H/??_I at lbl_84CF908C/lbl_84CF909C; probed and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp",
+      "category": "xdk_include_file_macro_path_mismatch",
+      "matched_without_blocker": "16/33 (and 27/33 trivially matchable without XNAMath)",
+      "blocked_function": "?XMLoadUHenDN3@@YA?AU__vector4@@PBU_XMUHENDN3@@@Z",
+      "rva": "0x82E6C9B0",
+      "size_bytes": 436,
+      "oracle_verdict": "UNMATCHED +0x20: REFHI/REFLO '??_C@_0EG@CGKCIGOF@F?3?2Halo?5Reach?9matching?2Reach?2XDK@' failed (local .rdata payload MISMATCH @ 0x82016458)",
+      "instruction_diff": "XDK xnamathconvert.inl XMAssert uses raw __FILE__, embedding 'F:\\Halo Reach-matching\\Reach\\XDK\\9328\\include\\xbox\\xnamathconvert.inl' (463a5c...) instead of 'C:\\SD\\Reach\\Publishing\\Main\\external_libraries\\xdk\\include\\xbox\\xnamathconvert.inl' (433a5c...).",
+      "reason": "XDK <xnamath.h>/<xnamathconvert.inl> XMAssert embeds host __FILE__ path string differing from retail SD build path; preflighted at 16/33 and parked without dispatching."
     }
   ],
   "sprint_clusters": [

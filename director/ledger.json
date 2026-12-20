@@ -1410,5 +1410,36 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster28-async-buffer-02",
+    "timestamp_utc": "2026-12-20T02:22:35.484725+00:00",
+    "worker": "agy",
+    "cluster": "async_buffer",
+    "allowed_files": [
+      "src/source/omaha/cseries/async_buffer.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "WORKER_ERROR",
+    "reason": "agy CLI error (ERROR): print timeout after 10m0s with the turn still in progress; the response is partial",
+    "touched_files": [],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 236363,
+    "usage": {
+      "input_tokens": 81569,
+      "output_tokens": 31278,
+      "thinking_tokens": 29791,
+      "cache_read_tokens": 362442,
+      "total_tokens": 112847
+    },
+    "conversation_id": "9fbc32a6-e970-4802-b252-41811991011e",
+    "baseline_verified_text_bytes": 105036,
+    "after_verified_text_bytes": 105036,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

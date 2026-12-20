@@ -52,6 +52,30 @@ private:
     __int64 volatile m_value;
 };
 
+class c_synchronized_int32
+{
+public:
+    c_synchronized_int32(void);
+    c_synchronized_int32(long initial_value);
+    ~c_synchronized_int32(void);
+
+    operator long(void) const;
+    long peek(void) const volatile;
+    long set(long value);
+    long set_if_equal(long new_value, long comparand);
+    static long set_if_equal_external(long volatile * destination, long new_value, long comparand);
+    long add(long value) volatile;
+    long increment(void) volatile;
+    long decrement(void) volatile;
+    long and(long value) volatile;
+    long or(long value) volatile;
+    long xor(long value) volatile;
+    long set_bit(long bit_index, bool value) volatile;
+    bool test_bit(long bit_index) const volatile;
+
+    long volatile m_value;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

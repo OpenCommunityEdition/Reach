@@ -8,7 +8,15 @@
 
 /* ---------- definitions */
 
+struct s_file_handle
+{
+    unsigned long m_handle;
+};
+
 /* ---------- prototypes */
+
+extern bool file_handle_is_valid(s_file_handle file_handle);
+extern void invalidate_file_handle(s_file_handle * file_handle);
 
 /* ---------- globals */
 

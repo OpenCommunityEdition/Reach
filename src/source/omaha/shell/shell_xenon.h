@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool shell_file_is_utility_drive_path(char const * path);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -8,6 +8,20 @@
 
 /* ---------- definitions */
 
+class c_allocation_interface;
+
+class c_tag_resource_cache_file_access_cache
+{
+public:
+    void allocate_storage(unsigned long count, c_allocation_interface * allocator);
+    void initialize(unsigned long count, c_allocation_interface * allocator);
+    void free_storage(void);
+    void dispose(void);
+
+private:
+    unsigned char m_storage[40];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1606,5 +1606,38 @@
     "unique_bodies": 515,
     "commit_sha": "13ab4bc436ba4dfa702fe5cfbbfc2d8d867df705",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster32-event-manager-01",
+    "timestamp_utc": "2026-12-20T18:59:12.573338+00:00",
+    "worker": "agy",
+    "cluster": "event_manager",
+    "allowed_files": [
+      "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (659/659 BYTE_MATCH, 563 unique bodies, 154,800 net-new .text bytes).",
+    "touched_files": [
+      "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 88679,
+    "usage": {
+      "input_tokens": 75034,
+      "output_tokens": 13777,
+      "thinking_tokens": 2736,
+      "cache_read_tokens": 156560,
+      "total_tokens": 88811
+    },
+    "conversation_id": "fc9d0a3c-7990-456c-bf20-a1e56db838ee",
+    "baseline_verified_text_bytes": 139092,
+    "after_verified_text_bytes": 154800,
+    "net_new_verified_text_bytes": 15708,
+    "unique_bodies": 563,
+    "commit_sha": "491df9c2c1d105453fd34b08fd9754cf28cc127b",
+    "worktree_cleaned": true
   }
 ]

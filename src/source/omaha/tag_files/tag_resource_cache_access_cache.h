@@ -6,6 +6,12 @@
 
 /* ---------- constants */
 
+enum e_tag_resource_access_state_bit
+{
+	_tag_resource_access_state_unknown0 = 0,
+	_tag_resource_access_state_unknown1 = 1,
+};
+
 /* ---------- definitions */
 
 class c_allocation_interface;
@@ -17,6 +23,9 @@ public:
     void initialize(unsigned long count, c_allocation_interface * allocator);
     void free_storage(void);
     void dispose(void);
+    void clear(void);
+    void set_resource(long resource_handle, unsigned __int64 snapshot, void * address);
+    void set_resource_flag(long resource_handle, e_tag_resource_access_state_bit bit);
 
 private:
     unsigned char m_storage[40];

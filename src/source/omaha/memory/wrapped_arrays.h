@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include <algorithm>
+
 #include "core\corelib\cseries\cseries_asserts.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
@@ -41,9 +43,30 @@ public:
 		return get_super_class()->begin()[index];
 	}
 
+	t_element const &operator[](long index) const
+	{
+		assert_tag_debug_untracked_jul_11_2011(42, valid_index(index));
+		return get_super_class()->begin()[index];
+	}
+
 	t_element *begin(void)
 	{
 		return get_super_class()->begin();
+	}
+
+	t_element const *begin(void) const
+	{
+		return get_super_class()->begin();
+	}
+
+	t_element *end(void)
+	{
+		return get_super_class()->end();
+	}
+
+	void set_all(t_element const &value)
+	{
+		std::fill(begin(), end(), value);
 	}
 
 	t_element *get_element(long index)
@@ -71,6 +94,11 @@ class c_wrapped_array_no_init :
 {
 public:
 	t_element *begin(void)
+	{
+		return m_elements;
+	}
+
+	t_element const *begin(void) const
 	{
 		return m_elements;
 	}
@@ -289,6 +317,39 @@ public:
 private:
 	t_type * m_data;
 	unsigned long m_size;
+};
+
+#define k_int32_bits 32
+#define k_int32_bits_bits 5
+typedef long int32;
+
+template<typename t_interface>
+class c_bit_vector_operator_interface :
+	public c_recursive_template_pattern<t_interface>
+{
+public:
+	void clear(void);
+	void set(long index, bool value);
+	bool test(long index) const;
+	long bit_count(void) const;
+};
+
+class c_wrapped_flags :
+	public c_bit_vector_operator_interface<c_wrapped_flags>
+{
+public:
+	long bit_count(void) const;
+	void set_bits(void * bits, unsigned long max_bit_count);
+	inline void set_bits(c_basic_buffer<void> storage, unsigned long max_bit_count)
+	{
+		assert_tag_debug_untracked_jul_11_2011(1236, storage.size()>=(((((max_bit_count)+(k_int32_bits-1))>>k_int32_bits_bits))*sizeof(int32)));
+		m_bit_storage = storage.begin();
+		m_bit_count = max_bit_count;
+	}
+
+private:
+	void * m_bit_storage;
+	long m_bit_count;
 };
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

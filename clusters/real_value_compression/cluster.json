@@ -1,0 +1,245 @@
+{
+  "cluster": "real_value_compression",
+  "description": "Real value quantization, quaternion compression, and XNA vector formats (33 functions, 10392B .text)",
+  "tus": [
+    "src/source/omaha/math/real_value_compression.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/real_value_compression.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/math/matrix_math.h"
+  ],
+  "functions": [
+    {
+      "name": "get_real_vector3d",
+      "symbol": "?get_real_vector3d@c_dword_unit_vector@@QBAXPATvector3d@@@Z",
+      "rva": "0x82e6ad50",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "set_real_vector3d",
+      "symbol": "?set_real_vector3d@c_dword_unit_vector@@QAAXPBTvector3d@@@Z",
+      "rva": "0x82e6ad90",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "get_raw_long",
+      "symbol": "?get_raw_long@c_dword_unit_vector@@QBAKXZ",
+      "rva": "0x82e6adc8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "get_real_point3d",
+      "symbol": "?get_real_point3d@c_word_quantized_position@@QBAXPBTreal_rectangle3d@@PATreal_point3d@@@Z",
+      "rva": "0x82e6add8",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "set_real_point3d",
+      "symbol": "?set_real_point3d@c_word_quantized_position@@QAAXPBTreal_rectangle3d@@PBTreal_point3d@@@Z",
+      "rva": "0x82e6af70",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "get_real_quaternion",
+      "symbol": "?get_real_quaternion@c_short_quaternion@@QBAXPAUreal32_quaternion@@@Z",
+      "rva": "0x82e6b340",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "set_real_quaternion",
+      "symbol": "?set_real_quaternion@c_short_quaternion@@QAAXPAUreal32_quaternion@@@Z",
+      "rva": "0x82e6b558",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "get_real_matrix4x3",
+      "symbol": "?get_real_matrix4x3@c_short_quaternion@@QBAXPAUreal_matrix4x3@@@Z",
+      "rva": "0x82e6b740",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "set_real_matrix4x3",
+      "symbol": "?set_real_matrix4x3@c_short_quaternion@@QAAXPBUreal_matrix4x3@@@Z",
+      "rva": "0x82e6b780",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_to_int8",
+      "symbol": "?compress_real_to_int8@@YAEM@Z",
+      "rva": "0x82e6b7c0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_to_int8_clamp",
+      "symbol": "?compress_real_to_int8_clamp@@YAEM@Z",
+      "rva": "0x82e6b898",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_to_short_int16_clamp",
+      "symbol": "?compress_real_to_short_int16_clamp@@YAFM@Z",
+      "rva": "0x82e6ba10",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_to_word_int16_clamp",
+      "symbol": "?compress_real_to_word_int16_clamp@@YAGM@Z",
+      "rva": "0x82e6bb90",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "uncompress_word_to_real_normalized",
+      "symbol": "?uncompress_word_to_real_normalized@@YAMG@Z",
+      "rva": "0x82e6bd10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_vector4d_normalized_to_UDec4",
+      "symbol": "?compress_real_vector4d_normalized_to_UDec4@@YAKPBTvector4d@@@Z",
+      "rva": "0x82e6bd40",
+      "size_bytes": 1252,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "uncompress_UDec4_to_real_vector4d_normalized",
+      "symbol": "?uncompress_UDec4_to_real_vector4d_normalized@@YAXKPATvector4d@@@Z",
+      "rva": "0x82e6c228",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_vector3d_normalized_to_DHenN3",
+      "symbol": "?compress_real_vector3d_normalized_to_DHenN3@@YAKPBTvector3d@@@Z",
+      "rva": "0x82e6c300",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "uncompress_DHenN3_to_real_vector3d_normalized",
+      "symbol": "?uncompress_DHenN3_to_real_vector3d_normalized@@YAXKPATvector3d@@@Z",
+      "rva": "0x82e6c5c8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_vector3d_to_DHen3",
+      "symbol": "?compress_real_vector3d_to_DHen3@@YAKPBTvector3d@@@Z",
+      "rva": "0x82e6c658",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "compress_real_vector3d_to_UHenDN3",
+      "symbol": "?compress_real_vector3d_to_UHenDN3@@YAKPBTvector3d@@@Z",
+      "rva": "0x82e6c720",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "uncompress_DHen3_to_real_vector3d",
+      "symbol": "?uncompress_DHen3_to_real_vector3d@@YAXKPATvector3d@@@Z",
+      "rva": "0x82e6c7e8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "uncompress_UHenDN3_to_real_vector3d",
+      "symbol": "?uncompress_UHenDN3_to_real_vector3d@@YAXKPATvector3d@@@Z",
+      "rva": "0x82e6c878",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "uncompress_int8_to_real",
+      "symbol": "?uncompress_int8_to_real@@YAME@Z",
+      "rva": "0x82e6c908",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "uncompress_int16_to_real",
+      "symbol": "?uncompress_int16_to_real@@YAMF@Z",
+      "rva": "0x82e6c938",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0_XMUHENDN3@@QAA@XZ",
+      "rva": "0x82e6c980",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0_XMDHENN3@@QAA@XZ",
+      "rva": "0x82e6c990",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0_XMDHEN3@@QAA@XZ",
+      "rva": "0x82e6c9a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "XMLoadUHenDN3",
+      "symbol": "?XMLoadUHenDN3@@YA?AU__vector4@@PBU_XMUHENDN3@@@Z",
+      "rva": "0x82e6c9b0",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "XMLoadDHenN3",
+      "symbol": "?XMLoadDHenN3@@YA?AU__vector4@@PBU_XMDHENN3@@@Z",
+      "rva": "0x82e6cb68",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "XMLoadDHen3",
+      "symbol": "?XMLoadDHen3@@YA?AU__vector4@@PBU_XMDHEN3@@@Z",
+      "rva": "0x82e6cd20",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "XMStoreUHenDN3",
+      "symbol": "?XMStoreUHenDN3@@YAXPAU_XMUHENDN3@@U__vector4@@@Z",
+      "rva": "0x82e6cea8",
+      "size_bytes": 732,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "XMStoreDHenN3",
+      "symbol": "?XMStoreDHenN3@@YAXPAU_XMDHENN3@@U__vector4@@@Z",
+      "rva": "0x82e6d188",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    },
+    {
+      "name": "XMStoreDHen3",
+      "symbol": "?XMStoreDHen3@@YAXPAU_XMDHEN3@@U__vector4@@@Z",
+      "rva": "0x82e6d440",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/math/real_value_compression.cpp"
+    }
+  ]
+}

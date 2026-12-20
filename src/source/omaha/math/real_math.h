@@ -506,5 +506,12 @@ extern bool ray_intersection2d(real_point2d const * origin0, vector2d const * di
 extern bool vector_intersects_triangle3d(real_point3d const * origin, vector3d const * ray, real_point3d const * p0, real_point3d const * p1, real_point3d const * p2, real * out_t, real * out_u, real * out_v);
 extern void closest_point_on_line2d(real_point2d const * point, real_point2d const * line_point, vector2d const * line_vector, real_point2d * closest_point, real * out_t);
 extern real point_to_line_distance_squared2d(real_point2d const * point, real_point2d const * line_point, vector2d const * line_vector);
+extern real real_sgn(real value);
+extern real real_pin(real value, real minimum, real maximum);
+extern real floor(real value);
+extern vector3d * set_real_vector3d(vector3d * v, real i, real j, real k);
+extern real_point3d * set_real_point3d(real_point3d * p, real x, real y, real z);
+extern void quaternion_normalize(real32_quaternion * q);
+extern bool valid_real_quaternion(real32_quaternion const * q);
 
 #endif // __REAL_MATH_H__

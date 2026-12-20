@@ -200,6 +200,17 @@
       "oracle_verdict": "UNMATCHED size 256B != 264B (and 0x82DAAF08 file_reference_remove_name 160B != 168B)",
       "instruction_diff": "Known cl.exe 15.00.8153 vs 16.0.11886.0 ternary SET_FLAG/SET_BIT ((v) ? ((f) |= FLAG(b)) : ((f) &= ~FLAG(b))) on unsigned short info->flags: retail (16.0.11886.0) materializes extra temp short slots 84(r1)/86(r1)/88(r1) (+8B, 9421FF90) whereas 15.00.8153 omits the result-copy temp 86(r1) (9421FFA0, -8B).",
       "reason": "15.00.8153 vs 16.0.11886.0 ternary SET_FLAG/SET_BIT temporary materialization mismatch on unsigned short; pre-screened at 19/26 and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/cseries/stack_walk_windows.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "23/31 BYTE_MATCH (2,972B) + 7/31 pure stack-slot renames; only initialize_section_table blocked",
+      "blocked_function": "?initialize_section_table@@YA_NXZ",
+      "rva": "0x8330A7E8",
+      "size_bytes": 404,
+      "oracle_verdict": "UNMATCHED +0x3c: REFHI/REFLO '__ImageBase' target mismatch (pe_eff=0x82000000)",
+      "instruction_diff": "mod_load.BaseAddress == &__ImageBase emits lis r6, 0x8200; addi r5, r6, 0 resolved at link time to 0x82000000, whereas __ImageBase is absent from symbols.txt and frozen tools/ppc_coff_oracle.py cannot match its REFHI/REFLO against anchors.",
+      "reason": "Frozen tools/ppc_coff_oracle.py lacks __ImageBase=0x82000000 fallback when absent from symbols.txt; preflighted at 23/31 and parked without dispatching."
     }
   ],
   "sprint_clusters": [

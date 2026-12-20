@@ -17,7 +17,19 @@ template<typename t_type>
 class c_basic_buffer
 {
 public:
+    class c_basic_buffer_checked_caster
+    {
+    public:
+        template<typename t_cast_type>
+        operator t_cast_type *(void);
+    private:
+        c_basic_buffer<t_type> * m_buffer;
+    };
+
     c_basic_buffer(void);
+    c_basic_buffer(t_type * buffer, unsigned long size);
+    c_basic_buffer(c_basic_buffer<t_type> buffer, unsigned long offset, unsigned long size);
+    c_basic_buffer_checked_caster checked_cast(void);
     void set_buffer(t_type * buffer, unsigned long size);
     t_type * begin(void) const;
     bool empty(void) const;

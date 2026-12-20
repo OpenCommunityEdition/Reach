@@ -101,6 +101,17 @@
       "oracle_verdict": "UNMATCHED in preflight",
       "instruction_diff": "+0x06cc..+0x0720 (destination_bitmap->flags) and +0x0ecc..+0x0f20 (destination_bitmap->more_flags): retail 16.0.11886.0 lowers SET_FLAG(ptr->uchar, ...) by storing clrlwi to stack temp 164(r1)/216(r1) before stb ptr->field then copying temp to 165(r1)/217(r1) (10 instrs/arm), whereas cl.exe 15.00.8153 stores directly via stb ptr->field then reloads lbz ptr->field for the ternary temp (9 instrs/arm).",
       "reason": "15.00.8153 vs 16.0.11886.0 /Od SET_FLAG ternary on byte struct field codegen divergence; preflighted in scratch and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_field_visitor.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "50/52 BYTE_MATCH (7,808B) + visit_tag_interop_recursive (220B) trivial stack-slot rename in preflight",
+      "blocked_function": "?visit_tag_struct_recursive_internal@c_tag_field_visitor@@AAA_NPBUs_tag_struct_definition@@JAAV?$c_basic_buffer@X@@@Z",
+      "rva": "0x833C2850",
+      "size_bytes": 524,
+      "oracle_verdict": "NEAR_MATCH (95.4%, 125/131 words, cand=524B vs ref=524B)",
+      "instruction_diff": "0x000..0x1a0 100.0% identical; +0x1a4/+0x1b4/+0x1e4: retail 16.0.11886.0 allocates r5/r4/r8 vs cl.exe 15.00.8153 r6/r5/r9 after virtual bctrl calls at +0x19c/+0x1dc.",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od post-bctrl scratch register round-robin difference; preflighted in scratch and parked without dispatching."
     }
   ],
   "sprint_clusters": [

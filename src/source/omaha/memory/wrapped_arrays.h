@@ -19,6 +19,7 @@ class c_array_operator_interface
 {
 public:
 	t_element &operator[](long index);
+	t_element *get_elements(void);
 };
 
 template<typename t_element>
@@ -26,6 +27,7 @@ class c_wrapped_array_no_init :
 	public c_array_operator_interface<c_wrapped_array_no_init<t_element>, t_element>
 {
 public:
+	long count(void) const;
 	void set_elements(t_element *elements, long element_count)
 	{
 		assert_tag_debug_untracked_jul_11_2011(233, element_count>=0);
@@ -43,6 +45,8 @@ class c_wrapped_array :
 	public c_wrapped_array_no_init<t_element>
 {
 public:
+	c_wrapped_array(t_element *elements, long element_count);
+
 	template<long k_count>
 	c_wrapped_array(t_element (&elements)[k_count])
 	{

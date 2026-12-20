@@ -34,7 +34,7 @@ extern long restricted_region_get_mirror_count(long index);
 extern bool restricted_region_publish_to_mirror(long index);
 extern bool restricted_region_publish_to_mirror_blocking(long index);
 extern void restricted_region_reset_mirrors(long index);
-extern long restricted_region_add_member(long index, char const * name, char const * file, unsigned int size, long alignment_bits, void (* tls_update_callback)(void *), void * a6, void * a7);
+extern long restricted_region_add_member(long index, char const * name, char const * file, unsigned int size, long alignment_bits, void (* tls_update_callback)(void *), void (* primary_update_callback)(void *), void (* mirror_update_callback)(void *));
 extern void restricted_region_free_member(long index, long member_index);
 extern unsigned long restricted_region_get_member_offset(long index, long member_index);
 extern void * restricted_region_get_member_address(long index, long member_index);

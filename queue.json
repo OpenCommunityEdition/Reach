@@ -192,14 +192,14 @@
     },
     {
       "tu_file": "src/source/omaha/cseries/stack_walk_windows.cpp",
-      "category": "frozen_oracle_limitation",
-      "matched_without_blocker": "23/31 BYTE_MATCH (2,972B) + 7/31 pure stack-slot renames; only initialize_section_table blocked",
-      "blocked_function": "?initialize_section_table@@YA_NXZ",
-      "rva": "0x8330A7E8",
-      "size_bytes": 404,
-      "oracle_verdict": "UNMATCHED +0x3c: REFHI/REFLO '__ImageBase' target mismatch (pe_eff=0x82000000)",
-      "instruction_diff": "mod_load.BaseAddress == &__ImageBase emits lis r6, 0x8200; addi r5, r6, 0 resolved at link time to 0x82000000, whereas __ImageBase is absent from symbols.txt and frozen tools/ppc_coff_oracle.py cannot match its REFHI/REFLO against anchors.",
-      "reason": "Frozen tools/ppc_coff_oracle.py lacks __ImageBase=0x82000000 fallback when absent from symbols.txt; preflighted at 23/31 and parked without dispatching."
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "29/31 BYTE_MATCH in preflight; load_symbol_table (3,884B) 102/102 calls aligned",
+      "blocked_function": "?stack_walk_print_internal@@YAXPAUs_file_reference@@PAU_CONTEXT@@JPBK_N@Z",
+      "rva": "0x83308D90",
+      "size_bytes": 200,
+      "oracle_verdict": "UNMATCHED (cand=200B vs ref=200B, identical control flow/frame, +0x20 cand=0x89610097 r11 vs pe=0x89210097 r9)",
+      "instruction_diff": "Retail 16.0.11886.0 begins c2 /Od scratch register round-robin at r9 (+0x020 lbz r9, 0x97(r1)) -> r8..r3 -> r11..r8, whereas XDK 9328 cl.exe 15.00.8153 resets scratch round-robin to r11 (+0x020 lbz r11, 0x97(r1)) -> r10..r3 across identical 200B instructions/stack layout even when preceded by all 100%-matched functions.",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od scratch-register starting index divergence on stack_walk_print_internal; 29/31 matched & header layout kept on main, TU parked without dispatching."
     },
     {
       "tu_file": "src/source/omaha/tag_files/files_windows.cpp",

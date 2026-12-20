@@ -22,6 +22,7 @@ struct s_file_reference
 extern s_file_reference * file_reference_create_from_path(s_file_reference * reference, char const * path, bool is_directory);
 extern bool file_exists(s_file_reference const * reference);
 extern bool file_write(s_file_reference * reference, unsigned long size, void const * buffer);
+extern bool file_delete(s_file_reference * reference);
 
 /* ---------- globals */
 

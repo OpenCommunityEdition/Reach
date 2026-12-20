@@ -57,6 +57,7 @@ public:
 
     static byte_swap_definition * g_bs_definition;
     static byte_swap_definition g_bs_definition_internal;
+    static long const g_bs_codes_internal[];
 };
 
 /* ---------- globals */

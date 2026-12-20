@@ -27,6 +27,16 @@ struct s_event_properties
     long category_index;
 };
 
+class c_event_wrapper
+{
+public:
+    c_event_wrapper(s_event_properties const * properties);
+    long process(char const * format, ...);
+
+private:
+    long m_unknown;
+};
+
 /* ---------- prototypes */
 
 bool event_level_query(e_event_level level);

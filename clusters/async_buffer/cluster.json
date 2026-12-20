@@ -1,0 +1,278 @@
+{
+  "cluster": "async_buffer",
+  "description": "Cluster #28: c_async_buffer_set double-buffered async file I/O (37 functions, 12492B .text)",
+  "tus": [
+    "src/source/omaha/cseries/async_buffer.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/async_buffer.h",
+    "src/source/baselib/synchronized_value_windows.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/foundation/threadlib/async/async.h",
+    "src/source/omaha/cseries/async_spasm.h",
+    "src/source/omaha/cseries/async_io_windows.h",
+    "src/source/omaha/tag_files/files_windows.h",
+    "src/source/omaha/shell/shell_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "_ctor",
+      "symbol": "??0c_async_buffer_set@@QAA@JJJ@Z",
+      "rva": "0x8332ff40",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_async_buffer_set_base@@IAA@J@Z",
+      "rva": "0x8332ffa8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "Us_async_buffer_ctor",
+      "symbol": "??0?$s_static_array@Us_async_buffer@@$02@@QAA@XZ",
+      "rva": "0x83330038",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0s_async_buffer@@QAA@XZ",
+      "rva": "0x83330078",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "initialize",
+      "symbol": "?initialize@c_async_buffer_set@@QAAXXZ",
+      "rva": "0x833300b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "allocate_storage",
+      "symbol": "?allocate_storage@c_async_buffer_set@@QAA_NPAVc_allocation_interface@@J@Z",
+      "rva": "0x833300e0",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "get_buffer_count",
+      "symbol": "?get_buffer_count@c_async_buffer_set_base@@IBAJXZ",
+      "rva": "0x833303d8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "get_buffer",
+      "symbol": "?get_buffer@c_async_buffer_set_base@@IAAPAUs_async_buffer@@J@Z",
+      "rva": "0x833303e8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "use_external_storage",
+      "symbol": "?use_external_storage@c_async_buffer_set@@QAAXPAPADJJ@Z",
+      "rva": "0x83330420",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "release_storage",
+      "symbol": "?release_storage@c_async_buffer_set@@QAAXPAVc_allocation_interface@@@Z",
+      "rva": "0x833305b8",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "open_file",
+      "symbol": "?open_file@c_async_buffer_set@@QAA_NPBDW4e_async_buffer_file_access@@W4e_async_buffer_disposition@@@Z",
+      "rva": "0x83330730",
+      "size_bytes": 1616,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "close_file",
+      "symbol": "?close_file@c_async_buffer_set@@QAA_NXZ",
+      "rva": "0x83330d80",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "write",
+      "symbol": "?write@c_async_buffer_set@@QAAXPBXJPAJPA_N@Z",
+      "rva": "0x83330f80",
+      "size_bytes": 1012,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "read",
+      "symbol": "?read@c_async_buffer_set@@QAAXPAXJPAJ@Z",
+      "rva": "0x83331378",
+      "size_bytes": 1004,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "at_end_of_file",
+      "symbol": "?at_end_of_file@c_async_buffer_set@@QBA_NXZ",
+      "rva": "0x83331768",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "consume_bytes",
+      "symbol": "?consume_bytes@c_async_buffer_set@@AAAJPBXJ@Z",
+      "rva": "0x83331778",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "fill_bytes",
+      "symbol": "?fill_bytes@c_async_buffer_set@@AAAJPAXJ@Z",
+      "rva": "0x833318a8",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "complete_pending_async_buffer_activity",
+      "symbol": "?complete_pending_async_buffer_activity@c_async_buffer_set@@AAAXXZ",
+      "rva": "0x83331a58",
+      "size_bytes": 844,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "handle_state",
+      "symbol": "?handle_state@c_async_buffer_set@@AAA_NW4e_async_buffer_state@@@Z",
+      "rva": "0x83331da8",
+      "size_bytes": 636,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "prime_buffers_for_reading",
+      "symbol": "?prime_buffers_for_reading@c_async_buffer_set@@AAAXXZ",
+      "rva": "0x83332028",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "set_position",
+      "symbol": "?set_position@c_async_buffer_set@@QAA_NJ@Z",
+      "rva": "0x83332120",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "get_position",
+      "symbol": "?get_position@c_async_buffer_set@@QAAJXZ",
+      "rva": "0x833322b0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "ready_to_write",
+      "symbol": "?ready_to_write@c_async_buffer_set@@QAA_NXZ",
+      "rva": "0x83332320",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "ready_to_read",
+      "symbol": "?ready_to_read@c_async_buffer_set@@QAA_NXZ",
+      "rva": "0x833323a0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "flush",
+      "symbol": "?flush@c_async_buffer_set@@QAA_NXZ",
+      "rva": "0x83332420",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "is_data_waiting",
+      "symbol": "?is_data_waiting@c_async_buffer_set@@QAA_NXZ",
+      "rva": "0x83332500",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "is_async_io_in_progress",
+      "symbol": "?is_async_io_in_progress@c_async_buffer_set@@QAA_NXZ",
+      "rva": "0x83332590",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "block_until_not_busy",
+      "symbol": "?block_until_not_busy@c_async_buffer_set@@QAAXXZ",
+      "rva": "0x83332618",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "set_state",
+      "symbol": "?set_state@c_async_buffer_set@@QAA_NW4e_async_buffer_state@@@Z",
+      "rva": "0x83332688",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "initialize_internal",
+      "symbol": "?initialize_internal@c_async_buffer_set@@AAAXXZ",
+      "rva": "0x83332700",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "initialize_buffer",
+      "symbol": "?initialize_buffer@c_async_buffer_set@@AAAXJ@Z",
+      "rva": "0x833327d8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "async_write_buffer",
+      "symbol": "?async_write_buffer@c_async_buffer_set@@AAAXJ@Z",
+      "rva": "0x83332868",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "async_read_buffer",
+      "symbol": "?async_read_buffer@c_async_buffer_set@@AAAXJ@Z",
+      "rva": "0x83332af8",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "swap_buffers",
+      "symbol": "?swap_buffers@c_async_buffer_set@@AAAXXZ",
+      "rva": "0x83332d30",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@Us_async_buffer@@$02@@SAJXZ",
+      "rva": "0x83332f80",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_async_buffer@@$02@@QAAAAUs_async_buffer@@J@Z",
+      "rva": "0x83332f88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_async_buffer@@$02@@SA_NJ@Z",
+      "rva": "0x83333010",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp"
+    }
+  ]
+}

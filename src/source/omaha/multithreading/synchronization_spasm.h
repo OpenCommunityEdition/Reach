@@ -12,6 +12,7 @@
 
 enum e_critical_sections
 {
+    _critical_section_tag_resource_thread_access = 54,
     _critical_section_tag_resource_cache_thread_lock_rw = 55,
     _critical_section_tag_resource_cache_thread_lock_publish = 56,
     k_critical_section_count = 84
@@ -19,6 +20,7 @@ enum e_critical_sections
 
 enum e_synchronization_semaphore
 {
+    _synchronization_semaphore_tag_resource_thread_access = 4,
     _synchronization_semaphore_tag_resource_cache_thread_lock = 5,
     k_synchronization_semaphore_count = 11
 };

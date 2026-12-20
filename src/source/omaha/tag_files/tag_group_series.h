@@ -35,6 +35,7 @@ struct s_tag_block_definition
     unsigned char pad[16];
     s_tag_struct_definition *struct_definition;
     __int64 get_exploded_maximum_block_size(void) const;
+    char const *get_block_name(void) const;
 };
 
 struct s_tag_array_definition
@@ -43,12 +44,15 @@ struct s_tag_array_definition
     long element_count;
     unsigned char pad2[4];
     s_tag_struct_definition *struct_definition;
+    long get_element_size(void) const;
+    char const *get_array_name(void) const;
 };
 
 struct s_tag_resource_definition
 {
     unsigned char pad[8];
     s_tag_struct_definition *struct_definition;
+    char const *get_resource_name(void) const;
 };
 
 struct s_tag_persistent_identifier
@@ -77,6 +81,7 @@ struct s_tag_field
     e_tag_field type;
     char const *name;
     void const *definition;
+    void const *custom_data;
 };
 
 template<e_tag_field k_field_type>

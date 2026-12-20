@@ -58,11 +58,14 @@ public:
 	void add_all_external_aggregate_types(void);
 	void add_all_scan_types(void);
 	bool next(void);
+	bool any_fields_set_exist_recursively(void) const;
 	s_tag_field const *field(void) const;
 	void const *address(void) const;
 	char const *name(void) const;
 	long base_address_offset(void) const;
+	unsigned long size(void) const;
 	__int64 external_element_locator_base(void) const;
+	__int64 try_to_get_external_element_locator_base(void) const;
 
 private:
 	unsigned long m_storage[52];
@@ -137,6 +140,7 @@ extern unsigned long tag_get_group_tag(long tag_index);
 extern bool tag_group_enumerate_stream_definition_tags(unsigned long group_tag, c_wrapped_array<unsigned long> *stream_tags, long *count);
 extern bool tag_resource_available(s_tag_resource const *resource);
 extern void *tag_resource_get(s_tag_resource const *resource);
+extern bool tag_resource_is_tracked_externally_from_tag(s_tag_resource const *resource);
 extern bool tag_interop_descriptor_exists(s_tag_interop const *interop);
 extern void *tag_interop_descriptor_get(s_tag_interop const *interop);
 extern char *append_tag_field_name(char *buffer, char const *name, long buffer_length);

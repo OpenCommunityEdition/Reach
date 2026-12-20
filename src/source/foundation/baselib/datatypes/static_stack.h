@@ -18,6 +18,10 @@ template<typename t_type, long k_maximum_count>
 class c_static_stack
 {
 public:
+    c_static_stack(void) : m_count(0)
+    {
+    }
+
     bool valid(long index) const
     {
         assert_tag_debug_untracked_jul_11_2011(22, valid());
@@ -58,6 +62,17 @@ public:
         return m_count++;
     }
 
+    void push_back(t_type const & item)
+    {
+        *get(push()) = item;
+    }
+
+    void pop(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(35, !empty());
+        m_count--;
+    }
+
     t_type const & operator[](long index) const
     {
         assert_tag_debug_untracked_jul_11_2011(37, valid(index));
@@ -71,6 +86,11 @@ public:
     }
 
     t_type const * get_top(void) const
+    {
+        return get(top());
+    }
+
+    t_type * get_top(void)
     {
         return get(top());
     }

@@ -1507,5 +1507,38 @@
     "unique_bodies": 458,
     "commit_sha": "2cdaa0aa8fef641fbcd9a0a3c1f3cd1210345026",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "cluster30-async-01",
+    "timestamp_utc": "2026-12-20T16:47:06.995609+00:00",
+    "worker": "agy",
+    "cluster": "async",
+    "allowed_files": [
+      "src/foundation/threadlib/async/async.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "SCOPE_GATE",
+    "reason": "Forbidden out-of-scope file(s) modified/created: src/source/foundation/threadlib/async/async.cpp",
+    "touched_files": [
+      "src/source/foundation/threadlib/async/async.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 103539,
+    "usage": {
+      "input_tokens": 103877,
+      "output_tokens": 10184,
+      "thinking_tokens": 3872,
+      "cache_read_tokens": 730857,
+      "total_tokens": 114061
+    },
+    "conversation_id": "a97fa06c-dcb0-4591-ac23-309fd7bc8939",
+    "baseline_verified_text_bytes": 122612,
+    "after_verified_text_bytes": 122612,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

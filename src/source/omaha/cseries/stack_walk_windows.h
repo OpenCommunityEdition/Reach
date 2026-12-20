@@ -46,8 +46,10 @@ struct s_section_entry
 
 struct s_section_table
 {
-    s_section_entry * sections;
     long count;
+    s_section_entry * sections;
+    long section_map_count;
+    long * section_map;
 };
 
 /* ---------- prototypes */

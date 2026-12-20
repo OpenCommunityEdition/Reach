@@ -29,6 +29,7 @@ class c_static_string : public s_static_string<k_maximum_count>
 {
 public:
     c_static_string(void);
+    c_static_string(char const * string);
 };
 
 class c_string_builder : public s_static_string<256>

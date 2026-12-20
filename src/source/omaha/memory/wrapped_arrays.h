@@ -14,12 +14,44 @@
 
 /* ---------- definitions */
 
-template<typename t_interface, typename t_element>
-class c_array_operator_interface
+template<typename t_super>
+class c_recursive_template_pattern
 {
 public:
-	t_element &operator[](long index);
+	t_super *get_super_class(void)
+	{
+		return static_cast<t_super *>(this);
+	}
+
+	t_super const *get_super_class(void) const
+	{
+		return static_cast<t_super const *>(this);
+	}
+};
+
+template<typename t_interface, typename t_element>
+class c_array_operator_interface :
+	public c_recursive_template_pattern<t_interface>
+{
+public:
+	t_element &operator[](long index)
+	{
+#line 36
+		assert_tag_debug_untracked_jul_11_2011(36, valid_index(index));
+		return get_super_class()->begin()[index];
+	}
+
 	t_element *get_elements(void);
+
+	long count(void) const
+	{
+		return get_super_class()->count();
+	}
+
+	bool valid_index(long index) const
+	{
+		return static_cast<unsigned long>(index) < static_cast<unsigned long>(count());
+	}
 };
 
 template<typename t_element>
@@ -27,7 +59,16 @@ class c_wrapped_array_no_init :
 	public c_array_operator_interface<c_wrapped_array_no_init<t_element>, t_element>
 {
 public:
-	long count(void) const;
+	t_element *begin(void)
+	{
+		return m_elements;
+	}
+
+	long count(void) const
+	{
+		return m_count;
+	}
+
 	void set_elements(t_element *elements, long element_count)
 	{
 		assert_tag_debug_untracked_jul_11_2011(233, element_count>=0);

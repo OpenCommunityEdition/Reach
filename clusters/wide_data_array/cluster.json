@@ -1,0 +1,337 @@
+{
+  "cluster": "wide_data_array",
+  "description": "Batch A1 TU 1/3: wide_data_array.cpp (45 funcs, 8652B .text)",
+  "tus": [
+    "src/source/omaha/memory/wide_data_array.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/wide_data_array.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/omaha/memory/byte_swapping.h",
+    "src/source/omaha/memory/data_debug.h",
+    "src/source/omaha/memory/data_persist.h",
+    "src/source/omaha/memory/persist.h",
+    "src/source/omaha/memory/wrapped_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "wide_data_partition_datum_new",
+      "symbol": "?wide_data_partition_datum_new@@YA_JPAUs_wide_data_array@@J@Z",
+      "rva": "0x83708bb0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_datum_index_from_partition_and_datum_index",
+      "symbol": "?wide_datum_index_from_partition_and_datum_index@@YA_JJJ@Z",
+      "rva": "0x83708c98",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "partition_index_from_wide_datum_index",
+      "symbol": "?partition_index_from_wide_datum_index@@YAJ_J@Z",
+      "rva": "0x83708d78",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "datum_index_from_wide_datum_index",
+      "symbol": "?datum_index_from_wide_datum_index@@YAJ_J@Z",
+      "rva": "0x83708da0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_initialize_partition",
+      "symbol": "?wide_data_initialize_partition@@YA_NPAUs_wide_data_array@@PAUs_wide_data_partition@@@Z",
+      "rva": "0x83708dc8",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_create_partition",
+      "symbol": "?wide_data_create_partition@@YAJPAUs_wide_data_array@@@Z",
+      "rva": "0x83708f70",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_delete_all",
+      "symbol": "?wide_data_delete_all@@YAXPAUs_wide_data_array@@@Z",
+      "rva": "0x837090c8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_new",
+      "symbol": "?wide_data_new@@YAPAUs_wide_data_array@@PBDJJJJPAVc_allocation_interface@@0J@Z",
+      "rva": "0x837091a0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "get_partition_set_name",
+      "symbol": "?get_partition_set_name@@YAXPBDPAV?$c_static_string@$0CA@@@@Z",
+      "rva": "0x837093f0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_dispose",
+      "symbol": "?wide_data_dispose@@YAXPAUs_wide_data_array@@PBDJ@Z",
+      "rva": "0x837094c8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_datum_get",
+      "symbol": "?wide_datum_get@@YAPAXPAUs_wide_data_array@@_J@Z",
+      "rva": "0x83709580",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_datum_try_and_get",
+      "symbol": "?wide_datum_try_and_get@@YAPAXPBUs_wide_data_array@@_J@Z",
+      "rva": "0x83709748",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_datum_new",
+      "symbol": "?wide_datum_new@@YA_JPAUs_wide_data_array@@@Z",
+      "rva": "0x837098e8",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_datum_delete",
+      "symbol": "?wide_datum_delete@@YAXPAUs_wide_data_array@@_J@Z",
+      "rva": "0x83709ab8",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_first_index",
+      "symbol": "?wide_data_first_index@@YA_JPBUs_wide_data_array@@@Z",
+      "rva": "0x83709c78",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_next_index",
+      "symbol": "?wide_data_next_index@@YA_JPBUs_wide_data_array@@_J@Z",
+      "rva": "0x83709cb0",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_wide_data_partition_persister@@QAA@PAUs_wide_data_array@@PAUbyte_swap_definition@@PAVc_datum_persister@@@Z",
+      "rva": "0x83709ea8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "write_datum_for_save",
+      "symbol": "?write_datum_for_save@c_wide_data_partition_persister@@UAA_NABV?$c_basic_buffer@$$CBX@@PAVc_persist_stream@@@Z",
+      "rva": "0x83709f18",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_wide_data_partition_restorer@@QAA@PAUs_wide_data_array@@PAUbyte_swap_definition@@PAVc_datum_restorer@@@Z",
+      "rva": "0x83709fd0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "restore_datum_from_load",
+      "symbol": "?restore_datum_from_load@c_wide_data_partition_restorer@@UAA_NAAV?$c_basic_buffer@X@@PAVc_persist_stream@@@Z",
+      "rva": "0x8370a040",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_persist_compact_size",
+      "symbol": "?wide_data_persist_compact_size@@YAJPBUs_wide_data_array@@@Z",
+      "rva": "0x8370a0b8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_persist",
+      "symbol": "?wide_data_persist@@YA_NPBUs_wide_data_array@@PAVc_persist_stream@@PAUbyte_swap_definition@@PAVc_datum_persister@@@Z",
+      "rva": "0x8370a1f8",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0s_wide_data_array_header@@QAA@XZ",
+      "rva": "0x8370a398",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_restore",
+      "symbol": "?wide_data_restore@@YA_NPAUs_wide_data_array@@PAVc_persist_stream@@PAUbyte_swap_definition@@PAVc_datum_restorer@@@Z",
+      "rva": "0x8370a3c8",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_wide_data_partition_recreater@@QAA@PAUs_wide_data_array@@PAUbyte_swap_definition@@PAVc_datum_restorer@@@Z",
+      "rva": "0x8370a5e0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "restore_datum_from_load",
+      "symbol": "?restore_datum_from_load@c_wide_data_partition_recreater@@UAA_NAAV?$c_basic_buffer@X@@PAVc_persist_stream@@@Z",
+      "rva": "0x8370a650",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "wide_data_recreate_from_stream",
+      "symbol": "?wide_data_recreate_from_stream@@YA_NPAPAUs_wide_data_array@@PBDJJJJPAVc_allocation_interface@@PAVc_persist_stream@@PAUbyte_swap_definition@@PAVc_datum_restorer@@@Z",
+      "rva": "0x8370a708",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "B?$c_smart_data_array",
+      "symbol": "??B?$c_smart_data_array@Us_wide_data_partition@@@@QBAPAUs_data_array@@XZ",
+      "rva": "0x8370a978",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "C?$c_smart_data_array",
+      "symbol": "??C?$c_smart_data_array@Us_wide_data_partition@@@@QAAPAUs_data_array@@XZ",
+      "rva": "0x8370a988",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "C?$c_smart_data_array",
+      "symbol": "??C?$c_smart_data_array@Us_wide_data_partition@@@@QBAPBUs_data_array@@XZ",
+      "rva": "0x8370a998",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "4?$c_smart_data_array",
+      "symbol": "??4?$c_smart_data_array@Us_wide_data_partition@@@@QAAAAV0@PAUs_data_array@@@Z",
+      "rva": "0x8370a9a8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$c_data_iterator@Us_wide_data_partition@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x8370aa38",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "next",
+      "symbol": "?next@?$c_data_iterator@Us_wide_data_partition@@@@QAA_NXZ",
+      "rva": "0x8370aa70",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "get_datum",
+      "symbol": "?get_datum@?$c_data_iterator@Us_wide_data_partition@@@@QBAPAUs_wide_data_partition@@XZ",
+      "rva": "0x8370aac0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "append",
+      "symbol": "?append@?$s_static_string@$0CA@@@QAAPBDPBD@Z",
+      "rva": "0x8370aad0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$?BUs_wide_data_partition",
+      "symbol": "??$?BUs_wide_data_partition@@@c_basic_buffer_checked_caster_const@?$c_basic_buffer@$$CBX@@QAAPBUs_wide_data_partition@@XZ",
+      "rva": "0x8370ab08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$?BUs_wide_data_partition",
+      "symbol": "??$?BUs_wide_data_partition@@@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPAUs_wide_data_partition@@XZ",
+      "rva": "0x8370ab38",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$write_typed",
+      "symbol": "??$write_typed@Us_wide_data_array_header@@@c_persist_stream@@QAA_NPAUs_wide_data_array_header@@J@Z",
+      "rva": "0x8370ab68",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$read_typed",
+      "symbol": "??$read_typed@Us_wide_data_array_header@@@c_persist_stream@@QAA_NPAUs_wide_data_array_header@@J@Z",
+      "rva": "0x8370abc0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$get_as_type",
+      "symbol": "??$get_as_type@$$CBUs_wide_data_partition@@@?$c_basic_buffer@$$CBX@@QBAPBUs_wide_data_partition@@XZ",
+      "rva": "0x8370ac18",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$get_as_type",
+      "symbol": "??$get_as_type@Us_wide_data_partition@@@?$c_basic_buffer@X@@QAAPAUs_wide_data_partition@@XZ",
+      "rva": "0x8370ac98",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$get_as_type_from_offset",
+      "symbol": "??$get_as_type_from_offset@$$CBUs_wide_data_partition@@@?$c_basic_buffer@$$CBX@@QBAPBUs_wide_data_partition@@K@Z",
+      "rva": "0x8370ad18",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "$get_as_type_from_offset",
+      "symbol": "??$get_as_type_from_offset@Us_wide_data_partition@@@?$c_basic_buffer@X@@QAAPAUs_wide_data_partition@@K@Z",
+      "rva": "0x8370ad50",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "get_bs_definition",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_wide_data_array_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8370ad88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    },
+    {
+      "name": "_dyn_init_?g_bs_definition",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_wide_data_array_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84ff81f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp"
+    }
+  ]
+}

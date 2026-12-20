@@ -4,9 +4,43 @@
 
 /* ---------- headers */
 
+#include "omaha\tag_files\files.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_simple_file_persist_stream
+{
+public:
+    c_simple_file_persist_stream(s_file_reference const * reference, unsigned long flags);
+    c_simple_file_persist_stream(s_file_reference const * reference, unsigned long flags, unsigned __int64 * position_out);
+    c_simple_file_persist_stream(char const * filename, unsigned long flags);
+    c_simple_file_persist_stream(unsigned long flags);
+    c_simple_file_persist_stream(s_file_reference const * reference, char const * filename, unsigned long flags);
+    c_simple_file_persist_stream(s_file_reference const * reference, char const * filename, unsigned long flags, unsigned __int64 * position_out);
+    virtual ~c_simple_file_persist_stream(void);
+
+    virtual bool read(void * buffer, unsigned long size);
+    virtual bool write(void const * buffer, unsigned long size);
+    virtual bool write_extend_to_position(void);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long position);
+    virtual bool get_absolute_position(unsigned long * position_out);
+    virtual bool get_total_size(unsigned long * size_out);
+
+    bool is_open(void) const;
+    bool close(void);
+    bool open(unsigned long flags);
+    unsigned long get_position(void) const;
+    bool set_eof(unsigned long position);
+    void get_file_reference(s_file_reference * reference);
+    s_file_reference const * get_file_reference_const(void) const;
+
+    unsigned char m_stream_storage[0x120 - 4];
+    bool m_open;
+    unsigned char m_tail[3];
+};
 
 /* ---------- prototypes */
 
@@ -15,4 +49,3 @@
 /* ---------- public code */
 
 #endif // __SIMPLE_PERSIST_STREAMS_H__
-

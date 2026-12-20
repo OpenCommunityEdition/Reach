@@ -150,12 +150,12 @@
       "tu_file": "src/source/omaha/tag_files/tag_resource_cache_thread_lock.cpp",
       "category": "frozen_oracle_limitation",
       "matched_without_blocker": "50/63 BYTE_MATCH on first pass in preflight (remaining 11 trivial flag/offset tweaks + 2 leaf sync functions)",
-      "blocked_function": "?peek@?$c_synchronized_pointer@Vc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@@@QDAPAVc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@XZ",
-      "rva": "0x836E4640",
-      "size_bytes": 28,
-      "oracle_verdict": "ValueError: Cannot establish exact leaf extent for '?peek@?$c_synchronized_pointer@...@Z' @ 0x836e4640",
-      "instruction_diff": "Leaf functions c_synchronized_pointer::peek (0x836E4640, uses lwsync xop=598) and c_synchronized_pointer::set (0x836E4660, uses lwsync/mfmsr/wrteei/lwarx/stwcx.) have no .pdata entry and no size in symbols.txt, and frozen tools/ppc_coff_oracle.py bounded_leaf_extent() op=31 allowlist omits PPC sync/atomic extended opcodes.",
-      "reason": "Frozen tools/ppc_coff_oracle.py bounded_leaf_extent() raises ValueError on lwsync/atomic instructions in unsized leaf functions; preflighted and parked without dispatching."
+      "blocked_function": "?set@?$c_synchronized_pointer@Vc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@@@QCAPAVc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@PAV23@@Z",
+      "rva": "0x836E4660",
+      "size_bytes": 60,
+      "oracle_verdict": "ValueError: Cannot establish exact leaf extent for '?set@?$c_synchronized_pointer@Vc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@@@QCAPAVc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@PAV23@@Z' @ 0x836e4660",
+      "instruction_diff": "Leaf function c_synchronized_pointer::set (0x836E4660) uses mtmsrd (op=31, xop=178, 0x7da10164) to restore MSR around lwarx/stwcx.; lwsync/mfmsr/lwarx/stwcx. were added in 9804af2, but bounded_leaf_extent() still lacks xop=178 (mtmsrd), leaving 1/63 function extent unresolved under frozen 9804af2.",
+      "reason": "Frozen tools/ppc_coff_oracle.py bounded_leaf_extent() lacks op=31 xop=178 (mtmsrd) for c_synchronized_pointer::set @ 0x836e4660; skipped in Batch A under 9804af2 freeze."
     },
     {
       "tu_file": "src/source/omaha/tag_files/tag_file_index_builders.cpp",

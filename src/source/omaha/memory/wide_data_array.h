@@ -48,6 +48,42 @@ struct s_wide_data_array_header
     unsigned long signature;
 };
 
+class c_wide_data_partition_persister : public c_datum_persister
+{
+public:
+    c_wide_data_partition_persister(s_wide_data_array * wide_data, byte_swap_definition * definition, c_datum_persister * persister);
+    virtual bool write_datum_for_save(c_basic_buffer<void const> const & datum, c_persist_stream * persist_stream);
+
+private:
+    s_wide_data_array * m_wide_data;
+    byte_swap_definition * m_definition;
+    c_datum_persister * m_persister;
+};
+
+class c_wide_data_partition_restorer : public c_datum_restorer
+{
+public:
+    c_wide_data_partition_restorer(s_wide_data_array * wide_data, byte_swap_definition * definition, c_datum_restorer * restorer);
+    virtual bool restore_datum_from_load(c_basic_buffer<void> & datum, c_persist_stream * persist_stream);
+
+private:
+    s_wide_data_array * m_wide_data;
+    byte_swap_definition * m_definition;
+    c_datum_restorer * m_restorer;
+};
+
+class c_wide_data_partition_recreater : public c_datum_restorer
+{
+public:
+    c_wide_data_partition_recreater(s_wide_data_array * wide_data, byte_swap_definition * definition, c_datum_restorer * restorer);
+    virtual bool restore_datum_from_load(c_basic_buffer<void> & datum, c_persist_stream * persist_stream);
+
+private:
+    s_wide_data_array * m_wide_data;
+    byte_swap_definition * m_definition;
+    c_datum_restorer * m_restorer;
+};
+
 /* ---------- prototypes */
 
 template<typename t_type>

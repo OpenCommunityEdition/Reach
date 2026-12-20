@@ -19,6 +19,7 @@ public:
     void set(char const * string);
     void set_bounded(char const * string, long length);
     char const * append(char const * string);
+    char const * print(char const * format, ...);
     void print_va(char const * format, va_list list);
     char const * get_string(void) const;
     operator char const *(void) const;

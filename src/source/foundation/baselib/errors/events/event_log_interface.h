@@ -8,6 +8,7 @@
 
 enum e_event_log_index
 {
+    k_event_log_invalid = -1,
     _event_log_index_invalid = -1,
     _event_log_index_first = 0,
     k_maximum_event_logs = 32,

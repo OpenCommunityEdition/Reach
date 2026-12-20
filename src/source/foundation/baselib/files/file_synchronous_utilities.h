@@ -21,12 +21,6 @@
 
 /* ---------- prototypes */
 
-template<typename t_type>
-t_type int_min(t_type const & a, t_type const & b)
-{
-    return a < b ? a : b;
-}
-
 extern bool file_delete(c_file_path const * path);
 extern bool file_is_readable(c_file_path const * path);
 extern bool file_create_parent_directories(c_file_path const * path);

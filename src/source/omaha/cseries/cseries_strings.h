@@ -19,6 +19,8 @@ struct s_static_string
     t_buffer & get_buffer(void);
     char const * get_string(void) const;
     void set(char const * string);
+    char const * print(char const * format, ...);
+    long length(void) const;
     bool is_equal(char const * string) const;
     char const * append(char const * string)
     {

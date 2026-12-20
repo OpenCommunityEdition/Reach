@@ -40,7 +40,7 @@ public:
     long mirror_count(void);
     bool mirror_contents(bool blocking);
     void reset_mirrors(void);
-    long add_member(char const * name, char const * file, unsigned int size, long alignment_bits, void (* tls_update_callback)(void *), void * a6, void * a7);
+    long add_member(char const * name, char const * file, unsigned int size, long alignment_bits, void (* tls_update_callback)(void *), void (* a6)(void *), void (* a7)(void *));
     void free_member(long member_index);
     unsigned long get_member_offset(long member_index);
     void clear_membership(void);

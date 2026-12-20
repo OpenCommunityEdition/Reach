@@ -11,6 +11,11 @@ enum e_none_sentinel
     NONE = -1,
 };
 
+template<typename t_type>
+extern bool operator==(t_type const & lhs, e_none_sentinel const & rhs);
+template<typename t_type>
+extern bool operator!=(t_type const & lhs, e_none_sentinel const & rhs);
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

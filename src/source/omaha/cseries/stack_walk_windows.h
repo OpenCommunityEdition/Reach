@@ -31,6 +31,25 @@ struct debug_symbol_table
     char * strings;
 };
 
+struct s_stack_walk_globals
+{
+    char map_name_unused[260];
+    debug_symbol_table default_symbol_table;
+    bool disregard_symbol_names;
+};
+
+struct s_section_entry
+{
+    char name[16];
+    void * base_address;
+};
+
+struct s_section_table
+{
+    s_section_entry * sections;
+    long count;
+};
+
 /* ---------- prototypes */
 
 extern void stack_walk_initialize(void);

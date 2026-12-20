@@ -112,6 +112,17 @@
       "oracle_verdict": "NEAR_MATCH (95.4%, 125/131 words, cand=524B vs ref=524B)",
       "instruction_diff": "0x000..0x1a0 100.0% identical; +0x1a4/+0x1b4/+0x1e4: retail 16.0.11886.0 allocates r5/r4/r8 vs cl.exe 15.00.8153 r6/r5/r9 after virtual bctrl calls at +0x19c/+0x1dc.",
       "reason": "15.00.8153 vs 16.0.11886.0 /Od post-bctrl scratch register round-robin difference; preflighted in scratch and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_file_backend_resource_manager.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "79/110 BYTE_MATCH (6,432B) in preflight",
+      "blocked_function": "?report_memory_brief@c_tag_file_backend_resource_manager_base@@UAAXV?$c_wrapped_array@D@@PAVc_tag_group_dictionary@@@Z",
+      "rva": "0x836C5BE0",
+      "size_bytes": 88,
+      "oracle_verdict": "UNMATCHED size 60B != 88B (plus 11 c_tag_resource_thread_access methods)",
+      "instruction_diff": "16.0.11886.0 calls template ctor ??$?0D@?$c_wrapped_array@D@@QAA@AAV0@@Z on by-value c_wrapped_array<char> copies (0x836C5188/0x836C5600/0x836C5BE0) whereas cl.exe 15.00.8153 uses bitwise member copy; also 16.0.11886.0 emits separate addi +64 then addi +8544 on 11 c_tag_resource_thread_access calls (0x836C6E50 etc.) whereas 15.00.8153 folds to +8608.",
+      "reason": "15.00.8153 vs 16.0.11886.0 C++ copy-constructor & base-offset folding differences; preflighted in scratch and parked without dispatching."
     }
   ],
   "sprint_clusters": [

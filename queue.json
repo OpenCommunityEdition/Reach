@@ -211,6 +211,17 @@
       "oracle_verdict": "UNMATCHED +0x3c: REFHI/REFLO '__ImageBase' target mismatch (pe_eff=0x82000000)",
       "instruction_diff": "mod_load.BaseAddress == &__ImageBase emits lis r6, 0x8200; addi r5, r6, 0 resolved at link time to 0x82000000, whereas __ImageBase is absent from symbols.txt and frozen tools/ppc_coff_oracle.py cannot match its REFHI/REFLO against anchors.",
       "reason": "Frozen tools/ppc_coff_oracle.py lacks __ImageBase=0x82000000 fallback when absent from symbols.txt; preflighted at 23/31 and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/files_windows.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "0/58 (pre-screened cleanly before dispatching)",
+      "blocked_function": "?file_open@@YA_NPAUs_file_reference@@KPAK@Z",
+      "rva": "0x82DA7980",
+      "size_bytes": 1544,
+      "oracle_verdict": "UNMATCHED (15.00.8153 ternary SET_FLAG unsigned short lowering probe fails at +0x570..+0x5c0)",
+      "instruction_diff": "Same 15.00.8153 vs 16.0.11886.0 unsigned short info->flags ternary SET_FLAG divergence as files.cpp: retail emits sth 400(r1); lhz 400(r1); sth 4(r9); lhz 400(r1); sth 402(r1) whereas cl.exe 15.00.8153 writes sth 4(r9) directly before reloading lhz 4(r9) -> sth temp.",
+      "reason": "15.00.8153 vs 16.0.11886.0 unsigned short ternary SET_FLAG lowering mismatch in file_open; pre-screened via 1s probe and parked without dispatching."
     }
   ],
   "sprint_clusters": [

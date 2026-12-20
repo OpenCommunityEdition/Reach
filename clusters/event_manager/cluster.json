@@ -1,0 +1,538 @@
+{
+  "cluster": "event_manager",
+  "description": "Foundation baselib event manager categories, listeners, query/finalize pipeline, and spam suppression (74 functions, 15708B .text) (74 functions, 15708B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/event_manager.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/events/event_manager.h",
+    "src/source/foundation/baselib/errors/events/event_listener.h",
+    "src/source/foundation/baselib/errors/events/event_globals.h",
+    "src/source/foundation/baselib/errors/events/event_log_interface.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/foundation/baselib/files/file_synchronous_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize",
+      "symbol": "?initialize@c_event_manager@@QAAXQ6A?AW4e_event_log_index@@PBD@Z@Z",
+      "rva": "0x83740708",
+      "size_bytes": 600,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "dispose",
+      "symbol": "?dispose@c_event_manager@@QAAXXZ",
+      "rva": "0x83740960",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get_minimum_level",
+      "symbol": "?get_minimum_level@c_event_manager@@QBA?AW4e_event_level@@XZ",
+      "rva": "0x83740990",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get_category_const",
+      "symbol": "?get_category_const@c_event_manager@@QBAPBUs_event_category@@W4e_event_category@@@Z",
+      "rva": "0x837409a0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get_category_writable",
+      "symbol": "?get_category_writable@c_event_manager@@QAAPAUs_event_category@@W4e_event_category@@@Z",
+      "rva": "0x837409d8",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_default_categories",
+      "symbol": "?set_default_categories@c_event_manager@@QAAXJPBUs_event_category_default_configuration@@@Z",
+      "rva": "0x83740a10",
+      "size_bytes": 420,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_output_level",
+      "symbol": "?set_output_level@c_event_manager@@QAAXW4e_event_level@@@Z",
+      "rva": "0x83740bb8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_log_level",
+      "symbol": "?set_log_level@c_event_manager@@QAAXW4e_event_level@@@Z",
+      "rva": "0x83740c48",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_debug_level",
+      "symbol": "?set_debug_level@c_event_manager@@QAAXW4e_event_level@@@Z",
+      "rva": "0x83740cd8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_datamine_level",
+      "symbol": "?set_datamine_level@c_event_manager@@QAAXW4e_event_level@@@Z",
+      "rva": "0x83740d68",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "register_event_log",
+      "symbol": "?register_event_log@c_event_manager@@QAAXW4e_event_manager_tracked_log@@W4e_event_log_index@@@Z",
+      "rva": "0x83740df8",
+      "size_bytes": 172,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "build_correct_category_name",
+      "symbol": "?build_correct_category_name@c_event_manager@@SAXPBDPADJ@Z",
+      "rva": "0x83740ea8",
+      "size_bytes": 412,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "visit_categories_recursive",
+      "symbol": "?visit_categories_recursive@c_event_manager@@QBAXW4e_event_category@@PAVc_event_category_visitor@@@Z",
+      "rva": "0x83741048",
+      "size_bytes": 176,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "describe_category",
+      "symbol": "?describe_category@c_event_manager@@QBAXW4e_event_category@@PADJ@Z",
+      "rva": "0x837410f8",
+      "size_bytes": 632,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "find_category_from_name",
+      "symbol": "?find_category_from_name@c_event_manager@@QBA?AW4e_event_category@@PBD@Z",
+      "rva": "0x83741370",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "create_category_from_name",
+      "symbol": "?create_category_from_name@c_event_manager@@QAA?AW4e_event_category@@PBD@Z",
+      "rva": "0x837413b0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_category_level_by_name",
+      "symbol": "?set_category_level_by_name@c_event_manager@@QAAXPBDW4e_event_manager_category_set_level@@W4e_event_level@@PAVc_event_category_visitor@@@Z",
+      "rva": "0x837413e8",
+      "size_bytes": 320,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "register_listener",
+      "symbol": "?register_listener@c_event_manager@@QAA_NPAVc_event_listener@@@Z",
+      "rva": "0x83741528",
+      "size_bytes": 644,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "unregister_listener",
+      "symbol": "?unregister_listener@c_event_manager@@QAAXPAVc_event_listener@@@Z",
+      "rva": "0x837417b0",
+      "size_bytes": 580,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "query_event",
+      "symbol": "?query_event@c_event_manager@@QBA?AV?$s_flags@W4e_event_response_flags@@K$07@@W4e_event_level@@W4e_event_category@@V?$c_flags_zero_init@W4e_event_generation_flags@@K$00@@@Z",
+      "rva": "0x837419f8",
+      "size_bytes": 1136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "finalize_event",
+      "symbol": "?finalize_event@c_event_manager@@QAAXW4e_event_level@@W4e_event_category@@V?$s_flags@W4e_event_response_flags@@K$07@@PBV?$s_static_string@$0IAA@@@PAUs_event_response@@@Z",
+      "rva": "0x83741e68",
+      "size_bytes": 728,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get_spam_suppression_enabled",
+      "symbol": "?get_spam_suppression_enabled@c_event_manager@@QBA_NXZ",
+      "rva": "0x83742140",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get_current_desired_output",
+      "symbol": "?get_current_desired_output@c_event_manager@@QBA_NXZ",
+      "rva": "0x83742150",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "update_spam_lines",
+      "symbol": "?update_spam_lines@c_event_manager@@QBAJJPAPBD@Z",
+      "rva": "0x837421a0",
+      "size_bytes": 476,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "recalculate_minimum_level",
+      "symbol": "?recalculate_minimum_level@c_event_manager@@AAAXXZ",
+      "rva": "0x83742380",
+      "size_bytes": 224,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "recalculate_minimum_category_level",
+      "symbol": "?recalculate_minimum_category_level@c_event_manager@@AAAXXZ",
+      "rva": "0x83742460",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "update_minimum_category_level",
+      "symbol": "?update_minimum_category_level@c_event_manager@@AAAXW4e_event_level@@@Z",
+      "rva": "0x83742548",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "visit_categories_recursive",
+      "symbol": "?visit_categories_recursive@c_event_manager@@ABAXW4e_event_category@@PAVc_event_category_visitor@@W4e_event_manager_recurse_siblings@@@Z",
+      "rva": "0x83742590",
+      "size_bytes": 344,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_category_properties_recursive",
+      "symbol": "?set_category_properties_recursive@c_event_manager@@AAAXW4e_event_category@@W4e_event_level@@V?$c_flags_zero_init@W4e_event_manager_category_set_level@@K$06@@KKW4e_event_manager_recurse_siblings@@PAVc_event_category_visitor@@@Z",
+      "rva": "0x837426e8",
+      "size_bytes": 700,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "find_or_create_category_from_name_internal",
+      "symbol": "?find_or_create_category_from_name_internal@c_event_manager@@AAA?AW4e_event_category@@PBDW4e_event_manager_allow_category_creation@@@Z",
+      "rva": "0x837429a8",
+      "size_bytes": 384,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "parse_category_substrings",
+      "symbol": "?parse_category_substrings@c_event_manager@@ABAJPBDJJQAY0EA@D@Z",
+      "rva": "0x83742b28",
+      "size_bytes": 588,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "find_or_create_category_from_substrings_recursive",
+      "symbol": "?find_or_create_category_from_substrings_recursive@c_event_manager@@AAA?AW4e_event_category@@W42@JQAY0EA@$$CBDW4e_event_manager_allow_category_creation@@@Z",
+      "rva": "0x83742d78",
+      "size_bytes": 948,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "query_event_spam_suppression",
+      "symbol": "?query_event_spam_suppression@c_event_manager@@AAA_NW4e_event_level@@W4e_event_category@@PBV?$s_static_string@$0IAA@@@K@Z",
+      "rva": "0x83743130",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "add_event_to_spamming_list",
+      "symbol": "?add_event_to_spamming_list@c_event_manager@@AAAXPBV?$s_static_string@$0IAA@@@KPAUs_event_spamming_list_add_result@@@Z",
+      "rva": "0x837431f8",
+      "size_bytes": 684,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@W4e_event_log_index@@$04@@SAJXZ",
+      "rva": "0x837434a8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_memory",
+      "symbol": "?set_memory@?$s_static_array@PAVc_event_listener@@$07@@QAAXJ@Z",
+      "rva": "0x837434b0",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "empty",
+      "symbol": "?empty@?$c_static_stack@Us_event_category@@$0EAA@@@QBA_NXZ",
+      "rva": "0x83743598",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "full",
+      "symbol": "?full@?$c_static_stack@Us_event_category@@$0EAA@@@QBA_NXZ",
+      "rva": "0x83743620",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_static_stack@Us_event_category@@$0EAA@@@QBAJXZ",
+      "rva": "0x837436b0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$c_static_stack@Us_event_category@@$0EAA@@@QAAXXZ",
+      "rva": "0x837436c0",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "push",
+      "symbol": "?push@?$c_static_stack@Us_event_category@@$0EAA@@@QAAJXZ",
+      "rva": "0x837436d8",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_event_category@@$0EAA@@@QBAPBUs_event_category@@J@Z",
+      "rva": "0x83743770",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_event_category@@$0EAA@@@QAAPAUs_event_category@@J@Z",
+      "rva": "0x83743800",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@Us_spamming_event@@$0EA@@@SAJXZ",
+      "rva": "0x83743890",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set_memory",
+      "symbol": "?set_memory@?$s_static_array@Us_spamming_event@@$0EA@@@QAAXJ@Z",
+      "rva": "0x83743898",
+      "size_bytes": 236,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "W4e_event_manager_category_set_level_ctor",
+      "symbol": "??0?$c_flags_zero_init@W4e_event_manager_category_set_level@@K$06@@QAA@XZ",
+      "rva": "0x83743988",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_event_category@@$0EAA@@@QBA_NXZ",
+      "rva": "0x837439b8",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_event_category@@$0EAA@@@QBA_NJ@Z",
+      "rva": "0x83743a00",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$s_static_string@$0IAA@@@QAAXPBD@Z",
+      "rva": "0x83743ab8",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "is_equal",
+      "symbol": "?is_equal@?$s_static_string@$0IAA@@@QBA_NPBD@Z",
+      "rva": "0x83743af0",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$s_flags@W4e_event_response_flags@@K$07@@QAAXXZ",
+      "rva": "0x83743b38",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$s_flags@W4e_event_response_flags@@K$07@@QAAXW4e_event_response_flags@@_N@Z",
+      "rva": "0x83743b50",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "AW4e_event_manager_tracked_log",
+      "symbol": "??$?AW4e_event_manager_tracked_log@@@?$s_static_array@W4e_event_log_index@@$04@@QAAAAW4e_event_log_index@@W4e_event_manager_tracked_log@@@Z",
+      "rva": "0x83743c70",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$s_flags@W4e_event_manager_category_set_level@@K$06@@QAAXXZ",
+      "rva": "0x83743cf8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$s_flags@W4e_event_manager_category_set_level@@K$06@@QBA_NW4e_event_manager_category_set_level@@@Z",
+      "rva": "0x83743d10",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$s_flags@W4e_event_manager_category_set_level@@K$06@@QAAXW4e_event_manager_category_set_level@@_N@Z",
+      "rva": "0x83743db0",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "AJ",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_event_listener@@$07@@QAAAAPAVc_event_listener@@J@Z",
+      "rva": "0x83743ed0",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "AW4e_event_listener",
+      "symbol": "??$?AW4e_event_listener@@@?$s_static_array@PAVc_event_listener@@$07@@QAAAAPAVc_event_listener@@W4e_event_listener@@@Z",
+      "rva": "0x83743f58",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$s_flags@W4e_event_generation_flags@@K$00@@QBA_NW4e_event_generation_flags@@@Z",
+      "rva": "0x83743fe0",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "AJ",
+      "symbol": "??$?AJ@?$s_static_array@W4e_event_log_index@@$04@@QAAAAW4e_event_log_index@@J@Z",
+      "rva": "0x83744080",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_spamming_event@@$0EA@@@QBAABUs_spamming_event@@J@Z",
+      "rva": "0x83744108",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "int_min",
+      "symbol": "??$int_min@W4e_event_level@@@@YA?AW4e_event_level@@ABW40@0@Z",
+      "rva": "0x83744190",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_spamming_event@@$0EA@@@QAAAAUs_spamming_event@@J@Z",
+      "rva": "0x837441d8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$s_flags@W4e_event_response_flags@@K$07@@QBA_NXZ",
+      "rva": "0x83744260",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$s_flags@W4e_event_manager_category_set_level@@K$06@@SA_NW4e_event_manager_category_set_level@@@Z",
+      "rva": "0x837442c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$s_flags@W4e_event_manager_category_set_level@@K$06@@QBA_NXZ",
+      "rva": "0x83744300",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$s_flags@W4e_event_manager_category_set_level@@K$06@@CAKW4e_event_manager_category_set_level@@@Z",
+      "rva": "0x83744360",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "??$valid@W4e_event_listener@@@?$s_static_array@PAVc_event_listener@@$07@@SA_NW4e_event_listener@@@Z",
+      "rva": "0x83744380",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$s_flags@W4e_event_generation_flags@@K$00@@SA_NW4e_event_generation_flags@@@Z",
+      "rva": "0x837443c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$s_flags@W4e_event_generation_flags@@K$00@@CAKW4e_event_generation_flags@@@Z",
+      "rva": "0x83744400",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "??$valid@J@?$s_static_array@W4e_event_log_index@@$04@@SA_NJ@Z",
+      "rva": "0x83744420",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_spamming_event@@$0EA@@@SA_NJ@Z",
+      "rva": "0x83744460",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_event_manager_category_set_level@@K$06@@CAKXZ",
+      "rva": "0x837444a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type",
+      "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_event_manager_category_set_level@@K$06@@CAKW4e_event_manager_category_set_level@@@Z",
+      "rva": "0x837444d0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_manager.cpp"
+    }
+  ]
+}

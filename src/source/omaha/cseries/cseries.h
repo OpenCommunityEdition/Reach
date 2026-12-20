@@ -19,6 +19,12 @@ extern __int64 make_int64(long low, long high);
 extern long extract_high_long(__int64 value);
 extern long extract_low_long(__int64 value);
 
+template<typename t_type>
+t_type int_min(t_type const & a, t_type const & b)
+{
+    return a > b ? b : a;
+}
+
 /* ---------- globals */
 
 /* ---------- public code */

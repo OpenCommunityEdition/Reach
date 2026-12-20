@@ -10,12 +10,15 @@
 
 enum e_event_level
 {
+    k_event_level_none = -1,
     _event_verbose = 0,
     _event_status = 1,
     _event_message = 2,
     _event_warning = 3,
     _event_error = 4,
     _event_critical = 5,
+    k_event_level_count = 6,
+    k_event_level_default = _event_message,
 };
 
 /* ---------- definitions */

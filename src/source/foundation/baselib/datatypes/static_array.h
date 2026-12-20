@@ -61,6 +61,28 @@ public:
         }
     }
 
+    void set_memory(long value)
+    {
+        if ((k_element_count * sizeof(t_type)) >= 4096 || (k_element_count * sizeof(t_type)) % sizeof(unsigned long) != 0)
+        {
+            memset_big_crossplatform_internal(m_elements, value, k_element_count * sizeof(t_type));
+        }
+        else if (!pointer_is_aligned(m_elements, 2) || ((k_element_count * sizeof(t_type)) % sizeof(unsigned long) != 0))
+        {
+            memset_big_crossplatform_internal(m_elements, value, k_element_count * sizeof(t_type));
+        }
+        else
+        {
+            unsigned long word_count = (k_element_count * sizeof(t_type)) / sizeof(unsigned long);
+            unsigned long byte_val = value;
+            unsigned long fill_word = (byte_val << 24) | (byte_val << 16) | (byte_val << 8) | byte_val;
+            for (unsigned long word_index = 0; word_index < (k_element_count * sizeof(t_type)) / sizeof(unsigned long); word_index++)
+            {
+                reinterpret_cast<unsigned long *>(m_elements)[word_index] = fill_word;
+            }
+        }
+    }
+
     typedef long int32;
 
     template<typename t_index>
@@ -96,6 +118,11 @@ public:
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */
+
+#ifndef __CSERIES_MEMORY_H__
+extern void * memset_big_crossplatform_internal(void * destination, int c, size_t size);
+extern bool pointer_is_aligned(void const * pointer, long alignment_bits);
+#endif
 
 /* ---------- globals */
 

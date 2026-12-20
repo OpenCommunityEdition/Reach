@@ -189,6 +189,17 @@
       "oracle_verdict": "UNMATCHED +0x20: REFHI/REFLO '??_C@_0EG@CGKCIGOF@F?3?2Halo?5Reach?9matching?2Reach?2XDK@' failed (local .rdata payload MISMATCH @ 0x82016458)",
       "instruction_diff": "XDK xnamathconvert.inl XMAssert uses raw __FILE__, embedding 'F:\\Halo Reach-matching\\Reach\\XDK\\9328\\include\\xbox\\xnamathconvert.inl' (463a5c...) instead of 'C:\\SD\\Reach\\Publishing\\Main\\external_libraries\\xdk\\include\\xbox\\xnamathconvert.inl' (433a5c...).",
       "reason": "XDK <xnamath.h>/<xnamathconvert.inl> XMAssert embeds host __FILE__ path string differing from retail SD build path; preflighted at 16/33 and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/files.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "19/26 BYTE_MATCH (3,792B) + 5/26 stack-slot-only in preflight",
+      "blocked_function": "?file_reference_set_name@@YAPAUs_file_reference@@PAU1@PBD@Z",
+      "rva": "0x82DAAE00",
+      "size_bytes": 264,
+      "oracle_verdict": "UNMATCHED size 256B != 264B (and 0x82DAAF08 file_reference_remove_name 160B != 168B)",
+      "instruction_diff": "Known cl.exe 15.00.8153 vs 16.0.11886.0 ternary SET_FLAG/SET_BIT ((v) ? ((f) |= FLAG(b)) : ((f) &= ~FLAG(b))) on unsigned short info->flags: retail (16.0.11886.0) materializes extra temp short slots 84(r1)/86(r1)/88(r1) (+8B, 9421FF90) whereas 15.00.8153 omits the result-copy temp 86(r1) (9421FFA0, -8B).",
+      "reason": "15.00.8153 vs 16.0.11886.0 ternary SET_FLAG/SET_BIT temporary materialization mismatch on unsigned short; pre-screened at 19/26 and parked without dispatching."
     }
   ],
   "sprint_clusters": [

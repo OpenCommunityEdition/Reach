@@ -1738,5 +1738,43 @@
     "unique_bodies": 719,
     "commit_sha": "412ed282329bf8f4b7082031f7581b6ebeabf6fb",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "batch-a1-01",
+    "timestamp_utc": "2026-12-20T22:56:31.975336+00:00",
+    "worker": "agy",
+    "cluster": "batch-a1",
+    "clusters": [
+      "wide_data_array",
+      "restricted_memory_regions",
+      "stack_walk_windows"
+    ],
+    "allowed_files": [
+      "src/source/omaha/memory/wide_data_array.cpp",
+      "src/source/omaha/cache/restricted_memory_regions.cpp",
+      "src/source/omaha/cseries/stack_walk_windows.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "WORKER_ERROR",
+    "reason": "agy CLI error (ERROR): print timeout after 15m0s with the turn still in progress; the response is partial",
+    "touched_files": [],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 885319,
+    "usage": {
+      "input_tokens": 740506,
+      "output_tokens": 126162,
+      "thinking_tokens": 99269,
+      "cache_read_tokens": 7356134,
+      "total_tokens": 866668
+    },
+    "conversation_id": "621bf506-e7b0-4f2e-8c32-2fc6f67e1608",
+    "baseline_verified_text_bytes": 184104,
+    "after_verified_text_bytes": 184104,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

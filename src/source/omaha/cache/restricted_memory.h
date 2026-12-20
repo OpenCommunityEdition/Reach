@@ -74,7 +74,8 @@ public:
     void remove_mirror_alias(void);
 
     unsigned char m_pre_flags[0x70];
-    unsigned long m_flags;
+    unsigned long m_other_flags : 31;
+    unsigned long m_initialized : 1;
     unsigned char m_storage[0xC9C - 0x74];
 };
 

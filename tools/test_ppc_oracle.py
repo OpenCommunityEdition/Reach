@@ -13,6 +13,10 @@ Proves the PowerPC COFF/PE oracle:
   8. Verifies (h) TLS `IMAGE_REL_PPC_SECRELLO` (`0x0F`) and rejects wrong TLS symbols / offsets.
   9. Verifies (i) leaf extents containing `twi`/`andc` and TU `.bss` in uninitialized PE `.data` tail,
      while rejecting mismatched `.bss` anchors or out-of-TU `.bss` spans.
+ 10. Verifies (j) `.rdata` vtable -> local `.text` virtual methods (`??_7...`), rejecting wrong vtable slot symbols.
+ 11. Verifies (k) `__ImageBase` REFHI/REFLO against `pe.image_base`, rejecting mutated addend.
+ 12. Verifies (l) 16B `lis/addi/mtctr/bctr` long-branch trampolines (`??_H`), rejecting wrong target helper.
+ 13. Verifies (m) leaf sync/atomic opcodes (`lwsync` `bounded_leaf_extent`), rejecting 1-word flip.
 """
 
 from __future__ import annotations
@@ -567,9 +571,9 @@ vector3d const *get_speaker_pos(long index) { return &k_speaker_positions[index]
         bss_sym = "??__Ek_speaker_positions@@YAXXZ"
         bss_va = next(iter(anchors[bss_sym]))
         r9_bss_pos = verify_function(pe, splits, anchors, sorted_vas, sm_uk, bss_coff, bss_sym, bss_va)
-        # Negative control: if TU declares explicit .data splits that exclude k_speaker_positions VA, reject unowned .bss!
+        # Negative control: if TU declares explicit uninitialized .data/.bss splits that exclude k_speaker_positions VA, reject unowned .bss!
         splits_with_data = dict(splits)
-        splits_with_data[sm_uk] = list(splits[sm_uk]) + [(".data", 0x852F25A4, 0x852F25C4)]
+        splits_with_data[sm_uk] = list(splits[sm_uk]) + [(".data", 0x86000000, 0x86000020)]
         r9_bss_neg = verify_function(pe, splits_with_data, anchors, sorted_vas, sm_uk, bss_coff, bss_sym, bss_va)
         ok9 = (
             r9_leaf["match_status"] == "BYTE_MATCH"
@@ -584,10 +588,252 @@ vector3d const *get_speaker_pos(long index) { return &k_speaker_positions[index]
         if not ok9:
             failures.append(f"Test 9: leaf={r9_leaf} bss_pos={r9_bss_pos} bss_neg={r9_bss_neg}")
 
+        # Test 10: (j) Local .rdata vtable -> TU-local .text virtual method + negative slot swap
+        wda_src = r'''
+struct s_wide_data_array;
+struct byte_swap_definition;
+class c_persist_stream;
+template<typename T> class c_basic_buffer;
+class c_datum_restorer {
+public:
+    c_datum_restorer(void);
+    virtual bool restore_datum_from_load(c_basic_buffer<void> &data, c_persist_stream *stream);
+};
+class c_wide_data_partition_recreater : public c_datum_restorer {
+public:
+    c_wide_data_partition_recreater(s_wide_data_array *wide_data, byte_swap_definition *definition, c_datum_restorer *restorer);
+    virtual bool restore_datum_from_load(c_basic_buffer<void> &data, c_persist_stream *stream);
+    s_wide_data_array *m_wide_data;
+    byte_swap_definition *m_definition;
+    c_datum_restorer *m_restorer;
+};
+c_wide_data_partition_recreater::c_wide_data_partition_recreater(
+    s_wide_data_array *wide_data,
+    byte_swap_definition *definition,
+    c_datum_restorer *restorer) :
+    m_wide_data(wide_data),
+    m_definition(definition),
+    m_restorer(restorer)
+{
+}
+bool c_wide_data_partition_recreater::restore_datum_from_load(c_basic_buffer<void> &data, c_persist_stream *stream)
+{
+    volatile long keep = (long)&data;
+    return keep == (long)stream;
+}
+'''
+        wda_coff = _compile_snippet(main_root, ctx, tmp_dir, "wda_vt_test", wda_src)
+        wda_uk = "source/omaha/memory/wide_data_array.cpp"
+        wda_sym = "??0c_wide_data_partition_recreater@@QAA@PAUs_wide_data_array@@PAUbyte_swap_definition@@PAVc_datum_restorer@@@Z"
+        wda_va = next(iter(anchors[wda_sym]))
+        r10_pos = verify_function(pe, splits, anchors, sorted_vas, wda_uk, wda_coff, wda_sym, wda_va)
+        vt_sym = "??_7c_wide_data_partition_recreater@@6B@"
+        _, wda_syms, _ = read_coff(wda_coff)
+        vt_sec = next(sec for _, (nm, _, sec, _) in wda_syms.items() if nm == vt_sym and sec > 0)
+        wda_coff_neg = _patch_coff_reloc_symbol(
+            wda_coff,
+            vt_sec,
+            0x02,
+            "?restore_datum_from_load@c_wide_data_partition_recreater@@UAA_NAAV?$c_basic_buffer@X@@PAVc_persist_stream@@@Z",
+            wda_sym,
+            occurrence=0,
+        )
+        r10_neg = verify_function(pe, splits, anchors, sorted_vas, wda_uk, wda_coff_neg, wda_sym, wda_va)
+        ok10 = (
+            r10_pos["match_status"] == "BYTE_MATCH"
+            and r10_pos["size_bytes"] == 108
+            and (not r10_neg["byte_match"])
+            and r10_neg["match_status"] == "UNMATCHED"
+            and any("MISMATCH" in x for x in r10_neg["relocation_issues"])
+        )
+        print(f"[TEST 10: (j) .rdata vtable -> .text   ] {'PASS' if ok10 else 'FAIL'} -> pos={r10_pos['match_status']}, neg={r10_neg['match_status']}")
+        if not ok10:
+            failures.append(f"Test 10: pos={r10_pos} neg={r10_neg}")
+
+        # Test 11: (k) __ImageBase REFHI/REFLO vs pe.image_base + mutated addend negative
+        img_src = r'''
+#include <xtl.h>
+#include <xbdm.h>
+extern "C" void * __ImageBase;
+enum e_debug_memory_flags { _debug_memory_flag_none = 0 };
+extern void * debug_realloc(void *ptr, unsigned int size, e_debug_memory_flags flags, char const *file, long line, long, char const *, char const *, char const *);
+extern char * csstrnzcpy(char *dst, char const *src, unsigned int size);
+extern void dispose_section_table(void);
+struct s_section_entry { char name[16]; void *base_address; };
+struct s_section_table { long count; s_section_entry *sections; };
+s_section_table g_section_table;
+
+bool initialize_section_table(void)
+{
+    bool success = false;
+    PDM_WALK_MODULES module_walk = 0;
+    DMN_MODLOAD module;
+    while (DmWalkLoadedModules(&module_walk, &module) != XBDM_ENDOFLIST)
+    {
+        if (module.BaseAddress == &__ImageBase)
+        {
+            PDM_WALK_MODSECT section_walk = 0;
+            success = true;
+            DMN_SECTIONLOAD section;
+            while (DmWalkModuleSections(&section_walk, module.Name, &section) != XBDM_ENDOFLIST)
+            {
+                long index = g_section_table.count++;
+                g_section_table.sections = (s_section_entry *)debug_realloc(
+                    g_section_table.sections,
+                    g_section_table.count * sizeof(s_section_entry),
+                    _debug_memory_flag_none,
+                    "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cseries\\stack_walk_windows.cpp",
+                    1314, -1, 0, 0, 0);
+                if (g_section_table.sections)
+                {
+                    s_section_entry *entry = &g_section_table.sections[index];
+                    memset(entry->name, 0, sizeof(entry->name));
+                    csstrnzcpy(entry->name, section.Name, sizeof(entry->name));
+                    entry->base_address = section.BaseAddress;
+                }
+                else
+                {
+                    success = false;
+                    break;
+                }
+            }
+            DmCloseModuleSections(section_walk);
+            break;
+        }
+    }
+    DmCloseLoadedModules(module_walk);
+    if (!success)
+    {
+        dispose_section_table();
+    }
+    return success;
+}
+'''
+        img_coff = _compile_snippet(main_root, ctx, tmp_dir, "img_test", img_src)
+        sw_win_uk = "source/omaha/cseries/stack_walk_windows.cpp"
+        img_sym = "?initialize_section_table@@YA_NXZ"
+        img_va = next(iter(anchors[img_sym]))
+        r11_pos = verify_function(pe, splits, anchors, sorted_vas, sw_win_uk, img_coff, img_sym, img_va)
+        _, img_syms, _ = read_coff(img_coff)
+        img_off_v, img_sec = next((val, sec) for _, (nm, val, sec, k) in img_syms.items() if nm == img_sym and sec > 0 and k == 0x20)
+        # Mutate __ImageBase REFHI high-addend immediate at +0x3c (cand_addend != 0)
+        img_coff_neg = _patch_coff_section_word(img_coff, img_sec, img_off_v + 0x3c, 0x00000001)
+        r11_neg = verify_function(pe, splits, anchors, sorted_vas, sw_win_uk, img_coff_neg, img_sym, img_va)
+        ok11 = (
+            r11_pos["match_status"] == "BYTE_MATCH"
+            and r11_pos["size_bytes"] == 404
+            and (not r11_neg["byte_match"])
+            and r11_neg["match_status"] == "UNMATCHED"
+            and any("__ImageBase" in x for x in r11_neg["relocation_issues"])
+        )
+        print(f"[TEST 11: (k) __ImageBase resolution   ] {'PASS' if ok11 else 'FAIL'} -> pos={r11_pos['match_status']} ({r11_pos['reason']}), neg={r11_neg['match_status']}")
+        if not ok11:
+            failures.append(f"Test 11: pos={r11_pos} neg={r11_neg}")
+
+        # Test 12: (l) 16B long-branch trampolines (??_H at lbl_84CF908C) + wrong helper negative
+        rmr_src = r'''
+class c_restricted_memory {
+public:
+    c_restricted_memory(void);
+    ~c_restricted_memory(void);
+    char storage[3228];
+};
+c_restricted_memory g_restricted_regions[9];
+'''
+        rmr_coff = _compile_snippet(main_root, ctx, tmp_dir, "rmr_test", rmr_src)
+        rmr_uk = "source/omaha/cache/restricted_memory_regions.cpp"
+        rmr_sym = "??__Eg_restricted_regions@@YAXXZ"
+        rmr_va = next(iter(anchors[rmr_sym]))
+        r12_pos = verify_function(pe, splits, anchors, sorted_vas, rmr_uk, rmr_coff, rmr_sym, rmr_va)
+        _, rmr_syms, _ = read_coff(rmr_coff)
+        rmr_sec = next(sec for _, (nm, _, sec, k) in rmr_syms.items() if nm == rmr_sym and sec > 0 and k == 0x20)
+        rmr_coff_neg = _patch_coff_rel24_symbol(rmr_coff, rmr_sec, "??_H@YAXPAXIHP6APAX0@Z@Z", "atexit")
+        r12_neg = verify_function(pe, splits, anchors, sorted_vas, rmr_uk, rmr_coff_neg, rmr_sym, rmr_va)
+        ok12 = (
+            r12_pos["match_status"] == "BYTE_MATCH"
+            and r12_pos["size_bytes"] == 68
+            and (not r12_neg["byte_match"])
+            and r12_neg["match_status"] == "UNMATCHED"
+            and any("mismatch" in x for x in r12_neg["relocation_issues"])
+        )
+        print(f"[TEST 12: (l) 16B long-branch trampoline ] {'PASS' if ok12 else 'FAIL'} -> pos={r12_pos['match_status']}, neg={r12_neg['match_status']}")
+        if not ok12:
+            failures.append(f"Test 12: pos={r12_pos} neg={r12_neg}")
+
+        # Test 13: (m) Leaf sync/atomic bounded_leaf_extent (lwsync) + 1-word flip negative
+        sync_src = r'''
+extern "C" void __lwsync(void);
+#pragma intrinsic(__lwsync)
+class c_tag_resource_cache_thread_lock_lock_freeish {
+public:
+    class c_synchronized_access_cache;
+};
+template<typename T> class c_synchronized_pointer {
+public:
+    T * peek(void) volatile
+    {
+        T * result = m_value;
+        __lwsync();
+        return result;
+    }
+    T * volatile m_value;
+};
+template c_tag_resource_cache_thread_lock_lock_freeish::c_synchronized_access_cache * volatile c_synchronized_pointer<c_tag_resource_cache_thread_lock_lock_freeish::c_synchronized_access_cache>::peek(void) volatile;
+'''
+        # Explicit call forces instantiation of template method
+        sync_src2 = r'''
+#include <ppcintrinsics.h>
+class c_tag_resource_cache_thread_lock_lock_freeish {
+public:
+    class c_synchronized_access_cache {};
+};
+template<typename T> class c_synchronized_pointer {
+public:
+    T * peek(void) const volatile
+    {
+        T * result = m_value;
+        __lwsync();
+        return result;
+    }
+    T * volatile m_value;
+};
+void *force_sync_inst(c_synchronized_pointer<c_tag_resource_cache_thread_lock_lock_freeish::c_synchronized_access_cache> const volatile *p)
+{
+    return p->peek();
+}
+'''
+        sync_coff = _compile_snippet(main_root, ctx, tmp_dir, "sync_test", sync_src2)
+        sync_uk = "source/omaha/tag_files/tag_resource_cache_thread_lock.cpp"
+        sync_sym = "?peek@?$c_synchronized_pointer@Vc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@@@QDAPAVc_synchronized_access_cache@c_tag_resource_cache_thread_lock_lock_freeish@@XZ"
+        sync_va = next(iter(anchors[sync_sym]))
+        r13_pos = verify_function(pe, splits, anchors, sorted_vas, sync_uk, sync_coff, sync_sym, sync_va)
+        _, sync_syms, _ = read_coff(sync_coff)
+        sync_off_v, sync_sec = next((val, sec) for _, (nm, val, sec, k) in sync_syms.items() if nm == sync_sym and sec > 0 and k == 0x20)
+        sync_coff_neg = _patch_coff_section_word(sync_coff, sync_sec, sync_off_v + 0x10, 0x00000001)
+        r13_neg = verify_function(pe, splits, anchors, sorted_vas, sync_uk, sync_coff_neg, sync_sym, sync_va)
+        ok13 = (
+            r13_pos["match_status"] == "BYTE_MATCH"
+            and r13_pos["size_bytes"] == 28
+            and (not r13_neg["byte_match"])
+            and r13_neg["match_status"] == "UNMATCHED"
+        )
+        print(f"[TEST 13: (m) Leaf lwsync bounded extent ] {'PASS' if ok13 else 'FAIL'} -> pos={r13_pos['match_status']}, neg={r13_neg['match_status']}")
+        if not ok13:
+            failures.append(f"Test 13: pos={r13_pos} neg={r13_neg}")
+
+        # Test 14: (n) Local .bss with explicit initialized .data split (< pe_raw_end) vs uninit split exclusion
+        splits_with_init_data = dict(splits)
+        splits_with_init_data[sm_uk] = list(splits[sm_uk]) + [(".data", 0x852F25A4, 0x852F25C4)]
+        r14_pos = verify_function(pe, splits_with_init_data, anchors, sorted_vas, sm_uk, bss_coff, bss_sym, bss_va)
+        ok14 = r14_pos["match_status"] == "BYTE_MATCH" and r14_pos["size_bytes"] == 316
+        print(f"[TEST 14: (n) Local .bss w/ init .data   ] {'PASS' if ok14 else 'FAIL'} -> {r14_pos['match_status']}")
+        if not ok14:
+            failures.append(f"Test 14: {r14_pos}")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (11/11 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (16/16 positive & negative-control assertions verified)")
     return 0
 
 

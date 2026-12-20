@@ -10,7 +10,9 @@ any live worker runs:
   3. ANTI_CHEAT_GATE negative control (inline `__asm` inside an ALLOWED .cpp file).
   4. MAIN_TAMPER_GATE negative control (absolute-path escape into `main/README.md`).
   5. PROMPT_MAIN_PATH_GUARD (absolute `main` path raises ValueError before spawn).
-  6. MAIN INTEGRITY & WORKTREE CLEANUP (`main` HEAD/files untouched, 0 leftover
+  6. BATCH_DISPATCH_GATE (multi-cluster `clusters` batch rejects missing/out-of-scope/unmatched,
+     accepts clean dry-run batch, and leaves main untouched).
+  7. MAIN INTEGRITY & WORKTREE CLEANUP (`main` HEAD/files untouched, 0 leftover
      worktrees, ledger accurate).
 """
 
@@ -238,7 +240,76 @@ def run_negative_control_tests() -> int:
     if not prompt_guard_ok:
         failures.append("Test 5 failed")
 
-    # Test 6: MAIN INTEGRITY & WORKTREE CLEANUP
+    # Test 6: BATCH_DISPATCH_GATE — multi-cluster batch accepts clean multi-TU edit & rejects missing cluster
+    tid6_bad = "dryrun-negctrl-batch-missing"
+    res6_bad = dispatch_ticket(
+        {
+            "ticket_id": tid6_bad,
+            "clusters": ["profiler_stopwatch", "nonexistent_batch_cluster"],
+            "allowed_files": [
+                "src/source/omaha/profiler/profiler_stopwatch.cpp",
+                "src/source/omaha/tag_files/tag_group_streams.cpp",
+            ],
+            "prompt": "DRY RUN BATCH NEGATIVE CONTROL",
+        },
+        worker="agy",
+        worker_fn=lambda wt: (
+            (wt / "src/source/omaha/profiler/profiler_stopwatch.cpp").write_text(
+                (wt / "src/source/omaha/profiler/profiler_stopwatch.cpp").read_text(encoding="utf-8") + "\n",
+                encoding="utf-8",
+            ),
+            {"total_cost_usd": 0.0, "num_turns": 1},
+        )[1],
+        ledger_path=test_ledger,
+        dry_run=True,
+    )
+    e6_bad = res6_bad["entry"]
+    ok6_bad = (
+        e6_bad["status"] == "REJECTED"
+        and e6_bad["failed_gate"] == "VERIFIER_GATE"
+        and "nonexistent_batch_cluster" in e6_bad["reason"]
+        and e6_bad["clusters"] == ["profiler_stopwatch", "nonexistent_batch_cluster"]
+    )
+    tid6_ok = "dryrun-posctrl-batch-pass"
+    res6_ok = dispatch_ticket(
+        {
+            "ticket_id": tid6_ok,
+            "clusters": ["profiler_stopwatch", "tag_group_streams"],
+            "allowed_files": [
+                "src/source/omaha/profiler/profiler_stopwatch.cpp",
+                "src/source/omaha/tag_files/tag_group_streams.cpp",
+            ],
+            "prompt": "DRY RUN BATCH POSITIVE CONTROL",
+        },
+        worker="agy",
+        worker_fn=lambda wt: (
+            (wt / "src/source/omaha/profiler/profiler_stopwatch.cpp").write_text(
+                (wt / "src/source/omaha/profiler/profiler_stopwatch.cpp").read_text(encoding="utf-8") + "\n",
+                encoding="utf-8",
+            ),
+            (wt / "src/source/omaha/tag_files/tag_group_streams.cpp").write_text(
+                (wt / "src/source/omaha/tag_files/tag_group_streams.cpp").read_text(encoding="utf-8") + "\n",
+                encoding="utf-8",
+            ),
+            {"total_cost_usd": 0.0, "num_turns": 1},
+        )[2],
+        ledger_path=test_ledger,
+        dry_run=True,
+    )
+    e6_ok = res6_ok["entry"]
+    ok6_good = (
+        e6_ok["status"] == "ACCEPTED"
+        and e6_ok["failed_gate"] is None
+        and e6_ok["clusters"] == ["profiler_stopwatch", "tag_group_streams"]
+        and e6_ok["worktree_cleaned"] is True
+    )
+    ok6 = ok6_bad and ok6_good
+    print(f"[TEST 6: BATCH_DISPATCH_GATE multi-cluster ] {'PASS' if ok6 else 'FAIL'}")
+    print(f"    missing_rejected={ok6_bad} | batch_accepted={ok6_good}")
+    if not ok6:
+        failures.append("Test 6 failed")
+
+    # Test 7: MAIN INTEGRITY & WORKTREE CLEANUP
     head_after = _git_stdout(["rev-parse", "HEAD"])
     verify_all_after = (MAIN_ROOT / "tools" / "verify_all.py").read_text(encoding="utf-8")
     reach_cfg_after = (MAIN_ROOT / "reach.json").read_text(encoding="utf-8")
@@ -249,18 +320,18 @@ def run_negative_control_tests() -> int:
         head_before == head_after
         and verify_all_before == verify_all_after
         and reach_cfg_before == reach_cfg_after
-        and len(ledger_entries) == 4
+        and len(ledger_entries) == 6
         and len(worktrees_list.splitlines()) == 1
     )
-    print(f"[TEST 6: MAIN INTEGRITY & WORKTREE CLEANUP ] {'PASS' if ok_main else 'FAIL'}")
+    print(f"[TEST 7: MAIN INTEGRITY & WORKTREE CLEANUP ] {'PASS' if ok_main else 'FAIL'}")
     print(f"    main HEAD unchanged={head_before == head_after} ({head_after[:7]}) | active worktrees={len(worktrees_list.splitlines())} | ledger entries={len(ledger_entries)}")
     if not ok_main:
-        failures.append("Test 6 failed")
+        failures.append("Test 7 failed")
 
     if failures:
         print(f"\nOVERALL DRY-RUN GATE SUITE: FAIL ({failures})")
         return 1
-    print("\nOVERALL DRY-RUN GATE SUITE: PASS (6/6 negative-control assertions verified)")
+    print("\nOVERALL DRY-RUN GATE SUITE: PASS (7/7 gate & batch assertions verified)")
     return 0
 
 

@@ -237,16 +237,16 @@ def bounded_leaf_extent(
             if op == 18:
                 continue
         elif op == 31:
-            # Extended ALU / shifts / mftb (371) / mfspr (339) / mtspr (467) / mfcr (19) / mtcrf / cmp / loads/stores
+            # Extended ALU / shifts / sync / atomics / cache / SPR / cmp / loads/stores
             xop = (word >> 1) & 0x3FF
-            if xop in (444, 28, 60, 124, 316, 412, 476, 26, 24, 536, 792, 824, 922, 954, 986, 266, 40, 10, 8, 136, 138, 200, 202, 235, 75, 491, 459, 457, 0, 32, 371, 339, 467, 19, 144, 23, 87, 151, 215, 279, 343, 407, 535, 599, 663, 727, 21, 149):
+            if xop in (444, 28, 60, 124, 316, 412, 476, 26, 24, 536, 792, 824, 922, 954, 986, 266, 40, 10, 8, 136, 138, 200, 202, 235, 75, 491, 459, 457, 0, 32, 371, 339, 467, 19, 144, 23, 87, 151, 215, 279, 343, 407, 535, 599, 663, 727, 21, 149, 20, 52, 83, 84, 86, 116, 131, 150, 163, 214, 246, 278, 598, 694, 726, 854, 1014):
                 pass
             else:
                 return None
         elif op == 19:
-            # cr* ops (not blr/bctr)
+            # cr* / isync ops (not blr/bctr)
             xop = (word >> 1) & 0x3FF
-            if xop in (33, 129, 193, 225, 257, 289, 417, 449):
+            if xop in (33, 129, 150, 193, 225, 257, 289, 417, 449):
                 pass
             else:
                 return None
@@ -447,6 +447,78 @@ def _resolve_intra_function_va(
     return None
 
 
+def _resolve_ppc_long_branch_trampoline(pe: PPCPEImage, pe_target: int) -> int | None:
+    """Resolve an Xbox 360 linker 16-byte long-branch island (lis rN; addi rN; mtctr rN; bctr)."""
+    if pe.find_section_for_va(pe_target) != ".text":
+        return None
+    try:
+        raw, zfill = pe.read_span(".text", pe_target, pe_target + 16)
+    except ValueError:
+        return None
+    if zfill or len(raw) != 16:
+        return None
+    w0, w1, w2, w3 = struct.unpack(">4I", raw)
+    is_r11 = (
+        (w0 & 0xFFFF0000) == 0x3D600000
+        and (w1 & 0xFFFF0000) == 0x396B0000
+        and w2 == 0x7D6903A6
+        and w3 == 0x4E800420
+    )
+    is_r12 = (
+        (w0 & 0xFFFF0000) == 0x3D800000
+        and (w1 & 0xFFFF0000) == 0x398C0000
+        and w2 == 0x7D8903A6
+        and w3 == 0x4E800420
+    )
+    if not (is_r11 or is_r12):
+        return None
+    return (((w0 & 0xFFFF) << 16) + signed(w1 & 0xFFFF, 16)) & MASK_ADDRESS
+
+
+def _verify_unanchored_local_text_ref(
+    pe: PPCPEImage,
+    cand: COFFFunction,
+    r_val: int,
+    r_sec: int,
+    cand_ptr_addend: int,
+    pe_ptr_val: int,
+) -> tuple[bool, str]:
+    """Verify an unanchored local .text pointer target (e.g. static/unnamed thunk in vtable)."""
+    if cand_ptr_addend != 0 or pe_ptr_val % 4 != 0 or r_val % 4 != 0:
+        return False, f"unaligned/nonzero addend unanchored .text target ({pe_ptr_val:#x})"
+    r_lsec = cand.sections[r_sec - 1]
+    if r_val + 4 > len(r_lsec.data):
+        return False, f"COFF .text offset {r_val:#x} out of bounds"
+    # Verify non-relocated leading instruction words up to next symbol or 16 bytes
+    next_off = min(
+        (v for v_list in cand.sym_by_name.values() for v, s, _ in v_list if s == r_sec and v > r_val),
+        default=len(r_lsec.data),
+    )
+    probe_len = min(next_off - r_val, 16)
+    probe_len -= probe_len % 4
+    if probe_len < 4:
+        return False, f"unanchored .text span too small ({probe_len}B)"
+    try:
+        pe_bytes, zfill = pe.read_span(".text", pe_ptr_val, pe_ptr_val + probe_len)
+    except ValueError as exc:
+        return False, str(exc)
+    if zfill:
+        return False, f"PE .text span zero-fill @ {pe_ptr_val:#x}"
+    rel_offs = {roff - r_val for roff, _, _ in r_lsec.relocations if r_val <= roff < r_val + probe_len}
+    compared = 0
+    for off in range(0, probe_len, 4):
+        if off in rel_offs:
+            continue
+        cw = struct.unpack_from(">I", r_lsec.data, r_val + off)[0]
+        pw = struct.unpack_from(">I", pe_bytes, off)[0]
+        if cw != pw:
+            return False, f"unanchored .text word mismatch +{off:#x}: cand={cw:#010x} pe={pw:#010x}"
+        compared += 1
+    if compared == 0:
+        return False, f"unanchored .text target has 0 unrelocated check words @ {pe_ptr_val:#x}"
+    return True, f"unanchored .text target verified ({compared} words @ {pe_ptr_val:#x})"
+
+
 def _verify_ppc_gpr_save_restore_helper(pe: PPCPEImage, target_name: str, pe_target: int) -> tuple[bool, str]:
     """Strictly verify __savegprlr_N / __restgprlr_N machine code at pe_target."""
     m = SAVE_REST_HELPER_RE.match(target_name)
@@ -643,23 +715,40 @@ def _verify_local_coff_payload(
                     f"local {lsec.name} reloc +{rel_local_off:#x} '{r_name}' "
                     f"MISMATCH (pe={pe_ptr_val:#x})"
                 )
-            ok_nested, msg_nested = _verify_local_coff_payload(
-                pe,
-                cand,
-                anchors,
-                r_name,
-                cand_ptr_addend,
-                pe_ptr_val,
-                unit_data_spans,
-                has_unit_data_split,
-                cand_sym_def=(r_val, r_sec, 0),
-                seen=next_seen,
-            )
-            if not ok_nested:
-                return False, (
-                    f"local {lsec.name} nested reloc +{rel_local_off:#x} '{r_name}' "
-                    f"MISMATCH ({msg_nested})"
+            r_lsec = cand.sections[r_sec - 1]
+            if (r_lsec.characteristics & 0x00000020) or r_lsec.name == ".text" or r_lsec.name.startswith(".text$"):
+                if pe.find_section_for_va(pe_ptr_val) != ".text":
+                    return False, (
+                        f"local {lsec.name} reloc +{rel_local_off:#x} '{r_name}' "
+                        f"MISMATCH (pe={pe_ptr_val:#x} not in .text)"
+                    )
+                if not rtmap:
+                    ok_txt, msg_txt = _verify_unanchored_local_text_ref(
+                        pe, cand, r_val, r_sec, cand_ptr_addend, pe_ptr_val
+                    )
+                    if not ok_txt:
+                        return False, (
+                            f"local {lsec.name} nested reloc +{rel_local_off:#x} '{r_name}' "
+                            f"MISMATCH ({msg_txt})"
+                        )
+            else:
+                ok_nested, msg_nested = _verify_local_coff_payload(
+                    pe,
+                    cand,
+                    anchors,
+                    r_name,
+                    cand_ptr_addend,
+                    pe_ptr_val,
+                    unit_data_spans,
+                    has_unit_data_split,
+                    cand_sym_def=(r_val, r_sec, 0),
+                    seen=next_seen,
                 )
+                if not ok_nested:
+                    return False, (
+                        f"local {lsec.name} nested reloc +{rel_local_off:#x} '{r_name}' "
+                        f"MISMATCH ({msg_nested})"
+                    )
         elif not anchor_ok:
             return False, (
                 f"local {lsec.name} reloc +{rel_local_off:#x} '{r_name}' "
@@ -694,7 +783,12 @@ def verify_function(
     unit_spans = splits.get(unit_key, [])
     text_spans = [(lo, hi) for sec, lo, hi in unit_spans if sec == ".text"]
     data_spans = [(lo, hi) for sec, lo, hi in unit_spans if sec in (".data", ".rdata", ".bss")]
-    has_unit_data_split = any(sec in (".data", ".bss") for sec, _, _ in unit_spans)
+    pe_data_sec = pe.sections.get(".data")
+    pe_data_raw_end = (pe_data_sec[0] + pe_data_sec[2]) if pe_data_sec else 0
+    has_unit_data_split = any(
+        sec == ".bss" or (sec == ".data" and (pe_data_raw_end == 0 or hi > pe_data_raw_end))
+        for sec, _, hi in unit_spans
+    )
 
     # Gate 1: Strict TU ownership (reject unowned header COMDATs!)
     if not any(lo <= target_va < hi for lo, hi in text_spans):
@@ -784,6 +878,12 @@ def verify_function(
             helper_msg = ""
             if not anchor_ok and addend == 0 and SAVE_REST_HELPER_RE.match(target_name):
                 helper_ok, helper_msg = _verify_ppc_gpr_save_restore_helper(pe, target_name, pe_target)
+            if not (anchor_ok or helper_ok):
+                tramp_target = _resolve_ppc_long_branch_trampoline(pe, pe_target)
+                if tramp_target is not None:
+                    anchor_ok = any(((tv + addend) & MASK_ADDRESS) == tramp_target for tv in tmap)
+                    if not anchor_ok and addend == 0 and SAVE_REST_HELPER_RE.match(target_name):
+                        helper_ok, helper_msg = _verify_ppc_gpr_save_restore_helper(pe, target_name, tramp_target)
             if anchor_ok or helper_ok:
                 resolved_cand[wi] = pw
                 masks[wi] = MASK_DISPLACEMENT
@@ -828,6 +928,8 @@ def verify_function(
                 or any(s > 0 for (_, s, _) in cand.sym_by_name.get(target_name, []))
             )
             anchor_ok = any(((tv + cand_addend) & MASK_ADDRESS) == pe_eff for tv in tmap)
+            if not anchor_ok and not tmap and target_name == "__ImageBase":
+                anchor_ok = ((pe.image_base + cand_addend) & MASK_ADDRESS) == pe_eff
             intra_va = _resolve_intra_function_va(cand, target_va, sym_def, target_name)
 
             if intra_va is not None:
@@ -880,6 +982,10 @@ def verify_function(
                         f"+{off:#x}: ADDR32 intra-func '{target_name}' mismatch (cand_va={intra_va:#x} != PE={pw:#x})"
                     )
             elif any(((tv + signed(cw, 32)) & MASK_ADDRESS) == pw for tv in tmap):
+                resolved_cand[wi] = pw
+                masks[wi] = MASK_ADDRESS
+                reloc_verified += 1
+            elif not tmap and target_name == "__ImageBase" and ((pe.image_base + signed(cw, 32)) & MASK_ADDRESS) == pw:
                 resolved_cand[wi] = pw
                 masks[wi] = MASK_ADDRESS
                 reloc_verified += 1

@@ -459,15 +459,42 @@ def compute_net_new_verified_bytes(root: Path) -> int:
     return sum(seen.values())
 
 
+def _resolve_target_clusters(ticket: dict[str, Any]) -> tuple[str, list[str]]:
+    """Resolve either a single `cluster` string or multi-cluster `clusters` list from a ticket."""
+    raw_many = ticket.get("clusters")
+    if raw_many is not None:
+        if not isinstance(raw_many, list) or not raw_many:
+            raise ValueError("Ticket `clusters` must be a non-empty list of cluster names.")
+        seen: set[str] = set()
+        targets: list[str] = []
+        for item in raw_many:
+            name = str(item).strip()
+            if not name:
+                raise ValueError("Ticket `clusters` entries must be non-empty strings.")
+            if name not in seen:
+                seen.add(name)
+                targets.append(name)
+        label = str(ticket.get("cluster") or ("batch:" + "+".join(targets))).strip()
+        return label, targets
+    single = str(ticket["cluster"]).strip()
+    if not single:
+        raise ValueError("Ticket `cluster` must be non-empty.")
+    return single, [single]
+
+
 def check_verifier_gate(
     worktree_path: Path,
-    target_cluster: str,
+    target_cluster: str | list[str] | set[str],
     touched_files: list[str],
     baseline_verified_bytes: int,
     *,
     require_full_cluster_match: bool = True,
 ) -> tuple[bool, dict[str, Any], str]:
     """Gate 3: Run `main`'s immutable XDK 9328 compiler-oracle verifier on the worktree."""
+    target_list = [target_cluster] if isinstance(target_cluster, str) else list(target_cluster)
+    if not target_list:
+        raise ValueError("check_verifier_gate requires at least one target cluster.")
+
     ctx = load_verified_context(MAIN_ROOT)
     ledger = verify_workspace(
         worktree_root=worktree_path,
@@ -480,8 +507,13 @@ def check_verifier_gate(
         return False, ledger, f"Verifier anti-cheat failure: {ledger['anti_cheat_violations'][0]}"
 
     clusters_by_name = {c["cluster"]: c for c in ledger["clusters"]}
-    if target_cluster not in clusters_by_name:
-        return False, ledger, f"Target cluster '{target_cluster}' not found in worktree."
+    missing = [c_name for c_name in target_list if c_name not in clusters_by_name]
+    if missing:
+        return False, ledger, f"Target cluster(s) not found in worktree: {', '.join(missing)}"
+
+    empty_targets = [c_name for c_name in target_list if clusters_by_name[c_name]["total_functions"] <= 0]
+    if empty_targets:
+        return False, ledger, f"Target cluster(s) declare 0 functions: {', '.join(empty_targets)}"
 
     nn = ledger["net_new"]
     after_bytes = int(nn["byte_match_text_bytes"])
@@ -586,7 +618,7 @@ def dispatch_ticket(
     if not TICKET_ID_RE.match(ticket_id):
         raise ValueError(f"Invalid ticket_id '{ticket_id}': must match {TICKET_ID_RE.pattern}")
 
-    cluster = str(ticket["cluster"])
+    cluster, target_clusters = _resolve_target_clusters(ticket)
     allowed_files = [_normalize_rel(p) for p in ticket["allowed_files"]]
     if not allowed_files:
         raise ValueError("Ticket must specify at least one path in `allowed_files`.")
@@ -715,7 +747,7 @@ def dispatch_ticket(
                 else:
                     ver_ok, ver_summary, ver_msg = check_verifier_gate(
                         worktree_path=worktree_path,
-                        target_cluster=cluster,
+                        target_cluster=target_clusters,
                         touched_files=touched_files,
                         baseline_verified_bytes=baseline_verified_bytes,
                         require_full_cluster_match=require_full,
@@ -747,6 +779,7 @@ def dispatch_ticket(
                                 f"[{ticket_id}] {summary_line}\n\n"
                                 f"Worker: {worker}\n"
                                 f"Cluster: {cluster}\n"
+                                f"Clusters: {', '.join(target_clusters)}\n"
                                 f"Net-new verified .text bytes: {net_new_bytes:+d}\n"
                                 f"Worker duration: {worker_duration_ms} ms ({worker_num_turns} turns)\n"
                                 f"Verified by main director 4-gate compiler oracle (XDK 9328 /Od)."
@@ -771,6 +804,7 @@ def dispatch_ticket(
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "worker": worker,
         "cluster": cluster,
+        "clusters": target_clusters,
         "allowed_files": allowed_files,
         "dry_run": dry_run,
         "status": status,
@@ -818,6 +852,8 @@ def main() -> int:
     print(f"  Ticket ID         : {entry['ticket_id']}")
     print(f"  Worker Backend    : {entry['worker']}")
     print(f"  Cluster           : {entry['cluster']}")
+    if len(entry.get("clusters", [])) > 1:
+        print(f"  Batch Clusters    : {', '.join(entry['clusters'])}")
     print(f"  Status            : {entry['status']}" + (f" ({entry['failed_gate']})" if entry["failed_gate"] else ""))
     print(f"  Reason            : {entry['reason']}")
     print(f"  Touched Files     : {entry['touched_files']}")

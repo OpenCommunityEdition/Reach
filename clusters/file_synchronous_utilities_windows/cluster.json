@@ -1,0 +1,201 @@
+{
+  "cluster": "file_synchronous_utilities_windows",
+  "description": "Windows synchronous file and directory utilities (27 functions, 5084B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_synchronous_utilities_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "file_exists",
+      "symbol": "?file_exists@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x83746730",
+      "size_bytes": 176,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_is_read_only",
+      "symbol": "?file_is_read_only@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x837467e0",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_set_read_only",
+      "symbol": "?file_set_read_only@@YA_NPBVc_file_path@@_N@Z",
+      "rva": "0x83746870",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_get_size",
+      "symbol": "?file_get_size@@YA_NPBVc_file_path@@PAI@Z",
+      "rva": "0x837469a0",
+      "size_bytes": 368,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_create",
+      "symbol": "?file_create@@YA_NPBVc_file_path@@W4e_file_overwrite_mode@@@Z",
+      "rva": "0x83746b10",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_delete",
+      "symbol": "?file_delete@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x83746c30",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_rename",
+      "symbol": "?file_rename@@YA_NPBVc_file_path@@PBD@Z",
+      "rva": "0x83746cf8",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_copy",
+      "symbol": "?file_copy@@YA_NPBVc_file_path@@0W4e_file_overwrite_mode@@@Z",
+      "rva": "0x83746de0",
+      "size_bytes": 356,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_move",
+      "symbol": "?file_move@@YA_NPBVc_file_path@@0W4e_file_overwrite_mode@@@Z",
+      "rva": "0x83746f48",
+      "size_bytes": 296,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "file_build_temporary_path",
+      "symbol": "?file_build_temporary_path@@YA_NPBDPAVc_file_path@@@Z",
+      "rva": "0x83747070",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "directory_exists",
+      "symbol": "?directory_exists@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x83747088",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "directory_create",
+      "symbol": "?directory_create@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x837470b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "directory_delete_recursive",
+      "symbol": "?directory_delete_recursive@@YA_NPBVc_file_path@@@Z",
+      "rva": "0x837470e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "directory_rename",
+      "symbol": "?directory_rename@@YA_NPBVc_file_path@@PBD@Z",
+      "rva": "0x83747108",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "directory_move",
+      "symbol": "?directory_move@@YA_NPBVc_file_path@@0W4e_file_overwrite_mode@@@Z",
+      "rva": "0x83747138",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "find_files_start",
+      "symbol": "?find_files_start@@YAXV?$s_flags@W4e_find_files_flags@@K$02@@PBVc_file_path@@PBDPAUs_find_files_data@@@Z",
+      "rva": "0x83747170",
+      "size_bytes": 428,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "find_files_end",
+      "symbol": "?find_files_end@@YAXPAUs_find_files_data@@@Z",
+      "rva": "0x83747320",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "find_files_next",
+      "symbol": "?find_files_next@@YA_NPAUs_find_files_data@@PAVc_file_path@@PAUs_file_time@@@Z",
+      "rva": "0x837473e8",
+      "size_bytes": 1152,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "set_all",
+      "symbol": "?set_all@?$s_static_array@PAX$0BA@@@QAAXABQAX@Z",
+      "rva": "0x83747868",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$s_flags@W4e_find_files_flags@@K$02@@QBA_NW4e_find_files_flags@@@Z",
+      "rva": "0x837478b8",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$s_flags@W4e_find_files_flags@@K$02@@QBA_NXZ",
+      "rva": "0x83747958",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "AJ",
+      "symbol": "??$?AJ@?$s_static_array@PAX$0BA@@@QAAAAPAXJ@Z",
+      "rva": "0x837479b8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$s_flags@W4e_find_files_flags@@K$02@@SA_NW4e_find_files_flags@@@Z",
+      "rva": "0x83747a40",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$s_flags@W4e_find_files_flags@@K$02@@CAKW4e_find_files_flags@@@Z",
+      "rva": "0x83747a80",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_find_files_flags@@K$02@@CAKXZ",
+      "rva": "0x83747aa0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "??$valid@J@?$s_static_array@PAX$0BA@@@SA_NJ@Z",
+      "rva": "0x83747ad0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type",
+      "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_find_files_flags@@K$02@@CAKW4e_find_files_flags@@@Z",
+      "rva": "0x83747b10",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities_windows.cpp"
+    }
+  ]
+}

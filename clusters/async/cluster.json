@@ -1,0 +1,285 @@
+{
+  "cluster": "async",
+  "description": "Foundation threadlib async task queue and completion flags (38 functions, 6088B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/async/async.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/async/async.h",
+    "src/source/foundation/threadlib/async/async_setup.h",
+    "src/source/foundation/threadlib/async/async_profile.h",
+    "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.h",
+    "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.h",
+    "src/source/foundation/baselib/multithreading/threads/thread_wrappers.h",
+    "src/source/foundation/threadlib/multithreading/datatypes/thread_safe_linked_list.h",
+    "src/source/foundation/threadlib/multithreading/datatypes/thread_safe_linked_list.inl"
+  ],
+  "functions": [
+    {
+      "name": "async_initialize",
+      "symbol": "?async_initialize@@YAXXZ",
+      "rva": "0x826588f0",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_request_shutdown",
+      "symbol": "?async_request_shutdown@@YAXXZ",
+      "rva": "0x82658910",
+      "size_bytes": 168,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_dispose",
+      "symbol": "?async_dispose@@YAXXZ",
+      "rva": "0x826589b8",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_idle",
+      "symbol": "?async_idle@@YAXXZ",
+      "rva": "0x826589d8",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_category_in_queue",
+      "symbol": "?async_category_in_queue@@YA_NJ@Z",
+      "rva": "0x82658a58",
+      "size_bytes": 204,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_category_counter_visitor@@QAA@J@Z",
+      "rva": "0x82658b28",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_task_change_priority",
+      "symbol": "?async_task_change_priority@@YA_NUs_async_task_id@@J@Z",
+      "rva": "0x82658b50",
+      "size_bytes": 320,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_task_add_simple_function",
+      "symbol": "?async_task_add_simple_function@@YA?AUs_async_task_id@@JJP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x82658c90",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_task_add_sized_task_data_unsafe",
+      "symbol": "?async_task_add_sized_task_data_unsafe@@YA?AUs_async_task_id@@JJPBXJP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x82658ce8",
+      "size_bytes": 388,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_yield_begin",
+      "symbol": "?async_yield_begin@@YAXPBVc_async_completion_flag@@@Z",
+      "rva": "0x82658e70",
+      "size_bytes": 168,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "get_internal_data",
+      "symbol": "?get_internal_data@c_async_completion_flag@@QBAJXZ",
+      "rva": "0x82658f18",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_yield_end",
+      "symbol": "?async_yield_end@@YAXPBVc_async_completion_flag@@@Z",
+      "rva": "0x82658f48",
+      "size_bytes": 168,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_yield_until_done_simple",
+      "symbol": "?async_yield_until_done_simple@@YAXUs_async_task_id@@PBVc_async_completion_flag@@@Z",
+      "rva": "0x82658ff0",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "is_done",
+      "symbol": "?is_done@c_async_completion_flag@@QBA_NXZ",
+      "rva": "0x82659040",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_get_thread_index_from_task_id",
+      "symbol": "?async_get_thread_index_from_task_id@@YAJUs_async_task_id@@@Z",
+      "rva": "0x82659078",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_get_local_index_from_task_id",
+      "symbol": "?async_get_local_index_from_task_id@@YAJUs_async_task_id@@@Z",
+      "rva": "0x82659108",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_exit_thread_callback",
+      "symbol": "?async_exit_thread_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x82659118",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_add_task_to_work_list_ordered",
+      "symbol": "?async_add_task_to_work_list_ordered@@YA?AUs_async_task_id@@PAUs_async_thread_context@@PAUs_list_element@?$t_thread_safe_list@Us_async_task_element@@@@@Z",
+      "rva": "0x82659128",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_add_task_to_work_list_ordered_internal",
+      "symbol": "?async_add_task_to_work_list_ordered_internal@@YA?AUs_async_task_id@@PAUs_async_thread_context@@PAUs_list_element@?$t_thread_safe_list@Us_async_task_element@@@@_N@Z",
+      "rva": "0x82659168",
+      "size_bytes": 520,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_build_task_id",
+      "symbol": "?async_build_task_id@@YA?AUs_async_task_id@@JJJ@Z",
+      "rva": "0x82659370",
+      "size_bytes": 164,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_add_task_to_work_list_ordered_with_new_id",
+      "symbol": "?async_add_task_to_work_list_ordered_with_new_id@@YA?AUs_async_task_id@@PAUs_async_thread_context@@PAUs_list_element@?$t_thread_safe_list@Us_async_task_element@@@@@Z",
+      "rva": "0x82659418",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_task_add_sized_task_data_with_thread_index_unsafe",
+      "symbol": "?async_task_add_sized_task_data_with_thread_index_unsafe@@YA?AUs_async_task_id@@JJJPBXJP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@PA_N@Z",
+      "rva": "0x82659458",
+      "size_bytes": 712,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "set_internal_data",
+      "symbol": "?set_internal_data@c_async_completion_flag@@QAAXJ@Z",
+      "rva": "0x82659720",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@c_async_completion_flag@@QAAXJ@Z",
+      "rva": "0x82659758",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "async_get_free_task_element_from_context_with_block",
+      "symbol": "?async_get_free_task_element_from_context_with_block@@YAPAUs_list_element@?$t_thread_safe_list@Us_async_task_element@@@@PAUs_async_thread_context@@W4e_async_block_if_full@@PA_N@Z",
+      "rva": "0x82659788",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@Us_list_element@?$t_thread_safe_list@Us_async_task_element@@@@$0IA@@@SAJXZ",
+      "rva": "0x826598b8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "size",
+      "symbol": "?size@?$t_thread_safe_list@Us_async_task_element@@@@QAAJXZ",
+      "rva": "0x826598c0",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "get_and_remove_head_element",
+      "symbol": "?get_and_remove_head_element@?$t_thread_safe_list@Us_async_task_element@@@@QAAPAUs_list_element@1@XZ",
+      "rva": "0x82659938",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "lock",
+      "symbol": "?lock@?$t_thread_safe_list@Us_async_task_element@@@@QAAXXZ",
+      "rva": "0x82659998",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "unlock",
+      "symbol": "?unlock@?$t_thread_safe_list@Us_async_task_element@@@@QAAXXZ",
+      "rva": "0x826599c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "remove_element_assumes_locked",
+      "symbol": "?remove_element_assumes_locked@?$t_thread_safe_list@Us_async_task_element@@@@QAA_NPAUs_list_element@1@@Z",
+      "rva": "0x826599f8",
+      "size_bytes": 444,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "visit_list",
+      "symbol": "??$visit_list@Vc_category_counter_visitor@@@?$t_thread_safe_list@Us_async_task_element@@@@QAAXPAVc_category_counter_visitor@@@Z",
+      "rva": "0x82659bb8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "visit",
+      "symbol": "?visit@c_category_counter_visitor@@QAAXPAUs_list_element@?$t_thread_safe_list@Us_async_task_element@@@@@Z",
+      "rva": "0x82659c48",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_list_element@?$t_thread_safe_list@Us_async_task_element@@@@$0IA@@@QAAAAUs_list_element@?$t_thread_safe_list@Us_async_task_element@@@@J@Z",
+      "rva": "0x82659ca8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "AH",
+      "symbol": "??$?AH@?$s_static_array@Us_list_element@?$t_thread_safe_list@Us_async_task_element@@@@$0IA@@@QAAAAUs_list_element@?$t_thread_safe_list@Us_async_task_element@@@@H@Z",
+      "rva": "0x82659d30",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "add_element_ordered_assumes_locked",
+      "symbol": "??$add_element_ordered_assumes_locked@Vc_async_task_element_comparer@@@?$t_thread_safe_list@Us_async_task_element@@@@QAAXPAUs_list_element@0@AAVc_async_task_element_comparer@@@Z",
+      "rva": "0x82659db8",
+      "size_bytes": 700,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_list_element@?$t_thread_safe_list@Us_async_task_element@@@@$0IA@@@SA_NJ@Z",
+      "rva": "0x8265a078",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "??$valid@H@?$s_static_array@Us_list_element@?$t_thread_safe_list@Us_async_task_element@@@@$0IA@@@SA_NH@Z",
+      "rva": "0x8265a0b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/async/async.cpp"
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "cluster": "async_io_windows",
+  "description": "Batch B TU 3/3: async_io_windows.cpp (73 funcs, 17508B .text)",
+  "tus": [
+    "src/source/omaha/cseries/async_io_windows.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/async_io_windows.h",
+    "src/source/baselib/synchronized_value_windows.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/foundation/baselib/datatypes/flags.h",
+    "src/source/foundation/threadlib/async/async.h",
+    "src/source/omaha/cseries/async_io_profile.h",
+    "src/source/omaha/cseries/async_spasm.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/omaha/cseries/cseries_wrapped.h",
+    "src/source/omaha/profiler/profiler.h",
+    "src/source/omaha/shell/shell_xenon.h",
+    "src/source/omaha/tag_files/files.h",
+    "src/source/omaha/tag_files/files_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "async_copy_file_callback",
+      "symbol": "?async_copy_file_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x831248c8",
+      "size_bytes": 1172,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_create_file",
+      "symbol": "?async_create_file@@YA?AUs_async_task_id@@PBDKW4e_file_open_disposition@@KJJPCUs_file_handle@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83124d60",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_file_set_file_allocated_size_synchronous",
+      "symbol": "?async_file_set_file_allocated_size_synchronous@@YA_NPBDUs_file_handle@@KPA_J@Z",
+      "rva": "0x83124df0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_close_file",
+      "symbol": "?async_close_file@@YA?AUs_async_task_id@@Us_file_handle@@JJPAVc_async_completion_flag@@@Z",
+      "rva": "0x83124f60",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_close_file_no_stfs_flush",
+      "symbol": "?async_close_file_no_stfs_flush@@YA?AUs_async_task_id@@Us_file_handle@@JJPAVc_async_completion_flag@@@Z",
+      "rva": "0x83124fd8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_get_file_size",
+      "symbol": "?async_get_file_size@@YA?AUs_async_task_id@@Us_file_handle@@PCKJJPAVc_async_completion_flag@@@Z",
+      "rva": "0x83125050",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_flush_file",
+      "symbol": "?async_flush_file@@YA?AUs_async_task_id@@Us_file_handle@@JJPAVc_async_completion_flag@@@Z",
+      "rva": "0x831250d8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_read_entire_file",
+      "symbol": "?async_read_entire_file@@YA?AUs_async_task_id@@PBDPAXKPAKJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125148",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_write_buffer_to_file",
+      "symbol": "?async_write_buffer_to_file@@YA?AUs_async_task_id@@PBDPBXKJJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125240",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_read_position",
+      "symbol": "?async_read_position@@YA?AUs_async_task_id@@Us_file_handle@@PAXJKJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125308",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_read_position_ex",
+      "symbol": "?async_read_position_ex@@YA?AUs_async_task_id@@Us_file_handle@@PAXJKJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83125378",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_write_position",
+      "symbol": "?async_write_position@@YA?AUs_async_task_id@@Us_file_handle@@PAXJKJJ_NPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125480",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_write_position_ex",
+      "symbol": "?async_write_position_ex@@YA?AUs_async_task_id@@Us_file_handle@@PAXJKV?$c_flags_zero_init@W4e_write_position_flags@@K$00@@JJ_NPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125510",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "0s_write_position_task",
+      "symbol": "??0s_write_position_task@@QAA@XZ",
+      "rva": "0x831255f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_copy_position",
+      "symbol": "?async_copy_position@@YA?AUs_async_task_id@@Us_file_handle@@0PAXJJJJJ_NPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125628",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_set_file_size",
+      "symbol": "?async_set_file_size@@YA?AUs_async_task_id@@Us_file_handle@@JJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125708",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_delete_file",
+      "symbol": "?async_delete_file@@YA?AUs_async_task_id@@PBD_NJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x831257a8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_copy_file_from_existing_file",
+      "symbol": "?async_copy_file_from_existing_file@@YA?AUs_async_task_id@@PBD0PAXKJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83125850",
+      "size_bytes": 820,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_perform_operation_between_files",
+      "symbol": "?async_perform_operation_between_files@@YA?AUs_async_task_id@@PBD0_N111KKJJPBXJP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@PAUs_file_handle@@6@Z",
+      "rva": "0x83125b88",
+      "size_bytes": 1184,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_create_file_synchronous",
+      "symbol": "?async_create_file_synchronous@@YAXPBDKW4e_file_open_disposition@@KJJPAUs_file_handle@@@Z",
+      "rva": "0x83126028",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_close_file_synchronous",
+      "symbol": "?async_close_file_synchronous@@YAXUs_file_handle@@@Z",
+      "rva": "0x831260a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_create_file_from_reference_blocking",
+      "symbol": "?async_create_file_from_reference_blocking@@YAXPBUs_file_reference@@KW4e_file_open_disposition@@KJPCUs_file_handle@@@Z",
+      "rva": "0x831260e8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_enumerate_files",
+      "symbol": "?async_enumerate_files@@YA?AUs_async_task_id@@KPBDJPAUs_find_file_data@@PAUs_file_reference@@PAJJJPAVc_synchronized_int32@@PAVc_async_completion_flag@@@Z",
+      "rva": "0x83126170",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_io_is_read_operation",
+      "symbol": "?async_io_is_read_operation@@YA_NPBX@Z",
+      "rva": "0x83126460",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_io_get_read_data_from_task_data",
+      "symbol": "?async_io_get_read_data_from_task_data@@YAXPBX0PAK1@Z",
+      "rva": "0x83126488",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_io_report_error",
+      "symbol": "?async_io_report_error@@YAX_N@Z",
+      "rva": "0x83126688",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_io_verify_writeable_memory",
+      "symbol": "?async_io_verify_writeable_memory@@YAXPAXJ@Z",
+      "rva": "0x83126798",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_create_file_task_initialize",
+      "symbol": "?async_create_file_task_initialize@@YAXPBDKW4e_file_open_disposition@@KJJPCUs_file_handle@@PAUs_create_file_task@@@Z",
+      "rva": "0x83126940",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "verify_write_alignment",
+      "symbol": "?verify_write_alignment@@YAXKK@Z",
+      "rva": "0x83126c20",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "set_file_position",
+      "symbol": "?set_file_position@@YAKPAXK@Z",
+      "rva": "0x83126c30",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_create_file_callback",
+      "symbol": "?async_create_file_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83126d20",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_close_file_callback",
+      "symbol": "?async_close_file_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83126f80",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_get_file_size_callback",
+      "symbol": "?async_get_file_size_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83126fe8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_flush_file_callback",
+      "symbol": "?async_flush_file_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83127030",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_read_entire_file_callback",
+      "symbol": "?async_read_entire_file_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83127080",
+      "size_bytes": 832,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_write_buffer_to_file_callback",
+      "symbol": "?async_write_buffer_to_file_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x831273c0",
+      "size_bytes": 932,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_read_position_callback",
+      "symbol": "?async_read_position_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83127768",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "int_min",
+      "symbol": "?int_min@@YAKKH@Z",
+      "rva": "0x83127978",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_write_position_callback",
+      "symbol": "?async_write_position_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x831279b0",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_copy_position_callback",
+      "symbol": "?async_copy_position_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83127c38",
+      "size_bytes": 956,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_set_file_size_callback",
+      "symbol": "?async_set_file_size_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83127ff8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_delete_file_callback",
+      "symbol": "?async_delete_file_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x831280b8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "async_enumerate_files_callback",
+      "symbol": "?async_enumerate_files_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83128130",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "0?$c_status_value@H$0A",
+      "symbol": "??0?$c_status_value@H$0A@@@QAA@ABH@Z",
+      "rva": "0x831282f8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "4?$c_status_value@H$0A",
+      "symbol": "??4?$c_status_value@H$0A@@@QAAAAHABH@Z",
+      "rva": "0x83128318",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "B?$c_status_value@H$0A",
+      "symbol": "??B?$c_status_value@H$0A@@@QAAAAHXZ",
+      "rva": "0x831283a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "test@?$s_flags@W4e_write_position_flags",
+      "symbol": "?test@?$s_flags@W4e_write_position_flags@@K$00@@QBA_NW4e_write_position_flags@@@Z",
+      "rva": "0x831283b8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_create_file_task",
+      "symbol": "??$async_task_add@Us_create_file_task@@@@YA?AUs_async_task_id@@JPBUs_create_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83128458",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_close_file_task",
+      "symbol": "??$async_task_add@Us_close_file_task@@@@YA?AUs_async_task_id@@JPBUs_close_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x831284b0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_get_file_size_task",
+      "symbol": "??$async_task_add@Us_get_file_size_task@@@@YA?AUs_async_task_id@@JPBUs_get_file_size_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83128508",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_file_raw_handle_based_task",
+      "symbol": "??$async_task_add@Us_file_raw_handle_based_task@@@@YA?AUs_async_task_id@@JPBUs_file_raw_handle_based_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83128560",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_read_entire_file_task",
+      "symbol": "??$async_task_add@Us_read_entire_file_task@@@@YA?AUs_async_task_id@@JPBUs_read_entire_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x831285b8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_write_buffer_to_file_task",
+      "symbol": "??$async_task_add@Us_write_buffer_to_file_task@@@@YA?AUs_async_task_id@@JPBUs_write_buffer_to_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83128610",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_read_position_task",
+      "symbol": "??$async_task_add_ex@Us_read_position_task@@@@YA?AUs_async_task_id@@JPBUs_read_position_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128668",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_write_position_task",
+      "symbol": "??$async_task_add@Us_write_position_task@@@@YA?AUs_async_task_id@@JPBUs_write_position_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x831286d0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_copy_position_task",
+      "symbol": "??$async_task_add@Us_copy_position_task@@@@YA?AUs_async_task_id@@JPBUs_copy_position_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83128728",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_set_file_size_task",
+      "symbol": "??$async_task_add@Us_set_file_size_task@@@@YA?AUs_async_task_id@@JPBUs_set_file_size_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83128780",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_delete_file_task",
+      "symbol": "??$async_task_add@Us_delete_file_task@@@@YA?AUs_async_task_id@@JPBUs_delete_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x831287d8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_enumerate_files_task",
+      "symbol": "??$async_task_add@Us_enumerate_files_task@@@@YA?AUs_async_task_id@@JPBUs_enumerate_files_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83128830",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$?9K",
+      "symbol": "??$?9K@@YA_NABW4e_none_sentinel@@ABK@Z",
+      "rva": "0x83128888",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$int_min@W4<unnamed-tag>",
+      "symbol": "??$int_min@W4<unnamed-tag>@@@@YA?AW4<unnamed-tag>@@ABW40@0@Z",
+      "rva": "0x831288c8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_create_file_task",
+      "symbol": "??$async_task_add_ex@Us_create_file_task@@@@YA?AUs_async_task_id@@JPBUs_create_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128910",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_close_file_task",
+      "symbol": "??$async_task_add_ex@Us_close_file_task@@@@YA?AUs_async_task_id@@JPBUs_close_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128978",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_get_file_size_task",
+      "symbol": "??$async_task_add_ex@Us_get_file_size_task@@@@YA?AUs_async_task_id@@JPBUs_get_file_size_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x831289e0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_file_raw_handle_based_task",
+      "symbol": "??$async_task_add_ex@Us_file_raw_handle_based_task@@@@YA?AUs_async_task_id@@JPBUs_file_raw_handle_based_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128a48",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_read_entire_file_task",
+      "symbol": "??$async_task_add_ex@Us_read_entire_file_task@@@@YA?AUs_async_task_id@@JPBUs_read_entire_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128ab0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_write_buffer_to_file_task",
+      "symbol": "??$async_task_add_ex@Us_write_buffer_to_file_task@@@@YA?AUs_async_task_id@@JPBUs_write_buffer_to_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128b18",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_write_position_task",
+      "symbol": "??$async_task_add_ex@Us_write_position_task@@@@YA?AUs_async_task_id@@JPBUs_write_position_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128b80",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_copy_position_task",
+      "symbol": "??$async_task_add_ex@Us_copy_position_task@@@@YA?AUs_async_task_id@@JPBUs_copy_position_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128be8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_set_file_size_task",
+      "symbol": "??$async_task_add_ex@Us_set_file_size_task@@@@YA?AUs_async_task_id@@JPBUs_set_file_size_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128c50",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_delete_file_task",
+      "symbol": "??$async_task_add_ex@Us_delete_file_task@@@@YA?AUs_async_task_id@@JPBUs_delete_file_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128cb8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_enumerate_files_task",
+      "symbol": "??$async_task_add_ex@Us_enumerate_files_task@@@@YA?AUs_async_task_id@@JPBUs_enumerate_files_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83128d20",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    },
+    {
+      "name": "$int_min@K",
+      "symbol": "??$int_min@K@@YAKABK0@Z",
+      "rva": "0x83128d88",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp"
+    }
+  ]
+}

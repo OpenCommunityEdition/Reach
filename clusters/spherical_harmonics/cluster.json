@@ -1,0 +1,148 @@
+{
+  "cluster": "spherical_harmonics",
+  "description": "Batch B TU 1/3: spherical_harmonics.cpp (19 funcs, 22324B .text)",
+  "tus": [
+    "src/source/omaha/math/spherical_harmonics.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/spherical_harmonics.h",
+    "src/source/omaha/math/color_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h"
+  ],
+  "functions": [
+    {
+      "name": "sh_eval_direction",
+      "symbol": "?sh_eval_direction@@YAPAMPAMKPBTvector3d@@@Z",
+      "rva": "0x83040f10",
+      "size_bytes": 1264,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_rotate",
+      "symbol": "?sh_rotate@@YAPAMPAMKPBUmatrix3x3@@PBM@Z",
+      "rva": "0x83041400",
+      "size_bytes": 11352,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "simp_mat_mul@SH_MATH_UTILITY",
+      "symbol": "?simp_mat_mul@SH_MATH_UTILITY@@YAXKPBM0PAM@Z",
+      "rva": "0x83044058",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_rotate_z",
+      "symbol": "?sh_rotate_z@@YAPAMPAMKMPBM@Z",
+      "rva": "0x83044150",
+      "size_bytes": 936,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_scale",
+      "symbol": "?sh_scale@@YAPAMPAMKPBMM@Z",
+      "rva": "0x830444f8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_add",
+      "symbol": "?sh_add@@YAPAMPAMKPBM1@Z",
+      "rva": "0x83044580",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_scale_add",
+      "symbol": "?sh_scale_add@@YAPAMPAMKPBMM1@Z",
+      "rva": "0x83044608",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_dot",
+      "symbol": "?sh_dot@@YAMKPBM0@Z",
+      "rva": "0x830446a0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_dot_order3",
+      "symbol": "?sh_dot_order3@@YAMPBM0@Z",
+      "rva": "0x83044738",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_eval_directional_light",
+      "symbol": "?sh_eval_directional_light@@YA_NKPBTvector3d@@MMMPAM11@Z",
+      "rva": "0x830447b0",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "cos_wt_int@SH_MATH_UTILITY",
+      "symbol": "?cos_wt_int@SH_MATH_UTILITY@@YAMK@Z",
+      "rva": "0x83044980",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_eval_spherical_light",
+      "symbol": "?sh_eval_spherical_light@@YA_NKPBTvector3d@@MMMMPAM11@Z",
+      "rva": "0x830449e0",
+      "size_bytes": 1352,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "compute_cap_int@SH_MATH_UTILITY",
+      "symbol": "?compute_cap_int@SH_MATH_UTILITY@@YAXKMPAM@Z",
+      "rva": "0x83044f28",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "build_light_rot_vec@SH_MATH_UTILITY",
+      "symbol": "?build_light_rot_vec@SH_MATH_UTILITY@@YAXKPBUmatrix4x4@1@PAM@Z",
+      "rva": "0x830450e0",
+      "size_bytes": 1340,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_eval_cone_light",
+      "symbol": "?sh_eval_cone_light@@YA_NKPBTvector3d@@MMMMPAM11@Z",
+      "rva": "0x83045620",
+      "size_bytes": 1292,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_eval_hemisphere_light",
+      "symbol": "?sh_eval_hemisphere_light@@YA_NKPBTvector3d@@Trgb_color@@1PAM22@Z",
+      "rva": "0x83045b30",
+      "size_bytes": 1868,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "ravi_order_3",
+      "symbol": "?ravi_order_3@@YAMPBTvector3d@@PAM@Z",
+      "rva": "0x83046280",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "sh_reconstruct_order_3",
+      "symbol": "?sh_reconstruct_order_3@@YAMPBTvector3d@@PAM@Z",
+      "rva": "0x83046460",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    },
+    {
+      "name": "ravi_order_1",
+      "symbol": "?ravi_order_1@@YAMPAM@Z",
+      "rva": "0x83046640",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ class c_flags_no_init
 {
 public:
     void clear(void);
+    void set_all(void);
+    static c_flags_no_init make_mask_from_range(t_enum first_bit, t_enum last_bit);
     bool test(t_enum bit) const;
     void set(t_enum bit, bool enable);
     t_storage get_unsafe(void) const;
@@ -52,6 +54,24 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::make_mask_from_range(t_enum first_bit, t_enum last_bit)
+{
+#line 2100
+    assert_tag_debug_untracked_jul_11_2011(2100, valid_bit(first_bit) && valid_bit(last_bit) && (first_bit <= last_bit));
+    t_storage base_mask = make_N_bit_mask_size_type(static_cast<t_enum>(last_bit - first_bit + 1));
+    t_storage shifted_mask = base_mask << first_bit;
+    c_flags_no_init result;
+    result.set_unsafe(shifted_mask);
+    return result;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::set_all(void)
+{
+    *this = make_mask_from_range(static_cast<t_enum>(0), static_cast<t_enum>(k_max - 1));
+}
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::clear(void)

@@ -20,6 +20,9 @@
 
 extern long pointer_distance32(void const * p0, void const * p1);
 
+template<typename t_type>
+t_type int_min(t_type const & a, t_type const & b);
+
 template<long k_maximum_count>
 class s_static_string
 {
@@ -42,6 +45,7 @@ public:
         csstrnzcat(m_string, string, k_maximum_count);
         return m_string;
     }
+    void null_terminate(void);
     char const * print(char const * format, ...);
     void print_va(char const * format, va_list list);
     char const * append_print(char const * format, ...);
@@ -76,8 +80,16 @@ public:
     void strip_trailing(char c);
     long index_of(char const * string) const;
     long next_index_of(char const * string, long starting_index) const;
+    bool starts_with(char const * string) const;
     bool substring(long starting_index, long length, s_static_string<k_maximum_count> * out_string) const;
 };
+
+template<long k_maximum_count>
+void s_static_string<k_maximum_count>::set_bounded(char const * string, long length)
+{
+    long min_length = int_min<long>(k_maximum_count, length + 1);
+    csstrnzcpy(m_string, string, min_length);
+}
 
 template<long k_maximum_count>
 long s_static_string<k_maximum_count>::index_of(char const * string) const
@@ -105,6 +117,26 @@ long s_static_string<k_maximum_count>::next_index_of(char const * string, long s
 }
 
 template<long k_maximum_count>
+bool s_static_string<k_maximum_count>::starts_with(char const * string) const
+{
+#line 416
+    assert_tag_debug_untracked_jul_11_2011(416, string);
+    return strncmp(string, m_string, csstrnlen(string, k_maximum_count)) == 0;
+}
+
+template<long k_maximum_count>
+bool s_static_string<k_maximum_count>::substring(long starting_index, long length, s_static_string<k_maximum_count> * out_string) const
+{
+    bool success = false;
+    if (starting_index >= 0 && length > 0 && starting_index + length <= this->length())
+    {
+        csstrnzcpy(out_string->m_string, m_string + starting_index, int_min<long>(length + 1, k_maximum_count));
+        success = true;
+    }
+    return success;
+}
+
+template<long k_maximum_count>
 class c_static_string : public s_static_string<k_maximum_count>
 {
 public:
@@ -116,6 +148,13 @@ public:
     {
         set(string);
     }
+};
+
+class c_string_builder : public s_static_string<256>
+{
+public:
+    c_string_builder(char const * format, ...);
+    ~c_string_builder(void);
 };
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

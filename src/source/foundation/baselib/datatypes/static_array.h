@@ -53,6 +53,16 @@ public:
         return m_elements + k_element_count;
     }
 
+    t_type const * begin(void) const
+    {
+        return m_elements;
+    }
+
+    t_type const * end(void) const
+    {
+        return m_elements + k_element_count;
+    }
+
     void set_all(t_type const & value)
     {
         for (long index = 0; index < k_element_count; index++)

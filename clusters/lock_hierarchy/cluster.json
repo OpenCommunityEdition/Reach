@@ -1,0 +1,576 @@
+{
+  "cluster": "lock_hierarchy",
+  "description": "Batch D TU 1/3: lock_hierarchy.cpp (80 funcs, 18436B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.h",
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/datatypes/static_bitarray.h",
+    "src/source/foundation/baselib/datatypes/static_stack.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_lock_hierarchy",
+      "symbol": "?initialize@c_lock_hierarchy@@QAAXPAVc_allocation_interface@@@Z",
+      "rva": "0x8374c9e0",
+      "size_bytes": 496,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "declare_object@c_lock_hierarchy",
+      "symbol": "?declare_object@c_lock_hierarchy@@QAAJKPBD@Z",
+      "rva": "0x8374cbd0",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "declare_blocking_dependency@c_lock_hierarchy",
+      "symbol": "?declare_blocking_dependency@c_lock_hierarchy@@QAAXJJ@Z",
+      "rva": "0x8374cd70",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "0c_path_finder",
+      "symbol": "??0c_path_finder@@QAA@XZ",
+      "rva": "0x8374ce90",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "declare_optional_dependency@c_lock_hierarchy",
+      "symbol": "?declare_optional_dependency@c_lock_hierarchy@@QAAXJJ@Z",
+      "rva": "0x8374cec0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "declare_reverse_dependency@c_lock_hierarchy",
+      "symbol": "?declare_reverse_dependency@c_lock_hierarchy@@QAAXJJ@Z",
+      "rva": "0x8374cf00",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "finalize@c_lock_hierarchy",
+      "symbol": "?finalize@c_lock_hierarchy@@QAAXXZ",
+      "rva": "0x8374cf40",
+      "size_bytes": 664,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "dispose@c_lock_hierarchy",
+      "symbol": "?dispose@c_lock_hierarchy@@QAAXXZ",
+      "rva": "0x8374d1d8",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "query_blocking_relationship@c_lock_hierarchy",
+      "symbol": "?query_blocking_relationship@c_lock_hierarchy@@QBA?AW4e_lock_relationship@@JJJPAJPAK0@Z",
+      "rva": "0x8374d260",
+      "size_bytes": 2260,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "query_optional_dependency@c_lock_hierarchy",
+      "symbol": "?query_optional_dependency@c_lock_hierarchy@@QBA_NJJ@Z",
+      "rva": "0x8374db38",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "query_reverse_dependency@c_lock_hierarchy",
+      "symbol": "?query_reverse_dependency@c_lock_hierarchy@@QBA_NJJ@Z",
+      "rva": "0x8374db90",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "query_prerequisites@c_lock_hierarchy",
+      "symbol": "?query_prerequisites@c_lock_hierarchy@@QBAJJJPAJPAK@Z",
+      "rva": "0x8374dbe8",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "query_optional_acquisition@c_lock_hierarchy",
+      "symbol": "?query_optional_acquisition@c_lock_hierarchy@@QBAJJJPBJJPAJPAK@Z",
+      "rva": "0x8374dd08",
+      "size_bytes": 564,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "dump_as_text@c_lock_hierarchy",
+      "symbol": "?dump_as_text@c_lock_hierarchy@@QBAXPAVc_simple_file@@@Z",
+      "rva": "0x8374df40",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "0c_hierarchy_dumper",
+      "symbol": "??0c_hierarchy_dumper@@QAA@XZ",
+      "rva": "0x8374df80",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "dump_as_graphviz@c_lock_hierarchy",
+      "symbol": "?dump_as_graphviz@c_lock_hierarchy@@QBAXPAVc_simple_file@@@Z",
+      "rva": "0x8374dfb0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "node_get@c_lock_hierarchy",
+      "symbol": "?node_get@c_lock_hierarchy@@QAAPAUs_lock_node@@J@Z",
+      "rva": "0x8374dff0",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "link_get@c_lock_hierarchy",
+      "symbol": "?link_get@c_lock_hierarchy@@QAAPAUs_lock_link@@J@Z",
+      "rva": "0x8374e038",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "node_get_const@c_lock_hierarchy",
+      "symbol": "?node_get_const@c_lock_hierarchy@@QBAPBUs_lock_node@@J@Z",
+      "rva": "0x8374e080",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "link_get_const@c_lock_hierarchy",
+      "symbol": "?link_get_const@c_lock_hierarchy@@QBAPBUs_lock_link@@J@Z",
+      "rva": "0x8374e0c8",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "node_array_get_const@c_lock_hierarchy",
+      "symbol": "?node_array_get_const@c_lock_hierarchy@@QBAPBUs_data_array@@XZ",
+      "rva": "0x8374e110",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "validate@c_lock_hierarchy",
+      "symbol": "?validate@c_lock_hierarchy@@ABAXXZ",
+      "rva": "0x8374e120",
+      "size_bytes": 1084,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "E@YA?AW4e_lock_link_type",
+      "symbol": "??E@YA?AW4e_lock_link_type@@AAW40@H@Z",
+      "rva": "0x8374e560",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "validate_prerequisite_chain@c_lock_hierarchy",
+      "symbol": "?validate_prerequisite_chain@c_lock_hierarchy@@ABAXJ@Z",
+      "rva": "0x8374e590",
+      "size_bytes": 860,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "find_link@c_lock_hierarchy",
+      "symbol": "?find_link@c_lock_hierarchy@@ABAJJJW4e_lock_link_type@@@Z",
+      "rva": "0x8374e8f0",
+      "size_bytes": 272,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "find_or_add_link@c_lock_hierarchy",
+      "symbol": "?find_or_add_link@c_lock_hierarchy@@AAAJJJW4e_lock_link_type@@@Z",
+      "rva": "0x8374ea00",
+      "size_bytes": 400,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "build_ancestors_and_descendants_beneath_node@c_lock_hierarchy",
+      "symbol": "?build_ancestors_and_descendants_beneath_node@c_lock_hierarchy@@AAAXJ@Z",
+      "rva": "0x8374eb90",
+      "size_bytes": 428,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "add_reverse_dependency@c_lock_hierarchy",
+      "symbol": "?add_reverse_dependency@c_lock_hierarchy@@AAAXJJ@Z",
+      "rva": "0x8374ed40",
+      "size_bytes": 464,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "add_ancestor_prerequisites@c_lock_hierarchy",
+      "symbol": "?add_ancestor_prerequisites@c_lock_hierarchy@@AAAXJJPAV?$c_static_stack@J$0IA@@@@Z",
+      "rva": "0x8374ef10",
+      "size_bytes": 464,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "add_prerequisite@c_lock_hierarchy",
+      "symbol": "?add_prerequisite@c_lock_hierarchy@@AAAXJJ@Z",
+      "rva": "0x8374f0e0",
+      "size_bytes": 928,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "add_prerequisite_dependencies@c_lock_hierarchy",
+      "symbol": "?add_prerequisite_dependencies@c_lock_hierarchy@@AAAXJ@Z",
+      "rva": "0x8374f480",
+      "size_bytes": 600,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "declare_prerequisite_dependency@c_lock_hierarchy",
+      "symbol": "?declare_prerequisite_dependency@c_lock_hierarchy@@AAAXJJJ@Z",
+      "rva": "0x8374f6d8",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "reset@c_path_finder",
+      "symbol": "?reset@c_path_finder@@QAAXXZ",
+      "rva": "0x8374f7f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "visited_node@c_path_finder",
+      "symbol": "?visited_node@c_path_finder@@QBA_NJ@Z",
+      "rva": "0x8374f838",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "find_cycles@c_path_finder",
+      "symbol": "?find_cycles@c_path_finder@@QAAXPBVc_lock_hierarchy@@J@Z",
+      "rva": "0x8374f870",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "find_children@c_path_finder",
+      "symbol": "?find_children@c_path_finder@@QAAPBV?$s_static_bitarray@$0IA@@@PBVc_lock_hierarchy@@J@Z",
+      "rva": "0x8374f928",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "find_path@c_path_finder",
+      "symbol": "?find_path@c_path_finder@@QAA_NPBVc_lock_hierarchy@@JJJPAJ1@Z",
+      "rva": "0x8374f980",
+      "size_bytes": 628,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "recurse@c_path_finder",
+      "symbol": "?recurse@c_path_finder@@AAAXPBVc_lock_hierarchy@@JJJPAJ1@Z",
+      "rva": "0x8374fbf8",
+      "size_bytes": 1020,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "dump@c_hierarchy_dumper",
+      "symbol": "?dump@c_hierarchy_dumper@@QAAXW4e_dump_type@1@PBVc_lock_hierarchy@@PAVc_simple_file@@@Z",
+      "rva": "0x8374fff8",
+      "size_bytes": 720,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "recurse@c_hierarchy_dumper",
+      "symbol": "?recurse@c_hierarchy_dumper@@AAAXW4e_dump_type@1@PBVc_lock_hierarchy@@JPAVc_simple_file@@PAJ3@Z",
+      "rva": "0x837502c8",
+      "size_bytes": 980,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@J$07",
+      "symbol": "?get_elements@?$s_static_array@J$07@@QBAPBJXZ",
+      "rva": "0x837506a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_element_size@?$s_static_array@J$07",
+      "symbol": "?get_element_size@?$s_static_array@J$07@@SAIXZ",
+      "rva": "0x837506b0",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@K$07",
+      "symbol": "?get_elements@?$s_static_array@K$07@@QBAPBKXZ",
+      "rva": "0x837506b8",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_element_size@?$s_static_array@K$07",
+      "symbol": "?get_element_size@?$s_static_array@K$07@@SAIXZ",
+      "rva": "0x837506c8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "empty@?$c_static_stack@J$0IA",
+      "symbol": "?empty@?$c_static_stack@J$0IA@@@QBA_NXZ",
+      "rva": "0x837506d0",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "top@?$c_static_stack@J$0IA",
+      "symbol": "?top@?$c_static_stack@J$0IA@@@QBAJXZ",
+      "rva": "0x83750758",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@J$0IA",
+      "symbol": "?count@?$c_static_stack@J$0IA@@@QBAJXZ",
+      "rva": "0x837507d8",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@J$0IA",
+      "symbol": "?clear@?$c_static_stack@J$0IA@@@QAAXXZ",
+      "rva": "0x837507e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "push_back@?$c_static_stack@J$0IA",
+      "symbol": "?push_back@?$c_static_stack@J$0IA@@@QAAXABJ@Z",
+      "rva": "0x83750800",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "pop@?$c_static_stack@J$0IA",
+      "symbol": "?pop@?$c_static_stack@J$0IA@@@QAAXXZ",
+      "rva": "0x83750848",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@J$0IA",
+      "symbol": "??A?$c_static_stack@J$0IA@@@QAAAAJJ@Z",
+      "rva": "0x837508d0",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_element@?$c_static_stack@J$0IA",
+      "symbol": "?get_element@?$c_static_stack@J$0IA@@@QAAAAJJ@Z",
+      "rva": "0x83750960",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_elements@?$c_static_stack@J$0IA",
+      "symbol": "?get_elements@?$c_static_stack@J$0IA@@@QAAPAJXZ",
+      "rva": "0x837509f0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@J$0IA",
+      "symbol": "??0?$c_static_stack@J$0IA@@@QAA@XZ",
+      "rva": "0x83750a00",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_lock_node",
+      "symbol": "?begin@?$c_data_iterator@Us_lock_node@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83750a18",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_lock_node",
+      "symbol": "?next@?$c_data_iterator@Us_lock_node@@@@QAA_NXZ",
+      "rva": "0x83750a50",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@Us_lock_node",
+      "symbol": "?get_datum@?$c_data_iterator@Us_lock_node@@@@QBAPAUs_lock_node@@XZ",
+      "rva": "0x83750aa0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_index@?$c_data_iterator@Us_lock_node",
+      "symbol": "?get_index@?$c_data_iterator@Us_lock_node@@@@QBAJXZ",
+      "rva": "0x83750ab0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_lock_link",
+      "symbol": "?begin@?$c_data_iterator@Us_lock_link@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83750ac0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_lock_link",
+      "symbol": "?next@?$c_data_iterator@Us_lock_link@@@@QAA_NXZ",
+      "rva": "0x83750af8",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_absolute_index@?$c_data_iterator@Us_lock_link",
+      "symbol": "?get_absolute_index@?$c_data_iterator@Us_lock_link@@@@QBAJXZ",
+      "rva": "0x83750b48",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator_const@Us_lock_node",
+      "symbol": "?begin@?$c_data_iterator_const@Us_lock_node@@@@QAAXPBUs_data_array@@@Z",
+      "rva": "0x83750b60",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator_const@Us_lock_node",
+      "symbol": "?next@?$c_data_iterator_const@Us_lock_node@@@@QAA_NXZ",
+      "rva": "0x83750b98",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator_const@Us_lock_node",
+      "symbol": "?get_datum@?$c_data_iterator_const@Us_lock_node@@@@QBAPBUs_lock_node@@XZ",
+      "rva": "0x83750be8",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_index@?$c_data_iterator_const@Us_lock_node",
+      "symbol": "?get_index@?$c_data_iterator_const@Us_lock_node@@@@QBAJXZ",
+      "rva": "0x83750bf8",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get_absolute_index@?$c_data_iterator_const@Us_lock_node",
+      "symbol": "?get_absolute_index@?$c_data_iterator_const@Us_lock_node@@@@QBAJXZ",
+      "rva": "0x83750c08",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$0IA",
+      "symbol": "?valid@?$c_static_stack@J$0IA@@@QBA_NXZ",
+      "rva": "0x83750c20",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$0IA",
+      "symbol": "?valid@?$c_static_stack@J$0IA@@@QBA_NJ@Z",
+      "rva": "0x83750c68",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@J$0IA",
+      "symbol": "?push@?$c_static_stack@J$0IA@@@QAAJXZ",
+      "rva": "0x83750d20",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "get@?$c_static_stack@J$0IA",
+      "symbol": "?get@?$c_static_stack@J$0IA@@@QAAPAJJ@Z",
+      "rva": "0x83750db8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@J$0IA",
+      "symbol": "?full@?$c_static_stack@J$0IA@@@QBA_NXZ",
+      "rva": "0x83750e48",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$?AW4e_lock_link_type",
+      "symbol": "??$?AW4e_lock_link_type@@@?$s_static_array@J$03@@QBAABJW4e_lock_link_type@@@Z",
+      "rva": "0x83750ed8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@J$0IA",
+      "symbol": "??$?AH@?$s_static_array@J$0IA@@@QAAAAJH@Z",
+      "rva": "0x83750f60",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PBUs_lock_node",
+      "symbol": "??$?AJ@?$s_static_array@PBUs_lock_node@@$07@@QAAAAPBUs_lock_node@@J@Z",
+      "rva": "0x83750fe8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$?AW4e_lock_link_type",
+      "symbol": "??$?AW4e_lock_link_type@@@?$s_static_array@J$03@@QAAAAJW4e_lock_link_type@@@Z",
+      "rva": "0x83751070",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_bitarray@$0IA",
+      "symbol": "??$?AJ@?$s_static_bitarray@$0IA@@@QBA?B_NJ@Z",
+      "rva": "0x837510f8",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$valid@W4e_lock_link_type",
+      "symbol": "??$valid@W4e_lock_link_type@@@?$s_static_array@J$03@@SA_NW4e_lock_link_type@@@Z",
+      "rva": "0x83751180",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@J$0IA",
+      "symbol": "??$valid@H@?$s_static_array@J$0IA@@@SA_NH@Z",
+      "rva": "0x837511c0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PBUs_lock_node",
+      "symbol": "??$valid@J@?$s_static_array@PBUs_lock_node@@$07@@SA_NJ@Z",
+      "rva": "0x83751200",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_bitarray@$0IA",
+      "symbol": "??$valid@J@?$s_static_bitarray@$0IA@@@SA_NJ@Z",
+      "rva": "0x83751240",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp"
+    }
+  ]
+}

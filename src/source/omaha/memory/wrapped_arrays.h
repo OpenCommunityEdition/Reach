@@ -8,6 +8,8 @@
 
 #include "core\corelib\cseries\cseries_asserts.h"
 
+extern long pointer_distance32(void const * p0, void const * p1);
+
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory\\wrapped_arrays.h"
@@ -267,7 +269,13 @@ public:
 	};
 
 	c_basic_buffer(void);
-	c_basic_buffer(t_type * start, t_type * end);
+	c_basic_buffer(t_type * start, t_type * end)
+	{
+		m_data = start;
+		m_size = pointer_distance32(start, end);
+#line 588
+		assert_tag_debug_untracked_jul_11_2011(588, start<=end);
+	}
 	c_basic_buffer(t_type * buffer, unsigned long size);
 	c_basic_buffer(c_basic_buffer<t_type> buffer, unsigned long offset, unsigned long size);
 	template<typename t_other_type> c_basic_buffer(c_basic_buffer<t_other_type> const & other);

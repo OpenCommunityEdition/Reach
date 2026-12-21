@@ -449,6 +449,46 @@
       "text_bytes": 20216,
       "status": "ACCEPTED",
       "commit": "466a2b5"
+    },
+    {
+      "cluster": "tiff_file",
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp",
+      "functions": 11,
+      "text_bytes": 10204,
+      "status": "ACCEPTED",
+      "commit": "808ab3f"
+    },
+    {
+      "cluster": "http_client",
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp",
+      "functions": 38,
+      "text_bytes": 10916,
+      "status": "ACCEPTED",
+      "commit": "808ab3f"
+    },
+    {
+      "cluster": "scatter_read_stream",
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp",
+      "functions": 102,
+      "text_bytes": 13824,
+      "status": "ACCEPTED",
+      "commit": "808ab3f"
+    },
+    {
+      "cluster": "tag_resource_cache_scratch_allocator",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_scratch_allocator.cpp",
+      "functions": 39,
+      "text_bytes": 9120,
+      "status": "ACCEPTED",
+      "commit": "808ab3f"
+    },
+    {
+      "cluster": "tag_file_load_predictor_windows",
+      "tu_file": "src/source/omaha/tag_files/tag_file_load_predictor_windows.cpp",
+      "functions": 104,
+      "text_bytes": 17620,
+      "status": "ACCEPTED",
+      "commit": "808ab3f"
     }
   ]
 }

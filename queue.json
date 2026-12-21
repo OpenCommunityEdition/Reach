@@ -401,6 +401,54 @@
       "text_bytes": 17508,
       "status": "ACCEPTED",
       "commit": "608e9bc"
+    },
+    {
+      "cluster": "color_math",
+      "tu_file": "src/source/omaha/math/color_math.cpp",
+      "functions": 89,
+      "text_bytes": 26352,
+      "status": "ACCEPTED",
+      "commit": "49b1bc1"
+    },
+    {
+      "cluster": "determinism_debug_log",
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp",
+      "functions": 41,
+      "text_bytes": 19684,
+      "status": "ACCEPTED",
+      "commit": "49b1bc1"
+    },
+    {
+      "cluster": "xenon_d3d_library",
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp",
+      "functions": 33,
+      "text_bytes": 25932,
+      "status": "ACCEPTED",
+      "commit": "49b1bc1"
+    },
+    {
+      "cluster": "lock_hierarchy",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp",
+      "functions": 80,
+      "text_bytes": 18436,
+      "status": "ACCEPTED",
+      "commit": "466a2b5"
+    },
+    {
+      "cluster": "physical_memory_map",
+      "tu_file": "src/source/omaha/cache/physical_memory_map.cpp",
+      "functions": 92,
+      "text_bytes": 19180,
+      "status": "ACCEPTED",
+      "commit": "466a2b5"
+    },
+    {
+      "cluster": "job_manager_test",
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp",
+      "functions": 51,
+      "text_bytes": 20216,
+      "status": "ACCEPTED",
+      "commit": "466a2b5"
     }
   ]
 }

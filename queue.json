@@ -125,17 +125,6 @@
       "reason": "15.00.8153 vs 16.0.11886.0 C++ copy-constructor & base-offset folding differences; preflighted in scratch and parked without dispatching."
     },
     {
-      "tu_file": "src/source/omaha/memory/wide_data_array.cpp",
-      "category": "frozen_oracle_limitation",
-      "matched_without_blocker": "44/45 BYTE_MATCH (8,544B) in preflight",
-      "blocked_function": "??0c_wide_data_partition_recreater@@QAA@PAUs_wide_data_array@@PAUbyte_swap_definition@@PAVc_datum_restorer@@@Z",
-      "rva": "0x8370A5E0",
-      "size_bytes": 108,
-      "oracle_verdict": "UNMATCHED local .rdata nested reloc +0x0 '?restore_datum_from_load@c_wide_data_partition_recreater@@...' MISMATCH (unsupported/misaligned reloc type 0x6 at +0x4 in local .text)",
-      "instruction_diff": "Slot 0 of ??_7c_wide_data_partition_recreater@@6B@ points to ?restore_datum_from_load@c_wide_data_partition_recreater@@ (which itself is 100% BYTE_MATCH and calls __savegprlr_26 via REL24 at +0x4); frozen ppc_coff_oracle.py _verify_local_coff_payload recurses into .text and rejects REL24 inside the first symbol span.",
-      "reason": "Frozen tools/ppc_coff_oracle.py _verify_local_coff_payload recurses .rdata vtable slots into TU-local .text functions containing REL24; preflighted at 44/45 (8,544B) and parked without dispatching."
-    },
-    {
       "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp",
       "category": "frozen_oracle_limitation",
       "matched_without_blocker": "19/38 BYTE_MATCH (1,460B) on first pass in preflight; remaining functions only blocked by static g_reporting_state .bss lookup or minor stack-slot tweaks",
@@ -167,17 +156,6 @@
       "oracle_verdict": "UNMATCHED 312B != 308B (and 0x836BD4C0 tag_file_index_build_new_from_list 724B != 720B)",
       "instruction_diff": "On `description->name = c_static_string<256>(tag_name);`, cl.exe 15.00.8153 forwards ctor `this` return r3 via `mr r4, r3` (+0xd4..+0xd8, +4B) whereas 16.0.11886.0 emits `addi r3, r4, 4; addi r4, r1, temp; addi r5, r0, 256` directly.",
       "reason": "15.00.8153 vs 16.0.11886.0 rvalue-temporary trivial-assignment codegen diff; preflighted at 71/73 (10,116B) and parked without dispatching."
-    },
-    {
-      "tu_file": "src/source/omaha/cache/restricted_memory_regions.cpp",
-      "category": "frozen_oracle_limitation",
-      "matched_without_blocker": "0/55 (53/55 non-__eh functions have clean C++ bodies; pre-screened via __Eg_restricted_regions probe)",
-      "blocked_function": "??__Eg_restricted_regions@@YAXXZ",
-      "rva": "0x84F4F1C8",
-      "size_bytes": 68,
-      "oracle_verdict": "UNMATCHED +0x24: REL24 target '??_H@YAXPAXIHP6APAX0@Z@Z' mismatch (PE target=0x84cf908c) and ??__Fg_restricted_regions ??_I mismatch (0x84cf909c)",
-      "instruction_diff": "MSVC EH vector constructor/destructor iterator helpers ??_H / ??_I are unnamed in symbols.txt (lbl_84CF908C / lbl_84CF909C); frozen tools/ppc_coff_oracle.py only aliases __savegprlr_N/__restgprlr_N lbl_* targets.",
-      "reason": "Frozen tools/ppc_coff_oracle.py does not recognize unnamed CRT vector ctor/dtor helpers ??_H/??_I at lbl_84CF908C/lbl_84CF909C; probed and parked without dispatching."
     },
     {
       "tu_file": "src/source/omaha/tag_files/files.cpp",
@@ -237,6 +215,8 @@
     { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "ACCEPTED", "commit": "a37c21d" },
     { "cluster": "tag_resource_cache_stoler", "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp", "functions": 31, "text_bytes": 4068, "status": "ACCEPTED", "commit": "dc3163b" },
     { "cluster": "event_buffer", "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp", "functions": 21, "text_bytes": 3892, "status": "ACCEPTED", "commit": "99ed77d" },
-    { "cluster": "async_buffer", "tu_file": "src/source/omaha/cseries/async_buffer.cpp", "functions": 37, "text_bytes": 12492, "status": "ACCEPTED", "commit": "cf3d4dc" }
+    { "cluster": "async_buffer", "tu_file": "src/source/omaha/cseries/async_buffer.cpp", "functions": 37, "text_bytes": 12492, "status": "ACCEPTED", "commit": "cf3d4dc" },
+    { "cluster": "wide_data_array", "tu_file": "src/source/omaha/memory/wide_data_array.cpp", "functions": 45, "text_bytes": 8652, "status": "ACCEPTED", "commit": "aca7dc3" },
+    { "cluster": "restricted_memory_regions", "tu_file": "src/source/omaha/cache/restricted_memory_regions.cpp", "functions": 55, "text_bytes": 12400, "status": "ACCEPTED", "commit": "aca7dc3" }
   ]
 }

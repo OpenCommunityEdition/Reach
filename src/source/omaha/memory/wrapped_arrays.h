@@ -270,6 +270,7 @@ public:
 	c_basic_buffer(t_type * start, t_type * end);
 	c_basic_buffer(t_type * buffer, unsigned long size);
 	c_basic_buffer(c_basic_buffer<t_type> buffer, unsigned long offset, unsigned long size);
+	template<typename t_other_type> c_basic_buffer(c_basic_buffer<t_other_type> const & other);
 	c_basic_buffer_checked_caster checked_cast(void);
 	c_basic_buffer_checked_caster_const checked_cast(void) const;
 	void set_buffer(t_type * buffer, unsigned long size);

@@ -83,5 +83,43 @@ extern s_async_task_id const k_invalid_async_task_id;
 
 /* ---------- public code */
 
+
+template<typename t_task_data>
+s_async_task_id async_task_add_ex(
+    long priority,
+    t_task_data const * task_data,
+    long category,
+    e_async_completion (*work_callback)(void *),
+    c_async_completion_flag * completion_flag,
+    e_async_block_if_full blocking_behavior)
+{
+    long task_data_size = sizeof(t_task_data);
+    return async_task_add_sized_task_data_unsafe(
+        priority,
+        category,
+        task_data,
+        sizeof(t_task_data),
+        work_callback,
+        completion_flag,
+        blocking_behavior);
+}
+
+template<typename t_task_data>
+s_async_task_id async_task_add(
+    long priority,
+    t_task_data const * task_data,
+    long category,
+    e_async_completion (*work_callback)(void *),
+    c_async_completion_flag * completion_flag)
+{
+    return async_task_add_ex(
+        priority,
+        task_data,
+        category,
+        work_callback,
+        completion_flag,
+        _async_block_if_full_block);
+}
+
 #endif // __ASYNC_H__
 

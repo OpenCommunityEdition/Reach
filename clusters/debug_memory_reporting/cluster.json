@@ -1,0 +1,294 @@
+{
+  "cluster": "debug_memory_reporting",
+  "description": "Batch A2 TU 1/2: debug_memory_reporting.cpp (38 funcs, 11180B .text)",
+  "tus": [
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.h",
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_globals.h",
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/datatypes/static_stack.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/datatypes/hash_table.h",
+    "src/source/foundation/baselib/files/debug_paths.h",
+    "src/source/foundation/baselib/files/simple_file.h",
+    "src/source/foundation/baselib/files/file_synchronous_utilities_windows.h",
+    "src/source/foundation/baselib/algorithms/qsort.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/baselib/system_time_windows.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_windows_debug.h"
+  ],
+  "functions": [
+    {
+      "name": "debug_memory_register_reporter",
+      "symbol": "?debug_memory_register_reporter@@YAXPAVc_debug_memory_reporter@@@Z",
+      "rva": "0x8372fcd0",
+      "size_bytes": 380,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_memory_unregister_reporter",
+      "symbol": "?debug_memory_unregister_reporter@@YAXPBVc_debug_memory_reporter@@@Z",
+      "rva": "0x8372fe50",
+      "size_bytes": 216,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_memory_reporters_report_usage",
+      "symbol": "?debug_memory_reporters_report_usage@@YAXXZ",
+      "rva": "0x8372ff28",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_memory_reporters_upload_usage",
+      "symbol": "?debug_memory_reporters_upload_usage@@YAJJPAVc_file_path@@@Z",
+      "rva": "0x83730010",
+      "size_bytes": 368,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_dump_memory",
+      "symbol": "?debug_dump_memory@@YAXXZ",
+      "rva": "0x83730180",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_dump_memory_by_file",
+      "symbol": "?debug_dump_memory_by_file@@YAXXZ",
+      "rva": "0x837301b8",
+      "size_bytes": 2000,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_dump_memory_for_file",
+      "symbol": "?debug_dump_memory_for_file@@YAXPBD@Z",
+      "rva": "0x83730988",
+      "size_bytes": 2136,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "get_base_pointer_from_header_const",
+      "symbol": "?get_base_pointer_from_header_const@@YAPBXPBUs_pointer_header@@@Z",
+      "rva": "0x837311e0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "memory_is_physical_address",
+      "symbol": "?memory_is_physical_address@@YA_NPBX@Z",
+      "rva": "0x83731218",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "is_open",
+      "symbol": "?is_open@c_simple_file@@QBA_NXZ",
+      "rva": "0x83731268",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_dump_out_of_memory",
+      "symbol": "?debug_dump_out_of_memory@@YAXPBDJ@Z",
+      "rva": "0x83731288",
+      "size_bytes": 260,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_dump_memory_brief",
+      "symbol": "?debug_dump_memory_brief@@YAXJPAD@Z",
+      "rva": "0x83731390",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_report_memory_checkpoint",
+      "symbol": "?debug_report_memory_checkpoint@@YAXPBD0J_JPBUs_base_memory_information@@12@Z",
+      "rva": "0x83731530",
+      "size_bytes": 476,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_alloc_failed",
+      "symbol": "?debug_alloc_failed@@YAXIIW4e_alloc_failed_type@@PBDJJ111@Z",
+      "rva": "0x83731710",
+      "size_bytes": 756,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_memory_get_minidump_block_count",
+      "symbol": "?debug_memory_get_minidump_block_count@@YAJXZ",
+      "rva": "0x83731a08",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_memory_write_minidump_memory_stream",
+      "symbol": "?debug_memory_write_minidump_memory_stream@@YAXPAVc_debug_memory_minidump_writer@@@Z",
+      "rva": "0x83731a88",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_memory_start_upload_heap_dump",
+      "symbol": "?debug_memory_start_upload_heap_dump@@YAJJPAVc_file_path@@@Z",
+      "rva": "0x83731b70",
+      "size_bytes": 588,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "compare_files_by_total_size",
+      "symbol": "?compare_files_by_total_size@@YA_NPBX00@Z",
+      "rva": "0x83731dc0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "debug_dump_memory_erase_files",
+      "symbol": "?debug_dump_memory_erase_files@@YAXXZ",
+      "rva": "0x83731e00",
+      "size_bytes": 168,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "platform_report_out_of_memory",
+      "symbol": "?platform_report_out_of_memory@@YAXXZ",
+      "rva": "0x83731ea8",
+      "size_bytes": 1140,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "platform_report_dump_memory",
+      "symbol": "?platform_report_dump_memory@@YAXXZ",
+      "rva": "0x83732320",
+      "size_bytes": 4,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@PAVc_debug_memory_reporter@@$07@@SAJXZ",
+      "rva": "0x83732328",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QBA_NJ@Z",
+      "rva": "0x83732330",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "empty",
+      "symbol": "?empty@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QBA_NXZ",
+      "rva": "0x837323e8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QBAJXZ",
+      "rva": "0x83732470",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "push",
+      "symbol": "?push@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QAAJXZ",
+      "rva": "0x83732480",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "A",
+      "symbol": "??A?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QAAAAUs_debug_source_file_data@@J@Z",
+      "rva": "0x83732518",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QAAPAUs_debug_source_file_data@@J@Z",
+      "rva": "0x837325a8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "get_elements",
+      "symbol": "?get_elements@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QAAPAUs_debug_source_file_data@@XZ",
+      "rva": "0x83732638",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QAA@XZ",
+      "rva": "0x83732648",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QBA_NXZ",
+      "rva": "0x83732660",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "full",
+      "symbol": "?full@?$c_static_stack@Us_debug_source_file_data@@$0CAA@@@QBA_NXZ",
+      "rva": "0x837326a8",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "$",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_debug_memory_reporter@@$07@@QAAAAPAVc_debug_memory_reporter@@J@Z",
+      "rva": "0x83732738",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@PAVc_debug_memory_reporter@@$07@@SA_NJ@Z",
+      "rva": "0x837327c0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0s_debug_memory_reporting_state@@QAA@XZ",
+      "rva": "0x83732800",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "_dtor",
+      "symbol": "??1s_debug_memory_reporting_state@@QAA@XZ",
+      "rva": "0x83732830",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "__Eg_reporting_state",
+      "symbol": "??__Eg_reporting_state@@YAXXZ",
+      "rva": "0x84ff8468",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    },
+    {
+      "name": "__Fg_reporting_state",
+      "symbol": "??__Fg_reporting_state@@YAXXZ",
+      "rva": "0x85180a10",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp"
+    }
+  ]
+}

@@ -29,7 +29,10 @@
       "tu_file": "src/source/foundation/baselib/datatypes/hash_table.cpp",
       "category": "worker_two_attempt_cap",
       "attempts": 2,
-      "ticket_ids": ["cluster9-hash-table-01", "cluster9-hash-table-02"],
+      "ticket_ids": [
+        "cluster9-hash-table-01",
+        "cluster9-hash-table-02"
+      ],
       "oracle_verdict": "REJECTED (VERIFIER_GATE, 10/21 BYTE_MATCH on Attempt 2)",
       "rva": "0x8373BF30",
       "size_bytes": 6448,
@@ -51,7 +54,12 @@
       "tu_file": "src/source/omaha/memory/array.cpp",
       "category": "worker_two_attempt_cap",
       "attempts": 4,
-      "ticket_ids": ["cluster19-array-01", "cluster19-array-02", "cluster19-array-03", "cluster19-array-04"],
+      "ticket_ids": [
+        "cluster19-array-01",
+        "cluster19-array-02",
+        "cluster19-array-03",
+        "cluster19-array-04"
+      ],
       "oracle_verdict": "REJECTED (Fresh Attempt 1 cluster19-array-03 15/17 BYTE_MATCH; Fresh Attempt 2 cluster19-array-04 14/17 BYTE_MATCH)",
       "rva": "0x82F5C768",
       "size_bytes": 8364,
@@ -209,28 +217,190 @@
       "oracle_verdict": "UNMATCHED in Batch C preflight (115/117 matched; remaining 2 diverge on XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0)",
       "instruction_diff": "Remaining 2/117 functions in lruv_cache.cpp hit 15.00.8153 vs 16.0.11886.0 /Od codegen divergences after 115/117 matched cleanly.",
       "reason": "Parked before Batch C dispatch to keep Batch C 100%-complete."
+    },
+    {
+      "tu_file": "src/source/omaha/cache/cache_file_bulk_reader.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "82/83 BYTE_MATCH (15,704B) in Batch D preflight",
+      "blocked_function": "?submit_bulk_read_internal@c_cache_file_bulk_reader@@AAA_N_JJPAPAX@Z",
+      "rva": "0x834652A8",
+      "size_bytes": 1280,
+      "oracle_verdict": "UNMATCHED reloc REFHI/REFLO __real@3a83126f duplicate .rdata check under frozen 9804af2 oracle",
+      "instruction_diff": "82/83 functions match 100.0% in scratch; final 1/83 (0x834652a8) fails frozen oracle duplicate .rdata constant lookup on __real@3a83126f.",
+      "reason": "Frozen tools/ppc_coff_oracle.py duplicate .rdata constant check on __real@3a83126f; preflighted at 82/83 and parked cleanly without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_field_fixup.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "20/47 BYTE_MATCH (4,812B) in Batch D preflight",
+      "blocked_function": "?fixup_block_flags@c_tag_field_fixup@@AAA_NPAUs_tag_field_fixup_context@@@Z",
+      "rva": "0x833C09E8",
+      "size_bytes": 364,
+      "oracle_verdict": "UNMATCHED SET_BIT ternary on unsigned short/byte flags (15.00.8153 vs 16.0.11886.0)",
+      "instruction_diff": "Known XDK 9328 cl.exe 15.00.8153 vs 16.0.11886.0 ternary SET_FLAG/SET_BIT lowering mismatch across bit-manipulation fixup helpers; pre-screened and parked cleanly without dispatching.",
+      "reason": "15.00.8153 vs 16.0.11886.0 SET_BIT ternary codegen divergence; preflighted in scratch and parked without dispatching."
     }
   ],
   "sprint_clusters": [
-    { "cluster": "qsort", "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp", "functions": 8, "text_bytes": 4856, "status": "ACCEPTED", "commit": "a4c654b" },
-    { "cluster": "visibility_test", "tu_file": "src/source/omaha/visibility/visibility_test.cpp", "functions": 5, "text_bytes": 2524, "status": "ACCEPTED", "commit": "cee85b8" },
-    { "cluster": "ring_buffer", "tu_file": "src/source/omaha/memory/ring_buffer.cpp", "functions": 39, "text_bytes": 7324, "status": "ACCEPTED", "commit": "d9dfdf5" },
-    { "cluster": "simple_file", "tu_file": "src/source/foundation/baselib/files/simple_file.cpp", "functions": 25, "text_bytes": 4752, "status": "ACCEPTED", "commit": "895548e" },
-    { "cluster": "event_log_cache", "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp", "functions": 28, "text_bytes": 3880, "status": "ACCEPTED", "commit": "8ced708" },
-    { "cluster": "constant_pool", "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp", "functions": 20, "text_bytes": 3764, "status": "ACCEPTED", "commit": "dd3d6c6" },
-    { "cluster": "tag_struct_fixup", "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp", "functions": 18, "text_bytes": 3076, "status": "ACCEPTED", "commit": "1a51916" },
-    { "cluster": "file_synchronous_utilities", "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp", "functions": 22, "text_bytes": 4872, "status": "ACCEPTED", "commit": "131dc47" },
-    { "cluster": "tag_group_series", "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp", "functions": 13, "text_bytes": 2856, "status": "ACCEPTED", "commit": "29084e8" },
-    { "cluster": "sound_math", "tu_file": "src/source/omaha/sound/sound_math.cpp", "functions": 18, "text_bytes": 3740, "status": "ACCEPTED", "commit": "a37c21d" },
-    { "cluster": "tag_resource_cache_stoler", "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp", "functions": 31, "text_bytes": 4068, "status": "ACCEPTED", "commit": "dc3163b" },
-    { "cluster": "event_buffer", "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp", "functions": 21, "text_bytes": 3892, "status": "ACCEPTED", "commit": "99ed77d" },
-    { "cluster": "async_buffer", "tu_file": "src/source/omaha/cseries/async_buffer.cpp", "functions": 37, "text_bytes": 12492, "status": "ACCEPTED", "commit": "cf3d4dc" },
-    { "cluster": "wide_data_array", "tu_file": "src/source/omaha/memory/wide_data_array.cpp", "functions": 45, "text_bytes": 8652, "status": "ACCEPTED", "commit": "aca7dc3" },
-    { "cluster": "restricted_memory_regions", "tu_file": "src/source/omaha/cache/restricted_memory_regions.cpp", "functions": 55, "text_bytes": 12400, "status": "ACCEPTED", "commit": "aca7dc3" },
-    { "cluster": "debug_memory_reporting", "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp", "functions": 38, "text_bytes": 11180, "status": "ACCEPTED", "commit": "ec91870" },
-    { "cluster": "cache_file_codec_work", "tu_file": "src/source/omaha/cache/cache_file_codec_work.cpp", "functions": 68, "text_bytes": 12480, "status": "ACCEPTED", "commit": "ec91870" },
-    { "cluster": "spherical_harmonics", "tu_file": "src/source/omaha/math/spherical_harmonics.cpp", "functions": 19, "text_bytes": 22324, "status": "ACCEPTED", "commit": "608e9bc" },
-    { "cluster": "memory_pool", "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp", "functions": 73, "text_bytes": 17568, "status": "ACCEPTED", "commit": "608e9bc" },
-    { "cluster": "async_io_windows", "tu_file": "src/source/omaha/cseries/async_io_windows.cpp", "functions": 73, "text_bytes": 17508, "status": "ACCEPTED", "commit": "608e9bc" }
+    {
+      "cluster": "qsort",
+      "tu_file": "src/source/foundation/baselib/algorithms/qsort.cpp",
+      "functions": 8,
+      "text_bytes": 4856,
+      "status": "ACCEPTED",
+      "commit": "a4c654b"
+    },
+    {
+      "cluster": "visibility_test",
+      "tu_file": "src/source/omaha/visibility/visibility_test.cpp",
+      "functions": 5,
+      "text_bytes": 2524,
+      "status": "ACCEPTED",
+      "commit": "cee85b8"
+    },
+    {
+      "cluster": "ring_buffer",
+      "tu_file": "src/source/omaha/memory/ring_buffer.cpp",
+      "functions": 39,
+      "text_bytes": 7324,
+      "status": "ACCEPTED",
+      "commit": "d9dfdf5"
+    },
+    {
+      "cluster": "simple_file",
+      "tu_file": "src/source/foundation/baselib/files/simple_file.cpp",
+      "functions": 25,
+      "text_bytes": 4752,
+      "status": "ACCEPTED",
+      "commit": "895548e"
+    },
+    {
+      "cluster": "event_log_cache",
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_cache.cpp",
+      "functions": 28,
+      "text_bytes": 3880,
+      "status": "ACCEPTED",
+      "commit": "8ced708"
+    },
+    {
+      "cluster": "constant_pool",
+      "tu_file": "src/source/foundation/baselib/datatypes/constant_pool.cpp",
+      "functions": 20,
+      "text_bytes": 3764,
+      "status": "ACCEPTED",
+      "commit": "dd3d6c6"
+    },
+    {
+      "cluster": "tag_struct_fixup",
+      "tu_file": "src/source/omaha/tag_files/tag_struct_fixup.cpp",
+      "functions": 18,
+      "text_bytes": 3076,
+      "status": "ACCEPTED",
+      "commit": "1a51916"
+    },
+    {
+      "cluster": "file_synchronous_utilities",
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_utilities.cpp",
+      "functions": 22,
+      "text_bytes": 4872,
+      "status": "ACCEPTED",
+      "commit": "131dc47"
+    },
+    {
+      "cluster": "tag_group_series",
+      "tu_file": "src/source/omaha/tag_files/tag_group_series.cpp",
+      "functions": 13,
+      "text_bytes": 2856,
+      "status": "ACCEPTED",
+      "commit": "29084e8"
+    },
+    {
+      "cluster": "sound_math",
+      "tu_file": "src/source/omaha/sound/sound_math.cpp",
+      "functions": 18,
+      "text_bytes": 3740,
+      "status": "ACCEPTED",
+      "commit": "a37c21d"
+    },
+    {
+      "cluster": "tag_resource_cache_stoler",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_stoler.cpp",
+      "functions": 31,
+      "text_bytes": 4068,
+      "status": "ACCEPTED",
+      "commit": "dc3163b"
+    },
+    {
+      "cluster": "event_buffer",
+      "tu_file": "src/source/foundation/baselib/errors/events/event_buffer.cpp",
+      "functions": 21,
+      "text_bytes": 3892,
+      "status": "ACCEPTED",
+      "commit": "99ed77d"
+    },
+    {
+      "cluster": "async_buffer",
+      "tu_file": "src/source/omaha/cseries/async_buffer.cpp",
+      "functions": 37,
+      "text_bytes": 12492,
+      "status": "ACCEPTED",
+      "commit": "cf3d4dc"
+    },
+    {
+      "cluster": "wide_data_array",
+      "tu_file": "src/source/omaha/memory/wide_data_array.cpp",
+      "functions": 45,
+      "text_bytes": 8652,
+      "status": "ACCEPTED",
+      "commit": "aca7dc3"
+    },
+    {
+      "cluster": "restricted_memory_regions",
+      "tu_file": "src/source/omaha/cache/restricted_memory_regions.cpp",
+      "functions": 55,
+      "text_bytes": 12400,
+      "status": "ACCEPTED",
+      "commit": "aca7dc3"
+    },
+    {
+      "cluster": "debug_memory_reporting",
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp",
+      "functions": 38,
+      "text_bytes": 11180,
+      "status": "ACCEPTED",
+      "commit": "ec91870"
+    },
+    {
+      "cluster": "cache_file_codec_work",
+      "tu_file": "src/source/omaha/cache/cache_file_codec_work.cpp",
+      "functions": 68,
+      "text_bytes": 12480,
+      "status": "ACCEPTED",
+      "commit": "ec91870"
+    },
+    {
+      "cluster": "spherical_harmonics",
+      "tu_file": "src/source/omaha/math/spherical_harmonics.cpp",
+      "functions": 19,
+      "text_bytes": 22324,
+      "status": "ACCEPTED",
+      "commit": "608e9bc"
+    },
+    {
+      "cluster": "memory_pool",
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp",
+      "functions": 73,
+      "text_bytes": 17568,
+      "status": "ACCEPTED",
+      "commit": "608e9bc"
+    },
+    {
+      "cluster": "async_io_windows",
+      "tu_file": "src/source/omaha/cseries/async_io_windows.cpp",
+      "functions": 73,
+      "text_bytes": 17508,
+      "status": "ACCEPTED",
+      "commit": "608e9bc"
+    }
   ]
 }

@@ -15,7 +15,16 @@
 /* ---------- definitions */
 
 struct s_slim_assert_info;
-class c_assert_string;
+class c_assert_string
+{
+public:
+    c_assert_string(char const * format, ...);
+    operator char const *(void) const;
+
+private:
+    static long const k_maximum_size = 1024;
+    char m_string[k_maximum_size];
+};
 
 /* ---------- prototypes */
 

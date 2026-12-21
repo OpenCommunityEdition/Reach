@@ -30,6 +30,7 @@ extern bool file_open(s_file_reference * reference, unsigned long open_flags, un
 extern bool file_close(s_file_reference * reference);
 extern bool file_exists(s_file_reference const * reference);
 extern bool file_write(s_file_reference * reference, unsigned long size, void const * buffer);
+extern void file_printf(s_file_reference * reference, char const * format, ...);
 extern bool file_delete(s_file_reference * reference);
 extern bool file_create_parent_directories_if_not_present(s_file_reference const * reference);
 extern void find_files_start(s_find_file_data * data, unsigned long flags, s_file_reference const * directory);

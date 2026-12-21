@@ -1,0 +1,377 @@
+{
+  "cluster": "job_manager_test",
+  "description": "Batch D TU 3/3: job_manager_test.cpp (51 funcs, 20216B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/test/job_manager_test.h",
+    "src/source/foundation/threadlib/jobmanager/job_manager.h",
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h",
+    "src/source/foundation/baselib/datatypes/indexed_list.h",
+    "src/source/foundation/baselib/datatypes/indexed_pool.h",
+    "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.h",
+    "src/source/foundation/baselib/errors/output/output_globals.h",
+    "src/source/baselib/system_time_windows.h",
+    "src/source/baselib/thread_execution_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "simple_runonce@JMTest",
+      "symbol": "?simple_runonce@JMTest@@YAXXZ",
+      "rva": "0x84bf9f90",
+      "size_bytes": 196,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "simple_run_many@JMTest",
+      "symbol": "?simple_run_many@JMTest@@YAXXZ",
+      "rva": "0x84bfa058",
+      "size_bytes": 552,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "check_timed@JMTest",
+      "symbol": "?check_timed@JMTest@@YAXXZ",
+      "rva": "0x84bfa280",
+      "size_bytes": 264,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "check_dependency@JMTest",
+      "symbol": "?check_dependency@JMTest@@YAXXZ",
+      "rva": "0x84bfa388",
+      "size_bytes": 596,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "check_dependency_already_executing@JMTest",
+      "symbol": "?check_dependency_already_executing@JMTest@@YAXXZ",
+      "rva": "0x84bfa5e0",
+      "size_bytes": 620,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "find_in_list@JMTest",
+      "symbol": "?find_in_list@JMTest@@YAKKPAKKK@Z",
+      "rva": "0x84bfa850",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "check_thrash@JMTest",
+      "symbol": "?check_thrash@JMTest@@YAXXZ",
+      "rva": "0x84bfa8c8",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "check_add_from_job@JMTest",
+      "symbol": "?check_add_from_job@JMTest@@YAXXZ",
+      "rva": "0x84bfa948",
+      "size_bytes": 192,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "test_pool@IndexedTest",
+      "symbol": "?test_pool@IndexedTest@@YAXXZ",
+      "rva": "0x84bfaa08",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "test_linked_list@IndexedTest",
+      "symbol": "?test_linked_list@IndexedTest@@YAXXZ",
+      "rva": "0x84bfaa78",
+      "size_bytes": 1300,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "job_manager_test_hook",
+      "symbol": "?job_manager_test_hook@@YAXXZ",
+      "rva": "0x84bfaf90",
+      "size_bytes": 116,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "begin@?$c_indexed_list@G$0CA",
+      "symbol": "?begin@?$c_indexed_list@G$0CA@@@QAA?AViterator@1@XZ",
+      "rva": "0x84bfb008",
+      "size_bytes": 108,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "end@?$c_indexed_list@G$0CA",
+      "symbol": "?end@?$c_indexed_list@G$0CA@@@QAA?AViterator@1@XZ",
+      "rva": "0x84bfb078",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "0const_iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??0const_iterator@?$c_indexed_list@G$0CA@@@QAA@ABViterator@1@@Z",
+      "rva": "0x84bfb0d8",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "Dconst_iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??Dconst_iterator@?$c_indexed_list@G$0CA@@@QBAABGXZ",
+      "rva": "0x84bfb128",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "Econst_iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??Econst_iterator@?$c_indexed_list@G$0CA@@@QAAAAV01@XZ",
+      "rva": "0x84bfb160",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "9const_iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??9const_iterator@?$c_indexed_list@G$0CA@@@QBA_NABV01@@Z",
+      "rva": "0x84bfb1c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "Diterator@?$c_indexed_list@G$0CA",
+      "symbol": "??Diterator@?$c_indexed_list@G$0CA@@@QAAAAGXZ",
+      "rva": "0x84bfb200",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "Eiterator@?$c_indexed_list@G$0CA",
+      "symbol": "??Eiterator@?$c_indexed_list@G$0CA@@@QAAAAV01@XZ",
+      "rva": "0x84bfb238",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "9iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??9iterator@?$c_indexed_list@G$0CA@@@QBA_NABV01@@Z",
+      "rva": "0x84bfb298",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "get_next@?$c_indexed_list@G$0CA",
+      "symbol": "?get_next@?$c_indexed_list@G$0CA@@@ABAGG@Z",
+      "rva": "0x84bfb2d8",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "get_prev@?$c_indexed_list@G$0CA",
+      "symbol": "?get_prev@?$c_indexed_list@G$0CA@@@ABAGG@Z",
+      "rva": "0x84bfb318",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "get_head@?$c_indexed_list@G$0CA",
+      "symbol": "?get_head@?$c_indexed_list@G$0CA@@@ABAGXZ",
+      "rva": "0x84bfb358",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "get_tail@?$c_indexed_list@G$0CA",
+      "symbol": "?get_tail@?$c_indexed_list@G$0CA@@@ABAGXZ",
+      "rva": "0x84bfb368",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "get_data@?$c_indexed_list@G$0CA",
+      "symbol": "?get_data@?$c_indexed_list@G$0CA@@@AAAAAGG@Z",
+      "rva": "0x84bfb378",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "get_data@?$c_indexed_list@G$0CA",
+      "symbol": "?get_data@?$c_indexed_list@G$0CA@@@ABAABGG@Z",
+      "rva": "0x84bfb398",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "8const_iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??8const_iterator@?$c_indexed_list@G$0CA@@@QBA_NABV01@@Z",
+      "rva": "0x84bfb3b8",
+      "size_bytes": 88,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "0iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??0iterator@?$c_indexed_list@G$0CA@@@QAA@PAV1@GGG@Z",
+      "rva": "0x84bfb410",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "8iterator@?$c_indexed_list@G$0CA",
+      "symbol": "??8iterator@?$c_indexed_list@G$0CA@@@QBA_NABV01@@Z",
+      "rva": "0x84bfb460",
+      "size_bytes": 88,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "$check_dependency_largescale@$0A@$01@JMTest",
+      "symbol": "??$check_dependency_largescale@$0A@$01@JMTest@@YAXXZ",
+      "rva": "0x84bfb4b8",
+      "size_bytes": 3664,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "$check_dependency_largescale@$00$01@JMTest",
+      "symbol": "??$check_dependency_largescale@$00$01@JMTest@@YAXXZ",
+      "rva": "0x84bfc308",
+      "size_bytes": 3660,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "$check_dependency_largescale@$00$0A",
+      "symbol": "??$check_dependency_largescale@$00$0A@@JMTest@@YAXXZ",
+      "rva": "0x84bfd158",
+      "size_bytes": 3664,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "0?$c_indexed_pool@H$0BAA",
+      "symbol": "??0?$c_indexed_pool@H$0BAA@@@QAA@XZ",
+      "rva": "0x84bfdfa8",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "1?$c_indexed_pool@H$0BAA",
+      "symbol": "??1?$c_indexed_pool@H$0BAA@@@QAA@XZ",
+      "rva": "0x84bfdfb8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "initialize@?$c_indexed_pool@H$0BAA",
+      "symbol": "?initialize@?$c_indexed_pool@H$0BAA@@@QAAXXZ",
+      "rva": "0x84bfdfc0",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "dispose@?$c_indexed_pool@H$0BAA",
+      "symbol": "?dispose@?$c_indexed_pool@H$0BAA@@@QAAXXZ",
+      "rva": "0x84bfe030",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "alloc_handle@?$c_indexed_pool@H$0BAA",
+      "symbol": "?alloc_handle@?$c_indexed_pool@H$0BAA@@@QAAGXZ",
+      "rva": "0x84bfe0a0",
+      "size_bytes": 196,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "free_handle@?$c_indexed_pool@H$0BAA",
+      "symbol": "?free_handle@?$c_indexed_pool@H$0BAA@@@QAAXAAG@Z",
+      "rva": "0x84bfe168",
+      "size_bytes": 204,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "get_element@?$c_indexed_pool@H$0BAA",
+      "symbol": "?get_element@?$c_indexed_pool@H$0BAA@@@QAAPAHABG@Z",
+      "rva": "0x84bfe238",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "initialize@?$c_indexed_list@G$0CA",
+      "symbol": "?initialize@?$c_indexed_list@G$0CA@@@QAAXXZ",
+      "rva": "0x84bfe2c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "dispose@?$c_indexed_list@G$0CA",
+      "symbol": "?dispose@?$c_indexed_list@G$0CA@@@QAAXXZ",
+      "rva": "0x84bfe2e8",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "clear@?$c_indexed_list@G$0CA",
+      "symbol": "?clear@?$c_indexed_list@G$0CA@@@QAAXXZ",
+      "rva": "0x84bfe358",
+      "size_bytes": 196,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "push_back@?$c_indexed_list@G$0CA",
+      "symbol": "?push_back@?$c_indexed_list@G$0CA@@@QAA_NABG@Z",
+      "rva": "0x84bfe420",
+      "size_bytes": 360,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "push_front@?$c_indexed_list@G$0CA",
+      "symbol": "?push_front@?$c_indexed_list@G$0CA@@@QAA_NABG@Z",
+      "rva": "0x84bfe588",
+      "size_bytes": 360,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "remove@?$c_indexed_list@G$0CA",
+      "symbol": "?remove@?$c_indexed_list@G$0CA@@@QAAXAAViterator@1@@Z",
+      "rva": "0x84bfe6f0",
+      "size_bytes": 116,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "pop_head@?$c_indexed_list@G$0CA",
+      "symbol": "?pop_head@?$c_indexed_list@G$0CA@@@QAAGXZ",
+      "rva": "0x84bfe768",
+      "size_bytes": 256,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "$check_wait_single@$0A",
+      "symbol": "??$check_wait_single@$0A@@JMTest@@YAXXZ",
+      "rva": "0x84bfe868",
+      "size_bytes": 464,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "$check_wait_single@$00@JMTest",
+      "symbol": "??$check_wait_single@$00@JMTest@@YAXXZ",
+      "rva": "0x84bfea38",
+      "size_bytes": 460,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "pop@?$c_indexed_list@G$0CA",
+      "symbol": "?pop@?$c_indexed_list@G$0CA@@@AAAGXZ",
+      "rva": "0x84bfec08",
+      "size_bytes": 292,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "push@?$c_indexed_list@G$0CA",
+      "symbol": "?push@?$c_indexed_list@G$0CA@@@AAAXPAUs_il_node@@@Z",
+      "rva": "0x84bfed30",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    },
+    {
+      "name": "remove_indexed@?$c_indexed_list@G$0CA",
+      "symbol": "?remove_indexed@?$c_indexed_list@G$0CA@@@AAAXG@Z",
+      "rva": "0x84bfed80",
+      "size_bytes": 344,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    }
+  ]
+}

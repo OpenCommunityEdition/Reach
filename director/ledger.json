@@ -1815,5 +1815,44 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "batch-a1-wda-rmr-02",
+    "timestamp_utc": "2026-12-21T00:02:09.117063+00:00",
+    "worker": "agy",
+    "cluster": "batch:wide_data_array+restricted_memory_regions",
+    "clusters": [
+      "wide_data_array",
+      "restricted_memory_regions"
+    ],
+    "allowed_files": [
+      "src/source/omaha/memory/wide_data_array.cpp",
+      "src/source/omaha/cache/restricted_memory_regions.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (992/992 BYTE_MATCH, 807 unique bodies, 205,156 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/cache/restricted_memory_regions.cpp",
+      "src/source/omaha/memory/wide_data_array.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 85099,
+    "usage": {
+      "input_tokens": 56813,
+      "output_tokens": 13797,
+      "thinking_tokens": 440,
+      "cache_read_tokens": 109750,
+      "total_tokens": 70610
+    },
+    "conversation_id": "46891975-4d01-4ccd-9647-c4c712623309",
+    "baseline_verified_text_bytes": 184104,
+    "after_verified_text_bytes": 205156,
+    "net_new_verified_text_bytes": 21052,
+    "unique_bodies": 807,
+    "commit_sha": "aca7dc3c94661e4e709bd622b1d6fd86ce16d4f3",
+    "worktree_cleaned": true
   }
 ]

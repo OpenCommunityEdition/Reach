@@ -17,7 +17,7 @@ public:
     void get_path(char const * filename, c_file_path * out_path);
 
 private:
-    unsigned char m_storage[528];
+    unsigned char m_storage[524];
 };
 
 /* ---------- prototypes */

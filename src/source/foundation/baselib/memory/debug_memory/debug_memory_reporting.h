@@ -69,10 +69,10 @@ void platform_report_dump_memory(void);
 
 /* ---------- globals */
 
-extern char const * const k_dump_filename;
-extern char const * const k_dump_filename_csv;
-extern char const * const k_dump_by_file_filename;
-extern char const * const k_checkpoint_filename;
+extern char const * k_dump_filename;
+extern char const * k_dump_filename_csv;
+extern char const * k_dump_by_file_filename;
+extern char const * k_checkpoint_filename;
 
 /* ---------- public code */
 

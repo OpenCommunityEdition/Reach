@@ -514,4 +514,8 @@ extern real_point3d * set_real_point3d(real_point3d * p, real x, real y, real z)
 extern void quaternion_normalize(real32_quaternion * q);
 extern bool valid_real_quaternion(real32_quaternion const * q);
 
+extern bool valid_real(real const & value);
+extern float half_to_real(unsigned short h);
+extern unsigned short real_to_half(float f);
+
 #endif // __REAL_MATH_H__

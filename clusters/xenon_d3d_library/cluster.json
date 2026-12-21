@@ -1,0 +1,246 @@
+{
+  "cluster": "xenon_d3d_library",
+  "description": "Batch C TU 3/3: xenon_d3d_library.cpp (33 funcs, 25,932B .text)",
+  "tus": [
+    "src/source/blamlib/xenon_d3d_library.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/xenon_d3d_library.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h"
+  ],
+  "functions": [
+    {
+      "name": "GetTemporaryRegisterUsage",
+      "symbol": "?GetTemporaryRegisterUsage@xenon_d3d@@YAKPBX@Z",
+      "rva": "0x82dc5538",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "SaveUPDBFile",
+      "symbol": "?SaveUPDBFile@xenon_d3d@@YAJPAU_D3DXSHADER_COMPILE_PARAMETERSA@@@Z",
+      "rva": "0x82dc5648",
+      "size_bytes": 480,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "xenon_d3dx_shader_microcode_equal",
+      "symbol": "?xenon_d3dx_shader_microcode_equal@xenon_d3d@@YA_NPBX0@Z",
+      "rva": "0x82dc5828",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "xenon_d3dx_compile_shader",
+      "symbol": "?xenon_d3dx_compile_shader@xenon_d3d@@YAJPAXKPBUD3DXMACRO@1@PAUID3DXInclude@@PBD3KPAPAUID3DXBuffer@@4PAPAUID3DXConstantTable@@PA_NPAKPBUs_shader_compile_params_ex@1@3@Z",
+      "rva": "0x82dc5850",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "estimate_ideal_shader_cost",
+      "symbol": "?estimate_ideal_shader_cost@xenon_d3d@@YAXPBXKPAUs_ideal_shader_cost@1@@Z",
+      "rva": "0x82dc5878",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "create_constant_table",
+      "symbol": "?create_constant_table@xenon_d3d@@YAXPBKPAPAUID3DXConstantTable@1@@Z",
+      "rva": "0x82dc58b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "release_constant_table",
+      "symbol": "?release_constant_table@xenon_d3d@@YAXPAUID3DXConstantTable@1@@Z",
+      "rva": "0x82dc58c0",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "copy_surface",
+      "symbol": "?copy_surface@xenon_d3d@@YAJPAXIIIW4_D3DFORMAT@@PBUtagPOINT@@PBXI1PBUtagRECT@@KM@Z",
+      "rva": "0x82dc58c8",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "compress_surface",
+      "symbol": "?compress_surface@xenon_d3d@@YAJPAXIIIW4_D3DFORMAT@@PBUtagPOINT@@PBXI1PBUtagRECT@@KM@Z",
+      "rva": "0x82dc5958",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "compress_volume",
+      "symbol": "?compress_volume@xenon_d3d@@YAJPAXIIIIIW4_D3DFORMAT@@PBU_XGPOINT3D@@PBXII1PBU_D3DBOX@@KM@Z",
+      "rva": "0x82dc59e8",
+      "size_bytes": 168,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "query_2d_texture_layout",
+      "symbol": "?query_2d_texture_layout@xenon_d3d@@YAKKKKW4_D3DFORMAT@@PAK1@Z",
+      "rva": "0x82dc5a90",
+      "size_bytes": 1424,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "get_texture_mipmap_info",
+      "symbol": "?get_texture_mipmap_info@xenon_d3d@@YAXPAXJPA_NPAI222222@Z",
+      "rva": "0x82dc6020",
+      "size_bytes": 204,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "get_mipmap_offset",
+      "symbol": "?get_mipmap_offset@xenon_d3d@@YAIPAXHH@Z",
+      "rva": "0x82dc60f0",
+      "size_bytes": 164,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "get_mipmap_buffer",
+      "symbol": "?get_mipmap_buffer@xenon_d3d@@YAPAXPAXHH@Z",
+      "rva": "0x82dc6198",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "for_every_block",
+      "symbol": "?for_every_block@xenon_d3d@@YA_NPAXJJP6AX0K0KK@Z0@Z",
+      "rva": "0x82dc6258",
+      "size_bytes": 408,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "create_2d_texture",
+      "symbol": "?create_2d_texture@xenon_d3d@@YAPAXIIIW4_D3DFORMAT@@PAIPAXI@Z",
+      "rva": "0x82dc63f0",
+      "size_bytes": 428,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "create_cube_texture",
+      "symbol": "?create_cube_texture@xenon_d3d@@YAPAXIIW4_D3DFORMAT@@PAIPAXI@Z",
+      "rva": "0x82dc65a0",
+      "size_bytes": 408,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "create_3d_texture",
+      "symbol": "?create_3d_texture@xenon_d3d@@YAPAXIIIIW4_D3DFORMAT@@PAIPAXI@Z",
+      "rva": "0x82dc6738",
+      "size_bytes": 432,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "create_array_texture",
+      "symbol": "?create_array_texture@xenon_d3d@@YAPAXIIIIW4_D3DFORMAT@@PAIPAXI@Z",
+      "rva": "0x82dc68e8",
+      "size_bytes": 440,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "create_texture",
+      "symbol": "?create_texture@xenon_d3d@@YAPAXIIIIIW4_D3DFORMAT@@PAIPAXI@Z",
+      "rva": "0x82dc6aa0",
+      "size_bytes": 280,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "release_texture",
+      "symbol": "?release_texture@xenon_d3d@@YAXPAX_N@Z",
+      "rva": "0x82dc6bb8",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "fixup_source_texture_for_xg_compression",
+      "symbol": "?fixup_source_texture_for_xg_compression@xenon_d3d@@YA_NAAPAXHHAAHAAW4_D3DFORMAT@@AAU_XGTEXTURE_DESC@@@Z",
+      "rva": "0x82dc6c28",
+      "size_bytes": 3184,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "byteswap_xenon_float",
+      "symbol": "?byteswap_xenon_float@xenon_d3d@@YAMM@Z",
+      "rva": "0x82dc7898",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "copy_to_2d_texture",
+      "symbol": "?copy_to_2d_texture@xenon_d3d@@YAXPAXHI0HHHW4_D3DFORMAT@@@Z",
+      "rva": "0x82dc78a8",
+      "size_bytes": 2536,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "XGIsCompressedFormat",
+      "symbol": "XGIsCompressedFormat",
+      "rva": "0x82dc8290",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "XGBytesPerPixelFromFormat",
+      "symbol": "XGBytesPerPixelFromFormat",
+      "rva": "0x82dc8398",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "XGBitsPerPixelFromGpuFormat",
+      "symbol": "XGBitsPerPixelFromGpuFormat",
+      "rva": "0x82dc83d8",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "copy_to_array_texture",
+      "symbol": "?copy_to_array_texture@xenon_d3d@@YAXPAXHHI0HHHW4_D3DFORMAT@@K@Z",
+      "rva": "0x82dc83f0",
+      "size_bytes": 2448,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "copy_to_cube_texture",
+      "symbol": "?copy_to_cube_texture@xenon_d3d@@YAXPAXHHIPBXHHW4_D3DFORMAT@@@Z",
+      "rva": "0x82dc8d80",
+      "size_bytes": 1880,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "copy_to_3d_texture",
+      "symbol": "?copy_to_3d_texture@xenon_d3d@@YAXPAXHIPBXHHHHHW4_D3DFORMAT@@@Z",
+      "rva": "0x82dc94d8",
+      "size_bytes": 2064,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "tile_2d_texture",
+      "symbol": "?tile_2d_texture@xenon_d3d@@YAXPAXK0K@Z",
+      "rva": "0x82dc9ce8",
+      "size_bytes": 3180,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "tile_cube_or_array_texture",
+      "symbol": "?tile_cube_or_array_texture@xenon_d3d@@YAXPAXK0KJ@Z",
+      "rva": "0x82dca958",
+      "size_bytes": 2916,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    },
+    {
+      "name": "tile_3d_texture",
+      "symbol": "?tile_3d_texture@xenon_d3d@@YAXPAXK0K@Z",
+      "rva": "0x82dcb4c0",
+      "size_bytes": 1512,
+      "tu_file": "src/source/blamlib/xenon_d3d_library.cpp"
+    }
+  ]
+}

@@ -128,6 +128,14 @@ private:
     long m_async_category;
 };
 
+template<long k_priority, long k_category>
+class c_async_double_buffer : public c_async_buffer_set
+{
+public:
+    c_async_double_buffer(void);
+    ~c_async_double_buffer(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

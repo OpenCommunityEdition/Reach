@@ -1,0 +1,639 @@
+{
+  "cluster": "color_math",
+  "description": "Batch C TU 1/3: color_math.cpp (89 funcs, 26,352B .text)",
+  "tus": [
+    "src/source/omaha/math/color_math.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/color_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/omaha/cseries/cseries_strings.h"
+  ],
+  "functions": [
+    {
+      "name": "value_degamma",
+      "symbol": "?value_degamma@@YAMM@Z",
+      "rva": "0x82e18eb0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "value_regamma",
+      "symbol": "?value_regamma@@YAMM@Z",
+      "rva": "0x82e18f70",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "color_degamma",
+      "symbol": "?color_degamma@@YAXPBTrgb_color@@PAUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e19030",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "color_regamma",
+      "symbol": "?color_regamma@@YAXPBUreal_linear_rgb_color@@PATrgb_color@@@Z",
+      "rva": "0x82e19128",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "color_degamma_xRGB",
+      "symbol": "?color_degamma_xRGB@@YAXPBTrgb_color@@PAUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e19220",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "value_degamma_xRGB",
+      "symbol": "?value_degamma_xRGB@@YAMM@Z",
+      "rva": "0x82e19318",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "convert_xrgb_to_linear",
+      "symbol": "?convert_xrgb_to_linear@@YAMM@Z",
+      "rva": "0x82e193d0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "color_regamma_xRGB",
+      "symbol": "?color_regamma_xRGB@@YAXPBUreal_linear_rgb_color@@PATrgb_color@@@Z",
+      "rva": "0x82e194e0",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "value_regamma_xRGB",
+      "symbol": "?value_regamma_xRGB@@YAMM@Z",
+      "rva": "0x82e195d8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "convert_linear_to_xrgb",
+      "symbol": "?convert_linear_to_xrgb@@YAMM@Z",
+      "rva": "0x82e19690",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "rgb_radiance_to_xyz",
+      "symbol": "?rgb_radiance_to_xyz@@YAXPBUreal_rgb_radiance@@PAUreal_xyz_radiance@@@Z",
+      "rva": "0x82e197a0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "xyz_radiance_to_rgb",
+      "symbol": "?xyz_radiance_to_rgb@@YAXPBUreal_xyz_radiance@@PAUreal_rgb_radiance@@@Z",
+      "rva": "0x82e19890",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_rgb_to_xyz",
+      "symbol": "?linear_rgb_to_xyz@@YAXPBUreal_linear_rgb_color@@PAUreal_linear_xyz_color@@@Z",
+      "rva": "0x82e19ac8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_xyz_to_rgb",
+      "symbol": "?linear_xyz_to_rgb@@YAXPBUreal_linear_xyz_color@@PAUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e19bb8",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "set_real_linear_rgb_color",
+      "symbol": "?set_real_linear_rgb_color@@YAXPAUreal_linear_rgb_color@@MMM@Z",
+      "rva": "0x82e19df0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_colors_add",
+      "symbol": "?linear_colors_add@@YAXPBUreal_linear_rgb_color@@0PAU1@@Z",
+      "rva": "0x82e19e28",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_colors_multiply",
+      "symbol": "?linear_colors_multiply@@YAXPBUreal_linear_rgb_color@@0PAU1@@Z",
+      "rva": "0x82e19e90",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_color_scale",
+      "symbol": "?linear_color_scale@@YAXPBUreal_linear_rgb_color@@MPAU1@@Z",
+      "rva": "0x82e19ef8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_color_bias",
+      "symbol": "?linear_color_bias@@YAXPBUreal_linear_rgb_color@@MPAU1@@Z",
+      "rva": "0x82e19f50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_colors_blend",
+      "symbol": "?linear_colors_blend@@YAXPBUreal_linear_rgb_color@@0MPAU1@@Z",
+      "rva": "0x82e19fa8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_colors_additive_blend",
+      "symbol": "?linear_colors_additive_blend@@YAXPBUreal_linear_rgb_color@@0MPAU1@@Z",
+      "rva": "0x82e1a058",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "linear_color_luminance",
+      "symbol": "?linear_color_luminance@@YAMPBUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e1a0a8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "scale_xyz_radiance",
+      "symbol": "?scale_xyz_radiance@@YAXPAUreal_xyz_radiance@@M@Z",
+      "rva": "0x82e1a0f8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "scale_xyz_color",
+      "symbol": "?scale_xyz_color@@YAXPAUreal_linear_xyz_color@@M@Z",
+      "rva": "0x82e1a1c0",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "scale_rgb_color_xyz",
+      "symbol": "?scale_rgb_color_xyz@@YAXPAUreal_linear_rgb_color@@M@Z",
+      "rva": "0x82e1a318",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "scale_color_to_safe_rgb_boundaries",
+      "symbol": "?scale_color_to_safe_rgb_boundaries@@YAXPBUreal_linear_rgb_color@@PAU1@@Z",
+      "rva": "0x82e1a360",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_linear_rgb_color_to_half",
+      "symbol": "?real_linear_rgb_color_to_half@@YAXPBUreal_linear_rgb_color@@PAUhalf_linear_rgb_color@@@Z",
+      "rva": "0x82e1a670",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_linear_rgb_color_from_half",
+      "symbol": "?real_linear_rgb_color_from_half@@YAXPBUhalf_linear_rgb_color@@PAUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e1a7d8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_lightprobe_to_half",
+      "symbol": "?real_rgb_lightprobe_to_half@@YAXPBUreal_rgb_lightprobe@@PAUhalf_rgb_lightprobe@@@Z",
+      "rva": "0x82e1a940",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_lightprobe_from_half",
+      "symbol": "?real_rgb_lightprobe_from_half@@YAXPBUhalf_rgb_lightprobe@@PAUreal_rgb_lightprobe@@@Z",
+      "rva": "0x82e1aa18",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_lightprobe_to_mini",
+      "symbol": "?real_rgb_lightprobe_to_mini@@YAXPBUreal_rgb_lightprobe@@PAUreal_rgb_mini_lightprobe@@@Z",
+      "rva": "0x82e1aaf0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_lightprobe_from_mini",
+      "symbol": "?real_rgb_lightprobe_from_mini@@YAXPBUreal_rgb_mini_lightprobe@@PAUreal_rgb_lightprobe@@@Z",
+      "rva": "0x82e1ab98",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_colors_add",
+      "symbol": "?real_rgb_colors_add@@YAXPBTrgb_color@@0PAT1@@Z",
+      "rva": "0x82e1acb8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_colors_multiply",
+      "symbol": "?real_rgb_colors_multiply@@YAXPBTrgb_color@@0PAT1@@Z",
+      "rva": "0x82e1ad20",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_color_scale",
+      "symbol": "?real_rgb_color_scale@@YAXPBTrgb_color@@MPAT1@@Z",
+      "rva": "0x82e1ad88",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_color_bias",
+      "symbol": "?real_rgb_color_bias@@YAXPBTrgb_color@@MPAT1@@Z",
+      "rva": "0x82e1ade0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_argb_colors_add",
+      "symbol": "?real_argb_colors_add@@YAXPBTargb_color@@0PAT1@@Z",
+      "rva": "0x82e1ae38",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_argb_colors_multiply",
+      "symbol": "?real_argb_colors_multiply@@YAXPBTargb_color@@0PAT1@@Z",
+      "rva": "0x82e1ae98",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_argb_color_scale",
+      "symbol": "?real_argb_color_scale@@YAXPBTargb_color@@MPAT1@@Z",
+      "rva": "0x82e1aef8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_argb_color_bias",
+      "symbol": "?real_argb_color_bias@@YAXPBTargb_color@@MPAT1@@Z",
+      "rva": "0x82e1af50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "brightness_to_luminance",
+      "symbol": "?brightness_to_luminance@@YAMMMMM@Z",
+      "rva": "0x82e1afa8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "luminance_to_brightness",
+      "symbol": "?luminance_to_brightness@@YAMMMMM@Z",
+      "rva": "0x82e1b090",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "radiance_to_color",
+      "symbol": "?radiance_to_color@@YAXPBUreal_rgb_radiance@@PAUreal_linear_rgb_color@@MMM@Z",
+      "rva": "0x82e1b190",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "color_to_radiance",
+      "symbol": "?color_to_radiance@@YAXPBUreal_linear_rgb_color@@PAUreal_rgb_radiance@@MMM@Z",
+      "rva": "0x82e1b250",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_get_real_luminance",
+      "symbol": "?logluv_get_real_luminance@@YAMK@Z",
+      "rva": "0x82e1b310",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_build",
+      "symbol": "?logluv_build@@YAKMJJ@Z",
+      "rva": "0x82e1b340",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_extract",
+      "symbol": "?logluv_extract@@YAXKPAMPAJ1@Z",
+      "rva": "0x82e1b398",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_from_real_linear_rgb_color",
+      "symbol": "?logluv_from_real_linear_rgb_color@@YAKPBUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e1b3f8",
+      "size_bytes": 660,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_to_real_linear_rgb_color",
+      "symbol": "?logluv_to_real_linear_rgb_color@@YAXKPAUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e1b690",
+      "size_bytes": 636,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_from_real_linear_rgb_color_array",
+      "symbol": "?logluv_from_real_linear_rgb_color_array@@YAXPBUreal_linear_rgb_color@@PAKJ@Z",
+      "rva": "0x82e1b910",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_to_real_linear_rgb_color_array",
+      "symbol": "?logluv_to_real_linear_rgb_color_array@@YAXPBKPAUreal_linear_rgb_color@@J@Z",
+      "rva": "0x82e1ba20",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_probe_from_real_probe",
+      "symbol": "?logluv_probe_from_real_probe@@YAXPBUreal_rgb_lightprobe@@PAUs_faux_logluv_lightprobe@@@Z",
+      "rva": "0x82e1bb30",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_probe_to_real_probe",
+      "symbol": "?logluv_probe_to_real_probe@@YAXPBUs_faux_logluv_lightprobe@@PAUreal_rgb_lightprobe@@@Z",
+      "rva": "0x82e1bbd8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_linear_rgb_color_from_ycbcr",
+      "symbol": "?real_linear_rgb_color_from_ycbcr@@YAXPBUreal_ycbcr_color@@PAUreal_linear_rgb_color@@@Z",
+      "rva": "0x82e1bc80",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_linear_rgb_color_to_ycbcr",
+      "symbol": "?real_linear_rgb_color_to_ycbcr@@YAXPBUreal_linear_rgb_color@@PAUreal_ycbcr_color@@@Z",
+      "rva": "0x82e1bd70",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_probe_to_ycbcr",
+      "symbol": "?real_rgb_probe_to_ycbcr@@YAXPBUreal_rgb_lightprobe@@PAUreal_ycbcr_lightprobe@@@Z",
+      "rva": "0x82e1be60",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_probe_from_ycbcr",
+      "symbol": "?real_rgb_probe_from_ycbcr@@YAXPBUreal_ycbcr_lightprobe@@PAUreal_rgb_lightprobe@@@Z",
+      "rva": "0x82e1bf08",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_color_brightness",
+      "symbol": "?real_rgb_color_brightness@@YAMPBTrgb_color@@@Z",
+      "rva": "0x82e1bfb0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "word_rgb_color_to_word_hsv_color",
+      "symbol": "?word_rgb_color_to_word_hsv_color@@YAPATword_hsv_color@@PBTword_rgb_color@@PAT1@@Z",
+      "rva": "0x82e1c018",
+      "size_bytes": 1072,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "word_hsv_color_to_word_rgb_color",
+      "symbol": "?word_hsv_color_to_word_rgb_color@@YAPATword_rgb_color@@PBTword_hsv_color@@PAT1@@Z",
+      "rva": "0x82e1c448",
+      "size_bytes": 1196,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_color_to_real_hsv_color",
+      "symbol": "?real_rgb_color_to_real_hsv_color@@YAPAThsv_color@@PBTrgb_color@@PAT1@@Z",
+      "rva": "0x82e1c8f8",
+      "size_bytes": 992,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_hsv_color_to_real_rgb_color",
+      "symbol": "?real_hsv_color_to_real_rgb_color@@YAPATrgb_color@@PBThsv_color@@PAT1@@Z",
+      "rva": "0x82e1ccd8",
+      "size_bytes": 964,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "argb_color_to_real_argb_color",
+      "symbol": "?argb_color_to_real_argb_color@@YAPATargb_color@@PBT1@PAT1@@Z",
+      "rva": "0x82e1d0a0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "word_rgb_color_to_real_rgb_color",
+      "symbol": "?word_rgb_color_to_real_rgb_color@@YAPATrgb_color@@PBTword_rgb_color@@PAT1@@Z",
+      "rva": "0x82e1d120",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "pixel32_to_real_argb_color",
+      "symbol": "?pixel32_to_real_argb_color@@YAPATargb_color@@KPAT1@@Z",
+      "rva": "0x82e1d1c0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "pixel32_to_real_argb_color_signed",
+      "symbol": "?pixel32_to_real_argb_color_signed@@YAPATargb_color@@KPAT1@@Z",
+      "rva": "0x82e1d298",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "pixel32_to_real_rgb_color",
+      "symbol": "?pixel32_to_real_rgb_color@@YAPATrgb_color@@KPAT1@@Z",
+      "rva": "0x82e1d390",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "rgb_colors_interpolate",
+      "symbol": "?rgb_colors_interpolate@@YAPATrgb_color@@PAT1@KPBT1@1M@Z",
+      "rva": "0x82e1d438",
+      "size_bytes": 1300,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "rgb_colors_interpolate_and_scale",
+      "symbol": "?rgb_colors_interpolate_and_scale@@YAPATrgb_color@@PAT1@KPBTargb_color@@1PBT1@M@Z",
+      "rva": "0x82e1d950",
+      "size_bytes": 952,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_argb_color_to_argb_color",
+      "symbol": "?real_argb_color_to_argb_color@@YAPATargb_color@@PBT1@PAT1@@Z",
+      "rva": "0x82e1dd08",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_color_to_word_rgb_color",
+      "symbol": "?real_rgb_color_to_word_rgb_color@@YAPATword_rgb_color@@PBTrgb_color@@PAT1@@Z",
+      "rva": "0x82e1de08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "scaled_real_argb_color_to_pixel32",
+      "symbol": "?scaled_real_argb_color_to_pixel32@@YAKPBTargb_color@@@Z",
+      "rva": "0x82e1de40",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_argb_color_to_pixel32",
+      "symbol": "?real_argb_color_to_pixel32@@YAKPBTargb_color@@@Z",
+      "rva": "0x82e1ded0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_color_to_pixel32",
+      "symbol": "?real_rgb_color_to_pixel32@@YAKPBTrgb_color@@@Z",
+      "rva": "0x82e1df18",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_a_rgb_color_to_pixel32",
+      "symbol": "?real_a_rgb_color_to_pixel32@@YAKMPBTrgb_color@@@Z",
+      "rva": "0x82e1e0c8",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_alpha_to_pixel32",
+      "symbol": "?real_alpha_to_pixel32@@YAKM@Z",
+      "rva": "0x82e1e300",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_intensity_to_pixel32",
+      "symbol": "?real_intensity_to_pixel32@@YAKM@Z",
+      "rva": "0x82e1e3c0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_alpha_intensity_to_pixel32",
+      "symbol": "?real_alpha_intensity_to_pixel32@@YAKMM@Z",
+      "rva": "0x82e1e478",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "valid_real_rgb_color",
+      "symbol": "?valid_real_rgb_color@@YA_NPBTrgb_color@@@Z",
+      "rva": "0x82e1e5a8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "valid_real_argb_color",
+      "symbol": "?valid_real_argb_color@@YA_NPBTargb_color@@@Z",
+      "rva": "0x82e1e6b8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_L16_to_Y",
+      "symbol": "?logluv_L16_to_Y@@YAMJ@Z",
+      "rva": "0x82e1e750",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "logluv_Y_to_L16",
+      "symbol": "?logluv_Y_to_L16@@YAJM@Z",
+      "rva": "0x82e1e828",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "pixel32_swizzle_ABGR",
+      "symbol": "?pixel32_swizzle_ABGR@@YAKK@Z",
+      "rva": "0x82e1e968",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "pixel32_RGBE_to_real_rgb_color",
+      "symbol": "?pixel32_RGBE_to_real_rgb_color@@YAPATrgb_color@@KPAT1@_N@Z",
+      "rva": "0x82e1e9e0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "real_rgb_color_to_pixel32_RGBE",
+      "symbol": "?real_rgb_color_to_pixel32_RGBE@@YAKPBTrgb_color@@_N@Z",
+      "rva": "0x82e1eb10",
+      "size_bytes": 2068,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "convert",
+      "symbol": "?convert@real_rgb_lightprobe@@QAAXPBUhalf_rgb_lightprobe@@@Z",
+      "rva": "0x82e1f328",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "convert",
+      "symbol": "?convert@half_rgb_lightprobe@@QAAXPBUreal_rgb_lightprobe@@@Z",
+      "rva": "0x82e1f3f0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "half_to_real_all_finite",
+      "symbol": "?half_to_real_all_finite@@YAMG@Z",
+      "rva": "0x82e1f4b8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    },
+    {
+      "name": "is_half_nan",
+      "symbol": "?is_half_nan@@YA_NG@Z",
+      "rva": "0x82e1f5e8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/math/color_math.cpp"
+    }
+  ]
+}

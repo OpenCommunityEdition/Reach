@@ -1,0 +1,306 @@
+{
+  "cluster": "determinism_debug_log",
+  "description": "Batch C TU 2/3: determinism_debug_log.cpp (41 funcs, 19,684B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.h",
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_manager.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/omaha/cseries/async_buffer.h",
+    "src/source/omaha/cseries/cseries_windows_debug.h",
+    "src/source/omaha/game/game_time.h",
+    "src/source/omaha/memory/ring_buffer.h",
+    "src/source/omaha/tag_files/files.h"
+  ],
+  "functions": [
+    {
+      "name": "determinism_log_status",
+      "symbol": "?determinism_log_status@@YAXW4e_determinism_log_status_level@@PBDZZ",
+      "rva": "0x834cdba0",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_log_files",
+      "symbol": "?determinism_log_compare_log_files@@YAXPBD0@Z",
+      "rva": "0x834cdd58",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_log_files_with_result",
+      "symbol": "?determinism_log_compare_log_files_with_result@@YAXPBD00@Z",
+      "rva": "0x834cdda8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_open_results_file_for_writing",
+      "symbol": "?determinism_log_open_results_file_for_writing@@YA_NPBD@Z",
+      "rva": "0x834cde88",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_close_results_file",
+      "symbol": "?determinism_log_close_results_file@@YAXXZ",
+      "rva": "0x834ce068",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_log_files_internal",
+      "symbol": "?determinism_log_compare_log_files_internal@@YAXPBD0@Z",
+      "rva": "0x834ce0b0",
+      "size_bytes": 1564,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_open_dump_file_for_reading",
+      "symbol": "?determinism_log_open_dump_file_for_reading@@YA_NW4e_determinism_debug_log@@PBD@Z",
+      "rva": "0x834ce6d0",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_get_position",
+      "symbol": "?determinism_log_get_position@@YAJW4e_determinism_debug_log@@@Z",
+      "rva": "0x834ce7a0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_dump_file_data",
+      "symbol": "?determinism_log_read_dump_file_data@@YA_NW4e_determinism_debug_log@@JPAX@Z",
+      "rva": "0x834ce7e8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_close_dump_file",
+      "symbol": "?determinism_log_close_dump_file@@YAXW4e_determinism_debug_log@@@Z",
+      "rva": "0x834ce8c0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_verify_file_headers",
+      "symbol": "?determinism_log_verify_file_headers@@YA_NPBD0@Z",
+      "rva": "0x834ce918",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_sample_headers",
+      "symbol": "?determinism_log_compare_sample_headers@@YA_NPBUs_determinism_log_sample_header@@0@Z",
+      "rva": "0x834ceb00",
+      "size_bytes": 660,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_fast_forward_to_game_time",
+      "symbol": "?determinism_log_fast_forward_to_game_time@@YAPBUs_determinism_log_sample_header@@W4e_determinism_debug_log@@PBU1@1@Z",
+      "rva": "0x834ced98",
+      "size_bytes": 2008,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_checkpoint",
+      "symbol": "?determinism_log_read_checkpoint@@YA_NPBD0PBUs_determinism_log_sample_header@@@Z",
+      "rva": "0x834cf570",
+      "size_bytes": 2616,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_find_mismatched_item_and_display_instructions",
+      "symbol": "?determinism_log_find_mismatched_item_and_display_instructions@@YAXPBD0PBUs_determinism_consumer_header@@1@Z",
+      "rva": "0x834cffa8",
+      "size_bytes": 836,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_dump_random_use_cache",
+      "symbol": "?determinism_log_dump_random_use_cache@@YAXXZ",
+      "rva": "0x834d02f0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_display_random_usage",
+      "symbol": "?determinism_log_display_random_usage@@YAXPBUs_random_seed_use@@J@Z",
+      "rva": "0x834d03a0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_random_usage",
+      "symbol": "?determinism_log_read_random_usage@@YA_NPBD0PBUs_determinism_log_sample_header@@@Z",
+      "rva": "0x834d0400",
+      "size_bytes": 1024,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_cache_random_usage",
+      "symbol": "?determinism_log_cache_random_usage@@YAXPBUs_random_seed_use@@J@Z",
+      "rva": "0x834d0800",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_trace",
+      "symbol": "?determinism_log_read_trace@@YA_NPBD0PBUs_determinism_log_sample_header@@@Z",
+      "rva": "0x834d08a0",
+      "size_bytes": 788,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_zone_state",
+      "symbol": "?determinism_log_read_zone_state@@YA_NPBD0PBUs_determinism_log_sample_header@@@Z",
+      "rva": "0x834d0bb8",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_havok_memory",
+      "symbol": "?determinism_log_read_havok_memory@@YA_NPBD0PBUs_determinism_log_sample_header@@@Z",
+      "rva": "0x834d0de0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_cheats",
+      "symbol": "?determinism_log_read_cheats@@YA_NPBD0PBUs_determinism_log_sample_header@@@Z",
+      "rva": "0x834d0ff8",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_zone_state",
+      "symbol": "?determinism_log_compare_zone_state@@YA_NPAUs_scenario_zone_state@@0@Z",
+      "rva": "0x834d11c0",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_havok_memory",
+      "symbol": "?determinism_log_compare_havok_memory@@YA_NPAUs_determinism_havok_memory_sample@@0@Z",
+      "rva": "0x834d13a8",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_read_checkpoint_consumer_item",
+      "symbol": "?determinism_log_read_checkpoint_consumer_item@@YA_NPBDW4e_determinism_debug_log@@PBUs_determinism_consumer_header@@PAUs_consumer_item@@@Z",
+      "rva": "0x834d15c0",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_checkpoint_consumer_items",
+      "symbol": "?determinism_log_compare_checkpoint_consumer_items@@YA_NPBUs_determinism_consumer_header@@0PBUs_consumer_item@@1@Z",
+      "rva": "0x834d17c0",
+      "size_bytes": 1248,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_compare_consumer_headers",
+      "symbol": "?determinism_log_compare_consumer_headers@@YA?AW4e_consumer_header_comparison_result@@PBUs_determinism_consumer_header@@0@Z",
+      "rva": "0x834d1ca0",
+      "size_bytes": 748,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "determinism_log_write_comparison_file",
+      "symbol": "?determinism_log_write_comparison_file@@YAXPBDW4e_determinism_debug_log@@J@Z",
+      "rva": "0x834d1f90",
+      "size_bytes": 1372,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "get_element",
+      "symbol": "?get_element@?$t_static_ring_buffer@Us_random_seed_use_cache_element@@$0CA@@@QAAAAUs_random_seed_use_cache_element@@J@Z",
+      "rva": "0x834d24f0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "index_of",
+      "symbol": "?index_of@?$s_static_string@$0BAE@@@QBAJPBD@Z",
+      "rva": "0x834d2580",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "next_index_of",
+      "symbol": "?next_index_of@?$s_static_string@$0BAE@@@QBAJPBDJ@Z",
+      "rva": "0x834d25b8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "0s_determinism_debug_log_async_globals",
+      "symbol": "??0s_determinism_debug_log_async_globals@@QAA@XZ",
+      "rva": "0x834d26d8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "0?$t_static_ring_buffer",
+      "symbol": "??0?$t_static_ring_buffer@Us_random_seed_use_cache_element@@$0CA@@@QAA@XZ",
+      "rva": "0x834d2718",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "1s_determinism_debug_log_async_globals",
+      "symbol": "??1s_determinism_debug_log_async_globals@@QAA@XZ",
+      "rva": "0x834d2748",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "1s_determinism_debug_log_globals",
+      "symbol": "??1s_determinism_debug_log_globals@@QAA@XZ",
+      "rva": "0x834d2780",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "1?$t_static_ring_buffer",
+      "symbol": "??1?$t_static_ring_buffer@Us_random_seed_use_cache_element@@$0CA@@@QAA@XZ",
+      "rva": "0x834d27b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "__Edeterminism_debug_log_async_globals",
+      "symbol": "??__Edeterminism_debug_log_async_globals@@YAXXZ",
+      "rva": "0x84fdd660",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "__Edeterminism_debug_log_globals",
+      "symbol": "??__Edeterminism_debug_log_globals@@YAXXZ",
+      "rva": "0x84fdd698",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "__Fdeterminism_debug_log_async_globals",
+      "symbol": "??__Fdeterminism_debug_log_async_globals@@YAXXZ",
+      "rva": "0x851806f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    },
+    {
+      "name": "__Fdeterminism_debug_log_globals",
+      "symbol": "??__Fdeterminism_debug_log_globals@@YAXXZ",
+      "rva": "0x85180718",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.cpp"
+    }
+  ]
+}

@@ -11,6 +11,7 @@
 struct s_find_file_data;
 struct s_file_last_modification_date;
 
+#pragma pack(push, 1)
 struct s_file_reference
 {
     unsigned long m_signature;
@@ -19,6 +20,7 @@ struct s_file_reference
     char m_path[256];
     long m_extra[2];
 };
+#pragma pack(pop)
 
 /* ---------- prototypes */
 

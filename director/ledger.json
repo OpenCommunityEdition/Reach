@@ -1893,5 +1893,47 @@
     "unique_bodies": 894,
     "commit_sha": "ec918700477bc9be4359b3e1693a7f07d78e7459",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "batch-b-mega-01",
+    "timestamp_utc": "2026-12-21T03:15:44.802338+00:00",
+    "worker": "agy",
+    "cluster": "batch:spherical_harmonics+memory_pool+async_io_windows",
+    "clusters": [
+      "spherical_harmonics",
+      "memory_pool",
+      "async_io_windows"
+    ],
+    "allowed_files": [
+      "src/source/omaha/math/spherical_harmonics.cpp",
+      "src/source/foundation/baselib/datatypes/memory_pool.cpp",
+      "src/source/omaha/cseries/async_io_windows.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (1263/1263 BYTE_MATCH, 1026 unique bodies, 286,216 net-new .text bytes).",
+    "touched_files": [
+      "src/source/foundation/baselib/datatypes/memory_pool.cpp",
+      "src/source/omaha/cseries/async_io_windows.cpp",
+      "src/source/omaha/math/spherical_harmonics.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 290021,
+    "usage": {
+      "input_tokens": 123808,
+      "output_tokens": 53402,
+      "thinking_tokens": 2157,
+      "cache_read_tokens": 346495,
+      "total_tokens": 177210
+    },
+    "conversation_id": "1d9b84cc-e258-4fae-860b-583b69398c60",
+    "baseline_verified_text_bytes": 228816,
+    "after_verified_text_bytes": 286216,
+    "net_new_verified_text_bytes": 57400,
+    "unique_bodies": 1026,
+    "commit_sha": "608e9bcc09310848371112fcf73d549e652dc7e1",
+    "worktree_cleaned": true
   }
 ]

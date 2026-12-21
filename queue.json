@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T01:12:00Z",
+  "updated_at": "2026-12-21T03:17:00Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -217,6 +217,9 @@
     { "cluster": "wide_data_array", "tu_file": "src/source/omaha/memory/wide_data_array.cpp", "functions": 45, "text_bytes": 8652, "status": "ACCEPTED", "commit": "aca7dc3" },
     { "cluster": "restricted_memory_regions", "tu_file": "src/source/omaha/cache/restricted_memory_regions.cpp", "functions": 55, "text_bytes": 12400, "status": "ACCEPTED", "commit": "aca7dc3" },
     { "cluster": "debug_memory_reporting", "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_reporting.cpp", "functions": 38, "text_bytes": 11180, "status": "ACCEPTED", "commit": "ec91870" },
-    { "cluster": "cache_file_codec_work", "tu_file": "src/source/omaha/cache/cache_file_codec_work.cpp", "functions": 68, "text_bytes": 12480, "status": "ACCEPTED", "commit": "ec91870" }
+    { "cluster": "cache_file_codec_work", "tu_file": "src/source/omaha/cache/cache_file_codec_work.cpp", "functions": 68, "text_bytes": 12480, "status": "ACCEPTED", "commit": "ec91870" },
+    { "cluster": "spherical_harmonics", "tu_file": "src/source/omaha/math/spherical_harmonics.cpp", "functions": 19, "text_bytes": 22324, "status": "ACCEPTED", "commit": "608e9bc" },
+    { "cluster": "memory_pool", "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp", "functions": 73, "text_bytes": 17568, "status": "ACCEPTED", "commit": "608e9bc" },
+    { "cluster": "async_io_windows", "tu_file": "src/source/omaha/cseries/async_io_windows.cpp", "functions": 73, "text_bytes": 17508, "status": "ACCEPTED", "commit": "608e9bc" }
   ]
 }

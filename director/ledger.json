@@ -1977,5 +1977,47 @@
     "unique_bodies": 1172,
     "commit_sha": "49b1bc1585fb9f1407a0c80874e3172056f140a9",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "batch-d-mega-01",
+    "timestamp_utc": "2026-12-21T11:14:07.153910+00:00",
+    "worker": "agy",
+    "cluster": "batch:lock_hierarchy+physical_memory_map+job_manager_test",
+    "clusters": [
+      "lock_hierarchy",
+      "physical_memory_map",
+      "job_manager_test"
+    ],
+    "allowed_files": [
+      "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp",
+      "src/source/omaha/cache/physical_memory_map.cpp",
+      "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (1649/1649 BYTE_MATCH, 1341 unique bodies, 416,016 net-new .text bytes).",
+    "touched_files": [
+      "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.cpp",
+      "src/source/foundation/threadlib/jobmanager/test/job_manager_test.cpp",
+      "src/source/omaha/cache/physical_memory_map.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 207859,
+    "usage": {
+      "input_tokens": 98806,
+      "output_tokens": 38716,
+      "thinking_tokens": 2223,
+      "cache_read_tokens": 275265,
+      "total_tokens": 137522
+    },
+    "conversation_id": "bf307fa0-8fae-48d1-8bd2-6e1dfd92ab46",
+    "baseline_verified_text_bytes": 358184,
+    "after_verified_text_bytes": 416016,
+    "net_new_verified_text_bytes": 57832,
+    "unique_bodies": 1341,
+    "commit_sha": "466a2b50ebe570636076e5cef1d7e083c7358d61",
+    "worktree_cleaned": true
   }
 ]

@@ -23,6 +23,14 @@ bool operator!=(e_none_sentinel const & lhs, t_type const & rhs)
     return !(lhs == rhs);
 }
 
+#ifndef TEST_BIT
+#define TEST_BIT(flags, bit) ((flags) & FLAG(bit))
+#endif
+
+#ifndef SET_FLAG
+#define SET_FLAG(flags, bit, value) ((value) ? ((flags) |= FLAG(bit)) : ((flags) &= ~FLAG(bit)))
+#endif
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
@@ -30,6 +38,7 @@ bool operator!=(e_none_sentinel const & lhs, t_type const & rhs)
 extern __int64 make_int64(long low, long high);
 extern long extract_high_long(__int64 value);
 extern long extract_low_long(__int64 value);
+extern unsigned long align_up(unsigned long size, long alignment_bits);
 extern void * align_pointer(void * pointer, long alignment_bits);
 extern void * offset_pointer(void * pointer, long offset);
 extern void const * offset_pointer(void const * pointer, long offset);

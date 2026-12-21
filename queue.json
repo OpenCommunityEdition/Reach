@@ -232,13 +232,13 @@
     {
       "tu_file": "src/source/omaha/tag_files/tag_field_fixup.cpp",
       "category": "compiler_version_codegen_mismatch",
-      "matched_without_blocker": "20/47 BYTE_MATCH (4,812B) in Batch D preflight",
-      "blocked_function": "?fixup_block_flags@c_tag_field_fixup@@AAA_NPAUs_tag_field_fixup_context@@@Z",
-      "rva": "0x833C09E8",
-      "size_bytes": 364,
-      "oracle_verdict": "UNMATCHED SET_BIT ternary on unsigned short/byte flags (15.00.8153 vs 16.0.11886.0)",
-      "instruction_diff": "Known XDK 9328 cl.exe 15.00.8153 vs 16.0.11886.0 ternary SET_FLAG/SET_BIT lowering mismatch across bit-manipulation fixup helpers; pre-screened and parked cleanly without dispatching.",
-      "reason": "15.00.8153 vs 16.0.11886.0 SET_BIT ternary codegen divergence; preflighted in scratch and parked without dispatching."
+      "matched_without_blocker": "Pre-screened in Batch D & E preflight (clean except SET_FLAG / SET_BIT)",
+      "blocked_function": "?fixup_block_flags@c_tag_field_fixup@@AAA_NPAUs_tag_field_fixup_context@@@Z / ?fixup_tag_struct_instance@@... / ?tag_field_move_raw@@...",
+      "rva": "0x833C09E8 / 0x83668A40 / 0x8366AA10",
+      "size_bytes": 4348,
+      "oracle_verdict": "UNMATCHED SET_FLAG/SET_BIT ternary on unsigned short/byte flags (15.00.8153 vs 16.0.11886.0)",
+      "instruction_diff": "Retail 16.0.11886.0 stores ori/rlwinm temp to 176(r1)/824(r1) before stw 4(s) in fixup_tag_struct_instance (line 1530, _tag_data_needs_byteswapping_bit) and tag_field_move_raw (line 1963, _tag_data_memmoved_during_fixup_bit), whereas XDK 9328 cl.exe 15.00.8153 writes directly to 4(s) then re-reads 4(s).",
+      "reason": "15.00.8153 vs 16.0.11886.0 SET_FLAG/SET_BIT ternary codegen divergence; preflighted in scratch and parked without dispatching."
     }
   ],
   "sprint_clusters": [

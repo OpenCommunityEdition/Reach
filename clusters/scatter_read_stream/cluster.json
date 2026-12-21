@@ -1,0 +1,732 @@
+{
+  "cluster": "scatter_read_stream",
+  "description": "Batch E TU 3/5: scatter_read_stream.cpp (102 funcs, 14024B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/scatter_read_stream.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/scatter_read_stream.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/toolbox/simple_packet_pipe.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_macros.h"
+  ],
+  "functions": [
+    {
+      "name": "_ctor",
+      "symbol": "??0c_scatter_entry_read_stream@@QAA@V?$c_basic_buffer@X@@PAVc_scatter_read_entry_iterator@@PAVc_scatter_entry_reader@@@Z",
+      "rva": "0x833ddf60",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_dtor",
+      "symbol": "??1c_scatter_entry_read_stream@@QAA@XZ",
+      "rva": "0x833ddfe0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "report_blocking_time",
+      "symbol": "?report_blocking_time@c_scatter_entry_read_stream@@QBA?AVc_string_builder@@XZ",
+      "rva": "0x833de010",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_blocking_time",
+      "symbol": "?get_blocking_time@c_scatter_read_stream@@QBAMXZ",
+      "rva": "0x833de0b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_read_time",
+      "symbol": "?get_read_time@c_scatter_read_stream@@QBAMXZ",
+      "rva": "0x833de0e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "read",
+      "symbol": "?read@c_scatter_entry_read_stream@@QAA_NKKV?$c_basic_buffer@X@@@Z",
+      "rva": "0x833de118",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "ensure_up_to",
+      "symbol": "?ensure_up_to@c_scatter_read_stream@@QAAXKK@Z",
+      "rva": "0x833de300",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "set_position",
+      "symbol": "?set_position@c_scatter_entry_input@@QAAXKK@Z",
+      "rva": "0x833de3b8",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "make_uint64",
+      "symbol": "?make_uint64@@YA_KKK@Z",
+      "rva": "0x833de548",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "do_work",
+      "symbol": "?do_work@c_scatter_entry_input@@QAAXXZ",
+      "rva": "0x833de568",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "epic_failure",
+      "symbol": "?epic_failure@c_scatter_entry_input@@QBA_NXZ",
+      "rva": "0x833de850",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "try_to_advance_to_next_read_entry",
+      "symbol": "?try_to_advance_to_next_read_entry@c_scatter_entry_input@@AAAXXZ",
+      "rva": "0x833de860",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "ensure_up_to",
+      "symbol": "?ensure_up_to@c_scatter_entry_output@@QAA_NKK@Z",
+      "rva": "0x833de920",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "valid_position",
+      "symbol": "?valid_position@c_scatter_entry_output@@QBA_NKK@Z",
+      "rva": "0x833deac8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "position_in_current_packet",
+      "symbol": "?position_in_current_packet@c_scatter_entry_output@@ABA_NKK@Z",
+      "rva": "0x833deb38",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "release_current_packet",
+      "symbol": "?release_current_packet@c_scatter_entry_output@@AAAXXZ",
+      "rva": "0x833deb78",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "try_to_get_new_packet",
+      "symbol": "?try_to_get_new_packet@c_scatter_entry_output@@AAAXXZ",
+      "rva": "0x833dec08",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "verify_position_monotonically_increasing",
+      "symbol": "?verify_position_monotonically_increasing@c_scatter_entry_output@@AAAXKK@Z",
+      "rva": "0x833decf0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "position_in_packet",
+      "symbol": "?position_in_packet@c_scatter_entry_output@@CA_NPBUs_scatter_entry_packet@@KK@Z",
+      "rva": "0x833ded90",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "epic_failure",
+      "symbol": "?epic_failure@c_scatter_read_stream@@QBA_NXZ",
+      "rva": "0x833dedf0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "read",
+      "symbol": "?read@c_scatter_read_stream@@QAA_NKKV?$c_basic_buffer@X@@PAK@Z",
+      "rva": "0x833dee20",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_current_scatter_buffer",
+      "symbol": "?get_current_scatter_buffer@c_scatter_entry_output@@QBA?AV?$c_basic_buffer@X@@KK@Z",
+      "rva": "0x833defc0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "try_to_read",
+      "symbol": "?try_to_read@c_scatter_read_stream@@QAA_NKKV?$c_basic_buffer@X@@PAK@Z",
+      "rva": "0x833df090",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "try_to_read",
+      "symbol": "?try_to_read@c_scatter_entry_output@@QAA_NKKV?$c_basic_buffer@X@@PAK@Z",
+      "rva": "0x833df130",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "purge_up_to",
+      "symbol": "?purge_up_to@c_scatter_read_stream@@QAAXKK@Z",
+      "rva": "0x833df250",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "purge_up_to",
+      "symbol": "?purge_up_to@c_scatter_entry_output@@QAAXKK@Z",
+      "rva": "0x833df2d0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_async_scatter_entry_reader@@QAA@V?$c_wrapped_array@PBUs_file_reference@@@@@Z",
+      "rva": "0x833df3c0",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_scatter_entry_reader@@QAA@XZ",
+      "rva": "0x833df520",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$s_static_array@Us_async_read_entry@c_async_scatter_entry_reader@@$07@@QAA@XZ",
+      "rva": "0x833df540",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0s_async_read_entry@c_async_scatter_entry_reader@@QAA@XZ",
+      "rva": "0x833df580",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_dtor",
+      "symbol": "??1c_async_scatter_entry_reader@@QAA@XZ",
+      "rva": "0x833df5b8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_dtor",
+      "symbol": "??1?$s_static_array@Us_async_read_entry@c_async_scatter_entry_reader@@$07@@QAA@XZ",
+      "rva": "0x833df728",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_dtor",
+      "symbol": "??1s_async_read_entry@c_async_scatter_entry_reader@@QAA@XZ",
+      "rva": "0x833df760",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "start_read",
+      "symbol": "?start_read@c_async_scatter_entry_reader@@UAA_NPAUs_scatter_entry_packet@@K@Z",
+      "rva": "0x833df798",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "try_to_get_completed_packet",
+      "symbol": "?try_to_get_completed_packet@c_async_scatter_entry_reader@@UAA_NPAPAUs_scatter_entry_packet@@PA_N@Z",
+      "rva": "0x833df920",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_range",
+      "symbol": "?get_range@?$c_basic_buffer@X@@QBAPBXKK@Z",
+      "rva": "0x833dfa58",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_scatter_read_stream@@$0BIA@$03@@QAA@XZ",
+      "rva": "0x833dfb68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_scatter_read_stream@@$0BIA@$03@@QAA@XZ",
+      "rva": "0x833dfb80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_scatter_read_stream@@$0BIA@$03@@QAAPAVc_scatter_read_stream@@XZ",
+      "rva": "0x833dfbb8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@QAA@XZ",
+      "rva": "0x833dfc30",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "resize",
+      "symbol": "?resize@?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@QAAXJ@Z",
+      "rva": "0x833dfc48",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@QBAJXZ",
+      "rva": "0x833dfcd8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "A?$c_array_operator_interface",
+      "symbol": "??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@Us_file_handle@@@@QAAAAUs_file_handle@@J@Z",
+      "rva": "0x833dfce8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@Us_async_read_entry@c_async_scatter_entry_reader@@$07@@SAJXZ",
+      "rva": "0x833dfd80",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "input_available",
+      "symbol": "?input_available@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QBA_NXZ",
+      "rva": "0x833dfd88",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "prepare_input",
+      "symbol": "?prepare_input@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QAAPAUs_scatter_entry_packet@@XZ",
+      "rva": "0x833dfdd8",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "commit_input",
+      "symbol": "?commit_input@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QAAXPBUs_scatter_entry_packet@@@Z",
+      "rva": "0x833dff68",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "output_available",
+      "symbol": "?output_available@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QBA_NXZ",
+      "rva": "0x833e0118",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "acquire_output",
+      "symbol": "?acquire_output@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QAAPBUs_scatter_entry_packet@@XZ",
+      "rva": "0x833e0160",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "release_output",
+      "symbol": "?release_output@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QAAXPBUs_scatter_entry_packet@@@Z",
+      "rva": "0x833e0328",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_wrapped_array_no_init@PBUs_file_reference@@@@QBAJXZ",
+      "rva": "0x833e04f0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "A?$c_array_operator_interface",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_file_reference@@@@PBUs_file_reference@@@@QAAAAPBUs_file_reference@@J@Z",
+      "rva": "0x833e0500",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "destruct",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_scatter_read_stream@@$0BIA@$03@@QAAXXZ",
+      "rva": "0x833e0598",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@QAAPAUs_file_handle@@XZ",
+      "rva": "0x833e0618",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "valid_index",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@Us_file_handle@@@@QBA_NJ@Z",
+      "rva": "0x833e0640",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_super_class",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@@@QAAPAV?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@XZ",
+      "rva": "0x833e0680",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_count",
+      "symbol": "?get_count@?$s_static_array@Us_file_handle@@$0CA@@@SAJXZ",
+      "rva": "0x833e0690",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_packet_identifier_from_packet",
+      "symbol": "?get_packet_identifier_from_packet@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@ABAKPBUs_scatter_entry_packet@@@Z",
+      "rva": "0x833e0698",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "find_next_output_packet_index",
+      "symbol": "?find_next_output_packet_index@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@ABAJXZ",
+      "rva": "0x833e0750",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "advance_read_identifier",
+      "symbol": "?advance_read_identifier@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@AAAXXZ",
+      "rva": "0x833e07f0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "advance_write_identifier",
+      "symbol": "?advance_write_identifier@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@AAAXXZ",
+      "rva": "0x833e0878",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$c_wrapped_array_no_init@PBUs_file_reference@@@@QAAPAPBUs_file_reference@@XZ",
+      "rva": "0x833e0900",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "valid_index",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_file_reference@@@@PBUs_file_reference@@@@QBA_NJ@Z",
+      "rva": "0x833e0910",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_super_class",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@PBUs_file_reference@@@@@@QAAPAV?$c_wrapped_array_no_init@PBUs_file_reference@@@@XZ",
+      "rva": "0x833e0950",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@Us_file_handle@@@@QBAJXZ",
+      "rva": "0x833e0960",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$s_static_array@Us_file_handle@@$0CA@@@QAAPAUs_file_handle@@XZ",
+      "rva": "0x833e0990",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$s_static_array@Us_scatter_entry_packet@@$07@@QBAPBUs_scatter_entry_packet@@XZ",
+      "rva": "0x833e09a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "end",
+      "symbol": "?end@?$s_static_array@Us_scatter_entry_packet@@$07@@QBAPBUs_scatter_entry_packet@@XZ",
+      "rva": "0x833e09b0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_file_reference@@@@PBUs_file_reference@@@@QBAJXZ",
+      "rva": "0x833e09c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_super_class",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@@@QBAPBV?$c_static_sized_dynamic_array@Us_file_handle@@$0CA@@@XZ",
+      "rva": "0x833e09f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_super_class",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@PBUs_file_reference@@@@@@QBAPBV?$c_wrapped_array_no_init@PBUs_file_reference@@@@XZ",
+      "rva": "0x833e0a00",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "set_all",
+      "symbol": "?set_all@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x833e0a10",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QBA_NK@Z",
+      "rva": "0x833e0a50",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QAAXK_N@Z",
+      "rva": "0x833e0b08",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_unsafe",
+      "symbol": "?get_unsafe@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x833e0be0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$c_flags@KE$07Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x833e0bf0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x833e0c70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "$construct",
+      "symbol": "??$construct@V?$c_basic_buffer@X@@PAVc_scatter_read_entry_iterator@@PAVc_scatter_entry_reader@@@?$c_typed_opaque_data@Vc_scatter_read_stream@@$0BIA@$03@@QAAPAVc_scatter_read_stream@@V?$c_basic_buffer@X@@PAVc_scatter_read_entry_iterator@@PAVc_scatter_entry_reader@@@Z",
+      "rva": "0x833e0c88",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_scatter_read_stream@@QAA@V?$c_basic_buffer@X@@PAVc_scatter_read_entry_iterator@@PAVc_scatter_entry_reader@@@Z",
+      "rva": "0x833e0d60",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_scatter_entry_pipe@@QAA@V?$c_basic_buffer@X@@@Z",
+      "rva": "0x833e0de0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_scatter_entry_input@@QAA@PAVc_scatter_read_entry_iterator@@PAVc_scatter_entry_reader@@PAVc_scatter_entry_pipe@@@Z",
+      "rva": "0x833e0ea8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_scatter_entry_output@@QAA@PAVc_scatter_entry_pipe@@@Z",
+      "rva": "0x833e0f40",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QAA@XZ",
+      "rva": "0x833e0f80",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "total_packet_count",
+      "symbol": "?total_packet_count@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@QBAKXZ",
+      "rva": "0x833e1008",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get_raw_packet",
+      "symbol": "?get_raw_packet@?$c_simple_packet_pipe@Us_scatter_entry_packet@@$07@@IAAPAUs_scatter_entry_packet@@K@Z",
+      "rva": "0x833e1018",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$s_static_array@Us_scatter_entry_packet@@$07@@QAA@XZ",
+      "rva": "0x833e1050",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0s_scatter_entry_packet@@QAA@XZ",
+      "rva": "0x833e1090",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_async_read_entry@c_async_scatter_entry_reader@@$07@@QAAAAUs_async_read_entry@c_async_scatter_entry_reader@@J@Z",
+      "rva": "0x833e10c0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_scatter_entry_packet@@$07@@QAAAAUs_scatter_entry_packet@@J@Z",
+      "rva": "0x833e1148",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "$?AK",
+      "symbol": "??$?AK@?$s_static_array@Us_scatter_entry_packet@@$07@@QAAAAUs_scatter_entry_packet@@K@Z",
+      "rva": "0x833e11d0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "is_clear",
+      "symbol": "?is_clear@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x833e1258",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "make_mask_from_range",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@SA?AV1@KK@Z",
+      "rva": "0x833e12a8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@SA_NK@Z",
+      "rva": "0x833e1390",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@CAEK@Z",
+      "rva": "0x833e13d8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_opaque_data@Vc_scatter_read_stream@@$0BIA@$03@@QAAPAVc_scatter_read_stream@@XZ",
+      "rva": "0x833e13f8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_async_read_entry@c_async_scatter_entry_reader@@$07@@SA_NJ@Z",
+      "rva": "0x833e1418",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_scatter_entry_packet@@$07@@SA_NJ@Z",
+      "rva": "0x833e1458",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@K@?$s_static_array@Us_scatter_entry_packet@@$07@@SA_NK@Z",
+      "rva": "0x833e1498",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "set_unsafe",
+      "symbol": "?set_unsafe@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x833e14d8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@CAEK@Z",
+      "rva": "0x833e1560",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x833e1590",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_flags_no_init@KE$07Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x833e15c0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/tag_files/scatter_read_stream.cpp"
+    }
+  ]
+}

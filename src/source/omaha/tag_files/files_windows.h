@@ -20,6 +20,7 @@ struct s_file_handle
 extern bool file_handle_is_valid(s_file_handle file_handle);
 extern void invalidate_file_handle(s_file_handle * file_handle);
 extern bool file_reference_get_file_handle(s_file_reference const * reference, s_file_handle * handle);
+template<long k_maximum_length> extern char * file_reference_get_fullpath(s_file_reference const * reference, char (&path)[k_maximum_length]);
 
 /* ---------- globals */
 

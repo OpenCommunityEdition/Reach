@@ -518,4 +518,15 @@ extern bool valid_real(real const & value);
 extern float half_to_real(unsigned short h);
 extern unsigned short real_to_half(float f);
 
+extern float tangent(float angle);
+extern vector3d * negate_vector3d(vector3d const * v, vector3d * result);
+extern vector3d * reflect_vector3d(vector3d const * v, vector3d const * n, vector3d * result);
+extern bool valid_real_vector3d(vector3d const * v);
+extern void matrix4x3_inverse(real_matrix4x3 const * matrix, real_matrix4x3 * inverse);
+extern vector3d * matrix4x3_transform_vector(real_matrix4x3 const * m, vector3d const * v, vector3d * result);
+extern plane3d * matrix4x3_transform_plane(real_matrix4x3 const * m, plane3d const * plane, plane3d * result);
+extern vector2d * set_real_vector2d(vector2d * v, real i, real j);
+extern short projection_from_vector3d(vector3d const * v);
+extern bool valid_real_point2d(real_point2d const * p);
+
 #endif // __REAL_MATH_H__

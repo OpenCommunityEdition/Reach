@@ -1,0 +1,287 @@
+{
+  "cluster": "http_client",
+  "description": "Batch E TU 2/5: http_client.cpp (38 funcs, 10916B .text)",
+  "tus": [
+    "src/source/omaha/networking/tools/http_client.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/tools/http_client.h",
+    "src/source/omaha/networking/tools/http_stream.h",
+    "src/source/omaha/networking/transport/transport.h",
+    "src/source/omaha/networking/transport/transport_address.h",
+    "src/source/omaha/networking/transport/transport_endpoint_winsock.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_events.h",
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_macros.h"
+  ],
+  "functions": [
+    {
+      "name": "_ctor",
+      "symbol": "??0c_http_client@@QAA@XZ",
+      "rva": "0x82882188",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "is_started",
+      "symbol": "?is_started@c_http_client@@QBA_NXZ",
+      "rva": "0x82882258",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "is_connected",
+      "symbol": "?is_connected@c_http_client@@QBA_NXZ",
+      "rva": "0x82882278",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_upload_position",
+      "symbol": "?get_upload_position@c_http_client@@QBAJXZ",
+      "rva": "0x828822d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_upload_length",
+      "symbol": "?get_upload_length@c_http_client@@QBAJXZ",
+      "rva": "0x82882300",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_ip_address",
+      "symbol": "?get_ip_address@c_http_client@@QBAKXZ",
+      "rva": "0x82882340",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "start",
+      "symbol": "?start@c_http_client@@QAA_NPAVc_http_stream@@JGPBD_N@Z",
+      "rva": "0x82882390",
+      "size_bytes": 820,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "stop",
+      "symbol": "?stop@c_http_client@@QAA_NXZ",
+      "rva": "0x828826c8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "do_work",
+      "symbol": "?do_work@c_http_client@@QAA_NPA_NPADPAJ2PAW4e_failure_reason@1@@Z",
+      "rva": "0x828827b8",
+      "size_bytes": 1212,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_url",
+      "symbol": "?get_url@c_http_stream@@QBAPBDXZ",
+      "rva": "0x82882c78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "start_connect",
+      "symbol": "?start_connect@c_http_client@@AAA_NXZ",
+      "rva": "0x82882ca8",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "send_data",
+      "symbol": "?send_data@c_http_client@@AAA_NXZ",
+      "rva": "0x82882f38",
+      "size_bytes": 1412,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "receive_data",
+      "symbol": "?receive_data@c_http_client@@AAA_NPA_NPADPAJ2PAW4e_failure_reason@1@@Z",
+      "rva": "0x828834c0",
+      "size_bytes": 2408,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "parse_http_response",
+      "symbol": "?parse_http_response@c_http_client@@AAA_NPBDJPA_NPAJ22@Z",
+      "rva": "0x82883e28",
+      "size_bytes": 1012,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_ip_address_string",
+      "symbol": "?get_ip_address_string@c_http_client@@SAXJPAV?$c_static_string@$0BA@@@@Z",
+      "rva": "0x82884220",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "transport_shutdown",
+      "symbol": "?transport_shutdown@c_http_client@@CAXPAX@Z",
+      "rva": "0x82884298",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_upstream_quota",
+      "symbol": "?get_upstream_quota@c_http_client@@QBAJXZ",
+      "rva": "0x82884318",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "set_upstream_quota",
+      "symbol": "?set_upstream_quota@c_http_client@@QAAXJ@Z",
+      "rva": "0x82884328",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0c_fake_http_client@@QAA@XZ",
+      "rva": "0x82884340",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "start",
+      "symbol": "?start@c_fake_http_client@@QAA_NPAVc_http_stream@@JGPBD_N@Z",
+      "rva": "0x82884388",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "do_work",
+      "symbol": "?do_work@c_fake_http_client@@QAA_NPA_NPADPAJ2@Z",
+      "rva": "0x82884538",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "stop",
+      "symbol": "?stop@c_fake_http_client@@QAA_NXZ",
+      "rva": "0x82884618",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "is_started",
+      "symbol": "?is_started@c_fake_http_client@@QBA_NXZ",
+      "rva": "0x82884678",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "is_connected",
+      "symbol": "?is_connected@c_fake_http_client@@QBA_NXZ",
+      "rva": "0x828846d0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_upload_position",
+      "symbol": "?get_upload_position@c_fake_http_client@@QBAJXZ",
+      "rva": "0x82884728",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_upload_length",
+      "symbol": "?get_upload_length@c_fake_http_client@@QBAJXZ",
+      "rva": "0x82884780",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_ip_address",
+      "symbol": "?get_ip_address@c_fake_http_client@@QBAKXZ",
+      "rva": "0x828847d8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_ip_address_string",
+      "symbol": "?get_ip_address_string@c_fake_http_client@@SAXJPAV?$c_static_string@$0BA@@@@Z",
+      "rva": "0x82884830",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "starts_with",
+      "symbol": "?starts_with@?$s_static_string@$0BAA@@@QBA_NPBD@Z",
+      "rva": "0x82884860",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "set_bounded",
+      "symbol": "?set_bounded@?$s_static_string@$0BAAA@@@QAAXPBDJ@Z",
+      "rva": "0x828848f8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "index_of",
+      "symbol": "?index_of@?$s_static_string@$0BAAA@@@QBAJPBD@Z",
+      "rva": "0x82884958",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "next_index_of",
+      "symbol": "?next_index_of@?$s_static_string@$0BAAA@@@QBAJPBDJ@Z",
+      "rva": "0x82884990",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "starts_with",
+      "symbol": "?starts_with@?$s_static_string@$0BAAA@@@QBA_NPBD@Z",
+      "rva": "0x82884ab0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "substring",
+      "symbol": "?substring@?$s_static_string@$0BAAA@@@QBA_NJJPAV1@@Z",
+      "rva": "0x82884b48",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "length",
+      "symbol": "?length@?$s_static_string@$0BAAA@@@QBAJXZ",
+      "rva": "0x82884c00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "get_string",
+      "symbol": "?get_string@?$s_static_string@$0BAAA@@@QBAPBDXZ",
+      "rva": "0x82884c30",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0?$c_static_string@$0BAAA@@@QAA@XZ",
+      "rva": "0x82884c40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$s_static_string@$0BAAA@@@QAAXXZ",
+      "rva": "0x82884c70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/tools/http_client.cpp"
+    }
+  ]
+}

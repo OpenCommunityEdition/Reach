@@ -7,6 +7,8 @@
 #include <algorithm>
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "foundation\baselib\datatypes\static_array.h"
+#include <new>
 
 extern long pointer_distance32(void const * p0, void const * p1);
 
@@ -282,11 +284,20 @@ public:
 	c_basic_buffer_checked_caster checked_cast(void);
 	c_basic_buffer_checked_caster_const checked_cast(void) const;
 	void set_buffer(t_type * buffer, unsigned long size);
+	void clear(void);
+	void advance_start(unsigned long bytes);
 	t_type * begin(void) const;
+	t_type * end(void) const;
 	bool empty(void) const;
 	unsigned long size(void) const;
 	t_type * get_range(unsigned long offset, unsigned long size);
-	t_type const * get_range(unsigned long offset, unsigned long size) const;
+	t_type const * get_range(unsigned long offset, unsigned long size) const
+	{
+#line 731
+		assert_tag_debug_untracked_jul_11_2011(731, ((offset)>=(0) && (offset)<=(this->size())));
+		assert_tag_debug_untracked_jul_11_2011(732, ((offset+size)>=(0) && (offset+size)<=(this->size())));
+		return static_cast<t_type const *>(offset_pointer(m_data, offset));
+	}
 
 	template<typename T>
 	T * get_as_type(void)
@@ -361,6 +372,117 @@ private:
 	long m_bit_count;
 };
 
+
+template<typename t_element, long k_maximum_count>
+class c_static_sized_dynamic_array :
+	public c_resizeable_array_operator_interface<c_static_sized_dynamic_array<t_element, k_maximum_count>, t_element>
+{
+public:
+	c_static_sized_dynamic_array(void)
+	{
+		m_count = 0;
+	}
+
+	void resize(long new_size)
+	{
+#line 510
+		assert_tag_debug_untracked_jul_11_2011(510, new_size>=0 && new_size<=m_storage.get_count());
+		m_count = new_size;
+	}
+
+	t_element *begin(void)
+	{
+		return m_storage.begin();
+	}
+
+	t_element *end(void)
+	{
+		return begin() + m_count;
+	}
+
+	long count(void) const
+	{
+		return m_count;
+	}
+
+	bool full(void) const
+	{
+		return m_storage.get_count() == m_count;
+	}
+
+	long new_element_index(void)
+	{
+		long new_index = m_count;
+#line 476
+		assert_tag_debug_untracked_jul_11_2011(476, m_storage.valid(new_index));
+		m_count++;
+		return new_index;
+	}
+
+private:
+	s_static_array<t_element, k_maximum_count> m_storage;
+	long m_count;
+};
+
+template<typename t_type, long k_size, long k_alignment>
+class c_opaque_data
+{
+public:
+	t_type *get(void)
+	{
+		t_type *result = reinterpret_cast<t_type *>((reinterpret_cast<unsigned long>(m_storage) + 7) & ~7);
+		return result;
+	}
+
+protected:
+	unsigned char m_storage[k_size];
+};
+
+template<typename t_type, long k_size, long k_alignment>
+class c_typed_opaque_data :
+	public c_opaque_data<t_type, k_size, k_alignment>
+{
+public:
+	c_typed_opaque_data(void) :
+		m_live_object(NULL)
+	{
+	}
+
+	~c_typed_opaque_data(void)
+	{
+		if (m_live_object)
+		{
+			destruct();
+		}
+	}
+
+	template<typename t_arg0, typename t_arg1, typename t_arg2>
+	t_type *construct(t_arg0 arg0, t_arg1 arg1, t_arg2 arg2)
+	{
+#line 1042
+		assert_tag_debug_untracked_jul_11_2011(1042, !m_live_object);
+		m_live_object = new (c_opaque_data<t_type, k_size, k_alignment>::get()) t_type(arg0, arg1, arg2);
+		return m_live_object;
+	}
+
+	void destruct(void)
+	{
+#line 1077
+		assert_tag_debug_untracked_jul_11_2011(1077, m_live_object);
+		m_live_object = NULL;
+	}
+
+	t_type *get(void)
+	{
+#line 1087
+		assert_tag_debug_untracked_jul_11_2011(1087, m_live_object);
+		return m_live_object;
+	}
+
+private:
+	t_type *m_live_object;
+};
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */
@@ -369,6 +491,10 @@ class c_allocation_interface;
 
 extern c_basic_buffer<void> allocate_scratch_buffer(c_allocation_interface * allocator, unsigned long size);
 extern void free_scratch_buffer(c_allocation_interface * allocator, c_basic_buffer<void> * buffer);
+extern void copy_buffer(c_basic_buffer<void> destination, c_basic_buffer<void const> source);
+
+template<typename t_left, typename t_right>
+extern bool wrapped_arrays_match(c_wrapped_array_no_init<t_left> const & left, c_wrapped_array_no_init<t_right> const & right);
 
 /* ---------- globals */
 

@@ -42,14 +42,6 @@ enum memory_stage
 
 class c_physical_memory_contiguous_region_listener;
 
-class c_string_builder :
-    public s_static_string<256>
-{
-public:
-    c_string_builder(char const * format, ...);
-    ~c_string_builder(void);
-};
-
 class c_physical_memory_index
 {
 public:

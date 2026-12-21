@@ -1,0 +1,98 @@
+{
+  "cluster": "tiff_file",
+  "description": "Batch E TU 1/5: tiff_file.cpp (11 funcs, 10204B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/tiff_file.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/tiff_file.h",
+    "src/source/omaha/bitmaps/bitmap_tag_definition.h",
+    "src/source/omaha/bitmaps/bitmaps.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/omaha/tag_files/files.h",
+    "src/source/omaha/tag_files/files_windows.h",
+    "src/source/omaha/memory/byte_swapping.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_macros.h"
+  ],
+  "functions": [
+    {
+      "name": "tiff_get_bounds",
+      "symbol": "?tiff_get_bounds@@YA_NPBUs_file_reference@@PAK1@Z",
+      "rva": "0x83390bb0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_export",
+      "symbol": "?tiff_export@@YAPBDPBUs_file_reference@@PAUbitmap_data@@@Z",
+      "rva": "0x83390c48",
+      "size_bytes": 2228,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_import",
+      "symbol": "?tiff_import@@YAPBDPBUs_file_reference@@PAPAUbitmap_data@@PBTshort_rectangle2d@@F@Z",
+      "rva": "0x83391500",
+      "size_bytes": 2920,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_export_raw",
+      "symbol": "?tiff_export_raw@@YAPBDPBUs_file_reference@@PAUbitmap_data@@@Z",
+      "rva": "0x83392068",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_export_begin_tiled",
+      "symbol": "?tiff_export_begin_tiled@@YAPBDPBUs_file_reference@@JJJJFF_NPAPAX@Z",
+      "rva": "0x83392230",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_export_add_tile_from_surface",
+      "symbol": "?tiff_export_add_tile_from_surface@@YA_NPAXW4e_surface@@1JJJJJJ@Z",
+      "rva": "0x83392488",
+      "size_bytes": 2928,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "XGIsTiledFormat",
+      "symbol": "XGIsTiledFormat",
+      "rva": "0x83392ff8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_export_end_tiled",
+      "symbol": "?tiff_export_end_tiled@@YAPBDPAX@Z",
+      "rva": "0x83393018",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_swizzle_bitmap_color",
+      "symbol": "?tiff_swizzle_bitmap_color@@YAXPBUbitmap_data@@@Z",
+      "rva": "0x83393048",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_error_handler",
+      "symbol": "?tiff_error_handler@@YAXPBD0PAD@Z",
+      "rva": "0x833931b8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    },
+    {
+      "name": "tiff_warning_handler",
+      "symbol": "?tiff_warning_handler@@YAXPBD0PAD@Z",
+      "rva": "0x833932e8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/bitmaps/tiff_file.cpp"
+    }
+  ]
+}

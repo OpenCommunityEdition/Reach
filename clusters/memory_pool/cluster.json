@@ -1,0 +1,532 @@
+{
+  "cluster": "memory_pool",
+  "description": "Batch B TU 2/3: memory_pool.cpp (73 funcs, 17568B .text)",
+  "tus": [
+    "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/memory_pool.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/foundation/baselib/datatypes/flags.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/files/simple_file.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/baselib/system_time_xenon.h",
+    "src/source/omaha/cseries/cseries.h"
+  ],
+  "functions": [
+    {
+      "name": "memory_pool_new",
+      "symbol": "?memory_pool_new@@YAPAUs_memory_pool@@PBDIQ6AXJK@ZPAVc_allocation_interface@@0J@Z",
+      "rva": "0x83729280",
+      "size_bytes": 400,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_dispose",
+      "symbol": "?memory_pool_dispose@@YAXPAUs_memory_pool@@PBDJ@Z",
+      "rva": "0x83729410",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_inplace_new",
+      "symbol": "?memory_pool_inplace_new@@YAPAUs_memory_pool@@PBDPAXIQ6AXJK@Z@Z",
+      "rva": "0x83729480",
+      "size_bytes": 232,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_inplace_dispose",
+      "symbol": "?memory_pool_inplace_dispose@@YAXPAUs_memory_pool@@@Z",
+      "rva": "0x83729568",
+      "size_bytes": 224,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_allocation_size",
+      "symbol": "?memory_pool_allocation_size@@YAII@Z",
+      "rva": "0x83729648",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_clear",
+      "symbol": "?memory_pool_clear@@YAXPAUs_memory_pool@@@Z",
+      "rva": "0x83729658",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_compact",
+      "symbol": "?memory_pool_compact@@YAXPAUs_memory_pool@@@Z",
+      "rva": "0x837296b8",
+      "size_bytes": 224,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_block",
+      "symbol": "?memory_pool_get_block@@YAPAUs_memory_pool_block_info@@PBUs_memory_pool@@K@Z",
+      "rva": "0x83729798",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_address_from_handle",
+      "symbol": "?memory_pool_address_from_handle@@YAPAXPBUs_memory_pool@@K@Z",
+      "rva": "0x837297c8",
+      "size_bytes": 288,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_compact_incrementally",
+      "symbol": "?memory_pool_compact_incrementally@@YAXPAUs_memory_pool@@J@Z",
+      "rva": "0x837298e8",
+      "size_bytes": 232,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_handle_from_address",
+      "symbol": "?memory_pool_handle_from_address@@YAKPBUs_memory_pool@@PBX@Z",
+      "rva": "0x837299d0",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_compact_block",
+      "symbol": "?memory_pool_compact_block@@YAPAUs_memory_pool_block_info@@PAUs_memory_pool@@PAU1@@Z",
+      "rva": "0x83729b08",
+      "size_bytes": 668,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_base_address",
+      "symbol": "?memory_pool_get_base_address@@YAPAXPBUs_memory_pool@@@Z",
+      "rva": "0x83729da8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_verify",
+      "symbol": "?memory_pool_verify@@YAXPBUs_memory_pool@@@Z",
+      "rva": "0x83729dd8",
+      "size_bytes": 1044,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_block_const",
+      "symbol": "?memory_pool_get_block_const@@YAPBUs_memory_pool_block_info@@PBUs_memory_pool@@K@Z",
+      "rva": "0x8372a1f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_set_relocation_function",
+      "symbol": "?memory_pool_set_relocation_function@@YAXPAUs_memory_pool@@Q6AXJK@Z@Z",
+      "rva": "0x8372a220",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_set_reference_tracking",
+      "symbol": "?memory_pool_set_reference_tracking@@YAXPAUs_memory_pool@@_N@Z",
+      "rva": "0x8372a308",
+      "size_bytes": 312,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_set_allow_block_pointers",
+      "symbol": "?memory_pool_set_allow_block_pointers@@YAXPAUs_memory_pool@@_N@Z",
+      "rva": "0x8372a440",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_set_allocation_from_anywhere_in_pool",
+      "symbol": "?memory_pool_set_allocation_from_anywhere_in_pool@@YAXPAUs_memory_pool@@_N@Z",
+      "rva": "0x8372a520",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_set_allocation_from_anywhere_in_pool_on_failure",
+      "symbol": "?memory_pool_set_allocation_from_anywhere_in_pool_on_failure@@YAXPAUs_memory_pool@@_N@Z",
+      "rva": "0x8372a5a8",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_set_allow_compact_on_allocate",
+      "symbol": "?memory_pool_set_allow_compact_on_allocate@@YAXPAUs_memory_pool@@_N@Z",
+      "rva": "0x8372a630",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_set_verification",
+      "symbol": "?memory_pool_set_verification@@YAXPAUs_memory_pool@@_N@Z",
+      "rva": "0x8372a6b8",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_number_of_blocks",
+      "symbol": "?memory_pool_get_number_of_blocks@@YAJPBUs_memory_pool@@@Z",
+      "rva": "0x8372a748",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_free_size",
+      "symbol": "?memory_pool_get_free_size@@YAIPBUs_memory_pool@@@Z",
+      "rva": "0x8372a800",
+      "size_bytes": 116,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_used_size",
+      "symbol": "?memory_pool_get_used_size@@YAIPBUs_memory_pool@@@Z",
+      "rva": "0x8372a878",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_get_end_of_block_const",
+      "symbol": "?memory_pool_block_get_end_of_block_const@@YAPBXPBUs_memory_pool@@PBUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372a9b0",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_contiguous_free_size",
+      "symbol": "?memory_pool_get_contiguous_free_size@@YAIPBUs_memory_pool@@@Z",
+      "rva": "0x8372a9f8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_bounds",
+      "symbol": "?memory_pool_get_bounds@@YAXPBUs_memory_pool@@PAPAX1@Z",
+      "rva": "0x8372aa80",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_end_address",
+      "symbol": "?memory_pool_get_end_address@@YAPAXPBUs_memory_pool@@@Z",
+      "rva": "0x8372abb0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_allocate_handle_tracked",
+      "symbol": "?memory_pool_block_allocate_handle_tracked@@YAKPAUs_memory_pool@@JIPBDJ@Z",
+      "rva": "0x8372abf0",
+      "size_bytes": 588,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_payload_handle_from_block_handle",
+      "symbol": "?memory_pool_payload_handle_from_block_handle@@YAKK@Z",
+      "rva": "0x8372ae40",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_reallocate_handle_tracked",
+      "symbol": "?memory_pool_block_reallocate_handle_tracked@@YAKPAUs_memory_pool@@KIPBDJ@Z",
+      "rva": "0x8372ae50",
+      "size_bytes": 1196,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_handle_from_payload_handle",
+      "symbol": "?memory_pool_block_handle_from_payload_handle@@YAKK@Z",
+      "rva": "0x8372b300",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_free_handle",
+      "symbol": "?memory_pool_block_free_handle@@YAXPAUs_memory_pool@@K@Z",
+      "rva": "0x8372b310",
+      "size_bytes": 568,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_verify_handle",
+      "symbol": "?memory_pool_block_verify_handle@@YA_NPBUs_memory_pool@@K@Z",
+      "rva": "0x8372b548",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_handle_get_address",
+      "symbol": "?memory_pool_handle_get_address@@YAPAXPBUs_memory_pool@@K@Z",
+      "rva": "0x8372b598",
+      "size_bytes": 176,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_block_handle_size",
+      "symbol": "?memory_pool_get_block_handle_size@@YAIPBUs_memory_pool@@K@Z",
+      "rva": "0x8372b648",
+      "size_bytes": 280,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_allocate_tracked",
+      "symbol": "?memory_pool_block_allocate_tracked@@YA_NPAUs_memory_pool@@PAPAXIPBDJ@Z",
+      "rva": "0x8372b760",
+      "size_bytes": 448,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_reallocate_tracked",
+      "symbol": "?memory_pool_block_reallocate_tracked@@YA_NPAUs_memory_pool@@PAPAXIPBDJ@Z",
+      "rva": "0x8372b920",
+      "size_bytes": 472,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_free",
+      "symbol": "?memory_pool_block_free@@YAXPAUs_memory_pool@@PAPAX@Z",
+      "rva": "0x8372baf8",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_verify",
+      "symbol": "?memory_pool_block_verify@@YA_NPAUs_memory_pool@@PAPAX@Z",
+      "rva": "0x8372bc28",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_get_block_size",
+      "symbol": "?memory_pool_get_block_size@@YAIPBUs_memory_pool@@PAPAX@Z",
+      "rva": "0x8372bd58",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_dump_to_file",
+      "symbol": "?memory_pool_dump_to_file@@YAXPBUs_memory_pool@@PBD@Z",
+      "rva": "0x8372be88",
+      "size_bytes": 428,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_dump_to_debugger",
+      "symbol": "?memory_pool_dump_to_debugger@@YAXPBUs_memory_pool@@PBD@Z",
+      "rva": "0x8372c038",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_dump",
+      "symbol": "?memory_pool_dump@@YAXPBUs_memory_pool@@PBDPAVc_simple_file@@@Z",
+      "rva": "0x8372c048",
+      "size_bytes": 980,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_payload_from_block_const",
+      "symbol": "?memory_pool_payload_from_block_const@@YAPBXPBUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372c420",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_initialize",
+      "symbol": "?memory_pool_initialize@@YAXPAUs_memory_pool@@PBDIQ6AXJK@ZPAVc_allocation_interface@@@Z",
+      "rva": "0x8372c450",
+      "size_bytes": 396,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_compute_actual_size",
+      "symbol": "?memory_pool_block_compute_actual_size@@YAIPBUs_memory_pool@@I@Z",
+      "rva": "0x8372c5e0",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_overhead_size",
+      "symbol": "?memory_pool_overhead_size@@YAIPBUs_memory_pool@@@Z",
+      "rva": "0x8372c630",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_compute_available_inplace_size",
+      "symbol": "?memory_pool_compute_available_inplace_size@@YAII@Z",
+      "rva": "0x8372c688",
+      "size_bytes": 88,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_new",
+      "symbol": "?memory_pool_block_new@@YAPAUs_memory_pool_block_info@@PAUs_memory_pool@@IPBDJ@Z",
+      "rva": "0x8372c6e0",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_new_from_end_of_pool",
+      "symbol": "?memory_pool_block_new_from_end_of_pool@@YAPAUs_memory_pool_block_info@@PAUs_memory_pool@@IPBDJ@Z",
+      "rva": "0x8372c818",
+      "size_bytes": 208,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_get_end_of_block",
+      "symbol": "?memory_pool_block_get_end_of_block@@YAPAXPBUs_memory_pool@@PAUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372c8e8",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_new_from_front_of_pool",
+      "symbol": "?memory_pool_block_new_from_front_of_pool@@YAPAUs_memory_pool_block_info@@PAUs_memory_pool@@IPBDJ@Z",
+      "rva": "0x8372c930",
+      "size_bytes": 204,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_new_from_in_between_blocks",
+      "symbol": "?memory_pool_block_new_from_in_between_blocks@@YAPAUs_memory_pool_block_info@@PAUs_memory_pool@@IPBDJ@Z",
+      "rva": "0x8372ca00",
+      "size_bytes": 244,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_initialize",
+      "symbol": "?memory_pool_block_initialize@@YAPAUs_memory_pool_block_info@@PAUs_memory_pool@@PAXIPBDJPAU1@3@Z",
+      "rva": "0x8372caf8",
+      "size_bytes": 792,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_payload_from_block",
+      "symbol": "?memory_pool_payload_from_block@@YAPAXPAUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372ce10",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_valid",
+      "symbol": "?memory_pool_block_valid@@YA_NPBUs_memory_pool@@PBUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372ce40",
+      "size_bytes": 276,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_block_notify_reference",
+      "symbol": "?memory_block_notify_reference@@YAXPBUs_memory_pool@@PAUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372cf58",
+      "size_bytes": 460,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_base_get_block",
+      "symbol": "?memory_pool_block_base_get_block@@YAPAUs_memory_pool_block_info@@PBUs_memory_pool@@PAX@Z",
+      "rva": "0x8372d128",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_get_base",
+      "symbol": "?memory_pool_block_get_base@@YAPAXPBUs_memory_pool@@PAUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372d188",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_get_base_const",
+      "symbol": "?memory_pool_block_get_base_const@@YAPBXPBUs_memory_pool@@PBUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372d1e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_get_header",
+      "symbol": "?memory_pool_block_get_header@@YAPAUs_memory_pool_block_header@@PBUs_memory_pool@@PAUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372d218",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_block_get_header_const",
+      "symbol": "?memory_pool_block_get_header_const@@YAPBUs_memory_pool_block_header@@PBUs_memory_pool@@PBUs_memory_pool_block_info@@@Z",
+      "rva": "0x8372d278",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_payload_get_block",
+      "symbol": "?memory_pool_payload_get_block@@YAPAUs_memory_pool_block_info@@PAUs_memory_pool@@K@Z",
+      "rva": "0x8372d2a8",
+      "size_bytes": 520,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "memory_pool_payload_get_block_const",
+      "symbol": "?memory_pool_payload_get_block_const@@YAPBUs_memory_pool_block_info@@PBUs_memory_pool@@K@Z",
+      "rva": "0x8372d4b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "test@?$s_flags@W4e_memory_pool_flags",
+      "symbol": "?test@?$s_flags@W4e_memory_pool_flags@@K$07@@QBA_NW4e_memory_pool_flags@@@Z",
+      "rva": "0x8372d4e0",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "set@?$s_flags@W4e_memory_pool_flags",
+      "symbol": "?set@?$s_flags@W4e_memory_pool_flags@@K$07@@QAAXW4e_memory_pool_flags@@_N@Z",
+      "rva": "0x8372d580",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "valid_bit@?$s_flags@W4e_memory_pool_flags",
+      "symbol": "?valid_bit@?$s_flags@W4e_memory_pool_flags@@K$07@@SA_NW4e_memory_pool_flags@@@Z",
+      "rva": "0x8372d6a0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "valid@?$s_flags@W4e_memory_pool_flags",
+      "symbol": "?valid@?$s_flags@W4e_memory_pool_flags@@K$07@@QBA_NXZ",
+      "rva": "0x8372d6e0",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "flag_size_type@?$s_flags@W4e_memory_pool_flags",
+      "symbol": "?flag_size_type@?$s_flags@W4e_memory_pool_flags@@K$07@@CAKW4e_memory_pool_flags@@@Z",
+      "rva": "0x8372d740",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_memory_pool_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_memory_pool_flags@@K$07@@CAKXZ",
+      "rva": "0x8372d760",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$s_flags@W4e_memory_pool_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_memory_pool_flags@@K$07@@CAKW4e_memory_pool_flags@@@Z",
+      "rva": "0x8372d790",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/datatypes/memory_pool.cpp"
+    }
+  ]
+}

@@ -178,6 +178,26 @@
       "oracle_verdict": "UNMATCHED (15.00.8153 ternary SET_FLAG unsigned short lowering probe fails at +0x570..+0x5c0)",
       "instruction_diff": "Same 15.00.8153 vs 16.0.11886.0 unsigned short info->flags ternary SET_FLAG divergence as files.cpp: retail emits sth 400(r1); lhz 400(r1); sth 4(r9); lhz 400(r1); sth 402(r1) whereas cl.exe 15.00.8153 writes sth 4(r9) directly before reloading lhz 4(r9) -> sth temp.",
       "reason": "15.00.8153 vs 16.0.11886.0 unsigned short ternary SET_FLAG lowering mismatch in file_open; pre-screened via 1s probe and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "40/53 BYTE_MATCH (5,476B / 20,984B) in scratch probe",
+      "blocked_function": "?internal_calculate@c_delaunay_triangulation@@EAA_NPBTreal_point2d@@J@Z",
+      "rva": "0x835CB878",
+      "size_bytes": 1944,
+      "oracle_verdict": "UNMATCHED (40/53 in scratch: size/codegen divergences in internal_calculate 1936B!=1944B, insert_point 5104B!=5144B, edge_is_legal 1356B!=1340B, plus local bss k_delaunay_* outside TU .data spans)",
+      "reason": "Parked after Batch B preflight due to 15.00.8153 codegen/oracle blockers in remaining 13/53 functions."
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened in scratch before Batch B",
+      "blocked_function": "?data_new@@YAPAUs_data_array@@PBDJIJ0JPAVc_allocation_interface@@@Z",
+      "rva": "0x83722DC0",
+      "size_bytes": 260,
+      "oracle_verdict": "UNMATCHED in scratch preflight (15.00.8153 /Od codegen divergence)",
+      "reason": "Parked before Batch B dispatch due to XDK 9328 cl.exe 15.00.8153 /Od compiler-version codegen divergence."
     }
   ],
   "sprint_clusters": [

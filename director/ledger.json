@@ -2109,5 +2109,47 @@
     "unique_bodies": 1764,
     "commit_sha": "f75ff5b8335ef29e4df44174ec22962f4a5cd392",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "batch-g-mega-01",
+    "timestamp_utc": "2026-12-22T18:07:16.975109+00:00",
+    "worker": "agy",
+    "cluster": "batch:tag_resource_cache_access_cache+tag_resource_cache_paging+bitmap_xenon_cache_builder",
+    "clusters": [
+      "tag_resource_cache_access_cache",
+      "tag_resource_cache_paging",
+      "bitmap_xenon_cache_builder"
+    ],
+    "allowed_files": [
+      "src/source/omaha/tag_files/tag_resource_cache_access_cache.cpp",
+      "src/source/omaha/tag_files/tag_resource_cache_paging.cpp",
+      "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 1 non-BYTE_MATCH function(s): validate_all_pages (UNMATCHED 98.63%: +0x1fc: REFHI/REFLO '??_C@_0EK@IMGKKLFO@tags?3resources?3?5?$CFs?5failed?5crc?5ch@' failed (local .rdata payload MISMATCH @ 0x822e4150 (cand=746167733a7265736f75726365733a20 pe=746167733a7265736f75726365733a20)) | first diff @0x1fc: cand=0x3D600000 vs pe=0x3D60822E)",
+    "touched_files": [
+      "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp",
+      "src/source/omaha/tag_files/tag_resource_cache_access_cache.cpp",
+      "src/source/omaha/tag_files/tag_resource_cache_paging.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 306286,
+    "usage": {
+      "input_tokens": 194463,
+      "output_tokens": 54766,
+      "thinking_tokens": 1182,
+      "cache_read_tokens": 163688,
+      "total_tokens": 249229
+    },
+    "conversation_id": "3106c23f-638c-4970-ba37-9535f87d1baa",
+    "baseline_verified_text_bytes": 547436,
+    "after_verified_text_bytes": 547436,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

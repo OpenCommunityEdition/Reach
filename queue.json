@@ -546,6 +546,30 @@
       "text_bytes": 11084,
       "status": "ACCEPTED",
       "commit": "f75ff5b"
+    },
+    {
+      "cluster": "tag_resource_cache_access_cache",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_access_cache.cpp",
+      "functions": 123,
+      "text_bytes": 10184,
+      "status": "ACCEPTED",
+      "commit": "9761f7d"
+    },
+    {
+      "cluster": "tag_resource_cache_paging",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_paging.cpp",
+      "functions": 398,
+      "text_bytes": 58160,
+      "status": "ACCEPTED",
+      "commit": "9761f7d"
+    },
+    {
+      "cluster": "bitmap_xenon_cache_builder",
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp",
+      "functions": 9,
+      "text_bytes": 8860,
+      "status": "ACCEPTED",
+      "commit": "9761f7d"
     }
   ]
 }

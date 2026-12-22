@@ -79,7 +79,22 @@ public:
 		return &begin()[index];
 	}
 
-	t_element *get_elements(void);
+	t_element const *get_element(long index) const
+	{
+#line 74
+		assert_tag_debug_untracked_jul_11_2011(74, valid_index(index));
+		return &begin()[index];
+	}
+
+	t_element *get_elements(void)
+	{
+		return begin();
+	}
+
+	t_element const *get_elements(void) const
+	{
+		return begin();
+	}
 
 	long count(void) const
 	{
@@ -117,6 +132,11 @@ public:
 		return m_count;
 	}
 
+	t_element const *end(void) const
+	{
+		return m_elements + m_count;
+	}
+
 	void set_elements(t_element *elements, long element_count)
 	{
 		assert_tag_debug_untracked_jul_11_2011(233, element_count>=0);
@@ -149,10 +169,33 @@ public:
 		set_elements(elements, element_count);
 	}
 
+	c_wrapped_array(t_element * start, t_element * end)
+	{
+		set_elements(start, static_cast<long>(end - start));
+	}
+
 	template<long k_count>
 	c_wrapped_array(t_element (&elements)[k_count])
 	{
 		set_elements(elements, k_count);
+	}
+
+	template<typename t_interface, typename t_other_element>
+	c_wrapped_array(c_array_operator_interface<t_interface, t_other_element> const & other)
+	{
+		set_elements(other.get_elements(), other.count());
+	}
+
+	template<typename t_other_element>
+	c_wrapped_array(c_wrapped_array<t_other_element> & other)
+	{
+		set_elements(other.get_elements(), other.count());
+	}
+
+	template<typename t_other_element>
+	c_wrapped_array(c_wrapped_array<t_other_element> const & other)
+	{
+		set_elements(other.begin(), other.count());
 	}
 };
 
@@ -290,6 +333,10 @@ public:
 	t_type * end(void) const;
 	bool empty(void) const;
 	unsigned long size(void) const;
+	bool is_equal(c_basic_buffer<t_type> const & other) const
+	{
+		return begin() == other.begin() && end() == other.end();
+	}
 	t_type * get_range(unsigned long offset, unsigned long size);
 	t_type const * get_range(unsigned long offset, unsigned long size) const
 	{
@@ -352,6 +399,7 @@ public:
 	void set(long index, bool value);
 	bool test(long index) const;
 	long bit_count(void) const;
+	unsigned long const * get_bits(void) const { return get_super_class()->get_bits_internal(); }
 };
 
 class c_wrapped_flags :
@@ -360,6 +408,7 @@ class c_wrapped_flags :
 public:
 	long bit_count(void) const;
 	void set_bits(void * bits, unsigned long max_bit_count);
+	unsigned long const * get_bits_internal(void) const { return static_cast<unsigned long const *>(m_bit_storage); }
 	inline void set_bits(c_basic_buffer<void> storage, unsigned long max_bit_count)
 	{
 		assert_tag_debug_untracked_jul_11_2011(1236, storage.size()>=(((((max_bit_count)+(k_int32_bits-1))>>k_int32_bits_bits))*sizeof(int32)));
@@ -383,14 +432,12 @@ public:
 		m_count = 0;
 	}
 
-	void resize(long new_size)
+	t_element *begin(void)
 	{
-#line 510
-		assert_tag_debug_untracked_jul_11_2011(510, new_size>=0 && new_size<=m_storage.get_count());
-		m_count = new_size;
+		return m_storage.begin();
 	}
 
-	t_element *begin(void)
+	t_element const *begin(void) const
 	{
 		return m_storage.begin();
 	}
@@ -398,6 +445,23 @@ public:
 	t_element *end(void)
 	{
 		return begin() + m_count;
+	}
+
+	void clear(void)
+	{
+		resize(0);
+	}
+
+	long get_maximum_count(void) const
+	{
+		return m_storage.get_count();
+	}
+
+	void resize(long new_size)
+	{
+#line 510
+		assert_tag_debug_untracked_jul_11_2011(510, new_size>=0 && new_size<=m_storage.get_count());
+		m_count = new_size;
 	}
 
 	long count(void) const
@@ -520,6 +584,30 @@ void free_wrapped_array(c_allocation_interface * allocator, c_wrapped_array<t_el
 	free_scratch_buffer(allocator, &buffer);
 	array->clear();
 }
+
+class c_bit_vector_operator_iterator
+{
+public:
+	c_bit_vector_operator_iterator(unsigned long bit_count);
+	bool next_flag(c_wrapped_flags flags, long * out_index);
+
+	template<typename t_op>
+	bool next_index(t_op const * op, long * out_index)
+	{
+		while (m_current_dword == 0 && ++m_dword_index < m_dword_count)
+		{
+			m_current_dword = op->get_dword(m_dword_index);
+		}
+		return next_index_internal(out_index);
+	}
+
+private:
+	bool next_index_internal(long * out_index);
+
+	long m_dword_index;
+	long m_dword_count;
+	unsigned long m_current_dword;
+};
 
 #endif // __WRAPPED_ARRAYS_H__
 

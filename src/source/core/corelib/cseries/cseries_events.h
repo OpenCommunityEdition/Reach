@@ -49,6 +49,7 @@ long event_process_va(s_event_properties const * properties, char const * format
 void event_store_category(long arg1, long volatile * arg2);
 void event_context_push(char const * arg1, unsigned long arg2, char const * arg3);
 void event_context_pop(void);
+extern void events_enabled_main_loop_pregame(void);
 
 /* ---------- globals */
 

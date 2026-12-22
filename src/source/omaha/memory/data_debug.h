@@ -23,6 +23,11 @@ public:
     s_data_array * operator->(void) { return m_data; }
     s_data_array const * operator->(void) const { return m_data; }
 
+    s_data_array *& get_restricted_data_array_address(void)
+    {
+        return m_data;
+    }
+
     c_smart_data_array<t_datum_type> & operator=(s_data_array * rhs)
     {
         assert_tag_debug_untracked_jul_11_2011(25, !rhs || sizeof(t_datum_type)==rhs->size);
@@ -43,4 +48,3 @@ private:
 /* ---------- public code */
 
 #endif // __DATA_DEBUG_H__
-

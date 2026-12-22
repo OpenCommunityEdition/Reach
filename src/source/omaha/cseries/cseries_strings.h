@@ -16,9 +16,17 @@ struct s_static_string
     char m_string[k_maximum_count];
     typedef char t_buffer[k_maximum_count];
     operator char const *(void) const { return m_string; }
-    t_buffer & get_buffer(void);
+    t_buffer & get_buffer(void)
+    {
+        return m_string;
+    }
     char const * get_string(void) const;
     void set(char const * string);
+    void clear(void);
+    void null_terminate(void)
+    {
+        m_string[k_maximum_count - 1] = '\0';
+    }
     char const * print(char const * format, ...);
     long length(void) const;
     bool is_equal(char const * string) const;
@@ -27,6 +35,7 @@ struct s_static_string
         csstrnzcat(m_string, string, k_maximum_count);
         return m_string;
     }
+    char const * append_print(char const * format, ...);
 };
 
 template<long k_maximum_count>
@@ -51,4 +60,3 @@ public:
 /* ---------- public code */
 
 #endif // __CSERIES_STRINGS_H__
-

@@ -28,7 +28,7 @@ enum e_tag_aggregate_type
 
 struct s_tag_resource
 {
-	unsigned char pad[4];
+	long resource_handle;
 	s_tag_resource_definition *definition;
 };
 
@@ -39,9 +39,13 @@ struct s_tag_interop
 	s_tag_interop_definition const *definition;
 };
 
+class c_tag_group_vtable_interface;
+
 struct s_tag_group
 {
-	unsigned char pad[24];
+	char const *name;
+	unsigned char pad[16];
+	c_tag_group_vtable_interface const *vtable;
 	s_tag_block_definition *header_block_definition;
 };
 
@@ -51,10 +55,15 @@ struct s_tag_stream_definition
 	s_tag_block_definition *block_definition;
 };
 
+struct tag_field_scan_state;
+
 class c_tag_field_scanner
 {
 public:
 	c_tag_field_scanner(s_tag_struct_definition const *struct_definition, void const *address);
+	c_tag_field_scanner(tag_field_scan_state const *state);
+	void set_scan_flags(unsigned long flags);
+	void add_scan_type(e_tag_field field_type);
 	void add_all_external_aggregate_types(void);
 	void add_all_scan_types(void);
 	bool next(void);
@@ -63,6 +72,7 @@ public:
 	void const *address(void) const;
 	char const *name(void) const;
 	long base_address_offset(void) const;
+	long cache_file_address_offset(void) const;
 	unsigned long size(void) const;
 	__int64 external_element_locator_base(void) const;
 	__int64 try_to_get_external_element_locator_base(void) const;
@@ -145,6 +155,7 @@ extern bool tag_interop_descriptor_exists(s_tag_interop const *interop);
 extern void *tag_interop_descriptor_get(s_tag_interop const *interop);
 extern char *append_tag_field_name(char *buffer, char const *name, long buffer_length);
 
+extern bool tag_field_scanner_extract_field_path(c_tag_field_scanner const *scanner, c_wrapped_array<char> path, char separator);
 extern bool tag_get_next_link_in_definition_from_locator_offset(s_tag_struct_definition const *struct_definition, __int64 locator_offset, s_tag_locator_next_link_in_definition *out_next_link_in_definition);
 extern bool tag_get_next_link_from_locator_offset(c_tag_aggregate_wrapper const &aggregate, __int64 locator_offset, s_tag_locator_next_link *out_next_link);
 extern bool tag_get_block_from_offset(long tag_index, __int64 locator_offset, s_tag_block_from_offset_result *result_out);

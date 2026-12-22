@@ -32,6 +32,22 @@ private:
     bool m_paused;          // +0x10
 };
 
+class c_default_stop_watch_traits;
+
+template<typename t_traits>
+class c_stop_watch_template
+{
+public:
+    c_stop_watch_template(void);
+    __int64 hold(void);
+    float total_elapsed_time_in_seconds(void) const;
+
+private:
+    __int64 m_elapsed_time;
+    __int64 m_start_time;
+    bool m_paused;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -39,4 +55,3 @@ private:
 /* ---------- public code */
 
 #endif // __PROFILER_STOPWATCH_H__
-

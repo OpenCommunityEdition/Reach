@@ -331,7 +331,7 @@ bool wide_data_persist(s_wide_data_array const * wide_data, c_persist_stream * p
     {
         s_wide_data_array_header persist_header;
         persist_header.name.set(wide_data->name);
-        persist_header.partition_maximum_count = wide_data->partition_data->actual_count;
+        persist_header.partition_maximum_count = wide_data->partition_data->active_count;
         persist_header.datum_size = wide_data->datum_size;
         persist_header.alignment_bits = wide_data->alignment_bits;
         persist_header.signature = k_wide_data_signature;

@@ -19,6 +19,7 @@ class c_persist_stream;
 class c_cache_file_tracer;
 class c_cache_file_resource_library;
 class c_cache_file_space_marker;
+class c_string_builder;
 struct s_tag_interop_definition;
 struct s_tag_resource_definition;
 struct s_tag_struct_definition;
@@ -40,6 +41,8 @@ public:
     virtual bool byte_swap_destination(void) const = 0;
     virtual void track_interop(void * scratch_address, s_tag_interop_definition const * definition) = 0;
     virtual unsigned long get_alignment_padding(void) const = 0;
+    virtual void reset_allocation_checksum(void) = 0;
+    virtual c_string_builder report_allocation_checksum(void) const = 0;
 };
 
 class c_tag_resource_cache_scratch_allocator :

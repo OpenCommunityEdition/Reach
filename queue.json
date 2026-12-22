@@ -239,6 +239,27 @@
       "oracle_verdict": "UNMATCHED SET_FLAG/SET_BIT ternary on unsigned short/byte flags (15.00.8153 vs 16.0.11886.0)",
       "instruction_diff": "Retail 16.0.11886.0 stores ori/rlwinm temp to 176(r1)/824(r1) before stw 4(s) in fixup_tag_struct_instance (line 1530, _tag_data_needs_byteswapping_bit) and tag_field_move_raw (line 1963, _tag_data_memmoved_during_fixup_bit), whereas XDK 9328 cl.exe 15.00.8153 writes directly to 4(s) then re-reads 4(s).",
       "reason": "15.00.8153 vs 16.0.11886.0 SET_FLAG/SET_BIT ternary codegen divergence; preflighted in scratch and parked without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager_new.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened during Batch F scouting via _scan_15_16_traps.py",
+      "blocked_function": "c_wrapped_array<...>::c_wrapped_array(self const &) (1 site)",
+      "reason": "c_wrapped_array / c_basic_buffer templated self-copy constructor codegen divergence under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0; parked before dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_predictor.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened during Batch F scouting via _scan_15_16_traps.py",
+      "blocked_function": "c_wrapped_array<...>::c_wrapped_array(self const &) (4 sites) + mulli (2 sites)",
+      "reason": "c_wrapped_array templated self-copy constructor + mulli constant codegen divergence under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0; parked before dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_location_table.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened during Batch F scouting via _scan_15_16_traps.py",
+      "blocked_function": "c_wrapped_array<...>::c_wrapped_array(self const &) (2 sites) + mulli (6 sites)",
+      "reason": "c_wrapped_array templated self-copy constructor + mulli constant codegen divergence under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0; parked before dispatching."
     }
   ],
   "sprint_clusters": [
@@ -489,6 +510,30 @@
       "text_bytes": 17620,
       "status": "ACCEPTED",
       "commit": "808ab3f"
+    },
+    {
+      "cluster": "cache_file_builder_stream",
+      "tu_file": "src/source/omaha/cache/cache_file_builder_stream.cpp",
+      "functions": 108,
+      "text_bytes": 24916,
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "cluster": "tag_resource_cache_control",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_control.cpp",
+      "functions": 156,
+      "text_bytes": 33736,
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "cluster": "rasterizer_d3d_allocations",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp",
+      "functions": 59,
+      "text_bytes": 11084,
+      "status": "PENDING",
+      "commit": null
     }
   ]
 }

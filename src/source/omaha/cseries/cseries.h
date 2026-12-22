@@ -43,6 +43,8 @@ extern void * align_pointer(void * pointer, long alignment_bits);
 extern void * offset_pointer(void * pointer, long offset);
 extern void const * offset_pointer(void const * pointer, long offset);
 extern long pointer_distance(void const * p1, void const * p2);
+extern void debug_notify_out_of_memory(char const * file, long line);
+extern void status_printf(char const * format, ...);
 
 extern "C"
 {

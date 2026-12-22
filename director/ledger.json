@@ -2067,5 +2067,47 @@
     "unique_bodies": 1539,
     "commit_sha": "808ab3fc3381b39d6c6cbffc0baaa4ce0e47312b",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "batch-f-mega-01",
+    "timestamp_utc": "2026-12-22T04:50:52.224371+00:00",
+    "worker": "agy",
+    "cluster": "batch:cache_file_builder_stream+tag_resource_cache_control+rasterizer_d3d_allocations",
+    "clusters": [
+      "cache_file_builder_stream",
+      "tag_resource_cache_control",
+      "rasterizer_d3d_allocations"
+    ],
+    "allowed_files": [
+      "src/source/omaha/cache/cache_file_builder_stream.cpp",
+      "src/source/omaha/tag_files/tag_resource_cache_control.cpp",
+      "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (2266/2266 BYTE_MATCH, 1764 unique bodies, 547,436 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/cache/cache_file_builder_stream.cpp",
+      "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp",
+      "src/source/omaha/tag_files/tag_resource_cache_control.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 291140,
+    "usage": {
+      "input_tokens": 194196,
+      "output_tokens": 54696,
+      "thinking_tokens": 1620,
+      "cache_read_tokens": 284630,
+      "total_tokens": 248892
+    },
+    "conversation_id": "4f3de222-442f-4be6-9aaa-5dfa559ca0a1",
+    "baseline_verified_text_bytes": 477700,
+    "after_verified_text_bytes": 547436,
+    "net_new_verified_text_bytes": 69736,
+    "unique_bodies": 1764,
+    "commit_sha": "f75ff5b8335ef29e4df44174ec22962f4a5cd392",
+    "worktree_cleaned": true
   }
 ]

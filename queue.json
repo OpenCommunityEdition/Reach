@@ -516,24 +516,24 @@
       "tu_file": "src/source/omaha/cache/cache_file_builder_stream.cpp",
       "functions": 108,
       "text_bytes": 24916,
-      "status": "PENDING",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "f75ff5b"
     },
     {
       "cluster": "tag_resource_cache_control",
       "tu_file": "src/source/omaha/tag_files/tag_resource_cache_control.cpp",
       "functions": 156,
       "text_bytes": 33736,
-      "status": "PENDING",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "f75ff5b"
     },
     {
       "cluster": "rasterizer_d3d_allocations",
       "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp",
       "functions": 59,
       "text_bytes": 11084,
-      "status": "PENDING",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "f75ff5b"
     }
   ]
 }

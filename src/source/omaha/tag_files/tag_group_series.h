@@ -10,7 +10,14 @@
 
 enum e_tag_field
 {
+    _field_string = 0,
+    _field_long_string = 1,
+    _field_tag_reference = 39,
     _field_block = 40,
+    _field_data = 50,
+    _field_pad = 52,
+    _field_useless_pad = 53,
+    _field_skip = 54,
     _field_struct = 57,
     _field_array = 58,
     _field_resource = 59,
@@ -29,13 +36,24 @@ enum e_tag_field_base_type
 
 struct s_tag_struct_definition;
 struct s_string_list_definition;
+struct byte_swap_definition;
+class c_tag_struct_vtable_interface;
+class c_tag_memory_attributes;
+template<typename t_type> class c_wrapped_array;
 
 struct s_tag_block_definition
 {
-    unsigned char pad[16];
+    char const *name;
+    unsigned char pad[12];
     s_tag_struct_definition *struct_definition;
     __int64 get_exploded_maximum_block_size(void) const;
     char const *get_block_name(void) const;
+    long get_alignment_bits(void) const;
+    long get_cache_file_element_size(void) const;
+    byte_swap_definition *get_byte_swap_definition(void) const;
+    c_tag_struct_vtable_interface const *get_struct_vtable(void) const;
+    bool does_not_exist_in_cache_build(void) const;
+    c_tag_memory_attributes const &get_memory_attributes(void) const;
 };
 
 struct s_tag_array_definition
@@ -50,9 +68,15 @@ struct s_tag_array_definition
 
 struct s_tag_resource_definition
 {
-    unsigned char pad[8];
+    char const * name;
+    unsigned long flags;
     s_tag_struct_definition *struct_definition;
     char const *get_resource_name(void) const;
+    long get_alignment_bits(void) const;
+    long get_resource_size(void) const;
+    struct s_tag_persistent_identifier const & get_persistent_identifier(void) const;
+    char const * get_pretty_name(void) const;
+    bool streamed(void) const;
 };
 
 struct s_tag_persistent_identifier
@@ -103,6 +127,10 @@ template<> struct s_tag_field_base_type_traits<_tag_field_base_type_long_block_f
 
 /* ---------- prototypes */
 
+extern long tag_field_size(s_tag_field const *field);
+extern long tag_field_cache_size(s_tag_field const *field);
+extern char *append_tag_field_name(char *buffer, char const *name, long buffer_length);
+extern c_wrapped_array<char const> get_bounded_tag_field_name(char const *name);
 extern e_tag_field_base_type tag_field_get_base_type(s_tag_field const *field);
 
 template<e_tag_field k_field_type>

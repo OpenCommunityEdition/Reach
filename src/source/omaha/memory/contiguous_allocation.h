@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\data_debug.h"
 #include "omaha\memory\wrapped_arrays.h"
 
 /* ---------- constants */
@@ -87,6 +88,20 @@ private:
 	unsigned long m_count;
 };
 
+class c_wrapped_flags_allocation_description :
+	public c_allocation_description
+{
+public:
+	c_wrapped_flags_allocation_description(c_wrapped_flags & flags, unsigned long bit_count);
+	virtual unsigned long get_unaligned_size(void) const;
+	virtual unsigned long get_alignment_bits(void) const;
+	virtual void assign_storage(c_raw_storage_buffer_iterator & iterator) const;
+
+private:
+	c_wrapped_flags & m_flags;
+	unsigned long m_bit_count;
+};
+
 template<typename t_description>
 s_allocation_description_holder make_into_description_holder(t_description description)
 {
@@ -106,6 +121,14 @@ s_allocation_description_holder make_allocation_description(c_wrapped_array<t_el
 
 extern s_allocation_description_holder make_allocation_description(c_basic_buffer<void> & buffer, unsigned long size, unsigned long alignment_bits);
 extern s_allocation_description_holder make_allocation_description(c_wrapped_flags & flags, unsigned long bit_count);
+extern s_allocation_description_holder make_allocation_description(s_data_array *& data_array, char const * file, long line, char const * name, long maximum_count, long size, long alignment_bits);
+
+template<typename t_datum>
+s_allocation_description_holder make_allocation_description(c_smart_data_array<t_datum> & data_array, char const * file, long line, char const * name, long maximum_count)
+{
+	return make_allocation_description(data_array.get_restricted_data_array_address(), file, line, name, maximum_count, sizeof(t_datum), 2);
+}
+
 extern bool allocate_list_contiguous(char const * file, long line, c_allocation_interface * allocator, c_wrapped_array<s_allocation_description_holder> descriptions, char const * name, void ** out_allocation, unsigned long * out_size);
 
 /* ---------- globals */
@@ -113,4 +136,3 @@ extern bool allocate_list_contiguous(char const * file, long line, c_allocation_
 /* ---------- public code */
 
 #endif // __CONTIGUOUS_ALLOCATION_H__
-

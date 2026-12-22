@@ -19,6 +19,7 @@ struct s_data_array
     long alignment_bits;
     long maximum_count;
     unsigned char pad1[12];
+    long active_count;
     long actual_count;
 };
 
@@ -65,9 +66,12 @@ extern void data_dispose(s_data_array * data, char const * file, long line);
 extern unsigned int data_allocation_size(long maximum_count, unsigned int size, long alignment_bits);
 extern void data_initialize(s_data_array * data, char const * name, long maximum_count, unsigned int size, long alignment_bits, c_allocation_interface * allocation);
 extern void data_make_valid(s_data_array * data);
+extern void data_make_invalid(s_data_array * data);
 extern void data_verify(s_data_array const * data);
 extern void data_delete_all(s_data_array * data);
 extern long datum_new(s_data_array * data);
+extern long datum_new_at_index(s_data_array * data, long index);
+extern long datum_absolute_index_to_index(s_data_array const * data, long absolute_index);
 extern void datum_delete(s_data_array * data, long datum_index);
 extern void * datum_get(s_data_array * data, long datum_index);
 extern void * datum_get_absolute(s_data_array * data, long index);

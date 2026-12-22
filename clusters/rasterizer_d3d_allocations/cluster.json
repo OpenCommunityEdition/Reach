@@ -1,0 +1,433 @@
+{
+  "cluster": "rasterizer_d3d_allocations",
+  "description": "Batch F TU 3/3: rasterizer_d3d_allocations.cpp (59 funcs, 11084B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/cseries_xenon.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/foundation/baselib/errors/output/output_globals.h",
+    "src/source/foundation/baselib/memory/debug_memory/debug_memory_allocators.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/rasterizer/rasterizer_d3d_allocations.h",
+    "src/source/omaha/rasterizer/rasterizer_xenon_d3d_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "release_pixel_shaders_for_cache",
+      "symbol": "?release_pixel_shaders_for_cache@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267a128",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_vertex_shaders_for_cache",
+      "symbol": "?release_vertex_shaders_for_cache@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267a138",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_resource_helper",
+      "symbol": "?add_resource_helper@c_d3d_resource_tracker@@CAJPAXPAUs_allocation_info@1@JPAJ@Z",
+      "rva": "0x8267a148",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_resource_helper",
+      "symbol": "?remove_resource_helper@c_d3d_resource_tracker@@CAJPBXPAUs_allocation_info@1@PAJ@Z",
+      "rva": "0x8267a238",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_vertex_shader",
+      "symbol": "?add_vertex_shader@c_d3d_resource_tracker@@SAJPAUD3DVertexShader@@@Z",
+      "rva": "0x8267a358",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_pixel_shader",
+      "symbol": "?add_pixel_shader@c_d3d_resource_tracker@@SAJPAUD3DPixelShader@@@Z",
+      "rva": "0x8267a3a0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_vertex_buffer",
+      "symbol": "?add_vertex_buffer@c_d3d_resource_tracker@@SAJPAUD3DVertexBuffer@@@Z",
+      "rva": "0x8267a3e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_index_buffer",
+      "symbol": "?add_index_buffer@c_d3d_resource_tracker@@SAJPAUD3DIndexBuffer@@@Z",
+      "rva": "0x8267a430",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_texture",
+      "symbol": "?add_texture@c_d3d_resource_tracker@@SAJPAUD3DBaseTexture@@@Z",
+      "rva": "0x8267a478",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_surface",
+      "symbol": "?add_surface@c_d3d_resource_tracker@@SAJPAUD3DSurface@@@Z",
+      "rva": "0x8267a4c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "add_vertex_declaration",
+      "symbol": "?add_vertex_declaration@c_d3d_resource_tracker@@SAJPAUD3DVertexDeclaration@@@Z",
+      "rva": "0x8267a508",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_vertex_shader",
+      "symbol": "?remove_vertex_shader@c_d3d_resource_tracker@@SAJPAUD3DVertexShader@@@Z",
+      "rva": "0x8267a550",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_pixel_shader",
+      "symbol": "?remove_pixel_shader@c_d3d_resource_tracker@@SAJPAUD3DPixelShader@@@Z",
+      "rva": "0x8267a590",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_vertex_buffer",
+      "symbol": "?remove_vertex_buffer@c_d3d_resource_tracker@@SAJPAUD3DVertexBuffer@@@Z",
+      "rva": "0x8267a5d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_index_buffer",
+      "symbol": "?remove_index_buffer@c_d3d_resource_tracker@@SAJPAUD3DIndexBuffer@@@Z",
+      "rva": "0x8267a610",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_texture",
+      "symbol": "?remove_texture@c_d3d_resource_tracker@@SAJPAUD3DBaseTexture@@@Z",
+      "rva": "0x8267a650",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_surface",
+      "symbol": "?remove_surface@c_d3d_resource_tracker@@SAJPAUD3DSurface@@@Z",
+      "rva": "0x8267a690",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "remove_vertex_declaration",
+      "symbol": "?remove_vertex_declaration@c_d3d_resource_tracker@@SAJPAUD3DVertexDeclaration@@@Z",
+      "rva": "0x8267a6d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_allocated_vertex_shaders",
+      "symbol": "?release_all_allocated_vertex_shaders@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267a710",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_allocated_pixel_shaders",
+      "symbol": "?release_all_allocated_pixel_shaders@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267a7b0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_allocated_vertex_buffers",
+      "symbol": "?release_all_allocated_vertex_buffers@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267a850",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_allocated_index_buffers",
+      "symbol": "?release_all_allocated_index_buffers@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267a8f8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "set_d3d_device",
+      "symbol": "?set_d3d_device@c_d3d_resource_allocator@@SAXPAUD3DDevice@@@Z",
+      "rva": "0x8267a998",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_d3d_vertex_buffer",
+      "symbol": "?create_d3d_vertex_buffer@c_d3d_resource_allocator@@SAJIKKKPAPAUD3DVertexBuffer@@PAPAX@Z",
+      "rva": "0x8267a9b0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_d3d_index_buffer",
+      "symbol": "?create_d3d_index_buffer@c_d3d_resource_allocator@@SAJIKW4_D3DFORMAT@@KPAPAUD3DIndexBuffer@@PAPAX@Z",
+      "rva": "0x8267aab0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_vertex_shader",
+      "symbol": "?create_vertex_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DVertexShader@@@Z",
+      "rva": "0x8267abb0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_pixel_shader",
+      "symbol": "?create_pixel_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DPixelShader@@@Z",
+      "rva": "0x8267ac90",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_vertex_declaration",
+      "symbol": "?create_vertex_declaration@c_d3d_resource_allocator@@SAJPBU_D3DVERTEXELEMENT9@@PAPAUD3DVertexDeclaration@@@Z",
+      "rva": "0x8267ad70",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_texture",
+      "symbol": "?create_texture@c_d3d_resource_allocator@@SAJIIIKW4_D3DFORMAT@@KPAPAUD3DTexture@@PAKPAEK@Z",
+      "rva": "0x8267ae50",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "allocate_d3d_memory_tracked",
+      "symbol": "?allocate_d3d_memory_tracked@@YAPAXKPBD@Z",
+      "rva": "0x8267b0c0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_cube_texture",
+      "symbol": "?create_cube_texture@c_d3d_resource_allocator@@SAJIIKW4_D3DFORMAT@@KPAPAUD3DCubeTexture@@PAKPAEK@Z",
+      "rva": "0x8267b1b0",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_volume_texture",
+      "symbol": "?create_volume_texture@c_d3d_resource_allocator@@SAJIIIIKW4_D3DFORMAT@@KPAPAUD3DVolumeTexture@@PAKPAEK@Z",
+      "rva": "0x8267b3f0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_depth_stencil_surface",
+      "symbol": "?create_depth_stencil_surface@c_d3d_resource_allocator@@SAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBX@Z",
+      "rva": "0x8267b640",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_render_target",
+      "symbol": "?create_render_target@c_d3d_resource_allocator@@SAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBX@Z",
+      "rva": "0x8267b6e8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_array_texture",
+      "symbol": "?create_array_texture@c_d3d_resource_allocator@@SAJIIIIKW4_D3DFORMAT@@KPAPAUD3DArrayTexture@@PAKPAEK@Z",
+      "rva": "0x8267b790",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "create_off_screen_plain_surface",
+      "symbol": "?create_off_screen_plain_surface@c_d3d_resource_allocator@@SAJIIW4_D3DFORMAT@@PAPAUD3DSurface@@@Z",
+      "rva": "0x8267b9b0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "verify_d3d_resource_is_unlocked",
+      "symbol": "?verify_d3d_resource_is_unlocked@c_d3d_resource_allocator@@SAXPAUD3DResource@@@Z",
+      "rva": "0x8267b9c8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_d3d_vertex_buffer",
+      "symbol": "?release_d3d_vertex_buffer@c_d3d_resource_allocator@@SAJPAUD3DVertexBuffer@@@Z",
+      "rva": "0x8267ba40",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_d3d_index_buffer",
+      "symbol": "?release_d3d_index_buffer@c_d3d_resource_allocator@@SAJPAUD3DIndexBuffer@@@Z",
+      "rva": "0x8267bb28",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_vertex_shader",
+      "symbol": "?release_vertex_shader@c_d3d_resource_allocator@@SAJPAUD3DVertexShader@@@Z",
+      "rva": "0x8267bc10",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_pixel_shader",
+      "symbol": "?release_pixel_shader@c_d3d_resource_allocator@@SAJPAUD3DPixelShader@@@Z",
+      "rva": "0x8267bcf8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_texture",
+      "symbol": "?release_texture@c_d3d_resource_allocator@@SAJPAUD3DBaseTexture@@_N@Z",
+      "rva": "0x8267bde0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "free_d3d_memory_tracked",
+      "symbol": "?free_d3d_memory_tracked@@YAXPAX@Z",
+      "rva": "0x8267bf28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_vertex_declaration",
+      "symbol": "?release_vertex_declaration@c_d3d_resource_allocator@@SAJPAUD3DVertexDeclaration@@@Z",
+      "rva": "0x8267bf60",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_surface",
+      "symbol": "?release_surface@c_d3d_resource_allocator@@SAJPAUD3DSurface@@@Z",
+      "rva": "0x8267c048",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_allocated_surfaces",
+      "symbol": "?release_all_allocated_surfaces@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267c0a0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_allocated_textures",
+      "symbol": "?release_all_allocated_textures@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267c140",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_allocated_vertex_declarations",
+      "symbol": "?release_all_allocated_vertex_declarations@c_d3d_resource_tracker@@SAJXZ",
+      "rva": "0x8267c1e0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "get_allocated_resource_counts",
+      "symbol": "?get_allocated_resource_counts@c_d3d_resource_tracker@@SAXPAJ000000@Z",
+      "rva": "0x8267c280",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "d3d_resource_tracker_output_allocated_resource_counts",
+      "symbol": "?d3d_resource_tracker_output_allocated_resource_counts@@YAXXZ",
+      "rva": "0x8267c368",
+      "size_bytes": 1328,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "release_all_d3d_resources",
+      "symbol": "?release_all_d3d_resources@c_d3d_resource_allocator@@SAJXZ",
+      "rva": "0x8267c898",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "CreateVertexBuffer",
+      "symbol": "?CreateVertexBuffer@D3DDevice@@QAAJIKKKPAPAUD3DVertexBuffer@@PAPAX@Z",
+      "rva": "0x8267c930",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "CreateIndexBuffer",
+      "symbol": "?CreateIndexBuffer@D3DDevice@@QAAJIKW4_D3DFORMAT@@KPAPAUD3DIndexBuffer@@PAPAX@Z",
+      "rva": "0x8267c9b0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "CreateVertexDeclaration",
+      "symbol": "?CreateVertexDeclaration@D3DDevice@@QAAJPBU_D3DVERTEXELEMENT9@@PAPAUD3DVertexDeclaration@@@Z",
+      "rva": "0x8267ca30",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "CreateRenderTarget",
+      "symbol": "?CreateRenderTarget@D3DDevice@@QAAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBU_D3DSURFACE_PARAMETERS@@@Z",
+      "rva": "0x8267ca98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "CreateDepthStencilSurface",
+      "symbol": "?CreateDepthStencilSurface@D3DDevice@@QAAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBU_D3DSURFACE_PARAMETERS@@@Z",
+      "rva": "0x8267cb20",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "CreateVertexShader",
+      "symbol": "?CreateVertexShader@D3DDevice@@QAAJPBKPAPAUD3DVertexShader@@@Z",
+      "rva": "0x8267cba8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "CreatePixelShader",
+      "symbol": "?CreatePixelShader@D3DDevice@@QAAJPBKPAPAUD3DPixelShader@@@Z",
+      "rva": "0x8267cc10",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    },
+    {
+      "name": "??2",
+      "symbol": "??2@YAPAXIPBDJW4e_operator_dummy@@@Z",
+      "rva": "0x8267cc78",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_d3d_allocations.cpp"
+    }
+  ]
+}

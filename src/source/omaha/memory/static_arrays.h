@@ -16,10 +16,56 @@
 
 struct s_default_enum_string_resolver;
 
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver = s_default_enum_string_resolver>
+class c_enum_no_init
+{
+public:
+    static int const k_minimum_value;
+    static t_enum const k_maximum_value_plus_one;
+
+    operator t_enum(void) const
+    {
+        return static_cast<t_enum>(m_value);
+    }
+
+    void set_raw_value(t_storage raw_value)
+    {
+        m_value = raw_value;
+    }
+
+    bool in_range(void) const
+    {
+        return m_value >= k_min && m_value < k_max_plus_one;
+    }
+
+protected:
+    t_storage m_value;
+};
+
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
+int const c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver>::k_minimum_value = k_min;
+
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
+t_enum const c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver>::k_maximum_value_plus_one = static_cast<t_enum>(k_max_plus_one);
+
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver = s_default_enum_string_resolver>
+class c_enum :
+    public c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver>
+{
+public:
+    c_enum(void) {}
+    c_enum(t_enum value)
+    {
+        this->m_value = static_cast<t_storage>(value);
+    }
+};
+
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver = s_default_enum_string_resolver>
 class c_flags_no_init
 {
 public:
+    static t_enum const k_maximum_count;
+
     void clear(void);
     void set_all(void);
     static c_flags_no_init make_mask_from_range(t_enum first_bit, t_enum last_bit);
@@ -40,6 +86,9 @@ private:
 
     t_storage m_flags;
 };
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+t_enum const c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::k_maximum_count = static_cast<t_enum>(k_max);
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver = s_default_enum_string_resolver>
 class c_flags :

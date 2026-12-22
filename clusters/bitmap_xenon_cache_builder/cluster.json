@@ -1,0 +1,87 @@
+{
+  "cluster": "bitmap_xenon_cache_builder",
+  "description": "Batch G: bitmap_xenon_cache_builder.cpp (9 funcs, 8860B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/omaha/bitmaps/bitmap_tag_definition.h",
+    "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.h",
+    "src/source/omaha/bitmaps/bitmaps.h",
+    "src/source/omaha/bitmaps/s3tc/s3tc.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/omaha/math/color_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/rasterizer/rasterizer_textures.h"
+  ],
+  "functions": [
+    {
+      "name": "bitmap_xenon_get_mipmap_buffer",
+      "symbol": "?bitmap_xenon_get_mipmap_buffer@@YAPBXPAXHH@Z",
+      "rva": "0x83052270",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "GPU_CONVERT_CPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "symbol": "GPU_CONVERT_CPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "rva": "0x83052330",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "GPU_CONVERT_CPU_TO_GPU_ADDRESS",
+      "symbol": "GPU_CONVERT_CPU_TO_GPU_ADDRESS",
+      "rva": "0x83052360",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "GPU_CONVERT_GPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "symbol": "GPU_CONVERT_GPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "rva": "0x83052388",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "bitmap_2d_xenon_get_real_pixel",
+      "symbol": "?bitmap_2d_xenon_get_real_pixel@@YA?ATargb_color@@PBUbitmap_data@@PAXPBTreal_point2d@@JJ_N@Z",
+      "rva": "0x830523a0",
+      "size_bytes": 7236,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "XGIsPackedTexture",
+      "symbol": "XGIsPackedTexture",
+      "rva": "0x83053fe8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "XGIsBorderTexture",
+      "symbol": "XGIsBorderTexture",
+      "rva": "0x83054010",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "bitmap_xenon_copy_mipmap",
+      "symbol": "?bitmap_xenon_copy_mipmap@@YAXPBUbitmap_data@@0F@Z",
+      "rva": "0x83054038",
+      "size_bytes": 1196,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    },
+    {
+      "name": "_ctor",
+      "symbol": "??0fRGBA@@QAA@Targb_color@@@Z",
+      "rva": "0x830544e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_xenon_cache_builder.cpp"
+    }
+  ]
+}

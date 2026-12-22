@@ -18,7 +18,9 @@ struct s_data_array
     long size;
     long alignment_bits;
     long maximum_count;
-    unsigned char pad1[12];
+    bool m_unknown2C;
+    bool valid;
+    unsigned char pad1[10];
     long active_count;
     long actual_count;
 };
@@ -76,11 +78,13 @@ extern void datum_delete(s_data_array * data, long datum_index);
 extern void * datum_get(s_data_array * data, long datum_index);
 extern void * datum_get_absolute(s_data_array * data, long index);
 extern void * datum_try_and_get(s_data_array * data, long datum_index);
+extern void const * datum_try_and_get_const(s_data_array const * data, long datum_index);
 extern void data_iterator_begin(s_data_iterator * iterator, s_data_array const * data);
 extern void const * data_iterator_next(s_data_iterator * iterator);
 extern long data_previous_index(s_data_array const * data, long datum_index);
 extern long data_next_index(s_data_array const * data, long datum_index);
 extern long data_get_count(s_data_array const * data);
+extern bool data_is_empty(s_data_array const * data);
 extern long data_get_watermark(s_data_array const * data);
 
 /* ---------- globals */

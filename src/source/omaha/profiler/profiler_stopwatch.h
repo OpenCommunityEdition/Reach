@@ -40,6 +40,7 @@ class c_stop_watch_template
 public:
     c_stop_watch_template(void);
     __int64 hold(void);
+    __int64 reset(void);
     float total_elapsed_time_in_seconds(void) const;
 
 private:

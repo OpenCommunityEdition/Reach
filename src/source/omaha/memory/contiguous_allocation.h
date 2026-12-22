@@ -6,6 +6,7 @@
 
 #include "omaha\memory\data_debug.h"
 #include "omaha\memory\wrapped_arrays.h"
+#include "omaha\memory\wrapped_data_array.h"
 
 /* ---------- constants */
 
@@ -29,7 +30,7 @@ public:
 	template<typename t_element>
 	t_element * get_array_elements(long count)
 	{
-		t_element * result = count == 0 ? NULL : static_cast<t_element *>(get_array_elements_explicit(sizeof(t_element), 2, count));
+		t_element * result = count == 0 ? NULL : static_cast<t_element *>(get_array_elements_explicit(sizeof(t_element), (__alignof(t_element) >= 16 ? 4 : (__alignof(t_element) >= 8 ? 3 : 2)), count));
 		return result;
 	}
 
@@ -53,7 +54,7 @@ public:
 template<typename t_element>
 unsigned long get_total_unaligned_raw_size(long count)
 {
-	return (sizeof(t_element) * count) + 4 - 1;
+	return (sizeof(t_element) * count) + (1 << (__alignof(t_element) >= 16 ? 4 : (__alignof(t_element) >= 8 ? 3 : 2))) - 1;
 }
 
 template<typename t_element>
@@ -75,7 +76,7 @@ public:
 
 	virtual unsigned long get_alignment_bits(void) const
 	{
-		return 2;
+		return (__alignof(t_element) >= 16 ? 4 : (__alignof(t_element) >= 8 ? 3 : 2));
 	}
 
 	virtual void assign_storage(c_raw_storage_buffer_iterator & iterator) const
@@ -127,6 +128,12 @@ template<typename t_datum>
 s_allocation_description_holder make_allocation_description(c_smart_data_array<t_datum> & data_array, char const * file, long line, char const * name, long maximum_count)
 {
 	return make_allocation_description(data_array.get_restricted_data_array_address(), file, line, name, maximum_count, sizeof(t_datum), 2);
+}
+
+template<typename t_datum>
+s_allocation_description_holder make_allocation_description(c_wrapped_data_array<t_datum> & data_array, char const * file, long line, char const * name, long maximum_count)
+{
+	return make_allocation_description(data_array.get_data_array_reference(), file, line, name, maximum_count, sizeof(t_datum), 2);
 }
 
 extern bool allocate_list_contiguous(char const * file, long line, c_allocation_interface * allocator, c_wrapped_array<s_allocation_description_holder> descriptions, char const * name, void ** out_allocation, unsigned long * out_size);

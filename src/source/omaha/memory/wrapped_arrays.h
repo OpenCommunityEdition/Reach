@@ -324,11 +324,13 @@ public:
 	c_basic_buffer(t_type * buffer, unsigned long size);
 	c_basic_buffer(c_basic_buffer<t_type> buffer, unsigned long offset, unsigned long size);
 	template<typename t_other_type> c_basic_buffer(c_basic_buffer<t_other_type> const & other);
+	template<typename t_other_type> c_basic_buffer(c_basic_buffer<t_other_type> const & other, unsigned long offset, unsigned long size);
 	c_basic_buffer_checked_caster checked_cast(void);
 	c_basic_buffer_checked_caster_const checked_cast(void) const;
 	void set_buffer(t_type * buffer, unsigned long size);
 	void clear(void);
 	void advance_start(unsigned long bytes);
+	void grow_buffer_locked_end(unsigned long bytes, c_basic_buffer<t_type> locked_buffer);
 	t_type * begin(void) const;
 	t_type * end(void) const;
 	bool empty(void) const;

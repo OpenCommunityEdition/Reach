@@ -38,6 +38,11 @@ public:
         return m_value >= k_min && m_value < k_max_plus_one;
     }
 
+    bool operator==(t_enum rhs) const
+    {
+        return rhs == static_cast<t_enum>(m_value);
+    }
+
 protected:
     t_storage m_value;
 };

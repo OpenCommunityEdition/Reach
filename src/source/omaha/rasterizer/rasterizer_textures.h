@@ -9,6 +9,7 @@
 /* ---------- definitions */
 
 struct bitmap_data;
+struct D3DBaseTexture;
 
 class c_rasterizer_texture_ref
 {
@@ -19,6 +20,7 @@ public:
 
     static c_rasterizer_texture_ref allocate(bitmap_data const * bitmap);
     static void release(c_rasterizer_texture_ref & texture);
+    static void initialize_xenon_texture_header(bitmap_data const * bitmap, struct D3DBaseTexture * texture);
 
     void clear(void);
     bool valid(void) const;

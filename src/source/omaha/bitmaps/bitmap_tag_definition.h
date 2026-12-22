@@ -92,6 +92,7 @@ enum e_bitmap_more_flag
     _bitmap_xenon_byte_order_bit = 2,
     _bitmap_xenon_tiled_bit = 3,
     _bitmap_created_correctly_bit = 4,
+    _bitmap_xenon_mips_in_separate_allocation_bit = 5,
 };
 
 enum e_bitmap_curve
@@ -116,6 +117,7 @@ enum e_bitmap_cache_usage
 struct bitmap_data
 {
     bitmap_data(void);
+    bitmap_data(bitmap_data const & other);
 
     short width;
     short height;

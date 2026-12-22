@@ -74,9 +74,19 @@ struct s_indirect_cache_file_sub_location
 {
     unsigned long offset;
     unsigned long size;
-    unsigned long sort_key;
+    unsigned long used_storage_size;
     long checksum_index;
     bool has_checksum;
+    unsigned long m_padding[5];
+};
+
+struct s_indirect_cache_file_read_request
+{
+    s_indirect_cache_file_read_request(void);
+
+    c_basic_buffer<void> destination_buffer;
+    unsigned __int64 file_location;
+    s_indirect_cache_file_sub_location sub_location;
 };
 
 template<long k_bit_count, long k_flag_offset>
@@ -188,6 +198,8 @@ public:
 
 /* ---------- prototypes */
 
+extern s_tag_resource_location_handle_struct * datum_index_to_location_handle(long datum_index);
+extern long location_handle_to_datum_index(s_tag_resource_location_handle_struct * location_handle);
 extern long cache_file_tag_interop_get_type_index(s_tag_persistent_identifier const & type_identifier);
 extern void * get_address_from_fixup(c_tag_resource_fixup fixup, c_basic_buffer<void> control_data, c_basic_buffer<void> * cache_data, c_basic_buffer<void> * optional_data);
 extern void tag_resource_fixup_cache_data_references(s_tag_resource_fixup_setup * setup, c_basic_buffer<void> * out_cache_data);

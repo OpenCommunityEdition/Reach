@@ -260,6 +260,18 @@
       "matched_without_blocker": "Pre-screened during Batch F scouting via _scan_15_16_traps.py",
       "blocked_function": "c_wrapped_array<...>::c_wrapped_array(self const &) (2 sites) + mulli (6 sites)",
       "reason": "c_wrapped_array templated self-copy constructor + mulli constant codegen divergence under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0; parked before dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/bitmaps/bitmap_group.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened in Batch G preflight (22 funcs, 9,616B)",
+      "reason": "XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0 /Od SET_FLAG/bitfield codegen divergence; parked cleanly in Batch G preflight."
+    },
+    {
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Batch G preflight (118 funcs, 16,084B)",
+      "reason": "Frozen tools/ppc_coff_oracle.py limitation encountered in Batch G preflight; parked cleanly before dispatching."
     }
   ],
   "sprint_clusters": [

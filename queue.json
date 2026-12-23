@@ -314,6 +314,28 @@
       "category": "frozen_oracle_limitation",
       "matched_without_blocker": "Pre-screened during Batch H (152 funcs, 59888B)",
       "reason": "Frozen tools/ppc_coff_oracle.py limitation identified during Batch H scouting; parked cleanly."
+    },
+    {
+      "tu_file": "src/source/omaha/simulation/simulation_queue_global_events.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "69/70 BYTE_MATCH (28,556B) in sqge_probe.cpp",
+      "blocked_function": "?simulation_queue_player_update_apply@@YAXPBUsimulation_player_update@@@Z",
+      "rva": "0x8283F490",
+      "size_bytes": 868,
+      "oracle_verdict": "UNMATCHED (212/217 = 97.7%)",
+      "instruction_diff": "cl.exe 15.00.8153 /Od never inlines __forceinline, so retail 0x10300 temp slot after child scopes #1/#2 diverges from 16.0.11886.0",
+      "reason": "Parked in Batch I after 69/70 BYTE_MATCH; retained sqge_probe.cpp for XDK/21256."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/sector_optimization.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "17/27 BYTE_MATCH (9,556B) in so_probe.cpp",
+      "blocked_function": "?turn_edges@@YA_NXZ",
+      "rva": "0x8399AC90",
+      "size_bytes": 1252,
+      "oracle_verdict": "UNMATCHED (1300B vs 1252B)",
+      "instruction_diff": "cl.exe 15.00.8153 emits lwzx+stw after stwx for BIT_VECTOR_SET_FLAG ternary (? (a|=b) : (a&=~b)), whereas retail 16.0.11886.0 caches (a|b) in r1+0x8C before stwx (+48B)",
+      "reason": "Parked in Batch I after verifying 17/27 BYTE_MATCH in so_probe.cpp; retained so_probe.cpp for XDK/21256."
     }
   ],
   "sprint_clusters": [

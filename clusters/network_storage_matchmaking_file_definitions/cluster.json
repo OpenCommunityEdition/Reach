@@ -1,0 +1,518 @@
+{
+  "cluster": "network_storage_matchmaking_file_definitions",
+  "description": "Batch H: network_storage_matchmaking_file_definitions.cpp (68 funcs, 25712B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/config/version.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/game/game_options.h",
+    "src/source/omaha/math/random_math.h",
+    "src/source/omaha/memory/bitstream.h",
+    "src/source/omaha/memory/data_compress.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/networking/delivery/network_channel_manager.h",
+    "src/source/omaha/networking/logic/network_lsp_leaderboard.h",
+    "src/source/omaha/networking/logic/network_session_interface.h",
+    "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.h",
+    "src/source/omaha/networking/messages/network_message_gateway.h",
+    "src/source/omaha/networking/session/network_session.h",
+    "src/source/omaha/networking/session/network_session_membership.h",
+    "src/source/omaha/networking/session/network_session_parameter_types.h",
+    "src/source/omaha/networking/session/network_session_parameters.h",
+    "src/source/omaha/networking/session/network_session_parameters_base.h",
+    "src/source/omaha/networking/session/network_session_state.h",
+    "src/source/omaha/networking/tools/network_blf.h",
+    "src/source/omaha/networking/transport/transport_address.h",
+    "src/source/omaha/networking/transport/transport_security.h",
+    "src/source/omaha/scenario/scenario_map_variant.h",
+    "src/source/omaha/scenario/scenario_map_variant_blf.h",
+    "src/source/omaha/tag_files/files.h"
+  ],
+  "functions": [
+    {
+      "name": "multiplayer_game_hopper_pack_hopper_file",
+      "symbol": "?multiplayer_game_hopper_pack_hopper_file@@YAJPAXJPBUs_hopper_configuration_table@@@Z",
+      "rva": "0x82ae0c18",
+      "size_bytes": 1180,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_unpack_hopper_file",
+      "symbol": "?multiplayer_game_hopper_unpack_hopper_file@@YA_NPBXJPAUs_hopper_configuration_table@@@Z",
+      "rva": "0x82ae10b8",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_pack_hopper_description",
+      "symbol": "?multiplayer_game_hopper_pack_hopper_description@@YAJPAXJPBUs_game_hopper_description_table@@@Z",
+      "rva": "0x82ae13d8",
+      "size_bytes": 1008,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_unpack_hopper_description",
+      "symbol": "?multiplayer_game_hopper_unpack_hopper_description@@YA_NPBXJPAUs_game_hopper_description_table@@@Z",
+      "rva": "0x82ae17c8",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_pack_game_set",
+      "symbol": "?multiplayer_game_hopper_pack_game_set@@YAJPAXJPBUs_game_set@@@Z",
+      "rva": "0x82ae1ae0",
+      "size_bytes": 1224,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_unpack_game_set",
+      "symbol": "?multiplayer_game_hopper_unpack_game_set@@YA_NPBXJPAUs_game_set@@@Z",
+      "rva": "0x82ae1fa8",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_pack_game_variant",
+      "symbol": "?multiplayer_game_hopper_pack_game_variant@@YAJPAXJPBVc_game_variant@@@Z",
+      "rva": "0x82ae22c8",
+      "size_bytes": 1028,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_unpack_game_variant",
+      "symbol": "?multiplayer_game_hopper_unpack_game_variant@@YA_NPBXJPAVc_game_variant@@@Z",
+      "rva": "0x82ae26d0",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_encode",
+      "symbol": "?multiplayer_game_hopper_encode@@YAXPAVc_bitstream@@PBUs_hopper_configuration_table@@@Z",
+      "rva": "0x82ae29f0",
+      "size_bytes": 1144,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_byte_swap_BE",
+      "symbol": "?multiplayer_game_hopper_byte_swap_BE@@YAXPAUs_hopper_configuration_table@@_N@Z",
+      "rva": "0x82ae2e68",
+      "size_bytes": 1744,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_decode",
+      "symbol": "?multiplayer_game_hopper_decode@@YA_NPAVc_bitstream@@PAUs_hopper_configuration_table@@@Z",
+      "rva": "0x82ae3538",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_description_encode",
+      "symbol": "?multiplayer_game_hopper_description_encode@@YAXPAVc_bitstream@@PBUs_game_hopper_description_table@@@Z",
+      "rva": "0x82ae3718",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_description_decode",
+      "symbol": "?multiplayer_game_hopper_description_decode@@YA_NPAVc_bitstream@@PAUs_game_hopper_description_table@@@Z",
+      "rva": "0x82ae3880",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_set_replicated_data_encode",
+      "symbol": "?multiplayer_game_set_replicated_data_encode@@YAXPAVc_bitstream@@PBUs_game_set_replicated_data@@@Z",
+      "rva": "0x82ae39f0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_set_encode",
+      "symbol": "?multiplayer_game_set_encode@@YAXPAVc_bitstream@@PBUs_game_set@@@Z",
+      "rva": "0x82ae3af8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_set_byte_swap_BE",
+      "symbol": "?multiplayer_game_set_byte_swap_BE@@YAXPAUs_game_set@@@Z",
+      "rva": "0x82ae3d18",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_set_replicated_data_decode",
+      "symbol": "?multiplayer_game_set_replicated_data_decode@@YA_NPAVc_bitstream@@PAUs_game_set_replicated_data@@@Z",
+      "rva": "0x82ae3e60",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_set_decode",
+      "symbol": "?multiplayer_game_set_decode@@YA_NPAVc_bitstream@@PAUs_game_set@@@Z",
+      "rva": "0x82ae3f78",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "network_verify_packed_game_variant_file",
+      "symbol": "?network_verify_packed_game_variant_file@@YAXPBD@Z",
+      "rva": "0x82ae4170",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "network_packed_game_variant_file_juju",
+      "symbol": "?network_packed_game_variant_file_juju@@YAXPBD_N@Z",
+      "rva": "0x82ae41a0",
+      "size_bytes": 1928,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "network_load_and_use_packed_game_variant_file",
+      "symbol": "?network_load_and_use_packed_game_variant_file@@YAXPBD@Z",
+      "rva": "0x82ae4928",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "network_verify_packed_map_variant_file",
+      "symbol": "?network_verify_packed_map_variant_file@@YAXPBD@Z",
+      "rva": "0x82ae4958",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "network_packed_map_variant_file_juju",
+      "symbol": "?network_packed_map_variant_file_juju@@YAXPBD_N@Z",
+      "rva": "0x82ae4988",
+      "size_bytes": 2212,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "network_load_and_use_packed_map_variant_file",
+      "symbol": "?network_load_and_use_packed_map_variant_file@@YAXPBD@Z",
+      "rva": "0x82ae5230",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_voting_configuration_encode",
+      "symbol": "?multiplayer_game_hopper_voting_configuration_encode@@YAXPAVc_bitstream@@PBUs_hopper_voting_configuration@@@Z",
+      "rva": "0x82ae5260",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_voting_configuration_decode",
+      "symbol": "?multiplayer_game_hopper_voting_configuration_decode@@YA_NPAVc_bitstream@@PAUs_hopper_voting_configuration@@@Z",
+      "rva": "0x82ae5338",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_game_type_uses_game_variants",
+      "symbol": "?multiplayer_game_hopper_game_type_uses_game_variants@@YA_NV?$c_enum@W4e_hopper_game_type@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae5658",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_game_hopper_game_type_uses_map_variants",
+      "symbol": "?multiplayer_game_hopper_game_type_uses_map_variants@@YA_NV?$c_enum@W4e_hopper_game_type@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae56e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "is_active_for_current_arena_season@c_hopper_configuration",
+      "symbol": "?is_active_for_current_arena_season@c_hopper_configuration@@QBA_NXZ",
+      "rva": "0x82ae5710",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "roll_jackpot@c_hopper_configuration",
+      "symbol": "?roll_jackpot@c_hopper_configuration@@QBAJXZ",
+      "rva": "0x82ae5840",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_hopper_jackpot_configuration",
+      "symbol": "?get_count@?$s_static_array@Us_hopper_jackpot_configuration@@$02@@SAJXZ",
+      "rva": "0x82ae59a0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@W4e_hopper_voting_configuration_flags",
+      "symbol": "?valid@?$c_flags_no_init@W4e_hopper_voting_configuration_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82ae59a8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$?AJ@?$s_static_array@Us_hopper_query_configuration",
+      "symbol": "??$?AJ@?$s_static_array@Us_hopper_query_configuration@@$03@@QAAAAUs_hopper_query_configuration@@J@Z",
+      "rva": "0x82ae5a10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$?AJ@?$s_static_array@Us_hopper_query_latency_desirability_configuration",
+      "symbol": "??$?AJ@?$s_static_array@Us_hopper_query_latency_desirability_configuration@@$01@@QAAAAUs_hopper_query_latency_desirability_configuration@@J@Z",
+      "rva": "0x82ae5a98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$?AJ@?$s_static_array@M$0BB",
+      "symbol": "??$?AJ@?$s_static_array@M$0BB@@@QAAAAMJ@Z",
+      "rva": "0x82ae5b20",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$?AJ@?$s_static_array@Us_per_team_data@s_hopper_universal_configuration",
+      "symbol": "??$?AJ@?$s_static_array@Us_per_team_data@s_hopper_universal_configuration@@$07@@QAAAAUs_per_team_data@s_hopper_universal_configuration@@J@Z",
+      "rva": "0x82ae5ba8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$?AJ@?$s_static_array@Us_hopper_jackpot_configuration",
+      "symbol": "??$?AJ@?$s_static_array@Us_hopper_jackpot_configuration@@$02@@QAAAAUs_hopper_jackpot_configuration@@J@Z",
+      "rva": "0x82ae5c30",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$write_non_zero_count@$0EA@J@c_bitstream",
+      "symbol": "??$write_non_zero_count@$0EA@J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x82ae5cb8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$read_non_zero_count@$0EA",
+      "symbol": "??$read_non_zero_count@$0EA@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x82ae5da0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$write_flags@V?$c_flags@W4e_game_set_replicated_data_flags",
+      "symbol": "??$write_flags@V?$c_flags@W4e_game_set_replicated_data_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_game_set_replicated_data_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae5e88",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$write_valid_index@$0BAA@F@c_bitstream",
+      "symbol": "??$write_valid_index@$0BAA@F@c_bitstream@@QAAXPBDF@Z",
+      "rva": "0x82ae5ed0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$read_flags@V?$c_flags@W4e_game_set_replicated_data_flags",
+      "symbol": "??$read_flags@V?$c_flags@W4e_game_set_replicated_data_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_game_set_replicated_data_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae5fd0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$read_valid_index@$0BAA",
+      "symbol": "??$read_valid_index@$0BAA@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x82ae6018",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$write_non_zero_count@$07J@c_bitstream",
+      "symbol": "??$write_non_zero_count@$07J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x82ae6110",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$write_non_zero_count@$0BO@J@c_bitstream",
+      "symbol": "??$write_non_zero_count@$0BO@J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x82ae61f8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$write_flags@V?$c_flags@W4e_hopper_voting_configuration_flags",
+      "symbol": "??$write_flags@V?$c_flags@W4e_hopper_voting_configuration_flags@@E$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_hopper_voting_configuration_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae62e0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$read_non_zero_count@$07@c_bitstream",
+      "symbol": "??$read_non_zero_count@$07@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x82ae6328",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$read_non_zero_count@$0BO",
+      "symbol": "??$read_non_zero_count@$0BO@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x82ae6410",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$read_flags@V?$c_flags@W4e_hopper_voting_configuration_flags",
+      "symbol": "??$read_flags@V?$c_flags@W4e_hopper_voting_configuration_flags@@E$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_hopper_voting_configuration_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae64f8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$?AJ@?$s_static_array@Us_hopper_jackpot_configuration",
+      "symbol": "??$?AJ@?$s_static_array@Us_hopper_jackpot_configuration@@$02@@QBAABUs_hopper_jackpot_configuration@@J@Z",
+      "rva": "0x82ae6540",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_game_set_replicated_data_flags",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_game_set_replicated_data_flags@@E$00Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x82ae65c8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "set_unsafe@?$c_flags_no_init@W4e_game_set_replicated_data_flags",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_game_set_replicated_data_flags@@E$00Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x82ae65d8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_hopper_voting_configuration_flags",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_hopper_voting_configuration_flags@@E$02Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x82ae6660",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "set_unsafe@?$c_flags_no_init@W4e_hopper_voting_configuration_flags",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_hopper_voting_configuration_flags@@E$02Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x82ae6670",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$valid@J@?$s_static_array@Us_hopper_query_configuration",
+      "symbol": "??$valid@J@?$s_static_array@Us_hopper_query_configuration@@$03@@SA_NJ@Z",
+      "rva": "0x82ae66f8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$valid@J@?$s_static_array@M$0BB",
+      "symbol": "??$valid@J@?$s_static_array@M$0BB@@@SA_NJ@Z",
+      "rva": "0x82ae6738",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$valid@J@?$s_static_array@Us_per_team_data@s_hopper_universal_configuration",
+      "symbol": "??$valid@J@?$s_static_array@Us_per_team_data@s_hopper_universal_configuration@@$07@@SA_NJ@Z",
+      "rva": "0x82ae6778",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?$valid@J@?$s_static_array@Us_hopper_jackpot_configuration",
+      "symbol": "??$valid@J@?$s_static_array@Us_hopper_jackpot_configuration@@$02@@SA_NJ@Z",
+      "rva": "0x82ae67b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@W4e_game_set_replicated_data_flags",
+      "symbol": "?valid@?$c_flags_no_init@W4e_game_set_replicated_data_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82ae67f8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f18de8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f18e88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f18eb8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f19098",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f190b0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f19430",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f19560",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f19578",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f195e8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.cpp"
+    }
+  ]
+}

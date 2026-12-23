@@ -2,10 +2,6 @@
 #ifndef __FILES_H__
 #define __FILES_H__
 
-/* ---------- headers */
-
-/* ---------- constants */
-
 /* ---------- definitions */
 
 struct s_find_file_data;
@@ -29,7 +25,9 @@ extern bool file_create(s_file_reference * reference);
 extern bool file_open(s_file_reference * reference, unsigned long open_flags, unsigned long * error_code);
 extern bool file_close(s_file_reference * reference);
 extern bool file_exists(s_file_reference const * reference);
+extern bool file_read(s_file_reference * reference, unsigned long size, bool print_error, void * buffer);
 extern bool file_write(s_file_reference * reference, unsigned long size, void const * buffer);
+extern bool file_get_size(s_file_reference const * reference, unsigned long * out_file_size);
 extern void file_printf(s_file_reference * reference, char const * format, ...);
 extern bool file_delete(s_file_reference * reference);
 extern bool file_create_parent_directories_if_not_present(s_file_reference const * reference);
@@ -44,9 +42,5 @@ char * file_reference_get_path(s_file_reference const * reference, char (&path)[
 {
     return file_reference_get_path(reference, path, k_maximum_length);
 }
-
-/* ---------- globals */
-
-/* ---------- public code */
 
 #endif // __FILES_H__

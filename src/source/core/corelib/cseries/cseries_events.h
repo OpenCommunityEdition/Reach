@@ -21,6 +21,21 @@ enum e_event_level
     k_event_level_default = _event_message,
 };
 
+#define generate_event(level, ...) \
+    do { \
+        static volatile long x_event_category_index = -1; \
+        s_event_properties properties = { (level), 0, x_event_category_index }; \
+        c_event_wrapper event_wrapper(&properties); \
+        if (event_query(&properties)) \
+        { \
+            long event_id = event_wrapper.process(__VA_ARGS__); \
+            if (properties.category_index == -1) \
+            { \
+                event_store_category(event_id, &x_event_category_index); \
+            } \
+        } \
+    } while (0)
+
 /* ---------- definitions */
 
 struct s_event_properties
@@ -50,9 +65,5 @@ void event_store_category(long arg1, long volatile * arg2);
 void event_context_push(char const * arg1, unsigned long arg2, char const * arg3);
 void event_context_pop(void);
 extern void events_enabled_main_loop_pregame(void);
-
-/* ---------- globals */
-
-/* ---------- public code */
 
 #endif // __CSERIES_EVENTS_H__

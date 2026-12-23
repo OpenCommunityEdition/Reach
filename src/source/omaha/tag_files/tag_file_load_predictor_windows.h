@@ -56,31 +56,6 @@ protected:
     static t_storage const k_full_flags_mask = (static_cast<t_storage>(1) << k_max) - 1;
 };
 
-template<typename t_enum, long k_bit_count>
-class c_big_flags_typed_no_init
-{
-public:
-    void set(t_enum bit_index, bool value);
-    bool test(t_enum bit_index) const;
-
-protected:
-    unsigned long m_storage[(k_bit_count + 31) >> 5];
-};
-
-template<typename t_enum, long k_bit_count>
-class c_big_flags_typed :
-    public c_big_flags_typed_no_init<t_enum, k_bit_count>
-{
-};
-
-template<long k_bit_count>
-class c_big_flags :
-    public c_big_flags_typed<long, k_bit_count>
-{
-public:
-    c_big_flags(void);
-};
-
 template<typename t_struct, typename t_member, typename t_predicate>
 class member_compare_val_t
 {

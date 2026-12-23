@@ -1,0 +1,175 @@
+{
+  "cluster": "determinism_debug_consumer_objects",
+  "description": "Batch H: determinism_debug_consumer_objects.cpp (18 funcs, 38612B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/synchronized_value_windows.h",
+    "src/source/core/corelib/config/version.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/datatypes/flags.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/foundation/baselib/memory/platform/platform_memory.h",
+    "src/source/foundation/threadlib/async/async.h",
+    "src/source/omaha/animations/animation_manager.h",
+    "src/source/omaha/cseries/async_buffer.h",
+    "src/source/omaha/cseries/async_io_windows.h",
+    "src/source/omaha/cseries/async_spasm.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_windows_debug.h",
+    "src/source/omaha/game/game_time.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/memory/ring_buffer.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/models/models.h",
+    "src/source/omaha/objects/object_types.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/physics/havok_component.h",
+    "src/source/omaha/physics/havok_contact_points.h",
+    "src/source/omaha/profiler/profiler.h",
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.h",
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_log.h",
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_manager.h",
+    "src/source/omaha/shell/shell_xenon.h",
+    "src/source/omaha/tag_files/files.h",
+    "src/source/omaha/tag_files/files_windows.h",
+    "src/source/omaha/units/bipeds.h",
+    "src/source/omaha/units/units.h",
+    "src/source/omaha/units/vehicles.h"
+  ],
+  "functions": [
+    {
+      "name": "determinism_debug_consumer_object_get_data@c_game_state_consumer_objects",
+      "symbol": "?determinism_debug_consumer_object_get_data@c_game_state_consumer_objects@@CAJJPAXJ@Z",
+      "rva": "0x8366d518",
+      "size_bytes": 20488,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "prefetch_for_write",
+      "symbol": "?prefetch_for_write@@YAXPBXJ@Z",
+      "rva": "0x83672520",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "determinism_debug_consumer_object_get_checksum@c_game_state_consumer_objects",
+      "symbol": "?determinism_debug_consumer_object_get_checksum@c_game_state_consumer_objects@@AAAKKJ@Z",
+      "rva": "0x83672678",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "get_item_size@c_game_state_consumer_objects",
+      "symbol": "?get_item_size@c_game_state_consumer_objects@@UAAJPBUs_game_state_consumer_iterator@@@Z",
+      "rva": "0x836726e0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "describe_item@c_game_state_consumer_objects",
+      "symbol": "?describe_item@c_game_state_consumer_objects@@UAAXPBUs_game_state_consumer_iterator@@PAV?$c_static_string@$0IA@@@@Z",
+      "rva": "0x83672798",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "get_deterministic_item_checksum@c_game_state_consumer_objects",
+      "symbol": "?get_deterministic_item_checksum@c_game_state_consumer_objects@@UAAKKJPBX@Z",
+      "rva": "0x83672898",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "get_deterministic_item_data@c_game_state_consumer_objects",
+      "symbol": "?get_deterministic_item_data@c_game_state_consumer_objects@@UAAXJPBXPAXJPAJ@Z",
+      "rva": "0x836728e0",
+      "size_bytes": 524,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "compare_deterministic_item_data@c_game_state_consumer_objects",
+      "symbol": "?compare_deterministic_item_data@c_game_state_consumer_objects@@UAA_NJJPBXJJ0@Z",
+      "rva": "0x83672af0",
+      "size_bytes": 12804,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?$prefetch@Vc_havok_component",
+      "symbol": "??$prefetch@Vc_havok_component@@@@YAXPBVc_havok_component@@@Z",
+      "rva": "0x83675cf8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?$fast_checksum@Ureal_orientation",
+      "symbol": "??$fast_checksum@Ureal_orientation@@@@YAKKPBUreal_orientation@@@Z",
+      "rva": "0x83675d28",
+      "size_bytes": 1592,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?$fast_checksum@Ureal_matrix4x3",
+      "symbol": "??$fast_checksum@Ureal_matrix4x3@@@@YAKKPBUreal_matrix4x3@@@Z",
+      "rva": "0x83676360",
+      "size_bytes": 1592,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?$prefetch@Us_unit_animation",
+      "symbol": "??$prefetch@Us_unit_animation@@@@YAXPBUs_unit_animation@@@Z",
+      "rva": "0x83676998",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?$prefetch@Us_unit_speech",
+      "symbol": "??$prefetch@Us_unit_speech@@@@YAXPBUs_unit_speech@@@Z",
+      "rva": "0x836769c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?$prefetch@Ureal_orientation",
+      "symbol": "??$prefetch@Ureal_orientation@@@@YAXPBUreal_orientation@@@Z",
+      "rva": "0x836769f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84ff4620",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84ff4650",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84ff4680",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    },
+    {
+      "name": "?__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84ff47e8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_objects.cpp"
+    }
+  ]
+}

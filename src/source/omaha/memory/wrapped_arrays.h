@@ -500,6 +500,12 @@ public:
 		return result;
 	}
 
+	t_type const *get_const(void) const
+	{
+		t_type const *result = reinterpret_cast<t_type const *>((reinterpret_cast<unsigned long>(m_storage) + (k_alignment - 1)) & ~(k_alignment - 1));
+		return result;
+	}
+
 protected:
 	unsigned char m_storage[k_size];
 };

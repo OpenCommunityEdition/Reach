@@ -14,11 +14,19 @@ enum e_transport_type
     k_transport_type_count,
 };
 
+enum e_with_voice
+{
+    _with_voice_none = 0,
+    _with_voice = 1,
+};
+
 /* ---------- definitions */
 
 typedef void (*transport_transition_function)(void *);
 
 /* ---------- prototypes */
+
+extern long transport_get_packet_overhead(long transport_type, e_with_voice with_voice);
 
 extern void transport_register_transition_functions(
     transport_transition_function startup_function,

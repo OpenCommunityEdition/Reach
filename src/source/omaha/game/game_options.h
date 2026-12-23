@@ -6,6 +6,9 @@
 
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\game\game_engine_variant.h"
+#include "omaha\game\player_configuration.h"
+#include "omaha\game\players.h"
+#include "omaha\input\controllers.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\memory\wrapped_arrays.h"
 #include "omaha\networking\logic\storage\game\network_storage_matchmaking_file_definitions.h"
@@ -64,12 +67,6 @@ enum e_campaign_metagame_scoring
 enum e_game_skulls
 {
     k_game_skulls_count = 17
-};
-
-enum e_multiplayer_team
-{
-    _multiplayer_team_first = 0,
-    k_multiplayer_team_count = 8
 };
 
 enum e_game_engine_team_options_model_override_type
@@ -148,7 +145,16 @@ struct game_player_options
     game_player_options(void);
 
     bool valid;
-    unsigned char m_data[264 - 1];
+    bool player_left_game;
+    unsigned char m_pad_02[2];
+    long player_left_game_time;
+    c_enum<e_input_user_index, char, _input_user_0, k_number_of_input_users> input_user_index;
+    unsigned char m_pad_09[3];
+    e_controller_index controller_index;
+    s_machine_identifier machine_identifier;
+    s_player_identifier identifier;
+    unsigned char m_pad_1E[2];
+    s_player_configuration configuration;
 };
 
 struct s_game_options
@@ -187,7 +193,18 @@ struct s_game_options
     unsigned char m_pad_FA51[3];
     s_game_matchmaking_options matchmaking_options;
     c_opaque_data<c_map_variant, 55728, 4> map_variant;
-    game_machine_options machine_options;
+    union
+    {
+        game_machine_options machine_options;
+        struct
+        {
+            unsigned long machine_valid_mask;
+            s_machine_identifier machine_identifiers[16];
+            bool local_machine_exists;
+            s_machine_identifier local_machine_identifier;
+            unsigned char pad_6B;
+        } machines;
+    };
     unsigned char m_pad_1D514[4];
     s_static_array<game_player_options, k_maximum_players> players;
 };
@@ -198,6 +215,7 @@ extern c_flags_no_init<e_multiplayer_team, unsigned long, 16> const & matchmakin
 extern e_multiplayer_team operator++(e_multiplayer_team & value, int);
 extern void game_options_new(s_game_options * options);
 extern bool game_options_verify(s_game_options const * options, char * error_string, long error_string_length);
+extern s_game_options const * game_options_get(void);
 extern void game_options_validate(s_game_options * options);
 extern bool game_options_valid(void);
 extern s_game_options const * game_options_get(void);

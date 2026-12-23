@@ -183,6 +183,16 @@ public:
     unsigned char m_pad_04[0x29440];
 };
 
+enum e_parameter_change_request_source
+{
+    _parameter_change_request_source_peer = 0,
+    _parameter_change_request_source_leader = 1,
+    k_parameter_change_request_source_count
+};
+
+struct s_network_message_parameters_update;
+struct s_network_message_parameters_request;
+
 class c_network_session_parameters
 {
 public:
@@ -191,6 +201,9 @@ public:
     void update(void);
     t_network_session_parameter_mask get_valid_parameter_mask(void) const;
     bool parameter_valid(e_network_session_parameter_type type) const;
+    bool handle_update(s_network_message_parameters_update const * message);
+    bool handle_change_request(e_parameter_change_request_source source, s_network_message_parameters_request const * message, long peer_index);
+    void reset_peer_state(long peer_index);
 
     unsigned char m_pad_00000[0x00080];
     c_network_session_parameter_life_cycle m_life_cycle; // 0x00080

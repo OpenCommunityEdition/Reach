@@ -63,6 +63,8 @@ public:
         return rhs == static_cast<t_enum>(m_value);
     }
 
+    c_enum_no_init & operator=(t_enum rhs);
+
 protected:
     t_storage m_value;
 };
@@ -98,6 +100,7 @@ public:
     bool is_clear(void) const;
     static bool valid_bit(t_enum bit);
     bool valid(void) const;
+    c_flags_no_init & operator|=(c_flags_no_init const & rhs);
     c_flags_no_init operator|(c_flags_no_init const & rhs) const;
     c_flags_no_init operator~(void) const;
     bool operator==(c_flags_no_init const & rsa) const;
@@ -276,6 +279,15 @@ bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator!=(c_
 }
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> & c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator|=(c_flags_no_init const & rhs)
+{
+    m_flags |= rhs.m_flags;
+#line 1985
+    assert_tag_debug_untracked_jul_11_2011(1985, valid());
+    return *this;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 c_flags<t_enum, t_storage, k_max, t_string_resolver>::c_flags(void)
 {
     this->clear();
@@ -289,11 +301,20 @@ class c_big_flags_typed_no_init
 public:
     enum { k_maximum_count = k_bit_count, k_flag_chunk_count = (k_bit_count + 31) / 32 };
 
+    void clear(void);
     void set(t_enum bit_index, bool value);
     bool test(t_enum bit_index) const;
     bool is_clear(void) const;
     void invert(void);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
+    unsigned long const * get_bits_direct(void) const
+    {
+        return m_storage;
+    }
+    unsigned long * get_writeable_bits_direct(void)
+    {
+        return m_storage;
+    }
 
 protected:
     unsigned long m_storage[(k_bit_count + 31) >> 5];

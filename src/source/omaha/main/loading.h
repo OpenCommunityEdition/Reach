@@ -17,6 +17,7 @@ enum e_basic_loading_phase
 
 extern void loading_basic_progress_phase_begin(enum e_basic_loading_phase phase, unsigned long total_size);
 extern void loading_basic_progress_phase_end(void);
+extern bool main_blocking_load_in_progress(float * out_progress);
 
 /* ---------- globals */
 

@@ -29,16 +29,21 @@ struct s_blf_header
 #pragma pack(push, 1)
 struct s_blf_chunk_start_of_file
 {
+    s_blf_chunk_start_of_file(void);
+
     s_blf_header header; // 0x0
     short byte_order_mark; // 0xC
     char file_type[32]; // 0xE
     short padding2E; // 0x2E
 
+    void initialize(void);
     void initialize_BE(void);
 }; // 0x30
 
 struct s_blf_chunk_author
 {
+    s_blf_chunk_author(void);
+
     s_blf_header header; // 0x0
     char build_name[16]; // 0xC
     unsigned __int64 build_identifier; // 0x1C
@@ -57,5 +62,13 @@ struct s_blf_chunk_end_of_file
     void initialize(void);
 }; // 0x11
 #pragma pack(pop)
+
+struct s_blf_chunk_end_of_file_with_crc
+    : public s_blf_chunk_end_of_file
+{
+    s_blf_chunk_end_of_file_with_crc(void);
+
+    unsigned long crc; // 0x14
+}; // 0x18
 
 #endif // __NETWORK_BLF_H__

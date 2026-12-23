@@ -16,7 +16,7 @@
 #define __FLT_MIN__ 1.175494351e-38f // 0x00800000
 #endif
 
-const float k_degrees_to_radians = 0.0174533f;
+const float k_degrees_to_radians = 0.017453292f;
 const float k_radians_to_degrees = 57.2957802f;
 const float k_real_precision = __FLT_EPSILON__;
 const float k_pi = 3.1415927f;
@@ -527,6 +527,9 @@ extern vector3d * matrix4x3_transform_vector(real_matrix4x3 const * m, vector3d 
 extern plane3d * matrix4x3_transform_plane(real_matrix4x3 const * m, plane3d const * plane, plane3d * result);
 extern vector2d * set_real_vector2d(vector2d * v, real i, real j);
 extern short projection_from_vector3d(vector3d const * v);
+extern bool projection_sign_from_vector3d(vector3d const * v, short projection);
+extern real_point2d * project_point3d(real_point3d const * p3d, short projection, bool sign, real_point2d * p2d);
+extern bool vector_intersect_plane3d(real_point3d const * origin, vector3d const * direction, plane3d const * plane, float min_t, float max_t, float * t_out);
 extern bool valid_real_point2d(real_point2d const * p);
 
 #endif // __REAL_MATH_H__

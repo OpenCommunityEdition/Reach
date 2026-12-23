@@ -74,6 +74,8 @@ unsigned long count_bits(t_type value)
 
 /* ---------- globals */
 
+extern char const g_zero_buffer[];
+
 /* ---------- public code */
 
 #endif // __CSERIES_H__

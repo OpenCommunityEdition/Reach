@@ -36,6 +36,11 @@ struct s_transport_secure_identifier
     unsigned char data[8];
 };
 
+struct s_transport_unique_identifier
+{
+    unsigned char data[6];
+};
+
 struct s_transport_session_description
 {
     s_transport_secure_identifier id;
@@ -57,6 +62,13 @@ extern bool transport_secure_address_decode(
 extern e_transport_secure_connection transport_secure_connection_status(transport_address const * address);
 extern bool transport_secure_connection_initiate(transport_address const * address);
 extern unsigned __int64 transport_local_machine_nonce_get(void);
+extern void transport_secure_address_extract_identifier(s_transport_secure_address const * secure_address, s_transport_unique_identifier * unique_identifier);
+extern bool transport_secure_address_retrieve(transport_address const * address, e_transport_platform platform, s_transport_secure_address * out_secure_address);
+extern char const * transport_secure_nonce_get_string(unsigned __int64 nonce);
+extern bool managed_session_compare_id(long managed_session_index, s_transport_secure_identifier const * id);
+extern bool managed_session_get_id(long managed_session_index, s_transport_secure_identifier * out_id);
+extern bool managed_session_get_security_information(long managed_session_index, bool a2, s_transport_session_description * out_description, e_transport_platform * out_platform);
+extern void managed_session_connect_client_to_new_host(long managed_session_index, s_transport_session_description const * security_description, e_transport_platform platform);
 
 /* ---------- globals */
 

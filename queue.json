@@ -272,6 +272,48 @@
       "category": "frozen_oracle_limitation",
       "matched_without_blocker": "Pre-screened in Batch G preflight (118 funcs, 16,084B)",
       "reason": "Frozen tools/ppc_coff_oracle.py limitation encountered in Batch G preflight; parked cleanly before dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/simulation/simulation_queue.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "29,316 / 29,844 B (101/102) (102 funcs, 29844B)",
+      "reason": "101/102 BYTE_MATCH (29,316 / 29,844 B); remaining function ?is_completely_sorted@c_simulation_queue_array@@ABA_NXZ (528B, 93.2%) allocates r4..r9 under XDK 9328 15.00.8153 vs r10..r5 under retail 16.0.11886.0 (verified 13 AST variants)."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/session/network_session_state.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened during Batch H (53 funcs, 26028B)",
+      "reason": "XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0 /Od codegen divergence identified during Batch H scouting; parked cleanly."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_in_game.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened during Batch H (43 funcs, 28208B)",
+      "reason": "XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0 /Od codegen divergence identified during Batch H scouting; parked cleanly."
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_manager.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened during Batch H (123 funcs, 33132B)",
+      "reason": "Frozen tools/ppc_coff_oracle.py limitation identified during Batch H scouting; parked cleanly."
+    },
+    {
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened during Batch H (31 funcs, 18520B)",
+      "reason": "Frozen tools/ppc_coff_oracle.py limitation identified during Batch H scouting; parked cleanly."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_composition.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened during Batch H (45 funcs, 23244B)",
+      "reason": "Frozen tools/ppc_coff_oracle.py limitation identified during Batch H scouting; parked cleanly."
+    },
+    {
+      "tu_file": "src/source/omaha/hs/hs_compile.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened during Batch H (152 funcs, 59888B)",
+      "reason": "Frozen tools/ppc_coff_oracle.py limitation identified during Batch H scouting; parked cleanly."
     }
   ],
   "sprint_clusters": [

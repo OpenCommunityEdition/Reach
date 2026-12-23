@@ -1,6 +1,6 @@
-#pragma once
 #ifndef __CSERIES_H__
 #define __CSERIES_H__
+#pragma once
 
 /* ---------- headers */
 
@@ -43,6 +43,7 @@ extern void * align_pointer(void * pointer, long alignment_bits);
 extern void * offset_pointer(void * pointer, long offset);
 extern void const * offset_pointer(void const * pointer, long offset);
 extern long pointer_distance(void const * p1, void const * p2);
+extern long pointer_distance32(void const * p1, void const * p2);
 extern void debug_notify_out_of_memory(char const * file, long line);
 extern void status_printf(char const * format, ...);
 
@@ -57,6 +58,18 @@ template<typename t_type>
 t_type int_min(t_type const & a, t_type const & b)
 {
     return a > b ? b : a;
+}
+
+template<typename t_type>
+unsigned long count_bits(t_type value)
+{
+    unsigned long result = 0;
+    while (value != 0)
+    {
+        value &= value - 1;
+        result++;
+    }
+    return result;
 }
 
 /* ---------- globals */

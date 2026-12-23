@@ -20,22 +20,42 @@ template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_p
 class c_enum_no_init
 {
 public:
-    static int const k_minimum_value;
-    static t_enum const k_maximum_value_plus_one;
+    enum
+    {
+        k_enum_min_value = k_min,
+        k_enum_max_value_plus_one = k_max_plus_one
+    };
+
+    static int const k_minimum_value = k_min;
+    static t_enum const k_maximum_value_plus_one = static_cast<t_enum>(k_max_plus_one);
 
     operator t_enum(void) const
     {
         return static_cast<t_enum>(m_value);
     }
 
+    template<typename t_other>
+    static t_enum cast_to_enum(t_other value)
+    {
+        return static_cast<t_enum>(value);
+    }
+
+    template<typename t_other>
+    static t_storage cast_to_storage(t_other value)
+    {
+        return static_cast<t_storage>(value);
+    }
+
     void set_raw_value(t_storage raw_value)
     {
         m_value = raw_value;
+#line 566
+        assert_tag_debug_untracked_jul_11_2011(566, in_range());
     }
 
     bool in_range(void) const
     {
-        return m_value >= k_min && m_value < k_max_plus_one;
+        return (m_value >= k_min && m_value < k_max_plus_one);
     }
 
     bool operator==(t_enum rhs) const
@@ -47,11 +67,6 @@ protected:
     t_storage m_value;
 };
 
-template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
-int const c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver>::k_minimum_value = k_min;
-
-template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
-t_enum const c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver>::k_maximum_value_plus_one = static_cast<t_enum>(k_max_plus_one);
 
 template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver = s_default_enum_string_resolver>
 class c_enum :
@@ -69,10 +84,12 @@ template<typename t_enum, typename t_storage, t_storage k_max, typename t_string
 class c_flags_no_init
 {
 public:
+    enum { k_maximum_flag_count = k_max };
     static t_enum const k_maximum_count;
 
     void clear(void);
     void set_all(void);
+    static c_flags_no_init make_flag(t_enum bit);
     static c_flags_no_init make_mask_from_range(t_enum first_bit, t_enum last_bit);
     bool test(t_enum bit) const;
     void set(t_enum bit, bool enable);
@@ -81,6 +98,8 @@ public:
     bool is_clear(void) const;
     static bool valid_bit(t_enum bit);
     bool valid(void) const;
+    c_flags_no_init operator|(c_flags_no_init const & rhs) const;
+    c_flags_no_init operator~(void) const;
     bool operator==(c_flags_no_init const & rsa) const;
     bool operator!=(c_flags_no_init const & rsa) const;
 
@@ -101,13 +120,26 @@ class c_flags :
 {
 public:
     c_flags(void);
+    c_flags(t_storage value)
+    {
+        this->set_unsafe(value);
+    }
+    c_flags(c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> other)
+    {
+        this->set_unsafe(other.get_unsafe());
+    }
 };
 
-/* ---------- prototypes */
-
-/* ---------- globals */
-
 /* ---------- public code */
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::make_flag(t_enum bit)
+{
+    c_flags_no_init result;
+    result.clear();
+    result.set(bit, true);
+    return result;
+}
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::make_mask_from_range(t_enum first_bit, t_enum last_bit)
@@ -194,6 +226,22 @@ bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::valid(void) c
 }
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator|(c_flags_no_init const & rhs) const
+{
+    c_flags_no_init result;
+    result.set_unsafe(m_flags | rhs.m_flags);
+    return result;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator~(void) const
+{
+    c_flags_no_init result;
+    result.set_unsafe(~m_flags & make_mask_with_all_valid_bits_on_size_type());
+    return result;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 t_storage c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::flag_size_type(t_enum bit)
 {
     t_storage result = static_cast<t_storage>(1) << bit;
@@ -233,6 +281,63 @@ c_flags<t_enum, t_storage, k_max, t_string_resolver>::c_flags(void)
     this->clear();
 #line 2301
     assert_tag_debug_untracked_jul_11_2011(2301, is_clear());
+}
+
+template<typename t_enum, long k_bit_count>
+class c_big_flags_typed_no_init
+{
+public:
+    enum { k_maximum_count = k_bit_count, k_flag_chunk_count = (k_bit_count + 31) / 32 };
+
+    void set(t_enum bit_index, bool value);
+    bool test(t_enum bit_index) const;
+    bool is_clear(void) const;
+    void invert(void);
+    void set_range(t_enum first_bit, t_enum last_bit, bool enable);
+
+protected:
+    unsigned long m_storage[(k_bit_count + 31) >> 5];
+};
+
+template<typename t_enum, long k_bit_count>
+class c_big_flags_typed :
+    public c_big_flags_typed_no_init<t_enum, k_bit_count>
+{
+};
+
+template<long k_bit_count>
+class c_big_flags :
+    public c_big_flags_typed<long, k_bit_count>
+{
+public:
+    c_big_flags(void);
+};
+
+template<typename t_enum>
+long required_encoding_bits_for_enum(void)
+{
+    return (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 2 ? 1 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 4 ? 2 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 8 ? 3 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 16 ? 4 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 32 ? 5 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 64 ? 6 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 128 ? 7 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 256 ? 8 : 16;
+}
+
+template<typename t_enum>
+long required_encoding_bits_for_enum(t_enum enum_value)
+{
+    (void)enum_value;
+    return (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 2 ? 1 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 4 ? 2 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 8 ? 3 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 16 ? 4 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 32 ? 5 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 64 ? 6 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 128 ? 7 :
+        (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 256 ? 8 : 16;
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

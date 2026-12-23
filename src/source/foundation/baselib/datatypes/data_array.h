@@ -77,6 +77,7 @@ extern long datum_absolute_index_to_index(s_data_array const * data, long absolu
 extern void datum_delete(s_data_array * data, long datum_index);
 extern void * datum_get(s_data_array * data, long datum_index);
 extern void * datum_get_absolute(s_data_array * data, long index);
+extern void * datum_try_and_get_absolute(s_data_array * data, long index);
 extern void * datum_try_and_get(s_data_array * data, long datum_index);
 extern void const * datum_try_and_get_const(s_data_array const * data, long datum_index);
 extern void data_iterator_begin(s_data_iterator * iterator, s_data_array const * data);

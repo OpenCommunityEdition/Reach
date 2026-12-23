@@ -1,0 +1,710 @@
+{
+  "cluster": "simulation_watcher",
+  "description": "Batch I: simulation_watcher.cpp (92 funcs, 37852B .text)",
+  "tus": [
+    "src/source/omaha/simulation/simulation_watcher.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/player_grades.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/omaha/cseries/minidump_writer.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/game/game_options.h",
+    "src/source/omaha/game/player_configuration.h",
+    "src/source/omaha/game/player_control.h",
+    "src/source/omaha/game/player_rewards/player_grade_definitions.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/input/controllers.h",
+    "src/source/omaha/main/loading.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/math/integer_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/networking/delivery/network_channel.h",
+    "src/source/omaha/networking/delivery/network_channel_manager.h",
+    "src/source/omaha/networking/logic/network_banhammer.h",
+    "src/source/omaha/networking/logic/network_life_cycle.h",
+    "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.h",
+    "src/source/omaha/networking/messages/network_message_gateway.h",
+    "src/source/omaha/networking/network_configuration.h",
+    "src/source/omaha/networking/session/network_session.h",
+    "src/source/omaha/networking/session/network_session_membership.h",
+    "src/source/omaha/networking/session/network_session_parameter_types.h",
+    "src/source/omaha/networking/session/network_session_parameters.h",
+    "src/source/omaha/networking/session/network_session_parameters_base.h",
+    "src/source/omaha/networking/session/network_session_parameters_matchmaking.h",
+    "src/source/omaha/networking/session/network_session_state.h",
+    "src/source/omaha/networking/tools/network_blf.h",
+    "src/source/omaha/networking/transport/transport_address.h",
+    "src/source/omaha/networking/transport/transport_security.h",
+    "src/source/omaha/saved_games/game_state_procs.h",
+    "src/source/omaha/scenario/scenario_map_variant.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_entities.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_events.h",
+    "src/source/omaha/simulation/simulation.h",
+    "src/source/omaha/simulation/simulation_encoding.h",
+    "src/source/omaha/simulation/simulation_players.h",
+    "src/source/omaha/simulation/simulation_queue.h",
+    "src/source/omaha/simulation/simulation_view.h",
+    "src/source/omaha/simulation/simulation_watcher.h",
+    "src/source/omaha/simulation/simulation_world.h",
+    "src/source/omaha/sound/game_sound.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize_watcher@c_simulation_watcher",
+      "symbol": "?initialize_watcher@c_simulation_watcher@@QAAXPAVc_simulation_world@@@Z",
+      "rva": "0x82803428",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "destroy_watcher@c_simulation_watcher",
+      "symbol": "?destroy_watcher@c_simulation_watcher@@QAAXXZ",
+      "rva": "0x82803530",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "reset_tracking_arrays@c_simulation_watcher",
+      "symbol": "?reset_tracking_arrays@c_simulation_watcher@@QAAXXZ",
+      "rva": "0x828035a8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "setup_connection@c_simulation_watcher",
+      "symbol": "?setup_connection@c_simulation_watcher@@QAAXXZ",
+      "rva": "0x828036c8",
+      "size_bytes": 1460,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_peer_valid_flags@c_network_session_membership",
+      "symbol": "?get_peer_valid_flags@c_network_session_membership@@QBA?AV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x82803c80",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_peer_address@c_network_session_membership",
+      "symbol": "?get_peer_address@c_network_session_membership@@QBAPBUs_transport_secure_address@@J@Z",
+      "rva": "0x82803ca0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "managed_session_index@c_network_session",
+      "symbol": "?managed_session_index@c_network_session@@QBAJXZ",
+      "rva": "0x82803ce0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "maintain_connection@c_simulation_watcher",
+      "symbol": "?maintain_connection@c_simulation_watcher@@QAA_NXZ",
+      "rva": "0x82803d80",
+      "size_bytes": 1536,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_peers@c_network_session_membership",
+      "symbol": "?get_peers@c_network_session_membership@@QBAPBUs_network_session_peer@@XZ",
+      "rva": "0x82804380",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "host_established@c_network_session",
+      "symbol": "?host_established@c_network_session@@QBA_NXZ",
+      "rva": "0x82804390",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "handle_new_gamestate@c_simulation_watcher",
+      "symbol": "?handle_new_gamestate@c_simulation_watcher@@QAAXK@Z",
+      "rva": "0x828043c8",
+      "size_bytes": 2092,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "player_identifier_extract_actual_player_identifier",
+      "symbol": "?player_identifier_extract_actual_player_identifier@@YA_KUs_player_identifier@@@Z",
+      "rva": "0x82804bf8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "handle_player_creation@c_simulation_watcher",
+      "symbol": "?handle_player_creation@c_simulation_watcher@@QAAXXZ",
+      "rva": "0x82804c10",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "handle_player_leave_game@c_simulation_watcher",
+      "symbol": "?handle_player_leave_game@c_simulation_watcher@@QAAXJ@Z",
+      "rva": "0x82804d50",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "need_to_generate_updates@c_simulation_watcher",
+      "symbol": "?need_to_generate_updates@c_simulation_watcher@@QBA_NXZ",
+      "rva": "0x82804e10",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "is_dead@c_simulation_world",
+      "symbol": "?is_dead@c_simulation_world@@QBA_NXZ",
+      "rva": "0x82804f50",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "can_generate_updates@c_simulation_world",
+      "symbol": "?can_generate_updates@c_simulation_world@@QBA_NXZ",
+      "rva": "0x82804fe0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "generate_machine_update@c_simulation_watcher",
+      "symbol": "?generate_machine_update@c_simulation_watcher@@QAAXPA_NPAUsimulation_machine_update@@@Z",
+      "rva": "0x828050c0",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "generate_player_updates@c_simulation_watcher",
+      "symbol": "?generate_player_updates@c_simulation_watcher@@QAAXPAJJPAUsimulation_player_update@@@Z",
+      "rva": "0x82805290",
+      "size_bytes": 940,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "generate_player_updates_from_changed_session_membership@c_simulation_watcher",
+      "symbol": "?generate_player_updates_from_changed_session_membership@c_simulation_watcher@@QAAXPAJJPAUsimulation_player_update@@@Z",
+      "rva": "0x82805640",
+      "size_bytes": 3348,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_player_valid_flags@c_network_session_membership",
+      "symbol": "?get_player_valid_flags@c_network_session_membership@@QBA?AV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x82806358",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_players@c_network_session_membership",
+      "symbol": "?get_players@c_network_session_membership@@QBAPBUs_network_session_player@@XZ",
+      "rva": "0x82806378",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_pending_acknowledgement@c_simulation_watcher",
+      "symbol": "?get_pending_acknowledgement@c_simulation_watcher@@QAA_N_NPAV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PAUs_machine_identifier@@PAV?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@3PAUs_player_identifier@@@Z",
+      "rva": "0x82806388",
+      "size_bytes": 860,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "log_acknowledgement_status@c_simulation_watcher",
+      "symbol": "?log_acknowledgement_status@c_simulation_watcher@@QBAX_NV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@V?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@2@Z",
+      "rva": "0x828066e8",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_machine_index_by_identifier@c_simulation_watcher",
+      "symbol": "?get_machine_index_by_identifier@c_simulation_watcher@@QBAJPBUs_machine_identifier@@@Z",
+      "rva": "0x82806928",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_player_in_game_mask@c_simulation_watcher",
+      "symbol": "?get_player_in_game_mask@c_simulation_watcher@@QBA?AV?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x82806a78",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_machine_valid_mask@c_simulation_watcher",
+      "symbol": "?get_machine_valid_mask@c_simulation_watcher@@QBA?AV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x82806ac8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "boot_machine@c_simulation_watcher",
+      "symbol": "?boot_machine@c_simulation_watcher@@QBA_NPBUs_machine_identifier@@W4e_network_session_boot_reason@@@Z",
+      "rva": "0x82806ae8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "boot_machines@c_simulation_watcher",
+      "symbol": "?boot_machines@c_simulation_watcher@@QBAXV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@W4e_network_session_boot_reason@@@Z",
+      "rva": "0x82806b68",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "in_online_networked_session@c_simulation_watcher",
+      "symbol": "?in_online_networked_session@c_simulation_watcher@@QBA_NPAJ@Z",
+      "rva": "0x82806c48",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "notify_game_revert@c_simulation_watcher",
+      "symbol": "?notify_game_revert@c_simulation_watcher@@QAAXXZ",
+      "rva": "0x82806cd0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_machine_ban_flags@c_simulation_watcher",
+      "symbol": "?get_machine_ban_flags@c_simulation_watcher@@QBA?AV?$c_flags@W4e_network_banhammer_ban_flags@@G$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x82806ce8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_machine_RTT_latency_ms@c_simulation_watcher",
+      "symbol": "?get_machine_RTT_latency_ms@c_simulation_watcher@@QBAJJ@Z",
+      "rva": "0x82806e18",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_player_is_in_game@c_simulation_watcher",
+      "symbol": "?get_player_is_in_game@c_simulation_watcher@@QBA_NJPBUs_player_identifier@@@Z",
+      "rva": "0x82806f10",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_machine_is_host@c_simulation_watcher",
+      "symbol": "?get_machine_is_host@c_simulation_watcher@@QBA_NPBUs_machine_identifier@@@Z",
+      "rva": "0x82807050",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_machine_connectivity@c_simulation_watcher",
+      "symbol": "?get_machine_connectivity@c_simulation_watcher@@QBA_NPBUs_machine_identifier@@@Z",
+      "rva": "0x828071a8",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "player_update_allocate@c_simulation_watcher",
+      "symbol": "?player_update_allocate@c_simulation_watcher@@CAPAUsimulation_player_update@@PAJJPAU2@@Z",
+      "rva": "0x828072c8",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "player_update_must_leave_game@c_simulation_watcher",
+      "symbol": "?player_update_must_leave_game@c_simulation_watcher@@CA_NJPBUs_player_collection_player@@V?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PBUs_machine_identifier@@V?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@PBUs_network_session_player@@@Z",
+      "rva": "0x82807418",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "player_update_find_swap_location@c_simulation_watcher",
+      "symbol": "?player_update_find_swap_location@c_simulation_watcher@@CAXPBUs_player_collection@@JPBUs_player_identifier@@PAJPA_N@Z",
+      "rva": "0x82807740",
+      "size_bytes": 1808,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "describe_status@c_simulation_watcher",
+      "symbol": "?describe_status@c_simulation_watcher@@QBAXPADJ@Z",
+      "rva": "0x82807e50",
+      "size_bytes": 1444,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "describe_status_simple@c_simulation_watcher",
+      "symbol": "?describe_status_simple@c_simulation_watcher@@QBA?AW4e_simulation_status@@XZ",
+      "rva": "0x828083f8",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "update_machines@c_simulation_watcher",
+      "symbol": "?update_machines@c_simulation_watcher@@AAA_NPBUs_transport_secure_address@@JJJV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PBUs_network_session_peer@@@Z",
+      "rva": "0x82808648",
+      "size_bytes": 4872,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_machine_identifier@c_simulation_view",
+      "symbol": "?get_machine_identifier@c_simulation_view@@QBAXPAUs_machine_identifier@@@Z",
+      "rva": "0x82809950",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "set_machine_index@c_simulation_view",
+      "symbol": "?set_machine_index@c_simulation_view@@QAAXJ@Z",
+      "rva": "0x82809a70",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "apply_machines_to_players@c_simulation_watcher",
+      "symbol": "?apply_machines_to_players@c_simulation_watcher@@AAAXXZ",
+      "rva": "0x82809b50",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "desire_channel_heartbeat@c_simulation_watcher",
+      "symbol": "?desire_channel_heartbeat@c_simulation_watcher@@UBA_NJ@Z",
+      "rva": "0x82809dc0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "channel_get_state@c_simulation_watcher",
+      "symbol": "?channel_get_state@c_simulation_watcher@@UBA?AW4e_network_channel_owner_state@@J@Z",
+      "rva": "0x82809dd0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "is_distributed@c_simulation_view",
+      "symbol": "?is_distributed@c_simulation_view@@QBA_NXZ",
+      "rva": "0x82809e50",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "attempt_channel_reconnection@c_simulation_watcher",
+      "symbol": "?attempt_channel_reconnection@c_simulation_watcher@@UBA_NJ_N@Z",
+      "rva": "0x82809f00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "notify_channel_connection@c_simulation_watcher",
+      "symbol": "?notify_channel_connection@c_simulation_watcher@@UAAXJK_N@Z",
+      "rva": "0x82809f18",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_connection_identifier@c_simulation_view",
+      "symbol": "?get_connection_identifier@c_simulation_view@@QBAKXZ",
+      "rva": "0x8280a028",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "notify_channel_died@c_simulation_watcher",
+      "symbol": "?notify_channel_died@c_simulation_watcher@@UAAXJ@Z",
+      "rva": "0x8280a0a8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "maintain_simulation_authority@c_simulation_watcher",
+      "symbol": "?maintain_simulation_authority@c_simulation_watcher@@AAA_NPBVc_network_session@@JV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PBUs_network_session_peer@@@Z",
+      "rva": "0x8280a140",
+      "size_bytes": 2164,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "is_peer_established@c_network_session_membership",
+      "symbol": "?is_peer_established@c_network_session_membership@@QBA_NJ@Z",
+      "rva": "0x8280a9b8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "is_dead@c_simulation_view",
+      "symbol": "?is_dead@c_simulation_view@@QBA_NPAJ@Z",
+      "rva": "0x8280aa00",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "set_machine_name@c_simulation_view",
+      "symbol": "?set_machine_name@c_simulation_view@@QAAXPBD@Z",
+      "rva": "0x8280ab10",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "maintain_simulation_client@c_simulation_watcher",
+      "symbol": "?maintain_simulation_client@c_simulation_watcher@@AAA_NJ@Z",
+      "rva": "0x8280aba0",
+      "size_bytes": 692,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "is_host@c_network_session_membership",
+      "symbol": "?is_host@c_network_session_membership@@QBA_NXZ",
+      "rva": "0x8280ae58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "get_last_valid_view_establishment_identifier@c_simulation_view",
+      "symbol": "?get_last_valid_view_establishment_identifier@c_simulation_view@@QBAJXZ",
+      "rva": "0x8280aee0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "setup_view@c_simulation_watcher",
+      "symbol": "?setup_view@c_simulation_watcher@@AAA_NJPBUs_network_session_peer@@J@Z",
+      "rva": "0x8280afd0",
+      "size_bytes": 1756,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "connected@c_network_channel",
+      "symbol": "?connected@c_network_channel@@QBA_NXZ",
+      "rva": "0x8280b6b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "set_illegal_view_establishment_identifier@c_simulation_view",
+      "symbol": "?set_illegal_view_establishment_identifier@c_simulation_view@@QAAXJ@Z",
+      "rva": "0x8280b6e8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?_5?$c_flags_no_init@W4e_network_banhammer_ban_flags",
+      "symbol": "??_5?$c_flags_no_init@W4e_network_banhammer_ban_flags@@G$0BA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x8280b7d8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QAAXJ_N@Z",
+      "rva": "0x8280b878",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?8?$c_flags_no_init@JK$0BA",
+      "symbol": "??8?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x8280b940",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?9?$c_flags_no_init@JK$0BA",
+      "symbol": "??9?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x8280b970",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "set_unsafe",
+      "symbol": "?set_unsafe@?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8280b9a0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8280ba28",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ea2080",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ea20b0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ea2150",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ea2180",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ea2360",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ea2378",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ea26f8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ea2828",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ea2840",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ea28b0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ea2978",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ea29b8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ea2a30",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ea2a48",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84ea2b20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84ea2b50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84ea2b80",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84ea2ce8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84ea2d18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84ea2d48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84ea2d78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84ea2da8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84ea2dd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    },
+    {
+      "name": "?__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84ea2e08",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/simulation/simulation_watcher.cpp"
+    }
+  ]
+}

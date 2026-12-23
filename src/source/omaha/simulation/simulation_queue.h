@@ -26,12 +26,22 @@ enum e_simulation_queue_element_type
     _simulation_queue_element_type_entity_deletion = 4,
     _simulation_queue_element_type_entity_promotion = 5,
     _simulation_queue_element_type_6 = 6,
+    _simulation_queue_element_type_game_global_event = 6,
     _simulation_queue_element_type_7 = 7,
+    _simulation_queue_element_type_game_global_bookkeeping_event = 7,
     _simulation_queue_element_type_8 = 8,
+    _simulation_queue_element_type_player_event = 8,
     _simulation_queue_element_type_9 = 9,
+    _simulation_queue_element_type_player_update = 9,
     _simulation_queue_element_type_10 = 10,
+    _simulation_queue_element_type_object_glue_delete = 10,
     _simulation_queue_element_type_11 = 11,
+    _simulation_queue_element_type_sandbox_event = 11,
+    _simulation_queue_element_type_script = 12,
+    _simulation_queue_element_type_coop_spawn_request = 13,
+    _simulation_queue_element_type_player_loadout_request = 14,
     _simulation_queue_element_type_15 = 15,
+    _simulation_queue_element_type_synchronous_migration = 15,
     k_simulation_queue_element_type_count = 16
 };
 

@@ -33,9 +33,20 @@
 
 struct utf8;
 
+template<long k_maximum_count>
+long required_encoding_bits_for_index(void)
+{
+    return BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count + 1);
+}
+
 class c_bitstream
 {
 public:
+    enum e_bitstream_value_type
+    {
+        _bitstream_value_type_2 = 2,
+    };
+
     c_bitstream(unsigned char * data, long data_length) :
         m_state(1),
         m_error_occurred(false)
@@ -56,6 +67,13 @@ public:
 
     void push_structure(char const * name, long count, unsigned long flags);
     void pop_structure(char const * name, long count);
+private:
+    void push_structure_internal(char const * name, long count, unsigned long flags, e_bitstream_value_type type);
+    void pop_structure_internal(char const * name, long count, e_bitstream_value_type type);
+    void write_dword_internal(unsigned long value, long size_in_bits);
+    unsigned long read_dword_internal(long size_in_bits);
+public:
+    void writing_potential_bytes(long potential_bytes);
 
     void write_bool(char const * name, bool value);
     bool read_bool(char const * name);
@@ -129,6 +147,80 @@ public:
     void read_flags(char const * name, t_flags * out_value)
     {
         out_value->set_unsafe(static_cast<unsigned char>(read_integer(name, t_flags::k_maximum_flag_count)));
+    }
+
+    template<unsigned long k_maximum_count, typename t_value>
+    void write_index(char const * name, t_value value)
+    {
+#line 234
+        assert_tag_debug_untracked_jul_11_2011(234, value==NONE || VALID_INDEX(value, k_maximum_count));
+        if (true)
+        {
+            bool none = (value == NONE);
+            write_bool(name, none);
+            if (!none)
+            {
+                write_integer(name, value, BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count));
+            }
+        }
+        else
+        {
+            write_integer(name, value + 1, required_encoding_bits_for_index<k_maximum_count>());
+        }
+    }
+
+    template<unsigned long k_maximum_count>
+    long read_index(char const * name)
+    {
+        long value;
+        if (true)
+        {
+            bool none = read_bool(name);
+            if (none)
+            {
+                value = NONE;
+            }
+            else
+            {
+                value = read_integer(name, BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count));
+            }
+        }
+        else
+        {
+            value = read_integer(name, required_encoding_bits_for_index<k_maximum_count>()) - 1;
+        }
+#line 418
+        assert_tag_debug_untracked_jul_11_2011(418, value==NONE || VALID_INDEX(value, k_maximum_count));
+        return value;
+    }
+
+    template<typename t_big_flags>
+    void write_big_flags(char const * name, t_big_flags const * flags)
+    {
+        unsigned long const * current = flags->get_bits_direct();
+        unsigned long const * end = reinterpret_cast<unsigned long const *>(reinterpret_cast<unsigned char const *>(current) + (t_big_flags::k_flag_chunk_count * 4));
+        push_structure_internal(name, NONE, 0, _bitstream_value_type_2);
+        while (current != end)
+        {
+            write_dword_internal(*current, 32);
+            current++;
+        }
+        writing_potential_bytes(t_big_flags::k_flag_chunk_count * 4);
+        pop_structure_internal(name, NONE, _bitstream_value_type_2);
+    }
+
+    template<typename t_big_flags>
+    void read_big_flags(char const * name, t_big_flags * flags)
+    {
+        unsigned long * current = flags->get_writeable_bits_direct();
+        unsigned long * end = reinterpret_cast<unsigned long *>(reinterpret_cast<unsigned char *>(current) + (t_big_flags::k_flag_chunk_count * 4));
+        push_structure_internal(name, NONE, 0, _bitstream_value_type_2);
+        while (current != end)
+        {
+            *current = read_dword_internal(32);
+            current++;
+        }
+        pop_structure_internal(name, NONE, _bitstream_value_type_2);
     }
 
 private:

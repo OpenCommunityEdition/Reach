@@ -336,6 +336,24 @@
       "oracle_verdict": "UNMATCHED (1300B vs 1252B)",
       "instruction_diff": "cl.exe 15.00.8153 emits lwzx+stw after stwx for BIT_VECTOR_SET_FLAG ternary (? (a|=b) : (a&=~b)), whereas retail 16.0.11886.0 caches (a|b) in r1+0x8C before stwx (+48B)",
       "reason": "Parked in Batch I after verifying 17/27 BYTE_MATCH in so_probe.cpp; retained so_probe.cpp for XDK/21256."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_cameras.cpp",
+      "category": "time_boxed_partial_probe",
+      "matched_without_blocker": "10/27 BYTE_MATCH (33,960B total) in rc_probe.cpp",
+      "blocked_function": "render_camera_mirror / frustum functions",
+      "rva": "0x82767DE0",
+      "size_bytes": 33960,
+      "reason": "Time-boxed after 10/27 BYTE_MATCH due to /Od stack-slot and float codegen stalls; retained rc_probe.cpp in scratch."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/session/network_session_message.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "45/58 BYTE_MATCH (35,524B total) in nsm_probe.cpp",
+      "blocked_function": "3 SET_FLAG functions",
+      "rva": "0x82ACE7E8",
+      "size_bytes": 35524,
+      "reason": "Parked in Batch I after 45/58 BYTE_MATCH; 3 SET_FLAG functions diverge under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0."
     }
   ],
   "sprint_clusters": [

@@ -6,8 +6,6 @@
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
 enum e_game_engine_type
 {
     _game_engine_type_none = 0,
@@ -18,6 +16,8 @@ enum e_game_engine_type
     _game_engine_type_5 = 5,
     k_game_engine_type_count = 6
 };
+
+/* ---------- definitions */
 
 class c_bitstream;
 
@@ -37,5 +37,6 @@ private:
 /* ---------- prototypes */
 
 extern bool game_engine_variant_is_valid(c_game_variant const * variant);
+extern bool game_engine_variant_has_teams(c_game_variant const * variant);
 
 #endif // __GAME_ENGINE_VARIANT_H__

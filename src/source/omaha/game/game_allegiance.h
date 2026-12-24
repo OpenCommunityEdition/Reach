@@ -4,15 +4,35 @@
 
 /* ---------- headers */
 
+#include "omaha\game\player_configuration.h"
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
+
+enum e_campaign_team
+{
+    k_campaign_team_none = -1,
+    k_campaign_team_count = 8
+};
 
 /* ---------- definitions */
 
+class c_game_team
+{
+public:
+    c_game_team(void);
+    void clear(void);
+
+    c_enum_no_init<e_campaign_team, char, k_campaign_team_none, k_campaign_team_count, s_default_enum_string_resolver> m_campaign_team;
+    c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum, s_default_enum_string_resolver> m_multiplayer_team;
+};
+
 /* ---------- prototypes */
+
+extern bool game_team_is_enemy(c_game_team const & a, c_game_team const & b);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __GAME_ALLEGIANCE_H__
-

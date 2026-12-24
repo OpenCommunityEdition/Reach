@@ -24,5 +24,7 @@ extern bool network_squad_session_set_closed_status(e_network_session_closed_sta
 extern bool network_squad_session_get_map(e_campaign_id * out_campaign_id, e_map_id * out_map_id);
 extern e_network_session_map_status network_squad_session_get_map_precache_status(e_map_id map_id, long * out_progress, c_flags<long, unsigned long, 16> * out_mask);
 extern void network_session_interface_clear_speculative_migration_history(void);
+extern bool network_session_interface_get_squad_session(c_network_session ** out_session);
+extern bool network_session_interface_get_group_session(c_network_session ** out_session);
 
 #endif // __NETWORK_SESSION_INTERFACE_H__

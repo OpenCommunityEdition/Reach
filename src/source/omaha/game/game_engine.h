@@ -11,6 +11,9 @@
 /* ---------- prototypes */
 
 extern void game_engine_handle_client_wiped_game_engine_state(void);
+extern long game_engine_get_betrayal_points(void);
+extern float game_engine_calculate_player_probability_of_winning(long player_index);
+extern bool incident_get_paused(void);
 
 /* ---------- globals */
 

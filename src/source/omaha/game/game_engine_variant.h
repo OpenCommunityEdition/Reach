@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 enum e_game_engine_type
@@ -21,6 +23,28 @@ enum e_game_engine_type
 
 class c_bitstream;
 
+class c_game_engine_social_options
+{
+public:
+    enum e_game_engine_social_options_flags
+    {
+        _game_engine_social_options_friendly_fire_enabled_bit = 0,
+        _game_engine_social_options_betrayal_booting_enabled_bit = 1,
+        k_game_engine_social_options_flag_count = 5,
+    };
+
+    bool get_betrayal_booting_enabled(void) const;
+
+private:
+    c_flags_no_init<e_game_engine_social_options_flags, short, k_game_engine_social_options_flag_count, s_default_enum_string_resolver> m_flags;
+};
+
+class c_game_engine_base_variant
+{
+public:
+    c_game_engine_social_options const * get_social_options(void) const;
+};
+
 class c_game_variant
 {
 public:
@@ -29,6 +53,7 @@ public:
     bool decode(c_bitstream * packet);
     void copy_from_and_validate(c_game_variant const * source);
     e_game_engine_type get_game_engine_index(void) const;
+    c_game_engine_base_variant const * get_active_variant(void) const;
 
 private:
     unsigned char m_data[0xF804];
@@ -36,6 +61,7 @@ private:
 
 /* ---------- prototypes */
 
+extern c_game_variant const * current_game_variant(void);
 extern bool game_engine_variant_is_valid(c_game_variant const * variant);
 extern bool game_engine_variant_has_teams(c_game_variant const * variant);
 

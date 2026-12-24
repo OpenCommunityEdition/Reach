@@ -8,6 +8,19 @@
 
 /* ---------- definitions */
 
+class c_cui_screen_reference
+{
+public:
+    c_cui_screen_reference(void);
+    ~c_cui_screen_reference(void);
+    bool is_valid(void) const;
+    void destroy(void);
+
+private:
+    void * m_vtable;
+    long m_handle;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -15,4 +28,3 @@
 /* ---------- public code */
 
 #endif // __CUI_SCREEN_REFERENCE_H__
-

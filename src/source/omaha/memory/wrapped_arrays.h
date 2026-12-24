@@ -500,7 +500,7 @@ class c_opaque_data
 public:
 	t_type *get(void)
 	{
-		t_type *result = reinterpret_cast<t_type *>((reinterpret_cast<unsigned long>(m_storage) + 7) & ~7);
+		t_type *result = reinterpret_cast<t_type *>((reinterpret_cast<unsigned long>(m_storage) + (__alignof(t_type) - 1)) & ~(__alignof(t_type) - 1));
 		return result;
 	}
 

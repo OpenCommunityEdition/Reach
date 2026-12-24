@@ -1,0 +1,595 @@
+{
+  "cluster": "game_grief",
+  "description": "TU #4: betrayal & grief tracking (80 funcs, 18004B .text)",
+  "tus": [
+    "src/source/omaha/game/game_grief.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_allegiance.h",
+    "src/source/omaha/game/game_engine.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/game/game_grief.h",
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/game/player_mapping.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/input/controllers.h",
+    "src/source/omaha/interface/cui/cui_player_select.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/interface/cui/cui_screen_parameters.h",
+    "src/source/omaha/interface/cui/cui_screen_reference.h",
+    "src/source/omaha/interface/user_interface_controller.h",
+    "src/source/omaha/interface/user_interface_window_manager.h",
+    "src/source/omaha/main/console.h",
+    "src/source/omaha/main/game_preferences.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/networking/logic/network_session_interface.h",
+    "src/source/omaha/networking/network_configuration.h",
+    "src/source/omaha/networking/session/network_session.h",
+    "src/source/omaha/networking/session/network_session_membership.h",
+    "src/source/omaha/objects/damage_reporting.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/saved_games/saved_film.h"
+  ],
+  "functions": [
+    {
+      "name": "game_grief_initialize",
+      "symbol": "?game_grief_initialize@@YAXXZ",
+      "rva": "0x82F972F0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_initialize_for_new_map",
+      "symbol": "?game_grief_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82F973D0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_dispose",
+      "symbol": "?game_grief_dispose@@YAXXZ",
+      "rva": "0x82F974A8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_reset",
+      "symbol": "?game_grief_reset@@YAXXZ",
+      "rva": "0x82F974B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_should_log_player",
+      "symbol": "?game_grief_should_log_player@@YA_NJ@Z",
+      "rva": "0x82F974E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_should_penalize_player",
+      "symbol": "?game_grief_should_penalize_player@@YA_NJ@Z",
+      "rva": "0x82F97510",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_is_matchmade_game",
+      "symbol": "?game_grief_is_matchmade_game@@YA_NXZ",
+      "rva": "0x82F97570",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_is_ranked_matchmaking",
+      "symbol": "?game_grief_is_ranked_matchmaking@@YA_NXZ",
+      "rva": "0x82F975E0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_force_social_matchmaking",
+      "symbol": "?game_grief_force_social_matchmaking@@YAXXZ",
+      "rva": "0x82F97670",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_force_ranked_matchmaking",
+      "symbol": "?game_grief_force_ranked_matchmaking@@YAXXZ",
+      "rva": "0x82F97698",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_ranked_matchmaking_multiplier",
+      "symbol": "?game_grief_set_ranked_matchmaking_multiplier@@YAXM@Z",
+      "rva": "0x82F976C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_social_matchmaking_multiplier",
+      "symbol": "?game_grief_set_social_matchmaking_multiplier@@YAXM@Z",
+      "rva": "0x82F976F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_custom_game_multiplier",
+      "symbol": "?game_grief_set_custom_game_multiplier@@YAXM@Z",
+      "rva": "0x82F97720",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_objects_in_sphere_radius",
+      "symbol": "?game_grief_set_objects_in_sphere_radius@@YAXM@Z",
+      "rva": "0x82F97750",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_ai_multiplier",
+      "symbol": "?game_grief_set_ai_multiplier@@YAXM@Z",
+      "rva": "0x82F97780",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_enemy_ai_nearby_multiplier",
+      "symbol": "?game_grief_set_enemy_ai_nearby_multiplier@@YAXM@Z",
+      "rva": "0x82F977B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_enemy_player_nearby_multiplier",
+      "symbol": "?game_grief_set_enemy_player_nearby_multiplier@@YAXM@Z",
+      "rva": "0x82F977E0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_same_squad_multiplier",
+      "symbol": "?game_grief_set_same_squad_multiplier@@YAXM@Z",
+      "rva": "0x82F97810",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_shield_damage_base_penalty",
+      "symbol": "?game_grief_set_shield_damage_base_penalty@@YAXM@Z",
+      "rva": "0x82F97840",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_body_damage_base_penalty",
+      "symbol": "?game_grief_set_body_damage_base_penalty@@YAXM@Z",
+      "rva": "0x82F97870",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_betrayal_base_penalty",
+      "symbol": "?game_grief_set_betrayal_base_penalty@@YAXM@Z",
+      "rva": "0x82F978A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_betrayal_boot_cutoff",
+      "symbol": "?game_grief_set_betrayal_boot_cutoff@@YAXM@Z",
+      "rva": "0x82F978D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_ejection_cutoff",
+      "symbol": "?game_grief_set_ejection_cutoff@@YAXM@Z",
+      "rva": "0x82F97900",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_betrayal_decay_seconds",
+      "symbol": "?game_grief_set_betrayal_decay_seconds@@YAXM@Z",
+      "rva": "0x82F97930",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_eject_decay_seconds",
+      "symbol": "?game_grief_set_eject_decay_seconds@@YAXM@Z",
+      "rva": "0x82F97960",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_get_betrayal_penalty",
+      "symbol": "?game_grief_get_betrayal_penalty@@YAMXZ",
+      "rva": "0x82F97990",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_set_betrayal_penalty",
+      "symbol": "?game_grief_set_betrayal_penalty@@YAXM@Z",
+      "rva": "0x82F979E8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_betrayal_penalty_past_griefer_threshold",
+      "symbol": "?game_grief_betrayal_penalty_past_griefer_threshold@@YA_NM@Z",
+      "rva": "0x82F97A38",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_update_global_preferences_betrayal_penalty",
+      "symbol": "?game_grief_update_global_preferences_betrayal_penalty@@YAXM@Z",
+      "rva": "0x82F97A88",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_update_global_prefernces_eviction_penalty",
+      "symbol": "?game_grief_update_global_prefernces_eviction_penalty@@YAXM@Z",
+      "rva": "0x82F97AF8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_dispose_from_old_map",
+      "symbol": "?game_grief_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82F97B90",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_update",
+      "symbol": "?game_grief_update@@YAXXZ",
+      "rva": "0x82F97BF8",
+      "size_bytes": 1148,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_render_debug",
+      "symbol": "?game_grief_render_debug@@YAXXZ",
+      "rva": "0x82F98078",
+      "size_bytes": 1452,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "calculate_penalty_modifier@s_game_grief_betrayal_penalty",
+      "symbol": "?calculate_penalty_modifier@s_game_grief_betrayal_penalty@@QAAMPAUs_griefer_configuration@@@Z",
+      "rva": "0x82F98628",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_group_session_has_no_randoms",
+      "symbol": "?game_grief_group_session_has_no_randoms@@YA_NXZ",
+      "rva": "0x82F988B8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "player_get_squad_session_party_nonce",
+      "symbol": "?player_get_squad_session_party_nonce@@YA_NJPA_K@Z",
+      "rva": "0x82F98958",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_players_in_same_squad_party",
+      "symbol": "?game_grief_players_in_same_squad_party@@YA_NJJ@Z",
+      "rva": "0x82F98A70",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_get_penalty_modifiers",
+      "symbol": "?game_grief_get_penalty_modifiers@@YAXJJW4e_damage_reporting_type@@PAUs_game_grief_betrayal_penalty@@@Z",
+      "rva": "0x82F98AE0",
+      "size_bytes": 928,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "get_betrayal_booting_enabled@c_game_engine_social_options",
+      "symbol": "?get_betrayal_booting_enabled@c_game_engine_social_options@@QBA_NXZ",
+      "rva": "0x82F98E80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_calculate_penalty_modifier",
+      "symbol": "?game_grief_calculate_penalty_modifier@@YAMJJW4e_damage_reporting_type@@@Z",
+      "rva": "0x82F98EB0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "0s_game_grief_betrayal_penalty",
+      "symbol": "??0s_game_grief_betrayal_penalty@@QAA@XZ",
+      "rva": "0x82F98F50",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_handle_incident",
+      "symbol": "?game_grief_handle_incident@@YAXJJJABUs_damage_reporting_info@@@Z",
+      "rva": "0x82F98FF8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_record_betrayal",
+      "symbol": "?game_grief_record_betrayal@@YAXJJW4e_damage_reporting_type@@@Z",
+      "rva": "0x82F990A8",
+      "size_bytes": 1028,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "print@s_game_grief_betrayal_penalty",
+      "symbol": "?print@s_game_grief_betrayal_penalty@@QAAXPAV?$c_static_string@$0EAA@@@PAUs_griefer_configuration@@@Z",
+      "rva": "0x82F994B0",
+      "size_bytes": 724,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_player_damaged_unit",
+      "symbol": "?game_grief_player_damaged_unit@@YAXJJABUs_damage_reporting_info@@_NMM@Z",
+      "rva": "0x82F99788",
+      "size_bytes": 1576,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_record_custom_penalty",
+      "symbol": "?game_grief_record_custom_penalty@@YAXJM@Z",
+      "rva": "0x82F99DB0",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_record_ejection",
+      "symbol": "?game_grief_record_ejection@@YAXJ@Z",
+      "rva": "0x82F9A0D0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_record_reprieve",
+      "symbol": "?game_grief_record_reprieve@@YAXXZ",
+      "rva": "0x82F9A1B8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_can_eject",
+      "symbol": "?game_grief_can_eject@@YA_NJ@Z",
+      "rva": "0x82F9A260",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_create_ui_for_local_user",
+      "symbol": "?game_grief_create_ui_for_local_user@@YAXW4e_controller_index@@PBUs_player_identifier@@PBUs_player_configuration@@@Z",
+      "rva": "0x82F9A318",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_dismiss_ui_for_local_user",
+      "symbol": "?game_grief_dismiss_ui_for_local_user@@YAXW4e_controller_index@@@Z",
+      "rva": "0x82F9A4B8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "game_grief_get_ui_active_for_local_user",
+      "symbol": "?game_grief_get_ui_active_for_local_user@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x82F9A560",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_cui_player_select_reference",
+      "symbol": "?get@?$c_opaque_data@Vc_cui_player_select_reference@@$07$03@@QAAPAVc_cui_player_select_reference@@XZ",
+      "rva": "0x82F9A618",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "get_const@?$c_opaque_data@Vc_cui_player_select_reference",
+      "symbol": "?get_const@?$c_opaque_data@Vc_cui_player_select_reference@@$07$03@@QBAPBVc_cui_player_select_reference@@XZ",
+      "rva": "0x82F9A638",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "$appendf@Uc_status_line",
+      "symbol": "??$appendf@Uc_status_line@@@s_game_grief_betrayal_penalty@@QAAXPAUc_status_line@@PAUs_griefer_configuration@@@Z",
+      "rva": "0x82F9A658",
+      "size_bytes": 1436,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "0s_game_grief_globals",
+      "symbol": "??0s_game_grief_globals@@QAA@XZ",
+      "rva": "0x82F9ABF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F609B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F609E8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F60A88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F60AB8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F60C98",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F60CB0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F61030",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F61160",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F61178",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F611E8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F612B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F612F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F61320",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F61350",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F614B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F614E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F61518",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F61548",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F61578",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F615A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F615D8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F61650",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F61668",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    },
+    {
+      "name": "__Egame_grief_globals",
+      "symbol": "??__Egame_grief_globals@@YAXXZ",
+      "rva": "0x84F61740",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_grief.cpp"
+    }
+  ]
+}

@@ -349,11 +349,29 @@
     {
       "tu_file": "src/source/omaha/networking/session/network_session_message.cpp",
       "category": "compiler_version_codegen_mismatch",
-      "matched_without_blocker": "45/58 BYTE_MATCH (35,524B total) in nsm_probe.cpp",
-      "blocked_function": "3 SET_FLAG functions",
+      "matched_without_blocker": "49/58 BYTE_MATCH (35,524B total) in nsm_probe.cpp",
+      "blocked_function": "SET_FLAG / host_transition / handoff methods",
       "rva": "0x82ACE7E8",
       "size_bytes": 35524,
-      "reason": "Parked in Batch I after 45/58 BYTE_MATCH; 3 SET_FLAG functions diverge under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0."
+      "reason": "Parked after 49/58 BYTE_MATCH in nsm_probe.cpp; remaining functions diverge on SET_FLAG/compound lowering under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/delivery/network_connection.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "51/66 BYTE_MATCH (24,160B total) in nc_probe.cpp",
+      "blocked_function": "?update_packet_events@c_network_connection@@QAAXXZ / ?retire_packet@c_network_connection@@AAA_NPAW4e_network_packet_event@@PAJ11PA_N@Z / ?handle_acknowledgments@c_network_connection@@AAA?AW4e_network_read_result@@JJABV?$c_static_stack@V?$c_enum@W4e_incoming_packet_state@c_network_connection@@D$0A@$02Us_default_enum_string_resolver@@@@$0IA@@@_NKJ@Z",
+      "rva": "0x8296F2C0",
+      "size_bytes": 24160,
+      "reason": "Parked after 51/66 BYTE_MATCH in nc_probe.cpp; remaining packet/acknowledgment functions diverge on XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0 /Od lowering."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/session/network_session_state.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "Pre-screened in Batch J scouting (nss_info.txt)",
+      "blocked_function": "?idle_host_handoff@c_network_session@@AAAXXZ",
+      "rva": "0x82A80990",
+      "size_bytes": 26168,
+      "reason": "Pre-screened and parked cleanly before Batch J dispatch due to 15.00.8153 vs 16.0.11886.0 /Od codegen mismatch in session state handoff."
     }
   ],
   "sprint_clusters": [

@@ -58,6 +58,13 @@ public:
 
     long get_space_used_in_bits(void) const;
     long get_space_used_in_bytes(void) const;
+    long get_space_left_in_bits(void) const;
+    long get_current_stream_bit_position(void) const;
+    bool read_only_for_consistency(void) const;
+    bool begin_consistency_check(void);
+    void finish_consistency_check(void);
+    void push_position(void);
+    void pop_position(bool reset);
     bool error_occurred(void) const;
     void set_data(unsigned char * data, long data_length);
     void begin_writing(long maximum_size);

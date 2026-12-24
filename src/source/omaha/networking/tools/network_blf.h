@@ -71,4 +71,12 @@ struct s_blf_chunk_end_of_file_with_crc
     unsigned long crc; // 0x14
 }; // 0x18
 
+/* ---------- prototypes */
+
+extern bool network_blf_verify_start_of_file(char const * buffer, long buffer_size, bool * out_byte_swapped, long * out_file_size);
+
+/* ---------- globals */
+
+/* ---------- public code */
+
 #endif // __NETWORK_BLF_H__

@@ -745,6 +745,30 @@
       "text_bytes": 23432,
       "status": "ACCEPTED",
       "commit": "3e05e55"
+    },
+    {
+      "cluster": "network_link",
+      "tu_file": "src/source/omaha/networking/delivery/network_link.cpp",
+      "functions": 53,
+      "text_bytes": 17188,
+      "status": "ACCEPTED",
+      "commit": "fbba678"
+    },
+    {
+      "cluster": "collision_features",
+      "tu_file": "src/source/omaha/physics/collision_features.cpp",
+      "functions": 34,
+      "text_bytes": 18000,
+      "status": "ACCEPTED",
+      "commit": "3903825"
+    },
+    {
+      "cluster": "network_messages_session_protocol",
+      "tu_file": "src/source/omaha/networking/messages/network_messages_session_protocol.cpp",
+      "functions": 78,
+      "text_bytes": 20560,
+      "status": "ACCEPTED",
+      "commit": "878e24f"
     }
   ]
 }

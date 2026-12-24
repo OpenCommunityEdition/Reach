@@ -397,6 +397,15 @@
       "matched_without_blocker": "Pre-screened in Batch K scouting (48 funcs, 23720B)",
       "size_bytes": 23720,
       "reason": "Frozen 9804af2 oracle bounded_leaf_extent() lacks neg xop=104 (IsPow2) encountered during Batch K scouting; parked cleanly."
+    },
+    {
+      "tu_file": "src/source/omaha/text/draw_string.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "41/85 BYTE_MATCH on Attempt 1 scratch probe (25,660B total, 85 funcs)",
+      "blocked_function": "??0c_draw_string@@QAA@XZ / merged_82DCF610 / ??1c_draw_string@@UAA@XZ",
+      "rva": "0x82DCF2D8 / 0x82DCF610 / 0x82DCF658",
+      "size_bytes": 25660,
+      "reason": "Frozen 9804af2 oracle lacks COFF weak-external (scl=105) + merged_* scalar-deleting-destructor resolution in ??_7c_draw_string@@6B@ vtable reloc ('??_Ec_draw_string@@UAAPAXI@Z' -> merged_82DCF610). Swapped to clean TU."
     }
   ],
   "sprint_clusters": [

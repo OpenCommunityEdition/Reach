@@ -50,6 +50,7 @@ const float REAL_MAX = __FLT_MAX__;
 
 /* ---------- definitions */
 
+enum { _x = 0, _y = 1, _z = 2 };
 typedef float real;
 
 union euler_angles2d
@@ -228,7 +229,7 @@ typedef plane3d real_plane3d;
 
 /* ---------- globals */
 
-extern short const global_projection3d_mappings[2][3];
+extern short const global_projection3d_mappings[3][2][3];
 extern short const global_projection3d_inverse_mappings[2][3];
 extern bool g_enable_new_ik_method;
 extern real_point2d const * global_origin2d;
@@ -534,5 +535,9 @@ extern bool valid_real_point2d(real_point2d const * p);
 
 
 extern real real_max(real a, real b);
+extern vector2d * perpendicular2d(vector2d const * v, vector2d * result);
+extern vector2d * project_vector3d(vector3d const * v3d, short projection, bool sign, vector2d * v2d);
+extern float triple_product3d(vector3d const * v0, vector3d const * v1, vector3d const * v2);
+extern real log10(real x);
 
 #endif // __REAL_MATH_H__

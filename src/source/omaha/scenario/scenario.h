@@ -87,7 +87,7 @@ public:
 // struct s_tag_reference const * global_structure_bsp_tag_reference_get(struct scenario const *, long);
 // struct s_tag_reference * global_structure_bsp_tag_reference_get_writable(struct scenario *, long);
 // long global_structure_bsp_tag_index_get(struct scenario const *, long);
-// struct structure_bsp const * global_structure_bsp_get(long);
+struct structure_bsp const * global_structure_bsp_get(long);
 // struct structure_bsp const * global_structure_bsp_get(struct scenario const *, long);
 // struct structure_bsp const * global_structure_bsp_try_and_get(long);
 // struct structure_bsp const * global_structure_bsp_try_and_get(struct scenario const *, long);

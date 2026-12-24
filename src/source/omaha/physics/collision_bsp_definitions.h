@@ -2,17 +2,77 @@
 #ifndef __COLLISION_BSP_DEFINITIONS_H__
 #define __COLLISION_BSP_DEFINITIONS_H__
 
-/* ---------- headers */
+#include "omaha\math\real_math.h"
+#include "omaha\physics\bsp3d.h"
 
-/* ---------- constants */
+struct collision_vertex
+{
+    real_point3d point;
+    unsigned short first_edge_index;
+    short sink;
+};
 
-/* ---------- definitions */
+struct large_collision_vertex
+{
+    real_point3d point;
+    long first_edge_index;
+    long sink;
+};
 
-/* ---------- prototypes */
+struct collision_edge
+{
+    unsigned short vertex_indices[2];
+    unsigned short edge_indices[2];
+    short surface_indices[2];
+};
 
-/* ---------- globals */
+struct large_collision_edge
+{
+    long vertex_indices[2];
+    long edge_indices[2];
+    long surface_indices[2];
+};
 
-/* ---------- public code */
+struct collision_surface
+{
+    unsigned short plane_index;
+    short first_leaf_index;
+    short material_index;
+    short unknown_06;
+    unsigned short breakable_surface_index;
+    unsigned char flags;
+    unsigned char best_plane_calculation_vertex_index;
+};
+
+struct large_collision_surface
+{
+    long plane_index;
+    long first_leaf_index;
+    short material_index;
+    short unknown_0A;
+    short breakable_surface_index;
+    unsigned char flags;
+    unsigned char best_plane_calculation_vertex_index;
+};
+
+struct collision_bsp : public bsp3d
+{
+};
+
+struct large_collision_bsp : public large_bsp3d
+{
+};
+
+struct collision_bsp_test_sphere_result
+{
+    long surface_count;
+    long surface_indices[256];
+    long surface_padding[256];
+    long edge_count;
+    long edge_indices[256];
+    long edge_padding[256];
+    long vertex_count;
+    long vertex_indices[256];
+};
 
 #endif // __COLLISION_BSP_DEFINITIONS_H__
-

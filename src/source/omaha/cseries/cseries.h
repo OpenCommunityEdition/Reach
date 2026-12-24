@@ -77,6 +77,9 @@ unsigned long count_bits(t_type value)
 extern char const g_zero_buffer[];
 extern union argb_color const * global_real_argb_white;
 extern union argb_color const * global_real_argb_black;
+extern union argb_color const * global_real_argb_red;
+extern union argb_color const * global_real_argb_green;
+extern union argb_color const * global_real_argb_blue;
 
 /* ---------- public code */
 

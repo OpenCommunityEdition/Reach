@@ -1,0 +1,261 @@
+{
+  "cluster": "collision_features",
+  "description": "TU #2: collision_features (34 funcs, 18000B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_features.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/physics/bsp3d.h",
+    "src/source/omaha/physics/collision_bsp.h",
+    "src/source/omaha/physics/collision_bsp_definitions.h",
+    "src/source/omaha/physics/collision_bsp_references.h",
+    "src/source/omaha/physics/collision_features.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h",
+    "src/source/omaha/structures/structure_seams.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_features_new",
+      "symbol": "?collision_features_new@@YAXPAUcollision_feature_list@@@Z",
+      "rva": "0x83410D80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_from_point",
+      "symbol": "?collision_features_from_point@@YAXPBTreal_point3d@@MMJKJJEEFPAUcollision_feature_list@@@Z",
+      "rva": "0x83410DB0",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_from_line",
+      "symbol": "?collision_features_from_line@@YAXPBTreal_point3d@@PBTvector3d@@MMJKJJEEFPAUcollision_feature_list@@@Z",
+      "rva": "0x834110B0",
+      "size_bytes": 1616,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_from_polygon",
+      "symbol": "?collision_features_from_polygon@@YAXFPBTreal_point3d@@PBUplane3d@@MMJKJJEEFPAUcollision_feature_list@@@Z",
+      "rva": "0x83411700",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_sphere_test_point",
+      "symbol": "?collision_sphere_test_point@@YA_NPBUcollision_sphere@@PBTreal_point3d@@PAMPAUplane3d@@@Z",
+      "rva": "0x83411AF8",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_cylinder_test_point",
+      "symbol": "?collision_cylinder_test_point@@YA_NPBUcollision_cylinder@@PBTreal_point3d@@PAMPAUplane3d@@@Z",
+      "rva": "0x83411C10",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_prism_test_point",
+      "symbol": "?collision_prism_test_point@@YA_NPBUcollision_prism@@PBTreal_point3d@@PAMPAUplane3d@@@Z",
+      "rva": "0x83411DC8",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_test_point",
+      "symbol": "?collision_features_test_point@@YA_NPBUcollision_feature_list@@PBTreal_point3d@@PAUcollision_plane@@@Z",
+      "rva": "0x83411FA0",
+      "size_bytes": 1072,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_sphere_test_vector",
+      "symbol": "?collision_sphere_test_vector@@YA_NPBUcollision_sphere@@PBTreal_point3d@@PBTvector3d@@PAMPAUplane3d@@@Z",
+      "rva": "0x834123D0",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_cylinder_test_vector",
+      "symbol": "?collision_cylinder_test_vector@@YA_NPBUcollision_cylinder@@PBTreal_point3d@@PBTvector3d@@PAMPAUplane3d@@@Z",
+      "rva": "0x834125A8",
+      "size_bytes": 1072,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_prism_test_vector",
+      "symbol": "?collision_prism_test_vector@@YA_NPBUcollision_prism@@PBTreal_point3d@@PBTvector3d@@PAMPAUplane3d@@@Z",
+      "rva": "0x834129D8",
+      "size_bytes": 996,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_test_vector",
+      "symbol": "?collision_features_test_vector@@YA_NPBUcollision_feature_list@@PBTreal_point3d@@PBTvector3d@@PAUcollision_plane@@@Z",
+      "rva": "0x83412DC0",
+      "size_bytes": 1284,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "render_debug_collision_sphere",
+      "symbol": "?render_debug_collision_sphere@@YAXPBUcollision_sphere@@PBTargb_color@@@Z",
+      "rva": "0x834132C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "render_debug_collision_cylinder",
+      "symbol": "?render_debug_collision_cylinder@@YAXPBUcollision_cylinder@@PBTargb_color@@@Z",
+      "rva": "0x83413308",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "render_debug_collision_prism",
+      "symbol": "?render_debug_collision_prism@@YAXPBUcollision_prism@@PBTargb_color@@@Z",
+      "rva": "0x83413350",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "render_debug_collision_features",
+      "symbol": "?render_debug_collision_features@@YAXPBUcollision_feature_list@@@Z",
+      "rva": "0x83413538",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_from_vertex",
+      "symbol": "?collision_features_from_vertex@@YAXVc_collision_bsp_reference@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413780",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_from_edge",
+      "symbol": "?collision_features_from_edge@@YAXVc_collision_bsp_reference@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413870",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_features_from_surface",
+      "symbol": "?collision_features_from_surface@@YAXVc_collision_bsp_reference@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413960",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "collision_bsp_get_features_in_sphere",
+      "symbol": "?collision_bsp_get_features_in_sphere@@YAXVc_collision_bsp_reference@@PBUcollision_bsp_test_sphere_result@@PBUreal_matrix4x3@@MMJKJJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413A50",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_features_from_vertex_internal@Us_small_bsp_types",
+      "symbol": "??$collision_features_from_vertex_internal@Us_small_bsp_types@@@@YAXPBUcollision_bsp@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413B50",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_features_from_vertex_internal@Us_large_bsp_types",
+      "symbol": "??$collision_features_from_vertex_internal@Us_large_bsp_types@@@@YAXPBUlarge_collision_bsp@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413C48",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_features_from_edge_internal@Us_small_bsp_types",
+      "symbol": "??$collision_features_from_edge_internal@Us_small_bsp_types@@@@YAXPBUcollision_bsp@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413D38",
+      "size_bytes": 676,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_features_from_edge_internal@Us_large_bsp_types",
+      "symbol": "??$collision_features_from_edge_internal@Us_large_bsp_types@@@@YAXPBUlarge_collision_bsp@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83413FE0",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_features_from_surface_internal@Us_small_bsp_types",
+      "symbol": "??$collision_features_from_surface_internal@Us_small_bsp_types@@@@YAXPBUcollision_bsp@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x83414278",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_features_from_surface_internal@Us_large_bsp_types",
+      "symbol": "??$collision_features_from_surface_internal@Us_large_bsp_types@@@@YAXPBUlarge_collision_bsp@@JPBUreal_matrix4x3@@MMJKJPAUcollision_feature_list@@@Z",
+      "rva": "0x834143E8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_bsp_get_features_in_sphere_internal@Us_small_bsp_types",
+      "symbol": "??$collision_bsp_get_features_in_sphere_internal@Us_small_bsp_types@@@@YAXPBUcollision_bsp@@PBUcollision_bsp_test_sphere_result@@PBUreal_matrix4x3@@MMJKJJPAUcollision_feature_list@@@Z",
+      "rva": "0x83414558",
+      "size_bytes": 1380,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "structure_bsp_surface_is_active",
+      "symbol": "?structure_bsp_surface_is_active@@YA_NJJ@Z",
+      "rva": "0x83414AC0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "structure_bsp_edge_is_active",
+      "symbol": "?structure_bsp_edge_is_active@@YA_NJJ@Z",
+      "rva": "0x83414BC8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "structure_bsp_vertex_is_active",
+      "symbol": "?structure_bsp_vertex_is_active@@YA_NJJ@Z",
+      "rva": "0x83414CA0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "$collision_bsp_get_features_in_sphere_internal@Us_large_bsp_types",
+      "symbol": "??$collision_bsp_get_features_in_sphere_internal@Us_large_bsp_types@@@@YAXPBUlarge_collision_bsp@@PBUcollision_bsp_test_sphere_result@@PBUreal_matrix4x3@@MMJKJJPAUcollision_feature_list@@@Z",
+      "rva": "0x83414E08",
+      "size_bytes": 1380,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84FC9480",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84FC94B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84FC94E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_features.cpp"
+    }
+  ]
+}

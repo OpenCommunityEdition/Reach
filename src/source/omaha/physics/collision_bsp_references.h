@@ -2,17 +2,51 @@
 #ifndef __COLLISION_BSP_REFERENCES_H__
 #define __COLLISION_BSP_REFERENCES_H__
 
-/* ---------- headers */
+struct structure_bsp;
+struct collision_bsp;
+struct large_collision_bsp;
 
-/* ---------- constants */
+class c_collision_bsp_reference
+{
+public:
+    c_collision_bsp_reference(structure_bsp const * bsp);
+    collision_bsp const * get_small_bsp(void) const;
+    large_collision_bsp const * get_large_bsp(void) const;
 
-/* ---------- definitions */
+    void const * m_bsp;
+    long m_reference_type;
+};
 
-/* ---------- prototypes */
+class c_collision_surface_reference
+{
+public:
+    c_collision_surface_reference(c_collision_bsp_reference bsp_reference, long surface_index);
+    long get_material_index(void) const;
 
-/* ---------- globals */
+    c_collision_bsp_reference m_bsp;
+    long m_surface_index;
+};
 
-/* ---------- public code */
+class c_collision_edge_reference
+{
+public:
+    c_collision_edge_reference(c_collision_bsp_reference bsp_reference, long edge_index);
+    long get_vertex_index(long end_index) const;
+    long get_edge_index(long end_index) const;
+    long get_surface_index(long side_index) const;
+
+    c_collision_bsp_reference m_bsp;
+    long m_edge_index;
+};
+
+class c_collision_vertex_reference
+{
+public:
+    c_collision_vertex_reference(c_collision_bsp_reference bsp_reference, long vertex_index);
+    long get_first_edge_index(void) const;
+
+    c_collision_bsp_reference m_bsp;
+    long m_vertex_index;
+};
 
 #endif // __COLLISION_BSP_REFERENCES_H__
-

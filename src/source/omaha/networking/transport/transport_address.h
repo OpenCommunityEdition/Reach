@@ -39,6 +39,10 @@ private:
 /* ---------- prototypes */
 
 extern bool transport_address_valid(transport_address const * address);
+extern bool transport_address_equivalent(transport_address const * address1, transport_address const * address2, bool compare_port);
+extern char const * transport_address_get_string(transport_address const * address);
+extern void transport_get_listen_address(transport_address * address, unsigned short port);
+extern void transport_get_broadcast_address(transport_address * address, unsigned short port);
 
 /* ---------- globals */
 

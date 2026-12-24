@@ -67,6 +67,7 @@ public:
     void pop_position(bool reset);
     bool error_occurred(void) const;
     void set_data(unsigned char * data, long data_length);
+    unsigned char const * get_data(long * data_length) const;
     void begin_writing(long maximum_size);
     void begin_reading(void);
     void finish_writing(long * out_size);

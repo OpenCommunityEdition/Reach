@@ -35,7 +35,9 @@ typedef void (*transport_transition_function)(void *);
 
 /* ---------- prototypes */
 
+extern bool transport_available(void);
 extern long transport_get_packet_overhead(long transport_type, e_with_voice with_voice);
+extern long transport_get_packet_maximum_payload(long transport_type);
 extern bool transport_is_wireless(void);
 extern e_online_nat_type online_get_nat_type(void);
 

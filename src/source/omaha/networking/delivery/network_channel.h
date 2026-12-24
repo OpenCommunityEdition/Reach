@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\networking\messages\network_message_gateway.h"
+#include "omaha\networking\transport\transport_address.h"
 
 /* ---------- constants */
 
@@ -43,11 +44,16 @@ enum e_network_read_result
     _network_read_result_corrupt = 3,
 };
 
+enum e_network_channel_activity
+{
+    _network_channel_activity_5 = 5,
+    k_network_channel_activity_count
+};
+
 /* ---------- definitions */
 
 class c_bitstream;
 class c_network_message_queue;
-class c_transport_address_list;
 
 struct s_received_packet_info
 {
@@ -74,12 +80,14 @@ class c_network_channel
 {
 public:
     e_network_channel_state get_state(void) const;
+    bool allocated(void) const;
     bool connected(void) const
     {
         return get_state() == _network_channel_state_connected;
     }
     bool closed(void) const;
     bool established(void) const;
+    bool idle(void);
     unsigned long get_identifier(void) const;
     unsigned long get_remote_identifier(void) const;
     char const * get_name(void) const;
@@ -89,11 +97,21 @@ public:
     void close(e_network_channel_closure_reason reason);
     void establish(unsigned long remote_identifier);
     void send_message(e_network_channel_message_queue queue_type, e_network_message_type message_type, long data_length, void const * data);
+    bool receive_packet(c_bitstream * packet, long size_on_wire, unsigned long reception_time, bool out_of_order);
+    void notify_destination_unreachable(void);
+    void update_activity(e_network_channel_activity activity);
+    bool is_remote_address_valid_for_channel(transport_address const * address) const;
 
     static char const * get_closure_reason_string(e_network_channel_closure_reason reason);
+
+private:
+    unsigned char m_pad_0000[0x1630];
+    c_transport_address_list m_remote_address_list;
 };
 
 /* ---------- prototypes */
+
+extern c_network_channel * network_channel_iterate(c_network_channel const * channel);
 
 /* ---------- globals */
 

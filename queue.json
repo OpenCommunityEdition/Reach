@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T03:17:00Z",
+  "updated_at": "2026-12-24T08:18:00Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -206,17 +206,6 @@
       "size_bytes": 260,
       "oracle_verdict": "UNMATCHED in scratch preflight (15.00.8153 /Od codegen divergence)",
       "reason": "Parked before Batch B dispatch due to XDK 9328 cl.exe 15.00.8153 /Od compiler-version codegen divergence."
-    },
-    {
-      "tu_file": "src/source/omaha/memory/lruv_cache.cpp",
-      "category": "compiler_version_codegen_mismatch",
-      "matched_without_blocker": "115/117 BYTE_MATCH in scratch probe (only lruv_cache_get_page_usage and lruv_render_page_usage diverge)",
-      "blocked_function": "?lruv_cache_get_page_usage@@YAXPAUs_lruv_cache@@PAE@Z / ?lruv_render_page_usage@@YAXPAUs_lruv_cache@@PBDP6APBTrgb_color@@PAXJE@ZJJ@Z",
-      "rva": "0x8338C508 / 0x8338E410",
-      "size_bytes": 1468,
-      "oracle_verdict": "UNMATCHED in Batch C preflight (115/117 matched; remaining 2 diverge on XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0)",
-      "instruction_diff": "Remaining 2/117 functions in lruv_cache.cpp hit 15.00.8153 vs 16.0.11886.0 /Od codegen divergences after 115/117 matched cleanly.",
-      "reason": "Parked before Batch C dispatch to keep Batch C 100%-complete."
     },
     {
       "tu_file": "src/source/omaha/cache/cache_file_bulk_reader.cpp",
@@ -706,6 +695,38 @@
       "text_bytes": 8860,
       "status": "ACCEPTED",
       "commit": "9761f7d"
+    },
+    {
+      "cluster": "lruv_cache",
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp",
+      "functions": 117,
+      "text_bytes": 27476,
+      "status": "ACCEPTED",
+      "commit": "3e05e55"
+    },
+    {
+      "cluster": "cui_render_context",
+      "tu_file": "src/source/omaha/interface/cui/cui_render_context.cpp",
+      "functions": 132,
+      "text_bytes": 29944,
+      "status": "ACCEPTED",
+      "commit": "3e05e55"
+    },
+    {
+      "cluster": "network_bandwidth",
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp",
+      "functions": 161,
+      "text_bytes": 33504,
+      "status": "ACCEPTED",
+      "commit": "3e05e55"
+    },
+    {
+      "cluster": "network_session_parameters_game",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_game.cpp",
+      "functions": 105,
+      "text_bytes": 23432,
+      "status": "ACCEPTED",
+      "commit": "3e05e55"
     }
   ]
 }

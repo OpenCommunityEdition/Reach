@@ -2319,5 +2319,50 @@
     "unique_bodies": 2457,
     "commit_sha": "713ba0ada1c3594e7ff1efe824a73f8eee44d5b4",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "batch-k-01",
+    "timestamp_utc": "2026-12-24T08:17:27.251065+00:00",
+    "worker": "agy",
+    "cluster": "batch:lruv_cache+cui_render_context+network_bandwidth+network_session_parameters_game",
+    "clusters": [
+      "lruv_cache",
+      "cui_render_context",
+      "network_bandwidth",
+      "network_session_parameters_game"
+    ],
+    "allowed_files": [
+      "src/source/omaha/memory/lruv_cache.cpp",
+      "src/source/omaha/interface/cui/cui_render_context.cpp",
+      "src/source/omaha/networking/logic/network_bandwidth.cpp",
+      "src/source/omaha/networking/session/network_session_parameters_game.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (3964/3964 BYTE_MATCH, 2777 unique bodies, 1,019,888 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/interface/cui/cui_render_context.cpp",
+      "src/source/omaha/memory/lruv_cache.cpp",
+      "src/source/omaha/networking/logic/network_bandwidth.cpp",
+      "src/source/omaha/networking/session/network_session_parameters_game.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 352408,
+    "usage": {
+      "input_tokens": 436767,
+      "output_tokens": 65659,
+      "thinking_tokens": 2775,
+      "cache_read_tokens": 817633,
+      "total_tokens": 502426
+    },
+    "conversation_id": "a9b0d617-aa95-471c-81fc-36faa3571ca2",
+    "baseline_verified_text_bytes": 905532,
+    "after_verified_text_bytes": 1019888,
+    "net_new_verified_text_bytes": 114356,
+    "unique_bodies": 2777,
+    "commit_sha": "3e05e55a65acee6ae5fb936d708edfb4656db4c5",
+    "worktree_cleaned": true
   }
 ]

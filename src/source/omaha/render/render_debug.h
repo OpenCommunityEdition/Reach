@@ -11,6 +11,9 @@
 /* ---------- prototypes */
 
 extern void render_debug_string_force_simple_font(char const * string);
+extern void render_debug_line(bool immediate, union real_point3d const * p0, union real_point3d const * p1, union argb_color const * color);
+extern void render_debug_sphere(bool immediate, union real_point3d const * center, float radius, union argb_color const * color);
+extern void render_debug_cylinder(bool immediate, union real_point3d const * base, union vector3d const * height, float radius, union argb_color const * color);
 
 /* ---------- globals */
 

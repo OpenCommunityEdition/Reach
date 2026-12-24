@@ -2,17 +2,17 @@
 #define __BSP3D_H__
 #pragma once
 
-/* ---------- headers */
+struct plane3d;
 
-/* ---------- constants */
+struct bsp3d
+{
+};
 
-/* ---------- definitions */
+struct large_bsp3d
+{
+};
 
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
+extern plane3d * bsp3d_get_plane_from_designator(bsp3d const * bsp, long plane_designator, bool flipped, plane3d * plane);
+extern plane3d * bsp3d_get_plane_from_designator(large_bsp3d const * bsp, long plane_designator, bool flipped, plane3d * plane);
 
 #endif // __BSP3D_H__
-

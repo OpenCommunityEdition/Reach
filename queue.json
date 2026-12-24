@@ -406,6 +406,15 @@
       "rva": "0x82DCF2D8 / 0x82DCF610 / 0x82DCF658",
       "size_bytes": 25660,
       "reason": "Frozen 9804af2 oracle lacks COFF weak-external (scl=105) + merged_* scalar-deleting-destructor resolution in ??_7c_draw_string@@6B@ vtable reloc ('??_Ec_draw_string@@UAAPAXI@Z' -> merged_82DCF610). Swapped to clean TU."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/sector_surface_bsp.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "10/35 BYTE_MATCH in ssb_probe.cpp preflight (25,424B total, 35 funcs)",
+      "blocked_function": "?create_edge_refs@@... / ?bsp2d_node_split_surface@@... / ?bsp2d_node_split_edge@@... / ?flood_fill_untouched_surface@@...",
+      "rva": "0x83990438 / 0x83993750 / 0x83993A50 / 0x83994C68",
+      "size_bytes": 25424,
+      "reason": "XDK 9328 cl.exe 15.00.8153 emits lwzx+stw after stwx for BIT_VECTOR_SET_FLAG ternary (? |= : &= ~), whereas retail 16.0.11886.0 caches (a|b) in stack temp before stwx. Parked in queue.json and swapped to clean TU."
     }
   ],
   "sprint_clusters": [

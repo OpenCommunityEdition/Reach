@@ -778,6 +778,14 @@
       "text_bytes": 20560,
       "status": "ACCEPTED",
       "commit": "878e24f"
+    },
+    {
+      "cluster": "game_grief",
+      "tu_file": "src/source/omaha/game/game_grief.cpp",
+      "functions": 80,
+      "text_bytes": 18004,
+      "status": "ACCEPTED",
+      "commit": "64cd59a"
     }
   ]
 }

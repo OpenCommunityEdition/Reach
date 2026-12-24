@@ -2400,5 +2400,41 @@
     "unique_bodies": 2804,
     "commit_sha": "9f8506c11ee017dd2523a7538282ecb7ebdf0d5e",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu2-collision-features-01",
+    "timestamp_utc": "2026-12-24T09:52:10.901115+00:00",
+    "worker": "agy",
+    "cluster": "collision_features",
+    "clusters": [
+      "collision_features"
+    ],
+    "allowed_files": [
+      "src/source/omaha/physics/collision_features.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (4051/4051 BYTE_MATCH, 2833 unique bodies, 1,055,076 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/physics/collision_features.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 102126,
+    "usage": {
+      "input_tokens": 98543,
+      "output_tokens": 14971,
+      "thinking_tokens": 714,
+      "cache_read_tokens": 211775,
+      "total_tokens": 113514
+    },
+    "conversation_id": "a85ffcb3-91bd-4527-84e5-f3e8691ebb46",
+    "baseline_verified_text_bytes": 1037076,
+    "after_verified_text_bytes": 1055076,
+    "net_new_verified_text_bytes": 18000,
+    "unique_bodies": 2833,
+    "commit_sha": "414deab86a32f477bcbb8fd66ad61f6d4994cee2",
+    "worktree_cleaned": true
   }
 ]

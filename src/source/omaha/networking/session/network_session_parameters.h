@@ -22,6 +22,11 @@ enum e_session_game_start_error
     k_session_game_start_error_count = 73
 };
 
+enum e_session_game_start_warning
+{
+    k_session_game_start_warning_count = 3
+};
+
 enum e_session_game_start_status
 {
     _session_game_start_status_7 = 7,
@@ -84,11 +89,13 @@ struct s_network_session_parameter_game_start_status
     s_network_session_parameter_game_start_status(void);
 
     c_enum<e_session_game_start_status, char, 0, k_session_game_start_status_count> start_status;
-    unsigned char m_pad_01[7];
+    c_enum<e_session_game_start_warning, char, 0, k_session_game_start_warning_count> start_warning;
+    unsigned char m_pad_02[2];
+    c_flags<long, unsigned long, 16> player_warning_mask;
     c_enum<e_session_game_start_error, char, 0, k_session_game_start_error_count> start_error;
     unsigned char m_pad_09[3];
-    c_flags_no_init<long, unsigned long, 16> map_precache_mask;
-    long map_precache_progress;
+    c_flags<long, unsigned long, 16> player_error_mask;
+    long map_load_progress;
 };
 
 struct s_network_session_matchmaking_hopper_team_data
@@ -144,7 +151,7 @@ class c_network_session_parameter_life_cycle :
 {
 public:
     bool set_state(e_life_cycle_state state);
-    unsigned char m_pad_04[0xFC];
+    unsigned char m_pad_70[0x100 - sizeof(c_network_session_parameter_base)];
 };
 
 class c_network_session_parameter_ui_game_mode :
@@ -153,16 +160,32 @@ class c_network_session_parameter_ui_game_mode :
 public:
     e_gui_game_mode const * get(void) const;
     bool set(e_gui_game_mode mode);
-    unsigned char m_pad_04[0x74];
+};
+
+struct s_network_session_parameter_initial_participants
+{
+    bool initial_participants_exist;
+    union
+    {
+        game_machine_options initial_machines;
+        struct
+        {
+            unsigned long machine_valid_mask;
+            s_machine_identifier machine_identifiers[16];
+            bool local_machine_exists;
+            s_machine_identifier local_machine_identifier;
+            unsigned char pad_6B;
+        };
+    };
+    game_player_options initial_players[k_maximum_players];
 };
 
 class c_network_session_parameter_initial_participants :
-    public c_network_session_parameter_base
+    public c_generic_network_session_parameter_data<s_network_session_parameter_initial_participants>
 {
 public:
     bool get(game_machine_options const ** machine_options, game_player_options const ** player_options) const;
     bool set(game_machine_options const * machine_options, game_player_options const * player_options);
-    unsigned char m_pad_04[0x224C];
 };
 
 class c_network_session_parameter_game_variant :
@@ -171,7 +194,7 @@ class c_network_session_parameter_game_variant :
 public:
     c_game_variant const * get(void) const;
     bool set(c_game_variant const * variant);
-    unsigned char m_pad_04[0x290E8];
+    unsigned char m_pad_70[0x290EC - sizeof(c_network_session_parameter_base)];
 };
 
 class c_network_session_parameter_map_variant :
@@ -180,7 +203,7 @@ class c_network_session_parameter_map_variant :
 public:
     c_map_variant const * get(void) const;
     bool set(c_map_variant const * variant);
-    unsigned char m_pad_04[0x29440];
+    unsigned char m_pad_70[0x29444 - sizeof(c_network_session_parameter_base)];
 };
 
 enum e_parameter_change_request_source
@@ -209,42 +232,31 @@ public:
     c_network_session_parameter_life_cycle m_life_cycle; // 0x00080
     c_network_session_parameter_ui_game_mode m_ui_game_mode; // 0x00180
     c_generic_network_session_parameter<s_network_session_parameter_map> m_map; // 0x001F8
-    unsigned char m_pad_001FC[0x00458 - 0x001FC];
     c_network_session_parameter_initial_participants m_initial_participants; // 0x00458
     c_generic_network_session_parameter<unsigned __int64> m_game_instance; // 0x026A8
-    unsigned char m_pad_026AC[0x02728 - 0x026AC];
     c_generic_network_session_parameter<long> m_random_seed; // 0x02728
-    unsigned char m_pad_0272C[0x027A0 - 0x0272C];
     c_generic_network_session_parameter<e_language> m_language; // 0x027A0
-    unsigned char m_pad_027A4[0x02818 - 0x027A4];
     c_generic_network_session_parameter<long> m_determinism_version; // 0x02818
-    unsigned char m_pad_0281C[0x02890 - 0x0281C];
     c_generic_network_session_parameter<e_network_game_simulation_protocol> m_simulation_protocol; // 0x02890
-    unsigned char m_pad_02894[0x02908 - 0x02894];
     c_generic_network_session_parameter<e_campaign_difficulty_level> m_campaign_difficulty; // 0x02908
-    unsigned char m_pad_0290C[0x02980 - 0x0290C];
     c_generic_network_session_parameter<c_flags<e_game_skulls, unsigned long, k_game_skulls_count> > m_campaign_active_skulls; // 0x02980
-    unsigned char m_pad_02984[0x029F8 - 0x02984];
     c_generic_network_session_parameter<e_campaign_metagame_scoring> m_campaign_metagame_scoring; // 0x029F8
-    unsigned char m_pad_029FC[0x02A70 - 0x029FC];
     c_generic_network_session_parameter<short> m_campaign_insertion_point; // 0x02A70
-    unsigned char m_pad_02A74[0x02B5C - 0x02A74];
+    unsigned char m_pad_02AE4[0x02B5C - 0x02A70 - sizeof(c_generic_network_session_parameter<short>)];
     c_network_session_parameter_game_variant m_game_variant; // 0x02B5C
     c_network_session_parameter_map_variant m_map_variant; // 0x2BC48
     c_generic_network_session_parameter<s_saved_film_description> m_saved_film_description; // 0x5508C
-    unsigned char m_pad_55090[0x55544 - 0x55090];
     c_generic_network_session_parameter<s_network_session_parameter_game_start_status> m_game_start_status; // 0x55544
-    unsigned char m_pad_55548[0x580BC - 0x55548];
+    unsigned char m_pad_555DC[0x580BC - 0x55544 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_game_start_status>)];
     c_generic_network_session_parameter<s_network_session_matchmaking_hopper_list> m_matchmaking_hopper_list; // 0x580BC
-    unsigned char m_pad_580C0[0x59350 - 0x580C0];
+    unsigned char m_pad_58C5C[0x59350 - 0x580BC - sizeof(c_generic_network_session_parameter<s_network_session_matchmaking_hopper_list>)];
     c_generic_network_session_parameter<s_network_session_matchmaking_hopper> m_matchmaking_hopper; // 0x59350
-    unsigned char m_pad_59354[0x594A8 - 0x59354];
     c_generic_network_session_parameter<bool> m_end_game; // 0x594A8
-    unsigned char m_pad_594AC[0x5BA28 - 0x594AC];
+    unsigned char m_pad_5951A[0x5BA28 - 0x594A8 - sizeof(c_generic_network_session_parameter<bool>)];
     c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration> m_matchmaking_game_configuration; // 0x5BA28
-    unsigned char m_pad_5BA2C[0x5BD38 - 0x5BA2C];
+    unsigned char m_pad_5BAC4[0x5BD38 - 0x5BA28 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration>)];
     c_network_session_parameter_quality m_quality; // 0x5BD38
-    unsigned char m_pad_5BD3C[0x67408 - 0x0AF18 - 0x5BD38 - sizeof(c_network_session_parameter_quality)];
+    unsigned char m_pad_5BDA8[0x67408 - 0x0AF18 - 0x5BD38 - sizeof(c_network_session_parameter_quality)];
 };
 
 /* ---------- prototypes */

@@ -1,12 +1,50 @@
+#pragma once
 #ifndef __DRAW_STRING_H__
 #define __DRAW_STRING_H__
-#pragma once
 
 /* ---------- headers */
 
 /* ---------- constants */
 
+enum e_font_id
+{
+    _font_terminal = 0,
+};
+
+enum e_text_justification
+{
+    _text_justification_left = 0,
+    _text_justification_right,
+    _text_justification_center,
+    k_text_justification_count,
+};
+
+enum e_text_drop_shadow_style
+{
+    _shadow_none = 0,
+    _shadow_drop,
+    _shadow_outline,
+    k_text_drop_shadow_style_count,
+};
+
 /* ---------- definitions */
+
+union argb_color;
+
+class c_draw_string
+{
+public:
+    c_draw_string(void);
+    virtual ~c_draw_string(void);
+
+    void set_font(e_font_id font);
+    void set_color(argb_color const * color);
+    void set_shadow_color(argb_color const * color);
+    short get_line_height(void) const;
+
+protected:
+    unsigned char m_draw_string_data[252];
+};
 
 /* ---------- prototypes */
 
@@ -15,4 +53,3 @@
 /* ---------- public code */
 
 #endif // __DRAW_STRING_H__
-

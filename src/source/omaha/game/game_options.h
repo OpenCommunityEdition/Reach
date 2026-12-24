@@ -134,9 +134,10 @@ struct s_game_matchmaking_options
 
 struct game_machine_options
 {
-    unsigned char m_pad_00[0x64];
-    bool valid;
-    unsigned char identifier[6];
+    unsigned long machine_valid_mask;
+    s_machine_identifier machine_identifiers[16];
+    bool local_machine_exists;
+    s_machine_identifier local_machine_identifier;
     unsigned char m_pad_6B;
 };
 
@@ -147,12 +148,20 @@ struct game_player_options
     bool valid;
     bool player_left_game;
     unsigned char m_pad_02[2];
-    long player_left_game_time;
+    union
+    {
+        long player_left_game_time;
+        long fireteam_index;
+    };
     c_enum<e_input_user_index, char, _input_user_0, k_number_of_input_users> input_user_index;
     unsigned char m_pad_09[3];
     e_controller_index controller_index;
     s_machine_identifier machine_identifier;
-    s_player_identifier identifier;
+    union
+    {
+        s_player_identifier identifier;
+        s_player_identifier player_identifier;
+    };
     unsigned char m_pad_1E[2];
     s_player_configuration configuration;
 };

@@ -15,9 +15,19 @@ public:
     virtual void deallocate(void * ptr, char const * file, long line) = 0;
 };
 
+class c_null_allocation : public c_allocation_interface
+{
+public:
+    c_null_allocation(void);
+    virtual void * allocate(unsigned int size, char const * file, long line, char const * group, char const * type, char const * name);
+    virtual void deallocate(void * ptr, char const * file, long line);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern class c_null_allocation * g_null_allocation;
 
 /* ---------- public code */
 

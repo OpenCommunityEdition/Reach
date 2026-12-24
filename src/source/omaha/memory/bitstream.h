@@ -90,8 +90,13 @@ public:
     unsigned __int64 read_qword(char const * name, long size_in_bits);
     void write_raw_data(char const * name, void const * data, long size_in_bits);
     void read_raw_data(char const * name, void * data, long size_in_bits);
+    void write_string(char const * name, char const * string, long maximum_length);
+    void read_string(char const * name, char * string, long maximum_length);
     void write_string_utf8(char const * name, utf8 const * string, long maximum_length);
     void read_string_utf8(char const * name, utf8 * string, long maximum_length);
+    void write_quantized_real(char const * name, float value, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints);
+    float read_quantized_real(char const * name, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints);
+    static bool compare_quantized_reals(float a, float b, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints, bool unknown);
 
     template<typename t_enum>
     void write_enum(char const * name, t_enum enum_value)
@@ -153,7 +158,7 @@ public:
     template<typename t_flags>
     void read_flags(char const * name, t_flags * out_value)
     {
-        out_value->set_unsafe(static_cast<unsigned char>(read_integer(name, t_flags::k_maximum_flag_count)));
+        out_value->set_unsafe(read_integer(name, t_flags::k_maximum_flag_count));
     }
 
     template<unsigned long k_maximum_count, typename t_value>

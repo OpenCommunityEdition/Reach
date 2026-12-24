@@ -85,6 +85,20 @@ public:
 };
 
 template<long k_maximum_count>
+char const * s_static_string<k_maximum_count>::append_print(char const * format, ...)
+{
+    long current_length = length();
+#line 165
+    assert_tag_debug_untracked_jul_11_2011(165, format);
+    assert_tag_debug_untracked_jul_11_2011(166, current_length>=0 && current_length<NUMBEROF(m_string));
+    va_list arglist;
+    va_start(arglist, format);
+    cvsnzprintf(m_string + current_length, k_maximum_count - current_length, format, arglist);
+    va_end(arglist);
+    return m_string;
+}
+
+template<long k_maximum_count>
 void s_static_string<k_maximum_count>::set_bounded(char const * string, long length)
 {
     long min_length = int_min<long>(k_maximum_count, length + 1);

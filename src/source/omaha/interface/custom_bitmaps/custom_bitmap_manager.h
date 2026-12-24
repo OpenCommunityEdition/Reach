@@ -8,11 +8,15 @@
 
 /* ---------- definitions */
 
+class c_custom_bitmap;
+
 /* ---------- prototypes */
+
+extern void custom_bitmap_acquire(c_custom_bitmap *bitmap);
+extern void custom_bitmap_release(c_custom_bitmap *bitmap);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __CUSTOM_BITMAP_MANAGER_H__
-

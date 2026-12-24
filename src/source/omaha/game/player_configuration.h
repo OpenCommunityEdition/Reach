@@ -31,7 +31,15 @@ enum e_player_configuration_from_client_update_bit
     k_player_configuration_from_client_update_bit_count = 17
 };
 
+enum e_player_configuration_encoding_type
+{
+    _player_configuration_encoding_simple = 0,
+    k_player_configuration_encoding_type_count
+};
+
 /* ---------- definitions */
+
+class c_bitstream;
 
 struct s_player_configuration_from_client
 {
@@ -55,8 +63,9 @@ struct s_player_voice_settings
 
 struct s_player_configuration_from_host
 {
+    unsigned char m_pad_00[0x20];
     c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum> team_index;
-    unsigned char m_data[0xE8 - 0xD9];
+    unsigned char m_data[0x30 - 0x21];
 };
 
 struct s_player_configuration
@@ -65,18 +74,24 @@ struct s_player_configuration
 
     union
     {
-        unsigned char m_client_data[0xD8];
+        unsigned char m_client_data[0xB8];
+        s_player_configuration_from_client client;
         struct
         {
             unsigned char m_pad_00[0x5E];
             c_flags_no_init<e_network_banhammer_ban_flags, unsigned short, 16> ban_flags;
-            unsigned char m_pad_60[0xD8 - 0x60];
+            unsigned char m_pad_60[0xB8 - 0x60];
         };
     };
     s_player_configuration_from_host host;
 };
 
 /* ---------- prototypes */
+
+extern void player_configuration_client_encode_simple(c_bitstream * packet, s_player_configuration_from_client const * configuration, e_player_configuration_encoding_type encoding_type);
+extern bool player_configuration_client_decode_simple(c_bitstream * packet, s_player_configuration_from_client * configuration, e_player_configuration_encoding_type encoding_type);
+extern void player_configuration_host_encode_simple(c_bitstream * packet, s_player_configuration_from_host const * configuration, e_player_configuration_encoding_type encoding_type);
+extern bool player_configuration_host_decode_simple(c_bitstream * packet, s_player_configuration_from_host * configuration, e_player_configuration_encoding_type encoding_type);
 
 /* ---------- globals */
 

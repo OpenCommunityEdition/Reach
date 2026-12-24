@@ -10,9 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void render_debug_string_force_simple_font(char const * string);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __RENDER_DEBUG_H__
-

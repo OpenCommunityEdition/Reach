@@ -26,9 +26,12 @@ enum e_network_channel_owner_state
 /* ---------- definitions */
 
 enum e_network_message_type;
+enum e_network_quality_context;
 
 class c_network_channel;
 struct s_network_message_connect_request;
+struct s_bandwidth_host_measurement;
+struct s_bandwidth_client_measurement;
 
 struct s_network_managed_channel_status
 {
@@ -36,6 +39,16 @@ struct s_network_managed_channel_status
     unsigned char m_pad_04[0x20 - 0x04];
     float average_rtt_ms;
     unsigned char m_pad_24[0x84 - 0x24];
+};
+
+struct s_network_channel_manager_global_status
+{
+    unsigned char m_pad_00[0x50];
+    long m_upstream_congestion_bps; // 0x50
+    unsigned char m_pad_54[0x14];
+    long m_average_latency_ms; // 0x68
+    long m_average_latency_variance_ms; // 0x6C
+    float m_average_packet_loss_pct; // 0x70
 };
 
 class c_network_channel_owner
@@ -69,7 +82,16 @@ public:
     bool channel_send_message(e_network_channel_manager_owner owner, long channel_index, bool a3, bool a4, e_network_message_type message_type, long data_length, void const * data);
     c_network_channel * channel_get_network_channel(e_network_channel_manager_owner owner, long channel_index);
     bool get_channel_status(long channel_index, s_network_managed_channel_status * status);
+    bool get_global_status(s_network_channel_manager_global_status * status);
     void handle_connect_request(transport_address const * address, s_network_message_connect_request const * message);
+    void set_online_network_environment(bool online);
+    void set_estimated_bandwidth(long upstream_bps, float reliability, float congestion_variance, bool a4);
+    void record_host_badness_at_end_of_bandwidth_tracking(void);
+    void record_client_badness_at_end_of_bandwidth_tracking(void);
+    void reset_bandwidth(void);
+    void reset_congestion_bandwidth(void);
+    bool get_host_bandwidth_results(s_bandwidth_host_measurement * measurement, e_network_quality_context * context) const;
+    bool get_client_bandwidth_results(s_bandwidth_client_measurement * measurement, e_network_quality_context * context) const;
 
     static long get_packet_minimum_game_data_bytes(void);
 };

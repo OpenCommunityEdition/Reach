@@ -280,12 +280,6 @@
       "reason": "101/102 BYTE_MATCH (29,316 / 29,844 B); remaining function ?is_completely_sorted@c_simulation_queue_array@@ABA_NXZ (528B, 93.2%) allocates r4..r9 under XDK 9328 15.00.8153 vs r10..r5 under retail 16.0.11886.0 (verified 13 AST variants)."
     },
     {
-      "tu_file": "src/source/omaha/networking/session/network_session_state.cpp",
-      "category": "compiler_version_codegen_mismatch",
-      "matched_without_blocker": "Pre-screened during Batch H (53 funcs, 26028B)",
-      "reason": "XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0 /Od codegen divergence identified during Batch H scouting; parked cleanly."
-    },
-    {
       "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_in_game.cpp",
       "category": "compiler_version_codegen_mismatch",
       "matched_without_blocker": "Pre-screened during Batch H (43 funcs, 28208B)",
@@ -367,11 +361,53 @@
     {
       "tu_file": "src/source/omaha/networking/session/network_session_state.cpp",
       "category": "compiler_version_codegen_mismatch",
-      "matched_without_blocker": "Pre-screened in Batch J scouting (nss_info.txt)",
+      "matched_without_blocker": "52/53 BYTE_MATCH (21,604B) in nss_probe.cpp",
       "blocked_function": "?idle_host_handoff@c_network_session@@AAAXXZ",
       "rva": "0x82A80990",
       "size_bytes": 26168,
-      "reason": "Pre-screened and parked cleanly before Batch J dispatch due to 15.00.8153 vs 16.0.11886.0 /Od codegen mismatch in session state handoff."
+      "reason": "Parked after Batch J/K preflight at 52/53 BYTE_MATCH (21,604B) due to 15.00.8153 vs 16.0.11886.0 /Od SET_FLAG ternary codegen mismatch in idle_host_handoff."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Batch K scouting (220 funcs, 39760B)",
+      "size_bytes": 39760,
+      "reason": "Frozen 9804af2 oracle limitation encountered during Batch K scouting; parked cleanly without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/simulation/simulation_encoding.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Batch K scouting (159 funcs, 46864B)",
+      "size_bytes": 46864,
+      "reason": "Frozen 9804af2 oracle limitation encountered during Batch K scouting; parked cleanly without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/animations/animation_debug.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Batch K scouting (117 funcs, 47240B)",
+      "size_bytes": 47240,
+      "reason": "Frozen 9804af2 oracle limitation encountered during Batch K scouting; parked cleanly without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Batch K scouting (231 funcs, 44040B)",
+      "size_bytes": 44040,
+      "reason": "Frozen 9804af2 oracle limitation encountered during Batch K scouting; parked cleanly without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/bitmaps/bitmaps.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Batch K scouting (64 funcs, 37408B)",
+      "size_bytes": 37408,
+      "reason": "Frozen 9804af2 oracle limitation encountered during Batch K scouting; parked cleanly without dispatching."
+    },
+    {
+      "tu_file": "src/source/omaha/eslib/inflate.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Batch K scouting (48 funcs, 23720B)",
+      "size_bytes": 23720,
+      "reason": "Frozen 9804af2 oracle bounded_leaf_extent() lacks neg xop=104 (IsPow2) encountered during Batch K scouting; parked cleanly."
     }
   ],
   "sprint_clusters": [

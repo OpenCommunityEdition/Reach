@@ -48,6 +48,7 @@ extern char * csstrnupr(char * s, unsigned int size);
 extern char * csstrnlwr(char * s, unsigned int size);
 extern char * csnzappendf(char * buffer, size_t size, char const * format, ...);
 extern char * csnzprintf(char * buffer, size_t size, char const *format, ...);
+extern long cvsnzprintf(char * buffer, size_t size, char const * format, va_list args);
 extern char * csstrtok(char * s, char const * delimiters, e_csstrtok_delimiter_mode delimiter_mode, csstrtok_data * data);
 
 extern "C" 

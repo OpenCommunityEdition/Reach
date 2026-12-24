@@ -10,7 +10,9 @@
 
 struct s_network_globals
 {
-    unsigned char m_pad_00[379];
+    unsigned char m_pad_00[366];
+    bool m_bandwidth_tracking_minimum_duration_disabled;
+    unsigned char m_pad_16F[379 - 367];
     bool m_send_logging_enabled;
 };
 

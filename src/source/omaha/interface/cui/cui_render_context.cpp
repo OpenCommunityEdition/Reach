@@ -1,767 +1,555 @@
 /* ---------- headers */
 
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
 #include "omaha\interface\cui\cui_render_context.h"
+#include "omaha\interface\cui\cui_render_buffer.h"
+#include "omaha\interface\cui\cui_screen_widget.h"
+#include "omaha\interface\custom_bitmaps\custom_bitmap_manager.h"
+#include "omaha\cseries\cseries.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include <string.h>
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_render_context.cpp"
 
 /* ---------- constants */
+
+float const c_cui_render_context::k_default_texture_camera_pixel_aspect_ratio = 1.0f;
+float const c_cui_render_context::k_default_texture_camera_exposure = 1.0f;
+float const c_cui_render_context::k_default_texture_camera_illum_scale = 1.0f;
+float const c_cui_render_context::k_default_texture_camera_near_plane = 0.001f;
+float const c_cui_render_context::k_default_texture_camera_far_plane = 10000.0f;
+float const c_cui_render_context::k_default_texture_camera_alpha_matte_distance = 10.0f;
+unsigned long const c_cui_render_context::k_default_texture_camera_render_flags = 0x000062BD;
+float const c_cui_render_context::k_default_horizontal_blur_size = 10.124f;
+float const c_cui_render_context::k_default_vertical_blur_size = 10.124f;
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+unsigned int get_explicit_shader_constant_list_size(c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants);
+void write_empty_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type);
+void write_matrix_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type, real_matrix4x3 const * matrix);
+void write_point_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type, real_point3d const * point);
+void write_explicit_shader_constant_list(c_cui_render_buffer * buffer, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants);
+void write_debug_widget_name_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type, long name);
+void release_custom_bitmap_resource(void * resource);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static float const c_cui_render_context::k_default_texture_camera_pixel_aspect_ratio; // "?k_default_texture_camera_pixel_aspect_ratio@c_cui_render_context@@2MB"
-// public: static float const c_cui_render_context::k_default_texture_camera_exposure; // "?k_default_texture_camera_exposure@c_cui_render_context@@2MB"
-// public: static float const c_cui_render_context::k_default_texture_camera_illum_scale; // "?k_default_texture_camera_illum_scale@c_cui_render_context@@2MB"
-// public: static float const c_cui_render_context::k_default_texture_camera_near_plane; // "?k_default_texture_camera_near_plane@c_cui_render_context@@2MB"
-// public: static float const c_cui_render_context::k_default_texture_camera_far_plane; // "?k_default_texture_camera_far_plane@c_cui_render_context@@2MB"
-// public: static float const c_cui_render_context::k_default_texture_camera_alpha_matte_distance; // "?k_default_texture_camera_alpha_matte_distance@c_cui_render_context@@2MB"
-// public: static unsigned long const c_cui_render_context::k_default_texture_camera_render_flags; // "?k_default_texture_camera_render_flags@c_cui_render_context@@2KB"
-// public: static float const c_cui_render_context::k_default_horizontal_blur_size; // "?k_default_horizontal_blur_size@c_cui_render_context@@2MB"
-// public: static float const c_cui_render_context::k_default_vertical_blur_size; // "?k_default_vertical_blur_size@c_cui_render_context@@2MB"
-
-// public: c_cui_render_context::c_cui_render_context(class c_cui_screen_widget *, class c_cui_render_buffer *);
-// public: bool c_cui_render_context::evaluate_string(class c_cui_component const *, long, wchar_t *, unsigned int);
-// public: void c_cui_render_context::add_resource(void (*)(void *), void *) const;
-// public: void c_cui_render_context::render_begin_container(long) const;
-// public: void c_cui_render_context::render_end_container(long) const;
-// public: void c_cui_render_context::render_textured_quad(union real_rectangle2d const *, union argb_color const *, class c_rasterizer_texture_ref, union real_rectangle2d const *) const;
-// protected: union argb_color c_cui_render_context::get_final_color(union argb_color const *) const;
-// public: void c_cui_render_buffer::end_command(void);
-// public: void c_cui_render_buffer_page::end_command(void);
-// public: void c_cui_render_context::render_simple_text(union real_rectangle2d const *, union argb_color const *, enum e_font_id, wchar_t const *) const;
-// unsigned int cui_buffer_get_length_encoded_wchar_string_size(unsigned int);
-// unsigned int cui_buffer_get_padded_size(unsigned int);
-// public: void c_cui_render_buffer::write_string(wchar_t const *, unsigned int);
-// public: void c_cui_render_buffer_page::write_string(wchar_t const *, unsigned int);
-// void cui_buffer_write_length_encoded_wchar_string(unsigned char **, unsigned int *, wchar_t const *, unsigned int);
-// public: void c_cui_render_context::render_complex_text(union real_rectangle2d const *, union argb_color const *, enum e_font_id, enum e_text_justification, enum e_text_drop_shadow_style, union argb_color const *, bool, bool, union real_point2d const *, float, float, wchar_t const *) const;
-// public: void c_cui_render_context::render_debug_text(union real_rectangle2d const *, union argb_color const *, char const *) const;
-// unsigned int cui_buffer_get_length_encoded_char_string_size(unsigned int);
-// public: void c_cui_render_buffer::write_string(char const *, unsigned int);
-// public: void c_cui_render_buffer_page::write_string(char const *, unsigned int);
-// void cui_buffer_write_length_encoded_char_string(unsigned char **, unsigned int *, char const *, unsigned int);
-// public: void c_cui_render_context::render_debug_rect(union real_rectangle2d const *, union argb_color const *) const;
-// public: void c_cui_render_context::render_explicitly_shaded_quad(union real_rectangle2d const *, union argb_color const *, class c_rasterizer_texture_ref, class c_rasterizer_texture_ref, union real_rectangle2d const *, long, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const;
-// unsigned int get_explicit_shader_constant_list_size(class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *);
-// public: void c_cui_render_context::begin_explicit_shader(union real_rectangle2d const *, union argb_color const *, long, class c_rasterizer_texture_ref, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const;
-// public: void c_cui_render_context::end_explicit_shader(void) const;
-// public: void c_cui_render_context::render_texture_camera(union real_rectangle2d const *, union argb_color const *, union real_point3d const *, union vector3d const *, union vector3d const *, float, float, float, float, float, float, float, unsigned long, struct s_emblem_info const *) const;
-// public: void c_cui_render_context::render_explicitly_shaded_texture_camera(union real_rectangle2d const *, union argb_color const *, union real_point3d const *, union vector3d const *, union vector3d const *, float, float, float, float, float, float, float, unsigned long, struct s_emblem_info const *, long, class c_rasterizer_texture_ref, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const;
-// public: void c_cui_render_context::render_texture_camera_snapshot(union real_rectangle2d const *, union argb_color const *, union real_point3d const *, union vector3d const *, union vector3d const *, float, float, float, float, float, float, float, unsigned long, struct s_emblem_info const *, class c_custom_bitmap *) const;
-// public: void c_cui_render_context::render_emblem(union real_rectangle2d const *, long, long, union argb_color const *, union argb_color const *, union argb_color const *, class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver>, union real_rectangle2d const *) const;
-// public: void c_cui_render_context::render_custom_bitmap(union real_rectangle2d const *, union argb_color const *, class c_custom_bitmap *, union real_rectangle2d const *) const;
-// public: void c_cui_render_context::render_explicitly_shaded_custom_bitmap(union real_rectangle2d const *, union argb_color const *, class c_custom_bitmap *, class c_rasterizer_texture_ref, union real_rectangle2d const *, long, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const;
-// public: void c_cui_render_context::render_background_blur(union real_rectangle2d const *, float, float) const;
-// private: void c_cui_render_context::begin_screen(bool) const;
-// private: void c_cui_render_context::end_screen(void) const;
-// public: void c_cui_render_context::push_model_view_matrix(void) const;
-// public: void c_cui_render_context::clear_model_view_matrix(void) const;
-// public: void c_cui_render_context::load_model_view_matrix(struct real_matrix4x3const *) const;
-// public: void c_cui_render_context::load_2d_camera_model_view_matrix(void) const;
-// public: void c_cui_render_context::multiply_model_view_matrix(struct real_matrix4x3const *) const;
-// public: void c_cui_render_context::translate_model_view_matrix(union real_point3d const *) const;
-// public: void c_cui_render_context::pop_model_view_matrix(void) const;
-// public: void c_cui_render_context::push_projection_matrix(void) const;
-// public: void c_cui_render_context::load_orthographic_projection_matrix(void) const;
-// public: void c_cui_render_context::pop_projection_matrix(void) const;
-// void write_empty_command(class c_cui_render_buffer *, enum e_cui_render_command_type);
-// void write_matrix_command(class c_cui_render_buffer *, enum e_cui_render_command_type, struct real_matrix4x3const *);
-// void write_point_command(class c_cui_render_buffer *, enum e_cui_render_command_type, union real_point3d const *);
-// void write_explicit_shader_constant_list(class c_cui_render_buffer *, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *);
-// void write_debug_widget_name_command(class c_cui_render_buffer *, enum e_cui_render_command_type, long);
-// void release_custom_bitmap_resource(void *);
-// public: class c_enum_no_init<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> & c_enum_no_init<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::operator=(enum e_text_justification);
-// public: class c_enum_no_init<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> & c_enum_no_init<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::operator=(enum e_text_drop_shadow_style);
-// public: long c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>::count(void) const;
-// public: struct s_cui_render_explicit_shader_constant const * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::get_element(long) const;
-// public: struct s_cui_render_explicit_shader_constant const * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::begin(void) const;
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::valid_index(long) const;
-// public: struct s_cui_render_explicit_shader_constant const * c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>::begin(void) const;
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::count(void) const;
-// public: class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> >::get_super_class(void) const;
-// public: struct s_cui_render_explicit_shader_constant const * s_static_array<struct s_cui_render_explicit_shader_constant, 14>::begin(void) const;
-// void cui_buffer_write<unsigned int>(unsigned char **, unsigned int *, unsigned int const &);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_textured_quad_command>(struct s_cui_render_textured_quad_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_simple_text_command>(struct s_cui_render_simple_text_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_complex_text_command>(struct s_cui_render_complex_text_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_debug_text_command>(struct s_cui_render_debug_text_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_debug_rect_command>(struct s_cui_render_debug_rect_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_explicitly_shaded_quad_command>(struct s_cui_render_explicitly_shaded_quad_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_begin_explicit_shader_command>(struct s_cui_render_begin_explicit_shader_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_texture_camera_command>(struct s_cui_render_texture_camera_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_explicitly_shaded_texture_camera_command>(struct s_cui_render_explicitly_shaded_texture_camera_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_texture_camera_snapshot_command>(struct s_cui_render_texture_camera_snapshot_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_emblem_command>(struct s_cui_render_emblem_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_custom_bitmap_command>(struct s_cui_render_custom_bitmap_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_explicitly_shaded_custom_bitmap_command>(struct s_cui_render_explicitly_shaded_custom_bitmap_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_background_blur_command>(struct s_cui_render_background_blur_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_begin_screen_command>(struct s_cui_render_begin_screen_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_matrix_command>(struct s_cui_render_matrix_command **);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_point_command>(struct s_cui_render_point_command **);
-// public: void c_cui_render_buffer::write<unsigned int>(unsigned int const &);
-// public: void c_cui_render_buffer::write<struct s_cui_render_explicit_shader_constant>(struct s_cui_render_explicit_shader_constant const *, unsigned int);
-// public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_debug_widget_name_command>(struct s_cui_render_debug_widget_name_command **);
-// void cui_buffer_get_write_ptr<unsigned int>(unsigned char **, unsigned int *, unsigned int **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_textured_quad_command>(struct s_cui_render_textured_quad_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_simple_text_command>(struct s_cui_render_simple_text_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_complex_text_command>(struct s_cui_render_complex_text_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_debug_text_command>(struct s_cui_render_debug_text_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_debug_rect_command>(struct s_cui_render_debug_rect_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_explicitly_shaded_quad_command>(struct s_cui_render_explicitly_shaded_quad_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_begin_explicit_shader_command>(struct s_cui_render_begin_explicit_shader_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_texture_camera_command>(struct s_cui_render_texture_camera_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_explicitly_shaded_texture_camera_command>(struct s_cui_render_explicitly_shaded_texture_camera_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_texture_camera_snapshot_command>(struct s_cui_render_texture_camera_snapshot_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_emblem_command>(struct s_cui_render_emblem_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_custom_bitmap_command>(struct s_cui_render_custom_bitmap_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_explicitly_shaded_custom_bitmap_command>(struct s_cui_render_explicitly_shaded_custom_bitmap_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_background_blur_command>(struct s_cui_render_background_blur_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_begin_screen_command>(struct s_cui_render_begin_screen_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_matrix_command>(struct s_cui_render_matrix_command **);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_point_command>(struct s_cui_render_point_command **);
-// public: void c_cui_render_buffer_page::write<unsigned int>(unsigned int const &);
-// public: void c_cui_render_buffer_page::write<struct s_cui_render_explicit_shader_constant>(struct s_cui_render_explicit_shader_constant const *, unsigned int);
-// public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_debug_widget_name_command>(struct s_cui_render_debug_widget_name_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_textured_quad_command>(unsigned char **, unsigned int *, struct s_cui_render_textured_quad_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_simple_text_command>(unsigned char **, unsigned int *, struct s_cui_render_simple_text_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_complex_text_command>(unsigned char **, unsigned int *, struct s_cui_render_complex_text_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_debug_text_command>(unsigned char **, unsigned int *, struct s_cui_render_debug_text_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_debug_rect_command>(unsigned char **, unsigned int *, struct s_cui_render_debug_rect_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_explicitly_shaded_quad_command>(unsigned char **, unsigned int *, struct s_cui_render_explicitly_shaded_quad_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_begin_explicit_shader_command>(unsigned char **, unsigned int *, struct s_cui_render_begin_explicit_shader_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_texture_camera_command>(unsigned char **, unsigned int *, struct s_cui_render_texture_camera_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_explicitly_shaded_texture_camera_command>(unsigned char **, unsigned int *, struct s_cui_render_explicitly_shaded_texture_camera_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_texture_camera_snapshot_command>(unsigned char **, unsigned int *, struct s_cui_render_texture_camera_snapshot_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_emblem_command>(unsigned char **, unsigned int *, struct s_cui_render_emblem_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_custom_bitmap_command>(unsigned char **, unsigned int *, struct s_cui_render_custom_bitmap_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_explicitly_shaded_custom_bitmap_command>(unsigned char **, unsigned int *, struct s_cui_render_explicitly_shaded_custom_bitmap_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_background_blur_command>(unsigned char **, unsigned int *, struct s_cui_render_background_blur_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_begin_screen_command>(unsigned char **, unsigned int *, struct s_cui_render_begin_screen_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_matrix_command>(unsigned char **, unsigned int *, struct s_cui_render_matrix_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_point_command>(unsigned char **, unsigned int *, struct s_cui_render_point_command **);
-// void cui_buffer_write<struct s_cui_render_explicit_shader_constant>(unsigned char **, unsigned int *, struct s_cui_render_explicit_shader_constant const *, unsigned int);
-// void cui_buffer_get_write_ptr<struct s_cui_render_debug_widget_name_command>(unsigned char **, unsigned int *, struct s_cui_render_debug_widget_name_command **);
-// void cui_buffer_get_write_ptr<struct s_cui_render_explicit_shader_constant>(unsigned char **, unsigned int *, struct s_cui_render_explicit_shader_constant **, unsigned int);
-
-//public: c_cui_render_context::c_cui_render_context(class c_cui_screen_widget *, class c_cui_render_buffer *)
-//{
-//    mangled_ppc("??0c_cui_render_context@@QAA@PAVc_cui_screen_widget@@PAVc_cui_render_buffer@@@Z");
-//};
-
-//public: bool c_cui_render_context::evaluate_string(class c_cui_component const *, long, wchar_t *, unsigned int)
-//{
-//    mangled_ppc("?evaluate_string@c_cui_render_context@@QAA_NPBVc_cui_component@@JPA_WI@Z");
-//};
-
-//public: void c_cui_render_context::add_resource(void (*)(void *), void *) const
-//{
-//    mangled_ppc("?add_resource@c_cui_render_context@@QBAXP6AXPAX@Z0@Z");
-//};
-
-//public: void c_cui_render_context::render_begin_container(long) const
-//{
-//    mangled_ppc("?render_begin_container@c_cui_render_context@@QBAXJ@Z");
-//};
-
-//public: void c_cui_render_context::render_end_container(long) const
-//{
-//    mangled_ppc("?render_end_container@c_cui_render_context@@QBAXJ@Z");
-//};
-
-//public: void c_cui_render_context::render_textured_quad(union real_rectangle2d const *, union argb_color const *, class c_rasterizer_texture_ref, union real_rectangle2d const *) const
-//{
-//    mangled_ppc("?render_textured_quad@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@Vc_rasterizer_texture_ref@@0@Z");
-//};
-
-//protected: union argb_color c_cui_render_context::get_final_color(union argb_color const *) const
-//{
-//    mangled_ppc("?get_final_color@c_cui_render_context@@IBA?ATargb_color@@PBT2@@Z");
-//};
-
-//public: void c_cui_render_buffer::end_command(void)
-//{
-//    mangled_ppc("?end_command@c_cui_render_buffer@@QAAXXZ");
-//};
-
-//public: void c_cui_render_buffer_page::end_command(void)
-//{
-//    mangled_ppc("?end_command@c_cui_render_buffer_page@@QAAXXZ");
-//};
-
-//public: void c_cui_render_context::render_simple_text(union real_rectangle2d const *, union argb_color const *, enum e_font_id, wchar_t const *) const
-//{
-//    mangled_ppc("?render_simple_text@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@W4e_font_id@@PB_W@Z");
-//};
-
-//unsigned int cui_buffer_get_length_encoded_wchar_string_size(unsigned int)
-//{
-//    mangled_ppc("?cui_buffer_get_length_encoded_wchar_string_size@@YAII@Z");
-//};
-
-//unsigned int cui_buffer_get_padded_size(unsigned int)
-//{
-//    mangled_ppc("?cui_buffer_get_padded_size@@YAII@Z");
-//};
-
-//public: void c_cui_render_buffer::write_string(wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("?write_string@c_cui_render_buffer@@QAAXPB_WI@Z");
-//};
-
-//public: void c_cui_render_buffer_page::write_string(wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("?write_string@c_cui_render_buffer_page@@QAAXPB_WI@Z");
-//};
-
-//void cui_buffer_write_length_encoded_wchar_string(unsigned char **, unsigned int *, wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("?cui_buffer_write_length_encoded_wchar_string@@YAXPAPAEPAIPB_WI@Z");
-//};
-
-//public: void c_cui_render_context::render_complex_text(union real_rectangle2d const *, union argb_color const *, enum e_font_id, enum e_text_justification, enum e_text_drop_shadow_style, union argb_color const *, bool, bool, union real_point2d const *, float, float, wchar_t const *) const
-//{
-//    mangled_ppc("?render_complex_text@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@W4e_font_id@@W4e_text_justification@@W4e_text_drop_shadow_style@@1_N5PBTreal_point2d@@MMPB_W@Z");
-//};
-
-//public: void c_cui_render_context::render_debug_text(union real_rectangle2d const *, union argb_color const *, char const *) const
-//{
-//    mangled_ppc("?render_debug_text@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@PBD@Z");
-//};
-
-//unsigned int cui_buffer_get_length_encoded_char_string_size(unsigned int)
-//{
-//    mangled_ppc("?cui_buffer_get_length_encoded_char_string_size@@YAII@Z");
-//};
-
-//public: void c_cui_render_buffer::write_string(char const *, unsigned int)
-//{
-//    mangled_ppc("?write_string@c_cui_render_buffer@@QAAXPBDI@Z");
-//};
-
-//public: void c_cui_render_buffer_page::write_string(char const *, unsigned int)
-//{
-//    mangled_ppc("?write_string@c_cui_render_buffer_page@@QAAXPBDI@Z");
-//};
-
-//void cui_buffer_write_length_encoded_char_string(unsigned char **, unsigned int *, char const *, unsigned int)
-//{
-//    mangled_ppc("?cui_buffer_write_length_encoded_char_string@@YAXPAPAEPAIPBDI@Z");
-//};
-
-//public: void c_cui_render_context::render_debug_rect(union real_rectangle2d const *, union argb_color const *) const
-//{
-//    mangled_ppc("?render_debug_rect@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@@Z");
-//};
-
-//public: void c_cui_render_context::render_explicitly_shaded_quad(union real_rectangle2d const *, union argb_color const *, class c_rasterizer_texture_ref, class c_rasterizer_texture_ref, union real_rectangle2d const *, long, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const
-//{
-//    mangled_ppc("?render_explicitly_shaded_quad@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@Vc_rasterizer_texture_ref@@20JPBV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@Z");
-//};
-
-//unsigned int get_explicit_shader_constant_list_size(class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *)
-//{
-//    mangled_ppc("?get_explicit_shader_constant_list_size@@YAIPBV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@Z");
-//};
-
-//public: void c_cui_render_context::begin_explicit_shader(union real_rectangle2d const *, union argb_color const *, long, class c_rasterizer_texture_ref, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const
-//{
-//    mangled_ppc("?begin_explicit_shader@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@JVc_rasterizer_texture_ref@@PBV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@Z");
-//};
-
-//public: void c_cui_render_context::end_explicit_shader(void) const
-//{
-//    mangled_ppc("?end_explicit_shader@c_cui_render_context@@QBAXXZ");
-//};
-
-//public: void c_cui_render_context::render_texture_camera(union real_rectangle2d const *, union argb_color const *, union real_point3d const *, union vector3d const *, union vector3d const *, float, float, float, float, float, float, float, unsigned long, struct s_emblem_info const *) const
-//{
-//    mangled_ppc("?render_texture_camera@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@PBTreal_point3d@@PBTvector3d@@3MMMMMMMKPBUs_emblem_info@@@Z");
-//};
-
-//public: void c_cui_render_context::render_explicitly_shaded_texture_camera(union real_rectangle2d const *, union argb_color const *, union real_point3d const *, union vector3d const *, union vector3d const *, float, float, float, float, float, float, float, unsigned long, struct s_emblem_info const *, long, class c_rasterizer_texture_ref, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const
-//{
-//    mangled_ppc("?render_explicitly_shaded_texture_camera@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@PBTreal_point3d@@PBTvector3d@@3MMMMMMMKPBUs_emblem_info@@JVc_rasterizer_texture_ref@@PBV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@Z");
-//};
-
-//public: void c_cui_render_context::render_texture_camera_snapshot(union real_rectangle2d const *, union argb_color const *, union real_point3d const *, union vector3d const *, union vector3d const *, float, float, float, float, float, float, float, unsigned long, struct s_emblem_info const *, class c_custom_bitmap *) const
-//{
-//    mangled_ppc("?render_texture_camera_snapshot@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@PBTreal_point3d@@PBTvector3d@@3MMMMMMMKPBUs_emblem_info@@PAVc_custom_bitmap@@@Z");
-//};
-
-//public: void c_cui_render_context::render_emblem(union real_rectangle2d const *, long, long, union argb_color const *, union argb_color const *, union argb_color const *, class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver>, union real_rectangle2d const *) const
-//{
-//    mangled_ppc("?render_emblem@c_cui_render_context@@QBAXPBTreal_rectangle2d@@JJPBTargb_color@@11V?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@0@Z");
-//};
-
-//public: void c_cui_render_context::render_custom_bitmap(union real_rectangle2d const *, union argb_color const *, class c_custom_bitmap *, union real_rectangle2d const *) const
-//{
-//    mangled_ppc("?render_custom_bitmap@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@PAVc_custom_bitmap@@0@Z");
-//};
-
-//public: void c_cui_render_context::render_explicitly_shaded_custom_bitmap(union real_rectangle2d const *, union argb_color const *, class c_custom_bitmap *, class c_rasterizer_texture_ref, union real_rectangle2d const *, long, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *) const
-//{
-//    mangled_ppc("?render_explicitly_shaded_custom_bitmap@c_cui_render_context@@QBAXPBTreal_rectangle2d@@PBTargb_color@@PAVc_custom_bitmap@@Vc_rasterizer_texture_ref@@0JPBV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@Z");
-//};
-
-//public: void c_cui_render_context::render_background_blur(union real_rectangle2d const *, float, float) const
-//{
-//    mangled_ppc("?render_background_blur@c_cui_render_context@@QBAXPBTreal_rectangle2d@@MM@Z");
-//};
-
-//private: void c_cui_render_context::begin_screen(bool) const
-//{
-//    mangled_ppc("?begin_screen@c_cui_render_context@@ABAX_N@Z");
-//};
-
-//private: void c_cui_render_context::end_screen(void) const
-//{
-//    mangled_ppc("?end_screen@c_cui_render_context@@ABAXXZ");
-//};
-
-//public: void c_cui_render_context::push_model_view_matrix(void) const
-//{
-//    mangled_ppc("?push_model_view_matrix@c_cui_render_context@@QBAXXZ");
-//};
-
-//public: void c_cui_render_context::clear_model_view_matrix(void) const
-//{
-//    mangled_ppc("?clear_model_view_matrix@c_cui_render_context@@QBAXXZ");
-//};
-
-//public: void c_cui_render_context::load_model_view_matrix(struct real_matrix4x3const *) const
-//{
-//    mangled_ppc("?load_model_view_matrix@c_cui_render_context@@QBAXPBUreal_matrix4x3@@@Z");
-//};
-
-//public: void c_cui_render_context::load_2d_camera_model_view_matrix(void) const
-//{
-//    mangled_ppc("?load_2d_camera_model_view_matrix@c_cui_render_context@@QBAXXZ");
-//};
-
-//public: void c_cui_render_context::multiply_model_view_matrix(struct real_matrix4x3const *) const
-//{
-//    mangled_ppc("?multiply_model_view_matrix@c_cui_render_context@@QBAXPBUreal_matrix4x3@@@Z");
-//};
-
-//public: void c_cui_render_context::translate_model_view_matrix(union real_point3d const *) const
-//{
-//    mangled_ppc("?translate_model_view_matrix@c_cui_render_context@@QBAXPBTreal_point3d@@@Z");
-//};
-
-//public: void c_cui_render_context::pop_model_view_matrix(void) const
-//{
-//    mangled_ppc("?pop_model_view_matrix@c_cui_render_context@@QBAXXZ");
-//};
-
-//public: void c_cui_render_context::push_projection_matrix(void) const
-//{
-//    mangled_ppc("?push_projection_matrix@c_cui_render_context@@QBAXXZ");
-//};
-
-//public: void c_cui_render_context::load_orthographic_projection_matrix(void) const
-//{
-//    mangled_ppc("?load_orthographic_projection_matrix@c_cui_render_context@@QBAXXZ");
-//};
-
-//public: void c_cui_render_context::pop_projection_matrix(void) const
-//{
-//    mangled_ppc("?pop_projection_matrix@c_cui_render_context@@QBAXXZ");
-//};
-
-//void write_empty_command(class c_cui_render_buffer *, enum e_cui_render_command_type)
-//{
-//    mangled_ppc("?write_empty_command@@YAXPAVc_cui_render_buffer@@W4e_cui_render_command_type@@@Z");
-//};
-
-//void write_matrix_command(class c_cui_render_buffer *, enum e_cui_render_command_type, struct real_matrix4x3const *)
-//{
-//    mangled_ppc("?write_matrix_command@@YAXPAVc_cui_render_buffer@@W4e_cui_render_command_type@@PBUreal_matrix4x3@@@Z");
-//};
-
-//void write_point_command(class c_cui_render_buffer *, enum e_cui_render_command_type, union real_point3d const *)
-//{
-//    mangled_ppc("?write_point_command@@YAXPAVc_cui_render_buffer@@W4e_cui_render_command_type@@PBTreal_point3d@@@Z");
-//};
-
-//void write_explicit_shader_constant_list(class c_cui_render_buffer *, class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const *)
-//{
-//    mangled_ppc("?write_explicit_shader_constant_list@@YAXPAVc_cui_render_buffer@@PBV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@Z");
-//};
-
-//void write_debug_widget_name_command(class c_cui_render_buffer *, enum e_cui_render_command_type, long)
-//{
-//    mangled_ppc("?write_debug_widget_name_command@@YAXPAVc_cui_render_buffer@@W4e_cui_render_command_type@@J@Z");
-//};
-
-//void release_custom_bitmap_resource(void *)
-//{
-//    mangled_ppc("?release_custom_bitmap_resource@@YAXPAX@Z");
-//};
-
-//public: class c_enum_no_init<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> & c_enum_no_init<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::operator=(enum e_text_justification)
-//{
-//    mangled_ppc("??4?$c_enum_no_init@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@QAAAAV0@W4e_text_justification@@@Z");
-//};
-
-//public: class c_enum_no_init<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> & c_enum_no_init<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::operator=(enum e_text_drop_shadow_style)
-//{
-//    mangled_ppc("??4?$c_enum_no_init@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@QAAAAV0@W4e_text_drop_shadow_style@@@Z");
-//};
-
-//public: long c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@QBAJXZ");
-//};
-
-//public: struct s_cui_render_explicit_shader_constant const * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::get_element(long) const
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@Us_cui_render_explicit_shader_constant@@@@QBAPBUs_cui_render_explicit_shader_constant@@J@Z");
-//};
-
-//public: struct s_cui_render_explicit_shader_constant const * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@Us_cui_render_explicit_shader_constant@@@@QBAPBUs_cui_render_explicit_shader_constant@@XZ");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@Us_cui_render_explicit_shader_constant@@@@QBA_NJ@Z");
-//};
-
-//public: struct s_cui_render_explicit_shader_constant const * c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@QBAPBUs_cui_render_explicit_shader_constant@@XZ");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14>, struct s_cui_render_explicit_shader_constant>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@Us_cui_render_explicit_shader_constant@@@@QBAJXZ");
-//};
-
-//public: class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct s_cui_render_explicit_shader_constant, 14> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@@QBAPBV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@XZ");
-//};
-
-//public: struct s_cui_render_explicit_shader_constant const * s_static_array<struct s_cui_render_explicit_shader_constant, 14>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$s_static_array@Us_cui_render_explicit_shader_constant@@$0O@@@QBAPBUs_cui_render_explicit_shader_constant@@XZ");
-//};
-
-//void cui_buffer_write<unsigned int>(unsigned char **, unsigned int *, unsigned int const &)
-//{
-//    mangled_ppc("??$cui_buffer_write@I@@YAXPAPAEPAIABI@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_textured_quad_command>(struct s_cui_render_textured_quad_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_textured_quad_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_textured_quad_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_simple_text_command>(struct s_cui_render_simple_text_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_simple_text_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_simple_text_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_complex_text_command>(struct s_cui_render_complex_text_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_complex_text_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_complex_text_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_debug_text_command>(struct s_cui_render_debug_text_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_debug_text_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_debug_text_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_debug_rect_command>(struct s_cui_render_debug_rect_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_debug_rect_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_debug_rect_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_explicitly_shaded_quad_command>(struct s_cui_render_explicitly_shaded_quad_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_explicitly_shaded_quad_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_explicitly_shaded_quad_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_begin_explicit_shader_command>(struct s_cui_render_begin_explicit_shader_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_begin_explicit_shader_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_begin_explicit_shader_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_texture_camera_command>(struct s_cui_render_texture_camera_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_texture_camera_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_texture_camera_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_explicitly_shaded_texture_camera_command>(struct s_cui_render_explicitly_shaded_texture_camera_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_explicitly_shaded_texture_camera_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_explicitly_shaded_texture_camera_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_texture_camera_snapshot_command>(struct s_cui_render_texture_camera_snapshot_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_texture_camera_snapshot_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_texture_camera_snapshot_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_emblem_command>(struct s_cui_render_emblem_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_emblem_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_emblem_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_custom_bitmap_command>(struct s_cui_render_custom_bitmap_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_custom_bitmap_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_custom_bitmap_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_explicitly_shaded_custom_bitmap_command>(struct s_cui_render_explicitly_shaded_custom_bitmap_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_explicitly_shaded_custom_bitmap_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_explicitly_shaded_custom_bitmap_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_background_blur_command>(struct s_cui_render_background_blur_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_background_blur_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_background_blur_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_begin_screen_command>(struct s_cui_render_begin_screen_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_begin_screen_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_begin_screen_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_matrix_command>(struct s_cui_render_matrix_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_matrix_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_matrix_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_point_command>(struct s_cui_render_point_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_point_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_point_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer::write<unsigned int>(unsigned int const &)
-//{
-//    mangled_ppc("??$write@I@c_cui_render_buffer@@QAAXABI@Z");
-//};
-
-//public: void c_cui_render_buffer::write<struct s_cui_render_explicit_shader_constant>(struct s_cui_render_explicit_shader_constant const *, unsigned int)
-//{
-//    mangled_ppc("??$write@Us_cui_render_explicit_shader_constant@@@c_cui_render_buffer@@QAAXPBUs_cui_render_explicit_shader_constant@@I@Z");
-//};
-
-//public: void c_cui_render_buffer::get_write_ptr<struct s_cui_render_debug_widget_name_command>(struct s_cui_render_debug_widget_name_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_debug_widget_name_command@@@c_cui_render_buffer@@QAAXPAPAUs_cui_render_debug_widget_name_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<unsigned int>(unsigned char **, unsigned int *, unsigned int **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@I@@YAXPAPAEPAIPAPAI@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_textured_quad_command>(struct s_cui_render_textured_quad_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_textured_quad_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_textured_quad_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_simple_text_command>(struct s_cui_render_simple_text_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_simple_text_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_simple_text_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_complex_text_command>(struct s_cui_render_complex_text_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_complex_text_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_complex_text_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_debug_text_command>(struct s_cui_render_debug_text_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_debug_text_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_debug_text_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_debug_rect_command>(struct s_cui_render_debug_rect_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_debug_rect_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_debug_rect_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_explicitly_shaded_quad_command>(struct s_cui_render_explicitly_shaded_quad_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_explicitly_shaded_quad_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_explicitly_shaded_quad_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_begin_explicit_shader_command>(struct s_cui_render_begin_explicit_shader_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_begin_explicit_shader_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_begin_explicit_shader_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_texture_camera_command>(struct s_cui_render_texture_camera_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_texture_camera_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_texture_camera_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_explicitly_shaded_texture_camera_command>(struct s_cui_render_explicitly_shaded_texture_camera_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_explicitly_shaded_texture_camera_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_explicitly_shaded_texture_camera_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_texture_camera_snapshot_command>(struct s_cui_render_texture_camera_snapshot_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_texture_camera_snapshot_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_texture_camera_snapshot_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_emblem_command>(struct s_cui_render_emblem_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_emblem_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_emblem_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_custom_bitmap_command>(struct s_cui_render_custom_bitmap_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_custom_bitmap_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_custom_bitmap_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_explicitly_shaded_custom_bitmap_command>(struct s_cui_render_explicitly_shaded_custom_bitmap_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_explicitly_shaded_custom_bitmap_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_explicitly_shaded_custom_bitmap_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_background_blur_command>(struct s_cui_render_background_blur_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_background_blur_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_background_blur_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_begin_screen_command>(struct s_cui_render_begin_screen_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_begin_screen_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_begin_screen_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_matrix_command>(struct s_cui_render_matrix_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_matrix_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_matrix_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_point_command>(struct s_cui_render_point_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_point_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_point_command@@@Z");
-//};
-
-//public: void c_cui_render_buffer_page::write<unsigned int>(unsigned int const &)
-//{
-//    mangled_ppc("??$write@I@c_cui_render_buffer_page@@QAAXABI@Z");
-//};
-
-//public: void c_cui_render_buffer_page::write<struct s_cui_render_explicit_shader_constant>(struct s_cui_render_explicit_shader_constant const *, unsigned int)
-//{
-//    mangled_ppc("??$write@Us_cui_render_explicit_shader_constant@@@c_cui_render_buffer_page@@QAAXPBUs_cui_render_explicit_shader_constant@@I@Z");
-//};
-
-//public: void c_cui_render_buffer_page::get_write_ptr<struct s_cui_render_debug_widget_name_command>(struct s_cui_render_debug_widget_name_command **)
-//{
-//    mangled_ppc("??$get_write_ptr@Us_cui_render_debug_widget_name_command@@@c_cui_render_buffer_page@@QAAXPAPAUs_cui_render_debug_widget_name_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_textured_quad_command>(unsigned char **, unsigned int *, struct s_cui_render_textured_quad_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_textured_quad_command@@@@YAXPAPAEPAIPAPAUs_cui_render_textured_quad_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_simple_text_command>(unsigned char **, unsigned int *, struct s_cui_render_simple_text_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_simple_text_command@@@@YAXPAPAEPAIPAPAUs_cui_render_simple_text_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_complex_text_command>(unsigned char **, unsigned int *, struct s_cui_render_complex_text_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_complex_text_command@@@@YAXPAPAEPAIPAPAUs_cui_render_complex_text_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_debug_text_command>(unsigned char **, unsigned int *, struct s_cui_render_debug_text_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_debug_text_command@@@@YAXPAPAEPAIPAPAUs_cui_render_debug_text_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_debug_rect_command>(unsigned char **, unsigned int *, struct s_cui_render_debug_rect_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_debug_rect_command@@@@YAXPAPAEPAIPAPAUs_cui_render_debug_rect_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_explicitly_shaded_quad_command>(unsigned char **, unsigned int *, struct s_cui_render_explicitly_shaded_quad_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_explicitly_shaded_quad_command@@@@YAXPAPAEPAIPAPAUs_cui_render_explicitly_shaded_quad_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_begin_explicit_shader_command>(unsigned char **, unsigned int *, struct s_cui_render_begin_explicit_shader_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_begin_explicit_shader_command@@@@YAXPAPAEPAIPAPAUs_cui_render_begin_explicit_shader_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_texture_camera_command>(unsigned char **, unsigned int *, struct s_cui_render_texture_camera_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_texture_camera_command@@@@YAXPAPAEPAIPAPAUs_cui_render_texture_camera_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_explicitly_shaded_texture_camera_command>(unsigned char **, unsigned int *, struct s_cui_render_explicitly_shaded_texture_camera_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_explicitly_shaded_texture_camera_command@@@@YAXPAPAEPAIPAPAUs_cui_render_explicitly_shaded_texture_camera_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_texture_camera_snapshot_command>(unsigned char **, unsigned int *, struct s_cui_render_texture_camera_snapshot_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_texture_camera_snapshot_command@@@@YAXPAPAEPAIPAPAUs_cui_render_texture_camera_snapshot_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_emblem_command>(unsigned char **, unsigned int *, struct s_cui_render_emblem_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_emblem_command@@@@YAXPAPAEPAIPAPAUs_cui_render_emblem_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_custom_bitmap_command>(unsigned char **, unsigned int *, struct s_cui_render_custom_bitmap_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_custom_bitmap_command@@@@YAXPAPAEPAIPAPAUs_cui_render_custom_bitmap_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_explicitly_shaded_custom_bitmap_command>(unsigned char **, unsigned int *, struct s_cui_render_explicitly_shaded_custom_bitmap_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_explicitly_shaded_custom_bitmap_command@@@@YAXPAPAEPAIPAPAUs_cui_render_explicitly_shaded_custom_bitmap_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_background_blur_command>(unsigned char **, unsigned int *, struct s_cui_render_background_blur_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_background_blur_command@@@@YAXPAPAEPAIPAPAUs_cui_render_background_blur_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_begin_screen_command>(unsigned char **, unsigned int *, struct s_cui_render_begin_screen_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_begin_screen_command@@@@YAXPAPAEPAIPAPAUs_cui_render_begin_screen_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_matrix_command>(unsigned char **, unsigned int *, struct s_cui_render_matrix_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_matrix_command@@@@YAXPAPAEPAIPAPAUs_cui_render_matrix_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_point_command>(unsigned char **, unsigned int *, struct s_cui_render_point_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_point_command@@@@YAXPAPAEPAIPAPAUs_cui_render_point_command@@@Z");
-//};
-
-//void cui_buffer_write<struct s_cui_render_explicit_shader_constant>(unsigned char **, unsigned int *, struct s_cui_render_explicit_shader_constant const *, unsigned int)
-//{
-//    mangled_ppc("??$cui_buffer_write@Us_cui_render_explicit_shader_constant@@@@YAXPAPAEPAIPBUs_cui_render_explicit_shader_constant@@I@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_debug_widget_name_command>(unsigned char **, unsigned int *, struct s_cui_render_debug_widget_name_command **)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_debug_widget_name_command@@@@YAXPAPAEPAIPAPAUs_cui_render_debug_widget_name_command@@@Z");
-//};
-
-//void cui_buffer_get_write_ptr<struct s_cui_render_explicit_shader_constant>(unsigned char **, unsigned int *, struct s_cui_render_explicit_shader_constant **, unsigned int)
-//{
-//    mangled_ppc("??$cui_buffer_get_write_ptr@Us_cui_render_explicit_shader_constant@@@@YAXPAPAEPAIPAPAUs_cui_render_explicit_shader_constant@@I@Z");
-//};
-
+c_cui_render_context::c_cui_render_context(c_cui_screen_widget * screen, c_cui_render_buffer * buffer) :
+    m_screen(screen),
+    m_buffer(buffer),
+    m_opacity(1.0f),
+    m_color_tint(*global_real_argb_white)
+{
+    assert_tag_debug_untracked_jul_11_2011(70, m_buffer);
+}
+
+bool c_cui_render_context::evaluate_string(c_cui_component const * component, long string_id, wchar_t * buffer, unsigned int buffer_size)
+{
+    assert_tag_debug_untracked_jul_11_2011(79, component);
+    assert_tag_debug_untracked_jul_11_2011(80, m_screen);
+
+    return m_screen->evaluate_string(component, string_id, buffer, buffer_size);
+}
+
+void c_cui_render_context::add_resource(void (* release_proc)(void *), void * resource) const
+{
+    m_buffer->add_resource(release_proc, resource);
+}
+
+void c_cui_render_context::render_begin_container(long name) const
+{
+    write_debug_widget_name_command(m_buffer, _cui_render_command_begin_container, name);
+}
+
+void c_cui_render_context::render_end_container(long name) const
+{
+    write_debug_widget_name_command(m_buffer, _cui_render_command_end_container, name);
+}
+
+void c_cui_render_context::render_textured_quad(real_rectangle2d const * coords, argb_color const * tint_color, c_rasterizer_texture_ref texture, real_rectangle2d const * tex_coords) const
+{
+    assert_tag_debug_untracked_jul_11_2011(114, coords);
+    assert_tag_debug_untracked_jul_11_2011(115, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(116, tex_coords);
+
+    if (m_buffer->begin_command(_cui_render_command_textured_quad, sizeof(s_cui_render_textured_quad_command)))
+    {
+        s_cui_render_textured_quad_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->coords, coords, sizeof(command->coords));
+        command->color = get_final_color(tint_color);
+        command->texture = texture;
+        command->tex_coords = *tex_coords;
+        m_buffer->end_command();
+    }
+}
+
+argb_color c_cui_render_context::get_final_color(argb_color const * tint_color) const
+{
+    argb_color final_color = *tint_color;
+    real_argb_colors_multiply(&m_color_tint, tint_color, &final_color);
+    final_color.alpha *= m_opacity;
+    final_color.alpha = PIN(final_color.alpha, 0.0f, 1.0f);
+    final_color.red = PIN(final_color.red, 0.0f, 1.0f);
+    final_color.green = PIN(final_color.green, 0.0f, 1.0f);
+    final_color.blue = PIN(final_color.blue, 0.0f, 1.0f);
+    return final_color;
+}
+
+void c_cui_render_context::render_simple_text(real_rectangle2d const * bounds, argb_color const * tint_color, e_font_id font, wchar_t const * text) const
+{
+    assert_tag_debug_untracked_jul_11_2011(177, bounds);
+    assert_tag_debug_untracked_jul_11_2011(178, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(179, text);
+
+    unsigned int length = ustrlen(text);
+    if (m_buffer->begin_command(_cui_render_command_simple_text, static_cast<unsigned short>(sizeof(s_cui_render_simple_text_command) + cui_buffer_get_length_encoded_wchar_string_size(length))))
+    {
+        s_cui_render_simple_text_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->bounds, bounds, sizeof(command->bounds));
+        command->color = get_final_color(tint_color);
+        command->font = font;
+        m_buffer->write_string(text, length);
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_complex_text(real_rectangle2d const * bounds, argb_color const * tint_color, e_font_id font, e_text_justification justification, e_text_drop_shadow_style text_drop_shadow_style, argb_color const * text_drop_shadow_color, bool use_wrapping, bool use_ellipses, real_point2d const * rotation_origin, float rotation_angle, float scale, wchar_t const * text) const
+{
+    assert_tag_debug_untracked_jul_11_2011(213, bounds);
+    assert_tag_debug_untracked_jul_11_2011(214, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(215, text_drop_shadow_style != _shadow_none ? text_drop_shadow_color != NULL: true);
+    assert_tag_debug_untracked_jul_11_2011(216, rotation_origin);
+    assert_tag_debug_untracked_jul_11_2011(217, text);
+
+    unsigned int length = ustrlen(text);
+    if (m_buffer->begin_command(_cui_render_command_complex_text, static_cast<unsigned short>(sizeof(s_cui_render_complex_text_command) + cui_buffer_get_length_encoded_wchar_string_size(length))))
+    {
+        s_cui_render_complex_text_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->bounds, bounds, sizeof(command->bounds));
+        command->color = get_final_color(tint_color);
+        command->font = font;
+        command->justification = justification;
+        command->drop_shadow_style = text_drop_shadow_style;
+        command->drop_shadow_color = text_drop_shadow_style != _shadow_none ? *text_drop_shadow_color : *global_real_argb_black;
+        command->use_wrapping = use_wrapping;
+        command->use_ellipses = use_ellipses;
+        command->rotation_origin = *rotation_origin;
+        command->rotation_angle = rotation_angle;
+        command->scale = scale;
+        m_buffer->write_string(text, length);
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_debug_text(real_rectangle2d const * bounds, argb_color const * tint_color, char const * text) const
+{
+    (void)bounds;
+    assert_tag_debug_untracked_jul_11_2011(252, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(253, text);
+
+    unsigned int length = strlen(text);
+    if (m_buffer->begin_command(_cui_render_command_debug_text, static_cast<unsigned short>(sizeof(s_cui_render_debug_text_command) + cui_buffer_get_length_encoded_char_string_size(length))))
+    {
+        s_cui_render_debug_text_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        command->color = get_final_color(tint_color);
+        m_buffer->write_string(text, length);
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_debug_rect(real_rectangle2d const * coords, argb_color const * color) const
+{
+    assert_tag_debug_untracked_jul_11_2011(275, coords);
+    assert_tag_debug_untracked_jul_11_2011(276, color);
+
+    if (m_buffer->begin_command(_cui_render_command_debug_rect, sizeof(s_cui_render_debug_rect_command)))
+    {
+        s_cui_render_debug_rect_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->coords, coords, sizeof(command->coords));
+        command->color = get_final_color(color);
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_explicitly_shaded_quad(real_rectangle2d const * coords, argb_color const * tint_color, c_rasterizer_texture_ref texture0, c_rasterizer_texture_ref texture1, real_rectangle2d const * tex_coords, long shader_id, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants) const
+{
+    assert_tag_debug_untracked_jul_11_2011(300, coords);
+    assert_tag_debug_untracked_jul_11_2011(301, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(302, tex_coords);
+    assert_tag_debug_untracked_jul_11_2011(303, constants);
+
+    unsigned int command_size = sizeof(s_cui_render_explicitly_shaded_quad_command) + get_explicit_shader_constant_list_size(constants);
+    if (m_buffer->begin_command(_cui_render_command_explicitly_shaded_quad, static_cast<unsigned short>(command_size)))
+    {
+        s_cui_render_explicitly_shaded_quad_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->coords, coords, sizeof(command->coords));
+        command->color = get_final_color(tint_color);
+        command->texture0 = texture0;
+        command->texture1 = texture1;
+        command->tex_coords = *tex_coords;
+        command->shader_id = shader_id;
+        write_explicit_shader_constant_list(m_buffer, constants);
+        m_buffer->end_command();
+    }
+}
+
+unsigned int get_explicit_shader_constant_list_size(c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants)
+{
+    return sizeof(unsigned int) + constants->count() * sizeof(s_cui_render_explicit_shader_constant);
+}
+
+void c_cui_render_context::begin_explicit_shader(real_rectangle2d const * coords, argb_color const * tint_color, long shader_id, c_rasterizer_texture_ref texture, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants) const
+{
+    assert_tag_debug_untracked_jul_11_2011(334, coords);
+    assert_tag_debug_untracked_jul_11_2011(335, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(336, constants);
+
+    unsigned int command_size = sizeof(s_cui_render_begin_explicit_shader_command) + get_explicit_shader_constant_list_size(constants);
+    if (m_buffer->begin_command(_cui_render_command_begin_explicit_shader, static_cast<unsigned short>(command_size)))
+    {
+        s_cui_render_begin_explicit_shader_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->coords, coords, sizeof(command->coords));
+        command->color = get_final_color(tint_color);
+        command->shader_id = shader_id;
+        command->texture = texture;
+        write_explicit_shader_constant_list(m_buffer, constants);
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::end_explicit_shader(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_end_explicit_shader);
+}
+
+void c_cui_render_context::render_texture_camera(real_rectangle2d const * coords, argb_color const * tint_color, real_point3d const * camera_position, vector3d const * camera_forward, vector3d const * camera_up, float vertical_fov, float pixel_aspect_ratio, float exposure, float illum_scale, float near_plane, float far_plane, float alpha_matte_distance, unsigned long render_flags, s_emblem_info const * emblem_info) const
+{
+    assert_tag_debug_untracked_jul_11_2011(380, coords);
+    assert_tag_debug_untracked_jul_11_2011(381, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(382, camera_position);
+    assert_tag_debug_untracked_jul_11_2011(383, camera_forward);
+    assert_tag_debug_untracked_jul_11_2011(384, camera_up);
+    assert_tag_debug_untracked_jul_11_2011(385, emblem_info);
+
+    if (m_buffer->begin_command(_cui_render_command_texture_camera, sizeof(s_cui_render_texture_camera_command)))
+    {
+        s_cui_render_texture_camera_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        command->coords = *coords;
+        command->color = get_final_color(tint_color);
+        command->camera_position = *camera_position;
+        command->camera_forward = *camera_forward;
+        command->camera_up = *camera_up;
+        command->vertical_fov = vertical_fov;
+        command->pixel_aspect_ratio = pixel_aspect_ratio;
+        command->exposure = exposure;
+        command->illum_scale = illum_scale;
+        command->near_plane = near_plane;
+        command->far_plane = far_plane;
+        command->alpha_matte_distance = alpha_matte_distance;
+        command->render_flags = render_flags;
+        command->emblem_info = *emblem_info;
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_explicitly_shaded_texture_camera(real_rectangle2d const * coords, argb_color const * tint_color, real_point3d const * camera_position, vector3d const * camera_forward, vector3d const * camera_up, float vertical_fov, float pixel_aspect_ratio, float exposure, float illum_scale, float near_plane, float far_plane, float alpha_matte_distance, unsigned long render_flags, s_emblem_info const * emblem_info, long shader_id, c_rasterizer_texture_ref texture, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants) const
+{
+    assert_tag_debug_untracked_jul_11_2011(431, coords);
+    assert_tag_debug_untracked_jul_11_2011(432, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(433, camera_position);
+    assert_tag_debug_untracked_jul_11_2011(434, camera_forward);
+    assert_tag_debug_untracked_jul_11_2011(435, camera_up);
+    assert_tag_debug_untracked_jul_11_2011(436, emblem_info);
+    assert_tag_debug_untracked_jul_11_2011(437, constants);
+
+    unsigned int command_size = sizeof(s_cui_render_explicitly_shaded_texture_camera_command) + get_explicit_shader_constant_list_size(constants);
+    if (m_buffer->begin_command(_cui_render_command_explicitly_shaded_texture_camera, static_cast<unsigned short>(command_size)))
+    {
+        s_cui_render_explicitly_shaded_texture_camera_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        command->coords = *coords;
+        command->color = get_final_color(tint_color);
+        command->camera_position = *camera_position;
+        command->camera_forward = *camera_forward;
+        command->camera_up = *camera_up;
+        command->vertical_fov = vertical_fov;
+        command->pixel_aspect_ratio = pixel_aspect_ratio;
+        command->exposure = exposure;
+        command->illum_scale = illum_scale;
+        command->near_plane = near_plane;
+        command->far_plane = far_plane;
+        command->alpha_matte_distance = alpha_matte_distance;
+        command->render_flags = render_flags;
+        command->emblem_info = *emblem_info;
+        command->shader_id = shader_id;
+        command->texture = texture;
+        write_explicit_shader_constant_list(m_buffer, constants);
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_texture_camera_snapshot(real_rectangle2d const * coords, argb_color const * tint_color, real_point3d const * camera_position, vector3d const * camera_forward, vector3d const * camera_up, float vertical_fov, float pixel_aspect_ratio, float exposure, float illum_scale, float near_plane, float far_plane, float alpha_matte_distance, unsigned long render_flags, s_emblem_info const * emblem_info, c_custom_bitmap * custom_bitmap) const
+{
+    assert_tag_debug_untracked_jul_11_2011(489, coords);
+    assert_tag_debug_untracked_jul_11_2011(490, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(491, camera_position);
+    assert_tag_debug_untracked_jul_11_2011(492, camera_forward);
+    assert_tag_debug_untracked_jul_11_2011(493, camera_up);
+    assert_tag_debug_untracked_jul_11_2011(494, emblem_info);
+    assert_tag_debug_untracked_jul_11_2011(495, custom_bitmap);
+
+    if (m_buffer->begin_command(_cui_render_command_texture_camera_snapshot, sizeof(s_cui_render_texture_camera_snapshot_command)))
+    {
+        s_cui_render_texture_camera_snapshot_command * command = NULL;
+        custom_bitmap_acquire(custom_bitmap);
+        add_resource(release_custom_bitmap_resource, custom_bitmap);
+        m_buffer->get_write_ptr(&command);
+        command->coords = *coords;
+        command->color = get_final_color(tint_color);
+        command->camera_position = *camera_position;
+        command->camera_forward = *camera_forward;
+        command->camera_up = *camera_up;
+        command->vertical_fov = vertical_fov;
+        command->pixel_aspect_ratio = pixel_aspect_ratio;
+        command->exposure = exposure;
+        command->illum_scale = illum_scale;
+        command->near_plane = near_plane;
+        command->far_plane = far_plane;
+        command->alpha_matte_distance = alpha_matte_distance;
+        command->render_flags = render_flags;
+        command->emblem_info = *emblem_info;
+        command->custom_bitmap = custom_bitmap;
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_emblem(real_rectangle2d const * coords, long emblem_type, long emblem_index, argb_color const * primary_color, argb_color const * secondary_color, argb_color const * background_color, c_flags_no_init<e_emblem_info_flags, unsigned char, k_emblem_info_flags_count> emblem_flags, real_rectangle2d const * tex_coords) const
+{
+    assert_tag_debug_untracked_jul_11_2011(538, coords);
+    assert_tag_debug_untracked_jul_11_2011(539, primary_color);
+    assert_tag_debug_untracked_jul_11_2011(540, secondary_color);
+    assert_tag_debug_untracked_jul_11_2011(541, background_color);
+    assert_tag_debug_untracked_jul_11_2011(542, tex_coords);
+
+    if (m_buffer->begin_command(_cui_render_command_emblem, sizeof(s_cui_render_emblem_command)))
+    {
+        s_cui_render_emblem_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        command->coords = *coords;
+        command->emblem_type = emblem_type;
+        command->emblem_index = emblem_index;
+        command->primary_color = get_final_color(primary_color);
+        command->secondary_color = get_final_color(secondary_color);
+        command->background_color = get_final_color(background_color);
+        command->emblem_flags = emblem_flags;
+        command->tex_coords = *tex_coords;
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_custom_bitmap(real_rectangle2d const * coords, argb_color const * tint_color, c_custom_bitmap * custom_bitmap, real_rectangle2d const * tex_coords) const
+{
+    assert_tag_debug_untracked_jul_11_2011(569, coords);
+    assert_tag_debug_untracked_jul_11_2011(570, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(571, custom_bitmap);
+    assert_tag_debug_untracked_jul_11_2011(572, tex_coords);
+
+    if (m_buffer->begin_command(_cui_render_command_custom_bitmap, sizeof(s_cui_render_custom_bitmap_command)))
+    {
+        s_cui_render_custom_bitmap_command * command = NULL;
+        custom_bitmap_acquire(custom_bitmap);
+        add_resource(release_custom_bitmap_resource, custom_bitmap);
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->coords, coords, sizeof(command->coords));
+        command->color = get_final_color(tint_color);
+        command->custom_bitmap = custom_bitmap;
+        command->tex_coords = *tex_coords;
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_explicitly_shaded_custom_bitmap(real_rectangle2d const * coords, argb_color const * tint_color, c_custom_bitmap * custom_bitmap, c_rasterizer_texture_ref texture, real_rectangle2d const * tex_coords, long shader_id, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants) const
+{
+    assert_tag_debug_untracked_jul_11_2011(601, coords);
+    assert_tag_debug_untracked_jul_11_2011(602, tint_color);
+    assert_tag_debug_untracked_jul_11_2011(603, custom_bitmap);
+    assert_tag_debug_untracked_jul_11_2011(604, tex_coords);
+    assert_tag_debug_untracked_jul_11_2011(605, constants);
+
+    unsigned int command_size = sizeof(s_cui_render_explicitly_shaded_custom_bitmap_command) + get_explicit_shader_constant_list_size(constants);
+    if (m_buffer->begin_command(_cui_render_command_explicitly_shaded_custom_bitmap, static_cast<unsigned short>(command_size)))
+    {
+        s_cui_render_explicitly_shaded_custom_bitmap_command * command = NULL;
+        custom_bitmap_acquire(custom_bitmap);
+        add_resource(release_custom_bitmap_resource, custom_bitmap);
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->coords, coords, sizeof(command->coords));
+        command->color = get_final_color(tint_color);
+        command->custom_bitmap = custom_bitmap;
+        command->texture = texture;
+        command->tex_coords = *tex_coords;
+        command->shader_id = shader_id;
+        write_explicit_shader_constant_list(m_buffer, constants);
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::render_background_blur(real_rectangle2d const * coords, float horizontal_blur_size, float vertical_blur_size) const
+{
+    assert_tag_debug_untracked_jul_11_2011(637, coords);
+
+    if (m_buffer->begin_command(_cui_render_command_background_blur, sizeof(s_cui_render_background_blur_command)))
+    {
+        s_cui_render_background_blur_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        memcpy(&command->coords, coords, sizeof(command->coords));
+        command->horizontal_blur_size = horizontal_blur_size;
+        command->vertical_blur_size = vertical_blur_size;
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::begin_screen(bool unknown) const
+{
+    if (m_buffer->begin_command(_cui_render_command_begin_screen, sizeof(s_cui_render_begin_screen_command)))
+    {
+        s_cui_render_begin_screen_command * command = NULL;
+        m_buffer->get_write_ptr(&command);
+        command->unknown0 = unknown;
+        m_buffer->end_command();
+    }
+}
+
+void c_cui_render_context::end_screen(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_end_screen);
+}
+
+void c_cui_render_context::push_model_view_matrix(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_push_model_view_matrix);
+}
+
+void c_cui_render_context::clear_model_view_matrix(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_clear_model_view_matrix);
+}
+
+void c_cui_render_context::load_model_view_matrix(real_matrix4x3 const * matrix) const
+{
+    assert_tag_debug_untracked_jul_11_2011(689, matrix);
+
+    write_matrix_command(m_buffer, _cui_render_command_load_model_view_matrix, matrix);
+}
+
+void c_cui_render_context::load_2d_camera_model_view_matrix(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_load_2d_camera_model_view_matrix);
+}
+
+void c_cui_render_context::multiply_model_view_matrix(real_matrix4x3 const * matrix) const
+{
+    assert_tag_debug_untracked_jul_11_2011(703, matrix);
+
+    write_matrix_command(m_buffer, _cui_render_command_multiply_model_view_matrix, matrix);
+}
+
+void c_cui_render_context::translate_model_view_matrix(real_point3d const * point) const
+{
+    assert_tag_debug_untracked_jul_11_2011(711, point);
+
+    write_point_command(m_buffer, _cui_render_command_translate_model_view_matrix, point);
+}
+
+void c_cui_render_context::pop_model_view_matrix(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_pop_model_view_matrix);
+}
+
+void c_cui_render_context::push_projection_matrix(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_push_projection_matrix);
+}
+
+void c_cui_render_context::load_orthographic_projection_matrix(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_load_orthographic_projection_matrix);
+}
+
+void c_cui_render_context::pop_projection_matrix(void) const
+{
+    write_empty_command(m_buffer, _cui_render_command_pop_projection_matrix);
+}
+
+void write_empty_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type)
+{
+    if (buffer->begin_command(command_type, 0))
+    {
+        buffer->end_command();
+    }
+}
+
+void write_matrix_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type, real_matrix4x3 const * matrix)
+{
+    if (buffer->begin_command(command_type, sizeof(s_cui_render_matrix_command)))
+    {
+        s_cui_render_matrix_command * command = NULL;
+        buffer->get_write_ptr(&command);
+        memcpy(&command->matrix, matrix, sizeof(command->matrix));
+        buffer->end_command();
+    }
+}
+
+void write_point_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type, real_point3d const * point)
+{
+    if (buffer->begin_command(command_type, sizeof(s_cui_render_point_command)))
+    {
+        s_cui_render_point_command * command = NULL;
+        buffer->get_write_ptr(&command);
+        memcpy(&command->point, point, sizeof(command->point));
+        buffer->end_command();
+    }
+}
+
+void write_explicit_shader_constant_list(c_cui_render_buffer * buffer, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants)
+{
+    unsigned int count = static_cast<unsigned int>(constants->count());
+    buffer->write(count);
+    if (count != 0)
+    {
+        buffer->write(constants->get_element(0), count);
+    }
+}
+
+void write_debug_widget_name_command(c_cui_render_buffer * buffer, e_cui_render_command_type command_type, long name)
+{
+    if (buffer->begin_command(command_type, sizeof(s_cui_render_debug_widget_name_command)))
+    {
+        s_cui_render_debug_widget_name_command * command = NULL;
+        buffer->get_write_ptr(&command);
+        command->name = name;
+        buffer->end_command();
+    }
+}
+
+void release_custom_bitmap_resource(void * resource)
+{
+    custom_bitmap_release(static_cast<c_custom_bitmap *>(resource));
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -45,6 +45,7 @@ struct s_game_results_game_engine_snapshot;
 struct s_game_statborg_game_results_snapshot;
 struct s_machine_identifier;
 struct s_player_identifier;
+struct s_network_message_update_queue_element;
 
 struct s_simulation_world_view_iterator
 {
@@ -93,6 +94,7 @@ public:
     void simulation_queue_enqueue(c_simulation_queue_element * element);
     void simulation_queue_free(c_simulation_queue_element * element);
     void simulation_queue_dispatch_queue_element_message(e_simulation_queue_element_type type, unsigned char const * data, long size);
+    void simulation_queue_handle_queue_element_message(s_network_message_update_queue_element const * element, unsigned char * data, long size);
     void claim_authority_gameworld(s_game_results_game_engine_snapshot * game_engine_snapshot, s_game_statborg_game_results_snapshot const * statborg_snapshot, bool game_won);
 
     bool is_dead(void) const
@@ -135,6 +137,8 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern c_simulation_world * simulation_get_world_if_exists(void);
 
 extern void simulation_add_view_to_world(e_simulation_view_type view_type, s_machine_identifier const * machine_identifier, long machine_index, char const * machine_name);
 extern void simulation_remove_view_from_world(c_simulation_view * view);

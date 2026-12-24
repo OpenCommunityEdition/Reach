@@ -17,6 +17,12 @@
 
 /* ---------- constants */
 
+enum e_simulation_view_establishment_mode
+{
+    _simulation_view_establishment_mode_none = 0,
+    k_simulation_view_establishment_mode_count
+};
+
 enum e_simulation_view_type
 {
     _simulation_view_type_none = 0,
@@ -34,7 +40,13 @@ enum
 
 /* ---------- definitions */
 
+class c_network_channel;
 class c_network_channel_manager;
+struct simulation_update;
+struct s_simulation_update_metadata;
+struct s_game_results_incremental_update;
+struct s_network_message_synchronous_join_catchup;
+enum e_network_synchronous_playback_control;
 class c_replication_control_view;
 
 class c_simulation_view
@@ -53,6 +65,18 @@ public:
     void no_longer_authority(void);
     bool observer_channel_backlogged(e_network_message_type message_type, bool a2) const;
     void observer_channel_set_waiting_on_backlog(e_network_message_type message_type, bool a2);
+    bool is_client_view(void) const;
+    bool is_synchronous(void) const;
+    e_simulation_view_establishment_mode get_view_establishment_mode(void) const;
+    long get_view_establishment_identifier(void) const;
+    bool handle_remote_establishment(e_simulation_view_establishment_mode mode, long a2, long a3, unsigned char const * a4, bool a5, unsigned long a6);
+    bool handle_player_acknowledge(c_flags_no_init<long, unsigned long, 16> a1, c_flags_no_init<long, unsigned long, 16> a2, s_player_identifier const * id);
+    bool handle_synchronous_update(simulation_update const * update, s_simulation_update_metadata const * metadata, unsigned long a3, bool * a4);
+    bool handle_synchronous_playback_control(e_network_synchronous_playback_control control, long a2, long a3, unsigned long a4);
+    bool handle_synchronous_actions(long a1, long a2, unsigned long a3, s_static_array<s_player_action, 4> const & actions, unsigned long a5);
+    bool handle_synchronous_acknowledge(long a1);
+    bool handle_synchronous_join_catchup(s_network_message_synchronous_join_catchup const * message);
+    bool handle_distributed_game_results(long a1, long a2, s_game_results_incremental_update const * update);
 
     bool is_distributed(void) const
     {
@@ -131,6 +155,9 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern c_simulation_view * simulation_get_remote_view_by_channel(c_network_channel const * channel);
+extern void simulation_destroy_update(simulation_update * update);
 
 /* ---------- globals */
 

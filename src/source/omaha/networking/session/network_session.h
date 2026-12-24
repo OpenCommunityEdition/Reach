@@ -187,8 +187,8 @@ struct s_network_session_host_reestablish_state_data
     long original_host_peer_index;
     unsigned long start_time;
     unsigned long m_field_10;
-    unsigned long m_field_14;
-    unsigned long m_field_18;
+    unsigned long election_peer_mask;
+    unsigned long peer_reestablish_mask;
     unsigned long m_field_1c;
 };
 
@@ -304,6 +304,9 @@ public:
         bool a8) const;
 
     bool handle_join_request(transport_address const * address, s_network_message_join_request const * message);
+    bool join_abort(transport_address const * address, unsigned __int64 join_nonce, bool a3);
+    bool join_abort_in_progress(transport_address const * address) const;
+    void join_abort_successful(transport_address const * address);
     void handle_peer_connect(transport_address const * address, s_network_message_peer_connect const * message);
     bool handle_leave_request(transport_address const * address);
     void handle_leave_acknowledgement(transport_address const * address);

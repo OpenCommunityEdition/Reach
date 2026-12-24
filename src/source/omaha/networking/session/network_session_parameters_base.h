@@ -18,7 +18,6 @@ struct s_network_session_parameter_speculative_migration
 {
     long m_field_00;
     float m_required_quality_improvement;
-    unsigned char m_pad_08[8];
 };
 
 class c_network_session_parameter_base

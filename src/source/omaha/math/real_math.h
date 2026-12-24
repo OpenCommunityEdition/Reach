@@ -532,4 +532,7 @@ extern real_point2d * project_point3d(real_point3d const * p3d, short projection
 extern bool vector_intersect_plane3d(real_point3d const * origin, vector3d const * direction, plane3d const * plane, float min_t, float max_t, float * t_out);
 extern bool valid_real_point2d(real_point2d const * p);
 
+
+extern real real_max(real a, real b);
+
 #endif // __REAL_MATH_H__

@@ -28,6 +28,7 @@ enum e_network_channel_owner_state
 enum e_network_message_type;
 
 class c_network_channel;
+struct s_network_message_connect_request;
 
 struct s_network_managed_channel_status
 {
@@ -68,6 +69,7 @@ public:
     bool channel_send_message(e_network_channel_manager_owner owner, long channel_index, bool a3, bool a4, e_network_message_type message_type, long data_length, void const * data);
     c_network_channel * channel_get_network_channel(e_network_channel_manager_owner owner, long channel_index);
     bool get_channel_status(long channel_index, s_network_managed_channel_status * status);
+    void handle_connect_request(transport_address const * address, s_network_message_connect_request const * message);
 
     static long get_packet_minimum_game_data_bytes(void);
 };

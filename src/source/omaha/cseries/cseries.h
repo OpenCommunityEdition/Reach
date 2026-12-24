@@ -78,4 +78,13 @@ extern char const g_zero_buffer[];
 
 /* ---------- public code */
 
+
+enum { CHAR_BITS = 8 };
+
+template<typename t_type, typename t_min, typename t_max>
+inline t_type int_pin(t_type const & value, t_min const & min_value, t_max const & max_value)
+{
+    return value < min_value ? static_cast<t_type>(min_value) : (value > max_value ? static_cast<t_type>(max_value) : value);
+}
+
 #endif // __CSERIES_H__

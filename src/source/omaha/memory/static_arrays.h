@@ -94,6 +94,7 @@ public:
     static c_flags_no_init make_flag(t_enum bit);
     static c_flags_no_init make_mask_from_range(t_enum first_bit, t_enum last_bit);
     bool test(t_enum bit) const;
+    bool test_range(t_enum first_bit, t_enum last_bit) const;
     void set(t_enum bit, bool enable);
     t_storage get_unsafe(void) const;
     void set_unsafe(t_storage value);
@@ -102,6 +103,7 @@ public:
     bool valid(void) const;
     c_flags_no_init & operator|=(c_flags_no_init const & rhs);
     c_flags_no_init operator|(c_flags_no_init const & rhs) const;
+    c_flags_no_init operator&(c_flags_no_init const & rhs) const;
     c_flags_no_init operator~(void) const;
     bool operator==(c_flags_no_init const & rsa) const;
     bool operator!=(c_flags_no_init const & rsa) const;
@@ -178,6 +180,18 @@ bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::test(t_enum b
 }
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::test_range(t_enum first_bit, t_enum last_bit) const
+{
+#line 1736
+    assert_tag_debug_untracked_jul_11_2011(1736, valid_bit(first_bit) && valid_bit(last_bit) && (first_bit <= last_bit));
+    c_flags_no_init mask;
+    c_flags_no_init masked;
+    mask = make_mask_from_range(first_bit, last_bit);
+    masked = *this & mask;
+    return !masked.is_clear();
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::set(t_enum bit, bool enable)
 {
 #line 1715
@@ -233,6 +247,14 @@ c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_e
 {
     c_flags_no_init result;
     result.set_unsafe(m_flags | rhs.m_flags);
+    return result;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator&(c_flags_no_init const & rhs) const
+{
+    c_flags_no_init result;
+    result.set_unsafe(m_flags & rhs.m_flags);
     return result;
 }
 

@@ -20,6 +20,8 @@ private:
     long m_trailing_sequence_number;
     c_ring_buffer m_window;
 public:
+    c_sliding_window(long size);
+    ~c_sliding_window(void);
     bool initialized(void) const;
     long current_size(void) const;
     bool full(void) const;
@@ -40,4 +42,3 @@ public:
 /* ---------- public code */
 
 #endif // __SLIDING_WINDOW_H__
-

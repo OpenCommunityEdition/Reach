@@ -51,6 +51,9 @@ struct s_transport_session_description
 /* ---------- prototypes */
 
 extern char const * transport_address_get_string(transport_address const * address);
+extern bool transport_secure_address_get(s_transport_secure_address * out_address);
+extern bool transport_secure_nonce_compare(unsigned __int64 a, unsigned __int64 b);
+extern char const * transport_secure_identifier_get_string(s_transport_secure_identifier const * identifier);
 extern s_transport_secure_address const * transport_secure_address_get_safe(void);
 extern bool transport_secure_address_compare(s_transport_secure_address const * a, s_transport_secure_address const * b);
 extern char * transport_secure_address_get_string(s_transport_secure_address const * address);

@@ -29,4 +29,7 @@ extern void simulation_action_game_engine_player_update(short player_index, c_fl
 
 /* ---------- public code */
 
+
+extern void simulation_notify_synchronous_actions_message_send_delay(long delay_msec);
+
 #endif // __SIMULATION_H__

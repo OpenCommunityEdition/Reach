@@ -415,6 +415,15 @@
       "rva": "0x83990438 / 0x83993750 / 0x83993A50 / 0x83994C68",
       "size_bytes": 25424,
       "reason": "XDK 9328 cl.exe 15.00.8153 emits lwzx+stw after stwx for BIT_VECTOR_SET_FLAG ternary (? |= : &= ~), whereas retail 16.0.11886.0 caches (a|b) in stack temp before stwx. Parked in queue.json and swapped to clean TU."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/tools/network_blf_compress.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "79/112 BYTE_MATCH (11,928B / 22,972B in blf_probe.cpp preflight; 14 ?A0x2ae97b09 anonymous-namespace helpers unmatchable under frozen hash check)",
+      "blocked_function": "?should_compress_chunk@?A0x2ae97b09@@YA_NPBUs_blf_header@@@Z (and 13 sibling ?A0x2ae97b09 anonymous-namespace functions)",
+      "rva": "0x82B05890",
+      "size_bytes": 22972,
+      "reason": "Frozen 9804af2 ppc_coff_oracle.py requires exact COFF symbol match including MSVC path hash ?A0x2ae97b09 from retail build machine path C:\\SD\\Reach\\... vs local workspace path. Parked cleanly and swapped to anon=0 TU."
     }
   ],
   "sprint_clusters": [

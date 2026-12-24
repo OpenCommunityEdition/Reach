@@ -6,13 +6,16 @@
 
 /* ---------- constants */
 
+#define update_stack_high_water_mark() current_thread_update_stack_high_water_mark_internal(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, __LINE__)
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern bool current_thread_update_stack_high_water_mark_internal(char const * file, long line);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __THREADS_H__
-

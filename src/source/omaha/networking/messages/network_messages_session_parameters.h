@@ -4,9 +4,17 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
 #include "omaha\networking\transport\transport_security.h"
 
 /* ---------- constants */
+
+enum e_network_message_security_type
+{
+    _network_message_security_type_0 = 0,
+    _network_message_security_type_1 = 1,
+    k_network_message_security_type_count = 2
+};
 
 /* ---------- definitions */
 
@@ -25,7 +33,19 @@ struct s_network_message_parameters_request
 struct s_network_message_security
 {
     s_transport_secure_identifier session_id;
-    unsigned char m_data_08[56 - 8];
+    union
+    {
+        unsigned char m_data_08[56 - 8];
+        struct
+        {
+            c_enum<e_network_message_security_type, unsigned char, 0, k_network_message_security_type_count, s_default_enum_string_resolver> type;
+            unsigned char m_pad_09[3];
+            long challenging_peer_index;
+            long challenged_peer_index;
+            unsigned char salt[16];
+            unsigned char hash[20];
+        };
+    };
 };
 
 /* ---------- prototypes */

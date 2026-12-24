@@ -15,7 +15,22 @@ class c_bitstream;
 class c_network_message_type_collection
 {
 public:
+    typedef void (*encode_message_function)(c_bitstream *, long, void const *);
+    typedef bool (*decode_message_function)(c_bitstream *, long, void *);
+    typedef bool (*compare_message_function)(long, void *, void *);
+    typedef void (*dispose_message_function)(long, void *);
+public:
     void check_message_types(void) const;
+    void register_message_type(
+        e_network_message_type message_type,
+        char const * message_type_name,
+        long unknown,
+        long message_size,
+        long message_storage_size,
+        encode_message_function encode,
+        decode_message_function decode,
+        compare_message_function compare,
+        dispose_message_function dispose);
     char const * get_message_type_name(e_network_message_type message_type) const;
     void encode_message(c_bitstream * packet, e_network_message_type message_type, long message_storage_size, void const * message_storage) const;
     bool decode_message(c_bitstream * packet, e_network_message_type * out_message_type, long * out_message_storage_size, void * out_message_storage) const;

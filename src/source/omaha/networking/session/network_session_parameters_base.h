@@ -8,6 +8,8 @@
 
 /* ---------- definitions */
 
+class c_bitstream;
+
 struct s_network_session_parameter_quality_data
 {
     long m_field_00;
@@ -18,6 +20,9 @@ struct s_network_session_parameter_speculative_migration
 {
     long m_field_00;
     float m_required_quality_improvement;
+
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
 };
 
 class c_network_session_parameter_base

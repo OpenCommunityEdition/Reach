@@ -27,6 +27,9 @@ enum e_controller_index
 
 /* ---------- prototypes */
 
+extern e_input_user_index first_input_user(void);
+extern e_input_user_index next_input_user(e_input_user_index input_user);
+
 /* ---------- globals */
 
 /* ---------- public code */

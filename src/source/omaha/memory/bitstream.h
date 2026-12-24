@@ -32,6 +32,7 @@
 /* ---------- definitions */
 
 struct utf8;
+struct s_transport_secure_address;
 
 template<long k_maximum_count>
 long required_encoding_bits_for_index(void)
@@ -91,6 +92,8 @@ public:
     unsigned __int64 read_qword(char const * name, long size_in_bits);
     void write_raw_data(char const * name, void const * data, long size_in_bits);
     void read_raw_data(char const * name, void * data, long size_in_bits);
+    void write_secure_address(char const * name, s_transport_secure_address const * address);
+    void read_secure_address(char const * name, s_transport_secure_address * address);
     void write_string(char const * name, char const * string, long maximum_length);
     void read_string(char const * name, char * string, long maximum_length);
     void write_string_utf8(char const * name, utf8 const * string, long maximum_length);

@@ -52,7 +52,7 @@ enum e_network_join_refuse_reason
     _network_join_refuse_reason_25 = 25,
     _network_join_refuse_reason_26 = 26,
     _network_join_refuse_reason_27 = 27,
-    k_network_join_refuse_reason_count
+    k_network_join_refuse_reason_count = 36
 };
 
 enum e_network_election_refuse_reason

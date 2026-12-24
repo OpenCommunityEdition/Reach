@@ -97,8 +97,8 @@ struct s_network_message_host_reestablish
 struct s_network_message_host_decline
 {
     s_transport_secure_identifier session_id;
-    bool peer_exists;
     bool session_exists;
+    bool peer_exists;
     bool has_host;
     bool m_unknown_0B;
     s_transport_secure_address host_address;
@@ -136,7 +136,49 @@ struct s_network_message_time_synchronize
     long m_unknown_18;
 };
 
+
+class c_bitstream;
+class c_network_message_type_collection;
+
+#define DECLARE_SESSION_MESSAGE_CODEC(name) \
+    class name \
+    { \
+    public: \
+        static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage); \
+        static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage); \
+    };
+
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_join_request)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_peer_connect)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_join_abort)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_join_refuse)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_leave_session)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_leave_acknowledge)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_session_disband)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_session_boot)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_host_handoff)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_peer_handoff)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_host_transition)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_host_reestablish)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_host_decline)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_peer_reestablish)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_peer_establish)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_election)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_election_refuse)
+DECLARE_SESSION_MESSAGE_CODEC(c_network_message_security)
+
+class c_network_message_time_synchronize
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+    static bool compare(long message_storage_size, void * message_a, void * message_b);
+    static void dispose(long message_storage_size, void * message_storage);
+};
+
 /* ---------- prototypes */
+
+extern void network_message_types_register_session_protocol(c_network_message_type_collection * message_collection);
 
 extern char const * network_message_join_refuse_get_reason_string(long reason);
 extern char const * network_message_election_refuse_get_reason_string(long reason);

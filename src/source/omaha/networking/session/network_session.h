@@ -8,6 +8,7 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\delivery\network_channel_manager.h"
 #include "omaha\networking\messages\network_message_gateway.h"
+#include "omaha\networking\network_configuration.h"
 #include "omaha\networking\session\network_session_membership.h"
 #include "omaha\networking\session\network_session_parameters.h"
 #include "omaha\networking\session\network_session_state.h"
@@ -21,7 +22,10 @@
 
 enum e_network_session_type
 {
-    k_network_session_type_count
+    _network_session_type_0 = 0,
+    _network_session_type_1 = 1,
+    _network_session_type_2 = 2,
+    k_network_session_type_count = 3
 };
 
 enum e_network_session_class
@@ -91,6 +95,29 @@ enum e_network_session_boot_reason
 
 /* ---------- definitions */
 
+struct s_matchmaking_search_party_properties
+{
+    unsigned char m_data[488];
+};
+
+struct s_network_session_join_request_peer
+{
+    s_transport_secure_address peer_address;
+    long joining_network_version_number;
+    long input_user_player_index[k_number_of_input_users];
+};
+
+struct s_network_session_join_request_player
+{
+    s_player_identifier player_id;
+    unsigned __int64 player_xuid;
+    bool is_silver_or_gold_live;
+    bool is_online_enabled;
+    bool is_user_created_content_allowed;
+    bool is_friend_created_content_allowed;
+    unsigned char m_pad_14[4];
+};
+
 struct s_network_session_join_request
 {
     union
@@ -100,6 +127,14 @@ struct s_network_session_join_request
         {
             unsigned __int64 join_nonce;
             long joining_peer_count;
+            s_network_session_join_request_peer joining_peers[k_network_maximum_machines_per_session];
+            long joining_player_count;
+            s_network_session_join_request_player joining_players[k_network_maximum_players_per_session];
+            bool join_from_recruiting;
+            unsigned char m_pad_511[3];
+            c_enum_no_init<e_network_session_type, unsigned char, 0, k_network_session_type_count, s_default_enum_string_resolver> payload_type;
+            unsigned char m_pad_515[3];
+            s_matchmaking_search_party_properties matchmaking_search_party_properties;
         };
     };
 };

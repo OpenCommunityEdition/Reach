@@ -8,6 +8,8 @@
 
 /* ---------- definitions */
 
+struct s_transport_secure_identifier;
+
 struct s_network_time_globals
 {
     bool clock_paused;
@@ -16,6 +18,9 @@ struct s_network_time_globals
 };
 
 /* ---------- prototypes */
+
+extern bool network_session_time_exists(s_transport_secure_identifier const * session_id);
+extern unsigned long network_session_time_get_time(s_transport_secure_identifier const * session_id);
 
 extern long network_time_since(unsigned long timestamp);
 extern unsigned long network_time_get(void);

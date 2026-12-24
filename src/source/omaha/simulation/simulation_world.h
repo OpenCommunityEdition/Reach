@@ -59,6 +59,8 @@ public:
     bool exists(void) const;
     bool runs_simulation(void) const;
     bool is_local(void) const;
+    bool is_distributed(void) const;
+    bool view_has_acknowledged_active_players(c_simulation_view const * view) const;
     bool is_authority(void) const;
     bool is_synchronous(void) const;
     bool is_playback(void) const;

@@ -101,6 +101,7 @@ public:
     void update_creation_timestamp(long peer_index);
     bool is_peer_valid(long peer_index) const;
     bool is_peer_joined(long peer_index) const;
+    bool has_peer_ever_been_established(long peer_index) const;
     bool is_peer_established(long peer_index) const
     {
         return get_peer(peer_index)->connection_state == _network_session_peer_state_reestablishing;
@@ -177,6 +178,7 @@ public:
         return m_players;
     }
     s_network_session_player const * get_player(long player_index) const;
+    s_network_session_player const * get_player_from_peer(long peer_index, e_output_user_index user_index) const;
     bool is_player_valid(long player_index) const;
     long get_first_player(void) const;
     long get_next_player(long player_index) const;
@@ -201,6 +203,8 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern char const * network_session_peer_state_get_string(e_network_session_peer_state state);
 
 /* ---------- globals */
 

@@ -1,0 +1,622 @@
+{
+  "cluster": "network_session_host",
+  "description": "TU #5: host selection & peer qualification (86 funcs, 23288B .text)",
+  "tus": [
+    "src/source/omaha/networking/session/network_session_host.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/input/controllers.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/networking/session/network_session.h",
+    "src/source/omaha/networking/session/network_session_host.h",
+    "src/source/omaha/networking/session/network_session_membership.h",
+    "src/source/omaha/networking/session/network_session_state.h",
+    "src/source/omaha/simulation/simulation_view.h",
+    "src/source/omaha/simulation/simulation_world.h"
+  ],
+  "functions": [
+    {
+      "name": "to_string",
+      "symbol": "?to_string@s_network_session_find_host_peer_result_flag_string_resolver@@SAXW4e_network_session_find_host_peer_result_flag@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x82A86808",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "find_and_rate_hosts",
+      "symbol": "?find_and_rate_hosts@c_network_session@@QBAXW4e_host_selection_mode@@V?$c_flags@W4e_network_session_find_host_flags@@E$01Us_default_enum_string_resolver@@@@W4e_network_session_find_host_log_level@@JV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@3_NPAUs_network_session_find_host_results@@@Z",
+      "rva": "0x82A86948",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "has_potential_hosts_for_matchmaking",
+      "symbol": "?has_potential_hosts_for_matchmaking@c_network_session@@QBA_N_N0@Z",
+      "rva": "0x82A86A68",
+      "size_bytes": 900,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "process_find_host_results_to_detect_bridging",
+      "symbol": "?process_find_host_results_to_detect_bridging@c_network_session@@QAAXPBUs_network_session_find_host_results@@@Z",
+      "rva": "0x82A86DF0",
+      "size_bytes": 1164,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "0?$s_static_array",
+      "symbol": "??0?$s_static_array@V?$c_flags@W4e_multiplayer_team@@K$0BA@Us_default_enum_string_resolver@@@@$0BA@@@QAA@XZ",
+      "rva": "0x82A87280",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "does_peer_have_gamestate",
+      "symbol": "?does_peer_have_gamestate@c_network_session@@QBA_NJ@Z",
+      "rva": "0x82A872C0",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "0c_host_selector",
+      "symbol": "??0c_host_selector@@QAA@PBVc_network_session@@W4e_host_selection_mode@@V?$c_flags@W4e_network_session_find_host_flags@@E$01Us_default_enum_string_resolver@@@@W4e_network_session_find_host_log_level@@JV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@4_N@Z",
+      "rva": "0x82A87488",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "0?$s_static_array",
+      "symbol": "??0?$s_static_array@Us_host_selection_peer_working_data@@$0BA@@@QAA@XZ",
+      "rva": "0x82A87580",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "0s_host_selection_peer_working_data",
+      "symbol": "??0s_host_selection_peer_working_data@@QAA@XZ",
+      "rva": "0x82A875C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "select_host",
+      "symbol": "?select_host@c_host_selector@@QAAXPAUs_network_session_find_host_results@@@Z",
+      "rva": "0x82A87608",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "postprocess_parameters",
+      "symbol": "?postprocess_parameters@c_host_selector@@AAAXXZ",
+      "rva": "0x82A877B0",
+      "size_bytes": 1068,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "E",
+      "symbol": "??E@YA?AW4e_host_selection_factor@@AAW40@H@Z",
+      "rva": "0x82A87BE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "log_initial_state",
+      "symbol": "?log_initial_state@c_host_selector@@AAAXXZ",
+      "rva": "0x82A87C10",
+      "size_bytes": 588,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "calculate_lowest_channel_packet_loss_pct",
+      "symbol": "?calculate_lowest_channel_packet_loss_pct@c_host_selector@@AAAXXZ",
+      "rva": "0x82A87E60",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "peer_evaluate_host_qualifications",
+      "symbol": "?peer_evaluate_host_qualifications@c_host_selector@@AAAXJ@Z",
+      "rva": "0x82A87F80",
+      "size_bytes": 2032,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "gather_peer_factors",
+      "symbol": "?gather_peer_factors@c_host_selector@@AAAXJ@Z",
+      "rva": "0x82A88770",
+      "size_bytes": 2616,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "test_peer_requirements",
+      "symbol": "?test_peer_requirements@c_host_selector@@AAAXJ@Z",
+      "rva": "0x82A891A8",
+      "size_bytes": 836,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "evaluate_peer_quality",
+      "symbol": "?evaluate_peer_quality@c_host_selector@@AAAXJ@Z",
+      "rva": "0x82A894F0",
+      "size_bytes": 1080,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "qsort_compare_peers",
+      "symbol": "?qsort_compare_peers@c_host_selector@@CA_NJJPBX@Z",
+      "rva": "0x82A89928",
+      "size_bytes": 1452,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "qsort_compare_strict_sort_elements",
+      "symbol": "?qsort_compare_strict_sort_elements@c_host_selector@@CA_NJJPBX@Z",
+      "rva": "0x82A89ED8",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "sort",
+      "symbol": "?sort@c_host_selector@@AAAXXZ",
+      "rva": "0x82A8A098",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "build_results",
+      "symbol": "?build_results@c_host_selector@@AAAXPAUs_network_session_find_host_results@@@Z",
+      "rva": "0x82A8A168",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "factor_correlates_with_quality",
+      "symbol": "?factor_correlates_with_quality@@YA_NW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8A360",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "get_elements",
+      "symbol": "?get_elements@?$s_static_array@J$0BA@@@QAAPAJXZ",
+      "rva": "0x82A8A378",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "push",
+      "symbol": "?push@?$c_static_stack@Us_network_session_find_host_per_peer_result@@$0BA@@@QAAJXZ",
+      "rva": "0x82A8A388",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "A?$c_static_stack",
+      "symbol": "??A?$c_static_stack@Us_network_session_find_host_per_peer_result@@$0BA@@@QBAABUs_network_session_find_host_per_peer_result@@J@Z",
+      "rva": "0x82A8A420",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_network_session_find_host_per_peer_result@@$0BA@@@QAAPAUs_network_session_find_host_per_peer_result@@J@Z",
+      "rva": "0x82A8A4B0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "get_elements",
+      "symbol": "?get_elements@?$s_static_array@W4e_host_selection_factor@@$0BH@@@QAAPAW4e_host_selection_factor@@XZ",
+      "rva": "0x82A8A540",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "0?$c_enum",
+      "symbol": "??0?$c_enum@W4e_host_selection_factor@@E$0A@$0BH@Us_host_selection_factor_string_resolver@@@@QAA@W4e_host_selection_factor@@@Z",
+      "rva": "0x82A8A550",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "to_string",
+      "symbol": "?to_string@?$c_enum_no_init@W4e_host_selection_factor@@E$0A@$0BH@Us_host_selection_factor_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ",
+      "rva": "0x82A8A570",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "0?$c_enum",
+      "symbol": "??0?$c_enum@W4e_host_selection_mode@@E$0A@$02Us_host_selection_mode_string_resolver@@@@QAA@W4e_host_selection_mode@@@Z",
+      "rva": "0x82A8A640",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "to_string",
+      "symbol": "?to_string@?$c_enum_no_init@W4e_host_selection_mode@@E$0A@$02Us_host_selection_mode_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ",
+      "rva": "0x82A8A660",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "full",
+      "symbol": "?full@?$c_static_stack@Us_network_session_find_host_per_peer_result@@$0BA@@@QBA_NXZ",
+      "rva": "0x82A8A730",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "in_range",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_host_selection_factor@@E$0A@$0BH@Us_host_selection_factor_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82A8A7C0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "in_range",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_host_selection_mode@@E$0A@$02Us_host_selection_mode_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82A8A808",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "count_set",
+      "symbol": "?count_set@?$c_flags_no_init@W4e_multiplayer_team@@K$0BA@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x82A8A850",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "get_lowest_bit_set",
+      "symbol": "?get_lowest_bit_set@?$c_flags_no_init@W4e_multiplayer_team@@K$0BA@Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_team@@XZ",
+      "rva": "0x82A8A8C0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "get_lowest_bit_set",
+      "symbol": "?get_lowest_bit_set@?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x82A8A9C0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_session_find_host_peer_result_flag@@E$02Us_network_session_find_host_peer_result_flag_string_resolver@@@@QAAXW4e_network_session_find_host_peer_result_flag@@_N@Z",
+      "rva": "0x82A8AAC0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "to_string",
+      "symbol": "?to_string@?$c_flags_no_init@W4e_network_session_find_host_peer_result_flag@@E$02Us_network_session_find_host_peer_result_flag_string_resolver@@@@QBA?AV?$c_static_string@$0EAA@@@XZ",
+      "rva": "0x82A8AB98",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@QBA_NW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8AD00",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@QAAXW4e_host_selection_factor@@_N@Z",
+      "rva": "0x82A8ADA8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "count_set",
+      "symbol": "?count_set@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@QBAJXZ",
+      "rva": "0x82A8AE70",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "0?$c_flags",
+      "symbol": "??0?$c_flags@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@QAA@XZ",
+      "rva": "0x82A8AEE0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_session_find_host_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_network_session_find_host_flags@@@Z",
+      "rva": "0x82A8AF60",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_flags@W4e_multiplayer_team@@K$0BA@Us_default_enum_string_resolver@@@@$0BA@@@QAAAAV?$c_flags@W4e_multiplayer_team@@K$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x82A8B018",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_host_selection_peer_working_data@@$0BA@@@QAAAAUs_host_selection_peer_working_data@@J@Z",
+      "rva": "0x82A8B0A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$?AW4e_host_selection_factor",
+      "symbol": "??$?AW4e_host_selection_factor@@@?$s_static_array@W4e_host_selection_factor@@$0BH@@@QAAAAW4e_host_selection_factor@@W41@@Z",
+      "rva": "0x82A8B128",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@W4e_host_selection_factor@@$0BH@@@QAAAAW4e_host_selection_factor@@J@Z",
+      "rva": "0x82A8B1B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$?AW4e_host_selection_factor",
+      "symbol": "??$?AW4e_host_selection_factor@@@?$s_static_array@M$0BH@@@QAAAAMW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8B238",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_flags_no_init@W4e_network_session_find_host_peer_result_flag@@E$02Us_network_session_find_host_peer_result_flag_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82A8B2C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@QAAXXZ",
+      "rva": "0x82A8B328",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "is_clear",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82A8B340",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@SA_NW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8B380",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@CAKW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8B3C8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_flags@W4e_multiplayer_team@@K$0BA@Us_default_enum_string_resolver@@@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82A8B3E8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_host_selection_peer_working_data@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82A8B428",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@W4e_host_selection_factor@@@?$s_static_array@W4e_host_selection_factor@@$0BH@@@SA_NW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8B468",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@W4e_host_selection_factor@@$0BH@@@SA_NJ@Z",
+      "rva": "0x82A8B4A8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@W4e_host_selection_factor@@@?$s_static_array@M$0BH@@@SA_NW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8B4E8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@CAKXZ",
+      "rva": "0x82A8B528",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_host_selection_factor@@K$0BH@Us_host_selection_factor_string_resolver@@@@CAKW4e_host_selection_factor@@@Z",
+      "rva": "0x82A8B558",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F0D990",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F0DA30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F0DA60",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F0DC40",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F0DC58",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F0DFD8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F0E108",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F0E120",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F0E190",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F0E258",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F0E288",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F0E300",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F0E318",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F0E3F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F0E420",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F0E450",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F0E5B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F0E5E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F0E618",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F0E648",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F0E678",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F0E6A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F0E6D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84F0E718",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/session/network_session_host.cpp"
+    }
+  ]
+}

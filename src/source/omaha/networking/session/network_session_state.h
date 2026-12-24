@@ -4,7 +4,11 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_stack.h"
+#include "omaha\game\players.h"
+#include "omaha\memory\static_arrays.h"
 #include "omaha\networking\network_configuration.h"
+#include "omaha\networking\session\network_session_host.h"
 #include "omaha\networking\transport\transport_security.h"
 
 /* ---------- constants */
@@ -27,13 +31,17 @@ enum e_network_session_state
 
 enum e_network_session_find_host_flags
 {
+    _network_session_find_host_0 = 0,
     _network_session_find_host_leaving_bit = 1,
     k_network_session_find_host_flag_count = 2
 };
 
 enum e_network_session_find_host_log_level
 {
+    _network_session_find_host_log_none = 0,
+    _network_session_find_host_log_summary = 1,
     _network_session_find_host_log_normal = 2,
+    k_network_session_find_host_log_level_count
 };
 
 enum e_peer_reestablish_state
@@ -76,7 +84,9 @@ struct s_network_session_find_host_results
 {
     s_network_session_find_host_results(void);
     long get_best_host_peer_index(void);
-    unsigned char m_data[0xE4];
+    c_static_stack<s_network_session_find_host_per_peer_result, 16> per_peer_results;
+    long active_factor_count;
+    long m_field_108;
 };
 
 struct s_network_election_decision

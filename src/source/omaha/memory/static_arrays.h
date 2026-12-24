@@ -28,7 +28,14 @@ extern "C" void * __stdcall XMemSet(void * pDest, int c, unsigned long count);
 
 /* ---------- definitions */
 
+#ifdef __STATIC_STRING_H__
+struct s_default_enum_string_resolver
+{
+    static void to_string(long value, c_static_string<64> * buffer);
+};
+#else
 struct s_default_enum_string_resolver;
+#endif
 
 template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver = s_default_enum_string_resolver>
 class c_enum_no_init
@@ -136,6 +143,10 @@ public:
     void set(t_enum bit, bool enable);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
     long count_set(void) const;
+    t_enum get_lowest_bit_set(void) const;
+#ifdef __STATIC_STRING_H__
+    c_static_string<1024> to_string(void) const;
+#endif
     t_storage get_unsafe(void) const;
     void set_unsafe(t_storage value);
     void set_really_unsafe(t_storage value);
@@ -365,17 +376,71 @@ template<typename t_enum, typename t_storage, t_storage k_max, typename t_string
 long c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::count_set(void) const
 {
     t_storage flags = m_flags;
-    long count = 0;
-    for (long bit_index = 0; bit_index < k_max; bit_index++)
+    long set_count = 0;
+    for (long bit_index = 0; bit_index < k_maximum_flag_count; bit_index++)
     {
         if ((flags & 1) != 0)
         {
-            count++;
+            set_count++;
         }
         flags >>= 1;
     }
-    return count;
+    return set_count;
 }
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+t_enum c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::get_lowest_bit_set(void) const
+{
+    t_enum result = static_cast<t_enum>(NONE);
+    generate_event(_event_verbose, "PERF WARNING: Inefficient get_lowest_bit_set call - if this is happening a lot, talk to daldridge.");
+    if (!is_clear())
+    {
+        long bit_index = 0;
+        while (!test(static_cast<t_enum>(bit_index)) && bit_index < static_cast<long>(k_max))
+        {
+            bit_index++;
+        }
+        if (bit_index < static_cast<long>(k_max))
+        {
+            result = static_cast<t_enum>(bit_index);
+        }
+    }
+    return result;
+}
+
+#ifdef __STATIC_STRING_H__
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_static_string<1024> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::to_string(void) const
+{
+    c_static_string<1024> string;
+    long count = 0;
+#line 2210
+    assert_tag_debug_untracked_jul_11_2011(2210, valid());
+    if (!valid())
+    {
+        string.set("flags_invalid");
+    }
+    else
+    {
+        for (long flag_index = 0; flag_index < static_cast<long>(k_max); flag_index++)
+        {
+            if (test(static_cast<t_enum>(flag_index)))
+            {
+                c_static_string<64> flag_string;
+                t_string_resolver::to_string(static_cast<t_enum>(flag_index), &flag_string);
+                flag_string.replace('|', '.');
+                if (count > 0)
+                {
+                    string.append("|");
+                }
+                string.append(flag_string);
+                count++;
+            }
+        }
+    }
+    return string;
+}
+#endif
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::set_really_unsafe(t_storage value)

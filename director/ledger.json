@@ -2364,5 +2364,41 @@
     "unique_bodies": 2777,
     "commit_sha": "3e05e55a65acee6ae5fb936d708edfb4656db4c5",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu1-network-link-01",
+    "timestamp_utc": "2026-12-24T09:05:38.116714+00:00",
+    "worker": "agy",
+    "cluster": "network_link",
+    "clusters": [
+      "network_link"
+    ],
+    "allowed_files": [
+      "src/source/omaha/networking/delivery/network_link.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (4017/4017 BYTE_MATCH, 2804 unique bodies, 1,037,076 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/networking/delivery/network_link.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 76314,
+    "usage": {
+      "input_tokens": 45560,
+      "output_tokens": 11686,
+      "thinking_tokens": 722,
+      "cache_read_tokens": 124878,
+      "total_tokens": 57246
+    },
+    "conversation_id": "f0ecd00b-1ae7-4144-86c8-d16ebd0ab2ae",
+    "baseline_verified_text_bytes": 1019888,
+    "after_verified_text_bytes": 1037076,
+    "net_new_verified_text_bytes": 17188,
+    "unique_bodies": 2804,
+    "commit_sha": "9f8506c11ee017dd2523a7538282ecb7ebdf0d5e",
+    "worktree_cleaned": true
   }
 ]

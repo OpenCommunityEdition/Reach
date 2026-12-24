@@ -1,0 +1,1187 @@
+{
+  "cluster": "network_bandwidth",
+  "description": "Batch K: network_bandwidth.cpp (161 funcs, 33504B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_bandwidth.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_time_xenon.h",
+    "src/source/blamlib/player_grades.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/datatypes/static_stack.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/minidump_writer.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/game/game_options.h",
+    "src/source/omaha/game/player_configuration.h",
+    "src/source/omaha/game/player_rewards/player_grade_definitions.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/input/controllers.h",
+    "src/source/omaha/main/main_game.h",
+    "src/source/omaha/math/integer_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/memory/bitstream.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/networking/delivery/network_channel_manager.h",
+    "src/source/omaha/networking/logic/network_bandwidth.h",
+    "src/source/omaha/networking/logic/network_bandwidth_estimation.h",
+    "src/source/omaha/networking/logic/network_banhammer.h",
+    "src/source/omaha/networking/logic/network_session_interface.h",
+    "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.h",
+    "src/source/omaha/networking/messages/network_message_gateway.h",
+    "src/source/omaha/networking/network_configuration.h",
+    "src/source/omaha/networking/network_globals.h",
+    "src/source/omaha/networking/network_time.h",
+    "src/source/omaha/networking/session/network_session.h",
+    "src/source/omaha/networking/session/network_session_membership.h",
+    "src/source/omaha/networking/session/network_session_parameter_types.h",
+    "src/source/omaha/networking/session/network_session_parameters.h",
+    "src/source/omaha/networking/session/network_session_parameters_base.h",
+    "src/source/omaha/networking/session/network_session_state.h",
+    "src/source/omaha/networking/tools/network_blf.h",
+    "src/source/omaha/networking/transport/transport.h",
+    "src/source/omaha/networking/transport/transport_address.h",
+    "src/source/omaha/networking/transport/transport_qos.h",
+    "src/source/omaha/networking/transport/transport_security.h",
+    "src/source/omaha/scenario/scenario_map_variant.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_entities.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_events.h"
+  ],
+  "functions": [
+    {
+      "name": "to_string",
+      "symbol": "?to_string@s_network_quality_context_string_resolver@@SAXW4e_network_quality_context@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x82892bc0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "to_string",
+      "symbol": "?to_string@s_badness_type_string_resolver@@SAXW4e_badness_type@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x82892d08",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_initialize",
+      "symbol": "?network_bandwidth_initialize@@YA_NPAVc_network_channel_manager@@PBUs_bandwidth_configuration@@@Z",
+      "rva": "0x82892e48",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_dispose",
+      "symbol": "?network_bandwidth_dispose@@YAXXZ",
+      "rva": "0x82892f70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_update",
+      "symbol": "?network_bandwidth_update@@YAXXZ",
+      "rva": "0x82892f80",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_set_quality_statistics_from_LSP",
+      "symbol": "?network_bandwidth_set_quality_statistics_from_LSP@@YAXPBUs_network_quality_statistics@@_N@Z",
+      "rva": "0x828931c8",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_has_quality_statistics_from_LSP",
+      "symbol": "?network_bandwidth_has_quality_statistics_from_LSP@@YA_NXZ",
+      "rva": "0x82893370",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_get_quality_statistics",
+      "symbol": "?network_bandwidth_get_quality_statistics@@YAPBUs_network_quality_statistics@@XZ",
+      "rva": "0x82893380",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_get_quality",
+      "symbol": "?network_bandwidth_get_quality@@YAPBUs_network_quality@@XZ",
+      "rva": "0x82893390",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_set_online_network_environment",
+      "symbol": "?network_bandwidth_set_online_network_environment@@YAX_N@Z",
+      "rva": "0x828933a0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_get_online_network_environment",
+      "symbol": "?network_bandwidth_get_online_network_environment@@YA_NXZ",
+      "rva": "0x82893440",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_notify_live_service_qos_measurement",
+      "symbol": "?network_bandwidth_notify_live_service_qos_measurement@@YAXPBUs_transport_qos_result@@@Z",
+      "rva": "0x82893450",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_notify_local_machine_selected_as_matchmaking_game_host",
+      "symbol": "?network_bandwidth_notify_local_machine_selected_as_matchmaking_game_host@@YAXXZ",
+      "rva": "0x828935e0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_record_badness",
+      "symbol": "?network_bandwidth_record_badness@@YAXW4e_badness_type@@_NJW4e_network_quality_context@@PBD@Z",
+      "rva": "0x828935f8",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_record_speculative_host_migration_count",
+      "symbol": "?network_bandwidth_record_speculative_host_migration_count@@YAXJ@Z",
+      "rva": "0x82893918",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "sanitize_for_encode",
+      "symbol": "?sanitize_for_encode@s_network_quality_estimated@@QAAXXZ",
+      "rva": "0x82893960",
+      "size_bytes": 1368,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "encode",
+      "symbol": "?encode@s_network_quality_estimated@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x82893eb8",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "decode",
+      "symbol": "?decode@s_network_quality_estimated@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x82894070",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "compare_and_sanitize",
+      "symbol": "?compare_and_sanitize@s_network_quality_estimated@@QBA_NPAU1@@Z",
+      "rva": "0x82894228",
+      "size_bytes": 804,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "sanitize_for_encode",
+      "symbol": "?sanitize_for_encode@s_network_quality_live@@QAAXXZ",
+      "rva": "0x82894550",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "encode",
+      "symbol": "?encode@s_network_quality_live@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x828947d0",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "compare_and_sanitize",
+      "symbol": "?compare_and_sanitize@s_network_quality_live@@QBA_NPAU1@@Z",
+      "rva": "0x828948a0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "decode",
+      "symbol": "?decode@s_network_quality_live@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x82894958",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "sanitize_for_encode",
+      "symbol": "?sanitize_for_encode@s_network_quality@@QAAXXZ",
+      "rva": "0x82894a30",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "encode",
+      "symbol": "?encode@s_network_quality@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x82894a68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "decode",
+      "symbol": "?decode@s_network_quality@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x82894aa8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "compare_and_sanitize",
+      "symbol": "?compare_and_sanitize@s_network_quality@@QBA_NPAU1@@Z",
+      "rva": "0x82894ae8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@s_measurement_metadata@@QAA_NXZ",
+      "rva": "0x82894b60",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@s_latency_measurement@@QAA_NXZ",
+      "rva": "0x82894b70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@s_packet_loss_measurement@@QAA_NXZ",
+      "rva": "0x82894b88",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@s_bandwidth_host_measurement@@QAA_NXZ",
+      "rva": "0x82894c88",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@s_bandwidth_client_measurement@@QAA_NXZ",
+      "rva": "0x82894e18",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_statistics_dump",
+      "symbol": "?network_bandwidth_quality_statistics_dump@@YAXXZ",
+      "rva": "0x82894f98",
+      "size_bytes": 2060,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "E",
+      "symbol": "??E@YA?AW4e_network_quality_context@@AAW40@H@Z",
+      "rva": "0x828957a8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_statistics_clear",
+      "symbol": "?network_bandwidth_quality_statistics_clear@@YAXXZ",
+      "rva": "0x828957d8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_connection_badness_history",
+      "symbol": "?network_bandwidth_quality_set_connection_badness_history@@YAX_NF@Z",
+      "rva": "0x82895810",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_squad_client_badness_history",
+      "symbol": "?network_bandwidth_quality_set_squad_client_badness_history@@YAX_NF@Z",
+      "rva": "0x82895860",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_squad_bridging_badness_history",
+      "symbol": "?network_bandwidth_quality_set_squad_bridging_badness_history@@YAX_NF@Z",
+      "rva": "0x828958d0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_squad_host_badness_history",
+      "symbol": "?network_bandwidth_quality_set_squad_host_badness_history@@YAX_NF@Z",
+      "rva": "0x82895940",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_squad_speculative_migration_badness_history",
+      "symbol": "?network_bandwidth_quality_set_squad_speculative_migration_badness_history@@YAX_NF@Z",
+      "rva": "0x828959b0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_group_client_badness_history",
+      "symbol": "?network_bandwidth_quality_set_group_client_badness_history@@YAX_NF@Z",
+      "rva": "0x82895a20",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_group_host_badness_history",
+      "symbol": "?network_bandwidth_quality_set_group_host_badness_history@@YAX_NF@Z",
+      "rva": "0x82895a90",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_group_speculative_migration_badness_history",
+      "symbol": "?network_bandwidth_quality_set_group_speculative_migration_badness_history@@YAX_NF@Z",
+      "rva": "0x82895b00",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_quality_set_group_bridging_badness_history",
+      "symbol": "?network_bandwidth_quality_set_group_bridging_badness_history@@YAX_NF@Z",
+      "rva": "0x82895b70",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_update_quality_from_channel_manager",
+      "symbol": "?network_bandwidth_update_quality_from_channel_manager@@YAXXZ",
+      "rva": "0x82895be0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_update_quality",
+      "symbol": "?network_bandwidth_update_quality@@YAXXZ",
+      "rva": "0x82895cc0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_update_quality_from_machine_file",
+      "symbol": "?network_bandwidth_update_quality_from_machine_file@@YAXXZ",
+      "rva": "0x82895db0",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_tracking_begin",
+      "symbol": "?network_bandwidth_tracking_begin@@YAXXZ",
+      "rva": "0x82895fd8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x828960b8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x82896108",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_tracking_end",
+      "symbol": "?network_bandwidth_tracking_end@@YAXXZ",
+      "rva": "0x82896128",
+      "size_bytes": 2468,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x82896ad0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x82896b00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_check_qos_for_connection_change",
+      "symbol": "?network_bandwidth_check_qos_for_connection_change@@YAXXZ",
+      "rva": "0x82896b18",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "network_bandwidth_in_game_changed",
+      "symbol": "?network_bandwidth_in_game_changed@@YAXXZ",
+      "rva": "0x82896d78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "compute_average_and_standard_deviation",
+      "symbol": "?compute_average_and_standard_deviation@@YAXPAJJPAM1@Z",
+      "rva": "0x82896dc0",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "top",
+      "symbol": "?top@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QBAJXZ",
+      "rva": "0x82896fc0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QBAJXZ",
+      "rva": "0x82897040",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "A?$c_static_stack",
+      "symbol": "??A?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QBAABUs_bandwidth_host_measurement@@J@Z",
+      "rva": "0x82897050",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QAAPAUs_bandwidth_host_measurement@@J@Z",
+      "rva": "0x828970e0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QBAJXZ",
+      "rva": "0x82897170",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "count",
+      "symbol": "?count@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QBAJXZ",
+      "rva": "0x82897180",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "A?$c_static_stack",
+      "symbol": "??A?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QBAABUs_bandwidth_local_measurement@@J@Z",
+      "rva": "0x82897190",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "A?$c_static_stack",
+      "symbol": "??A?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QAAAAUs_bandwidth_local_measurement@@J@Z",
+      "rva": "0x82897220",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QBAPBUs_bandwidth_local_measurement@@J@Z",
+      "rva": "0x828972b0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_enum",
+      "symbol": "??0?$c_enum@W4e_network_quality_context@@D$0?0$01Us_network_quality_context_string_resolver@@@@QAA@W4e_network_quality_context@@@Z",
+      "rva": "0x82897340",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "to_string",
+      "symbol": "?to_string@?$c_enum_no_init@W4e_network_quality_context@@D$0?0$01Us_network_quality_context_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ",
+      "rva": "0x82897360",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_enum",
+      "symbol": "??0?$c_enum@W4e_badness_type@@D$0A@$07Us_badness_type_string_resolver@@@@QAA@W4e_badness_type@@@Z",
+      "rva": "0x82897430",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "to_string",
+      "symbol": "?to_string@?$c_enum_no_init@W4e_badness_type@@D$0A@$07Us_badness_type_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ",
+      "rva": "0x82897450",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QBA_NJ@Z",
+      "rva": "0x82897520",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "empty",
+      "symbol": "?empty@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QBA_NXZ",
+      "rva": "0x828975d8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QBA_NJ@Z",
+      "rva": "0x82897660",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "in_range",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_network_quality_context@@D$0?0$01Us_network_quality_context_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82897718",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "in_range",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_badness_type@@D$0A@$07Us_badness_type_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82897768",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QBA_NXZ",
+      "rva": "0x828977b0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QBA_NXZ",
+      "rva": "0x828977f8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "count_set",
+      "symbol": "?count_set@?$c_big_flags_typed_no_init@J$0IA@@@QBAJXZ",
+      "rva": "0x82897840",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "count_set",
+      "symbol": "?count_set@?$c_big_flags_typed_no_init@J$0BAA@@@QBAJXZ",
+      "rva": "0x82897870",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$network_bandwidth_rotate_in_new_element",
+      "symbol": "??$network_bandwidth_rotate_in_new_element@Us_bandwidth_local_measurement@@$0CA@@@YAXPAV?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@PAUs_bandwidth_local_measurement@@@Z",
+      "rva": "0x828978a0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$?AW4e_network_quality_context",
+      "symbol": "??$?AW4e_network_quality_context@@@?$s_static_array@Us_network_quality_context_statistics@@$01@@QAAAAUs_network_quality_context_statistics@@W4e_network_quality_context@@@Z",
+      "rva": "0x82897938",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$rotate_in_bits",
+      "symbol": "??$rotate_in_bits@V?$c_big_flags@$0IA@@@@@YAXPAV?$c_big_flags@$0IA@@@_NJ@Z",
+      "rva": "0x828979c0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$rotate_in_bits",
+      "symbol": "??$rotate_in_bits@V?$c_big_flags@$0BAA@@@@@YAXPAV?$c_big_flags@$0BAA@@@_NJ@Z",
+      "rva": "0x82897a98",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$rotate_in_bits",
+      "symbol": "??$rotate_in_bits@V?$c_big_flags@$0EA@@@@@YAXPAV?$c_big_flags@$0EA@@@_NJ@Z",
+      "rva": "0x82897b70",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$count_lowest_run_in_flags",
+      "symbol": "??$count_lowest_run_in_flags@V?$c_big_flags@$0IA@@@@@YAJV?$c_big_flags@$0IA@@@@Z",
+      "rva": "0x82897c48",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$?AW4e_network_quality_context",
+      "symbol": "??$?AW4e_network_quality_context@@@?$s_static_array@Us_network_quality_context_statistics@@$01@@QBAABUs_network_quality_context_statistics@@W4e_network_quality_context@@@Z",
+      "rva": "0x82897ce0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$count_lowest_run_in_flags",
+      "symbol": "??$count_lowest_run_in_flags@V?$c_big_flags@$0BAA@@@@@YAJV?$c_big_flags@$0BAA@@@@Z",
+      "rva": "0x82897d68",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$?AW4e_bandwidth_measurement_type",
+      "symbol": "??$?AW4e_bandwidth_measurement_type@@@?$s_static_array@V?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@$01@@QBAABV?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@W4e_bandwidth_measurement_type@@@Z",
+      "rva": "0x82897e08",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$?AJ",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_quality_context_statistics@@$01@@QBAABUs_network_quality_context_statistics@@J@Z",
+      "rva": "0x82897e90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$?AW4e_bandwidth_measurement_type",
+      "symbol": "??$?AW4e_bandwidth_measurement_type@@@?$s_static_array@V?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@$01@@QAAAAV?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@W4e_bandwidth_measurement_type@@@Z",
+      "rva": "0x82897f18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$network_bandwidth_rotate_in_new_element",
+      "symbol": "??$network_bandwidth_rotate_in_new_element@Us_bandwidth_host_measurement@@$0BA@@@YAXPAV?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@PAUs_bandwidth_host_measurement@@@Z",
+      "rva": "0x82897fa0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$network_bandwidth_rotate_in_new_element",
+      "symbol": "??$network_bandwidth_rotate_in_new_element@Us_bandwidth_client_measurement@@$07@@YAXPAV?$c_static_stack@Us_bandwidth_client_measurement@@$07@@PAUs_bandwidth_client_measurement@@@Z",
+      "rva": "0x82898038",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "full",
+      "symbol": "?full@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QBA_NXZ",
+      "rva": "0x828980d0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "element_size",
+      "symbol": "?element_size@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@SAIXZ",
+      "rva": "0x82898160",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "push_back",
+      "symbol": "?push_back@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QAAXABUs_bandwidth_host_measurement@@@Z",
+      "rva": "0x82898168",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "pop",
+      "symbol": "?pop@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QAAXXZ",
+      "rva": "0x828981f8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "full",
+      "symbol": "?full@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QBA_NXZ",
+      "rva": "0x82898280",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "element_size",
+      "symbol": "?element_size@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@SAIXZ",
+      "rva": "0x82898310",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "push_back",
+      "symbol": "?push_back@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QAAXABUs_bandwidth_client_measurement@@@Z",
+      "rva": "0x82898318",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "pop",
+      "symbol": "?pop@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QAAXXZ",
+      "rva": "0x828983a8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QAAPAUs_bandwidth_client_measurement@@J@Z",
+      "rva": "0x82898430",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "full",
+      "symbol": "?full@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QBA_NXZ",
+      "rva": "0x828984c0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "element_size",
+      "symbol": "?element_size@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@SAIXZ",
+      "rva": "0x82898550",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "push_back",
+      "symbol": "?push_back@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QAAXABUs_bandwidth_local_measurement@@@Z",
+      "rva": "0x82898558",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "pop",
+      "symbol": "?pop@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QAAXXZ",
+      "rva": "0x828985e8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get",
+      "symbol": "?get@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QAAPAUs_bandwidth_local_measurement@@J@Z",
+      "rva": "0x82898670",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "push",
+      "symbol": "?push@?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QAAJXZ",
+      "rva": "0x82898700",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QBA_NXZ",
+      "rva": "0x82898798",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QBA_NJ@Z",
+      "rva": "0x828987e0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "empty",
+      "symbol": "?empty@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QBA_NXZ",
+      "rva": "0x82898898",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "push",
+      "symbol": "?push@?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QAAJXZ",
+      "rva": "0x82898920",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "empty",
+      "symbol": "?empty@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QBA_NXZ",
+      "rva": "0x828989b8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "push",
+      "symbol": "?push@?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QAAJXZ",
+      "rva": "0x82898a40",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "set_range",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0IA@@@QAAXJJ_N@Z",
+      "rva": "0x82898ad8",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "_3?$c_big_flags_typed_no_init",
+      "symbol": "??_3?$c_big_flags_typed_no_init@J$0IA@@@QAAAAV0@J@Z",
+      "rva": "0x82898ea8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "_3?$c_big_flags_typed_no_init",
+      "symbol": "??_3?$c_big_flags_typed_no_init@J$0BAA@@@QAAAAV0@J@Z",
+      "rva": "0x828990c8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "set_range",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0EA@@@QAAXJJ_N@Z",
+      "rva": "0x828992e8",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "_3?$c_big_flags_typed_no_init",
+      "symbol": "??_3?$c_big_flags_typed_no_init@J$0EA@@@QAAAAV0@J@Z",
+      "rva": "0x828996b8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@W4e_network_quality_context@@@?$s_static_array@Us_network_quality_context_statistics@@$01@@SA_NW4e_network_quality_context@@@Z",
+      "rva": "0x828998d8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@W4e_bandwidth_measurement_type@@@?$s_static_array@V?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@$01@@SA_NW4e_bandwidth_measurement_type@@@Z",
+      "rva": "0x82899918",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "$valid",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_quality_context_statistics@@$01@@SA_NJ@Z",
+      "rva": "0x82899958",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "make_valid",
+      "symbol": "?make_valid@?$c_big_flags_typed_no_init@J$0IA@@@IAAXXZ",
+      "rva": "0x82899998",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "make_valid",
+      "symbol": "?make_valid@?$c_big_flags_typed_no_init@J$0BAA@@@IAAXXZ",
+      "rva": "0x82899a08",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$c_big_flags_typed_no_init@J$0EA@@@SA_NJ@Z",
+      "rva": "0x82899a78",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "valid",
+      "symbol": "?valid@?$c_big_flags_typed_no_init@J$0EA@@@QBA_NXZ",
+      "rva": "0x82899ac0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "bit_index_to_flag_chunk_index",
+      "symbol": "?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0EA@@@KAJJ@Z",
+      "rva": "0x82899b58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "make_valid",
+      "symbol": "?make_valid@?$c_big_flags_typed_no_init@J$0EA@@@IAAXXZ",
+      "rva": "0x82899b68",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_inclusive",
+      "symbol": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0EA@@@KAKJ@Z",
+      "rva": "0x82899bd8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get_mask_of_second_slice_of_chunk_inclusive",
+      "symbol": "?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0EA@@@KAKJ@Z",
+      "rva": "0x82899c50",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "flag_chunk_index_to_bit_index",
+      "symbol": "?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0EA@@@KAJJ@Z",
+      "rva": "0x82899ce8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get_valid_mask_of_last_chunk",
+      "symbol": "?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0EA@@@KAKXZ",
+      "rva": "0x82899cf8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_exclusive",
+      "symbol": "?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0EA@@@KAKJ@Z",
+      "rva": "0x82899d38",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x82899db0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0s_network_bandwidth_globals",
+      "symbol": "??0s_network_bandwidth_globals@@QAA@XZ",
+      "rva": "0x82899dd8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0s_network_quality_statistics",
+      "symbol": "??0s_network_quality_statistics@@QAA@XZ",
+      "rva": "0x82899e08",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$s_static_array",
+      "symbol": "??0?$s_static_array@Us_network_quality_context_statistics@@$01@@QAA@XZ",
+      "rva": "0x82899e68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0s_network_quality_context_statistics",
+      "symbol": "??0s_network_quality_context_statistics@@QAA@XZ",
+      "rva": "0x82899ea8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$s_static_array",
+      "symbol": "??0?$s_static_array@V?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@$01@@QAA@XZ",
+      "rva": "0x82899f38",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_static_stack",
+      "symbol": "??0?$c_static_stack@Us_bandwidth_host_measurement@@$0BA@@@QAA@XZ",
+      "rva": "0x82899f78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_static_stack",
+      "symbol": "??0?$c_static_stack@Us_bandwidth_client_measurement@@$07@@QAA@XZ",
+      "rva": "0x82899f90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_big_flags",
+      "symbol": "??0?$c_big_flags@$0IA@@@QAA@XZ",
+      "rva": "0x82899fa8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_big_flags",
+      "symbol": "??0?$c_big_flags@$0BAA@@@QAA@XZ",
+      "rva": "0x82899fd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_big_flags",
+      "symbol": "??0?$c_big_flags@$0EA@@@QAA@XZ",
+      "rva": "0x8289a008",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_static_stack",
+      "symbol": "??0?$c_static_stack@Us_bandwidth_local_measurement@@$0CA@@@QAA@XZ",
+      "rva": "0x8289a038",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_big_flags_typed",
+      "symbol": "??0?$c_big_flags_typed@J$0IA@@@QAA@XZ",
+      "rva": "0x8289a050",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_big_flags_typed",
+      "symbol": "??0?$c_big_flags_typed@J$0BAA@@@QAA@XZ",
+      "rva": "0x8289a0d0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "0?$c_big_flags_typed",
+      "symbol": "??0?$c_big_flags_typed@J$0EA@@@QAA@XZ",
+      "rva": "0x8289a150",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$c_big_flags_typed_no_init@J$0IA@@@QAAXXZ",
+      "rva": "0x8289a1d0",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "is_clear",
+      "symbol": "?is_clear@?$c_big_flags_typed_no_init@J$0IA@@@QBA_NXZ",
+      "rva": "0x8289a3d0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$c_big_flags_typed_no_init@J$0EA@@@QAAXXZ",
+      "rva": "0x8289a438",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "is_clear",
+      "symbol": "?is_clear@?$c_big_flags_typed_no_init@J$0EA@@@QBA_NXZ",
+      "rva": "0x8289a638",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eb1018",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eb10b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eb10e8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eb12c8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eb12e0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eb1660",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eb1790",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eb17a8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eb1818",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eb18e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    },
+    {
+      "name": "__Enetwork_bandwidth_globals",
+      "symbol": "??__Enetwork_bandwidth_globals@@YAXXZ",
+      "rva": "0x84eb1910",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth.cpp"
+    }
+  ]
+}

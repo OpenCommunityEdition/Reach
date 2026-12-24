@@ -14,7 +14,11 @@ extern long pointer_distance32(void const * p0, void const * p1);
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#ifdef __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory/wrapped_arrays.h"
+#else
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory\\wrapped_arrays.h"
+#endif
 
 /* ---------- constants */
 

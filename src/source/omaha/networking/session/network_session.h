@@ -34,7 +34,8 @@ enum e_network_session_class
 
 enum e_network_session_privacy
 {
-    k_network_session_privacy_count
+    _network_session_privacy_none = 0,
+    k_network_session_privacy_count = 4
 };
 
 enum e_network_session_closed_status

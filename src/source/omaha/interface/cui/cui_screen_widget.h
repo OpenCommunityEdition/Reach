@@ -4,9 +4,19 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_cui_component;
+
+class c_cui_screen_widget
+{
+public:
+    bool evaluate_string(c_cui_component const * component, long string_id, wchar_t * buffer, unsigned int buffer_size);
+};
 
 /* ---------- prototypes */
 
@@ -15,4 +25,3 @@
 /* ---------- public code */
 
 #endif // __CUI_SCREEN_WIDGET_H__
-

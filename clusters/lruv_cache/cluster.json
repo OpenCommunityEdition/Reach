@@ -1,0 +1,859 @@
+{
+  "cluster": "lruv_cache",
+  "description": "Batch K: lruv_cache.cpp (117 funcs, 27476B .text)",
+  "tus": [
+    "src/source/omaha/memory/lruv_cache.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/config/version.h",
+    "src/source/core/corelib/cseries/cseries_asserts.h",
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/cseries_macros.h",
+    "src/source/core/corelib/cseries/cseries_string.h",
+    "src/source/foundation/baselib/algorithms/qsort.h",
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/datatypes/static_array.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/foundation/baselib/memory/platform/platform_memory.h",
+    "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.h",
+    "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.h",
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/cseries/formatted_output.h",
+    "src/source/omaha/math/color_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/memory/byte_swapping.h",
+    "src/source/omaha/memory/data_debug.h",
+    "src/source/omaha/memory/data_persist.h",
+    "src/source/omaha/memory/lruv_cache.h",
+    "src/source/omaha/memory/persist.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/multithreading/synchronization_spasm.h",
+    "src/source/omaha/rasterizer/rasterizer_text.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/text/draw_string.h"
+  ],
+  "functions": [
+    {
+      "name": "lruv_new",
+      "symbol": "?lruv_new@@YAPAUs_lruv_cache@@PBDJJJPAXP6AX1J_N2@ZP6A_N1J@ZP6AE1J@Z0JPAVc_allocation_interface@@J@Z",
+      "rva": "0x83388cf0",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_allocate",
+      "symbol": "?lruv_allocate@@YAPAUs_lruv_cache@@PBDJPAXP6AX1J_N2@ZP6A_N1J@ZP6AE1J@Z0JPAVc_allocation_interface@@J@Z",
+      "rva": "0x83388ed8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_allocation_size",
+      "symbol": "?lruv_allocation_size@@YAJJ@Z",
+      "rva": "0x83388f88",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_initialize",
+      "symbol": "?lruv_initialize@@YAXPAUs_lruv_cache@@PBDJJPAUs_data_array@@PAXP6AX3J_N4@ZP6A_N3J@ZP6AE3J@ZPAVc_allocation_interface@@J@Z",
+      "rva": "0x83388fc0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_setup",
+      "symbol": "?lruv_setup@@YAXPAUs_lruv_cache@@PBDJPAXP6AX2J_N3@ZP6A_N2J@ZP6AE2J@ZPAVc_allocation_interface@@J@Z",
+      "rva": "0x83389038",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_connect",
+      "symbol": "?lruv_connect@@YAXPAUs_lruv_cache@@PAUs_data_array@@J@Z",
+      "rva": "0x833891f8",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_set_hole_algorithm",
+      "symbol": "?lruv_set_hole_algorithm@@YAXPAUs_lruv_cache@@W4e_hole_algorithm@@@Z",
+      "rva": "0x83389350",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_set_function_pointers_new",
+      "symbol": "?lruv_set_function_pointers_new@@YAXPAUs_lruv_cache@@P6AXPAXJ_N2@ZP6A_N1J@ZP6AX1JKK@ZP6A_N1JJKK@Z@Z",
+      "rva": "0x833893d0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_delete",
+      "symbol": "?lruv_delete@@YAXPAUs_lruv_cache@@PBDJ@Z",
+      "rva": "0x83389480",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_reset_failed_pages",
+      "symbol": "?lruv_reset_failed_pages@@YAXPAUs_lruv_cache@@@Z",
+      "rva": "0x83389510",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_idle",
+      "symbol": "?lruv_idle@@YAXPAUs_lruv_cache@@@Z",
+      "rva": "0x833895c0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_wrap_frame_index",
+      "symbol": "?lruv_wrap_frame_index@@YAXPAUs_lruv_cache@@@Z",
+      "rva": "0x83389680",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "Bc_lruv_block_long",
+      "symbol": "??Bc_lruv_block_long@@QBAJXZ",
+      "rva": "0x83389788",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@c_lruv_block_long@@QAAXJ@Z",
+      "rva": "0x833897b0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "peek",
+      "symbol": "?peek@c_lruv_block_long@@QBAJXZ",
+      "rva": "0x833897c8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_persist_compact_size",
+      "symbol": "?lruv_persist_compact_size@@YAJPBUs_lruv_cache@@@Z",
+      "rva": "0x833897d8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_persist",
+      "symbol": "?lruv_persist@@YA_NPBUs_lruv_cache@@PAVc_persist_stream@@@Z",
+      "rva": "0x83389810",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "0s_lruv_persist_header",
+      "symbol": "??0s_lruv_persist_header@@QAA@XZ",
+      "rva": "0x83389960",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_restore",
+      "symbol": "?lruv_restore@@YA_NPAUs_lruv_cache@@PAVc_persist_stream@@_N@Z",
+      "rva": "0x83389990",
+      "size_bytes": 588,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_recreate_from_stream",
+      "symbol": "?lruv_recreate_from_stream@@YA_NPAPAUs_lruv_cache@@PBDJJJPAXP6AX2J_N3@ZP6A_N2J@ZP6AE2J@ZPAVc_allocation_interface@@JPAVc_persist_stream@@@Z",
+      "rva": "0x83389be0",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_age",
+      "symbol": "?lruv_get_age@@YAJPBUs_lruv_cache@@@Z",
+      "rva": "0x83389ef8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_flush",
+      "symbol": "?lruv_flush@@YAXPAUs_lruv_cache@@@Z",
+      "rva": "0x83389f08",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_verify_slave_data_array",
+      "symbol": "?lruv_verify_slave_data_array@@YA_NPBUs_lruv_cache@@PBUs_data_array@@@Z",
+      "rva": "0x83389f78",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_cache_purge_hole",
+      "symbol": "?lruv_cache_purge_hole@@YAXPAUs_lruv_cache@@PBUs_lruv_cache_hole@@J@Z",
+      "rva": "0x8338a098",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_initialize",
+      "symbol": "?lruv_block_initialize@@YAXPAUs_lruv_cache@@PBUs_lruv_cache_hole@@JJ@Z",
+      "rva": "0x8338a230",
+      "size_bytes": 1356,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_new_in_hole",
+      "symbol": "?lruv_block_new_in_hole@@YAJPAUs_lruv_cache@@JJPAUs_lruv_cache_hole@@J@Z",
+      "rva": "0x8338a780",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_new_at_index",
+      "symbol": "?lruv_block_new_at_index@@YAJPAUs_lruv_cache@@JJJ@Z",
+      "rva": "0x8338aa78",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_cache_find_hole",
+      "symbol": "?lruv_cache_find_hole@@YA_NPAUs_lruv_cache@@JJPAUs_lruv_cache_hole@@PAJPA_N@Z",
+      "rva": "0x8338ad58",
+      "size_bytes": 1388,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_cache_block_is_locked",
+      "symbol": "?lruv_cache_block_is_locked@@YA_NPAUs_lruv_cache@@JJPAUs_lruv_cache_block@@@Z",
+      "rva": "0x8338b2c8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_cache_should_use_hole",
+      "symbol": "?lruv_cache_should_use_hole@@YA_NPAUs_lruv_cache@@JPBUs_lruv_cache_hole@@1@Z",
+      "rva": "0x8338b3a8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "should_use_this_hole_fragmentation",
+      "symbol": "?should_use_this_hole_fragmentation@@YA_NPBUs_lruv_cache@@JPBUs_lruv_cache_hole@@1@Z",
+      "rva": "0x8338b4a8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "should_use_this_hole_blend",
+      "symbol": "?should_use_this_hole_blend@@YA_NPBUs_lruv_cache@@JPBUs_lruv_cache_hole@@1@Z",
+      "rva": "0x8338b688",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "should_use_this_hole_age",
+      "symbol": "?should_use_this_hole_age@@YA_NPBUs_lruv_cache@@JPBUs_lruv_cache_hole@@1@Z",
+      "rva": "0x8338b7e0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_new",
+      "symbol": "?lruv_block_new@@YAJPAUs_lruv_cache@@JJ@Z",
+      "rva": "0x8338b850",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_new_at_index_and_page",
+      "symbol": "?lruv_block_new_at_index_and_page@@YAJPAUs_lruv_cache@@JJJ@Z",
+      "rva": "0x8338b890",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_clone",
+      "symbol": "?lruv_block_clone@@YA_NPAUs_lruv_cache@@JJ@Z",
+      "rva": "0x8338bcb0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_detach_and_delete",
+      "symbol": "?lruv_block_detach_and_delete@@YAXPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338bd28",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_delete_internal",
+      "symbol": "?lruv_block_delete_internal@@YAXPAUs_lruv_cache@@J_N@Z",
+      "rva": "0x8338bf10",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_delete",
+      "symbol": "?lruv_block_delete@@YAXPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338bfd8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_prepare_for_delete",
+      "symbol": "?lruv_block_prepare_for_delete@@YAXPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c010",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_touch",
+      "symbol": "?lruv_block_touch@@YAXPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c0c8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_get_age",
+      "symbol": "?lruv_block_get_age@@YAJPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c130",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_set_age",
+      "symbol": "?lruv_block_set_age@@YAXPAUs_lruv_cache@@JJ@Z",
+      "rva": "0x8338c1a8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_get_address",
+      "symbol": "?lruv_block_get_address@@YAKPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c220",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_set_page_index",
+      "symbol": "?lruv_block_set_page_index@@YAXPAUs_lruv_cache@@JK@Z",
+      "rva": "0x8338c290",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_get_page_index",
+      "symbol": "?lruv_block_get_page_index@@YAKPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c2f8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_get_size",
+      "symbol": "?lruv_block_get_size@@YAKPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c358",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_get_absolute_index",
+      "symbol": "?lruv_block_get_absolute_index@@YAJPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c3c0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_touched",
+      "symbol": "?lruv_block_touched@@YA_NPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c420",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_block_set_always_locked",
+      "symbol": "?lruv_block_set_always_locked@@YAXPAUs_lruv_cache@@J_N@Z",
+      "rva": "0x8338c498",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_cache_get_page_usage",
+      "symbol": "?lruv_cache_get_page_usage@@YAXPAUs_lruv_cache@@PAE@Z",
+      "rva": "0x8338c508",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_address_from_page_index",
+      "symbol": "?lruv_get_address_from_page_index@@YAKPBUs_lruv_cache@@K@Z",
+      "rva": "0x8338c768",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_resize",
+      "symbol": "?lruv_resize@@YAXPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c800",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_resize_non_destructive",
+      "symbol": "?lruv_resize_non_destructive@@YAXPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338c958",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_find_page_hole",
+      "symbol": "?lruv_find_page_hole@@YA_NPBUs_lruv_cache@@PAJPAK@Z",
+      "rva": "0x8338cae0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_compact",
+      "symbol": "?lruv_compact@@YAKPAUs_lruv_cache@@@Z",
+      "rva": "0x8338cc30",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_compact_up",
+      "symbol": "?lruv_compact_up@@YAKPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338cdf8",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_compact_down",
+      "symbol": "?lruv_compact_down@@YAKPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338d028",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_page_size",
+      "symbol": "?lruv_get_page_size@@YAKPBUs_lruv_cache@@@Z",
+      "rva": "0x8338d1e0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_page_count",
+      "symbol": "?lruv_get_page_count@@YAJPBUs_lruv_cache@@@Z",
+      "rva": "0x8338d200",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_has_locked_proc",
+      "symbol": "?lruv_has_locked_proc@@YA_NPBUs_lruv_cache@@@Z",
+      "rva": "0x8338d218",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_debug_to_file",
+      "symbol": "?lruv_debug_to_file@@YAXPAVc_formatted_output@@PBDJPAUs_lruv_cache@@PAXP6AX30@ZP6APBD33PADJJ@Z@Z",
+      "rva": "0x8338d2a0",
+      "size_bytes": 1516,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_locked_pages",
+      "symbol": "?lruv_get_locked_pages@@YAJPAUs_lruv_cache@@J@Z",
+      "rva": "0x8338d890",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_largest_slot_in_pages",
+      "symbol": "?lruv_get_largest_slot_in_pages@@YAJPAUs_lruv_cache@@@Z",
+      "rva": "0x8338d9e0",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_used_page_end",
+      "symbol": "?lruv_get_used_page_end@@YAKPAUs_lruv_cache@@@Z",
+      "rva": "0x8338dbf8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_get_used_size",
+      "symbol": "?lruv_get_used_size@@YAKPAUs_lruv_cache@@@Z",
+      "rva": "0x8338dcf8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_iterator_begin",
+      "symbol": "?lruv_iterator_begin@@YAXPBUs_lruv_cache@@PAUs_data_iterator@@@Z",
+      "rva": "0x8338dd38",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_iterator_next",
+      "symbol": "?lruv_iterator_next@@YAPAXPBUs_lruv_cache@@PAUs_data_iterator@@@Z",
+      "rva": "0x8338dd78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_compute_fragmentation_threshold",
+      "symbol": "?lruv_compute_fragmentation_threshold@@YAJPBUs_lruv_cache@@@Z",
+      "rva": "0x8338dda8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_cache_bytes_to_pages",
+      "symbol": "?lruv_cache_bytes_to_pages@@YAKPBUs_lruv_cache@@K@Z",
+      "rva": "0x8338de80",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_cache_verify",
+      "symbol": "?lruv_cache_verify@@YAXPAUs_lruv_cache@@_N@Z",
+      "rva": "0x8338df58",
+      "size_bytes": 1208,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_render_page_usage",
+      "symbol": "?lruv_render_page_usage@@YAXPAUs_lruv_cache@@PBDP6APBTrgb_color@@PAXJE@ZJJ@Z",
+      "rva": "0x8338e410",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "sort_render_page_list_compare",
+      "symbol": "?sort_render_page_list_compare@@YA_NJJPBX@Z",
+      "rva": "0x8338e770",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_render_page_list",
+      "symbol": "?lruv_render_page_list@@YAXPAUs_lruv_cache@@PBDP6AXPAXPADJJ@Z@Z",
+      "rva": "0x8338e9c0",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "sort_render_page_list",
+      "symbol": "?sort_render_page_list@@YAXPBUs_lruv_cache@@PAJJ@Z",
+      "rva": "0x8338ecd8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_verify_disable_lock",
+      "symbol": "?lruv_verify_disable_lock@@YAXPAUs_lruv_cache@@@Z",
+      "rva": "0x8338ed18",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "lruv_verify_disable_unlock",
+      "symbol": "?lruv_verify_disable_unlock@@YAXPAUs_lruv_cache@@@Z",
+      "rva": "0x8338edf8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "0c_lruv_verify_lock",
+      "symbol": "??0c_lruv_verify_lock@@QAA@PAUs_lruv_cache@@@Z",
+      "rva": "0x8338ee38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "1c_lruv_verify_lock",
+      "symbol": "??1c_lruv_verify_lock@@QAA@XZ",
+      "rva": "0x8338ee78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "B?$c_smart_data_array",
+      "symbol": "??B?$c_smart_data_array@Us_lruv_cache_block@@@@QBAPAUs_data_array@@XZ",
+      "rva": "0x8338eea8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "C?$c_smart_data_array",
+      "symbol": "??C?$c_smart_data_array@Us_lruv_cache_block@@@@QAAPAUs_data_array@@XZ",
+      "rva": "0x8338eeb8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "C?$c_smart_data_array",
+      "symbol": "??C?$c_smart_data_array@Us_lruv_cache_block@@@@QBAPBUs_data_array@@XZ",
+      "rva": "0x8338eec8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "4?$c_smart_data_array",
+      "symbol": "??4?$c_smart_data_array@Us_lruv_cache_block@@@@QAAAAV0@PAUs_data_array@@@Z",
+      "rva": "0x8338eed8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$c_data_iterator@Us_lruv_cache_block@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x8338ef68",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "next",
+      "symbol": "?next@?$c_data_iterator@Us_lruv_cache_block@@@@QAA_NXZ",
+      "rva": "0x8338efa0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_datum",
+      "symbol": "?get_datum@?$c_data_iterator@Us_lruv_cache_block@@@@QBAPAUs_lruv_cache_block@@XZ",
+      "rva": "0x8338eff0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_index",
+      "symbol": "?get_index@?$c_data_iterator@Us_lruv_cache_block@@@@QBAJXZ",
+      "rva": "0x8338f000",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$c_data_iterator@X@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x8338f010",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "next",
+      "symbol": "?next@?$c_data_iterator@X@@QAA_NXZ",
+      "rva": "0x8338f048",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_index",
+      "symbol": "?get_index@?$c_data_iterator@X@@QBAJXZ",
+      "rva": "0x8338f098",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "begin",
+      "symbol": "?begin@?$c_data_iterator@$$CBUs_lruv_cache_block@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x8338f0a8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "next",
+      "symbol": "?next@?$c_data_iterator@$$CBUs_lruv_cache_block@@@@QAA_NXZ",
+      "rva": "0x8338f0e0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_datum",
+      "symbol": "?get_datum@?$c_data_iterator@$$CBUs_lruv_cache_block@@@@QBAPBUs_lruv_cache_block@@XZ",
+      "rva": "0x8338f130",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_index",
+      "symbol": "?get_index@?$c_data_iterator@$$CBUs_lruv_cache_block@@@@QBAJXZ",
+      "rva": "0x8338f140",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "$read_typed",
+      "symbol": "??$read_typed@K@c_persist_stream@@QAA_NPAKJ@Z",
+      "rva": "0x8338f150",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "$write_typed",
+      "symbol": "??$write_typed@K@c_persist_stream@@QAA_NPAKJ@Z",
+      "rva": "0x8338f1a8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$c_flags_no_init@W4e_lruv_cache_block_bit@@G$01Us_default_enum_string_resolver@@@@QBA_NW4e_lruv_cache_block_bit@@@Z",
+      "rva": "0x8338f200",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$c_flags_no_init@W4e_lruv_cache_block_bit@@G$01Us_default_enum_string_resolver@@@@QAAXW4e_lruv_cache_block_bit@@_N@Z",
+      "rva": "0x8338f2b8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "test",
+      "symbol": "?test@?$c_flags_no_init@W4e_lruv_cache_bit@@K$00Us_default_enum_string_resolver@@@@QBA_NW4e_lruv_cache_bit@@@Z",
+      "rva": "0x8338f390",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "set",
+      "symbol": "?set@?$c_flags_no_init@W4e_lruv_cache_bit@@K$00Us_default_enum_string_resolver@@@@QAAXW4e_lruv_cache_bit@@_N@Z",
+      "rva": "0x8338f438",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "$write_typed",
+      "symbol": "??$write_typed@Us_lruv_persist_header@@@c_persist_stream@@QAA_NPAUs_lruv_persist_header@@J@Z",
+      "rva": "0x8338f500",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "$read_typed",
+      "symbol": "??$read_typed@Us_lruv_persist_header@@@c_persist_stream@@QAA_NPAUs_lruv_persist_header@@J@Z",
+      "rva": "0x8338f558",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "append",
+      "symbol": "?append@?$s_static_string@$0DAAA@@@QAAPBDPBD@Z",
+      "rva": "0x8338f5b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "append_print",
+      "symbol": "?append_print@?$s_static_string@$0DAAA@@@QAAPBDPBDZZ",
+      "rva": "0x8338f5e8",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_string",
+      "symbol": "?get_string@?$s_static_string@$0DAAA@@@QBAPBDXZ",
+      "rva": "0x8338f710",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "0?$c_static_string",
+      "symbol": "??0?$c_static_string@$0DAAA@@@QAA@XZ",
+      "rva": "0x8338f720",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lruv_cache_block_bit@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_lruv_cache_block_bit@@@Z",
+      "rva": "0x8338f750",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lruv_cache_block_bit@@G$01Us_default_enum_string_resolver@@@@CAGW4e_lruv_cache_block_bit@@@Z",
+      "rva": "0x8338f798",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "valid_bit",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lruv_cache_bit@@K$00Us_default_enum_string_resolver@@@@SA_NW4e_lruv_cache_bit@@@Z",
+      "rva": "0x8338f7b8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "flag_size_type",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lruv_cache_bit@@K$00Us_default_enum_string_resolver@@@@CAKW4e_lruv_cache_bit@@@Z",
+      "rva": "0x8338f800",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "clear",
+      "symbol": "?clear@?$s_static_string@$0DAAA@@@QAAXXZ",
+      "rva": "0x8338f820",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "length",
+      "symbol": "?length@?$s_static_string@$0DAAA@@@QBAJXZ",
+      "rva": "0x8338f838",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "datum_try_and_get_const",
+      "symbol": "?datum_try_and_get_const@@YAPBXPBUs_data_array@@J@Z",
+      "rva": "0x8338f868",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_bs_definition",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_lruv_persist_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8338f898",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "get_bs_definition",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_lruv_cache_block@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8338f8c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_lruv_persist_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fbb3f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_lruv_cache_block@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fbb418",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/lruv_cache.cpp"
+    }
+  ]
+}

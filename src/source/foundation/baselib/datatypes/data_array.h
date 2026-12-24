@@ -18,8 +18,10 @@ struct s_data_array
     long size;
     long alignment_bits;
     long maximum_count;
-    bool m_unknown2C;
-    bool valid;
+    bool m_unknown2C;
+
+    bool valid;
+
     unsigned char pad1[10];
     long active_count;
     long actual_count;
@@ -73,13 +75,17 @@ extern void data_verify(s_data_array const * data);
 extern void data_delete_all(s_data_array * data);
 extern long datum_new(s_data_array * data);
 extern long datum_new_at_index(s_data_array * data, long index);
+extern bool datum_available_at_index(s_data_array const * data, long index);
 extern long datum_absolute_index_to_index(s_data_array const * data, long absolute_index);
 extern void datum_delete(s_data_array * data, long datum_index);
 extern void * datum_get(s_data_array * data, long datum_index);
 extern void * datum_get_absolute(s_data_array * data, long index);
 extern void * datum_try_and_get_absolute(s_data_array * data, long index);
 extern void * datum_try_and_get(s_data_array * data, long datum_index);
-extern void const * datum_try_and_get_const(s_data_array const * data, long datum_index);
+inline void const * datum_try_and_get_const(s_data_array const * data, long datum_index)
+{
+    return datum_try_and_get(const_cast<s_data_array *>(data), datum_index);
+}
 extern void data_iterator_begin(s_data_iterator * iterator, s_data_array const * data);
 extern void const * data_iterator_next(s_data_iterator * iterator);
 extern long data_previous_index(s_data_array const * data, long datum_index);

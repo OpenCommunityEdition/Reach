@@ -118,6 +118,11 @@ public:
         return m_elements;
     }
 
+    static unsigned int element_size(void)
+    {
+        return sizeof(t_type);
+    }
+
     bool valid(void) const
     {
         return m_count >= 0 && m_count <= k_maximum_count;

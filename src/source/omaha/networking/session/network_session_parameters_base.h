@@ -24,7 +24,17 @@ class c_network_session_parameter_base
 {
 public:
     bool get_allowed(void) const;
-    virtual void vslot_00(void) {}
+    bool set_allowed(void) const;
+    char const * get_set_denied_reason(void) const;
+    bool change_request_allowed(void) const;
+    char const * get_change_request_denied_reason(void) const;
+
+protected:
+    char const * get_session_description(void) const;
+    void set_update_required(void);
+    void set_desires_change_request(void);
+
+    virtual void validate_buffer(long size, void const * buffer, void * old_buffer, void * new_buffer) {}
     virtual void vslot_01(void) {}
     virtual void vslot_02(void) {}
     virtual void vslot_03(void) {}
@@ -43,12 +53,31 @@ public:
     virtual void vslot_16(void) {}
     virtual void vslot_17(void) {}
     virtual void vslot_18(void) {}
+
+    unsigned char m_pad_04[0x6C];
 };
 
 template<typename t_type>
 class c_generic_network_session_parameter_data :
     public c_network_session_parameter_base
 {
+protected:
+    void validate(void)
+    {
+        t_type previous_data;
+        t_type validated_data;
+        validate_buffer(sizeof(t_type), &m_parameter_data, &previous_data, &validated_data);
+    }
+
+    void validate_request(void)
+    {
+        t_type temp_previous;
+        t_type temp_validated;
+        validate_buffer(sizeof(t_type), &m_request_data, &temp_validated, &temp_previous);
+    }
+
+    t_type m_parameter_data;
+    t_type m_request_data;
 };
 
 template<typename t_type>

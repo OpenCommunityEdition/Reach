@@ -60,6 +60,13 @@ public:
     static long const g_bs_codes_internal[];
 };
 
+template<>
+class c_byte_swap_traits<unsigned long>
+{
+public:
+    static byte_swap_definition * g_bs_definition;
+};
+
 /* ---------- globals */
 
 /* ---------- public code */

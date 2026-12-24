@@ -5,6 +5,20 @@
 /* ---------- headers */
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+
+template<long k_maximum_count>
+class c_static_string;
+
+extern long bit_vector_count_bits(unsigned long const * bit_vector, long bit_count);
+
+#ifndef __CSERIES_MEMORY_H__
+extern void * memset_big_crossplatform_internal(void * destination, int c, size_t size);
+extern bool pointer_is_aligned(void const * pointer, long alignment_bits);
+#endif
+#ifndef _XBOX_H_
+extern "C" void * __stdcall XMemSet(void * pDest, int c, unsigned long count);
+#endif
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
@@ -63,7 +77,31 @@ public:
         return rhs == static_cast<t_enum>(m_value);
     }
 
-    c_enum_no_init & operator=(t_enum rhs);
+    c_enum_no_init & operator=(t_enum rhs)
+    {
+        m_value = static_cast<t_storage>(rhs);
+        return *this;
+    }
+
+#ifdef __STATIC_STRING_H__
+    c_static_string<64> to_string(void) const
+    {
+        c_static_string<64> result;
+#line 574
+        assert_tag_debug_untracked_jul_11_2011(574, in_range());
+        if (!in_range())
+        {
+            result.set("enum_out_of_range");
+        }
+        else
+        {
+            t_string_resolver::to_string(static_cast<t_enum>(m_value), &result);
+        }
+        return result;
+    }
+#else
+    c_static_string<64> to_string(void) const;
+#endif
 
 protected:
     t_storage m_value;
@@ -96,12 +134,18 @@ public:
     bool test(t_enum bit) const;
     bool test_range(t_enum first_bit, t_enum last_bit) const;
     void set(t_enum bit, bool enable);
+    void set_range(t_enum first_bit, t_enum last_bit, bool enable);
+    long count_set(void) const;
     t_storage get_unsafe(void) const;
     void set_unsafe(t_storage value);
+    void set_really_unsafe(t_storage value);
     bool is_clear(void) const;
     static bool valid_bit(t_enum bit);
     bool valid(void) const;
+    c_flags_no_init & operator&=(c_flags_no_init const & rhs);
     c_flags_no_init & operator|=(c_flags_no_init const & rhs);
+    c_flags_no_init & operator<<=(long shift);
+    c_flags_no_init & operator>>=(long shift);
     c_flags_no_init operator|(c_flags_no_init const & rhs) const;
     c_flags_no_init operator&(c_flags_no_init const & rhs) const;
     c_flags_no_init operator~(void) const;
@@ -301,11 +345,92 @@ bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator!=(c_
 }
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::set_range(t_enum first_bit, t_enum last_bit, bool enable)
+{
+#line 1750
+    assert_tag_debug_untracked_jul_11_2011(1750, valid_bit(first_bit) && valid_bit(last_bit) && (first_bit <= last_bit));
+    if (enable == true)
+    {
+        *this |= make_mask_from_range(first_bit, last_bit);
+    }
+    else
+    {
+        *this &= ~make_mask_from_range(first_bit, last_bit);
+    }
+#line 1761
+    assert_tag_debug_untracked_jul_11_2011(1761, valid());
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+long c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::count_set(void) const
+{
+    t_storage flags = m_flags;
+    long count = 0;
+    for (long bit_index = 0; bit_index < k_max; bit_index++)
+    {
+        if ((flags & 1) != 0)
+        {
+            count++;
+        }
+        flags >>= 1;
+    }
+    return count;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::set_really_unsafe(t_storage value)
+{
+    m_flags = value;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> & c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator&=(c_flags_no_init const & rhs)
+{
+    m_flags &= rhs.m_flags;
+#line 1975
+    assert_tag_debug_untracked_jul_11_2011(1975, valid());
+    return *this;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> & c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator|=(c_flags_no_init const & rhs)
 {
     m_flags |= rhs.m_flags;
 #line 1985
     assert_tag_debug_untracked_jul_11_2011(1985, valid());
+    return *this;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> & c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator<<=(long shift)
+{
+    if (static_cast<unsigned long>(shift) >= sizeof(t_storage) * 8)
+    {
+        m_flags = 0;
+    }
+    else
+    {
+        m_flags <<= shift;
+    }
+    m_flags &= make_mask_with_all_valid_bits_on_size_type();
+#line 2021
+    assert_tag_debug_untracked_jul_11_2011(2021, valid());
+    return *this;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> & c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator>>=(long shift)
+{
+    if (static_cast<unsigned long>(shift) >= sizeof(t_storage) * 8)
+    {
+        m_flags = 0;
+    }
+    else
+    {
+        m_flags >>= shift;
+    }
+#line 2043
+    assert_tag_debug_untracked_jul_11_2011(2043, valid());
     return *this;
 }
 
@@ -321,14 +446,21 @@ template<typename t_enum, long k_bit_count>
 class c_big_flags_typed_no_init
 {
 public:
-    enum { k_maximum_count = k_bit_count, k_flag_chunk_count = (k_bit_count + 31) / 32 };
+    static long const k_maximum_count = k_bit_count;
+    static long const k_flag_chunk_count = (k_bit_count + 31) / 32;
 
     void clear(void);
     void set(t_enum bit_index, bool value);
     bool test(t_enum bit_index) const;
     bool is_clear(void) const;
+    long count_set(void) const;
+    static bool valid_bit(t_enum bit);
+    bool valid(void) const;
     void invert(void);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
+    bool operator==(c_big_flags_typed_no_init const & rhs) const;
+    c_big_flags_typed_no_init & operator<<=(long shift);
+    c_big_flags_typed_no_init & operator>>=(long shift);
     unsigned long const * get_bits_direct(void) const
     {
         return m_storage;
@@ -339,13 +471,355 @@ public:
     }
 
 protected:
+    void make_valid(void);
+    static long bit_index_to_flag_chunk_index(long bit_index);
+    static long flag_chunk_index_to_bit_index(long chunk_index);
+    static unsigned long get_mask_of_first_slice_of_chunk_inclusive(long bit_index);
+    static unsigned long get_mask_of_first_slice_of_chunk_exclusive(long bit_index);
+    static unsigned long get_mask_of_second_slice_of_chunk_inclusive(long bit_index);
+    static unsigned long get_valid_mask_of_last_chunk(void);
+
     unsigned long m_storage[(k_bit_count + 31) >> 5];
 };
+
+template<typename t_enum, long k_bit_count>
+long c_big_flags_typed_no_init<t_enum, k_bit_count>::bit_index_to_flag_chunk_index(long bit_index)
+{
+    return bit_index >> 5;
+}
+
+template<typename t_enum, long k_bit_count>
+long c_big_flags_typed_no_init<t_enum, k_bit_count>::flag_chunk_index_to_bit_index(long chunk_index)
+{
+    return chunk_index << 5;
+}
+
+template<typename t_enum, long k_bit_count>
+unsigned long c_big_flags_typed_no_init<t_enum, k_bit_count>::get_mask_of_first_slice_of_chunk_inclusive(long bit_index)
+{
+    unsigned long mask = 0;
+    long flag_chunk_index = bit_index_to_flag_chunk_index(bit_index);
+    if (flag_chunk_index < k_flag_chunk_count)
+    {
+        long bit_count = (bit_index - flag_chunk_index_to_bit_index(flag_chunk_index)) + 1;
+        mask = static_cast<unsigned long>((__int64(1) << bit_count) - 1);
+    }
+    return mask;
+}
+
+template<typename t_enum, long k_bit_count>
+unsigned long c_big_flags_typed_no_init<t_enum, k_bit_count>::get_mask_of_first_slice_of_chunk_exclusive(long bit_index)
+{
+    unsigned long mask = 0;
+    long flag_chunk_index = bit_index_to_flag_chunk_index(bit_index);
+    if (flag_chunk_index < k_flag_chunk_count)
+    {
+        long bit_count = bit_index - flag_chunk_index_to_bit_index(flag_chunk_index);
+        mask = static_cast<unsigned long>((__int64(1) << bit_count) - 1);
+    }
+    return mask;
+}
+
+template<typename t_enum, long k_bit_count>
+unsigned long c_big_flags_typed_no_init<t_enum, k_bit_count>::get_mask_of_second_slice_of_chunk_inclusive(long bit_index)
+{
+    unsigned long mask = 0;
+    long flag_chunk_index = bit_index_to_flag_chunk_index(bit_index);
+    if (flag_chunk_index < k_flag_chunk_count)
+    {
+        long bit_offset = bit_index - flag_chunk_index_to_bit_index(flag_chunk_index);
+        mask = ~static_cast<unsigned long>((__int64(1) << bit_offset) - 1);
+        if (flag_chunk_index == k_flag_chunk_count - 1)
+        {
+            mask &= get_valid_mask_of_last_chunk();
+        }
+    }
+    return mask;
+}
+
+template<typename t_enum, long k_bit_count>
+unsigned long c_big_flags_typed_no_init<t_enum, k_bit_count>::get_valid_mask_of_last_chunk(void)
+{
+    unsigned long mask = get_mask_of_first_slice_of_chunk_exclusive(k_maximum_count);
+    if (mask == 0)
+    {
+        mask = 0xFFFFFFFFUL;
+    }
+    return mask;
+}
+
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::make_valid(void)
+{
+    long last_chunk_index = k_flag_chunk_count - 1;
+    if (last_chunk_index >= 0)
+    {
+        m_storage[last_chunk_index] &= get_valid_mask_of_last_chunk();
+    }
+}
+
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::clear(void)
+{
+    if (sizeof(m_storage) >= 64 || (sizeof(m_storage) % sizeof(unsigned long)) != 0)
+    {
+        memset_big_crossplatform_internal(&m_storage[0], 0, sizeof(m_storage));
+    }
+    else
+    {
+        do
+        {
+            if (!(pointer_is_aligned(&m_storage[0], 2)))
+            {
+                if (!assert_handle("pointer_is_aligned(&m_flag_chunks[0], 2)", __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 2312))
+                {
+                    do { if (assert_is_debugger_present()) { __debugbreak(); } else { assert_halt(); } } while (0);
+                }
+            }
+            break;
+            do { if (assert_is_debugger_present()) { __debugbreak(); } else { assert_halt(); } } while (0);
+        } while (0);
+        if (!(pointer_is_aligned(&m_storage[0], 2) && (sizeof(m_storage) % sizeof(unsigned long)) == 0))
+        {
+            static volatile long x_event_category_index = -1;
+            s_event_properties properties = { _event_error, 0, x_event_category_index };
+            if (event_query(&properties))
+            {
+                long event_id = event_process(
+                    &properties,
+                    "memory: memset_fast (or a variant) has been called with at least one unaligned parameter (%s, %d, 0x%x, 0x%x, 0x%x).  Falling back on memset.",
+                    __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__,
+                    2312,
+                    &m_storage[0],
+                    0,
+                    sizeof(m_storage));
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &x_event_category_index);
+                }
+            }
+            memset_big_crossplatform_internal(&m_storage[0], 0, sizeof(m_storage));
+        }
+        else
+        {
+            unsigned long word_count = sizeof(m_storage) / sizeof(unsigned long);
+            unsigned long byte_val = 0;
+            unsigned long fill_word = 0;
+            for (unsigned long word_index = 0; word_index < sizeof(m_storage) / sizeof(unsigned long); word_index++)
+            {
+                m_storage[word_index] = 0;
+            }
+        }
+    }
+#line 2313
+    assert_tag_debug_untracked_jul_11_2011(2313, is_clear());
+}
+
+template<typename t_enum, long k_bit_count>
+bool c_big_flags_typed_no_init<t_enum, k_bit_count>::is_clear(void) const
+{
+    bool clear = true;
+    for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
+    {
+        clear &= (m_storage[chunk_index] == 0);
+    }
+    return clear;
+}
+
+template<typename t_enum, long k_bit_count>
+long c_big_flags_typed_no_init<t_enum, k_bit_count>::count_set(void) const
+{
+    return bit_vector_count_bits(m_storage, k_maximum_count);
+}
+
+template<typename t_enum, long k_bit_count>
+bool c_big_flags_typed_no_init<t_enum, k_bit_count>::valid_bit(t_enum bit)
+{
+    bool valid = (bit >= 0 && bit < k_maximum_count);
+    return valid;
+}
+
+template<typename t_enum, long k_bit_count>
+bool c_big_flags_typed_no_init<t_enum, k_bit_count>::valid(void) const
+{
+    bool result = true;
+    long last_chunk_index = k_flag_chunk_count - 1;
+    if (last_chunk_index >= 0)
+    {
+        unsigned long invalid_mask = get_mask_of_second_slice_of_chunk_inclusive(k_maximum_count);
+        result = result && ((m_storage[last_chunk_index] & invalid_mask) == 0);
+    }
+    return result;
+}
+
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::set_range(t_enum first_bit, t_enum last_bit, bool enable)
+{
+#line 2414
+    assert_tag_debug_untracked_jul_11_2011(2414, valid_bit(first_bit));
+#line 2415
+    assert_tag_debug_untracked_jul_11_2011(2415, valid_bit(last_bit));
+#line 2416
+    assert_tag_debug_untracked_jul_11_2011(2416, valid());
+#line 2417
+    assert_tag_debug_untracked_jul_11_2011(2417, last_bit>=first_bit);
+    long first_chunk_index = bit_index_to_flag_chunk_index(first_bit);
+    long last_chunk_index = bit_index_to_flag_chunk_index(last_bit);
+    if (first_chunk_index == last_chunk_index)
+    {
+        unsigned long mask = get_mask_of_second_slice_of_chunk_inclusive(first_bit) & get_mask_of_first_slice_of_chunk_inclusive(last_bit);
+        if (enable)
+        {
+            m_storage[first_chunk_index] |= mask;
+        }
+        else
+        {
+            m_storage[first_chunk_index] &= ~mask;
+        }
+    }
+    else
+    {
+        if (enable)
+        {
+            m_storage[first_chunk_index] |= get_mask_of_second_slice_of_chunk_inclusive(first_bit);
+        }
+        else
+        {
+            m_storage[first_chunk_index] &= ~get_mask_of_second_slice_of_chunk_inclusive(first_bit);
+        }
+        if (enable)
+        {
+            m_storage[last_chunk_index] |= get_mask_of_first_slice_of_chunk_inclusive(last_bit);
+        }
+        else
+        {
+            m_storage[last_chunk_index] &= ~get_mask_of_first_slice_of_chunk_inclusive(last_bit);
+        }
+        if (last_chunk_index > first_chunk_index + 1)
+        {
+            unsigned long * target = &m_storage[first_chunk_index + 1];
+            unsigned int bytes = static_cast<unsigned int>((last_chunk_index - first_chunk_index - 1) * sizeof(unsigned long));
+            unsigned char fill = 0;
+            if (enable)
+            {
+                fill = 0xFF;
+            }
+            XMemSet(target, fill, bytes);
+        }
+    }
+#line 2478
+    assert_tag_debug_untracked_jul_11_2011(2478, valid());
+}
+
+template<typename t_enum, long k_bit_count>
+bool c_big_flags_typed_no_init<t_enum, k_bit_count>::operator==(c_big_flags_typed_no_init const & rhs) const
+{
+    bool equal = true;
+    for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
+    {
+        equal &= (m_storage[chunk_index] == rhs.m_storage[chunk_index]);
+        if (!equal)
+        {
+            break;
+        }
+    }
+    return equal;
+}
+
+template<typename t_enum, long k_bit_count>
+c_big_flags_typed_no_init<t_enum, k_bit_count> & c_big_flags_typed_no_init<t_enum, k_bit_count>::operator<<=(long shift)
+{
+    long chunk_shift = static_cast<unsigned long>(shift) / 32;
+    long bit_offset = shift - (chunk_shift << 5);
+    if (chunk_shift > 0)
+    {
+        for (long chunk_index = k_flag_chunk_count - 1; chunk_index >= 0; chunk_index--)
+        {
+            if (chunk_index >= chunk_shift)
+            {
+                m_storage[chunk_index] = m_storage[chunk_index - chunk_shift];
+            }
+            else
+            {
+                m_storage[chunk_index] = 0;
+            }
+        }
+    }
+    if (bit_offset > 0)
+    {
+        for (long chunk_index = k_flag_chunk_count - 1; chunk_index >= 0; chunk_index--)
+        {
+            if (chunk_index >= 1)
+            {
+                long carry_shift = 32 - bit_offset;
+                unsigned long mask = static_cast<unsigned long>((__int64(1) << bit_offset) - 1) << carry_shift;
+                unsigned long carry = (m_storage[chunk_index - 1] & mask) >> carry_shift;
+                m_storage[chunk_index] = (m_storage[chunk_index] << bit_offset) | carry;
+            }
+            else
+            {
+                m_storage[chunk_index] <<= bit_offset;
+            }
+        }
+    }
+    make_valid();
+#line 2859
+    assert_tag_debug_untracked_jul_11_2011(2859, valid());
+    return *this;
+}
+
+template<typename t_enum, long k_bit_count>
+c_big_flags_typed_no_init<t_enum, k_bit_count> & c_big_flags_typed_no_init<t_enum, k_bit_count>::operator>>=(long shift)
+{
+    long chunk_shift = static_cast<unsigned long>(shift) / 32;
+    long bit_shift = shift - (chunk_shift << 5);
+    if (chunk_shift > 0)
+    {
+        for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
+        {
+            if (chunk_index + chunk_shift < k_flag_chunk_count)
+            {
+                m_storage[chunk_index] = m_storage[chunk_index + chunk_shift];
+            }
+            else
+            {
+                m_storage[chunk_index] = 0;
+            }
+        }
+    }
+    if (bit_shift > 0)
+    {
+        for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
+        {
+            if (chunk_index < k_flag_chunk_count - 1)
+            {
+                long carry_shift = 32 - bit_shift;
+                unsigned long carry_mask = static_cast<unsigned long>((__int64(1) << bit_shift) - 1);
+                unsigned long carry = (m_storage[chunk_index + 1] & carry_mask) << carry_shift;
+                m_storage[chunk_index] = (m_storage[chunk_index] >> bit_shift) | carry;
+            }
+            else
+            {
+                m_storage[chunk_index] >>= bit_shift;
+            }
+        }
+    }
+#line 2913
+    assert_tag_debug_untracked_jul_11_2011(2913, valid());
+    return *this;
+}
 
 template<typename t_enum, long k_bit_count>
 class c_big_flags_typed :
     public c_big_flags_typed_no_init<t_enum, k_bit_count>
 {
+public:
+    c_big_flags_typed(void)
+    {
+        this->clear();
+#line 3225
+        assert_tag_debug_untracked_jul_11_2011(3225, is_clear());
+    }
 };
 
 template<long k_bit_count>
@@ -353,7 +827,9 @@ class c_big_flags :
     public c_big_flags_typed<long, k_bit_count>
 {
 public:
-    c_big_flags(void);
+    c_big_flags(void)
+    {
+    }
 };
 
 template<typename t_enum>

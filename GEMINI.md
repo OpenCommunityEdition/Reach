@@ -49,3 +49,7 @@ These 6 rules are **PERMANENT** and **ENFORCED IN CODE** by `tools/anti_cheat.py
 
 ## 8. Stub-Free Cluster Headers
 - Never list `cseries_memory.h` (or any unmodified upstream header containing pre-existing `NOT_IMPLEMENTED` inline stubs) inside a cluster's `cluster.json` `headers` array; place required helper declarations in the TU's clean canonical header or a stub-free header so `ANTI_CHEAT_GATE` is never tripped on Attempt 1.
+
+## 9. Direct-to-`main` Workflow & Git Author Identity
+- All local and pushed commits MUST use `bnunu <212295400+bnunu@users.noreply.github.com>` (`https://github.com/bnunu`).
+- **No more pull requests:** Once a TU/cluster passes all 4 director gates (`verify_all.py`, `anti_cheat.py`, `audit_22.py`), merge/push it directly into `main` on `OpenCommunityEdition/Reach` (`upstream`) and `bnunu/Reach` (`origin`).

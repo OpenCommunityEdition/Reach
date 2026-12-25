@@ -1,6 +1,15 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\foundation\\baselib\\system\\system_identity_xenon.cpp"
+
 /* ---------- headers */
 
+#include <xtl.h>
+#include <xbdm.h>
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_memory.h"
+#include "core\corelib\cseries\cseries_string.h"
+#include "foundation\baselib\datatypes\static_string.h"
 #include "foundation\baselib\system\system_identity_xenon.h"
+#include "omaha\cseries\cseries.h"
 
 /* ---------- constants */
 
@@ -12,59 +21,82 @@
 
 /* ---------- public code */
 
+void system_global_unique_identifier_create(s_system_global_unique_identifier * identifier)
+{
+    csmemset(identifier, 0, sizeof(*identifier));
+}
+
+bool system_global_unique_identifiers_equal(s_system_global_unique_identifier const * identifier1, s_system_global_unique_identifier const * identifier2)
+{
+    GUID const * guid1 = reinterpret_cast<GUID const *>(identifier1);
+    GUID const * guid2 = reinterpret_cast<GUID const *>(identifier2);
+    bool equal = false;
+    assert_tag_debug_untracked_jul_11_2011(46, identifier1);
+    assert_tag_debug_untracked_jul_11_2011(47, identifier2);
+    if (!memory_is_zeroed(guid1, sizeof(*guid1)) && IsEqualGUID(*guid1, *guid2))
+    {
+        equal = true;
+    }
+    return equal;
+}
+
+void system_get_user_name(char * buffer, long maximum_length)
+{
+    bool success = false;
+    success = system_get_console_user_name(buffer, maximum_length);
+    if (!success)
+    {
+        s_static_string<260> user_name;
+        for (long user_index = 0; user_index < k_xenon_user_count; user_index++)
+        {
+            if (XUserGetName(user_index, user_name.get_buffer(), user_name.max_length()) == ERROR_SUCCESS)
+            {
+                csnzprintf(buffer, maximum_length, "pn-%s", user_name.get_string());
+                success = true;
+                break;
+            }
+        }
+    }
+    if (!success)
+    {
+        csstrnzcpy(buffer, "unknown_user", maximum_length);
+    }
+}
+
+void system_get_machine_name(char * buffer, long maximum_length)
+{
+    bool success = false;
+    s_static_string<22> xbox_name;
+    unsigned long size = xbox_name.max_length();
+    if (DmGetXboxName(xbox_name.get_buffer(), &size) == XBDM_NOERR)
+    {
+        csstrnzcpy(buffer, xbox_name, maximum_length);
+        success = true;
+    }
+    if (!success)
+    {
+        XNADDR xnaddr;
+        csmemset(&xnaddr, 0, sizeof(xnaddr));
+        XNetGetTitleXnAddr(&xnaddr);
+        if (!memory_is_zeroed(xnaddr.abEnet, sizeof(xnaddr.abEnet)))
+        {
+            csnzprintf(
+                buffer,
+                maximum_length,
+                "%02X%02X%02X%02X%02X%02X",
+                xnaddr.abEnet[0],
+                xnaddr.abEnet[1],
+                xnaddr.abEnet[2],
+                xnaddr.abEnet[3],
+                xnaddr.abEnet[4],
+                xnaddr.abEnet[5]);
+            success = true;
+        }
+    }
+    if (!success)
+    {
+        csstrnzcpy(buffer, "unknown_xenon", maximum_length);
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static long const s_static_string<22>::k_index_not_found; // "?k_index_not_found@?$s_static_string@$0BG@@@2JB"
-// public: static long const s_static_string<22>::k_element_count; // "?k_element_count@?$s_static_string@$0BG@@@2JB"
-
-// void system_global_unique_identifier_create(struct s_system_global_unique_identifier *);
-// bool system_global_unique_identifiers_equal(struct s_system_global_unique_identifier const *, struct s_system_global_unique_identifier const *);
-// IsEqualGUID;
-// void system_get_user_name(char *, long);
-// void system_get_machine_name(char *, long);
-// public: static long s_static_string<22>::max_length(void);
-// public: char const * s_static_string<22>::operator char const *(void) const;
-// public: char (& s_static_string<22>::get_buffer(void))[22];
-
-//void system_global_unique_identifier_create(struct s_system_global_unique_identifier *)
-//{
-//    mangled_ppc("?system_global_unique_identifier_create@@YAXPAUs_system_global_unique_identifier@@@Z");
-//};
-
-//bool system_global_unique_identifiers_equal(struct s_system_global_unique_identifier const *, struct s_system_global_unique_identifier const *)
-//{
-//    mangled_ppc("?system_global_unique_identifiers_equal@@YA_NPBUs_system_global_unique_identifier@@0@Z");
-//};
-
-//IsEqualGUID
-//{
-//    mangled_ppc("IsEqualGUID");
-//};
-
-//void system_get_user_name(char *, long)
-//{
-//    mangled_ppc("?system_get_user_name@@YAXPADJ@Z");
-//};
-
-//void system_get_machine_name(char *, long)
-//{
-//    mangled_ppc("?system_get_machine_name@@YAXPADJ@Z");
-//};
-
-//public: static long s_static_string<22>::max_length(void)
-//{
-//    mangled_ppc("?max_length@?$s_static_string@$0BG@@@SAJXZ");
-//};
-
-//public: char const * s_static_string<22>::operator char const *(void) const
-//{
-//    mangled_ppc("??B?$s_static_string@$0BG@@@QBAPBDXZ");
-//};
-
-//public: char (& s_static_string<22>::get_buffer(void))[22]
-//{
-//    mangled_ppc("?get_buffer@?$s_static_string@$0BG@@@QAAAAY0BG@DXZ");
-//};
-

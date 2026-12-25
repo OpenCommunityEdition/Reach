@@ -1,0 +1,68 @@
+{
+  "cluster": "system_identity_xenon",
+  "description": "Xenon user, machine and unique identifier queries (8 functions, 920B .text)",
+  "tus": [
+    "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/system/system_identity_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "system_global_unique_identifier_create",
+      "symbol": "?system_global_unique_identifier_create@@YAXPAUs_system_global_unique_identifier@@@Z",
+      "rva": "0x83739068",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    },
+    {
+      "name": "system_global_unique_identifiers_equal",
+      "symbol": "?system_global_unique_identifiers_equal@@YA_NPBUs_system_global_unique_identifier@@0@Z",
+      "rva": "0x83739098",
+      "size_bytes": 268,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    },
+    {
+      "name": "IsEqualGUID",
+      "symbol": "IsEqualGUID",
+      "rva": "0x837391a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    },
+    {
+      "name": "system_get_user_name",
+      "symbol": "?system_get_user_name@@YAXPADJ@Z",
+      "rva": "0x837391e8",
+      "size_bytes": 236,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    },
+    {
+      "name": "system_get_machine_name",
+      "symbol": "?system_get_machine_name@@YAXPADJ@Z",
+      "rva": "0x837392d8",
+      "size_bytes": 276,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    },
+    {
+      "name": "max_length@s_static_string",
+      "symbol": "?max_length@?$s_static_string@$0BG@@@SAJXZ",
+      "rva": "0x837393f0",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    },
+    {
+      "name": "??B?$s_static_string@$0BG@@@QBAPBDXZ",
+      "symbol": "??B?$s_static_string@$0BG@@@QBAPBDXZ",
+      "rva": "0x837393f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    },
+    {
+      "name": "get_buffer@s_static_string",
+      "symbol": "?get_buffer@?$s_static_string@$0BG@@@QAAAAY0BG@DXZ",
+      "rva": "0x83739408",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp"
+    }
+  ]
+}

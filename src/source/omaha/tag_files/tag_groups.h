@@ -16,6 +16,8 @@ struct s_tag_struct_definition;
 class c_allocation_interface;
 class c_tag_identifier_unique_set;
 class c_string_builder;
+class c_tag_instance_loader_redirector;
+enum e_tag_instance_loader_priority;
 
 struct s_tag_block
 {
@@ -90,6 +92,9 @@ extern bool tag_block_resize(s_tag_block * block, long new_count);
 extern long tag_block_add_element(s_tag_block * block);
 extern bool tag_data_resize(s_tag_data * data, long size);
 extern void tag_block_delete_all_elements(s_tag_block * block);
+extern void tag_block_swap_all_elements(s_tag_block * block0, s_tag_block * block1);
+extern void tag_groups_register_instance_loader(e_tag_instance_loader_priority priority, c_tag_instance_loader_redirector * redirector);
+extern void tag_groups_unregister_instance_loader(e_tag_instance_loader_priority priority, c_tag_instance_loader_redirector * redirector);
 extern void tag_block_delete_all_elements_internal(s_tag_block * block, bool unknown, char const * name);
 extern unsigned __int64 tag_groups_get_total_allocation_time(void);
 extern char const * tag_get_name(long tag_index);

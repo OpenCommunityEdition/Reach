@@ -8,7 +8,12 @@
 
 /* ---------- definitions */
 
+struct s_tag_block;
+class c_persist_stream;
+
 /* ---------- prototypes */
+
+extern bool tag_block_paste_from_stream(c_persist_stream * stream, s_tag_block * block);
 
 /* ---------- globals */
 

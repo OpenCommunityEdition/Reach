@@ -1,6 +1,19 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\tag_files\\single_tag_instance_reloader.cpp"
+
 /* ---------- headers */
 
 #include "omaha\tag_files\single_tag_instance_reloader.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "core\corelib\cseries\cseries_string.h"
+#include "networkinglib\quick_preview.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\cseries\cseries_windows_debug.h"
+#include "omaha\tag_files\files.h"
+#include "omaha\tag_files\tag_copy_paste.h"
+#include "omaha\tag_files\tag_field_locator.h"
+#include "omaha\toolbox\simple_persist_streams.h"
+#include <stdio.h>
 
 /* ---------- constants */
 
@@ -12,392 +25,339 @@
 
 /* ---------- public code */
 
+c_single_tag_instance_reloader::c_single_tag_instance_reloader(void)
+{
+}
+
+c_single_tag_instance_reloader::~c_single_tag_instance_reloader(void)
+{
+}
+
+void c_single_tag_instance_reloader::initialize(char const * name, e_tag_instance_loader_priority loader_priority, e_tag_files_sync_source sync_source)
+{
+    m_instance_loader_name.print("%s_loader", name);
+    m_instance_loader_priority = loader_priority;
+    m_instance_loader_redirector.construct(this);
+    m_quick_preview_tag_head = 0;
+    m_quick_preview_tag_tail = 0;
+    m_block_ifp_group_tag = static_cast<unsigned long>(NONE);
+    m_block_ifp_name[0] = '\0';
+    tag_groups_register_instance_loader(m_instance_loader_priority, m_instance_loader_redirector.get());
+    m_sync_source_name.print("%s_sync", name);
+    m_sync_source_type = sync_source;
+    m_sync_source.construct(this);
+    tag_files_sync_register_source(m_sync_source_type, m_sync_source.get());
+}
+
+void c_single_tag_instance_reloader::reset_quick_preview_tag_list(void)
+{
+    m_quick_preview_tag_head = 0;
+    m_quick_preview_tag_tail = 0;
+}
+
+void c_single_tag_instance_reloader::dispose(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(333, m_instance_loader_redirector.alive());
+    tag_groups_unregister_instance_loader(m_instance_loader_priority, m_instance_loader_redirector.get());
+    m_instance_loader_redirector.destruct();
+    assert_tag_debug_untracked_jul_11_2011(337, m_sync_source.alive());
+    tag_files_sync_unregister_source(m_sync_source_type, m_sync_source.get());
+    m_sync_source.destruct();
+}
+
+s_tag_block * c_single_tag_instance_reloader::get_block(void)
+{
+    return &m_block;
+}
+
+s_tag_block * c_single_tag_instance_reloader::get_block_ifp(void)
+{
+    return &m_block_ifp;
+}
+
+void c_single_tag_instance_reloader::set_block_context(unsigned long group_tag, char const * name)
+{
+    if (m_block_context == _block_context_none)
+    {
+        m_block_context = _block_context_block;
+        csstrnzcpy(m_block_name, name, sizeof(m_block_name));
+        m_block_group_tag = group_tag;
+    }
+}
+
+void c_single_tag_instance_reloader::set_block_context_ifp(unsigned long group_tag, char const * name)
+{
+    if (m_block_context == _block_context_none)
+    {
+        m_block_context = _block_context_block_ifp;
+        csstrnzcpy(m_block_ifp_name, name, sizeof(m_block_ifp_name));
+        m_block_ifp_group_tag = group_tag;
+    }
+}
+
+bool c_single_tag_instance_reloader::check_block_context_ifp(unsigned long group_tag, char const * name)
+{
+    return m_block_ifp_group_tag == group_tag && ascii_stricmp(m_block_ifp_name, name) == 0;
+}
+
+bool c_single_tag_instance_reloader::set_block_delay_load_file(unsigned long group_tag, char const * name, bool needs_byteswapping, s_file_reference * out_file)
+{
+    bool success = false;
+    if (m_block_context == _block_context_none)
+    {
+        m_block_context = _block_context_delay_load_file;
+        csstrnzcpy(m_block_name, name, sizeof(m_block_name));
+        m_block_group_tag = group_tag;
+        create_file_reference(name, group_tag, needs_byteswapping, out_file);
+    }
+    return success;
+}
+
+void c_single_tag_instance_reloader::create_file_reference(char const * name, unsigned long group_tag, bool needs_byteswapping, s_file_reference * out_file)
+{
+    long file_index = get_file_reference(name, group_tag, out_file);
+    if (file_index == NONE)
+    {
+        file_index = m_quick_preview_tag_tail;
+        m_quick_preview_tag_tail = m_quick_preview_tag_tail + 1;
+        if (m_quick_preview_tag_tail == k_maximum_quick_preview_tags)
+        {
+            m_quick_preview_tag_tail = 0;
+        }
+        if (m_quick_preview_tag_head == m_quick_preview_tag_tail)
+        {
+            m_quick_preview_tag_head = m_quick_preview_tag_head + 1;
+            if (m_quick_preview_tag_head == k_maximum_quick_preview_tags)
+            {
+                m_quick_preview_tag_head = 0;
+            }
+        }
+        csstrnzcpy(m_quick_preview_tags[file_index].name, name, sizeof(m_quick_preview_tags[file_index].name));
+        m_quick_preview_tags[file_index].group_tag = group_tag;
+        m_quick_preview_tags[file_index].needs_byteswapping = needs_byteswapping;
+    }
+    generate_quick_preview_file_name(file_index, out_file);
+}
+
+void generate_quick_preview_file_name(long file_index, s_file_reference * out_file)
+{
+    c_debug_output_path debug_path;
+    char file_name[48];
+    _snprintf(file_name, sizeof(file_name), "quick_preview_stream_%02d.tag", file_index);
+    file_reference_create_from_path(out_file, debug_path.get_path(file_name), false);
+}
+
+long c_single_tag_instance_reloader::get_file_reference(char const * name, unsigned long group_tag, s_file_reference * out_file)
+{
+    long index = m_quick_preview_tag_head;
+    long result = NONE;
+    while (index != m_quick_preview_tag_tail)
+    {
+        if (m_quick_preview_tags[index].group_tag == group_tag &&
+            ascii_strnicmp(name, m_quick_preview_tags[index].name, sizeof(m_quick_preview_tags[index].name)) == 0)
+        {
+            result = index;
+            if (out_file)
+            {
+                generate_quick_preview_file_name(index, out_file);
+            }
+            break;
+        }
+        else
+        {
+            index++;
+            if (index == k_maximum_quick_preview_tags)
+            {
+                index = 0;
+            }
+        }
+    }
+    return result;
+}
+
+void c_single_tag_instance_reloader::clear_block(void)
+{
+    if (m_block_context == _block_context_block)
+    {
+        tag_block_delete_all_elements(&m_block);
+        m_block_context = _block_context_none;
+    }
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: c_single_tag_instance_reloader::c_single_tag_instance_reloader(void);
-// public: c_single_tag_instance_reloader::~c_single_tag_instance_reloader(void);
-// public: void c_single_tag_instance_reloader::initialize(char const *, enum e_tag_instance_loader_priority, enum e_tag_files_sync_source);
-// public: void c_single_tag_instance_reloader::reset_quick_preview_tag_list(void);
-// public: void c_single_tag_instance_reloader::dispose(void);
-// public: struct s_tag_block * c_single_tag_instance_reloader::get_block(void);
-// public: struct s_tag_block * c_single_tag_instance_reloader::get_block_ifp(void);
-// public: void c_single_tag_instance_reloader::set_block_context(unsigned long, char const *);
-// public: void c_single_tag_instance_reloader::set_block_context_ifp(unsigned long, char const *);
-// public: bool c_single_tag_instance_reloader::check_block_context_ifp(unsigned long, char const *);
-// public: bool c_single_tag_instance_reloader::set_block_delay_load_file(unsigned long, char const *, bool, struct s_file_reference *);
-// public: void c_single_tag_instance_reloader::create_file_reference(char const *, unsigned long, bool, struct s_file_reference *);
-// void generate_quick_preview_file_name(long, struct s_file_reference *);
-// public: long c_single_tag_instance_reloader::get_file_reference(char const *, unsigned long, struct s_file_reference *);
-// public: void c_single_tag_instance_reloader::clear_block(void);
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>(void);
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>(void);
-// public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::destruct(void);
-// public: class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::get(void);
-// public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::alive(void) const;
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>(void);
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>(void);
-// public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::destruct(void);
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>(void);
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>(void);
-// public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::destruct(void);
-// public: class c_single_tag_instance_reloader::c_sync_source_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::get(void);
-// public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::alive(void) const;
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>(void);
-// public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>(void);
-// public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::destruct(void);
-// public: class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *);
-// public: c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::c_instance_loader_redirector_thunk(class c_single_tag_instance_reloader *);
-// public: virtual class c_tag_instance_loader * c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::lookup_instance_loader(struct s_tag_group const *, char const *, class c_flags<enum e_load_tag_flag, unsigned short, 10, struct s_default_enum_string_resolver>);
-// public: virtual char const * c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::get_name(void);
-// public: virtual void c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::release_instance_loader(class c_tag_instance_loader *);
-// public: virtual void c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::reset_instance_loader(void);
-// public: class c_single_tag_instance_reloader::c_instance_loader_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::get(void);
-// public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::alive(void) const;
-// public: class c_single_tag_instance_reloader::c_instance_loader_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *);
-// public: c_single_tag_instance_reloader::c_instance_loader_thunk::c_instance_loader_thunk(class c_single_tag_instance_reloader *);
-// public: virtual bool c_single_tag_instance_reloader::c_instance_loader_thunk::load_into_block(struct s_tag_block *, struct s_tag_group const *, char const *, class c_flags<enum e_load_tag_flag, unsigned short, 10, struct s_default_enum_string_resolver>, enum e_tag_file_open_result *, bool *, unsigned long *, class c_tag_alternate_stream_consumer *);
-// public: class c_single_tag_instance_reloader::c_sync_source_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *);
-// public: c_single_tag_instance_reloader::c_sync_source_thunk::c_sync_source_thunk(class c_single_tag_instance_reloader *);
-// public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::idle(void);
-// public: virtual bool c_single_tag_instance_reloader::c_sync_source_thunk::any_changes(void);
-// public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::begin(void);
-// public: static void c_quick_preview::begin(void);
-// public: virtual class c_tag_file_difference_iterator * c_single_tag_instance_reloader::c_sync_source_thunk::get_difference_iterator(void);
-// public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::dispose_difference_iterator(class c_tag_file_difference_iterator *);
-// public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::end(void);
-// public: static void c_quick_preview::end(void);
-// public: virtual char const * c_single_tag_instance_reloader::c_sync_source_thunk::get_name(void);
-// public: class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::get(void);
-// public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::alive(void) const;
-// public: class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *);
-// public: c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::c_sync_difference_iterator_thunk(class c_single_tag_instance_reloader *);
-// public: virtual void c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::reset(void);
-// public: virtual bool c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::next(void);
-// public: virtual bool c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::get_changed_tag_file(struct s_tag_files_sync_file *);
-// public: class c_single_tag_instance_reloader::c_instance_loader_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::get(void);
-// public: class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::get(void);
-// public: class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::get(void);
-// public: class c_single_tag_instance_reloader::c_sync_source_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::get(void);
-
-//public: c_single_tag_instance_reloader::c_single_tag_instance_reloader(void)
-//{
-//    mangled_ppc("??0c_single_tag_instance_reloader@@QAA@XZ");
-//};
-
-//public: c_single_tag_instance_reloader::~c_single_tag_instance_reloader(void)
-//{
-//    mangled_ppc("??1c_single_tag_instance_reloader@@QAA@XZ");
-//};
-
-//public: void c_single_tag_instance_reloader::initialize(char const *, enum e_tag_instance_loader_priority, enum e_tag_files_sync_source)
-//{
-//    mangled_ppc("?initialize@c_single_tag_instance_reloader@@QAAXPBDW4e_tag_instance_loader_priority@@W4e_tag_files_sync_source@@@Z");
-//};
-
-//public: void c_single_tag_instance_reloader::reset_quick_preview_tag_list(void)
-//{
-//    mangled_ppc("?reset_quick_preview_tag_list@c_single_tag_instance_reloader@@QAAXXZ");
-//};
-
-//public: void c_single_tag_instance_reloader::dispose(void)
-//{
-//    mangled_ppc("?dispose@c_single_tag_instance_reloader@@QAAXXZ");
-//};
-
-//public: struct s_tag_block * c_single_tag_instance_reloader::get_block(void)
-//{
-//    mangled_ppc("?get_block@c_single_tag_instance_reloader@@QAAPAUs_tag_block@@XZ");
-//};
-
-//public: struct s_tag_block * c_single_tag_instance_reloader::get_block_ifp(void)
-//{
-//    mangled_ppc("?get_block_ifp@c_single_tag_instance_reloader@@QAAPAUs_tag_block@@XZ");
-//};
-
-//public: void c_single_tag_instance_reloader::set_block_context(unsigned long, char const *)
-//{
-//    mangled_ppc("?set_block_context@c_single_tag_instance_reloader@@QAAXKPBD@Z");
-//};
-
-//public: void c_single_tag_instance_reloader::set_block_context_ifp(unsigned long, char const *)
-//{
-//    mangled_ppc("?set_block_context_ifp@c_single_tag_instance_reloader@@QAAXKPBD@Z");
-//};
-
-//public: bool c_single_tag_instance_reloader::check_block_context_ifp(unsigned long, char const *)
-//{
-//    mangled_ppc("?check_block_context_ifp@c_single_tag_instance_reloader@@QAA_NKPBD@Z");
-//};
-
-//public: bool c_single_tag_instance_reloader::set_block_delay_load_file(unsigned long, char const *, bool, struct s_file_reference *)
-//{
-//    mangled_ppc("?set_block_delay_load_file@c_single_tag_instance_reloader@@QAA_NKPBD_NPAUs_file_reference@@@Z");
-//};
-
-//public: void c_single_tag_instance_reloader::create_file_reference(char const *, unsigned long, bool, struct s_file_reference *)
-//{
-//    mangled_ppc("?create_file_reference@c_single_tag_instance_reloader@@QAAXPBDK_NPAUs_file_reference@@@Z");
-//};
-
-//void generate_quick_preview_file_name(long, struct s_file_reference *)
-//{
-//    mangled_ppc("?generate_quick_preview_file_name@@YAXJPAUs_file_reference@@@Z");
-//};
-
-//public: long c_single_tag_instance_reloader::get_file_reference(char const *, unsigned long, struct s_file_reference *)
-//{
-//    mangled_ppc("?get_file_reference@c_single_tag_instance_reloader@@QAAJPBDKPAUs_file_reference@@@Z");
-//};
-
-//public: void c_single_tag_instance_reloader::clear_block(void)
-//{
-//    mangled_ppc("?clear_block@c_single_tag_instance_reloader@@QAAXXZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@$07$03@@QAAXXZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
-//public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::alive(void) const
-//{
-//    mangled_ppc("?alive@?$c_typed_opaque_data@Vc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@$07$03@@QBA_NXZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_instance_loader_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_instance_loader_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_instance_loader_thunk@c_single_tag_instance_reloader@@$07$03@@QAAXXZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_sync_source_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_sync_source_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_sync_source_thunk@c_single_tag_instance_reloader@@$07$03@@QAAXXZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_sync_source_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_sync_source_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_sync_source_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
-//public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::alive(void) const
-//{
-//    mangled_ppc("?alive@?$c_typed_opaque_data@Vc_sync_source_thunk@c_single_tag_instance_reloader@@$07$03@@QBA_NXZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::~c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@$07$03@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@$07$03@@QAAXXZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??$construct@PAVc_single_tag_instance_reloader@@@?$c_typed_opaque_data@Vc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@PAV2@@Z");
-//};
-
-//public: c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::c_instance_loader_redirector_thunk(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??0c_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@QAA@PAV1@@Z");
-//};
-
-//public: virtual class c_tag_instance_loader * c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::lookup_instance_loader(struct s_tag_group const *, char const *, class c_flags<enum e_load_tag_flag, unsigned short, 10, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?lookup_instance_loader@c_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@UAAPAVc_tag_instance_loader@@PBUs_tag_group@@PBDV?$c_flags@W4e_load_tag_flag@@G$09Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: virtual char const * c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::get_name(void)
-//{
-//    mangled_ppc("?get_name@c_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@UAAPBDXZ");
-//};
-
-//public: virtual void c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::release_instance_loader(class c_tag_instance_loader *)
-//{
-//    mangled_ppc("?release_instance_loader@c_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@UAAXPAVc_tag_instance_loader@@@Z");
-//};
-
-//public: virtual void c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::reset_instance_loader(void)
-//{
-//    mangled_ppc("?reset_instance_loader@c_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@UAAXXZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_instance_loader_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_instance_loader_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_instance_loader_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
-//public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::alive(void) const
-//{
-//    mangled_ppc("?alive@?$c_typed_opaque_data@Vc_instance_loader_thunk@c_single_tag_instance_reloader@@$07$03@@QBA_NXZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_instance_loader_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??$construct@PAVc_single_tag_instance_reloader@@@?$c_typed_opaque_data@Vc_instance_loader_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_instance_loader_thunk@c_single_tag_instance_reloader@@PAV2@@Z");
-//};
-
-//public: c_single_tag_instance_reloader::c_instance_loader_thunk::c_instance_loader_thunk(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??0c_instance_loader_thunk@c_single_tag_instance_reloader@@QAA@PAV1@@Z");
-//};
-
-//public: virtual bool c_single_tag_instance_reloader::c_instance_loader_thunk::load_into_block(struct s_tag_block *, struct s_tag_group const *, char const *, class c_flags<enum e_load_tag_flag, unsigned short, 10, struct s_default_enum_string_resolver>, enum e_tag_file_open_result *, bool *, unsigned long *, class c_tag_alternate_stream_consumer *)
-//{
-//    mangled_ppc("?load_into_block@c_instance_loader_thunk@c_single_tag_instance_reloader@@UAA_NPAUs_tag_block@@PBUs_tag_group@@PBDV?$c_flags@W4e_load_tag_flag@@G$09Us_default_enum_string_resolver@@@@PAW4e_tag_file_open_result@@PA_NPAKPAVc_tag_alternate_stream_consumer@@@Z");
-//};
-
-//public: class c_single_tag_instance_reloader::c_sync_source_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??$construct@PAVc_single_tag_instance_reloader@@@?$c_typed_opaque_data@Vc_sync_source_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_sync_source_thunk@c_single_tag_instance_reloader@@PAV2@@Z");
-//};
-
-//public: c_single_tag_instance_reloader::c_sync_source_thunk::c_sync_source_thunk(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??0c_sync_source_thunk@c_single_tag_instance_reloader@@QAA@PAV1@@Z");
-//};
-
-//public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::idle(void)
-//{
-//    mangled_ppc("?idle@c_sync_source_thunk@c_single_tag_instance_reloader@@UAAXXZ");
-//};
-
-//public: virtual bool c_single_tag_instance_reloader::c_sync_source_thunk::any_changes(void)
-//{
-//    mangled_ppc("?any_changes@c_sync_source_thunk@c_single_tag_instance_reloader@@UAA_NXZ");
-//};
-
-//public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::begin(void)
-//{
-//    mangled_ppc("?begin@c_sync_source_thunk@c_single_tag_instance_reloader@@UAAXXZ");
-//};
-
-//public: static void c_quick_preview::begin(void)
-//{
-//    mangled_ppc("?begin@c_quick_preview@@SAXXZ");
-//};
-
-//public: virtual class c_tag_file_difference_iterator * c_single_tag_instance_reloader::c_sync_source_thunk::get_difference_iterator(void)
-//{
-//    mangled_ppc("?get_difference_iterator@c_sync_source_thunk@c_single_tag_instance_reloader@@UAAPAVc_tag_file_difference_iterator@@XZ");
-//};
-
-//public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::dispose_difference_iterator(class c_tag_file_difference_iterator *)
-//{
-//    mangled_ppc("?dispose_difference_iterator@c_sync_source_thunk@c_single_tag_instance_reloader@@UAAXPAVc_tag_file_difference_iterator@@@Z");
-//};
-
-//public: virtual void c_single_tag_instance_reloader::c_sync_source_thunk::end(void)
-//{
-//    mangled_ppc("?end@c_sync_source_thunk@c_single_tag_instance_reloader@@UAAXXZ");
-//};
-
-//public: static void c_quick_preview::end(void)
-//{
-//    mangled_ppc("?end@c_quick_preview@@SAXXZ");
-//};
-
-//public: virtual char const * c_single_tag_instance_reloader::c_sync_source_thunk::get_name(void)
-//{
-//    mangled_ppc("?get_name@c_sync_source_thunk@c_single_tag_instance_reloader@@UAAPBDXZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
-//public: bool c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::alive(void) const
-//{
-//    mangled_ppc("?alive@?$c_typed_opaque_data@Vc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@$07$03@@QBA_NXZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk * c_typed_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::construct<class c_single_tag_instance_reloader *>(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??$construct@PAVc_single_tag_instance_reloader@@@?$c_typed_opaque_data@Vc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@PAV2@@Z");
-//};
-
-//public: c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::c_sync_difference_iterator_thunk(class c_single_tag_instance_reloader *)
-//{
-//    mangled_ppc("??0c_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@QAA@PAV1@@Z");
-//};
-
-//public: virtual void c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::reset(void)
-//{
-//    mangled_ppc("?reset@c_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@UAAXXZ");
-//};
-
-//public: virtual bool c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::next(void)
-//{
-//    mangled_ppc("?next@c_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@UAA_NXZ");
-//};
-
-//public: virtual bool c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::get_changed_tag_file(struct s_tag_files_sync_file *)
-//{
-//    mangled_ppc("?get_changed_tag_file@c_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@UAA_NPAUs_tag_files_sync_file@@@Z");
-//};
-
-//public: class c_single_tag_instance_reloader::c_instance_loader_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_instance_loader_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_instance_loader_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_sync_difference_iterator_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_sync_difference_iterator_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_instance_loader_redirector_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_instance_loader_redirector_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
-//public: class c_single_tag_instance_reloader::c_sync_source_thunk * c_opaque_data<class c_single_tag_instance_reloader::c_sync_source_thunk, 8, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_sync_source_thunk@c_single_tag_instance_reloader@@$07$03@@QAAPAVc_sync_source_thunk@c_single_tag_instance_reloader@@XZ");
-//};
-
+c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::c_instance_loader_redirector_thunk(c_single_tag_instance_reloader * self) :
+    m_self(self)
+{
+}
+
+c_tag_instance_loader * c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::lookup_instance_loader(s_tag_group const * group, char const * name, c_load_tag_flag flags)
+{
+    assert_tag_debug_untracked_jul_11_2011(105, !m_self->m_instance_loader.alive());
+    c_tag_instance_loader * instance_loader = NULL;
+    if ((m_self->m_block_context == _block_context_block &&
+            m_self->m_block_group_tag == group->group_tag &&
+            ascii_stricmp(m_self->m_block_name, name) == 0) ||
+        (m_self->m_block_context == _block_context_block_ifp &&
+            m_self->m_block_ifp_group_tag == group->group_tag &&
+            ascii_stricmp(m_self->m_block_ifp_name, name) == 0))
+    {
+        instance_loader = m_self->m_instance_loader.construct(m_self);
+    }
+    else if (m_self->get_file_reference(name, group->group_tag, NULL) != NONE)
+    {
+        instance_loader = m_self->m_instance_loader.construct(m_self);
+    }
+    return instance_loader;
+}
+
+char const * c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::get_name(void)
+{
+    return m_self->m_instance_loader_name;
+}
+
+void c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::release_instance_loader(c_tag_instance_loader * instance_loader)
+{
+    assert_tag_debug_untracked_jul_11_2011(136, m_self->m_instance_loader.alive());
+    assert_tag_debug_untracked_jul_11_2011(137, m_self->m_instance_loader.get()==instance_loader);
+    m_self->m_instance_loader.destruct();
+}
+
+void c_single_tag_instance_reloader::c_instance_loader_redirector_thunk::reset_instance_loader(void)
+{
+    m_self->reset_quick_preview_tag_list();
+}
+
+c_single_tag_instance_reloader::c_instance_loader_thunk::c_instance_loader_thunk(c_single_tag_instance_reloader * self) :
+    m_self(self)
+{
+}
+
+bool c_single_tag_instance_reloader::c_instance_loader_thunk::load_into_block(s_tag_block * block, s_tag_group const * group, char const * name, c_load_tag_flag flags, e_tag_file_open_result * out_open_result, bool * out_byteswapped, unsigned long * out_checksum, c_tag_alternate_stream_consumer * stream_consumer)
+{
+    bool success = true;
+    long file_index;
+    if (m_self->m_block_context == _block_context_block &&
+        m_self->m_block_group_tag == group->group_tag &&
+        ascii_stricmp(m_self->m_block_name, name) == 0)
+    {
+        tag_block_swap_all_elements(block, &m_self->m_block);
+        m_self->m_block_context = _block_context_none;
+    }
+    else if (m_self->m_block_context == _block_context_block_ifp &&
+        m_self->m_block_ifp_group_tag == group->group_tag &&
+        ascii_stricmp(m_self->m_block_ifp_name, name) == 0)
+    {
+        duplicate_recursive_tag_block_elements(&m_self->m_block_ifp, block);
+        m_self->m_block_context = _block_context_none;
+    }
+    else
+    {
+        s_file_reference quick_preview_file;
+        if ((file_index = m_self->get_file_reference(name, group->group_tag, &quick_preview_file)) != NONE)
+        {
+            c_simple_file_persist_stream tag_persist_stream(&quick_preview_file, 1);
+            if (m_self->m_quick_preview_tags[file_index].needs_byteswapping)
+            {
+                tag_persist_stream.set_needs_byteswapping(true);
+            }
+            s_tag_block preview_tag_block;
+            tag_block_initialize(&preview_tag_block, group->header_block_definition);
+            if (tag_block_paste_from_stream(&tag_persist_stream, &preview_tag_block))
+            {
+                tag_block_swap_all_elements(block, &preview_tag_block);
+            }
+            else
+            {
+                success = false;
+            }
+            m_self->m_block_context = _block_context_none;
+        }
+        else
+        {
+            halt_tag_debug_untracked_jul_11_2011(78, "Could not find Quick Preview tag file even though we told the tag system we had it");
+        }
+    }
+    *out_byteswapped = true;
+    *out_checksum = 0;
+    *out_open_result = static_cast<e_tag_file_open_result>(0);
+    return success;
+}
+
+c_single_tag_instance_reloader::c_sync_source_thunk::c_sync_source_thunk(c_single_tag_instance_reloader * self) :
+    m_self(self)
+{
+}
+
+void c_single_tag_instance_reloader::c_sync_source_thunk::idle(void)
+{
+}
+
+bool c_single_tag_instance_reloader::c_sync_source_thunk::any_changes(void)
+{
+    return m_self->m_block_context != _block_context_none;
+}
+
+void c_single_tag_instance_reloader::c_sync_source_thunk::begin(void)
+{
+    c_quick_preview::begin();
+}
+
+c_tag_file_difference_iterator * c_single_tag_instance_reloader::c_sync_source_thunk::get_difference_iterator(void)
+{
+    return m_self->m_sync_difference_iterator.construct(m_self);
+}
+
+void c_single_tag_instance_reloader::c_sync_source_thunk::dispose_difference_iterator(c_tag_file_difference_iterator * difference_iterator)
+{
+    assert_tag_debug_untracked_jul_11_2011(236, m_self->m_sync_difference_iterator.alive());
+    assert_tag_debug_untracked_jul_11_2011(237, m_self->m_sync_difference_iterator.get()==difference_iterator);
+    m_self->m_sync_difference_iterator.destruct();
+}
+
+void c_single_tag_instance_reloader::c_sync_source_thunk::end(void)
+{
+    c_quick_preview::end();
+}
+
+char const * c_single_tag_instance_reloader::c_sync_source_thunk::get_name(void)
+{
+    return m_self->m_sync_source_name;
+}
+
+c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::c_sync_difference_iterator_thunk(c_single_tag_instance_reloader * self) :
+    m_self(self)
+{
+}
+
+void c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::reset(void)
+{
+    m_self->m_difference_visited = false;
+}
+
+bool c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::next(void)
+{
+    bool visited = m_self->m_difference_visited;
+    m_self->m_difference_visited = true;
+    return !visited;
+}
+
+bool c_single_tag_instance_reloader::c_sync_difference_iterator_thunk::get_changed_tag_file(s_tag_files_sync_file * out_file)
+{
+    bool success = false;
+    switch (m_self->m_block_context)
+    {
+    case _block_context_block:
+    case _block_context_delay_load_file:
+        csstrnzcpy(out_file->name, m_self->m_block_name, sizeof(out_file->name));
+        out_file->group_tag = m_self->m_block_group_tag;
+        success = true;
+        break;
+    case _block_context_block_ifp:
+        csstrnzcpy(out_file->name, m_self->m_block_ifp_name, sizeof(out_file->name));
+        out_file->group_tag = m_self->m_block_ifp_group_tag;
+        success = true;
+        break;
+    }
+    return success;
+}

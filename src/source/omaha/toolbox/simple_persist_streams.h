@@ -44,7 +44,8 @@ private:
     unsigned long m_position;
 };
 
-class c_simple_file_persist_stream
+class c_simple_file_persist_stream :
+    public c_simple_persist_stream_base
 {
 public:
     c_simple_file_persist_stream(s_file_reference const * reference, unsigned long flags);
@@ -71,7 +72,7 @@ public:
     void get_file_reference(s_file_reference * reference);
     s_file_reference const * get_file_reference_const(void) const;
 
-    unsigned char m_stream_storage[0x120 - 4];
+    unsigned char m_stream_storage[0x120 - 8];
     bool m_open;
     unsigned char m_tail[3];
 };

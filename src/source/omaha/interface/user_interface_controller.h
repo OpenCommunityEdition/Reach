@@ -5,6 +5,8 @@
 /* ---------- headers */
 
 #include "omaha\input\controllers.h"
+#include "omaha\memory\static_arrays.h"
+#include "omaha\networking\network_game_definitions.h"
 
 /* ---------- constants */
 
@@ -12,6 +14,7 @@
 
 /* ---------- prototypes */
 
+extern c_flags<e_bungienet_user_flags, unsigned short, k_bungienet_user_flag_count> user_interface_controller_get_bungienet_user(e_controller_index controller_index);
 extern void user_interface_controller_set_griefer(e_controller_index controller_index, bool is_griefer);
 extern void user_interface_controller_update_network_properties(e_controller_index controller_index);
 

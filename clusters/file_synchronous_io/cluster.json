@@ -1,0 +1,54 @@
+{
+  "cluster": "file_synchronous_io",
+  "description": "platform independent synchronous file io (6 functions, 724B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_synchronous_io.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_synchronous_io.h"
+  ],
+  "functions": [
+    {
+      "name": "file_get_position",
+      "symbol": "?file_get_position@@YAIPAUs_file_accessor@@@Z",
+      "rva": "0x83754e10",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io.cpp"
+    },
+    {
+      "name": "file_read_from_position",
+      "symbol": "?file_read_from_position@@YA_NPAUs_file_accessor@@IIW4e_file_error_mode@@PAX@Z",
+      "rva": "0x83754e90",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io.cpp"
+    },
+    {
+      "name": "file_write_to_position",
+      "symbol": "?file_write_to_position@@YA_NPAUs_file_accessor@@IIW4e_file_error_mode@@PBX@Z",
+      "rva": "0x83754f18",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io.cpp"
+    },
+    {
+      "name": "file_print",
+      "symbol": "?file_print@@YAXPAUs_file_accessor@@PBD@Z",
+      "rva": "0x83754fa0",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io.cpp"
+    },
+    {
+      "name": "file_printf",
+      "symbol": "?file_printf@@YAXPAUs_file_accessor@@PBDZZ",
+      "rva": "0x83754ff0",
+      "size_bytes": 172,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io.cpp"
+    },
+    {
+      "name": "file_vprintf",
+      "symbol": "?file_vprintf@@YAXPAUs_file_accessor@@PBDPAD@Z",
+      "rva": "0x837550a0",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io.cpp"
+    }
+  ]
+}

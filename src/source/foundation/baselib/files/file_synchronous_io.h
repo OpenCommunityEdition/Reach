@@ -36,7 +36,10 @@ enum e_file_overwrite_mode;
 
 struct s_file_accessor
 {
-    unsigned char data[268];
+    void * handle; // 0x0
+    e_file_location location; // 0x4
+    unsigned int position; // 0x8
+    s_static_string<256> path; // 0xC
 };
 
 struct s_find_files_data
@@ -56,6 +59,13 @@ extern bool file_write(s_file_accessor * file, unsigned int size, e_file_error_m
 extern void file_print(s_file_accessor * file, char const * string);
 extern unsigned int file_get_eof(s_file_accessor * file);
 extern bool file_set_eof(s_file_accessor * file, unsigned int size);
+extern unsigned int file_get_position(s_file_accessor * file);
+extern bool file_set_position(s_file_accessor * file, unsigned int position, e_file_error_mode error_mode);
+extern bool file_valid(s_file_accessor const * file);
+extern bool file_write(s_file_accessor * file, unsigned int size, e_file_error_mode error_mode, void const * buffer);
+extern void file_print(s_file_accessor * file, char const * string);
+extern void file_printf(s_file_accessor * file, char const * format, ...);
+extern void file_vprintf(s_file_accessor * file, char const * format, char * arglist);
 extern bool file_read(s_file_accessor * file, unsigned int size, e_file_error_mode error_mode, void * buffer);
 extern bool file_read_from_position(s_file_accessor * file, unsigned int position, unsigned int size, e_file_error_mode error_mode, void * buffer);
 extern bool file_write_to_position(s_file_accessor * file, unsigned int position, unsigned int size, e_file_error_mode error_mode, void const * buffer);

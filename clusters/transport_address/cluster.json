@@ -1,0 +1,82 @@
+{
+  "cluster": "transport_address",
+  "description": "Transport address validation, comparison, formatting and IPv4 construction (10 functions, 2864B .text)",
+  "tus": [
+    "src/source/omaha/networking/transport/transport_address.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/transport/transport_address.h"
+  ],
+  "functions": [
+    {
+      "name": "transport_address_valid",
+      "symbol": "?transport_address_valid@@YA_NPBUtransport_address@@@Z",
+      "rva": "0x82998af8",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_address_equivalent",
+      "symbol": "?transport_address_equivalent@@YA_NPBUtransport_address@@0_N@Z",
+      "rva": "0x82998ce8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_address_to_string",
+      "symbol": "?transport_address_to_string@@YAPADPBUtransport_address@@PBUs_transport_secure_address@@PADF_N3@Z",
+      "rva": "0x82998e70",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_address_get_string",
+      "symbol": "?transport_address_get_string@@YAPBDPBUtransport_address@@@Z",
+      "rva": "0x82999268",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_address_is_loopback",
+      "symbol": "?transport_address_is_loopback@@YA_NPBUtransport_address@@@Z",
+      "rva": "0x829992a8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_get_listen_address",
+      "symbol": "?transport_get_listen_address@@YAXPAUtransport_address@@G@Z",
+      "rva": "0x82999360",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_get_loopback_address",
+      "symbol": "?transport_get_loopback_address@@YAXPAUtransport_address@@G@Z",
+      "rva": "0x829993f8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_get_broadcast_address",
+      "symbol": "?transport_get_broadcast_address@@YAXPAUtransport_address@@G@Z",
+      "rva": "0x82999490",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_address_ipv4_build",
+      "symbol": "?transport_address_ipv4_build@@YAXPAUtransport_address@@KG@Z",
+      "rva": "0x82999528",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    },
+    {
+      "name": "transport_address_ipv4_extract",
+      "symbol": "?transport_address_ipv4_extract@@YAKPBUtransport_address@@@Z",
+      "rva": "0x829995c0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp"
+    }
+  ]
+}

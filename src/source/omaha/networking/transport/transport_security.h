@@ -68,6 +68,11 @@ extern bool transport_secure_connection_initiate(transport_address const * addre
 extern unsigned __int64 transport_local_machine_nonce_get(void);
 extern void transport_secure_address_extract_identifier(s_transport_secure_address const * secure_address, s_transport_unique_identifier * unique_identifier);
 extern bool transport_secure_address_retrieve(transport_address const * address, e_transport_platform platform, s_transport_secure_address * out_secure_address);
+extern bool transport_secure_identifier_retrieve(
+    transport_address const * address,
+    e_transport_platform platform,
+    s_transport_secure_identifier * out_identifier,
+    s_transport_secure_address * out_secure_address);
 extern char const * transport_secure_nonce_get_string(unsigned __int64 nonce);
 extern bool managed_session_compare_id(long managed_session_index, s_transport_secure_identifier const * id);
 extern bool managed_session_get_id(long managed_session_index, s_transport_secure_identifier * out_id);

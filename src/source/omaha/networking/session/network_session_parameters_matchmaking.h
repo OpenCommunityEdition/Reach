@@ -42,7 +42,15 @@ enum e_network_session_parameter_session_messaging_type
 {
     _network_session_parameter_session_messaging_none = 0,
     _network_session_parameter_session_messaging_idle_controller = 1,
+    _network_session_parameter_session_messaging_search_timed_out = 2,
     _network_session_parameter_session_messaging_matchmaking_start_failed = 3,
+    _network_session_parameter_session_messaging_restarting_search_match_quality = 4,
+    _network_session_parameter_session_messaging_restarting_search = 5,
+    _network_session_parameter_session_messaging_active_roster_incoming_queued_join = 6,
+    _network_session_parameter_session_messaging_active_roster_incoming_join_cancelled = 7,
+    _network_session_parameter_session_messaging_active_roster_incoming_join_failed = 8,
+    _network_session_parameter_session_messaging_active_roster_incoming_join_failed_privacy = 9,
+    _network_session_parameter_session_messaging_active_roster_queued_join_failed = 10,
     k_network_session_parameter_session_messaging_type_count = 11
 };
 

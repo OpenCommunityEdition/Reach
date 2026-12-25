@@ -27,6 +27,7 @@ enum e_network_session_type
     _network_session_type_0 = 0,
     _network_session_type_squad = 1,
     _network_session_type_2 = 2,
+    _network_session_type_group = 2,
     k_network_session_type_count = 3
 };
 
@@ -42,6 +43,7 @@ enum e_network_session_class
 enum e_disband_and_reestablish_policy
 {
     _disband_and_reestablish_policy_0 = 0,
+    _disband_and_reestablish_policy_1 = 1,
     k_disband_and_reestablish_policy_count
 };
 
@@ -81,6 +83,7 @@ enum e_network_session_boot_reason
     _network_session_boot_reason_0 = 0,
     _network_session_boot_reason_2 = 2,
     _network_session_boot_blocking_stats_write = 3,
+    _network_session_boot_reason_6 = 6,
     k_network_session_boot_reason_count
 };
 

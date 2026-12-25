@@ -18,6 +18,7 @@
 
 enum
 {
+    k_life_cycle_max_state_token = 8,
     k_maximum_state_change_entry_data_size = 16
 };
 
@@ -88,6 +89,7 @@ public:
     char const * get_status_string(void) const;
     void swap_target_and_group_sessions(void);
     void swap_target_and_posse_sessions(void);
+    static void dispose(void);
     void terminate(void);
     void update(void);
     void initialize(
@@ -103,10 +105,20 @@ private:
     {
         void initialize(void);
 
-        bool field_00;
-        unsigned char field_01[0x0B];
-        long field_0C;
+        bool session_identifier_valid; // 0x0
+        s_transport_secure_identifier session_identifier; // 0x1
+        long current_cookie; // 0xC
     };
+
+    void set_current_state(e_life_cycle_state state, long state_token, long entry_data_size, void * entry_data);
+    void verify_session_states(void);
+    void verify_session_hierarchy(void);
+    void update_abort_matchmaking(void);
+    void update_messaging(void);
+    void update_session_messaging(c_network_session * session, s_session_messaging_data * messaging_data);
+    bool current_life_cycle_state_should_check_group_session_for_election_messaging(void) const;
+    bool current_state_prepare_for_update(void) const;
+    void disband_and_reestablish_xbox_live_session(c_network_session * session);
 
     e_life_cycle_state m_current_state;
     long m_current_state_token;
@@ -121,15 +133,15 @@ private:
     unsigned char m_pad_0071[0x03];
     e_life_cycle_state m_pending_state;
     long m_pending_state_token;
-    long m_pending_state_entry_data_size;
-    unsigned char m_pending_state_entry_data[k_maximum_state_change_entry_data_size];
+    long m_pending_state_change_entry_data_size;
+    unsigned char m_pending_state_change_entry_data[k_maximum_state_change_entry_data_size];
     c_matchmaking_quality m_matchmaking_quality;
     s_session_messaging_data m_squad_messaging_data;
-    s_session_messaging_data m_group_messaging_data;
-    unsigned long m_last_messaging_time;
-    bool m_paused;
+    s_session_messaging_data m_posse_messaging_data;
+    unsigned long m_last_election_toast_time;
+    bool m_pause_state_enabled;
     unsigned char m_pad_38B5[0x03];
-    long m_paused_state;
+    e_life_cycle_state m_pause_state;
 };
 
 /* ---------- prototypes */

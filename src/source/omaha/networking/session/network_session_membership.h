@@ -165,7 +165,8 @@ struct s_network_session_player
     s_player_identifier player_identifier;
     long peer_index;
     e_input_user_index peer_user_index;
-    unsigned char m_pad_14[0x08];
+    long player_sequence_number; // 0x14
+    unsigned char m_pad_18[4];
     e_controller_index controller_index;
     s_player_configuration configuration;
     unsigned char m_pad_108[0x118 - 0x108];

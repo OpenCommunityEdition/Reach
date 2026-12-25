@@ -36,6 +36,7 @@ enum e_network_session_closed_status
     _network_session_closed_in_game = 1,
     _network_session_closed_2 = 2,
     _network_session_closed_3 = 3,
+    _network_session_closed_matchmaking = 4,
     _network_session_closed_5 = 5,
     k_network_session_closed_status_count
 };

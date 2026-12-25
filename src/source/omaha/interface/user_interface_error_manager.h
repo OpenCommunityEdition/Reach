@@ -8,15 +8,29 @@
 
 enum
 {
+    _string_id_matchmaking_search_timed_out = 0x40039,
+    _string_id_matchmaking_aborted_networking_difficulties = 0x4003A,
+    _string_id_party_leader_idle_controller = 0x40062,
+    _string_id_toast_matchmaking_problem_migration = 0x40099,
+    _string_id_toast_restarting_search = 0x4009C,
+    _string_id_toast_restarting_search_match_quality = 0x4009D,
+    _string_id_toast_active_roster_incoming_queued_join = 0x400BB,
+    _string_id_toast_active_roster_incoming_join_failed = 0x400BC,
+    _string_id_toast_active_roster_incoming_join_cancelled = 0x400BD,
+    _string_id_toast_active_roster_incoming_join_failed_privacy = 0x400BE,
+    _string_id_toast_active_roster_queued_join_failed = 0x400BF,
     _string_id_toast_matchmaking_bad_nat = 0x400A2
 };
 
 /* ---------- definitions */
 
+enum e_controller_index;
+
 class c_gui_error_manager
 {
 public:
     bool post_toast(long toast_name);
+    bool post_error(long error_name, e_controller_index controller_index, bool a3);
 };
 
 /* ---------- prototypes */

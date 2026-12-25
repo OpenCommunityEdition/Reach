@@ -26,6 +26,8 @@ struct s_animation_graph_node
 
 /* ---------- prototypes */
 
+extern float convert_animation_frame_value_to_time_signature(float frame_value, float authored_rate);
+
 /* ---------- globals */
 
 /* ---------- public code */

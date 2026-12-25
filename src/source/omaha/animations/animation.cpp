@@ -12,7 +12,6 @@
 
 /* ---------- constants */
 
-const real k_animation_frames_per_second = 30.0f;
 const real k_animation_seconds_per_frame = 1.0f / 30.0f;
 
 /* ---------- definitions */

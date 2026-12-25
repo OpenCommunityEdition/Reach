@@ -21,6 +21,7 @@ public:
     ~t_short_fixed(void);
 
     t_short_fixed & operator=(t_short_fixed const & source);
+    t_short_fixed & operator=(int raw_input);
     bool operator==(t_short_fixed const & rhs) const;
     bool operator!=(t_short_fixed const & rhs) const;
     bool operator>(t_short_fixed const & rhs) const;
@@ -72,6 +73,13 @@ template<long k_fractional_bits>
 t_short_fixed<k_fractional_bits> & t_short_fixed<k_fractional_bits>::operator=(t_short_fixed const & source)
 {
     raw_bits = source.raw_bits;
+    return *this;
+}
+
+template<long k_fractional_bits>
+t_short_fixed<k_fractional_bits> & t_short_fixed<k_fractional_bits>::operator=(int raw_input)
+{
+    raw_bits = static_cast<short>(raw_input);
     return *this;
 }
 

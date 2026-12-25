@@ -1,0 +1,117 @@
+{
+  "cluster": "auxilary_channel",
+  "description": "Animation mixing board auxilary channel playback (15 functions, 2536B .text)",
+  "tus": [
+    "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/mixing_board/channels/auxilary_channel.h"
+  ],
+  "functions": [
+    {
+      "name": "c_auxilary_channel_ctor",
+      "symbol": "??0c_auxilary_channel@@QAA@XZ",
+      "rva": "0x832924b8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "c_auxilary_channel_dtor",
+      "symbol": "??1c_auxilary_channel@@QAA@XZ",
+      "rva": "0x832924f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "initialize@c_auxilary_channel",
+      "symbol": "?initialize@c_auxilary_channel@@QAAXXZ",
+      "rva": "0x83292520",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "reset@c_auxilary_channel",
+      "symbol": "?reset@c_auxilary_channel@@QAAXXZ",
+      "rva": "0x83292558",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "set_frame_time_to_last_frame@c_auxilary_channel",
+      "symbol": "?set_frame_time_to_last_frame@c_auxilary_channel@@QAAXXZ",
+      "rva": "0x83292590",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "set_frame_position@c_auxilary_channel",
+      "symbol": "?set_frame_position@c_auxilary_channel@@QAAXM@Z",
+      "rva": "0x83292678",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "set_frame_position_from_authored_time@c_auxilary_channel",
+      "symbol": "?set_frame_position_from_authored_time@c_auxilary_channel@@QAAXM@Z",
+      "rva": "0x832927a0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "set_frame_position_from_playback_ratio@c_auxilary_channel",
+      "symbol": "?set_frame_position_from_playback_ratio@c_auxilary_channel@@QAAXM@Z",
+      "rva": "0x83292830",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "get_playback_ratio@c_auxilary_channel",
+      "symbol": "?get_playback_ratio@c_auxilary_channel@@QBAMXZ",
+      "rva": "0x83292920",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "get_authored_time@c_auxilary_channel",
+      "symbol": "?get_authored_time@c_auxilary_channel@@QBAMXZ",
+      "rva": "0x83292a98",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "append_debug_string@c_auxilary_channel",
+      "symbol": "?append_debug_string@c_auxilary_channel@@QBAXPBD0PADH@Z",
+      "rva": "0x83292ad0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "get_frame_time@c_auxilary_channel",
+      "symbol": "?get_frame_time@c_auxilary_channel@@QBAMXZ",
+      "rva": "0x83292b78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "apply_node_orientations@c_auxilary_channel",
+      "symbol": "?apply_node_orientations@c_auxilary_channel@@QAAXPBUrender_model_definition@@MPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z",
+      "rva": "0x83292b88",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "get_channel_settings@c_auxilary_channel",
+      "symbol": "?get_channel_settings@c_auxilary_channel@@QBAXPAVc_auxilary_channel_settings@@@Z",
+      "rva": "0x83292d38",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    },
+    {
+      "name": "setup_channel@c_auxilary_channel",
+      "symbol": "?setup_channel@c_auxilary_channel@@AAA_NPBVc_auxilary_channel_settings@@@Z",
+      "rva": "0x83292dc8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp"
+    }
+  ]
+}

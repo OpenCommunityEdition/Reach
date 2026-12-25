@@ -4,7 +4,11 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
+
+static float const k_animation_frames_per_second = 30.0f;
 
 enum
 {
@@ -21,6 +25,41 @@ enum e_animation_frame_info_types
     _animation_frame_info_type_xyz_translation_angle_axis_rotation,
     k_animation_frame_info_type_count,
 };
+
+enum e_animation_graph_location
+{
+    _animation_graph_unknown_location = 0,
+    k_total_animation_graph_locations = 9,
+};
+typedef c_enum<e_animation_graph_location, char, _animation_graph_unknown_location, k_total_animation_graph_locations> c_animation_graph_location;
+
+enum e_animation_state_change_flags
+{
+    k_number_of_animation_state_change_flags = 16,
+};
+typedef c_flags<e_animation_state_change_flags, unsigned short, k_number_of_animation_state_change_flags> c_animation_state_change_flags;
+
+enum e_animation_playback_flags
+{
+    _animation_playback_autoplay_bit = 0,
+    _animation_playback_loop_bit,
+    _animation_playback_allow_random_start,
+    _animation_playback_allow_random_speed,
+    _animation_playback_allow_random_variation,
+    _animation_playback_no_random_variation_on_loop,
+    _animation_playback_force_subframe_interpolation,
+    _animation_playback_ignore_frame_events,
+    _animation_playback_ignore_sound_events,
+    _animation_playback_ignore_effect_events,
+    _animation_playback_right_arm_only,
+    _animation_playback_left_arm_only,
+    _animation_playback_right_arm_sounds_allowed,
+    _animation_playback_left_arm_sounds_allowed,
+    _animation_playback_custom_animation_bit,
+    _animation_playback_acceleration_screen_bit,
+    k_number_of_animation_playback_flags = 18,
+};
+typedef c_flags<e_animation_playback_flags, unsigned long, k_number_of_animation_playback_flags> c_animation_playback_flags;
 
 /* ---------- definitions */
 

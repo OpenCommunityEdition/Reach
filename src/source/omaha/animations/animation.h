@@ -66,6 +66,13 @@ enum e_animation_frame_event_types
 
 enum e_animation_user_flags
 {
+    _disable_interpolation_in = 0,
+    _disable_interpolation_out,
+    _disable_mode_ik,
+    _disable_weapon_ik,
+    _disable_weapon_aiming_screen,
+    _disable_look_aiming_screen,
+    _disable_transition_adjustments,
     k_animation_user_flag_count = 15,
 };
 
@@ -176,6 +183,7 @@ public:
     bool is_shared(void) const;
     long get_name(void) const;
     char const * get_name_string(void) const;
+    c_animation_user_flags const get_user_flags(void) const;
     c_animation_type get_animation_type(void) const;
     c_animation_frame_info_type get_frame_info_type(void) const;
     char get_blend_screen_index(void) const;

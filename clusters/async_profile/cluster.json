@@ -1,0 +1,75 @@
+{
+  "cluster": "async_profile",
+  "description": "async thread statistics and profiler blocks (9 functions, 1140B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/async/async_profile.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/async/async_profile.h"
+  ],
+  "functions": [
+    {
+      "name": "async_profile_get_statistics_for_thread",
+      "symbol": "?async_profile_get_statistics_for_thread@@YAXJPAUs_async_thread_statistics@@@Z",
+      "rva": "0x8265bee0",
+      "size_bytes": 316,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "async_profile_get_total_tasks_added",
+      "symbol": "?async_profile_get_total_tasks_added@@YAJXZ",
+      "rva": "0x8265c020",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "async_profile_get_block_name",
+      "symbol": "?async_profile_get_block_name@@YAPBDW4e_async_profile_blocks@@@Z",
+      "rva": "0x8265c040",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "async_profile_record_task_timings",
+      "symbol": "?async_profile_record_task_timings@@YAXPAUs_async_thread_context@@JK@Z",
+      "rva": "0x8265c0d0",
+      "size_bytes": 216,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "c_async_profile_block_ctor",
+      "symbol": "??0c_async_profile_block@@QAA@PBD@Z",
+      "rva": "0x8265c1a8",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "c_async_profile_block_dtor",
+      "symbol": "??1c_async_profile_block@@QAA@XZ",
+      "rva": "0x8265c208",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_async_task_priority_timings@@$0CA@@@QAAAAUs_async_task_priority_timings@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_async_task_priority_timings@@$0CA@@@QAAAAUs_async_task_priority_timings@@J@Z",
+      "rva": "0x8265c258",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_async_task_priority_timings@@$0CA@@@SA_NJ@Z",
+      "rva": "0x8265c2e0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    },
+    {
+      "name": "int_max@K",
+      "symbol": "??$int_max@K@@YAKABK0@Z",
+      "rva": "0x8265c320",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp"
+    }
+  ]
+}

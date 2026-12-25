@@ -10,6 +10,7 @@
 #include "foundation\baselib\multithreading\synchronization\virtual_guard_block.h"
 #include "foundation\threadlib\multithreading\datatypes\thread_safe_linked_list.h"
 #include "foundation\threadlib\async\async.h"
+#include "foundation\threadlib\async\async_profile.h"
 
 /* ---------- constants */
 
@@ -36,8 +37,12 @@ struct s_async_thread_context
     long unused0[3];
     long thread_index;
     c_synchronized_int32 work_list_size;
-    long unused1;
+    long tasks_completed;
     c_interlocked_int32 full_count;
+    s_static_array<long, k_maximum_async_category> tasks_by_category;
+    s_static_array<long, k_maximum_async_priority> tasks_by_priority;
+    s_static_array<s_async_task_priority_timings, k_maximum_async_priority> priority_timings;
+    c_interlocked_int32 work_delay;
 };
 
 /* ---------- prototypes */
@@ -48,7 +53,10 @@ extern long async_setup_get_thread_count(void);
 extern long async_setup_get_thread_index_for_category(long category);
 extern s_async_thread_context * async_setup_get_context_for_thread(long thread_index);
 extern s_async_thread_context * async_setup_get_context_for_category(long category);
+extern long async_setup_get_total_tasks_added(void);
 extern long async_setup_increment_total_tasks_added(void);
+extern long async_setup_get_thread_work_delay(long thread_index);
+extern c_async_profile_interface * async_setup_get_registered_profiler(void);
 extern long async_setup_get_encoding_bit_count_for_thread_indices(void);
 
 /* ---------- globals */

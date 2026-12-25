@@ -1,6 +1,13 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\foundation\\threadlib\\async\\async_profile.cpp"
+
 /* ---------- headers */
 
 #include "foundation\threadlib\async\async_profile.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "core\corelib\cseries\cseries_memory.h"
+#include "foundation\threadlib\async\async_setup.h"
 
 /* ---------- constants */
 
@@ -8,66 +15,76 @@
 
 /* ---------- prototypes */
 
+template<typename t_type>
+t_type int_max(t_type const & a, t_type const & b);
+
 /* ---------- globals */
+
+static char const * g_async_profile_block_names[k_async_profile_block_count] =
+{
+    "async_thread_tick",
+    "async_task_add_sized_task_data_unsafe",
+};
 
 /* ---------- public code */
 
+void async_profile_get_statistics_for_thread(long thread_index, s_async_thread_statistics * statistics)
+{
+    s_async_thread_context * thread_context = NULL;
+    assert_tag_debug_untracked_jul_11_2011(32, statistics);
+    csmemset(statistics, 0, sizeof(*statistics));
+    thread_context = async_setup_get_context_for_thread(thread_index);
+    statistics->work_list_size = thread_context->work_list.size();
+    statistics->tasks_completed = thread_context->tasks_completed;
+    statistics->full_count = thread_context->full_count.peek();
+    csmemcpy(&statistics->tasks_by_category, &thread_context->tasks_by_category, sizeof(statistics->tasks_by_category));
+    csmemcpy(&statistics->tasks_by_priority, &thread_context->tasks_by_priority, sizeof(statistics->tasks_by_priority));
+    csmemcpy(&statistics->priority_timings, &thread_context->priority_timings, sizeof(statistics->priority_timings));
+}
+
+long async_profile_get_total_tasks_added(void)
+{
+    return async_setup_get_total_tasks_added();
+}
+
+char const * async_profile_get_block_name(e_async_profile_blocks block_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(65, VALID_INDEX(block_index, k_async_profile_block_count));
+    return g_async_profile_block_names[block_index];
+}
+
+void async_profile_record_task_timings(s_async_thread_context * thread_context, long priority, unsigned long milliseconds)
+{
+    s_async_task_priority_timings * timings = NULL;
+    assert_tag_debug_untracked_jul_11_2011(78, thread_context!=NULL);
+    timings = &thread_context->priority_timings[priority];
+    timings->total_milliseconds += milliseconds;
+    timings->maximum_milliseconds = int_max(timings->maximum_milliseconds, milliseconds);
+    timings->task_count++;
+}
+
+c_async_profile_block::c_async_profile_block(char const * name)
+{
+    c_async_profile_interface * profiler = async_setup_get_registered_profiler();
+    if (profiler != NULL)
+    {
+        profiler->begin_block(name, this);
+    }
+}
+
+c_async_profile_block::~c_async_profile_block(void)
+{
+    c_async_profile_interface * profiler = async_setup_get_registered_profiler();
+    if (profiler != NULL)
+    {
+        profiler->end_block(this);
+    }
+}
+
+template<typename t_type>
+t_type int_max(t_type const & a, t_type const & b)
+{
+    return a > b ? a : b;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// void async_profile_get_statistics_for_thread(long, struct s_async_thread_statistics *);
-// long async_profile_get_total_tasks_added(void);
-// char const * async_profile_get_block_name(enum e_async_profile_blocks);
-// void async_profile_record_task_timings(struct s_async_thread_context *, long, unsigned long);
-// public: c_async_profile_block::c_async_profile_block(char const *);
-// public: c_async_profile_block::~c_async_profile_block(void);
-// public: struct s_async_task_priority_timings & s_static_array<struct s_async_task_priority_timings, 32>::operator[]<long>(long);
-// public: static bool s_static_array<struct s_async_task_priority_timings, 32>::valid<long>(long);
-// unsigned long int_max<unsigned long>(unsigned long const &, unsigned long const &);
-
-//void async_profile_get_statistics_for_thread(long, struct s_async_thread_statistics *)
-//{
-//    mangled_ppc("?async_profile_get_statistics_for_thread@@YAXJPAUs_async_thread_statistics@@@Z");
-//};
-
-//long async_profile_get_total_tasks_added(void)
-//{
-//    mangled_ppc("?async_profile_get_total_tasks_added@@YAJXZ");
-//};
-
-//char const * async_profile_get_block_name(enum e_async_profile_blocks)
-//{
-//    mangled_ppc("?async_profile_get_block_name@@YAPBDW4e_async_profile_blocks@@@Z");
-//};
-
-//void async_profile_record_task_timings(struct s_async_thread_context *, long, unsigned long)
-//{
-//    mangled_ppc("?async_profile_record_task_timings@@YAXPAUs_async_thread_context@@JK@Z");
-//};
-
-//public: c_async_profile_block::c_async_profile_block(char const *)
-//{
-//    mangled_ppc("??0c_async_profile_block@@QAA@PBD@Z");
-//};
-
-//public: c_async_profile_block::~c_async_profile_block(void)
-//{
-//    mangled_ppc("??1c_async_profile_block@@QAA@XZ");
-//};
-
-//public: struct s_async_task_priority_timings & s_static_array<struct s_async_task_priority_timings, 32>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_async_task_priority_timings@@$0CA@@@QAAAAUs_async_task_priority_timings@@J@Z");
-//};
-
-//public: static bool s_static_array<struct s_async_task_priority_timings, 32>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_async_task_priority_timings@@$0CA@@@SA_NJ@Z");
-//};
-
-//unsigned long int_max<unsigned long>(unsigned long const &, unsigned long const &)
-//{
-//    mangled_ppc("??$int_max@K@@YAKABK0@Z");
-//};
-

@@ -27,7 +27,6 @@
 
 bool c_online_file_details::start_download(void)
 {
-#line 26
     assert_tag_debug_untracked_jul_11_2011(26, m_user_xuid);
     assert_tag_debug_untracked_jul_11_2011(27, m_server_file_id);
     c_url_string url;
@@ -63,7 +62,6 @@ void c_online_file_details::update(void)
 
 void c_online_file_details::get_tag(unsigned int tag_index, s_online_file_tag * out_tag) const
 {
-#line 178
     assert_tag_debug_untracked_jul_11_2011(178, VALID_INDEX(tag_index, get_tag_count()));
     assert_tag_debug_untracked_jul_11_2011(179, out_tag);
     s_online_file_listing_entry const * entry = reinterpret_cast<s_online_file_listing_entry const *>(m_listing + 1);

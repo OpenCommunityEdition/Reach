@@ -120,6 +120,18 @@ public:
 };
 
 template<long k_maximum_count>
+char const * s_static_string<k_maximum_count>::print(char const * format, ...)
+{
+#line 140
+    assert_tag_debug_untracked_jul_11_2011(140, format);
+    va_list arglist;
+    va_start(arglist, format);
+    cvsnzprintf(m_string, k_maximum_count, format, arglist);
+    va_end(arglist);
+    return m_string;
+}
+
+template<long k_maximum_count>
 char const * s_static_string<k_maximum_count>::append_print(char const * format, ...)
 {
     long current_length = length();

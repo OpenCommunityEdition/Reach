@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\tag_files\tag_field_scan.h"
 #include "omaha\tag_files\tag_file_interface.h"
 
 /* ---------- constants */
@@ -23,6 +24,17 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern c_tag_field_editor * get_default_tag_field_editor(e_tag_field field_type, void const * field_definition);
+extern void initialize_tag_field_scanner_for_tag_field_editors(tag_field_scan_state * state);
+extern bool tag_field_has_storage_chunk(e_tag_field field_type);
+extern c_tag_field_editor * get_default_tag_struct_editor(void);
+extern c_tag_field_editor * get_default_tag_block_editor(void);
+extern c_tag_field_editor * get_default_tag_data_editor(void);
+extern c_tag_field_editor * get_default_tag_reference_editor(void);
+extern c_tag_field_editor * get_default_tag_string_id_editor(void);
+extern c_tag_field_editor * get_default_tag_resource_editor(void);
+extern c_tag_field_editor * get_default_tag_interop_editor(void);
 
 /* ---------- globals */
 

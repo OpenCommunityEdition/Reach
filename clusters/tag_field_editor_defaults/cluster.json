@@ -1,0 +1,75 @@
+{
+  "cluster": "tag_field_editor_defaults",
+  "description": "Default tag field editor lookup and editor manager (9 functions, 856B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.h"
+  ],
+  "functions": [
+    {
+      "name": "get_default_tag_field_editor",
+      "symbol": "?get_default_tag_field_editor@@YAPAVc_tag_field_editor@@W4e_tag_field@@PBX@Z",
+      "rva": "0x833cac00",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "initialize_tag_field_scanner_for_tag_field_editors",
+      "symbol": "?initialize_tag_field_scanner_for_tag_field_editors@@YAXPAUtag_field_scan_state@@@Z",
+      "rva": "0x833cad50",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "tag_field_has_storage_chunk",
+      "symbol": "?tag_field_has_storage_chunk@@YA_NW4e_tag_field@@@Z",
+      "rva": "0x833cade0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "tag_field_editor_get@c_tag_field_editor_manager_default",
+      "symbol": "?tag_field_editor_get@c_tag_field_editor_manager_default@@UAAPAVc_tag_field_editor@@W4e_tag_field@@PBX@Z",
+      "rva": "0x833cae68",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "tag_struct_editor_get@c_tag_field_editor_manager_default",
+      "symbol": "?tag_struct_editor_get@c_tag_field_editor_manager_default@@UAAPAVc_tag_field_editor@@PBUs_tag_struct_definition@@@Z",
+      "rva": "0x833caea0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "set_tag_field_scanner_fields@c_tag_field_editor_manager_default",
+      "symbol": "?set_tag_field_scanner_fields@c_tag_field_editor_manager_default@@UAAXPAUtag_field_scan_state@@@Z",
+      "rva": "0x833caee8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "get_struct_from_block_definition@c_tag_field_editor_manager_default",
+      "symbol": "?get_struct_from_block_definition@c_tag_field_editor_manager_default@@UAAPBUs_tag_struct_definition@@PBUs_tag_block_definition@@@Z",
+      "rva": "0x833caf18",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "get_struct_from_resource_definition@c_tag_field_editor_manager_default",
+      "symbol": "?get_struct_from_resource_definition@c_tag_field_editor_manager_default@@UAAPBUs_tag_struct_definition@@PBUs_tag_resource_definition@@@Z",
+      "rva": "0x833caf30",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    },
+    {
+      "name": "get_struct_from_interop_definition@c_tag_field_editor_manager_default",
+      "symbol": "?get_struct_from_interop_definition@c_tag_field_editor_manager_default@@UAAPBUs_tag_struct_definition@@PBUs_tag_interop_definition@@@Z",
+      "rva": "0x833caf48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp"
+    }
+  ]
+}

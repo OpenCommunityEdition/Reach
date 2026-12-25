@@ -12,6 +12,8 @@ enum e_tag_field
 {
     _field_string = 0,
     _field_long_string = 1,
+    _field_string_id = 2,
+    _field_old_string_id = 3,
     _field_char_integer = 4,
     _field_short_integer = 5,
     _field_long_integer = 6,

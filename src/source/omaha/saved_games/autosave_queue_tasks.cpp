@@ -202,8 +202,8 @@ bool item_compare_sort_by_metadata_display_name(
     s_autosave_queue_item const * item0 = static_cast<s_autosave_queue_item const *>(element0);
     s_autosave_queue_item const * item1 = static_cast<s_autosave_queue_item const *>(element1);
     return ustrncmp(
-        reinterpret_cast<wchar_t const *>(&item0->metadata.m_data[k_content_item_metadata_display_name_offset]),
-        reinterpret_cast<wchar_t const *>(&item1->metadata.m_data[k_content_item_metadata_display_name_offset]),
+        item0->metadata.display.name,
+        item1->metadata.display.name,
         k_content_item_metadata_display_name_length) > 0;
 }
 

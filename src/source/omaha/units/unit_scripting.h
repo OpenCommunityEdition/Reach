@@ -20,6 +20,8 @@ enum e_vehicle_seat_desire
 
 /* ---------- prototypes */
 
+extern void unit_scripting_limit_lipsync_to_mouth_only(long unit_index, bool limit);
+
 /* ---------- globals */
 
 /* ---------- public code */

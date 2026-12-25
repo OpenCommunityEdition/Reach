@@ -321,6 +321,10 @@ extern void objects_initialize_for_saved_game(long game_state_proc_flags);
 extern void game_state_after_load_objects_setup_structure_bsp_fake_lightprobes(long game_state_proc_flags);
 extern void object_set_position(long object_index, real_point3d const * position, vector3d const * forward, vector3d const * up, s_location const * location);
 extern bool object_is_running_sync_action(long object_index);
+extern long object_index_from_name_index(short name_index);
+extern void object_set_always_active(long object_index, bool always_active);
+extern void object_set_shadowless(long object_index, bool shadowless);
+extern void object_cinematic_visibility(long object_index, bool visible);
 
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);
 

@@ -132,6 +132,8 @@ extern long global_structure_design_first_active_index_get(void);
 extern long global_structure_design_next_active_index_get(long structure_design_index);
 extern bool global_structure_design_is_active(long structure_design_index);
 extern struct s_structure_design const * global_structure_design_get(scenario const * scenario, long structure_design_index);
+extern bool global_cinematic_zone_is_active(long cinematic_zone_index);
+extern short scenario_object_name_index_from_string(scenario const * scenario, long name);
 
 // void scenario_initialize(void);
 // void scenario_dispose(void);

@@ -10,6 +10,11 @@
 
 /* ---------- prototypes */
 
+extern void hs_object_create_anew(short object_name_index);
+extern void hs_object_create_if_necessary(short object_name_index);
+extern void hs_object_hide(long object_index, bool hide);
+extern void hs_effect_new_from_object_marker(long effect_index, long object_index, long marker_name);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -25,6 +25,8 @@ private:
 
 /* ---------- prototypes */
 
+extern void main_deactivate_cinematic_zone(long cinematic_zone_index);
+
 extern bool render_thread_is_halted_waiting_for_lock(void);
 extern void main_lights_reset(void);
 extern void main_reload_active_zone_set(void);

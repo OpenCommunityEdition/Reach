@@ -25,6 +25,10 @@ enum
 {
     _string_id_empty_string = 0x0,
     _string_id_dry = 0x12F,
+    _string_id_player0 = 0x29B,
+    _string_id_player1 = 0x29C,
+    _string_id_player2 = 0x29D,
+    _string_id_player3 = 0x29E,
 };
 
 /* ---------- definitions */

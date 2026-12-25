@@ -142,5 +142,7 @@ static t_unit_control_flags_no_init const k_unit_control_latch_mask =
     t_unit_control_flags_no_init::make_flag(_unit_control_bit_9);
 
 extern void unit_euler_aiming_update(real_matrix4x3 const * parent_matrix, float interpolation, vector3d * vector, vector3d const * desired_vector, float dt, vector3d * angular_velocity, real_rectangle2d const * bounds, float maximum_angular_velocity, float maximum_angular_acceleration, float * remaining_angle);
+extern bool unit_start_user_animation_relative(long unit_index, long animation_graph_index, long animation_name, bool interpolate, long relative_object_index);
+extern struct unit_datum * object_try_and_dynamic_cast_to_unit(long object_index);
 
 #endif // __UNITS_H__

@@ -40,6 +40,7 @@ extern bool game_is_server(void);
 extern bool game_is_predicted(void);
 extern void game_options_validate_for_saved_game(long game_state_proc_flags);
 extern unsigned long game_get_active_structure_bsp_mask(void);
+extern long game_coop_player_count(void);
 
 /* ---------- globals */
 

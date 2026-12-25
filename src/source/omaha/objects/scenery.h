@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void scenery_animation_start_relative(long scenery_index, long animation_graph_index, long animation_name, long relative_object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

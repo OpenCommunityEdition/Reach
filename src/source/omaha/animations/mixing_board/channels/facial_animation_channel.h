@@ -147,6 +147,7 @@ public:
     void set_target_emotion_by_name(long emotion_name, float input_weight, float input_seconds);
     void get_channel_settings(c_facial_animation_channel_settings * settings) const;
     bool facial_animation_in_progress(void) const;
+    void suppress_lipsync_for_english(bool suppress);
 
 protected:
     bool update(void);

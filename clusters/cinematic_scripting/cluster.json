@@ -1,0 +1,347 @@
+{
+  "cluster": "cinematic_scripting",
+  "description": "Cinematic scene scripting: cinematic/scene/shot/object lookups, object create/animate/destroy, effects, music, dialogue, screen effects, input constraints (34 functions + 11 header ??__E initializers, 7588 B .text)",
+  "tus": [
+    "src/source/omaha/cutscene/cinematic_scripting.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cutscene/cinematic_scripting.h",
+    "src/source/omaha/cutscene/cinematics.h",
+    "src/source/omaha/cutscene/cinematics_definitions.h",
+    "src/source/omaha/cutscene/cinematic_lighting.h",
+    "src/source/omaha/animations/animation_manager.h",
+    "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.h",
+    "src/source/omaha/camera/camera_scripting.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/hs/hs_library_external.h",
+    "src/source/omaha/items/weapons.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/objects/scenery.h",
+    "src/source/omaha/render/render.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/sound/game_sound.h",
+    "src/source/omaha/tag_files/string_ids.h",
+    "src/source/omaha/units/unit_scripting.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "get_cinematic",
+      "symbol": "?get_cinematic@@YAPAUs_cinematic_definition@@J@Z",
+      "rva": "0x8362FE10",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "get_scene",
+      "symbol": "?get_scene@@YAPAUs_cinematic_scene@@PBUs_cinematic_definition@@J@Z",
+      "rva": "0x8362FEC0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_index_is_valid",
+      "symbol": "?cinematic_index_is_valid@@YA_NJ@Z",
+      "rva": "0x8362FF68",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "get_active_cinematic_scene",
+      "symbol": "?get_active_cinematic_scene@@YAPBUs_cinematic_scene@@J@Z",
+      "rva": "0x8362FFC8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "get_shot",
+      "symbol": "?get_shot@@YAPAUs_scene_shot@@PBUs_cinematic_scene@@J@Z",
+      "rva": "0x83630040",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "get_scene_object",
+      "symbol": "?get_scene_object@@YAPAUs_scene_object@@PBUs_cinematic_scene@@J@Z",
+      "rva": "0x836300A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_should_reset_object_lighting",
+      "symbol": "?cinematic_scripting_should_reset_object_lighting@@YA_NPBUs_cinematic_scene@@@Z",
+      "rva": "0x83630110",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_object_coop_flags_valid",
+      "symbol": "?cinematic_scripting_object_coop_flags_valid@@YA_NJJ@Z",
+      "rva": "0x83630170",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_fade_out",
+      "symbol": "?cinematic_scripting_fade_out@@YAXMMMF@Z",
+      "rva": "0x83630208",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_create_object",
+      "symbol": "?cinematic_scripting_create_object@@YAXJJ@Z",
+      "rva": "0x83630258",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_create_cinematic_object",
+      "symbol": "?cinematic_scripting_create_cinematic_object@@YAXJJ@Z",
+      "rva": "0x83630358",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_start_animation",
+      "symbol": "?cinematic_scripting_start_animation@@YAXJJJ@Z",
+      "rva": "0x83630410",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "c_facial_animation_channel::suppress_lipsync_for_english",
+      "symbol": "?suppress_lipsync_for_english@c_facial_animation_channel@@QAAX_N@Z",
+      "rva": "0x836306E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_create_and_animate_cinematic_object",
+      "symbol": "?cinematic_scripting_create_and_animate_cinematic_object@@YAXJJJJ_N@Z",
+      "rva": "0x83630720",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_create_and_animate_cinematic_object_no_animation",
+      "symbol": "?cinematic_scripting_create_and_animate_cinematic_object_no_animation@@YAXJJJ_N@Z",
+      "rva": "0x83630768",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_create_and_animate_object_no_animation",
+      "symbol": "?cinematic_scripting_create_and_animate_object_no_animation@@YAXJJJ_N@Z",
+      "rva": "0x836307B0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_create_and_animate_object",
+      "symbol": "?cinematic_scripting_create_and_animate_object@@YAXJJJJ_N@Z",
+      "rva": "0x836307F8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_get_object_attachment",
+      "symbol": "?cinematic_scripting_get_object_attachment@@YAJJJJ@Z",
+      "rva": "0x83630998",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_get_object",
+      "symbol": "?cinematic_scripting_get_object@@YAJJJ@Z",
+      "rva": "0x83630A48",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_get_object_by_name",
+      "symbol": "?cinematic_scripting_get_object_by_name@@YAJJ@Z",
+      "rva": "0x83630C98",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_get_unit_by_name",
+      "symbol": "?cinematic_scripting_get_unit_by_name@@YAJJ@Z",
+      "rva": "0x83630E70",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_get_weapon_by_name",
+      "symbol": "?cinematic_scripting_get_weapon_by_name@@YAJJ@Z",
+      "rva": "0x83630EB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_create_scene",
+      "symbol": "?cinematic_scripting_create_scene@@YAXJ@Z",
+      "rva": "0x83630F00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_destroy_object",
+      "symbol": "?cinematic_scripting_destroy_object@@YAXJJ@Z",
+      "rva": "0x83630F30",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_destroy_objects",
+      "symbol": "?cinematic_scripting_destroy_objects@@YAXJ@Z",
+      "rva": "0x83631040",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_destroy_scene",
+      "symbol": "?cinematic_scripting_destroy_scene@@YAXJ@Z",
+      "rva": "0x836310B8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_start_effect",
+      "symbol": "?cinematic_scripting_start_effect@@YAXJJJJ@Z",
+      "rva": "0x836310F8",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_start_music",
+      "symbol": "?cinematic_scripting_start_music@@YAXJJJ@Z",
+      "rva": "0x83631200",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_start_dialogue",
+      "symbol": "?cinematic_scripting_start_dialogue@@YAXJJJJ@Z",
+      "rva": "0x83631350",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_stop_music",
+      "symbol": "?cinematic_scripting_stop_music@@YAXJJJ@Z",
+      "rva": "0x83631508",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_start_screen_effect",
+      "symbol": "?cinematic_scripting_start_screen_effect@@YAXJJJ@Z",
+      "rva": "0x83631618",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_stop_screen_effect",
+      "symbol": "?cinematic_scripting_stop_screen_effect@@YAXJJJ@Z",
+      "rva": "0x836316D8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_set_user_input_constraints",
+      "symbol": "?cinematic_scripting_set_user_input_constraints@@YAXJJJ@Z",
+      "rva": "0x83631768",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "cinematic_scripting_clean_up",
+      "symbol": "?cinematic_scripting_clean_up@@YAXJ@Z",
+      "rva": "0x83631880",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FF0F00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FF0F40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FF0F70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FF0FA0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FF1108",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FF1138",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FF1168",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FF1198",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FF11C8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FF11F8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FF1228",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp"
+    }
+  ]
+}

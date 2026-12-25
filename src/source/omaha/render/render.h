@@ -18,6 +18,8 @@ struct s_render_time
 
 /* ---------- prototypes */
 
+extern void render_animate_exposure_fade_out(float seconds);
+
 /* ---------- globals */
 
 extern s_render_time g_render_time;

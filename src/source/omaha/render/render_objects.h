@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void render_object_invalidate_render_state(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

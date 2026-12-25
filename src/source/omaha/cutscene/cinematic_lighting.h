@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void cinematic_lights_destroy(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

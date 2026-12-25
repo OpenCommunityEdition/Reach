@@ -100,6 +100,8 @@ private:
 
 /* ---------- prototypes */
 
+extern bool player_get_female_voice(long player_index);
+
 extern long player_index_from_absolute_player_index(long absolute_player_index);
 extern long player_get_unit_index_even_if_dead(long player_index);
 extern bool player_identifier_compare(s_player_identifier const * a, s_player_identifier const * b);

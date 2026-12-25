@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern struct weapon_datum * object_try_and_dynamic_cast_to_weapon(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

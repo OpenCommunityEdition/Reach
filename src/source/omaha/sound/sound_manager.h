@@ -38,6 +38,8 @@ struct s_sound_source
 extern bool sound_is_active(void);
 extern unsigned char sound_manager_get_flip_flop(void);
 extern float calculate_doppler_shift_cents(e_output_user_index closest_listener_index, s_sound_location const * location);
+extern bool sound_manager_allocate_hardware_voice_explicit(short hardware_voice_index);
+extern void sound_manager_free_hardware_voice(short hardware_voice_index);
 
 /* ---------- globals */
 

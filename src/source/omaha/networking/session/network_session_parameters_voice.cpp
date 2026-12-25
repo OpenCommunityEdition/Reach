@@ -1,10 +1,30 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\session\\network_session_parameters_voice.cpp"
+
 /* ---------- headers */
 
 #include "omaha\networking\session\network_session_parameters_voice.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\memory\bitstream.h"
+
+#include <string.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+#define write_pinned_stream_count(packet, structure, field, maximum, size_in_bits) \
+    do { \
+        long stream_count = (structure).field; \
+        if (stream_count < 0 || stream_count > (maximum)) \
+        { \
+            generate_event(_event_error, "networking:session_parameters:voice_repeater: " #field " > %d, @%d", (maximum), stream_count); \
+        } \
+        (packet)->write_integer(#field, PIN(stream_count, 0, (maximum)), (size_in_bits)); \
+    } while (0)
 
 /* ---------- prototypes */
 
@@ -12,230 +32,133 @@
 
 /* ---------- public code */
 
+c_network_session_parameter_voice::c_network_session_parameter_voice(void)
+{
+    clear_internal();
+}
+
+void c_network_session_parameter_voice::notify_clear(void)
+{
+    clear_internal();
+}
+
+void voice_repeater_encode_update_function(
+    c_bitstream * packet,
+    void const * payload,
+    long payload_bytes)
+{
+    s_voice_repeater_configuration_update_payload const * update = static_cast<s_voice_repeater_configuration_update_payload const *>(payload);
+
+    assert_tag_debug_untracked_jul_11_2011(130, payload_bytes==sizeof(s_voice_repeater_configuration_update_payload));
+    packet->write_index<k_network_maximum_machines_per_session>("client_peer_index", update->client_peer_index);
+    packet->write_index<k_network_maximum_machines_per_session>("voice_repeater_peer_index_to_use", update->host_outputs.voice_repeater_peer_index_to_use);
+    packet->write_integer("voice_repeater_streams_to_send", update->host_outputs.voice_repeater_streams_to_send, k_voice_repeater_streams_to_send_bits);
+}
+
+bool voice_repeater_decode_update_function(
+    c_bitstream * packet,
+    void * payload,
+    long payload_bytes)
+{
+    bool success = true;
+    s_voice_repeater_configuration_update_payload * update = static_cast<s_voice_repeater_configuration_update_payload *>(payload);
+
+    assert_tag_debug_untracked_jul_11_2011(153, payload_bytes==sizeof(s_voice_repeater_configuration_update_payload));
+    update->client_peer_index = packet->read_index<k_network_maximum_machines_per_session>("client_peer_index");
+    update->host_outputs.voice_repeater_peer_index_to_use = packet->read_index<k_network_maximum_machines_per_session>("voice_repeater_peer_index_to_use");
+    update->host_outputs.voice_repeater_streams_to_send = packet->read_integer("voice_repeater_streams_to_send", k_voice_repeater_streams_to_send_bits);
+    success = success && !packet->error_occurred();
+
+    return success;
+}
+
+void voice_repeater_encode_change_request_function(
+    c_bitstream * packet,
+    void const * payload,
+    long payload_bytes)
+{
+    s_voice_repeater_configuration_change_request_payload const * request = static_cast<s_voice_repeater_configuration_change_request_payload const *>(payload);
+
+    assert_tag_debug_untracked_jul_11_2011(201, payload_bytes==sizeof(s_voice_repeater_configuration_change_request_payload));
+    packet->write_index<k_network_maximum_machines_per_session>("peer_index", request->peer_index);
+    write_pinned_stream_count(packet, request->peer_outputs, surplus_outgoing_voice_streams, k_maximum_surplus_outgoing_voice_streams, k_surplus_outgoing_voice_streams_bits);
+    write_pinned_stream_count(packet, request->peer_outputs, deficit_in_outgoing_voice_streams, k_maximum_outgoing_voice_stream_deficit, k_outgoing_voice_stream_deficit_bits);
+    write_pinned_stream_count(packet, request->peer_outputs, outgoing_voice_streams_blocked_by_connectivity, k_maximum_outgoing_voice_stream_deficit, k_outgoing_voice_stream_deficit_bits);
+}
+
+bool voice_repeater_decode_change_request_function(
+    c_bitstream * packet,
+    void * payload,
+    long payload_bytes)
+{
+    bool success = true;
+    s_voice_repeater_configuration_change_request_payload * request = static_cast<s_voice_repeater_configuration_change_request_payload *>(payload);
+
+    assert_tag_debug_untracked_jul_11_2011(220, payload_bytes==sizeof(s_voice_repeater_configuration_change_request_payload));
+    request->peer_index = packet->read_index<k_network_maximum_machines_per_session>("peer_index");
+    request->peer_outputs.surplus_outgoing_voice_streams = packet->read_integer("surplus_outgoing_voice_streams", k_surplus_outgoing_voice_streams_bits);
+    request->peer_outputs.deficit_in_outgoing_voice_streams = packet->read_integer("deficit_in_outgoing_voice_streams", k_outgoing_voice_stream_deficit_bits);
+    request->peer_outputs.outgoing_voice_streams_blocked_by_connectivity = packet->read_integer("outgoing_voice_streams_blocked_by_connectivity", k_outgoing_voice_stream_deficit_bits);
+    success = success && !packet->error_occurred();
+
+    return success;
+}
+
+void s_voice_repeater_configuration::clear(void)
+{
+    memset(this, 0, sizeof(*this));
+    for (long peer_index = 0; peer_index < k_network_maximum_machines_per_session; peer_index++)
+    {
+        peers[peer_index].host_outputs.clear();
+    }
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_network_session_parameter_voice::get_update_payload(long peer_index, void * payload_out) const
+{
+    s_voice_repeater_configuration_update_payload * update = static_cast<s_voice_repeater_configuration_update_payload *>(payload_out);
+    update->client_peer_index = peer_index;
+    update->host_outputs = m_parameter_data.peers[peer_index].host_outputs;
+}
 
-// long volatile `public: virtual struct s_voice_repeater_configuration const * __cdecl c_generic_network_session_parameter<struct s_voice_repeater_configuration>::get(void) const'::`8'::x_event_category_index; // "?x_event_category_index@?7??get@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UBAPBUs_voice_repeater_configuration@@XZ@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_voice_repeater_configuration>::set(struct s_voice_repeater_configuration const *)'::`30'::x_event_category_index; // "?x_event_category_index@?BO@??set@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UAA_NPBUs_voice_repeater_configuration@@@Z@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_voice_repeater_configuration>::set(struct s_voice_repeater_configuration const *)'::`15'::x_event_category_index; // "?x_event_category_index@?P@??set@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UAA_NPBUs_voice_repeater_configuration@@@Z@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_voice_repeater_configuration>::request_change(struct s_voice_repeater_configuration const *)'::`34'::x_event_category_index; // "?x_event_category_index@?CC@??request_change@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UAA_NPBUs_voice_repeater_configuration@@@Z@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_voice_repeater_configuration>::request_change(struct s_voice_repeater_configuration const *)'::`15'::x_event_category_index; // "?x_event_category_index@?P@??request_change@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UAA_NPBUs_voice_repeater_configuration@@@Z@4JC"
+long c_network_session_parameter_voice::get_update_payload_size(void) const
+{
+    return sizeof(s_voice_repeater_configuration_update_payload);
+}
 
-// public: c_network_session_parameter_voice::c_network_session_parameter_voice(void);
-// public: c_generic_network_session_parameter<struct s_voice_repeater_configuration>::c_generic_network_session_parameter<struct s_voice_repeater_configuration>(void);
-// public: virtual void c_network_session_parameter_voice::notify_clear(void);
-// private: virtual void c_network_session_parameter_voice::get_update_payload(long, void *) const;
-// private: virtual long c_network_session_parameter_voice::get_update_payload_size(void) const;
-// private: virtual bool c_network_session_parameter_voice::handle_update_payload(void const *);
-// private: virtual void c_network_session_parameter_voice::get_change_request_payload(long, long, void *) const;
-// private: virtual long c_network_session_parameter_voice::get_change_request_payload_size(void) const;
-// private: virtual bool c_network_session_parameter_voice::handle_change_request_payload(void const *);
-// private: virtual void c_network_session_parameter_voice::validate_buffer(long, void const *, void *, void *);
-// private: void c_network_session_parameter_voice::clear_internal(void);
-// void voice_repeater_encode_update_function(class c_bitstream *, void const *, long);
-// bool voice_repeater_decode_update_function(class c_bitstream *, void *, long);
-// void voice_repeater_encode_change_request_function(class c_bitstream *, void const *, long);
-// bool voice_repeater_decode_change_request_function(class c_bitstream *, void *, long);
-// public: void s_voice_repeater_configuration::clear(void);
-// public: c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>(void);
-// protected: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::notify_reset_peer_state(long);
-// protected: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::notify_clear(void);
-// protected: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::notify_transition_state_to_become_host(void);
-// private: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_update_payload(long, void *) const;
-// private: virtual long c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_update_payload_size(void) const;
-// private: virtual bool c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::handle_update_payload(void const *);
-// private: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_change_request_payload(long, long, void *) const;
-// private: virtual long c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_change_request_payload_size(void) const;
-// private: virtual bool c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::handle_change_request_payload(void const *);
-// public: virtual struct s_voice_repeater_configuration const * c_generic_network_session_parameter<struct s_voice_repeater_configuration>::get(void) const;
-// public: virtual struct s_voice_repeater_configuration const * c_generic_network_session_parameter<struct s_voice_repeater_configuration>::get_request(void) const;
-// public: virtual bool c_generic_network_session_parameter<struct s_voice_repeater_configuration>::set(struct s_voice_repeater_configuration const *);
-// public: virtual bool c_generic_network_session_parameter<struct s_voice_repeater_configuration>::request_change(struct s_voice_repeater_configuration const *);
-// public: struct s_peer_voice_repeater_configuration const & s_static_array<struct s_peer_voice_repeater_configuration, 16>::operator[]<long>(long) const;
-// public: struct s_peer_voice_repeater_configuration & s_static_array<struct s_peer_voice_repeater_configuration, 16>::operator[]<long>(long);
-// protected: void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::validate(void);
-// protected: void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::validate_request(void);
-// private: void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::clear_internal(void);
-// public: static bool s_static_array<struct s_peer_voice_repeater_configuration, 16>::valid<long>(long);
+bool c_network_session_parameter_voice::handle_update_payload(void const * payload)
+{
+    s_voice_repeater_configuration_update_payload const * update = static_cast<s_voice_repeater_configuration_update_payload const *>(payload);
+    m_parameter_data.peers[update->client_peer_index].host_outputs = update->host_outputs;
+    return true;
+}
 
-//public: c_network_session_parameter_voice::c_network_session_parameter_voice(void)
-//{
-//    mangled_ppc("??0c_network_session_parameter_voice@@QAA@XZ");
-//};
+void c_network_session_parameter_voice::get_change_request_payload(long peer_index, long payload_size, void * payload_out) const
+{
+    s_voice_repeater_configuration_change_request_payload * request = static_cast<s_voice_repeater_configuration_change_request_payload *>(payload_out);
+    request->peer_index = peer_index;
+    request->peer_outputs = m_request_data.peers[peer_index].peer_outputs;
+}
 
-//public: c_generic_network_session_parameter<struct s_voice_repeater_configuration>::c_generic_network_session_parameter<struct s_voice_repeater_configuration>(void)
-//{
-//    mangled_ppc("??0?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@QAA@XZ");
-//};
+long c_network_session_parameter_voice::get_change_request_payload_size(void) const
+{
+    return sizeof(s_voice_repeater_configuration_change_request_payload);
+}
 
-//public: virtual void c_network_session_parameter_voice::notify_clear(void)
-//{
-//    mangled_ppc("?notify_clear@c_network_session_parameter_voice@@UAAXXZ");
-//};
+bool c_network_session_parameter_voice::handle_change_request_payload(void const * payload)
+{
+    s_voice_repeater_configuration_change_request_payload const * request = static_cast<s_voice_repeater_configuration_change_request_payload const *>(payload);
+    m_parameter_data.peers[request->peer_index].peer_outputs = request->peer_outputs;
+    return true;
+}
 
-//private: virtual void c_network_session_parameter_voice::get_update_payload(long, void *) const
-//{
-//    mangled_ppc("?get_update_payload@c_network_session_parameter_voice@@EBAXJPAX@Z");
-//};
+void c_network_session_parameter_voice::validate_buffer(long size, void const * buffer, void * old_buffer, void * new_buffer)
+{
+}
 
-//private: virtual long c_network_session_parameter_voice::get_update_payload_size(void) const
-//{
-//    mangled_ppc("?get_update_payload_size@c_network_session_parameter_voice@@EBAJXZ");
-//};
-
-//private: virtual bool c_network_session_parameter_voice::handle_update_payload(void const *)
-//{
-//    mangled_ppc("?handle_update_payload@c_network_session_parameter_voice@@EAA_NPBX@Z");
-//};
-
-//private: virtual void c_network_session_parameter_voice::get_change_request_payload(long, long, void *) const
-//{
-//    mangled_ppc("?get_change_request_payload@c_network_session_parameter_voice@@EBAXJJPAX@Z");
-//};
-
-//private: virtual long c_network_session_parameter_voice::get_change_request_payload_size(void) const
-//{
-//    mangled_ppc("?get_change_request_payload_size@c_network_session_parameter_voice@@EBAJXZ");
-//};
-
-//private: virtual bool c_network_session_parameter_voice::handle_change_request_payload(void const *)
-//{
-//    mangled_ppc("?handle_change_request_payload@c_network_session_parameter_voice@@EAA_NPBX@Z");
-//};
-
-//private: virtual void c_network_session_parameter_voice::validate_buffer(long, void const *, void *, void *)
-//{
-//    mangled_ppc("?validate_buffer@c_network_session_parameter_voice@@EAAXJPBXPAX1@Z");
-//};
-
-//private: void c_network_session_parameter_voice::clear_internal(void)
-//{
-//    mangled_ppc("?clear_internal@c_network_session_parameter_voice@@AAAXXZ");
-//};
-
-//void voice_repeater_encode_update_function(class c_bitstream *, void const *, long)
-//{
-//    mangled_ppc("?voice_repeater_encode_update_function@@YAXPAVc_bitstream@@PBXJ@Z");
-//};
-
-//bool voice_repeater_decode_update_function(class c_bitstream *, void *, long)
-//{
-//    mangled_ppc("?voice_repeater_decode_update_function@@YA_NPAVc_bitstream@@PAXJ@Z");
-//};
-
-//void voice_repeater_encode_change_request_function(class c_bitstream *, void const *, long)
-//{
-//    mangled_ppc("?voice_repeater_encode_change_request_function@@YAXPAVc_bitstream@@PBXJ@Z");
-//};
-
-//bool voice_repeater_decode_change_request_function(class c_bitstream *, void *, long)
-//{
-//    mangled_ppc("?voice_repeater_decode_change_request_function@@YA_NPAVc_bitstream@@PAXJ@Z");
-//};
-
-//public: void s_voice_repeater_configuration::clear(void)
-//{
-//    mangled_ppc("?clear@s_voice_repeater_configuration@@QAAXXZ");
-//};
-
-//public: c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>(void)
-//{
-//    mangled_ppc("??0?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@QAA@XZ");
-//};
-
-//protected: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::notify_reset_peer_state(long)
-//{
-//    mangled_ppc("?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@MAAXJ@Z");
-//};
-
-//protected: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::notify_clear(void)
-//{
-//    mangled_ppc("?notify_clear@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@MAAXXZ");
-//};
-
-//protected: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::notify_transition_state_to_become_host(void)
-//{
-//    mangled_ppc("?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@MAAXXZ");
-//};
-
-//private: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_update_payload(long, void *) const
-//{
-//    mangled_ppc("?get_update_payload@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@EBAXJPAX@Z");
-//};
-
-//private: virtual long c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_update_payload_size(void) const
-//{
-//    mangled_ppc("?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@EBAJXZ");
-//};
-
-//private: virtual bool c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::handle_update_payload(void const *)
-//{
-//    mangled_ppc("?handle_update_payload@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@EAA_NPBX@Z");
-//};
-
-//private: virtual void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_change_request_payload(long, long, void *) const
-//{
-//    mangled_ppc("?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@EBAXJJPAX@Z");
-//};
-
-//private: virtual long c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::get_change_request_payload_size(void) const
-//{
-//    mangled_ppc("?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@EBAJXZ");
-//};
-
-//private: virtual bool c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::handle_change_request_payload(void const *)
-//{
-//    mangled_ppc("?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@EAA_NPBX@Z");
-//};
-
-//public: virtual struct s_voice_repeater_configuration const * c_generic_network_session_parameter<struct s_voice_repeater_configuration>::get(void) const
-//{
-//    mangled_ppc("?get@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UBAPBUs_voice_repeater_configuration@@XZ");
-//};
-
-//public: virtual struct s_voice_repeater_configuration const * c_generic_network_session_parameter<struct s_voice_repeater_configuration>::get_request(void) const
-//{
-//    mangled_ppc("?get_request@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UBAPBUs_voice_repeater_configuration@@XZ");
-//};
-
-//public: virtual bool c_generic_network_session_parameter<struct s_voice_repeater_configuration>::set(struct s_voice_repeater_configuration const *)
-//{
-//    mangled_ppc("?set@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UAA_NPBUs_voice_repeater_configuration@@@Z");
-//};
-
-//public: virtual bool c_generic_network_session_parameter<struct s_voice_repeater_configuration>::request_change(struct s_voice_repeater_configuration const *)
-//{
-//    mangled_ppc("?request_change@?$c_generic_network_session_parameter@Us_voice_repeater_configuration@@@@UAA_NPBUs_voice_repeater_configuration@@@Z");
-//};
-
-//public: struct s_peer_voice_repeater_configuration const & s_static_array<struct s_peer_voice_repeater_configuration, 16>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_peer_voice_repeater_configuration@@$0BA@@@QBAABUs_peer_voice_repeater_configuration@@J@Z");
-//};
-
-//public: struct s_peer_voice_repeater_configuration & s_static_array<struct s_peer_voice_repeater_configuration, 16>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_peer_voice_repeater_configuration@@$0BA@@@QAAAAUs_peer_voice_repeater_configuration@@J@Z");
-//};
-
-//protected: void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::validate(void)
-//{
-//    mangled_ppc("?validate@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@IAAXXZ");
-//};
-
-//protected: void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::validate_request(void)
-//{
-//    mangled_ppc("?validate_request@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@IAAXXZ");
-//};
-
-//private: void c_generic_network_session_parameter_data<struct s_voice_repeater_configuration>::clear_internal(void)
-//{
-//    mangled_ppc("?clear_internal@?$c_generic_network_session_parameter_data@Us_voice_repeater_configuration@@@@AAAXXZ");
-//};
-
-//public: static bool s_static_array<struct s_peer_voice_repeater_configuration, 16>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_peer_voice_repeater_configuration@@$0BA@@@SA_NJ@Z");
-//};
-
+void c_network_session_parameter_voice::clear_internal(void)
+{
+    m_parameter_data.clear();
+    m_request_data.clear();
+}

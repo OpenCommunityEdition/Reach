@@ -33,7 +33,9 @@ struct s_scenario_objective_datum
 
 struct scenario
 {
-    unsigned char pad_000[0x28];
+    unsigned char pad_000[0x10];
+    long map_name;
+    unsigned char pad_014[0x28 - 0x14];
     vector3d world_offset;
     unsigned char pad_034[0x4C - 0x34];
     s_tag_block structure_bsp_references;

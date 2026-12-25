@@ -90,6 +90,13 @@ public:
         return *this;
     }
 
+    c_enum_no_init operator++(int)
+    {
+        c_enum_no_init previous_value = *this;
+        m_value++;
+        return previous_value;
+    }
+
 #ifdef __STATIC_STRING_H__
     c_static_string<64> to_string(void) const
     {

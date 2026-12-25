@@ -39,7 +39,8 @@ enum e_machine_data_update_bit
 
 enum e_game_results_statistic
 {
-    _game_results_statistic_games_played = 0
+    _game_results_statistic_games_played = 0,
+    _game_results_statistic_deaths = 10
 };
 
 /* ---------- definitions */
@@ -172,6 +173,7 @@ extern void game_results_cookies_add(long player_absolute_index, long cookie_cou
 extern void game_results_local_cookies_add(e_controller_index controller_index, long cookie_count, e_cookie_award_client_authoritative_type cookie_award_type);
 extern void game_results_commendation_increment(long player_absolute_index, long commendation_index);
 extern void game_results_local_commendation_increment(e_controller_index controller_index, long commendation_index);
+extern long game_results_statistic_get_current(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic);
 
 /* ---------- globals */
 

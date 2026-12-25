@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern short survival_mode_get_set_index(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

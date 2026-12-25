@@ -14,6 +14,7 @@
 
 extern bool player_rewards_reward_state_is_online(e_controller_index controller_index);
 extern void player_rewards_notify_network_configuration_changed(void);
+extern bool player_rewards_reward_state_is_online(e_controller_index controller_index);
 
 /* ---------- globals */
 

@@ -10,7 +10,9 @@
 
 struct s_network_globals
 {
-    unsigned char m_pad_00[62];
+    unsigned char m_pad_00[58];
+    bool m_matchmaking_force_no_joining; // 0x3A
+    unsigned char m_pad_3B[62 - 59];
     bool m_matchmaking_allow_early_start; // 0x3E
     bool m_matchmaking_force_disband; // 0x3F
     unsigned char m_pad_40[76 - 64];

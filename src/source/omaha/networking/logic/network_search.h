@@ -29,8 +29,7 @@ struct s_available_session
     bool connect_established;                   // 0x0008
     bool qos_successful;                        // 0x0009
     long qos_target_status;                     // 0x000C
-    s_transport_qos_result qos_result;          // 0x0010 (size 0x14)
-    unsigned char m_unknown_24[0x0C];           // 0x0024
+    s_transport_qos_result qos_result;          // 0x0010 (size 0x20)
     bool status_data_valid;                     // 0x0030
     unsigned char m_unknown_31[0x07];           // 0x0031
     s_network_session_status_data status_data;  // 0x0038 (size 0x1270)

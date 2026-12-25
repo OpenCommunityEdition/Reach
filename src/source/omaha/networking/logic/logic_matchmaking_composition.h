@@ -132,8 +132,6 @@ extern e_network_session_matchmaking_composition_build_result network_session_bu
     e_life_cycle_session_type session_type,
     s_network_session_matchmaking_composition * composition);
 
-extern t_network_session_matchmaking_composition_build_flags network_life_cycle_get_matchmaking_composition_build_flags(void);
-
 /* ---------- globals */
 
 /* ---------- public code */

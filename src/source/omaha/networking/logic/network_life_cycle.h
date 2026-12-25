@@ -7,6 +7,8 @@
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\interface\user_interface_matchmaking.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\networking\logic\logic_matchmaking_composition.h"
+#include "omaha\networking\logic\logic_matchmaking_desirability.h"
 
 /* ---------- constants */
 
@@ -95,10 +97,15 @@ class c_network_session;
 class c_network_channel_manager;
 struct s_matchmaking_gather_party_properties;
 
+struct s_matchmaking_search_party_properties;
+
 struct s_network_session_status_data
 {
     s_network_session_status_data(void);
-    unsigned char m_data[4720];
+    unsigned char m_data[4240];
+    s_matchmaking_search_party_preferences search_party_preferences; // 0x1090
+    s_matchmaking_session_properties session_properties; // 0x1098
+    unsigned char m_pad_126C[4];
 };
 
 struct s_replicated_life_cycle_matchmaking_progress_search_criteria
@@ -254,6 +261,8 @@ extern bool network_life_cycle_in_matchmaking(void);
 extern bool network_session_interface_get_squad_session(c_network_session ** out_session);
 extern bool network_life_cycle_get_channel_manager(c_network_channel_manager ** out_channel_manager);
 extern e_life_cycle_state network_life_cycle_get_state(void);
+extern t_network_session_matchmaking_composition_build_flags network_life_cycle_get_matchmaking_composition_build_flags(void);
+extern bool network_life_cycle_get_matchmaking_search_party_properties(s_matchmaking_search_party_properties * search_party_properties_out);
 extern e_life_cycle_session_type network_life_cycle_get_session_type(c_network_session const * session);
 extern bool network_life_cycle_session_issues_security_challenges(c_network_session const * session);
 extern bool network_life_cycle_in_system_link_advertisable_session(c_network_session ** out_session);

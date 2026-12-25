@@ -395,7 +395,7 @@ void c_life_cycle_state_handler_matchmaking_assemble_team::update_searching(void
     c_life_cycle_state_manager * manager = get_manager();
     c_network_session * group_session = manager->get_group_session();
 
-    update_flags.set(_life_cycle_component_search_update_gathering_bit, m_gather.gathering());
+    update_flags.set(_life_cycle_component_search_update_expect_local_machine_in_search_results_bit, m_gather.gathering());
     m_search.update(update_flags, group_session, _life_cycle_session_type_group);
 }
 

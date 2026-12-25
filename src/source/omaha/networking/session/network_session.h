@@ -99,8 +99,13 @@ enum e_network_session_boot_reason
 
 struct s_matchmaking_search_party_properties
 {
-    unsigned char m_data[488];
+    unsigned char m_data[484];
 };
+
+struct s_group_session_join_request_payload
+{
+    s_matchmaking_search_party_properties search_party_properties; // 0x0
+}; // 0x1E4
 
 struct s_network_session_join_request_peer
 {

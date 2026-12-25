@@ -413,7 +413,7 @@ void c_life_cycle_state_handler_matchmaking_find_and_assemble_team::update_searc
     c_network_session * group_session = manager->get_group_session();
     c_flags<e_life_cycle_component_search_update_flags, unsigned char, k_life_cycle_component_search_update_flags_count> update_flags;
 
-    update_flags.set(_life_cycle_component_search_update_gathering_bit, m_component_gather.gathering());
+    update_flags.set(_life_cycle_component_search_update_expect_local_machine_in_search_results_bit, m_component_gather.gathering());
     m_component_search.update(update_flags, group_session, _life_cycle_session_type_group);
 }
 

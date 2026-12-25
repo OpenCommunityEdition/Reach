@@ -2781,5 +2781,62 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu10-swarm-batch-02",
+    "timestamp_utc": "2026-12-25T05:03:03.861573+00:00",
+    "worker": "agy",
+    "cluster": "swarm_batch_01",
+    "clusters": [
+      "render_debug_commands",
+      "uncompressed_animated_data_codec",
+      "edit_text",
+      "network_time",
+      "game_powerups",
+      "profiler_tracedump",
+      "collision_constants",
+      "reference_lists"
+    ],
+    "allowed_files": [
+      "src/source/omaha/render/render_debug_commands.cpp",
+      "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp",
+      "src/source/omaha/dialogs/edit_text.cpp",
+      "src/source/omaha/networking/network_time.cpp",
+      "src/source/omaha/game/game_powerups.cpp",
+      "src/source/omaha/profiler/profiler_tracedump.cpp",
+      "src/source/omaha/physics/collision_constants.cpp",
+      "src/source/omaha/objects/reference_lists.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Compile failure: src/source/omaha/tag_files/tag_resource_cache_address_cache.cpp: tag_resource_cache_address_cache.cpp\nsrc\\source\\foundation\\baselib\\datatypes\\static_string.h(85) : error C2953: 's_static_string' : class template has already been defined\n        src\\source\\omaha\\cseries\\cseries_strings.h(17) : see declaration of 's_static_string'\nsrc\\source\\foundation\\baselib\\data",
+    "touched_files": [
+      "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp",
+      "src/source/omaha/dialogs/edit_text.cpp",
+      "src/source/omaha/game/game_powerups.cpp",
+      "src/source/omaha/networking/network_time.cpp",
+      "src/source/omaha/objects/reference_lists.cpp",
+      "src/source/omaha/physics/collision_constants.cpp",
+      "src/source/omaha/profiler/profiler_tracedump.cpp",
+      "src/source/omaha/render/render_debug_commands.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 97959,
+    "usage": {
+      "input_tokens": 73101,
+      "output_tokens": 16079,
+      "thinking_tokens": 1327,
+      "cache_read_tokens": 101900,
+      "total_tokens": 89180
+    },
+    "conversation_id": "a5adb0bd-a80e-4995-ae61-17402d880b84",
+    "baseline_verified_text_bytes": 1220060,
+    "after_verified_text_bytes": 1220060,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

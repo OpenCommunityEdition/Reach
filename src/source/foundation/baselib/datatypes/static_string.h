@@ -23,6 +23,8 @@ extern long pointer_distance32(void const * p0, void const * p1);
 template<typename t_type>
 t_type int_min(t_type const & a, t_type const & b);
 
+#ifndef __CSERIES_STRINGS_H__
+
 template<long k_maximum_count>
 class s_static_string
 {
@@ -170,6 +172,8 @@ public:
     c_string_builder(char const * format, ...);
     ~c_string_builder(void);
 };
+
+#endif // __CSERIES_STRINGS_H__
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

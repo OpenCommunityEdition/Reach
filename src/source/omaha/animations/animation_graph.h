@@ -11,6 +11,8 @@
 /* ---------- definitions */
 
 class c_animation_data;
+class c_animation_graph_search_cache;
+class c_animation_set;
 class c_model_animation;
 struct s_animation_graph_node;
 
@@ -22,6 +24,24 @@ struct s_additional_node_data
     real_point3d maximum_bounds;
 };
 
+class c_weapon_type
+{
+public:
+    c_animation_set const * find_set(long set_name) const;
+};
+
+class c_weapon_class
+{
+public:
+    c_weapon_type const * find_type(long type_name) const;
+};
+
+class c_animation_mode
+{
+public:
+    c_weapon_class const * find_class(long class_name) const;
+};
+
 class c_model_animation_graph
 {
 public:
@@ -31,6 +51,7 @@ public:
     s_animation_graph_node * get_node(long node_index) const;
     s_additional_node_data const * get_additional_node_data(long node_index) const;
     bool get_local_animation_data(c_model_animation const * animation, c_animation_data * animation_data) const;
+    c_animation_mode const * find_mode(long mode_name, c_animation_graph_search_cache * search_cache) const;
 };
 
 /* ---------- prototypes */

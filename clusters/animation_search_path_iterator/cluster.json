@@ -1,0 +1,89 @@
+{
+  "cluster": "animation_search_path_iterator",
+  "description": "Animation graph search path iterators (11 functions, 3696B .text)",
+  "tus": [
+    "src/source/omaha/animations/animation_search_path_iterator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_search_path_iterator.h"
+  ],
+  "functions": [
+    {
+      "name": "c_animation_search_path_iterator_ctor",
+      "symbol": "??0c_animation_search_path_iterator@@QAA@PBVc_model_animation_graph@@PAVc_animation_graph_search_cache@@JJJJ@Z",
+      "rva": "0x832b8f98",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "get_next_weapon_class@c_animation_search_path_iterator",
+      "symbol": "?get_next_weapon_class@c_animation_search_path_iterator@@QAAPBVc_weapon_class@@PAJ0@Z",
+      "rva": "0x832b90a8",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "get_next_animation_set@c_animation_search_path_iterator",
+      "symbol": "?get_next_animation_set@c_animation_search_path_iterator@@QAAPBVc_animation_set@@PAJ000@Z",
+      "rva": "0x832b9378",
+      "size_bytes": 1180,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "initialize@c_animation_graph_universal_path_iterator",
+      "symbol": "?initialize@c_animation_graph_universal_path_iterator@@QAAXJ@Z",
+      "rva": "0x832b9818",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "initialize@c_animation_graph_universal_path_iterator",
+      "symbol": "?initialize@c_animation_graph_universal_path_iterator@@QAAXJJJJ@Z",
+      "rva": "0x832b98f0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "c_animation_graph_universal_path_iterator_ctor",
+      "symbol": "??0c_animation_graph_universal_path_iterator@@QAA@XZ",
+      "rva": "0x832b9978",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "c_animation_graph_universal_path_iterator_ctor",
+      "symbol": "??0c_animation_graph_universal_path_iterator@@QAA@JJJJ@Z",
+      "rva": "0x832b99b8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "c_animation_graph_universal_path_iterator_ctor",
+      "symbol": "??0c_animation_graph_universal_path_iterator@@QAA@J@Z",
+      "rva": "0x832b9a08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "reset@c_animation_graph_universal_path_iterator",
+      "symbol": "?reset@c_animation_graph_universal_path_iterator@@QAAXXZ",
+      "rva": "0x832b9a40",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "advance@c_animation_graph_universal_path_iterator",
+      "symbol": "?advance@c_animation_graph_universal_path_iterator@@AAAX_N00@Z",
+      "rva": "0x832b9a88",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    },
+    {
+      "name": "next@c_animation_graph_universal_path_iterator",
+      "symbol": "?next@c_animation_graph_universal_path_iterator@@QAA_NPAJ000J@Z",
+      "rva": "0x832b9b20",
+      "size_bytes": 776,
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp"
+    }
+  ]
+}

@@ -4,11 +4,22 @@
 
 /* ---------- definitions */
 
+struct s_animation_state_change_settings
+{
+    s_animation_state_change_settings(void);
+    ~s_animation_state_change_settings(void);
+
+    long mode;
+    long weapon_class;
+    unsigned char m_unknown_08[0xB4];
+};
+
 class c_animation_manager
 {
 public:
     void clear_search_cache_function(void);
     long get_mixing_board_address(void) const;
+    void get_current_settings(s_animation_state_change_settings * settings) const;
 
 private:
     unsigned char m_data[548];

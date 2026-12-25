@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_self_log
+{
+public:
+    bool build_entry(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -15,4 +21,3 @@
 /* ---------- public code */
 
 #endif // __FILE_SELF_TRACK_H__
-

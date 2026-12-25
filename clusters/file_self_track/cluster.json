@@ -1,0 +1,26 @@
+{
+  "cluster": "file_self_track",
+  "description": "Tag struct vtable shim initializer and c_self_log::build_entry stub (2 functions, 68B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/self_tracking/file_self_track.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/self_tracking/file_self_track.h"
+  ],
+  "functions": [
+    {
+      "name": "build_entry@c_self_log",
+      "symbol": "?build_entry@c_self_log@@QAA_NXZ",
+      "rva": "0x834544f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/self_tracking/file_self_track.cpp"
+    },
+    {
+      "name": "__Eglobal_self_track_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_self_track_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3648",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/self_tracking/file_self_track.cpp"
+    }
+  ]
+}

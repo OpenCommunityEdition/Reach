@@ -15,6 +15,8 @@ enum e_basic_loading_phase
 
 /* ---------- prototypes */
 
+extern void main_tag_sync_begin(void);
+extern void main_tag_sync_end(void);
 extern void loading_basic_progress_phase_begin(enum e_basic_loading_phase phase, unsigned long total_size);
 extern void loading_basic_progress_phase_end(void);
 extern bool main_blocking_load_in_progress(float * out_progress);

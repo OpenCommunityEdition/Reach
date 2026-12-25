@@ -10,6 +10,7 @@
 
 /* ---------- prototypes */
 
+extern void progress_disable_callbacks(bool disable);
 extern void progress_new(char const * description);
 extern long progress_update(long numerator, long denominator);
 extern void progress_done(void);

@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool scenario_content_status_needs_reload(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

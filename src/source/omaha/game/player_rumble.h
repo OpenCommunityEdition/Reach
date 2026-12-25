@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void rumble_clear_all_now(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

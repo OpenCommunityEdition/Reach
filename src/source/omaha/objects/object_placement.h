@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern void object_placement_restore(long game_state_proc_flags);
+extern void object_placement_handle_tag_changes(void);
 
 /* ---------- globals */
 

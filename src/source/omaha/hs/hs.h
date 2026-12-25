@@ -101,7 +101,7 @@ extern void hs_set_executing_determinized_script(bool);
 // bool hs_get_executing_determinized_script(void);
 extern bool hs_compile_and_evaluate_result(enum e_event_level event_level, char const * source, char const * expression, bool interactive, bool deterministic, long * out_result, enum e_hs_type * out_result_type);
 extern void hs_result_coerce_to_native(long * result, enum e_hs_type * result_type);
-// void hs_rebuild_and_compile(char *, long, bool);
+extern void hs_rebuild_and_compile(char *, long, bool);
 // void resize_scenario_syntax_data(long);
 // public: c_wrapped_array<char>::ctor<4096>(char (&)[4096]);
 

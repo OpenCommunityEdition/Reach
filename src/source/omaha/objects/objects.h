@@ -208,6 +208,7 @@ extern __declspec(thread) s_data_array * object_header_data;
 
 /* ---------- prototypes */
 
+extern void objects_handle_tag_changes(void);
 extern void * object_header_block_get(long object_index, object_header_block_reference const * reference);
 extern void * object_header_block_get_with_count(long object_index, object_header_block_reference const * reference, unsigned int element_size, long * out_count);
 extern void object_get_region_information(long object_index, long * out_count, char ** out_permutations, object_region_information ** out_information);

@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void scripted_camera_handle_tag_reload(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

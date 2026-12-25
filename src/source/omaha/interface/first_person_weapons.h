@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void first_person_weapons_reset_animations(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

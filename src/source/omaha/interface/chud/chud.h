@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern void chud_initialize_for_saved_game(long game_state_proc_flags);
+extern void chud_handle_tag_changes(void);
 
 /* ---------- globals */
 

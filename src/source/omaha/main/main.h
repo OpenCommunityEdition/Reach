@@ -13,8 +13,22 @@ enum e_single_threaded_request_flags
 
 /* ---------- definitions */
 
+class c_wait_for_render_thread
+{
+public:
+    c_wait_for_render_thread(char const * file, long line);
+    ~c_wait_for_render_thread(void);
+
+private:
+    long m_token;
+};
+
 /* ---------- prototypes */
 
+extern bool render_thread_is_halted_waiting_for_lock(void);
+extern void main_lights_reset(void);
+extern void main_reload_active_zone_set(void);
+extern void main_status(char const * status_name, char const * format, ...);
 extern void main_reset_map(void);
 extern void main_revert_map_user(void);
 extern void main_set_single_thread_request_flag(e_single_threaded_request_flags flag, bool enable);

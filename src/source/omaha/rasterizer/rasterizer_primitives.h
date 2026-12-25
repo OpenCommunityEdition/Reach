@@ -66,6 +66,7 @@ public:
         k_number_of_presentation_intervals,
     };
 
+    static void prepare_for_tag_reload(void);
     static D3DDevice * get_device(void);
     static void block_on_last_fence(void);
     static unsigned long get_managed_pool_type(void);

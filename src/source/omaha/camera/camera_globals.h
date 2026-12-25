@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void camera_globals_initialize_from_tags(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

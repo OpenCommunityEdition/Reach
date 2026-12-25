@@ -27,6 +27,7 @@ class c_network_session_parameters;
 
 /* ---------- prototypes */
 
+extern void main_game_reload_map(char const * zone_set_name);
 extern bool main_game_change_in_progress(void);
 extern bool main_game_reset_in_progress(void);
 extern void main_game_change(s_game_options const * options);

@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void game_engine_prepare_for_tag_reload(void);
+extern void game_engine_handle_tag_changes(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

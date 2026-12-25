@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void game_sound_player_effects_handle_tag_reload(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

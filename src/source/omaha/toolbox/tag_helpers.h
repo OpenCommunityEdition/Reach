@@ -25,6 +25,8 @@ private:
 
 /* ---------- prototypes */
 
+extern bool path_to_tag_name_and_group(char const * path, unsigned long * out_group_tag, c_wrapped_array<char> out_tag_name);
+
 /* ---------- globals */
 
 /* ---------- public code */

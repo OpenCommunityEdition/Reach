@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void random_seed_allow_use(void);
+extern void random_seed_disallow_use(void);
 extern unsigned long * get_local_random_seed_address(void);
 extern unsigned long * get_random_seed_address(void);
 extern unsigned long generate_random_seed(void);

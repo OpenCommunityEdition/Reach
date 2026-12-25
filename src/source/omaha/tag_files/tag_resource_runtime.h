@@ -169,6 +169,8 @@ extern bool tag_resource_untracked_available(s_tag_resource const * resource);
 extern void * tag_resource_get_untracked_data(s_tag_resource const * resource);
 extern bool tag_resource_allocate_uninitialized(s_tag_resource * resource);
 extern void tag_resource_destroy(s_tag_resource * resource);
+extern void tag_resources_try_to_buyback_memory(unsigned long size);
+extern void tag_resources_prepare_for_tag_reload(void);
 
 /* ---------- globals */
 

@@ -664,6 +664,12 @@ extern bool wrapped_arrays_match(c_wrapped_array_no_init<t_left> const & left, c
 
 /* ---------- public code */
 
+template<typename t_element, long k_count>
+c_wrapped_array<t_element> make_wrapped_array(t_element (&elements)[k_count])
+{
+	return c_wrapped_array<t_element>(elements);
+}
+
 template<typename t_element>
 c_wrapped_array<t_element> make_wrapped_array(t_element * elements, long element_count)
 {

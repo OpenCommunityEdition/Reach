@@ -50,6 +50,7 @@ struct s_game_sound_impulse_datum
 extern void game_sound_clear(long game_state_proc_flags);
 extern void game_sound_cleanup(long game_state_proc_flags);
 extern void game_sound_restore(long game_state_proc_flags);
+extern void game_sound_handle_tag_reloads(void);
 
 /* ---------- globals */
 

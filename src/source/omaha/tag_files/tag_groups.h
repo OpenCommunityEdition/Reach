@@ -38,8 +38,24 @@ struct s_tag_reference
     long index;
 };
 
+struct tag_iterator
+{
+    void * datum;
+    struct s_data_array const * data;
+    long index;
+    long absolute_index;
+    unsigned long signature;
+    unsigned long key_group_tag;
+};
+
 /* ---------- prototypes */
 
+extern s_tag_group const * tag_get_group(long tag_index);
+extern long tag_loaded_even_if_missing(unsigned long group_tag, char const * name);
+extern bool tag_needs_reloading(long tag_index);
+extern void tag_iterator_new(tag_iterator * iterator, unsigned long key_group_tag);
+extern long tag_iterator_next(tag_iterator * iterator);
+extern void tag_groups_clear_changes(enum e_tag_reload_stage reload_stage);
 extern void * tag_get(unsigned long group_tag, long tag_index);
 extern unsigned long tag_get_group_tag(long tag_index);
 extern void tag_block_initialize(s_tag_block * block, s_tag_block_definition const * definition);

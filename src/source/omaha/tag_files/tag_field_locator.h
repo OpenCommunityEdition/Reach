@@ -44,7 +44,7 @@ class c_tag_group_vtable_interface;
 struct s_tag_group
 {
 	char const *name;
-	unsigned long unknown04;
+	unsigned long flags;
 	unsigned long group_tag;
 	unsigned char pad[8];
 	c_tag_group_vtable_interface const *vtable;

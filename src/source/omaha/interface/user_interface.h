@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern void user_interface_main_menu_music_initialize_for_saved_game(long game_state_proc_flags);
+extern void user_interface_prepare_for_tag_reload(void);
 
 /* ---------- globals */
 

@@ -35,6 +35,8 @@ struct s_sound_source
 
 /* ---------- prototypes */
 
+extern void sound_manager_prepare_for_tag_reload(void);
+extern void sound_manager_handle_tag_reload(void);
 extern bool sound_is_active(void);
 extern unsigned char sound_manager_get_flip_flop(void);
 extern float calculate_doppler_shift_cents(e_output_user_index closest_listener_index, s_sound_location const * location);

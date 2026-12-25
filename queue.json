@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T21:12:43Z",
+  "updated_at": "2026-12-25T21:15:33Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1294,6 +1294,11 @@
       "tu_file": "src/source/omaha/networking/transport/transport_security.cpp",
       "category": "oracle_function_pointer",
       "reason": "59/60 (11,244B). transport_security_initialize @ 0x8287fd10 passes the address of transport_secure_address_reset_for_new_networking_mode (0x82880318), defined in the same TU; the frozen oracle rejects any non-ADDR32 relocation in the referenced body, though no instruction differs. The same function also needs an unused XNADDR local. Source on local branch claude/q04 @ a4cc9ad3"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/network_utilities.cpp",
+      "category": "oracle_local_text_reloc",
+      "reason": "81/82 (13,804 of 13,864B) with a header split (branch claude/u09 plus scratch patch): 4 functions (0x827a4558, 0x827a46e8, 0x827a4878, 0x827a4ea0) need s_game_globals moved out of game_engine_traits.h. The last, s_static_array<c_network_time_statistics,87>'s constructor at 0x827a6c90, takes the address of a constructor in the same TU whose body has REFHI/REFLO relocations, which ppc_coff_oracle.py rejects (reloc type 0x10 at +0x20); no instruction differs."
     }
   ],
   "sprint_clusters": [
@@ -4943,6 +4948,15 @@
       "text_bytes": 16064,
       "commit": "30d6d1eb",
       "batch": "claude-batch-15"
+    },
+    {
+      "cluster": "network_web_events",
+      "tu_file": "src/source/omaha/networking/tools/network_web_events.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 1632,
+      "commit": "8520c9c8",
+      "batch": "claude-batch-16"
     }
   ],
   "purviews": {

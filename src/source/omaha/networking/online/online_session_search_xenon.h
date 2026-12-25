@@ -28,6 +28,9 @@ struct s_online_session_search_parameters
 
 /* ---------- prototypes */
 
+extern void online_session_search_initialize(void);
+extern void online_session_search_dispose(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

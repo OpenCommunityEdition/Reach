@@ -10,7 +10,9 @@
 
 struct s_network_globals
 {
-    unsigned char m_pad_00[92];
+    unsigned char m_pad_00[76];
+    long m_online_nat_type_override; // 0x4C
+    unsigned char m_pad_50[92 - 80];
     long m_matchmaking_hopper_id_adjustment; // 0x5C
     bool m_security_challenges_never_timeout;
     unsigned char m_pad_61[366 - 97];

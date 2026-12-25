@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void online_avatar_initialize(void);
+extern void online_avatar_dispose(void);
+extern void online_avatar_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

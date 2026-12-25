@@ -66,6 +66,8 @@ struct s_online_stat_query
 extern bool online_stats_query_initiate(e_controller_index controller_index, long xuid_count, unsigned __int64 const * xuids, long query_count, s_online_stat_query const * queries);
 extern e_online_stats_query_status online_stats_query_get_status(e_controller_index controller_index);
 extern bool online_stats_query_get_results(e_controller_index controller_index, s_online_stat_query_result * result);
+extern void online_statistics_initialize(void);
+extern void online_statistics_dispose(void);
 
 /* ---------- globals */
 

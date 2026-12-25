@@ -73,6 +73,7 @@ private:
 /* ---------- prototypes */
 
 extern bool online_friend_is_actual_friend(s_online_friend const * your_friend);
+extern void online_friend_update(void);
 
 /* ---------- globals */
 

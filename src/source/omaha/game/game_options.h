@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\cseries\language.h"
 #include "omaha\game\game_engine_variant.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\game\players.h"
@@ -47,13 +48,6 @@ enum e_gui_game_mode
     _gui_game_setup_mode_matchmaking = 2,
     _gui_game_setup_mode_mapeditor = 4,
     k_gui_game_mode_count = 7
-};
-
-enum e_language
-{
-    _language_invalid = -1,
-    _language_english = 0,
-    k_language_count = 12
 };
 
 enum e_campaign_id

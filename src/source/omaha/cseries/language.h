@@ -10,6 +10,13 @@ enum e_language;
 
 enum e_language;
 
+enum e_language
+{
+    _language_invalid = -1,
+    _language_english = 0,
+    k_language_count = 12
+};
+
 enum e_region
 {
     _region_invalid = -1,

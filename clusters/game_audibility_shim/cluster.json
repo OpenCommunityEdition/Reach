@@ -1,0 +1,208 @@
+{
+  "cluster": "game_audibility_shim",
+  "description": "Game audibility shim: room, door and cluster audibility queries (28 functions, 2604B .text)",
+  "tus": [
+    "src/source/omaha/sound/game_audibility_shim.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/game_audibility_shim.h"
+  ],
+  "functions": [
+    {
+      "name": "c_game_audibility_ctor",
+      "symbol": "??0c_game_audibility@@QAA@JJ@Z",
+      "rva": "0x83479838",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@V?$c_wrapped_array@$$CBF@@$0BA@@@QAA@XZ",
+      "rva": "0x834799b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "valid@c_game_audibility",
+      "symbol": "?valid@c_game_audibility@@QBA_NXZ",
+      "rva": "0x834799f8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_room_potential_door_set@c_game_audibility",
+      "symbol": "?get_room_potential_door_set@c_game_audibility@@QBAXUs_cluster_reference@@PAVc_wrapped_flags@@@Z",
+      "rva": "0x83479a18",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_cluster_distance@c_game_audibility",
+      "symbol": "?get_cluster_distance@c_game_audibility@@QBAMUs_cluster_reference@@0@Z",
+      "rva": "0x83479a80",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_room_distance@c_game_audibility",
+      "symbol": "?get_room_distance@c_game_audibility@@QBAMJJ@Z",
+      "rva": "0x83479b00",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_room_index@c_game_audibility",
+      "symbol": "?get_room_index@c_game_audibility@@QBAJUs_cluster_reference@@@Z",
+      "rva": "0x83479b60",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_game_portal_index@c_game_audibility",
+      "symbol": "?get_game_portal_index@c_game_audibility@@QBAXJPAJ0@Z",
+      "rva": "0x83479bd8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_occluded_door_side_of_room@c_game_audibility",
+      "symbol": "?get_occluded_door_side_of_room@c_game_audibility@@QBAJJUs_cluster_reference@@@Z",
+      "rva": "0x83479c20",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_door_room_pas@c_game_audibility",
+      "symbol": "?get_door_room_pas@c_game_audibility@@QBAXJPAVc_wrapped_flags@@0@Z",
+      "rva": "0x83479cf0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_closest_door_occluder_room_index_index@c_game_audibility",
+      "symbol": "?get_closest_door_occluder_room_index_index@c_game_audibility@@QAAJJJ@Z",
+      "rva": "0x83479d58",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_room_count@c_game_audibility",
+      "symbol": "?get_room_count@c_game_audibility@@QBAJXZ",
+      "rva": "0x83479db8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_room_ai_deafening@c_game_audibility",
+      "symbol": "?get_room_ai_deafening@c_game_audibility@@QBA_NUs_cluster_reference@@0@Z",
+      "rva": "0x83479df0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "c_wrapped_array_ctor",
+      "symbol": "??0?$c_wrapped_array@$$CBF@@QAA@XZ",
+      "rva": "0x83479e70",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "set_elements@c_wrapped_array_no_init",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@$$CBF@@QAAXPBFJ@Z",
+      "rva": "0x83479ea8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBF@@$$CBF@@QBAABFJ@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBF@@$$CBF@@QBAABFJ@Z",
+      "rva": "0x83479f38",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@$$CBF@@QBAPBFXZ",
+      "rva": "0x83479fd0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "valid_index@c_array_operator_interface",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBF@@$$CBF@@QBA_NJ@Z",
+      "rva": "0x83479fe0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@$$CBF@@@@QBAPBV?$c_wrapped_array_no_init@$$CBF@@XZ",
+      "rva": "0x8347a020",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "count@c_array_operator_interface",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBF@@$$CBF@@QBAJXZ",
+      "rva": "0x8347a030",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "count@c_wrapped_array_no_init",
+      "symbol": "?count@?$c_wrapped_array_no_init@$$CBF@@QBAJXZ",
+      "rva": "0x8347a060",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@V?$c_wrapped_array@$$CBF@@$0BA@@@QAAAAV?$c_wrapped_array@$$CBF@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_wrapped_array@$$CBF@@$0BA@@@QAAAAV?$c_wrapped_array@$$CBF@@J@Z",
+      "rva": "0x8347a070",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "??$?AD@?$s_static_array@V?$c_wrapped_array@$$CBF@@$0BA@@@QBAABV?$c_wrapped_array@$$CBF@@D@Z",
+      "symbol": "??$?AD@?$s_static_array@V?$c_wrapped_array@$$CBF@@$0BA@@@QBAABV?$c_wrapped_array@$$CBF@@D@Z",
+      "rva": "0x8347a0f8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_wrapped_array@$$CBF@@$0BA@@@SA_NJ@Z",
+      "rva": "0x8347a188",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "valid@D",
+      "symbol": "??$valid@D@?$s_static_array@V?$c_wrapped_array@$$CBF@@$0BA@@@SA_ND@Z",
+      "rva": "0x8347a1c8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fd66c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fd66f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fd6720",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp"
+    }
+  ]
+}

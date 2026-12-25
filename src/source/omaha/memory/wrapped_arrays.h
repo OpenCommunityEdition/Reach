@@ -418,6 +418,7 @@ class c_wrapped_flags :
 	public c_bit_vector_operator_interface<c_wrapped_flags>
 {
 public:
+	c_wrapped_flags(void);
 	long bit_count(void) const;
 	void set_bits(void * bits, unsigned long max_bit_count);
 	unsigned long const * get_bits_internal(void) const { return static_cast<unsigned long const *>(m_bit_storage); }

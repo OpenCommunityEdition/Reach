@@ -27,10 +27,22 @@ struct s_scenario_objective_datum
 
 struct scenario
 {
-    unsigned char pad_000[0x3AC];
+    unsigned char pad_000[0x4C];
+    s_tag_block structure_bsp_references;
+    unsigned char pad_058[0x9C - 0x58];
+    s_tag_block zone_set_audibility;
+    s_tag_block zone_sets;
+    unsigned char pad_0B4[0x3AC - 0xB4];
     s_tag_block squads;
     unsigned char pad_3B8[0x760 - 0x3B8];
     s_tag_block objectives;
+};
+
+struct s_scenario_zone_set
+{
+    unsigned char pad_000[0x12C];
+    long new_audibility_index;
+    unsigned char pad_130[0x13C - 0x130];
 };
 
 class c_section_thread_timer

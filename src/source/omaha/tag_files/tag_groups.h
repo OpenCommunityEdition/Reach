@@ -47,6 +47,7 @@ extern c_string_builder tag_dump_name(long tag_index);
 extern s_tag_block * tag_try_and_get_alternate_stream_block(long tag_index, unsigned long stream_name);
 extern void * tag_block_get_element(s_tag_block const * block, long element_index);
 extern void * tag_block_get_element_with_size(s_tag_block const * block, long element_index, long element_size);
+extern void * tag_block_get_range_with_size(s_tag_block const * block, long first_element_index, long element_count, long element_size);
 extern void tag_block_delete_element(s_tag_block * block, long element_index);
 extern bool tag_block_resize(s_tag_block * block, long new_count);
 extern long tag_block_add_element(s_tag_block * block);

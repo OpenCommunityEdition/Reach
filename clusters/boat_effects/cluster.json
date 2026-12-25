@@ -1,0 +1,215 @@
+{
+  "cluster": "boat_effects",
+  "description": "Boat hull water effects particle spawning and simulation values (29 functions, 6308B .text)",
+  "tus": [
+    "src/source/omaha/physics/boat_effects.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/boat_effects.h"
+  ],
+  "functions": [
+    {
+      "name": "reset@s_particle_spawn_data",
+      "symbol": "?reset@s_particle_spawn_data@@QAAXXZ",
+      "rva": "0x8347bf08",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "is_valid@s_particle_spawn_data",
+      "symbol": "?is_valid@s_particle_spawn_data@@QAA_NXZ",
+      "rva": "0x8347bf58",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "water_effects_get",
+      "symbol": "?water_effects_get@@YAPAUs_water_effects_state@@J@Z",
+      "rva": "0x8347bfe8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "emitter_has_boat_effects",
+      "symbol": "?emitter_has_boat_effects@@YA_NPBVc_particle_emitter_definition@@@Z",
+      "rva": "0x8347c060",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "boat_effects_particle_spawn_has_begun",
+      "symbol": "?boat_effects_particle_spawn_has_begun@@YA_NPBVc_particle_emitter_definition@@PBVc_particle_system@@@Z",
+      "rva": "0x8347c0f0",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "get@s_particle_emitter_boat_hull_shape_data",
+      "symbol": "?get@s_particle_emitter_boat_hull_shape_data@@SAPAU1@J@Z",
+      "rva": "0x8347c318",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "get_marker_group@s_particle_emitter_boat_hull_shape_data",
+      "symbol": "?get_marker_group@s_particle_emitter_boat_hull_shape_data@@QAAPAUs_marker_group@1@J@Z",
+      "rva": "0x8347c348",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "water_effects_compute_particle_location_from_path_length_fraction_vertices",
+      "symbol": "?water_effects_compute_particle_location_from_path_length_fraction_vertices@@YAXJJPAMPAPBUs_water_effects_hull_surface_state@@1@Z",
+      "rva": "0x8347c380",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "water_effects_compute_underwater_path_length_vertices",
+      "symbol": "?water_effects_compute_underwater_path_length_vertices@@YAXJJPAM0@Z",
+      "rva": "0x8347c6a0",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "water_effects_compute_particle_location_from_path_length_fraction_midpoints",
+      "symbol": "?water_effects_compute_particle_location_from_path_length_fraction_midpoints@@YAXJJPAMPAPBUs_water_effects_hull_surface_state@@1@Z",
+      "rva": "0x8347c8a0",
+      "size_bytes": 776,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "water_effects_compute_underwater_path_length_midpoints",
+      "symbol": "?water_effects_compute_underwater_path_length_midpoints@@YAXJJPAM0@Z",
+      "rva": "0x8347cba8",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "boat_effects_boat_hull_compute_particle_position_and_velocity",
+      "symbol": "?boat_effects_boat_hull_compute_particle_position_and_velocity@@YA_NJMPATreal_point3d@@PATvector3d@@@Z",
+      "rva": "0x8347cd80",
+      "size_bytes": 868,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "boat_effects_get_particle_simulation_value",
+      "symbol": "?boat_effects_get_particle_simulation_value@@YAMV?$c_enum@W4e_particle_state_channel@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8347d0e8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "boat_effects_boat_hull_compute_particle_water_flux_interpolant",
+      "symbol": "?boat_effects_boat_hull_compute_particle_water_flux_interpolant@@YAMXZ",
+      "rva": "0x8347d1a0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "boat_effects_boat_hull_compute_particle_speed",
+      "symbol": "?boat_effects_boat_hull_compute_particle_speed@@YAMXZ",
+      "rva": "0x8347d238",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "boat_effects_get_particle_simulation_values",
+      "symbol": "?boat_effects_get_particle_simulation_values@@YAXPAM@Z",
+      "rva": "0x8347d320",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Us_water_effects_hull_surface_state@@$0EA@@@QBAJXZ",
+      "rva": "0x8347d3a8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "??A?$c_static_stack@Us_water_effects_hull_surface_state@@$0EA@@@QBAABUs_water_effects_hull_surface_state@@J@Z",
+      "symbol": "??A?$c_static_stack@Us_water_effects_hull_surface_state@@$0EA@@@QBAABUs_water_effects_hull_surface_state@@J@Z",
+      "rva": "0x8347d3b8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_particle_state_channel@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_particle_state_channel@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_particle_state_channel@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_particle_state_channel@@XZ",
+      "rva": "0x8347d448",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_water_effects_hull_surface_state@@$0EA@@@QBA_NJ@Z",
+      "rva": "0x8347d458",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_water_effects_hull_surface_state@@$0EA@@@QBA_NXZ",
+      "rva": "0x8347d510",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_water_effects_state@@$0BAAE@$03@@QAAPAUs_water_effects_state@@XZ",
+      "rva": "0x8347d558",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "s_particle_spawn_data_ctor",
+      "symbol": "??0s_particle_spawn_data@@QAA@XZ",
+      "rva": "0x8347d578",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84fd68c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fd68f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fd6928",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fd6958",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84fd6ac0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    },
+    {
+      "name": "__Eg_particle_spawn_data",
+      "symbol": "??__Eg_particle_spawn_data@@YAXXZ",
+      "rva": "0x84fd6ae0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp"
+    }
+  ]
+}

@@ -506,6 +506,10 @@ extern vector3d * add_vectors3d(vector3d const * a, vector3d const * b, vector3d
 extern real_point3d * point_from_line3d(real_point3d const * point, vector3d const * vector, real scale, real_point3d * result);
 extern real normalize3d(vector3d * v);
 extern vector3d * cross_product3d(vector3d const * a, vector3d const * b, vector3d * result);
+extern float distance3d(real_point3d const * a, real_point3d const * b);
+extern real sine(real angle);
+extern vector3d * rotate_vector_about_axis(vector3d * vector, vector3d const * axis, real sin_angle, real cos_angle);
+extern void vectors_interpolate(vector3d const * a, vector3d const * b, real fraction, vector3d * result);
 extern bool point_in_pill2d(real_point2d const * point, real_point2d const * p0, vector2d const * v, real radius);
 extern bool point_in_triangle2d(real_point2d const * point, real_point2d const * p0, real_point2d const * p1, real_point2d const * p2, real * out_u, real * out_v);
 extern bool ray_intersection2d(real_point2d const * origin0, vector2d const * dir0, real_point2d const * origin1, vector2d const * dir1, real * out_t0, real * out_t1);

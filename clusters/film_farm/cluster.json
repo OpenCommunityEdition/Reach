@@ -1,0 +1,196 @@
+{
+  "cluster": "film_farm",
+  "description": "Film farm wrapper: init/dispose/update/is_enabled/is_active/fail over g_film_farm_manager plus c_typed_opaque_data<c_film_farm_manager,129240,8> template instantiations and 10 ??__E/??__F initializers (26 functions, 3576 B .text)",
+  "tus": [
+    "src/source/interfacelib/film_farm.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/film_farm.h",
+    "src/source/omaha/interface/film_farm/film_farm_manager.h",
+    "src/source/omaha/memory/wrapped_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "film_farm_initialize",
+      "symbol": "?film_farm_initialize@@YAXXZ",
+      "rva": "0x84998178",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "film_farm_dispose",
+      "symbol": "?film_farm_dispose@@YAXXZ",
+      "rva": "0x849981A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "film_farm_update",
+      "symbol": "?film_farm_update@@YAXXZ",
+      "rva": "0x849981C8",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "film_farm_is_enabled",
+      "symbol": "?film_farm_is_enabled@@YA_NXZ",
+      "rva": "0x84998240",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "film_farm_is_active",
+      "symbol": "?film_farm_is_active@@YA_NXZ",
+      "rva": "0x84998290",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "film_farm_fail",
+      "symbol": "?film_farm_fail@@YAXW4e_film_farm_failure_type@@@Z",
+      "rva": "0x849982E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "?construct@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "rva": "0x84998328",
+      "size_bytes": 220,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "?destruct@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAXXZ",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAXXZ",
+      "rva": "0x84998408",
+      "size_bytes": 164,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "?try_and_get@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "symbol": "?try_and_get@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "rva": "0x849984B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "??_Gc_film_farm_manager@@QAAPAXI@Z",
+      "symbol": "??_Gc_film_farm_manager@@QAAPAXI@Z",
+      "rva": "0x84998500",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "?get@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "rva": "0x84998548",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "?alive@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QBA_NXZ",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QBA_NXZ",
+      "rva": "0x849985D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "?get@?$c_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "symbol": "?get@?$c_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ",
+      "rva": "0x849985F8",
+      "size_bytes": 28,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "??0?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAA@XZ",
+      "symbol": "??0?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAA@XZ",
+      "rva": "0x84998618",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "??1?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAA@XZ",
+      "symbol": "??1?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAA@XZ",
+      "rva": "0x84998638",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8503E6E0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8503E780",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8503E7B0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8503E990",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8503E9A8",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8503ED28",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8503EE58",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8503EE70",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8503EEE0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Eg_film_farm_manager",
+      "symbol": "??__Eg_film_farm_manager@@YAXXZ",
+      "rva": "0x8503EFA8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    },
+    {
+      "name": "__Fg_film_farm_manager",
+      "symbol": "??__Fg_film_farm_manager@@YAXXZ",
+      "rva": "0x851815D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_farm.cpp"
+    }
+  ]
+}

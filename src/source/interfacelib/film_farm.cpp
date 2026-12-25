@@ -1,6 +1,13 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\film_farm.cpp"
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
+
 /* ---------- headers */
 
 #include "interfacelib\film_farm.h"
+
+#include "omaha\interface\film_farm\film_farm_manager.h"
+#include "omaha\memory\wrapped_arrays.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -10,109 +17,63 @@
 
 /* ---------- globals */
 
+bool g_film_farm_enabled;
+c_typed_opaque_data<c_film_farm_manager, sizeof(c_film_farm_manager), __alignof(c_film_farm_manager)> g_film_farm_manager;
+
 /* ---------- public code */
 
+void film_farm_initialize(void)
+{
+	g_film_farm_manager.construct();
+}
+
+void film_farm_dispose(void)
+{
+	g_film_farm_manager.destruct();
+}
+
+void film_farm_update(void)
+{
+	c_film_farm_manager *film_farm_manager = g_film_farm_manager.try_and_get();
+	if (film_farm_manager)
+	{
+		if (g_film_farm_enabled != film_farm_manager->is_enabled())
+		{
+			film_farm_manager->set_enabled(g_film_farm_enabled);
+		}
+		film_farm_manager->do_update();
+	}
+}
+
+bool film_farm_is_enabled(void)
+{
+	bool result = false;
+	c_film_farm_manager *film_farm_manager = g_film_farm_manager.try_and_get();
+	if (film_farm_manager)
+	{
+		result = film_farm_manager->is_enabled();
+	}
+	return result;
+}
+
+bool film_farm_is_active(void)
+{
+	bool result = false;
+	c_film_farm_manager *film_farm_manager = g_film_farm_manager.try_and_get();
+	if (film_farm_manager)
+	{
+		result = film_farm_manager->is_active();
+	}
+	return result;
+}
+
+void film_farm_fail(e_film_farm_failure_type failure_type)
+{
+	c_film_farm_manager *film_farm_manager = g_film_farm_manager.try_and_get();
+	if (film_farm_manager)
+	{
+		film_farm_manager->fail(failure_type);
+	}
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// bool g_film_farm_enabled; // "?g_film_farm_enabled@@3_NA"
-// class c_typed_opaque_data<class c_film_farm_manager, 129240, 8> g_film_farm_manager; // "?g_film_farm_manager@@3V?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@A"
-
-// void film_farm_initialize(void);
-// void film_farm_dispose(void);
-// void film_farm_update(void);
-// bool film_farm_is_enabled(void);
-// bool film_farm_is_active(void);
-// void film_farm_fail(enum e_film_farm_failure_type);
-// public: class c_film_farm_manager * c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::construct(void);
-// public: void c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::destruct(void);
-// public: class c_film_farm_manager * c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::try_and_get(void);
-// public: void * c_film_farm_manager::`scalar deleting destructor'(unsigned int);
-// public: class c_film_farm_manager * c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::get(void);
-// public: bool c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::alive(void) const;
-// public: class c_film_farm_manager * c_opaque_data<class c_film_farm_manager, 129240, 8>::get(void);
-// public: c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::c_typed_opaque_data<class c_film_farm_manager, 129240, 8>(void);
-// public: c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::~c_typed_opaque_data<class c_film_farm_manager, 129240, 8>(void);
-// void g_film_farm_manager::`dynamic atexit destructor'(void);
-
-//void film_farm_initialize(void)
-//{
-//    mangled_ppc("?film_farm_initialize@@YAXXZ");
-//};
-
-//void film_farm_dispose(void)
-//{
-//    mangled_ppc("?film_farm_dispose@@YAXXZ");
-//};
-
-//void film_farm_update(void)
-//{
-//    mangled_ppc("?film_farm_update@@YAXXZ");
-//};
-
-//bool film_farm_is_enabled(void)
-//{
-//    mangled_ppc("?film_farm_is_enabled@@YA_NXZ");
-//};
-
-//bool film_farm_is_active(void)
-//{
-//    mangled_ppc("?film_farm_is_active@@YA_NXZ");
-//};
-
-//void film_farm_fail(enum e_film_farm_failure_type)
-//{
-//    mangled_ppc("?film_farm_fail@@YAXW4e_film_farm_failure_type@@@Z");
-//};
-
-//public: class c_film_farm_manager * c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::construct(void)
-//{
-//    mangled_ppc("?construct@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAXXZ");
-//};
-
-//public: class c_film_farm_manager * c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::try_and_get(void)
-//{
-//    mangled_ppc("?try_and_get@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ");
-//};
-
-//public: void * c_film_farm_manager::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gc_film_farm_manager@@QAAPAXI@Z");
-//};
-
-//public: class c_film_farm_manager * c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ");
-//};
-
-//public: bool c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::alive(void) const
-//{
-//    mangled_ppc("?alive@?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QBA_NXZ");
-//};
-
-//public: class c_film_farm_manager * c_opaque_data<class c_film_farm_manager, 129240, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAAPAVc_film_farm_manager@@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::c_typed_opaque_data<class c_film_farm_manager, 129240, 8>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_film_farm_manager, 129240, 8>::~c_typed_opaque_data<class c_film_farm_manager, 129240, 8>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_film_farm_manager@@$0BPINI@$07@@QAA@XZ");
-//};
-
-//void g_film_farm_manager::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_film_farm_manager@@YAXXZ");
-//};
-

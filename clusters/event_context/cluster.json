@@ -1,0 +1,61 @@
+{
+  "cluster": "event_context",
+  "description": "foundation baselib event_context (7 functions, 1480B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/event_context.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/events/event_context.h"
+  ],
+  "functions": [
+    {
+      "name": "push@c_event_thread_context",
+      "symbol": "?push@c_event_thread_context@@QAAXPBD0_N@Z",
+      "rva": "0x83748e70",
+      "size_bytes": 380,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp"
+    },
+    {
+      "name": "pop@c_event_thread_context",
+      "symbol": "?pop@c_event_thread_context@@QAAXXZ",
+      "rva": "0x83748ff0",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp"
+    },
+    {
+      "name": "describe@c_event_thread_context",
+      "symbol": "?describe@c_event_thread_context@@QBA_NW4e_event_context_query_destination_type@@PAV?$s_static_string@$0BAA@@@@Z",
+      "rva": "0x83749078",
+      "size_bytes": 628,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Us_stack_entry@c_event_thread_context@@$0CA@@@SAJXZ",
+      "rva": "0x837492f0",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_stack_entry@c_event_thread_context@@$0CA@@@QAAAAUs_stack_entry@c_event_thread_context@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_stack_entry@c_event_thread_context@@$0CA@@@QAAAAUs_stack_entry@c_event_thread_context@@J@Z",
+      "rva": "0x837492f8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_stack_entry@c_event_thread_context@@$0CA@@@QBAABUs_stack_entry@c_event_thread_context@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_stack_entry@c_event_thread_context@@$0CA@@@QBAABUs_stack_entry@c_event_thread_context@@J@Z",
+      "rva": "0x83749380",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_stack_entry@c_event_thread_context@@$0CA@@@SA_NJ@Z",
+      "rva": "0x83749408",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 #include "omaha\input\controllers.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\session\network_session.h"
+#include "omaha\networking\session\network_session_membership.h"
 #include "omaha\networking\session\network_session_state.h"
 #include "omaha\networking\transport\transport_security.h"
 
@@ -24,7 +25,24 @@ enum e_peer_properties_connection_update
     k_peer_properties_connection_update_count = 5
 };
 
+enum e_network_peer_update_type
+{
+    _network_peer_update_type_clear = 0,
+    _network_peer_update_type_set = 1,
+    k_network_peer_update_type_count = 2
+};
+
+enum e_network_player_update_type
+{
+    _network_player_update_type_clear = 0,
+    _network_player_update_type_set = 1,
+    k_network_player_update_type_count = 2
+};
+
 /* ---------- definitions */
+
+class c_bitstream;
+class c_network_message_type_collection;
 
 struct s_network_message_membership_update_peer_properties
 {
@@ -77,11 +95,61 @@ struct s_network_message_membership_update_peer_properties
     char squad_session_friend_count; // 0x158
 };
 
+struct s_network_message_membership_update_peer
+{
+    long peer_index; // 0x000
+    e_network_peer_update_type peer_update_type; // 0x004
+    e_network_session_peer_state peer_connection_state; // 0x008
+    bool peer_info_updated; // 0x00C
+    s_transport_secure_address peer_address; // 0x00D
+    unsigned __int64 join_nonce; // 0x038
+    long network_version_number; // 0x040
+    unsigned long creation_timestamp; // 0x044
+    bool peer_properties_updated; // 0x048
+    s_network_message_membership_update_peer_properties properties_update; // 0x050
+};
+
+struct s_network_message_membership_update_player
+{
+    long player_index; // 0x000
+    e_network_player_update_type player_update_type; // 0x004
+    bool player_location_updated; // 0x008
+    s_player_identifier player_identifier; // 0x009
+    short peer_index; // 0x012
+    c_enum<e_output_user_index, unsigned char, 0, k_number_of_output_users> peer_output_user_index; // 0x014
+    long player_sequence_number; // 0x018
+    bool player_occupies_a_public_slot; // 0x01C
+    bool player_properties_updated; // 0x01D
+    long player_update_number; // 0x020
+    e_controller_index controller_index; // 0x024
+    s_player_configuration player_data; // 0x028
+    s_player_voice_settings player_voice_settings; // 0x110
+};
+
 struct s_network_message_membership_update
 {
-    s_transport_secure_identifier session_id;
-    long update_number;
-    unsigned char m_data_0C[11600 - 12];
+    s_transport_secure_identifier session_id; // 0x0000
+    long update_number; // 0x0008
+    long incremental_update_number; // 0x000C
+    unsigned long baseline_checksum; // 0x0010
+    short peer_update_count; // 0x0014
+    short player_update_count; // 0x0016
+    s_network_message_membership_update_peer peer_updates[k_network_maximum_machines_per_session]; // 0x0018
+    s_network_message_membership_update_player player_updates[k_network_maximum_players_per_session]; // 0x1B18
+    bool player_sequence_number_updated; // 0x2D18
+    long player_sequence_number; // 0x2D1C
+    bool leader_updated; // 0x2D20
+    long leader_peer_index; // 0x2D24
+    bool host_updated; // 0x2D28
+    long host_peer_index; // 0x2D2C
+    bool slot_counts_updated; // 0x2D30
+    long private_slot_count; // 0x2D34
+    long public_slot_count; // 0x2D38
+    bool friends_only; // 0x2D3C
+    bool are_slots_locked; // 0x2D3D
+    bool party_nonce_updated; // 0x2D3E
+    unsigned __int64 party_nonce; // 0x2D40
+    unsigned long checksum; // 0x2D48
 };
 
 struct s_network_message_peer_properties
@@ -90,8 +158,8 @@ struct s_network_message_peer_properties
     s_transport_secure_address secure_address;
     unsigned char m_pad_2C[4];
     s_network_message_membership_update_peer_properties properties;
-    bool has_peer_info;
-    unsigned long peer_info_flags;
+    bool properties_baseline_valid;
+    unsigned long properties_baseline_checksum;
 };
 
 struct s_network_message_delegate_leadership
@@ -112,7 +180,7 @@ struct s_network_message_player_add
     s_transport_secure_identifier session_id;
     e_output_user_index output_user_index;
     s_player_identifier player_identifier;
-    long controller_index_unused;
+    long player_update_number;
     e_controller_index controller_index;
     unsigned char m_pad_1C[4];
     s_player_configuration_from_client configuration;
@@ -141,15 +209,73 @@ struct s_network_message_player_properties
     e_controller_index controller_index;
     c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> update_flags;
     s_player_configuration_from_client configuration;
-    unsigned long voice_flags;
-    bool has_voice_settings;
+    unsigned long player_data_from_client_baseline_checksum;
+    bool player_data_from_client_baseline_checksum_valid;
     unsigned char m_pad_D5[3];
     s_player_voice_settings voice_settings;
 };
 
+class c_network_message_membership_update
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+};
+
+class c_network_message_peer_properties
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+};
+
+class c_network_message_delegate_leadership
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+};
+
+class c_network_message_boot_machine
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+};
+
+class c_network_message_player_add
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+};
+
+class c_network_message_player_refuse
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+};
+
+class c_network_message_player_remove
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+};
+
+class c_network_message_player_properties
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+    static bool compare(long message_storage_size, void * message_storage_a, void * message_storage_b);
+    static void dispose(long message_storage_size, void * message_storage);
+};
+
 /* ---------- prototypes */
 
-extern void network_message_types_register_session_membership(class c_network_message_type_collection * message_collection);
+extern void network_message_types_register_session_membership(c_network_message_type_collection * message_collection);
 
 /* ---------- globals */
 

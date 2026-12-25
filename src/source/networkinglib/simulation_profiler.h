@@ -23,6 +23,7 @@ enum e_simulation_profiler_attribute
 {
     _simulation_profiler_attribute_0 = 0,
     _simulation_profiler_attribute_message_type = 1,
+    _simulation_profiler_attribute_2 = 2,
 };
 
 /* ---------- definitions */

@@ -134,6 +134,20 @@ extern void player_configuration_client_encode_simple(c_bitstream * packet, s_pl
 extern bool player_configuration_client_decode_simple(c_bitstream * packet, s_player_configuration_from_client * configuration, e_player_configuration_encoding_type encoding_type);
 extern void player_configuration_host_encode_simple(c_bitstream * packet, s_player_configuration_from_host const * configuration, e_player_configuration_encoding_type encoding_type);
 extern bool player_configuration_host_decode_simple(c_bitstream * packet, s_player_configuration_from_host * configuration, e_player_configuration_encoding_type encoding_type);
+extern void player_configuration_client_encode(
+    c_bitstream * packet,
+    s_player_configuration_from_client const * configuration,
+    e_player_configuration_encoding_type encoding_type,
+    c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> update_flags);
+extern bool player_configuration_client_decode(
+    c_bitstream * packet,
+    s_player_configuration_from_client * configuration,
+    e_player_configuration_encoding_type encoding_type,
+    c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> * update_flags);
+extern void player_configuration_client_clear_for_comparison(
+    s_player_configuration_from_client * configuration,
+    e_player_configuration_encoding_type encoding_type,
+    c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> update_flags);
 
 /* ---------- globals */
 

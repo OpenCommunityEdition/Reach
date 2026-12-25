@@ -12,6 +12,7 @@
 #include "baselib\synchronized_value_windows.h"
 
 struct s_location;
+struct s_cluster_reference;
 
 /* ---------- constants */
 
@@ -228,7 +229,14 @@ struct s_object_definition
     long model_definition_index;
 };
 
+struct object_cluster_iterator
+{
+    long storage[3];
+};
+
 /* ---------- globals */
+
+extern bool debug_objects_sound_spheres;
 
 extern __declspec(thread) s_data_array * object_header_data;
 extern bool debug_objects_sentinel_physics_ignore_lag;
@@ -255,6 +263,9 @@ extern long objects_in_sphere_attached(long object_index, unsigned long search_f
 extern long unit_get_current_or_last_weak_player_index(long unit_index);
 
 extern real_point3d * object_get_origin(long object_index, real_point3d * origin);
+extern void object_get_orientation(long object_index, vector3d * forward, vector3d * up);
+extern s_cluster_reference object_get_first_cluster(object_cluster_iterator * iterator, long object_index);
+extern s_cluster_reference object_get_next_cluster(object_cluster_iterator * iterator, long object_index);
 extern void object_get_bounding_sphere(long object_index, real_point3d * center, float * radius);
 extern long object_get_ultimate_parent(long object_index);
 extern real_point3d * object_get_origin_interpolated(long object_index, real_point3d * origin);

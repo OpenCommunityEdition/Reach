@@ -14,6 +14,8 @@ extern void * runtime_state_malloc_verbose(char const * file, long line, char co
 
 /* ---------- globals */
 
+extern class c_allocation_interface * g_runtime_state_allocation;
+
 /* ---------- public code */
 
 #endif // __RUNTIME_STATE_H__

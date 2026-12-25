@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 enum e_game_simulation_type
@@ -18,6 +21,11 @@ enum e_game_simulation_type
 };
 
 /* ---------- definitions */
+
+struct s_game_cluster_bit_vectors
+{
+    s_static_array<c_big_flags_typed_no_init<long, 255>, 16> bit_vectors;
+};
 
 /* ---------- prototypes */
 

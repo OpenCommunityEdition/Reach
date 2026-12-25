@@ -1,0 +1,187 @@
+{
+  "cluster": "game_sound_transmission",
+  "description": "game sound transmission, door and portal occlusion, and structure obstruction (25 functions, 7792B .text)",
+  "tus": [
+    "src/source/omaha/sound/game_sound_transmission.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/game_sound_transmission.h"
+  ],
+  "functions": [
+    {
+      "name": "game_sound_calculate_transmission",
+      "symbol": "?game_sound_calculate_transmission@@YAXPAV?$c_static_stack@Us_game_sound_transmission_source@@$0BAA@@@@Z",
+      "rva": "0x83326c20",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "game_sound_transmission_get_door_adjacent_rooms",
+      "symbol": "?game_sound_transmission_get_door_adjacent_rooms@@YAXPBVc_game_audibility@@JJPAV?$s_static_array@J$01@@@Z",
+      "rva": "0x83326d28",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "room_distance_affected_by_door",
+      "symbol": "?room_distance_affected_by_door@@YA_NMM@Z",
+      "rva": "0x83326ee8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "game_sound_calculate_transmission_internal",
+      "symbol": "?game_sound_calculate_transmission_internal@@YAXPBVc_game_audibility@@PBUs_sound_transmission_listener@@PAV?$c_static_stack@Us_game_sound_transmission_source@@$0BAA@@@@Z",
+      "rva": "0x83326f30",
+      "size_bytes": 1428,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "c_wrapped_flags_ctor",
+      "symbol": "??0c_wrapped_flags@@QAA@XZ",
+      "rva": "0x833274c8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "sound_occluded_simply",
+      "symbol": "?sound_occluded_simply@@YA_NW4e_output_user_index@@PBUs_sound_source@@M@Z",
+      "rva": "0x833274f0",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "compute_structure_obstruction",
+      "symbol": "?compute_structure_obstruction@@YAXPBVc_game_audibility@@PBUs_global_sound_transmission@@PBUs_sound_transmission_listener@@PAUs_game_sound_transmission_source@@@Z",
+      "rva": "0x83327710",
+      "size_bytes": 2312,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "calculate_direct_path_Q",
+      "symbol": "?calculate_direct_path_Q@@YAMMMMM@Z",
+      "rva": "0x83328018",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "calculate_reverb_path_Q",
+      "symbol": "?calculate_reverb_path_Q@@YAMMMMM@Z",
+      "rva": "0x83328158",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "compute_sound_portal_propagation",
+      "symbol": "?compute_sound_portal_propagation@@YAXPBVc_game_audibility@@PBUs_global_sound_transmission@@PBTreal_point3d@@Us_cluster_reference@@23PAUs_sound_environment_propagation@@@Z",
+      "rva": "0x83328298",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "compute_sound_environment_occlusion",
+      "symbol": "?compute_sound_environment_occlusion@@YAMPBTreal_point3d@@Us_cluster_reference@@@Z",
+      "rva": "0x833284a0",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "test@c_bit_vector_operator_interface",
+      "symbol": "?test@?$c_bit_vector_operator_interface@Vc_wrapped_flags@@@@QBA_NJ@Z",
+      "rva": "0x83328600",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@M$0EAA@@@QAAXABM@Z",
+      "rva": "0x833286c0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Us_game_sound_transmission_source@@$0BAA@@@QBAJXZ",
+      "rva": "0x83328710",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "??$?A_N@?$s_static_array@J$01@@QAAAAJ_N@Z",
+      "symbol": "??$?A_N@?$s_static_array@J$01@@QAAAAJ_N@Z",
+      "rva": "0x83328720",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "get_bit_storage@c_bit_vector_operator_interface",
+      "symbol": "?get_bit_storage@?$c_bit_vector_operator_interface@Vc_wrapped_flags@@@@ABAPBKXZ",
+      "rva": "0x833287a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@J$01@@QAAAAJH@Z",
+      "symbol": "??$?AH@?$s_static_array@J$01@@QAAAAJH@Z",
+      "rva": "0x833287d8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@M$0EAA@@@QAAAAMJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@M$0EAA@@@QAAAAMJ@Z",
+      "rva": "0x83328860",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@M$0EAA@@@QBAABMJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@M$0EAA@@@QBAABMJ@Z",
+      "rva": "0x833288e8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@J$01@@SA_NH@Z",
+      "rva": "0x83328970",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@M$0EAA@@@SA_NJ@Z",
+      "rva": "0x833289b0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fa7c00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fa7c30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fa7c60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fa7c90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp"
+    }
+  ]
+}

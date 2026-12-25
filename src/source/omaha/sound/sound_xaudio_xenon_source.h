@@ -7,109 +7,38 @@
 #include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\cache\xbox_sound_cache.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\sound\xenon\xaudio_effects.h"
 
 /* ---------- constants */
-
-// original XAudio (pre XAudio2) source voice states
-enum
-{
-    XAUDIOSOURCESTATE_STARTED = 0x01,
-    XAUDIOSOURCESTATE_STARTING = 0x02,
-    XAUDIOSOURCESTATE_STOPPING = 0x04,
-    XAUDIOSOURCESTATE_DISCONTINUITY = 0x08,
-    XAUDIOSOURCESTATE_READYPACKET = 0x20,
-    XAUDIOSOURCESTATE_STARVED = 0x40,
-};
 
 enum
 {
     k_xaudio_playing_status_mask = XAUDIOSOURCESTATE_STARTED | XAUDIOSOURCESTATE_STARTING | XAUDIOSOURCESTATE_STARVED,
+    k_xaudio_source_active_state_mask = XAUDIOSOURCESTATE_STARTED | XAUDIOSOURCESTATE_STARTING | XAUDIOSOURCESTATE_STOPPING,
+};
+
+enum e_sound_source_state
+{
+    _sound_source_idle = 0,
+    _sound_source_stopping,
+    _sound_source_ready,
+    _sound_source_starved,
+    _sound_source_partially_queued,
+    _sound_source_fully_queued,
+    k_number_of_sound_source_states,
 };
 
 /* ---------- definitions */
-
-struct XAUDIOPACKET
-{
-    void const * pBuffer; // 0x0
-    unsigned long BufferSize; // 0x4
-    unsigned long LoopCount; // 0x8
-    unsigned long SubmitLoopData[18]; // 0xC
-    void * pContext; // 0x54
-};
-
-struct XAUDIOSOURCEBUFFER
-{
-    void const * pBuffer; // 0x0
-    unsigned long BufferSize; // 0x4
-    unsigned long LoopCount; // 0x8
-    unsigned long LoopBegin; // 0xC
-    unsigned long LoopLength; // 0x10
-    unsigned long PlayBegin; // 0x14
-    unsigned long PlayLength; // 0x18
-    void * pContext; // 0x1C
-};
-
-struct XAUDIOSOURCEVOICEINIT;
-class IXAudioSourceVoice;
-
-extern "C"
-{
-    long XAudioCreateSourceVoice(XAUDIOSOURCEVOICEINIT const * init, IXAudioSourceVoice ** out_voice);
-    long XAudioSourceVoice_FlushPackets(IXAudioSourceVoice * voice);
-    long XAudioSourceVoice_SubmitSourceBuffer(IXAudioSourceVoice * voice, XAUDIOSOURCEBUFFER const * buffer, unsigned char flags);
-    long XAudioSourceVoice_FlushSourceBuffers(IXAudioSourceVoice * voice);
-    long XAudioSourceVoice_Discontinuity(IXAudioSourceVoice * voice);
-}
-
-class IXAudioVoice
-{
-public:
-    unsigned long Release(void);
-    long GetVoiceState(unsigned char * state);
-};
-
-class IXAudioSourceVoice :
-    public IXAudioVoice
-{
-public:
-    long Start(unsigned char flags);
-    long Stop(unsigned char flags);
-    long SubmitPacket(XAUDIOPACKET const * packet, unsigned char flags);
-    long FlushPackets(void)
-    {
-        return XAudioSourceVoice_FlushPackets(this);
-    }
-    long SubmitSourceBuffer(XAUDIOSOURCEBUFFER const * buffer, unsigned char flags)
-    {
-        return XAudioSourceVoice_SubmitSourceBuffer(this, buffer, flags);
-    }
-    long FlushSourceBuffers(void)
-    {
-        return XAudioSourceVoice_FlushSourceBuffers(this);
-    }
-    long Discontinuity(void)
-    {
-        return XAudioSourceVoice_Discontinuity(this);
-    }
-};
 
 class c_platform_source_packet_controller;
 
 class c_platform_source_datum
 {
     friend class c_platform_source_packet_controller;
+    friend class c_sound_xaudio_xenon_mix_master;
+    friend class c_xenon_audio_source_manager;
 
 public:
-    enum e_platform_source_state
-    {
-        _sound_source_idle = 0,
-        _sound_source_stopping = 1,
-        _sound_source_ready = 2,
-        _sound_source_starved = 3,
-        _sound_source_partially_queued = 4,
-        _sound_source_fully_queued = 5,
-    };
-
     enum e_platform_source_xenon_bit
     {
         _platform_source_playing_bit = 0,
@@ -128,7 +57,10 @@ public:
     long get_state(void) const;
     bool flushing(void) const;
     bool is_playing(void) const;
-    bool is_paused(void) const;
+    bool is_paused(void) const
+    {
+        return m_flags.test(_platform_source_paused_bit);
+    }
     bool just_finished_transition_chunk(void) const;
     void stop(void);
     void stop_immediately(void);
@@ -178,6 +110,7 @@ private:
     long m_initial_sample_offset; // 0x14
     long m_submitted_sample_offset; // 0x18
     c_platform_source_packet_controller * m_packet_controller; // 0x1C
+    long m_unknown20; // 0x20
 };
 
 /* ---------- prototypes */

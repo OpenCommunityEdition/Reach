@@ -18,10 +18,10 @@
 enum
 {
     k_needs_packet_states =
-        FLAG(c_platform_source_datum::_sound_source_ready) |
-        FLAG(c_platform_source_datum::_sound_source_starved) |
-        FLAG(c_platform_source_datum::_sound_source_partially_queued) |
-        FLAG(c_platform_source_datum::_sound_source_fully_queued),
+        FLAG(_sound_source_ready) |
+        FLAG(_sound_source_starved) |
+        FLAG(_sound_source_partially_queued) |
+        FLAG(_sound_source_fully_queued),
 };
 
 #define TEST_FLAG(flags, bit) ((flags).test(bit))
@@ -636,7 +636,7 @@ void c_platform_source_datum::fake_finish_packets_due_to_stop(void)
 
 void c_platform_source_datum::resync_internal_state_due_to_faked_completions(void)
 {
-    e_platform_source_state const k_state_according_to_queued_count[] =
+    e_sound_source_state const k_state_according_to_queued_count[] =
     {
         _sound_source_stopping,
         _sound_source_partially_queued,

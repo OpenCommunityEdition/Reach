@@ -1,0 +1,103 @@
+{
+  "cluster": "game_sound_definitions",
+  "description": "Sound gain, decibel and sound location helpers (13 functions, 2520B .text)",
+  "tus": [
+    "src/source/omaha/sound/game_sound_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/game_sound_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "real_decibels_to_gain",
+      "symbol": "?real_decibels_to_gain@@YAMUreal_decibel@@@Z",
+      "rva": "0x8322f520",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "power_10",
+      "symbol": "?power_10@@YAMM@Z",
+      "rva": "0x8322f558",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "convert_real_to_decibels_direct",
+      "symbol": "?convert_real_to_decibels_direct@@YA?AUreal_decibel@@M@Z",
+      "rva": "0x8322f590",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "pin_gain_db",
+      "symbol": "?pin_gain_db@@YA?AUreal_decibel@@U1@@Z",
+      "rva": "0x8322f5a8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "real_decibel_interpolate",
+      "symbol": "?real_decibel_interpolate@@YA?AUreal_decibel@@W4e_sound_gain_scale_type@@U1@1M@Z",
+      "rva": "0x8322f670",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "scale_real_decibel",
+      "symbol": "?scale_real_decibel@@YA?AUreal_decibel@@W4e_sound_gain_scale_type@@U1@M@Z",
+      "rva": "0x8322f908",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "real_decibel_difference",
+      "symbol": "?real_decibel_difference@@YA?AUreal_decibel@@U1@0@Z",
+      "rva": "0x8322f9e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "real_gain_to_decibels",
+      "symbol": "?real_gain_to_decibels@@YA?AUreal_decibel@@M@Z",
+      "rva": "0x8322fa08",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "sound_playback_parameter_get_value",
+      "symbol": "?sound_playback_parameter_get_value@@YAMPBUs_sound_playback_parameter@@PAKM@Z",
+      "rva": "0x8322fbb0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "sound_location_set_forward",
+      "symbol": "?sound_location_set_forward@@YAXPAUs_sound_location@@PBTvector3d@@@Z",
+      "rva": "0x8322fce0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "sound_location_set_identity_forward",
+      "symbol": "?sound_location_set_identity_forward@@YAXPAUs_sound_location@@@Z",
+      "rva": "0x8322fdd0",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f97388",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    },
+    {
+      "name": "__Esound_playback_parameter_definition_vtable_shim",
+      "symbol": "??__Esound_playback_parameter_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f973c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp"
+    }
+  ]
+}

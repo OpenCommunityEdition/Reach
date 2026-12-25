@@ -1,0 +1,61 @@
+{
+  "cluster": "sound_remote",
+  "description": "remote sound command packets (7 functions, 1204B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_remote.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_remote.h"
+  ],
+  "functions": [
+    {
+      "name": "process_remote_sound_command",
+      "symbol": "?process_remote_sound_command@@YA_NJPBXJ@Z",
+      "rva": "0x84c33ff8",
+      "size_bytes": 692,
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp"
+    },
+    {
+      "name": "send_remote_sound_command",
+      "symbol": "?send_remote_sound_command@@YA_NJPBXJ@Z",
+      "rva": "0x84c342b0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp"
+    },
+    {
+      "name": "sound_command_update_remote_parameter",
+      "symbol": "?sound_command_update_remote_parameter@@YAXJJJJMMM@Z",
+      "rva": "0x84c34338",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp"
+    },
+    {
+      "name": "process_looping_sound_command",
+      "symbol": "?process_looping_sound_command@@YA_NJJPAX@Z",
+      "rva": "0x84c34408",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp"
+    },
+    {
+      "name": "process_impulse_sound_command",
+      "symbol": "?process_impulse_sound_command@@YA_NJJPAX@Z",
+      "rva": "0x84c34428",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp"
+    },
+    {
+      "name": "sound_tag_load",
+      "symbol": "?sound_tag_load@@YAJKPBD@Z",
+      "rva": "0x84c34448",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x85116768",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp"
+    }
+  ]
+}

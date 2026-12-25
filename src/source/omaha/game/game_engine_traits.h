@@ -323,7 +323,9 @@ private:
 
 struct s_game_globals
 {
-    unsigned char m_pad[0x230];
+    unsigned char m_pad[0xBC];
+    s_tag_block sound_globals;
+    unsigned char m_pad_C8[0x230 - 0xC8];
     s_tag_reference multiplayer_globals;
     unsigned char m_pad_240[0x620 - 0x240];
     c_global_material_type global_water_material_type;

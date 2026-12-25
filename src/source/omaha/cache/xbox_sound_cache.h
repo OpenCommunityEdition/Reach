@@ -29,17 +29,30 @@ struct s_sound_permutation_chunk
     long block_sample_end; // 0x10
 };
 
+struct s_xma2_packet_info
+{
+    unsigned long block_sample_begin; // 0x0
+    unsigned long block_sample_end; // 0x4
+};
+
 class c_sound_cache_debugger
 {
 public:
     void add_reference(s_sound_permutation_chunk * sound);
+    void lock_sound(s_sound_permutation_chunk * permutation);
 };
 
 /* ---------- prototypes */
 
 extern bool sound_cache_sound_add_reference(s_sound_permutation_chunk * sound);
 extern void sound_cache_sound_finished(s_sound_permutation_chunk * sound);
-extern bool sound_cache_sound_uses_xma2(s_sound_permutation_chunk * sound);
+extern bool sound_cache_sound_loaded(s_sound_permutation_chunk * permutation);
+extern void * sound_cache_sound_hardware_lock(s_sound_permutation_chunk * permutation, unsigned long * out_size);
+extern void sound_cache_sound_hardware_unlock(s_sound_permutation_chunk * permutation);
+extern void sound_cache_sound_spit_out_error(s_sound_permutation_chunk * permutation, char const * error);
+extern bool sound_cache_sound_uses_xma2(s_sound_permutation_chunk * permutation);
+extern void sound_cache_sound_get_xma2_info(s_sound_permutation_chunk * permutation, s_xma2_packet_info * out_info);
+extern void sound_cache_sound_get_full_xma2_info(s_sound_permutation_chunk * permutation, s_xma2_packet_info * out_info);
 
 /* ---------- globals */
 

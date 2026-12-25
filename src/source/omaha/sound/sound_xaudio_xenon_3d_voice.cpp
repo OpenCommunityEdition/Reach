@@ -149,41 +149,41 @@ void c_xaudio_voice_speaker_datum::get_platform_output(
 	assert_tag_debug_untracked_jul_11_2011(201, mix_state);
 	assert_tag_debug_untracked_jul_11_2011(202, in_out_platform_output);
 
-	float falloff = calculate_distance_attenuation(mix_state->transmission_envelope, m_distance);
-	float voice_gain = mix_state->gain;
+	float falloff = calculate_distance_attenuation(mix_state->transmission, m_distance);
+	float voice_gain = mix_state->cone_rolloff_factor;
 
 	if (out_gain)
 	{
 		*out_gain = falloff * voice_gain;
 	}
 
-	in_out_platform_output->radio_gain = 1.0 - falloff * voice_gain;
-	in_out_platform_output->speaker_volumes.resize(mix_state->channel_count * k_number_of_xaudio_output_speakers);
+	in_out_platform_output->radio_send = 1.0 - falloff * voice_gain;
+	in_out_platform_output->speaker_gains.resize(mix_state->channel_count * k_number_of_xaudio_output_speakers);
 	in_out_platform_output->reverb_gain = m_reverb_level * falloff * voice_gain;
 	in_out_platform_output->pitch_in_octaves = bend_to_octaves(m_doppler_frequency_shift);
-	in_out_platform_output->obstruction = mix_state->obstruction;
-	in_out_platform_output->occlusion = mix_state->occlusion;
+	in_out_platform_output->direct_obstruction = mix_state->obstruction;
+	in_out_platform_output->reverb_occlusion = mix_state->occlusion;
 
-	m_speaker_volumes[_xaudio_output_speaker_low_frequency] *= real_decibels_to_gain(mix_state->low_frequency_gain_db);
+	m_speaker_volumes[_xaudio_output_speaker_low_frequency] *= real_decibels_to_gain(mix_state->lfe_gain_db);
 
-	for (long index = 0, volume_count = in_out_platform_output->speaker_volumes.count(); index < volume_count; index++)
+	for (long index = 0, volume_count = in_out_platform_output->speaker_gains.count(); index < volume_count; index++)
 	{
 		long xaudio_speaker = index / mix_state->channel_count;
-		in_out_platform_output->speaker_volumes[index] = m_speaker_volumes[xaudio_speaker] * falloff * voice_gain;
+		in_out_platform_output->speaker_gains[index] = m_speaker_volumes[xaudio_speaker] * falloff * voice_gain;
 	}
 
 	for (long sound_channel_index = 0; sound_channel_index < mix_state->channel_count; sound_channel_index++)
 	{
 		apply_crossbleed_with_equal_power(
-			&in_out_platform_output->speaker_volumes[_xaudio_output_speaker_front_left * mix_state->channel_count + sound_channel_index],
-			&in_out_platform_output->speaker_volumes[_xaudio_output_speaker_front_right * mix_state->channel_count + sound_channel_index],
-			voice_setup->direct_gain,
-			voice_setup->crossbleed_gain);
+			&in_out_platform_output->speaker_gains[_xaudio_output_speaker_front_left * mix_state->channel_count + sound_channel_index],
+			&in_out_platform_output->speaker_gains[_xaudio_output_speaker_front_right * mix_state->channel_count + sound_channel_index],
+			voice_setup->same_channel_crossfade,
+			voice_setup->opposite_channel_crossfade);
 		apply_crossbleed_with_equal_power(
-			&in_out_platform_output->speaker_volumes[_xaudio_output_speaker_back_left * mix_state->channel_count + sound_channel_index],
-			&in_out_platform_output->speaker_volumes[_xaudio_output_speaker_back_right * mix_state->channel_count + sound_channel_index],
-			voice_setup->direct_gain,
-			voice_setup->crossbleed_gain);
+			&in_out_platform_output->speaker_gains[_xaudio_output_speaker_back_left * mix_state->channel_count + sound_channel_index],
+			&in_out_platform_output->speaker_gains[_xaudio_output_speaker_back_right * mix_state->channel_count + sound_channel_index],
+			voice_setup->same_channel_crossfade,
+			voice_setup->opposite_channel_crossfade);
 	}
 }
 

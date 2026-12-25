@@ -30,6 +30,7 @@ void status_lines_clear_text(struct c_status_line * lines, long count);
 void status_lines_dispose(struct c_status_line * lines, long count);
 void status_line_set_flag(struct c_status_line * line, enum e_status_line_flags flag, bool value);
 char const * status_line_printf(struct c_status_line * line, char const * format, ...);
+extern void status_line_clear_text(struct c_status_line * line);
 extern bool debugging_system_has_focus(void);
 
 /* ---------- globals */

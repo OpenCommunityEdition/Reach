@@ -47,6 +47,7 @@ const float REAL_MIN = -__FLT_MAX__;
 const float REAL_MAX = __FLT_MAX__;
 
 #define realcmp(a, b) (fabs((a) - (b)) < k_real_epsilon)
+#define _realcmp(a, b, epsilon) (fabs((a) - (b)) < (epsilon))
 
 /* ---------- definitions */
 
@@ -588,5 +589,8 @@ extern void quaternions_multiply(real32_quaternion const * a, real32_quaternion 
 extern void orientations_multiply(real_orientation const * a, real_orientation const * b, real_orientation * result);
 extern bool valid_real_vector3d_axes2(vector3d const * forward, vector3d const * up);
 extern void real_vector3d_build_axes_from_forward(vector3d const * forward, vector3d * left, vector3d * up);
+extern real interpolate_linear(real a, real b, real t);
+extern real ease_in_ease_out(real t);
+extern void quaternion_from_unit_vectors(real32_quaternion * quaternion, vector3d const * from, vector3d const * to);
 
 #endif // __REAL_MATH_H__

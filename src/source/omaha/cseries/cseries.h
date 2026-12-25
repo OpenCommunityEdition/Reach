@@ -45,6 +45,7 @@ extern __int64 make_int64(long low, long high);
 extern long extract_high_long(__int64 value);
 extern long extract_low_long(__int64 value);
 extern unsigned long align_up(unsigned long size, long alignment_bits);
+extern unsigned long align_down(unsigned long size, long alignment_bits);
 extern void * align_pointer(void * pointer, long alignment_bits);
 extern void * offset_pointer(void * pointer, long offset);
 extern void const * offset_pointer(void const * pointer, long offset);

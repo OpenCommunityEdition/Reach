@@ -36,4 +36,16 @@
 
 /* ---------- public code */
 
+template<typename t_type, long k_count>
+t_type * array_begin(t_type (&elements)[k_count])
+{
+    return elements;
+}
+
+template<typename t_type, long k_count>
+t_type * array_end(t_type (&elements)[k_count])
+{
+    return elements + k_count;
+}
+
 #endif // __CSERIES_MACROS_H__

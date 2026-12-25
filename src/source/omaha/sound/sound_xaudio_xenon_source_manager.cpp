@@ -1,8 +1,34 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\sound\\sound_xaudio_xenon_source_manager.cpp"
+
 /* ---------- headers */
 
 #include "omaha\sound\sound_xaudio_xenon_source_manager.h"
 
+#include "blamlib\sound_xaudio_xenon_output_manager.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "core\corelib\cseries\cseries_string.h"
+#include "omaha\profiler\profiler.h"
+#include "omaha\render\render_debug.h"
+#include "omaha\sound\game_sound.h"
+#include "omaha\sound\sound_definitions.h"
+#include "omaha\sound\sound_math.h"
+#include "omaha\sound\sound_preferences.h"
+#include "omaha\sound\sound_xaudio_xenon_dsp_manager.h"
+#include "omaha\sound\sound_xaudio_xenon_mix_master.h"
+
+#include <xtl.h>
+#include <numeric>
+
 /* ---------- constants */
+
+enum
+{
+    k_xaudio_samples_per_second = 44100,
+    k_xaudio_output_speaker_count = 6,
+    k_debug_string_length = 4096,
+};
 
 /* ---------- definitions */
 
@@ -12,526 +38,484 @@
 
 /* ---------- public code */
 
+void c_xenon_audio_source_manager::initialize(c_xenon_audio_dsp_manager * dsp_manager, s_sound_preferences const * preferences, c_xenon_audio_output_manager * output_manager, PFNXAUDIOVOICEPACKETCALLBACK packet_callback)
+{
+    assert_tag_debug_untracked_jul_11_2011(38, dsp_manager);
+    assert_tag_debug_untracked_jul_11_2011(39, preferences);
+
+    m_debug_source_slots.set_all(NONE);
+
+    long total_source_count = std::accumulate(array_begin(preferences->physical_source_counts), array_end(preferences->physical_source_counts), 0);
+    assert_tag_debug_untracked_jul_11_2011(51, total_source_count<=NUMBEROF(m_platform_sources));
+
+    unsigned char source_channel_counts[k_number_of_sound_channel_types] = { 1, 2, 4, 6, 0 };
+
+    for (long source_type = 0; source_type < NUMBEROF(source_channel_counts); source_type++)
+    {
+        m_first_platform_source_indices[source_type] = m_platform_sources.count();
+
+        if (source_channel_counts[source_type] > 0)
+        {
+            XAUDIOSOURCEVOICEINIT source_init = {};
+            source_init.Format.SampleType = XAUDIOSAMPLETYPE_XMA;
+            source_init.Format.NumStreams = static_cast<unsigned char>(MAX(source_channel_counts[source_type] / 2, 1));
+            assert_tag_debug_untracked_jul_11_2011(76, VALID_COUNT(source_init.Format.NumStreams, NUMBEROF(source_init.Format.Stream)));
+            for (long stream_index = 0; stream_index < source_init.Format.NumStreams; stream_index++)
+            {
+                source_init.Format.Stream[stream_index].ChannelCount = static_cast<unsigned char>(source_channel_counts[source_type] > 2 ? 2 : source_channel_counts[source_type]);
+                source_init.Format.Stream[stream_index].SampleRate = k_xaudio_samples_per_second;
+                source_init.Format.Stream[stream_index].ChannelMask = 0;
+            }
+            source_init.pEffectChain = c_xenon_audio_dsp_manager::get_per_source_effect_chain(source_channel_counts[source_type]);
+            source_init.MaxPacketCount = 2;
+            source_init.pfnPacketCompletionCallback = packet_callback;
+            source_init.MaxPitch = 5.0f;
+
+            c_wrapped_array<XAUDIOVOICEOUTPUTENTRY> output_entries = output_manager->get_source_output(static_cast<e_sound_channel_type>(source_type));
+            XAUDIOVOICEOUTPUT output;
+            output.EntryCount = static_cast<unsigned char>(output_entries.count());
+            output.pEntries = output_entries.get_elements();
+            source_init.MaxOutputVoiceCount = static_cast<unsigned char>(output_entries.count() + 1);
+            source_init.MaxChannelMapEntryCount = static_cast<unsigned char>(source_channel_counts[source_type] * k_xaudio_output_speaker_count);
+            source_init.pVoiceOutput = &output;
+
+            for (long source_index = 0; source_index < preferences->physical_source_counts[source_type]; source_index++)
+            {
+                c_platform_source_datum new_source;
+                source_init.pVoiceContext = reinterpret_cast<void *>(m_platform_sources.count());
+                if (new_source.initialize(&source_init, &m_packet_controller, source_type, source_channel_counts[source_type]))
+                {
+                    m_platform_sources.add_element() = new_source;
+                }
+                else
+                {
+                    halt_tag_debug_untracked_jul_11_2011(116, "failed to create source voice... ICK?!");
+                }
+            }
+        }
+
+        m_one_past_last_platform_source_indices[source_type] = m_platform_sources.count();
+    }
+
+    for (long player_index = 0; player_index < k_maximum_xaudio_player_voices; player_index++)
+    {
+        s_player_voice_state * player_speaker_state = &m_player_voices[player_index];
+        player_speaker_state->submix_voice = dsp_manager->create_remote_voice_output(player_index, output_manager);
+        assert_tag_debug_untracked_jul_11_2011(130, player_speaker_state->submix_voice);
+        player_speaker_state->submix_voice->SetEffectState(0, false);
+        player_speaker_state->enabled = false;
+    }
+
+    {
+        XAUDIOSOURCEVOICEINIT source_init = {};
+        source_init.Format.SampleType = XAUDIOSAMPLETYPE_16BITPCM;
+        source_init.Format.Stream[0].SampleRate = 1;
+        source_init.Format.NumStreams = 1;
+        source_init.pEffectChain = NULL;
+        source_init.MaxPacketCount = 1;
+
+        XAUDIOCHANNELMAPENTRY channel_map_entry;
+        channel_map_entry.InputChannel = 0;
+        channel_map_entry.OutputChannel = 0;
+        channel_map_entry.Volume = 0.0f;
+
+        XAUDIOCHANNELMAP channel_map;
+        channel_map.EntryCount = 1;
+        channel_map.pEntries = &channel_map_entry;
+
+        XAUDIOVOICEOUTPUTENTRY submix_entries[k_maximum_xaudio_player_voices];
+        for (long player_index = 0; player_index < k_maximum_xaudio_player_voices; player_index++)
+        {
+            submix_entries[player_index].pChannelMap = &channel_map;
+            submix_entries[player_index].pDestVoice = m_player_voices[player_index].submix_voice;
+        }
+
+        XAUDIOVOICEOUTPUT output;
+        output.EntryCount = k_maximum_xaudio_player_voices;
+        output.pEntries = submix_entries;
+        source_init.MaxOutputVoiceCount = k_maximum_xaudio_player_voices;
+        source_init.MaxChannelMapEntryCount = 1;
+        source_init.pVoiceOutput = &output;
+
+        long hr = XAudioCreateSourceVoice(&source_init, &m_silence_voice);
+        assert_tag_debug_untracked_jul_11_2011(164, SUCCEEDED(hr));
+
+        XAUDIOPACKET packet = { 0 };
+        packet.pBuffer = &m_silence_sample;
+        packet.BufferSize = sizeof(m_silence_sample);
+        packet.LoopCount = 0xFFFFFFFF;
+        packet.LoopRegions[0].LoopStartOffset = 0;
+        packet.LoopRegions[0].LoopEndOffset = 1;
+        packet.pContext = NULL;
+
+        m_silence_voice->Start(0);
+        m_silence_voice->SubmitPacket(&packet, 0);
+    }
+}
+
+void c_xenon_audio_source_manager::dispose(void)
+{
+    for (long source_index = 0; source_index < m_platform_sources.count(); source_index++)
+    {
+        m_platform_sources[source_index].dispose();
+    }
+    m_platform_sources.clear();
+
+    for (long player_index = 0; player_index < k_maximum_xaudio_player_voices; player_index++)
+    {
+        if (m_player_voices[player_index].submix_voice)
+        {
+            m_player_voices[player_index].submix_voice->Release();
+            m_player_voices[player_index].submix_voice = NULL;
+        }
+        m_player_voices[player_index].enabled = false;
+    }
+
+    if (m_silence_voice)
+    {
+        m_silence_voice->Release();
+        m_silence_voice = NULL;
+    }
+}
+
+void c_xenon_audio_source_manager::update_source_status(s_platform_sound_status * out_platform_status)
+{
+    for (long source_index = 0; source_index < m_platform_sources.count(); source_index++)
+    {
+        c_platform_source_datum * source = m_platform_sources.get_element(source_index);
+        assert_tag_debug_untracked_jul_11_2011(217, VALID_INDEX(source->m_state, k_number_of_sound_source_states));
+        out_platform_status->available_sources.set(source_index, source->m_state == _sound_source_idle);
+    }
+
+    for (long source_type = 0; source_type < k_number_of_sound_channel_types; source_type++)
+    {
+        out_platform_status->source_first_indices[source_type] = m_first_platform_source_indices[source_type];
+        out_platform_status->source_one_past_last_indices[source_type] = m_one_past_last_platform_source_indices[source_type];
+    }
+}
+
+c_platform_source_datum * c_xenon_audio_source_manager::get_source(long source_index)
+{
+    return m_platform_sources.get_element(source_index);
+}
+
+long c_xenon_audio_source_manager::get_source_count(void) const
+{
+    return m_platform_sources.count();
+}
+
+void c_xenon_audio_source_manager::begin_scene(void)
+{
+    m_any_sound_still_playing = false;
+
+    for (long source_index = 0, source_count = get_source_count(); source_index < source_count; source_index++)
+    {
+        c_platform_source_datum * source = get_source(source_index);
+        if (source->m_state == _sound_source_stopping)
+        {
+            source->update_stopped_status(false);
+        }
+        if (source->flushing())
+        {
+            source->update_flushed_status();
+        }
+        source->verify_channel();
+        m_any_sound_still_playing = m_any_sound_still_playing || source->is_playing();
+    }
+}
+
+bool c_platform_source_datum::flushing(void) const
+{
+    return m_flags.test(_platform_source_flushing_bit);
+}
+
+bool c_platform_source_datum::is_playing(void) const
+{
+    return m_flags.test(_platform_source_playing_bit);
+}
+
+void c_xenon_audio_source_manager::end_scene(void)
+{
+    for (long source_index = 0, source_count = get_source_count(); source_index < source_count; source_index++)
+    {
+        c_platform_source_datum * source = get_source(source_index);
+        source->verify_channel();
+        source->fill();
+        source->verify_channel();
+    }
+}
+
+void c_xenon_audio_source_manager::xaudio_packet_callback(XAUDIOVOICEPACKETCALLBACK const * callback)
+{
+    if (callback)
+    {
+        long source_index = reinterpret_cast<long>(callback->pVoiceContext);
+        if (VALID_INDEX(source_index, m_platform_sources.count()))
+        {
+            c_platform_source_datum * source = get_source(source_index);
+            source->completion_callback(callback->pPacketContext, callback->dwCompletionReason);
+        }
+        else
+        {
+            generate_event(_event_warning, "callback invoked on an invalid channel (%d).", source_index);
+        }
+    }
+}
+
+void c_xenon_audio_source_manager::sync_playback(long hardware_synch_id)
+{
+    bool any_source_started = false;
+
+    for (long source_index = 0, source_count = get_source_count(); source_index < source_count; source_index++)
+    {
+        c_platform_source_datum * source = get_source(source_index);
+        if (source->m_synch_id == hardware_synch_id && source->m_state != _sound_source_idle)
+        {
+            source->start_for_synch();
+            any_source_started = true;
+        }
+    }
+
+    if (any_source_started)
+    {
+        XAudioSynchStart();
+    }
+}
+
+void c_xenon_audio_source_manager::source_initialize_for_playback(long source_index, s_platform_sound_source_properties const * properties)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    source->initialize_channel(properties->hardware_synch_id);
+}
+
+void c_xenon_audio_source_manager::source_pause(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    source->pause_channel();
+}
+
+void c_xenon_audio_source_manager::source_prepare_for_unpause(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    source->clear_channel();
+}
+
+void c_xenon_audio_source_manager::source_unpause(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    source->flush();
+    source->prepare_for_unpause();
+}
+
+void c_xenon_audio_source_manager::source_set_initial_sample_offset(long source_index, long sample_offset)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    source->set_initial_sample_offset(sample_offset);
+}
+
+void c_xenon_audio_source_manager::source_queue_sound(long source_index, s_sound_permutation_chunk const * sound)
+{
+    assert_tag_debug_untracked_jul_11_2011(388, sound);
+
+    c_platform_source_datum * source = get_source(source_index);
+
+    static long profile_index = profiler_add_new_definition("sound_source_queue", 0, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 392);
+    c_profile_instance profile_instance(profile_index);
+    if (g_profiler_collection_enabled)
+    {
+        profile_instance.begin();
+    }
+
+    source->queue_sound(const_cast<s_sound_permutation_chunk *>(sound));
+
+    profile_instance.end();
+}
+
+bool c_xenon_audio_source_manager::source_verify_sounds(long source_index, s_sound_permutation_chunk const * sound, s_sound_permutation_chunk const * queued_sound)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    return source->verify_sounds(sound, queued_sound);
+}
+
+void c_xenon_audio_source_manager::source_signal_complete(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    source->signal_complete();
+}
+
+void c_xenon_audio_source_manager::source_stop(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    source->stop();
+}
+
+short c_xenon_audio_source_manager::source_get_state(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    return static_cast<short>(source->get_state());
+}
+
+bool c_xenon_audio_source_manager::source_just_finished_transition_chunk(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    return source->just_finished_transition_chunk();
+}
+
+bool c_xenon_audio_source_manager::source_is_playing(long source_index)
+{
+    c_platform_source_datum * source = get_source(source_index);
+    return source->get_state() > _sound_source_idle;
+}
+
+float c_xenon_audio_source_manager::source_get_bend(long source_index, e_sound_sample_rate sample_rate)
+{
+    c_platform_source_datum * source = get_source(source_index);
+
+    float pitch;
+    source->m_voice->GetPitch(&pitch);
+    float base_pitch = XAudioSampleRateToPitch(k_xaudio_samples_per_second, sound_sample_rate_samples_per_second[sample_rate]);
+    float pitch_delta = pitch - base_pitch;
+    float bend = power_2(pitch_delta);
+
+    return bend;
+}
+
+void c_xenon_audio_source_manager::stop_all(void)
+{
+    for (long source_index = 0, source_count = get_source_count(); source_index < source_count; source_index++)
+    {
+        c_platform_source_datum * source = get_source(source_index);
+        source->stop();
+    }
+}
+
+bool c_xenon_audio_source_manager::any_sound_still_playing(void) const
+{
+    return m_any_sound_still_playing;
+}
+
+void c_xenon_audio_source_manager::player_voice_enable(long player_index)
+{
+    m_player_voices[player_index].enabled = true;
+    m_player_voices[player_index].submix_voice->SetEffectState(0, true);
+}
+
+void c_xenon_audio_source_manager::player_voice_disable(long player_index)
+{
+    m_player_voices[player_index].enabled = false;
+    m_player_voices[player_index].submix_voice->SetEffectState(0, false);
+}
+
+IXAudioVoice * c_xenon_audio_source_manager::get_player_voice(long player_index)
+{
+    return m_player_voices[player_index].submix_voice;
+}
+
+void c_xenon_audio_source_manager::debug_sound_cache(c_sound_cache_debugger * debugger)
+{
+    for (long source_index = 0, source_count = get_source_count(); source_index < source_count; source_index++)
+    {
+        c_platform_source_datum * source = get_source(source_index);
+        source->debug_sound_cache(debugger);
+    }
+}
+
+void c_xenon_audio_source_manager::render_debug(c_sound_xaudio_xenon_mix_master const * mix_master)
+{
+    char text[k_debug_string_length];
+    text[0] = '\0';
+
+    c_big_flags<k_maximum_xaudio_sources> pending_sources;
+    for (long source_index = 0, source_count = get_source_count(); source_index < source_count; source_index++)
+    {
+        s_xaudio_source_state const * source_state = mix_master->get_source_state(source_index);
+        c_platform_source_datum * source = get_source(source_index);
+        unsigned char voice_state;
+        source->m_voice->GetVoiceState(&voice_state);
+        bool stopped = (voice_state & k_xaudio_source_active_state_mask) == 0;
+        pending_sources.set(source_index, source_state->flags.test(_platform_sound_source_show_in_debug_bit) && (!stopped || source->get_state() != _sound_source_idle));
+    }
+
+    // sources which are still shown keep their slots, all other slots are released
+    for (long slot_index = 0; slot_index < NUMBEROF(m_debug_source_slots.m_elements); slot_index++)
+    {
+        long source_index = m_debug_source_slots[slot_index];
+        if (source_index != NONE)
+        {
+            if (pending_sources.test(source_index))
+            {
+                pending_sources.set(source_index, false);
+            }
+            else
+            {
+                m_debug_source_slots[slot_index] = NONE;
+            }
+        }
+    }
+
+    // newly shown sources take the first free slots
+    long free_slot_index = 0;
+    for (long source_index = 0, source_count = get_source_count(); source_index < source_count; source_index++)
+    {
+        if (pending_sources.test(source_index))
+        {
+            while (free_slot_index < NUMBEROF(m_debug_source_slots.m_elements) && m_debug_source_slots[free_slot_index] != NONE)
+            {
+                free_slot_index++;
+            }
+            if (free_slot_index < NUMBEROF(m_debug_source_slots.m_elements))
+            {
+                m_debug_source_slots[free_slot_index] = static_cast<short>(source_index);
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
+
+    for (long slot_index = 0; slot_index < NUMBEROF(m_debug_source_slots.m_elements); slot_index++)
+    {
+        long source_index = m_debug_source_slots[slot_index];
+        if (source_index != NONE)
+        {
+            s_xaudio_source_state const * source_state = mix_master->get_source_state(source_index);
+            c_platform_source_datum * source = get_source(source_index);
+            XAUDIOSOURCEFORMAT source_format;
+            unsigned char voice_state;
+            unsigned long stream_position;
+            float pitch;
+            source->m_voice->GetVoiceFormat(&source_format);
+            source->m_voice->GetVoiceState(&voice_state);
+            source->m_voice->GetStreamPosition(&stream_position);
+            source->m_voice->GetPitch(&pitch);
+            csnzappendf(
+                text,
+                sizeof(text),
+                "s%02d: vol: %1.1f % 6.1f (fp: % 3.1f 3p: % 3.1f) %d %03x %02x %s:%d(%s:%d) %d %d %d %d",
+                source_index,
+                source_state->gain_db.to_real(),
+                pitch * 1200.0f,
+                source_state->first_person_gain_db.to_real(),
+                source_state->spatial_gain_db.to_real(),
+                source->m_state,
+                source->m_flags.get_unsafe(),
+                voice_state,
+                source->try_to_get_queued_chunk(0) ? sound_permutation_chunk_get_debug_name(source->try_to_get_queued_chunk(0)) : "",
+                source->try_to_get_queued_chunk(0) ? sound_permutation_chunk_get_debug_index(source->try_to_get_queued_chunk(0)) : NONE,
+                source->try_to_get_queued_chunk(1) ? sound_permutation_chunk_get_debug_name(source->try_to_get_queued_chunk(1)) : "",
+                source->try_to_get_queued_chunk(1) ? sound_permutation_chunk_get_debug_index(source->try_to_get_queued_chunk(1)) : NONE,
+                source_format.SampleType,
+                source_format.Stream[0].SampleRate,
+                source_format.NumStreams,
+                stream_position);
+        }
+        csstrnzcat(text, "|n", sizeof(text));
+    }
+
+    render_debug_string(text);
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */
-
-// long volatile `public: void __cdecl c_big_flags_typed_no_init<long, 196>::clear(void)'::`35'::x_event_category_index; // "?x_event_category_index@?CD@??clear@?$c_big_flags_typed_no_init@J$0ME@@@QAAXXZ@4JC"
-
-// public: void c_xenon_audio_source_manager::initialize(class c_xenon_audio_dsp_manager *, struct s_sound_preferences const *, class c_xenon_audio_output_manager *, void (*)(struct XAUDIOVOICEPACKETCALLBACK const *));
-// public: void c_xenon_audio_source_manager::dispose(void);
-// public: void c_xenon_audio_source_manager::update_source_status(struct s_platform_sound_status *);
-// public: class c_platform_source_datum * c_xenon_audio_source_manager::get_source(long);
-// public: long c_xenon_audio_source_manager::get_source_count(void) const;
-// public: void c_xenon_audio_source_manager::begin_scene(void);
-// public: bool c_platform_source_datum::flushing(void) const;
-// public: bool c_platform_source_datum::is_playing(void) const;
-// public: void c_xenon_audio_source_manager::end_scene(void);
-// public: void c_xenon_audio_source_manager::xaudio_packet_callback(struct XAUDIOVOICEPACKETCALLBACK const *);
-// public: void c_xenon_audio_source_manager::sync_playback(long);
-// public: void c_xenon_audio_source_manager::source_initialize_for_playback(long, struct s_platform_sound_source_properties const *);
-// public: void c_xenon_audio_source_manager::source_pause(long);
-// public: void c_xenon_audio_source_manager::source_prepare_for_unpause(long);
-// public: void c_xenon_audio_source_manager::source_unpause(long);
-// public: void c_xenon_audio_source_manager::source_set_initial_sample_offset(long, long);
-// public: void c_xenon_audio_source_manager::source_queue_sound(long, struct s_sound_permutation_chunk const *);
-// public: bool c_xenon_audio_source_manager::source_verify_sounds(long, struct s_sound_permutation_chunk const *, struct s_sound_permutation_chunk const *);
-// public: void c_xenon_audio_source_manager::source_signal_complete(long);
-// public: void c_xenon_audio_source_manager::source_stop(long);
-// public: short c_xenon_audio_source_manager::source_get_state(long);
-// public: bool c_xenon_audio_source_manager::source_just_finished_transition_chunk(long);
-// public: bool c_xenon_audio_source_manager::source_is_playing(long);
-// public: float c_xenon_audio_source_manager::source_get_bend(long, enum e_sound_sample_rate);
-// public: void c_xenon_audio_source_manager::stop_all(void);
-// public: bool c_xenon_audio_source_manager::any_sound_still_playing(void) const;
-// public: void c_xenon_audio_source_manager::player_voice_enable(long);
-// public: void c_xenon_audio_source_manager::player_voice_disable(long);
-// public: struct IXAudioVoice * c_xenon_audio_source_manager::get_player_voice(long);
-// public: void c_xenon_audio_source_manager::debug_sound_cache(class c_sound_cache_debugger *);
-// public: void c_xenon_audio_source_manager::render_debug(class c_sound_xaudio_xenon_mix_master const *);
-// public: void c_static_sized_dynamic_array<class c_platform_source_datum, 196>::clear(void);
-// public: long c_static_sized_dynamic_array<class c_platform_source_datum, 196>::count(void) const;
-// public: class c_platform_source_datum & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::add_element(void);
-// public: class c_platform_source_datum & c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::operator[](long);
-// public: class c_platform_source_datum * c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::get_element(long);
-// public: void s_static_array<short, 196>::set_all(short const &);
-// public: long c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>::count(void) const;
-// public: struct XAUDIOVOICEOUTPUTENTRY * c_array_operator_interface<class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>, struct XAUDIOVOICEOUTPUTENTRY>::get_elements(void);
-// public: c_big_flags<196>::c_big_flags<196>(void);
-// public: class c_platform_source_datum * c_static_sized_dynamic_array<class c_platform_source_datum, 196>::begin(void);
-// public: void c_static_sized_dynamic_array<class c_platform_source_datum, 196>::resize(long);
-// public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::new_element_index(void);
-// public: class c_platform_source_datum * c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::begin(void);
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::valid_index(long) const;
-// public: class c_static_sized_dynamic_array<class c_platform_source_datum, 196> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_platform_source_datum, 196> >::get_super_class(void);
-// public: struct XAUDIOVOICEOUTPUTENTRY * c_array_operator_interface<class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>, struct XAUDIOVOICEOUTPUTENTRY>::begin(void);
-// public: long c_static_sized_dynamic_array<class c_platform_source_datum, 196>::new_element_index(void);
-// private: class c_static_sized_dynamic_array<class c_platform_source_datum, 196> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::get_super_class(void);
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::count(void) const;
-// public: static long s_static_array<class c_platform_source_datum, 196>::get_count(void);
-// public: class c_platform_source_datum * s_static_array<class c_platform_source_datum, 196>::begin(void);
-// public: struct XAUDIOVOICEOUTPUTENTRY * c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>::begin(void);
-// public: class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY> * c_recursive_template_pattern<class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY> >::get_super_class(void);
-// public: class c_static_sized_dynamic_array<class c_platform_source_datum, 196> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_platform_source_datum, 196> >::get_super_class(void) const;
-// public: bool c_flags_no_init<enum e_platform_sound_source_bit, unsigned long, 16, struct s_default_enum_string_resolver>::test(enum e_platform_sound_source_bit) const;
-// public: bool c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::test(enum c_platform_source_datum::e_platform_source_xenon_bit) const;
-// public: unsigned short c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::get_unsafe(void) const;
-// short const * array_begin<short const, 5>(short const (&)[5]);
-// short const * array_end<short const, 5>(short const (&)[5]);
-// int std::accumulate<short const *, int>(short const *, short const *, int);
-// public: long & s_static_array<long, 5>::operator[]<long>(long);
-// public: struct s_player_voice_state & s_static_array<struct s_player_voice_state, 16>::operator[]<long>(long);
-// public: c_big_flags_typed<long, 196>::c_big_flags_typed<long, 196>(void);
-// public: short & s_static_array<short, 196>::operator[]<long>(long);
-// public: static bool s_static_array<class c_platform_source_datum, 196>::valid<long>(long);
-// public: void c_big_flags_typed_no_init<long, 196>::clear(void);
-// public: bool c_big_flags_typed_no_init<long, 196>::is_clear(void) const;
-// public: static bool c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::valid_bit(enum c_platform_source_datum::e_platform_source_xenon_bit);
-// private: static unsigned short c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::flag_size_type(enum c_platform_source_datum::e_platform_source_xenon_bit);
-// short const * std::_Checked_base<short const *>(short const *&);
-// int std::_Accumulate<short const *, int>(short const *, short const *, int);
-// public: static bool s_static_array<long, 5>::valid<long>(long);
-// public: static bool s_static_array<struct s_player_voice_state, 16>::valid<long>(long);
-// public: static bool s_static_array<short, 196>::valid<long>(long);
-// short const * std::_Checked_base<short const *>(short const *&, struct std::_Unchanged_checked_iterator_base_type_tag);
-// void std::_Debug_range<short const *>(short const *, short const *, wchar_t const *, unsigned int);
-// struct std::random_access_iterator_tag std::_Iter_cat<short const *>(short const *const &);
-// void std::_Debug_range2<short const *>(short const *, short const *, wchar_t const *, unsigned int, struct std::random_access_iterator_tag);
-// void std::_Debug_pointer<short>(short const *, wchar_t const *, unsigned int);
-// float XAudioSampleRateToPitch(unsigned long, unsigned long);
-// public: unsigned long IXAudioVoice::Release(void);
-// public: long IXAudioVoice::SetEffectState(unsigned char, unsigned char);
-// public: long IXAudioSourceVoice::GetVoiceFormat(struct XAUDIOSOURCEFORMAT *);
-// public: long IXAudioSourceVoice::GetStreamPosition(unsigned long *);
-// public: long IXAudioSourceVoice::GetPitch(float *);
-
-//public: void c_xenon_audio_source_manager::initialize(class c_xenon_audio_dsp_manager *, struct s_sound_preferences const *, class c_xenon_audio_output_manager *, void (*)(struct XAUDIOVOICEPACKETCALLBACK const *))
-//{
-//    mangled_ppc("?initialize@c_xenon_audio_source_manager@@QAAXPAVc_xenon_audio_dsp_manager@@PBUs_sound_preferences@@PAVc_xenon_audio_output_manager@@P6AXPBUXAUDIOVOICEPACKETCALLBACK@@@Z@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::dispose(void)
-//{
-//    mangled_ppc("?dispose@c_xenon_audio_source_manager@@QAAXXZ");
-//};
-
-//public: void c_xenon_audio_source_manager::update_source_status(struct s_platform_sound_status *)
-//{
-//    mangled_ppc("?update_source_status@c_xenon_audio_source_manager@@QAAXPAUs_platform_sound_status@@@Z");
-//};
-
-//public: class c_platform_source_datum * c_xenon_audio_source_manager::get_source(long)
-//{
-//    mangled_ppc("?get_source@c_xenon_audio_source_manager@@QAAPAVc_platform_source_datum@@J@Z");
-//};
-
-//public: long c_xenon_audio_source_manager::get_source_count(void) const
-//{
-//    mangled_ppc("?get_source_count@c_xenon_audio_source_manager@@QBAJXZ");
-//};
-
-//public: void c_xenon_audio_source_manager::begin_scene(void)
-//{
-//    mangled_ppc("?begin_scene@c_xenon_audio_source_manager@@QAAXXZ");
-//};
-
-//public: bool c_platform_source_datum::flushing(void) const
-//{
-//    mangled_ppc("?flushing@c_platform_source_datum@@QBA_NXZ");
-//};
-
-//public: bool c_platform_source_datum::is_playing(void) const
-//{
-//    mangled_ppc("?is_playing@c_platform_source_datum@@QBA_NXZ");
-//};
-
-//public: void c_xenon_audio_source_manager::end_scene(void)
-//{
-//    mangled_ppc("?end_scene@c_xenon_audio_source_manager@@QAAXXZ");
-//};
-
-//public: void c_xenon_audio_source_manager::xaudio_packet_callback(struct XAUDIOVOICEPACKETCALLBACK const *)
-//{
-//    mangled_ppc("?xaudio_packet_callback@c_xenon_audio_source_manager@@QAAXPBUXAUDIOVOICEPACKETCALLBACK@@@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::sync_playback(long)
-//{
-//    mangled_ppc("?sync_playback@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_initialize_for_playback(long, struct s_platform_sound_source_properties const *)
-//{
-//    mangled_ppc("?source_initialize_for_playback@c_xenon_audio_source_manager@@QAAXJPBUs_platform_sound_source_properties@@@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_pause(long)
-//{
-//    mangled_ppc("?source_pause@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_prepare_for_unpause(long)
-//{
-//    mangled_ppc("?source_prepare_for_unpause@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_unpause(long)
-//{
-//    mangled_ppc("?source_unpause@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_set_initial_sample_offset(long, long)
-//{
-//    mangled_ppc("?source_set_initial_sample_offset@c_xenon_audio_source_manager@@QAAXJJ@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_queue_sound(long, struct s_sound_permutation_chunk const *)
-//{
-//    mangled_ppc("?source_queue_sound@c_xenon_audio_source_manager@@QAAXJPBUs_sound_permutation_chunk@@@Z");
-//};
-
-//public: bool c_xenon_audio_source_manager::source_verify_sounds(long, struct s_sound_permutation_chunk const *, struct s_sound_permutation_chunk const *)
-//{
-//    mangled_ppc("?source_verify_sounds@c_xenon_audio_source_manager@@QAA_NJPBUs_sound_permutation_chunk@@0@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_signal_complete(long)
-//{
-//    mangled_ppc("?source_signal_complete@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::source_stop(long)
-//{
-//    mangled_ppc("?source_stop@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: short c_xenon_audio_source_manager::source_get_state(long)
-//{
-//    mangled_ppc("?source_get_state@c_xenon_audio_source_manager@@QAAFJ@Z");
-//};
-
-//public: bool c_xenon_audio_source_manager::source_just_finished_transition_chunk(long)
-//{
-//    mangled_ppc("?source_just_finished_transition_chunk@c_xenon_audio_source_manager@@QAA_NJ@Z");
-//};
-
-//public: bool c_xenon_audio_source_manager::source_is_playing(long)
-//{
-//    mangled_ppc("?source_is_playing@c_xenon_audio_source_manager@@QAA_NJ@Z");
-//};
-
-//public: float c_xenon_audio_source_manager::source_get_bend(long, enum e_sound_sample_rate)
-//{
-//    mangled_ppc("?source_get_bend@c_xenon_audio_source_manager@@QAAMJW4e_sound_sample_rate@@@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::stop_all(void)
-//{
-//    mangled_ppc("?stop_all@c_xenon_audio_source_manager@@QAAXXZ");
-//};
-
-//public: bool c_xenon_audio_source_manager::any_sound_still_playing(void) const
-//{
-//    mangled_ppc("?any_sound_still_playing@c_xenon_audio_source_manager@@QBA_NXZ");
-//};
-
-//public: void c_xenon_audio_source_manager::player_voice_enable(long)
-//{
-//    mangled_ppc("?player_voice_enable@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::player_voice_disable(long)
-//{
-//    mangled_ppc("?player_voice_disable@c_xenon_audio_source_manager@@QAAXJ@Z");
-//};
-
-//public: struct IXAudioVoice * c_xenon_audio_source_manager::get_player_voice(long)
-//{
-//    mangled_ppc("?get_player_voice@c_xenon_audio_source_manager@@QAAPAUIXAudioVoice@@J@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::debug_sound_cache(class c_sound_cache_debugger *)
-//{
-//    mangled_ppc("?debug_sound_cache@c_xenon_audio_source_manager@@QAAXPAVc_sound_cache_debugger@@@Z");
-//};
-
-//public: void c_xenon_audio_source_manager::render_debug(class c_sound_xaudio_xenon_mix_master const *)
-//{
-//    mangled_ppc("?render_debug@c_xenon_audio_source_manager@@QAAXPBVc_sound_xaudio_xenon_mix_master@@@Z");
-//};
-
-//public: void c_static_sized_dynamic_array<class c_platform_source_datum, 196>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@QAAXXZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_platform_source_datum, 196>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@QBAJXZ");
-//};
-
-//public: class c_platform_source_datum & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::add_element(void)
-//{
-//    mangled_ppc("?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@QAAAAVc_platform_source_datum@@XZ");
-//};
-
-//public: class c_platform_source_datum & c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::operator[](long)
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@QAAAAVc_platform_source_datum@@J@Z");
-//};
-
-//public: class c_platform_source_datum * c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@QAAPAVc_platform_source_datum@@J@Z");
-//};
-
-//public: void s_static_array<short, 196>::set_all(short const &)
-//{
-//    mangled_ppc("?set_all@?$s_static_array@F$0ME@@@QAAXABF@Z");
-//};
-
-//public: long c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@QBAJXZ");
-//};
-
-//public: struct XAUDIOVOICEOUTPUTENTRY * c_array_operator_interface<class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>, struct XAUDIOVOICEOUTPUTENTRY>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$c_array_operator_interface@V?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@UXAUDIOVOICEOUTPUTENTRY@@@@QAAPAUXAUDIOVOICEOUTPUTENTRY@@XZ");
-//};
-
-//public: c_big_flags<196>::c_big_flags<196>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags@$0ME@@@QAA@XZ");
-//};
-
-//public: class c_platform_source_datum * c_static_sized_dynamic_array<class c_platform_source_datum, 196>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@QAAPAVc_platform_source_datum@@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<class c_platform_source_datum, 196>::resize(long)
-//{
-//    mangled_ppc("?resize@?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@QAAXJ@Z");
-//};
-
-//public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@QAAJXZ");
-//};
-
-//public: class c_platform_source_datum * c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@QAAPAVc_platform_source_datum@@XZ");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@QBA_NJ@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_platform_source_datum, 196> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_platform_source_datum, 196> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@@@QAAPAV?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@XZ");
-//};
-
-//public: struct XAUDIOVOICEOUTPUTENTRY * c_array_operator_interface<class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>, struct XAUDIOVOICEOUTPUTENTRY>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@UXAUDIOVOICEOUTPUTENTRY@@@@QAAPAUXAUDIOVOICEOUTPUTENTRY@@XZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_platform_source_datum, 196>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@QAAJXZ");
-//};
-
-//private: class c_static_sized_dynamic_array<class c_platform_source_datum, 196> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@AAAPAV?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@XZ");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_platform_source_datum, 196>, class c_platform_source_datum>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@Vc_platform_source_datum@@@@QBAJXZ");
-//};
-
-//public: static long s_static_array<class c_platform_source_datum, 196>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Vc_platform_source_datum@@$0ME@@@SAJXZ");
-//};
-
-//public: class c_platform_source_datum * s_static_array<class c_platform_source_datum, 196>::begin(void)
-//{
-//    mangled_ppc("?begin@?$s_static_array@Vc_platform_source_datum@@$0ME@@@QAAPAVc_platform_source_datum@@XZ");
-//};
-
-//public: struct XAUDIOVOICEOUTPUTENTRY * c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@QAAPAUXAUDIOVOICEOUTPUTENTRY@@XZ");
-//};
-
-//public: class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY> * c_recursive_template_pattern<class c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@@@QAAPAV?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@XZ");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_platform_source_datum, 196> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_platform_source_datum, 196> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@@@QBAPBV?$c_static_sized_dynamic_array@Vc_platform_source_datum@@$0ME@@@XZ");
-//};
-
-//public: bool c_flags_no_init<enum e_platform_sound_source_bit, unsigned long, 16, struct s_default_enum_string_resolver>::test(enum e_platform_sound_source_bit) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_platform_sound_source_bit@@K$0BA@Us_default_enum_string_resolver@@@@QBA_NW4e_platform_sound_source_bit@@@Z");
-//};
-
-//public: bool c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::test(enum c_platform_source_datum::e_platform_source_xenon_bit) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_platform_source_xenon_bit@c_platform_source_datum@@G$0L@Us_default_enum_string_resolver@@@@QBA_NW4e_platform_source_xenon_bit@c_platform_source_datum@@@Z");
-//};
-
-//public: unsigned short c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::get_unsafe(void) const
-//{
-//    mangled_ppc("?get_unsafe@?$c_flags_no_init@W4e_platform_source_xenon_bit@c_platform_source_datum@@G$0L@Us_default_enum_string_resolver@@@@QBAGXZ");
-//};
-
-//short const * array_begin<short const, 5>(short const (&)[5])
-//{
-//    mangled_ppc("??$array_begin@$$CBF$04@@YAPBFAAY04$$CBF@Z");
-//};
-
-//short const * array_end<short const, 5>(short const (&)[5])
-//{
-//    mangled_ppc("??$array_end@$$CBF$04@@YAPBFAAY04$$CBF@Z");
-//};
-
-//int std::accumulate<short const *, int>(short const *, short const *, int)
-//{
-//    mangled_ppc("??$accumulate@PBFH@std@@YAHPBF0H@Z");
-//};
-
-//public: long & s_static_array<long, 5>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@J$04@@QAAAAJJ@Z");
-//};
-
-//public: struct s_player_voice_state & s_static_array<struct s_player_voice_state, 16>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_player_voice_state@@$0BA@@@QAAAAUs_player_voice_state@@J@Z");
-//};
-
-//public: c_big_flags_typed<long, 196>::c_big_flags_typed<long, 196>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags_typed@J$0ME@@@QAA@XZ");
-//};
-
-//public: short & s_static_array<short, 196>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@F$0ME@@@QAAAAFJ@Z");
-//};
-
-//public: static bool s_static_array<class c_platform_source_datum, 196>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Vc_platform_source_datum@@$0ME@@@SA_NJ@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 196>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_big_flags_typed_no_init@J$0ME@@@QAAXXZ");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 196>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_big_flags_typed_no_init@J$0ME@@@QBA_NXZ");
-//};
-
-//public: static bool c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::valid_bit(enum c_platform_source_datum::e_platform_source_xenon_bit)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_platform_source_xenon_bit@c_platform_source_datum@@G$0L@Us_default_enum_string_resolver@@@@SA_NW4e_platform_source_xenon_bit@c_platform_source_datum@@@Z");
-//};
-
-//private: static unsigned short c_flags_no_init<enum c_platform_source_datum::e_platform_source_xenon_bit, unsigned short, 11, struct s_default_enum_string_resolver>::flag_size_type(enum c_platform_source_datum::e_platform_source_xenon_bit)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_platform_source_xenon_bit@c_platform_source_datum@@G$0L@Us_default_enum_string_resolver@@@@CAGW4e_platform_source_xenon_bit@c_platform_source_datum@@@Z");
-//};
-
-//short const * std::_Checked_base<short const *>(short const *&)
-//{
-//    mangled_ppc("??$_Checked_base@PBF@std@@YAPBFAAPBF@Z");
-//};
-
-//int std::_Accumulate<short const *, int>(short const *, short const *, int)
-//{
-//    mangled_ppc("??$_Accumulate@PBFH@std@@YAHPBF0H@Z");
-//};
-
-//public: static bool s_static_array<long, 5>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@J$04@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct s_player_voice_state, 16>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_player_voice_state@@$0BA@@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<short, 196>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@F$0ME@@@SA_NJ@Z");
-//};
-
-//short const * std::_Checked_base<short const *>(short const *&, struct std::_Unchanged_checked_iterator_base_type_tag)
-//{
-//    mangled_ppc("??$_Checked_base@PBF@std@@YAPBFAAPBFU_Unchanged_checked_iterator_base_type_tag@0@@Z");
-//};
-
-//void std::_Debug_range<short const *>(short const *, short const *, wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("??$_Debug_range@PBF@std@@YAXPBF0PB_WI@Z");
-//};
-
-//struct std::random_access_iterator_tag std::_Iter_cat<short const *>(short const *const &)
-//{
-//    mangled_ppc("??$_Iter_cat@PBF@std@@YA?AUrandom_access_iterator_tag@0@ABQBF@Z");
-//};
-
-//void std::_Debug_range2<short const *>(short const *, short const *, wchar_t const *, unsigned int, struct std::random_access_iterator_tag)
-//{
-//    mangled_ppc("??$_Debug_range2@PBF@std@@YAXPBF0PB_WIUrandom_access_iterator_tag@0@@Z");
-//};
-
-//void std::_Debug_pointer<short>(short const *, wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("??$_Debug_pointer@F@std@@YAXPBFPB_WI@Z");
-//};
-
-//float XAudioSampleRateToPitch(unsigned long, unsigned long)
-//{
-//    mangled_ppc("?XAudioSampleRateToPitch@@YAMKK@Z");
-//};
-
-//public: unsigned long IXAudioVoice::Release(void)
-//{
-//    mangled_ppc("?Release@IXAudioVoice@@QAAKXZ");
-//};
-
-//public: long IXAudioVoice::SetEffectState(unsigned char, unsigned char)
-//{
-//    mangled_ppc("?SetEffectState@IXAudioVoice@@QAAJEE@Z");
-//};
-
-//public: long IXAudioSourceVoice::GetVoiceFormat(struct XAUDIOSOURCEFORMAT *)
-//{
-//    mangled_ppc("?GetVoiceFormat@IXAudioSourceVoice@@QAAJPAUXAUDIOSOURCEFORMAT@@@Z");
-//};
-
-//public: long IXAudioSourceVoice::GetStreamPosition(unsigned long *)
-//{
-//    mangled_ppc("?GetStreamPosition@IXAudioSourceVoice@@QAAJPAK@Z");
-//};
-
-//public: long IXAudioSourceVoice::GetPitch(float *)
-//{
-//    mangled_ppc("?GetPitch@IXAudioSourceVoice@@QAAJPAM@Z");
-//};
-

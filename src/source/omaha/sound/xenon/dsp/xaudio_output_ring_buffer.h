@@ -6,19 +6,11 @@
 
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\memory\wrapped_arrays.h"
+#include "omaha\sound\xenon\xaudio_effects.h"
 
 /* ---------- constants */
 
-#define XAUDIOFRAMESIZE_NATIVE 256
-
 /* ---------- definitions */
-
-enum XAUDIOENGINECALLBACKTYPE
-{
-	XAUDIOENGINECALLBACKTYPE_FRAMESTART = 0
-};
-
-typedef void (*PFNXAUDIOENGINECALLBACK)(void * context);
 
 class c_xaudio_output_ring_buffer
 {
@@ -45,8 +37,6 @@ private:
 };
 
 /* ---------- prototypes */
-
-extern "C" long XAudioRegisterEngineCallback(XAUDIOENGINECALLBACKTYPE type, PFNXAUDIOENGINECALLBACK callback, void * context, void ** registered_callback);
 
 /* ---------- globals */
 

@@ -130,6 +130,9 @@ public:
     }
 
     template<typename t_index>
+    t_type const & element(t_index index) const;
+
+    template<typename t_index>
     static bool valid(t_index index)
     {
         return index >= 0 && index < k_element_count;

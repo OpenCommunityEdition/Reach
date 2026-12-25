@@ -22,12 +22,30 @@ enum e_sound_compression
     k_number_of_sound_compressions,
 };
 
+enum
+{
+    SOUND_DEFINITION_TAG = 'snd!',
+    LOOPING_SOUND_DEFINITION_TAG = 'lsnd',
+};
+
 /* ---------- definitions */
 
 struct sound_definition
 {
 public:
     e_sound_compression get_compression(void) const;
+};
+
+struct s_sound_permutation_chunk;
+struct s_tag_field;
+struct s_tag_resource;
+struct s_platform_sound_playback_definition;
+
+struct s_sound_globals_definition
+{
+    unsigned char pad_00[0x10];
+    s_tag_reference sound_effect_collection;
+    unsigned char pad_20[0x5C - 0x20];
 };
 
 struct s_facial_animation;
@@ -52,8 +70,24 @@ extern s_facial_animation * sound_definition_get_facial_animation(sound_definiti
 extern s_facial_animation_permutation * sound_definition_try_and_get_facial_animation_permutation(s_facial_animation const * facial_animation, long permutation_index);
 extern s_facial_animation_curve * sound_definition_get_facial_animation_curve(s_facial_animation_permutation const * facial_animation_permutation, long curve_index);
 extern unsigned char * sound_definition_get_facial_animation_curve_data(s_facial_animation const * facial_animation, s_facial_animation_curve const * curve);
+extern char const * sound_permutation_chunk_get_debug_name(s_sound_permutation_chunk * chunk);
+extern long sound_permutation_chunk_get_debug_index(s_sound_permutation_chunk * chunk);
+extern s_tag_resource * sound_definition_try_and_get_facial_animation_tag_resource(sound_definition * definition);
+extern s_platform_sound_playback_definition const * sound_definition_try_and_get_platform_playback(sound_definition const * sound);
+extern bool convert_legacy_sound_real_field_tag(
+    unsigned long group_tag,
+    s_tag_field const * old_field,
+    long old_count,
+    long old_element_size,
+    void * old_element,
+    s_tag_field const * new_field,
+    long new_count,
+    long new_element_size,
+    void * new_element);
 
 /* ---------- globals */
+
+extern long const sound_sample_rate_samples_per_second[];
 
 /* ---------- public code */
 

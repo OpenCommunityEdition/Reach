@@ -50,7 +50,11 @@ struct s_structure_super_node_traversal_geometry
 struct structure_cluster
 {
     real_rectangle3d bounds;
-    unsigned char unknown_18[0x40 - 0x18];
+    unsigned char unknown_18[0x1C - 0x18];
+    short acoustics_palette_index;
+    short acoustics_sound_cluster_index;
+    unsigned char unknown_20[0x34 - 0x20];
+    s_tag_block portal_indices;
     short mesh_index;
     s_tag_block seam_indices;
     unsigned char unknown_50[0x8C - 0x50];
@@ -60,7 +64,9 @@ struct cluster_portal
 {
     unsigned char unknown_00[0x28];
     s_static_array<short, 2> cluster_indices;
-    unsigned char unknown_2C[0x50 - 0x2C];
+    unsigned char unknown_2C[0x3C - 0x2C];
+    float bounding_radius;
+    unsigned char unknown_40[0x50 - 0x40];
 };
 
 struct s_structure_bsp_resources

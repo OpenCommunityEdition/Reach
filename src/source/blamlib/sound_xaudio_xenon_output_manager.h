@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\wrapped_arrays.h"
+#include "omaha\sound\sound_xaudio_xenon.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_xenon_audio_output_manager
+{
+public:
+    c_wrapped_array<XAUDIOVOICEOUTPUTENTRY> get_source_output(e_sound_channel_type channel_type);
+};
 
 /* ---------- prototypes */
 

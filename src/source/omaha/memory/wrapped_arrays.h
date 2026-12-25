@@ -322,7 +322,12 @@ public:
 		c_basic_buffer<t_type> const * m_buffer;
 	};
 
-	c_basic_buffer(void);
+	c_basic_buffer(void)
+	{
+		m_data = NULL;
+		m_size = 0;
+	}
+
 	c_basic_buffer(t_type * start, t_type * end)
 	{
 		m_data = start;
@@ -471,13 +476,33 @@ public:
 	long bit_count(void) const;
 	unsigned long const * get_bits(void) const { return get_super_class()->get_bits_internal(); }
 	unsigned long * get_bits_unsafe(void);
+
+private:
+	bool verify_index(unsigned long index) const;
+	unsigned long const * get_bit_storage(void) const { return get_super_class()->get_bit_storage(); }
 };
+
+template<typename t_interface>
+bool c_bit_vector_operator_interface<t_interface>::test(long index) const
+{
+#line 1158
+	assert_tag_debug_untracked_jul_11_2011(1158, verify_index(index));
+	unsigned long const * bit_storage = get_bit_storage();
+	return (bit_storage[index >> k_int32_bits_bits] & (1 << (index & (k_int32_bits - 1)))) != 0;
+}
 
 class c_wrapped_flags :
 	public c_bit_vector_operator_interface<c_wrapped_flags>
 {
+	friend class c_bit_vector_operator_interface<c_wrapped_flags>;
+
 public:
-	c_wrapped_flags(void);
+	c_wrapped_flags(void) :
+		m_bit_storage(NULL),
+		m_bit_count(0)
+	{
+	}
+
 	long bit_count(void) const;
 	void set_bits(void * bits, unsigned long max_bit_count);
 	unsigned long const * get_bits_internal(void) const { return static_cast<unsigned long const *>(m_bit_storage); }
@@ -489,6 +514,8 @@ public:
 	}
 
 private:
+	unsigned long const * get_bit_storage(void) const;
+
 	void * m_bit_storage;
 	long m_bit_count;
 };

@@ -38,7 +38,9 @@ struct scenario
     s_tag_data hs_string_constants;
     unsigned char pad_444[0x4D0 - 0x444];
     s_tag_block hs_unit_seats;
-    unsigned char pad_4DC[0x760 - 0x4DC];
+    unsigned char pad_4DC[0x604 - 0x4DC];
+    s_tag_reference sound_effect_collection;
+    unsigned char pad_614[0x760 - 0x614];
     s_tag_block objectives;
 };
 
@@ -134,6 +136,7 @@ extern void global_scenario_handle_tag_reloads(void);
 // bool global_structure_design_is_active(long);
 extern unsigned long global_structure_bsp_active_mask_get(void);
 // bool global_structure_bsp_is_active(long);
+extern bool global_structure_bsp_is_active(long structure_bsp_index);
 // bool global_cinematic_zone_is_active(long);
 // unsigned long scenario_get_touched_bsp_mask_internal(void);
 // unsigned long global_designer_zone_active_mask_get(void);
@@ -191,6 +194,7 @@ extern void scenario_location_from_point(struct s_location * location, union rea
 // public: s_water_physics_test_sphere_result::s_water_physics_test_sphere_result(void);
 // float scenario_position_water_depth(union real_point3d const *);
 // long scenario_zone_set_index_get(void);
+extern long scenario_zone_set_index_get(void);
 // long scenario_zone_set_index_from_string(char const *);
 extern char const * scenario_zone_set_string_get(void);
 // char const * scenario_zone_set_string_get(long);

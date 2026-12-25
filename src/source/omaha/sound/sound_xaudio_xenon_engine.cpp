@@ -40,7 +40,7 @@ static XAUDIOFXINIT const * g_mastering_voice_effects[] =
     &k_peak_meter_effect_init.EffectInit,
 };
 
-static XAUDIOFXCHAIN const k_mastering_voice_effect_chain =
+static XAUDIOVOICEFXCHAIN const k_mastering_voice_effect_chain =
 {
     NUMBEROF(g_mastering_voice_effects),
     g_mastering_voice_effects,

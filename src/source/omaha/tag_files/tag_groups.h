@@ -76,6 +76,7 @@ extern void tag_iterator_new(tag_iterator * iterator, unsigned long key_group_ta
 extern long tag_iterator_next(tag_iterator * iterator);
 extern void tag_groups_clear_changes(enum e_tag_reload_stage reload_stage);
 extern void * tag_get(unsigned long group_tag, long tag_index);
+extern long tag_load(unsigned long group_tag, char const * name, unsigned long flags);
 extern unsigned long tag_get_group_tag(long tag_index);
 extern void tag_block_initialize(s_tag_block * block, s_tag_block_definition const * definition);
 extern s_tag_group const * tag_group_get(unsigned long group_tag);
@@ -115,6 +116,7 @@ extern void destroy_byte_swap_codes_for_struct_definition_nonrecursive(s_tag_str
 extern void verify_block_field_definitions(s_tag_block_definition * block_definition, c_tag_identifier_unique_set * unique_identifiers);
 extern bool reference_points_somewhere(s_tag_reference const * reference);
 extern void tag_reference_copy(s_tag_reference const * source_reference, s_tag_reference * destination_reference);
+extern bool tag_rename(long tag_index, char const * name);
 
 /* ---------- globals */
 

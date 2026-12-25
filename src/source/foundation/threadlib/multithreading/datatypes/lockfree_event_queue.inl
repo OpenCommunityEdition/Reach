@@ -133,7 +133,8 @@ t_event_type * t_event_queue<t_event_type, k_maximum_count>::allocate_event(void
 template<typename t_event_type, long k_maximum_count>
 t_event_type * t_event_queue<t_event_type, k_maximum_count>::try_to_allocate_event(void)
 {
-    t_event_type * new_event = static_cast<t_event_type *>(synchronized_list_pop(&m_free_list));
+    s_synchronized_list_entry * popped_entry = synchronized_list_pop(&m_free_list);
+    t_event_type * new_event = static_cast<t_event_type *>(popped_entry);
     assert_tag_debug_untracked_jul_11_2011(200, m_initialized);
     assert_tag_debug_untracked_jul_11_2011(202, new_event==NULL || valid_event(new_event));
     return new_event;

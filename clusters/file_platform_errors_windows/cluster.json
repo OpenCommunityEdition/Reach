@@ -1,0 +1,33 @@
+{
+  "cluster": "file_platform_errors_windows",
+  "description": "file platform error helpers (3 functions, 240B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_platform_errors_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_platform_errors_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "file_platform_get_error",
+      "symbol": "?file_platform_get_error@@YAXPAUs_file_platform_error@@@Z",
+      "rva": "0x83755118",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/files/file_platform_errors_windows.cpp"
+    },
+    {
+      "name": "file_platform_clear_last_error",
+      "symbol": "?file_platform_clear_last_error@@YAXXZ",
+      "rva": "0x83755158",
+      "size_bytes": 36,
+      "tu_file": "src/source/foundation/baselib/files/file_platform_errors_windows.cpp"
+    },
+    {
+      "name": "file_platform_format_error",
+      "symbol": "?file_platform_format_error@@YAXPBUs_file_platform_error@@PADJ@Z",
+      "rva": "0x83755180",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/files/file_platform_errors_windows.cpp"
+    }
+  ]
+}

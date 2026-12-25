@@ -44,6 +44,7 @@ enum e_simulation_world_state
 /* ---------- definitions */
 
 class c_simulation_entity_database;
+class c_simulation_event_handler;
 class c_network_time_statistics;
 class c_network_time_variance_statistics;
 struct s_game_results_game_engine_snapshot;
@@ -92,6 +93,7 @@ public:
     e_simulation_world_state get_state(void) const;
     e_simulation_world_type get_world_type(void) const;
     long get_machine_index(void) const;
+    long get_machine_index_by_identifier(s_machine_identifier const * machine_identifier) const;
     void get_machine_identifier(s_machine_identifier * out_identifier) const;
     void set_machine_index(long machine_index);
     void set_machine_identifier(s_machine_identifier const * identifier);
@@ -106,6 +108,7 @@ public:
     c_simulation_view * get_client_view_by_machine_index(long machine_index);
     c_simulation_view * get_view_by_observer(long observer_index);
     c_simulation_entity_database * get_entity_database(void);
+    c_simulation_event_handler * get_event_handler(void);
     long get_view_count(void) const;
     c_simulation_view * get_view_by_index(long view_index);
     c_network_time_statistics * get_update_queue_length_statistics(long machine_index);

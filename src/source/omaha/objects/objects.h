@@ -44,6 +44,7 @@ enum e_object_header_flags
 {
     _object_header_active_bit = 0,
     _object_header_connected_to_map_bit = 1,
+    _object_header_being_deleted_bit = 5,
 };
 
 struct s_object_data_flags_string_resolver;
@@ -76,7 +77,7 @@ struct object_region_information
 struct object_header_datum
 {
     unsigned short identifier;
-    unsigned short pad2;
+    unsigned short flags;
     unsigned char type;
     unsigned char pad5[3];
     long m_unknown_08;

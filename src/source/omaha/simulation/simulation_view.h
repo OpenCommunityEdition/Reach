@@ -244,7 +244,7 @@ public:
     c_flags_no_init<long, unsigned long, 16> get_acknowledged_player_mask(void) const;
     c_replication_control_view * get_control_view(void);
 
-    long get_machine_index(void) const;
+    long get_world_view_index(void) const;
     long get_channel_index(void) const;
     c_network_channel * get_channel(void) const;
     char const * get_machine_name(void) const;
@@ -312,6 +312,17 @@ public:
         return m_view_death_reason != 0;
     }
 
+    bool established(void) const
+    {
+        bool result = false;
+        assert_tag_debug_untracked_jul_11_2011(707, exists());
+        if (m_channel != NULL)
+        {
+            result = m_channel_interface.established();
+        }
+        return result;
+    }
+
     void get_machine_identifier(s_machine_identifier * identifier) const
     {
         assert_tag_debug_untracked_jul_11_2011(728, identifier);
@@ -319,11 +330,18 @@ public:
         *identifier = m_machine_identifier;
     }
 
+    long get_machine_index(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(739, exists());
+        assert_tag_debug_untracked_jul_11_2011(740, m_remote_machine_index!=NONE);
+        return m_remote_machine_index;
+    }
+
     void set_machine_index(long new_machine_index)
     {
         assert_tag_debug_untracked_jul_11_2011(748, exists());
         assert_tag_debug_untracked_jul_11_2011(749, new_machine_index>=0 && new_machine_index<k_network_maximum_machines_per_session);
-        m_machine_index = new_machine_index;
+        m_remote_machine_index = new_machine_index;
     }
 
     void set_machine_name(char const * name)
@@ -346,7 +364,7 @@ private:
     c_simulation_world * m_world; // 0x10
     long m_world_view_index; // 0x14
     s_machine_identifier m_machine_identifier; // 0x18
-    long m_machine_index; // 0x20
+    long m_remote_machine_index; // 0x20
     char m_machine_name[16]; // 0x24
     mutable char m_view_description[32]; // 0x34
     c_network_channel_manager * m_channel_manager; // 0x54

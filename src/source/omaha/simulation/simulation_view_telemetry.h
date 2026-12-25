@@ -30,7 +30,7 @@ struct s_simulation_view_player_telemetry_data
 
 struct s_simulation_view_telemetry_data
 {
-    c_simulation_view_telemetry_provider const * telemetry_provider; // 0x0
+    c_simulation_view_telemetry_provider const * provider; // 0x0
     bool joining; // 0x4
     unsigned long player_acknowledged_mask; // 0x8
     long number_of_players; // 0xC

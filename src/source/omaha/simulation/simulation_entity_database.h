@@ -19,6 +19,8 @@ enum e_simulation_entity_flag
 
 /* ---------- definitions */
 
+class c_replication_outgoing_event;
+
 struct s_simulation_entity
 {
     long entity_index;
@@ -54,6 +56,8 @@ public:
     void notify_delete_entity(long entity_index);
     char const * get_entity_type_name(e_simulation_entity_type entity_type) const;
     bool entity_is_required_to_join(long entity_index) const;
+    void event_reference_add(long entity_index, c_replication_outgoing_event const * event);
+    void event_reference_remove(long entity_index, c_replication_outgoing_event const * event);
 };
 
 /* ---------- prototypes */

@@ -104,6 +104,7 @@ private:
 extern bool player_get_female_voice(long player_index);
 
 extern long player_index_from_absolute_player_index(long absolute_player_index);
+extern long player_try_and_get_player_index_from_absolute_player_index(long absolute_player_index);
 extern long player_get_unit_index_even_if_dead(long player_index);
 extern bool player_identifier_compare(s_player_identifier const * a, s_player_identifier const * b);
 extern long players_find_by_player_xuid(unsigned __int64 * player_xuid);
@@ -117,6 +118,7 @@ extern void player_delete(long player_index);
 extern void player_swap(long player1_index, long player2_index);
 extern void player_set_configuration(long player_index, s_player_configuration const * configuration);
 extern void players_get_machines(unsigned long * out_machine_valid_mask, s_machine_identifier * out_machine_identifiers);
+extern s_machine_identifier const * players_get_machine_identifier(long machine_index);
 extern bool players_get_local_machine(s_machine_identifier * out_machine_identifier);
 extern void players_set_local_machine(s_machine_identifier const * machine_identifier);
 extern void players_set_machines(unsigned long machine_valid_mask, s_machine_identifier const * machine_identifiers);

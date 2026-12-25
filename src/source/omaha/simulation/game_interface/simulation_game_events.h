@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
+/* ---------- constants */
+
 enum e_simulation_event_type
 {
 	_simulation_event_type_damage_aftermath = 0,
@@ -62,13 +66,23 @@ enum e_simulation_event_type
 	k_simulation_event_type_count,
 };
 
-/* ---------- constants */
-
 /* ---------- definitions */
+
+class c_simulation_event_handler;
 
 /* ---------- prototypes */
 
-extern void simulation_event_generate_for_remote_peers(e_simulation_event_type event_type, long reference_count, long const * references, long block_simulation_view_index, long payload_size, void const * payload);
+extern void simulation_event_generate_for_authority(e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, long event_payload_size, void * event_payload);
+extern void simulation_event_generate_for_clients(e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, long exclude_player_index, long event_payload_size, void const * event_payload);
+extern void simulation_event_generate_for_client(e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, long exclusive_player_index, long event_payload_size, void const * event_payload);
+extern void simulation_event_generate_for_client_player_list(e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, long const * exclusive_player_indices, long exclusive_player_count, long event_payload_size, void const * event_payload);
+extern void simulation_event_generate_for_client_player_mask(e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, c_flags_no_init<long, unsigned long, 16, s_default_enum_string_resolver> exclusive_player_mask, long event_payload_size, void const * event_payload);
+extern void simulation_event_generate_for_simulation_queue(e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, long event_payload_size, void * event_payload);
+extern void simulation_event_generate_for_remote_peers(e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, long exclude_player_index, long event_payload_size, void const * event_payload);
+extern void simulation_event_build_entity_reference_indices(long object_reference_count, long const * object_reference_indices, long * reference_entity_indices_out, long reference_entity_indices_count, e_simulation_event_type event_type, c_simulation_event_handler const * event_handler);
+extern void event_handler_send_event(unsigned long send_machine_mask, e_simulation_event_type event_type, long object_reference_count, long const * object_reference_indices, long event_payload_size, void const * event_payload);
+extern char const * simulation_event_get_name(e_simulation_event_type event_type);
+extern long simulation_try_and_get_player_index_from_absolute_player_index(long absolute_player_index, e_simulation_event_type event_type);
 
 /* ---------- globals */
 

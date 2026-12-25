@@ -124,7 +124,7 @@ void c_simulation_view::initialize_view(
     m_view_datum_index = view_datum_index;
     m_distributed_view = distributed_view;
     m_machine_identifier = *remote_machine_identifier;
-    m_machine_index = remote_machine_index;
+    m_remote_machine_index = remote_machine_index;
     csstrnzcpy(m_machine_name, remote_machine_name, sizeof(m_machine_name));
     m_world = NULL;
     m_world_view_index = NONE;
@@ -180,7 +180,7 @@ void c_simulation_view::destroy_view(void)
 char const * c_simulation_view::get_view_description(void) const
 {
     char const * description = NULL;
-    csnzprintf(m_view_description, sizeof(m_view_description), "v%d/m%d/%s", m_world_view_index, m_machine_index, m_machine_name);
+    csnzprintf(m_view_description, sizeof(m_view_description), "v%d/m%d/%s", m_world_view_index, m_remote_machine_index, m_machine_name);
     description = m_view_description;
     return description;
 }

@@ -55,7 +55,7 @@ void const * c_simulation_view_telemetry_provider::get_telemetry_for_for_view(vo
     c_simulation_world * world = m_view->get_world();
     assert_tag_debug_untracked_jul_11_2011(51, world);
 
-    m_telemetry_data.telemetry_provider = this;
+    m_telemetry_data.provider = this;
     m_telemetry_data.number_of_players = 0;
 
     if (m_view->is_client_view())

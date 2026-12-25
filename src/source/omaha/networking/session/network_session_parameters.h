@@ -194,6 +194,11 @@ class c_network_session_parameter_ui_game_mode :
 public:
     e_gui_game_mode const * get(void) const;
     bool set(e_gui_game_mode mode);
+    bool request_change(e_gui_game_mode mode);
+
+private:
+    virtual bool handle_change_request_payload(void const * payload);
+    void clear_session_parameters_for_ui_mode_transition(void);
 };
 
 struct s_network_session_parameter_initial_participants

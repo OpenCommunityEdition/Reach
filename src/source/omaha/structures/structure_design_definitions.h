@@ -4,9 +4,17 @@
 
 /* ---------- headers */
 
+#include "omaha\structures\structure_physics_definitions.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct s_structure_design
+{
+    unsigned char m_pad_00[0x30];
+    s_structure_design_physics physics;
+};
 
 /* ---------- prototypes */
 

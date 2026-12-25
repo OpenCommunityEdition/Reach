@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\math\real_math.h"
+#include "omaha\physics\impacts.h"
 
 /* ---------- constants */
 
@@ -159,9 +160,37 @@ public:
     bool calculate_local_space_physics_bounding_box(long rigid_body_index, real_rectangle3d * bounding_box) const;
     void calculate_object_transform(real_matrix4x3 * transform) const;
     void set_rigid_body_linear_velocity(long rigid_body_index, vector3d const * linear_velocity);
+    c_global_material_type get_rigid_body_material_type(long rigid_body_index) const;
+    void get_rigid_body_linear_velocity_at_point(long rigid_body_index, vector3d * linear_velocity, real_point3d const * point) const;
+    void set_rigid_body_angular_velocity(long rigid_body_index, vector3d const * angular_velocity);
+    void rigid_body_apply_acceleration_at_point(long rigid_body_index, real_point3d const * point, vector3d const * acceleration, float scale);
+    bool make_space_for_new_impact(float score, long object_index);
+    void add_impact(long impact_index);
+    long find_impact_which_includes_contact(c_impact::s_contact_description const * description, bool exact) const;
+
+    long get_impact_count(void) const
+    {
+        long impact_count;
+        if (m_impact_array_index == NONE)
+        {
+            impact_count = 0;
+        }
+        else
+        {
+            impact_count = impact_array_impact_count(m_impact_array_index);
+        }
+        return impact_count;
+    }
+
+    long get_impact_datum_index(long index) const
+    {
+        return impact_array_impact_get(m_impact_array_index, index);
+    }
 
 private:
-    unsigned char m_data[144];
+    unsigned char m_data[0x1C];
+    long m_impact_array_index; // 0x1C
+    unsigned char m_data_20[144 - 0x20];
 };
 
 /* ---------- prototypes */

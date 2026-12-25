@@ -21,6 +21,18 @@ enum e_multiplayer_object_type
     k_multiplayer_object_type_count = 28
 };
 
+enum e_water_density_type
+{
+    _water_density_type_default = 0,
+    _water_density_type_super_floater,
+    _water_density_type_floater,
+    _water_density_type_neutral,
+    _water_density_type_sinker,
+    _water_density_type_super_sinker,
+    _water_density_type_none,
+    k_water_density_count,
+};
+
 /* ---------- definitions */
 
 struct s_multiplayer_object_type_string_resolver;
@@ -35,9 +47,16 @@ struct s_multiplayer_object_properties
 struct s_object_definition_fields
 {
     short type;
-    unsigned char m_pad_02[0x64 - 0x02];
+    unsigned char m_pad_02[0x26 - 0x02];
+    unsigned char sweetener_size;
+    unsigned char water_density_type;
+    unsigned char m_pad_28[0x64 - 0x28];
     s_tag_reference model;
-    unsigned char m_pad_74[0x150 - 0x74];
+    unsigned char m_pad_74[0xC0 - 0x74];
+    s_tag_reference material_effects;
+    unsigned char m_pad_D0[0x114 - 0xD0];
+    s_tag_block water_physics_hull_surfaces;
+    unsigned char m_pad_120[0x150 - 0x120];
     s_tag_block multiplayer_object;
 };
 

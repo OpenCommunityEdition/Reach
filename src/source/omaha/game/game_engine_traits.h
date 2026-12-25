@@ -10,6 +10,7 @@
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\cache\security_functions.h"
 #include "omaha\cseries\cseries.h"
+#include "omaha\game\materials.h"
 #include "omaha\game\megalogamengine\string_table.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
@@ -324,6 +325,9 @@ struct s_game_globals
 {
     unsigned char m_pad[0x230];
     s_tag_reference multiplayer_globals;
+    unsigned char m_pad_240[0x620 - 0x240];
+    c_global_material_type global_water_material_type;
+    c_global_material_type global_air_material_type;
 };
 
 struct s_multiplayer_universal_globals_definition

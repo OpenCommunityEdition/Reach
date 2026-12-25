@@ -9,6 +9,7 @@
 #include "omaha\game\game_allegiance.h"
 #include "omaha\math\real_math.h"
 #include "omaha\objects\object_types.h"
+#include "baselib\synchronized_value_windows.h"
 
 struct s_location;
 
@@ -27,6 +28,19 @@ enum e_object_damage_flags
     _object_passed_shield_damage_threshold_bit,
     _object_dead_bit,
     k_object_damage_flag_count = 25,
+};
+
+enum e_object_physics_flags
+{
+    _object_physics_at_rest_bit = 10,
+    _object_physics_in_water_bit = 11,
+    k_object_physics_flag_count = 28,
+};
+
+enum e_object_header_flags
+{
+    _object_header_active_bit = 0,
+    _object_header_connected_to_map_bit = 1,
 };
 
 struct s_object_data_flags_string_resolver;
@@ -78,11 +92,18 @@ struct s_object_data
         };
     };
     real_point3d position;
-    unsigned char pad2C[0x88 - 0x2C];
+    unsigned char pad2C[0x68 - 0x2C];
+    vector3d linear_velocity;
+    unsigned char pad74[0x88 - 0x74];
     c_object_identifier m_object_identifier;
     unsigned char pad90[0x3C];
     long havok_component_index;
-    unsigned char padD0[0x38];
+    long water_physics_cache_index;
+    unsigned char padD4[0xDC - 0xD4];
+    c_flags_no_init<e_object_physics_flags, unsigned long, k_object_physics_flag_count> physics_flags;
+    unsigned char padE0[0xE4 - 0xE0];
+    short water_ticks;
+    unsigned char padE6[0x108 - 0xE6];
     long m_unknown_108;
     unsigned char pad10C[0x30];
     c_flags_no_init<e_object_damage_flags, unsigned long, k_object_damage_flag_count> damage_flags;
@@ -208,6 +229,10 @@ struct s_object_definition
 
 extern __declspec(thread) s_data_array * object_header_data;
 extern bool debug_objects_sentinel_physics_ignore_lag;
+extern c_synchronized_int32 g_objects_move_in_progress;
+extern bool debug_objects;
+extern bool debug_objects_vehicle_effects;
+extern bool debug_objects_vehicle_physics;
 
 /* ---------- prototypes */
 
@@ -233,6 +258,8 @@ extern real_point3d * object_get_origin_interpolated(long object_index, real_poi
 extern real_matrix4x3 * object_get_world_matrix_interpolated(long object_index, real_matrix4x3 * matrix);
 extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);
 extern void object_get_uninterpolated_version_of_node_or_marker_transform(long object_index, real_matrix4x3 const * transform, real_matrix4x3 * uninterpolated_transform);
+extern real_point3d * object_get_center_of_mass(long object_index, real_point3d * center_of_mass);
+extern bool object_get_localized_velocities(long object_index, vector3d * linear_velocity, vector3d * angular_velocity, vector3d * local_linear_velocity, vector3d * local_angular_velocity);
 extern long object_get_visible_name_index(long object_index);
 extern void unit_get_head_position(long unit_index, real_point3d * position);
 extern bool unit_get_body_position(long unit_index, real_point3d * position);
@@ -243,5 +270,12 @@ extern bool object_is_running_sync_action(long object_index);
 
 extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);
+
+/* ---------- public code */
+
+inline bool objects_move_in_progress(void)
+{
+    return g_objects_move_in_progress.peek() > 0;
+}
 
 #endif // __OBJECTS_H__

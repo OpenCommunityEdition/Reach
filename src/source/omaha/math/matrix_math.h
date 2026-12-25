@@ -19,6 +19,10 @@
 extern real_point3d * matrix4x3_transform_point(real_matrix4x3 const * m, real_point3d const * p, real_point3d * result);
 extern real_point3d * matrix4x3_inverse_transform_point(real_matrix4x3 const * m, real_point3d const * p, real_point3d * result);
 extern vector3d * matrix4x3_inverse_transform_vector(real_matrix4x3 const * m, vector3d const * v, vector3d * result);
+extern matrix3x3 * matrix3x3_multiply(matrix3x3 const * a, matrix3x3 const * b, matrix3x3 * result);
+extern matrix3x3 * matrix3x3_transpose(matrix3x3 const * matrix, matrix3x3 * result);
+extern vector3d * matrix3x3_transform_vector(matrix3x3 const * matrix, vector3d const * vector, vector3d * result);
+extern void matrix4x3_from_point_and_nonaxial_forward_and_left(real_matrix4x3 * matrix, real_point3d const * point, vector3d const * forward, vector3d const * left);
 extern void matrix4x3_rotation_from_quaternion(real_matrix4x3 * matrix, real32_quaternion const * quaternion);
 extern real32_quaternion * matrix3x3_rotation_to_quaternion(matrix3x3 const * __restrict matrix, real32_quaternion * __restrict quaternion);
 

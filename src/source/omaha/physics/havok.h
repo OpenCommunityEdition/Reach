@@ -4,39 +4,12 @@
 
 /* ---------- headers */
 
+#include "omaha\physics\havok_base.h"
 #include "omaha\math\real_math.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
-
-class __declspec(align(16)) hkVector4
-{
-public:
-    hkVector4(void);
-
-    float m_quad[4];
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename t_type>
-class hkArrayBase
-{
-public:
-    t_type & operator[](int index);
-    t_type const & operator[](int index) const;
-    int getSize(void) const;
-
-    t_type * m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename t_type, typename t_allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<t_type>
-{
-};
 
 class hkpEntity;
 
@@ -104,15 +77,6 @@ public:
     void getCinfo(hkpRigidBodyCinfo & info) const;
     hkVector4 const & getLinearVelocity(void) const;
     hkVector4 const & getAngularVelocity(void) const;
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject(void);
-
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
 };
 
 enum hkpShapeType
@@ -189,6 +153,44 @@ public:
 
     hkVector4 m_info;
     hkArray<unsigned char> m_data;
+};
+
+class hkpMoppPrimitiveInfo
+{
+public:
+    unsigned int ID;
+};
+
+class hkpMoppVirtualMachine
+{
+public:
+    hkpMoppVirtualMachine(void)
+    {
+    }
+
+    ~hkpMoppVirtualMachine(void)
+    {
+    }
+
+protected:
+    hkArray<hkpMoppPrimitiveInfo> * m_primitives_out;
+};
+
+class hkpMoppRayVirtualMachine : public hkpMoppVirtualMachine
+{
+public:
+    hkpMoppRayVirtualMachine(void)
+    {
+    }
+
+    ~hkpMoppRayVirtualMachine(void)
+    {
+    }
+
+    void queryRay(hkpMoppCode const * code, hkVector4 const & start, hkVector4 const & end, float radius, hkArray<hkpMoppPrimitiveInfo> * primitives_out);
+
+protected:
+    unsigned long m_query[11];
 };
 
 class hkpMoppBvTreeShape : public hkpShape
@@ -331,6 +333,7 @@ struct s_havok_constants
 
 /* ---------- prototypes */
 
+extern "C" void hkMoppSphereVirtualMachine_querySphere(hkpMoppCode const * code, hkSphere const & sphere, hkArray<unsigned int> & primitives_out);
 extern s_havok_constants const * get_havok_constants(void);
 extern void havok_prepare_fpu_for_update(void);
 extern void havok_restore_fpu_from_update(void);

@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -14,7 +16,7 @@ public:
     float evaluate_scalar(float input, float range) const;
 
 private:
-    unsigned char m_data[20];
+    s_tag_data m_data;
 };
 
 /* ---------- prototypes */

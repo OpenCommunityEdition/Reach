@@ -549,6 +549,11 @@ extern void component_vectors_from_normal3d(vector3d const * v, vector3d const *
 
 
 extern real real_max(real a, real b);
+extern real real_pin_0_1(real value);
+extern vector3d * generate_up_vector3d(vector3d const * forward, vector3d * up);
+extern bool vector_intersect_plane3d(real_point3d const * point, vector3d const * vector, plane3d const * plane, real * t);
+extern bool sphere_intersects_rectangle3d(real_point3d const * center, real radius, real_rectangle3d const * bounds);
+extern real_rectangle3d * real_rectangle3d_enclose_point(real_rectangle3d * bounds, real_point3d const * point);
 extern vector2d * perpendicular2d(vector2d const * v, vector2d * result);
 extern vector2d * project_vector3d(vector3d const * v3d, short projection, bool sign, vector2d * v2d);
 extern float triple_product3d(vector3d const * v0, vector3d const * v1, vector3d const * v2);

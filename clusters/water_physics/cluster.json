@@ -1,0 +1,845 @@
+{
+  "cluster": "water_physics",
+  "description": "Water physics: cache, sphere/vector tests, buoyancy, drag and debug rendering (119 functions, 31676B .text)",
+  "tus": [
+    "src/source/omaha/physics/water_physics.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/water_physics.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_water_physics_cache_data_allocator",
+      "symbol": "?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z",
+      "rva": "0x830106f0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_initialize",
+      "symbol": "?water_physics_initialize@@YAXXZ",
+      "rva": "0x83010728",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_dispose",
+      "symbol": "?water_physics_dispose@@YAXXZ",
+      "rva": "0x83010780",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_initialize_for_new_map",
+      "symbol": "?water_physics_initialize_for_new_map@@YAXXZ",
+      "rva": "0x830107b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_dispose_from_old_map",
+      "symbol": "?water_physics_dispose_from_old_map@@YAXXZ",
+      "rva": "0x830107e8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_initialize_for_new_structure_bsp",
+      "symbol": "?water_physics_initialize_for_new_structure_bsp@@YAXK@Z",
+      "rva": "0x83010818",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_dispose_from_old_structure_bsp",
+      "symbol": "?water_physics_dispose_from_old_structure_bsp@@YAXK@Z",
+      "rva": "0x83010820",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_object_should_update",
+      "symbol": "?water_physics_object_should_update@@YA_NJ@Z",
+      "rva": "0x83010828",
+      "size_bytes": 1192,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "objects_move_in_progress",
+      "symbol": "?objects_move_in_progress@@YA_NXZ",
+      "rva": "0x83010cd0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_model_new",
+      "symbol": "?water_physics_model_new@@YA_NJPAUs_water_physics_model@@@Z",
+      "rva": "0x83010d20",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_disconnect_object",
+      "symbol": "?water_physics_disconnect_object@@YAXJ@Z",
+      "rva": "0x83010e88",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_point",
+      "symbol": "?water_physics_test_point@@YA_NPBTreal_point3d@@PAVc_global_material_type@@@Z",
+      "rva": "0x83010f50",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_point",
+      "symbol": "?water_physics_test_point@@YA_NPBTreal_point3d@@PAUs_water_physics_test_sphere_result@@@Z",
+      "rva": "0x83010fb8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_sphere",
+      "symbol": "?water_physics_test_sphere@@YA_NPBTreal_point3d@@MPAUs_water_physics_test_sphere_result@@@Z",
+      "rva": "0x83010ff8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_sphere",
+      "symbol": "?water_physics_test_sphere@@YA_NPBTreal_point3d@@MJPAUs_water_physics_test_sphere_result@@@Z",
+      "rva": "0x83011038",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_sphere",
+      "symbol": "?water_physics_test_sphere@@YA_N_NPBTreal_point3d@@MPAUs_water_physics_test_sphere_result@@@Z",
+      "rva": "0x830112b0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_sphere",
+      "symbol": "?water_physics_test_sphere@@YA_N_NPBTreal_point3d@@MPAUs_water_physics_test_sphere_result@@PAUs_water_physics_cache@@@Z",
+      "rva": "0x830112f8",
+      "size_bytes": 1372,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_sphere_result_write",
+      "symbol": "?water_physics_test_sphere_result_write@@YAXPAUs_water_physics_test_sphere_result@@MPBUplane3d@@1PBTvector3d@@JJM@Z",
+      "rva": "0x83011858",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_primitive",
+      "symbol": "?water_physics_test_primitive@@YA_NPBUs_structure_design_physics@@JPBTreal_point3d@@MPAM2PAUplane3d@@PAJ@Z",
+      "rva": "0x830119a8",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_calculate_sphere_t",
+      "symbol": "?water_physics_calculate_sphere_t@@YA?BMPBTreal_point3d@@MPBUplane3d@@PAM@Z",
+      "rva": "0x83011c90",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "compare_underwater_hit_data",
+      "symbol": "?compare_underwater_hit_data@@YA_NPBX00@Z",
+      "rva": "0x83011d58",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_vector",
+      "symbol": "?water_physics_test_vector@@YA_NPBTreal_point3d@@PBTvector3d@@_NPAUs_water_physics_test_vector_result@@@Z",
+      "rva": "0x83011de8",
+      "size_bytes": 4688,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkpMoppRayVirtualMachine_ctor",
+      "symbol": "??0hkpMoppRayVirtualMachine@@QAA@XZ",
+      "rva": "0x83013038",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkpMoppVirtualMachine_ctor",
+      "symbol": "??0hkpMoppVirtualMachine@@QAA@XZ",
+      "rva": "0x83013068",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkpMoppRayVirtualMachine_dtor",
+      "symbol": "??1hkpMoppRayVirtualMachine@@QAA@XZ",
+      "rva": "0x83013078",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkpMoppVirtualMachine_dtor",
+      "symbol": "??1hkpMoppVirtualMachine@@QAA@XZ",
+      "rva": "0x830130a0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_vector_solid",
+      "symbol": "?water_physics_test_vector_solid@@YA_NPBTreal_point3d@@PBTvector3d@@PAUs_water_physics_test_vector_result@@@Z",
+      "rva": "0x830130a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_vector_thin",
+      "symbol": "?water_physics_test_vector_thin@@YA_NPBTreal_point3d@@PBTvector3d@@PAUs_water_physics_test_vector_result@@@Z",
+      "rva": "0x830130e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_calculate_water_depth_scale_at_position",
+      "symbol": "?water_physics_calculate_water_depth_scale_at_position@@YAMPBTreal_point3d@@@Z",
+      "rva": "0x83013128",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_get_object_test_bounding_sphere",
+      "symbol": "?water_physics_get_object_test_bounding_sphere@@YAXJPATreal_point3d@@PAM@Z",
+      "rva": "0x83013228",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_update_internal",
+      "symbol": "?water_physics_update_internal@@YA_NJ@Z",
+      "rva": "0x830132b8",
+      "size_bytes": 4340,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "get_impact_count@c_havok_component",
+      "symbol": "?get_impact_count@c_havok_component@@QBAJXZ",
+      "rva": "0x830143b0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "get_impact_datum_index@c_havok_component",
+      "symbol": "?get_impact_datum_index@c_havok_component@@QBAJJ@Z",
+      "rva": "0x83014418",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "s_water_physics_model_ctor",
+      "symbol": "??0s_water_physics_model@@QAA@XZ",
+      "rva": "0x83014450",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "s_water_physics_hull_surface_definition_ctor",
+      "symbol": "??0s_water_physics_hull_surface_definition@@QAA@XZ",
+      "rva": "0x83014488",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_object_float_reset",
+      "symbol": "?water_physics_object_float_reset@@YAXJ@Z",
+      "rva": "0x830144b8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "get_clamped_rigid_body_speed",
+      "symbol": "?get_clamped_rigid_body_speed@@YAMPBVc_havok_component@@JPBTreal_point3d@@@Z",
+      "rva": "0x830144c0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "set_rigid_body_water_density_type",
+      "symbol": "?set_rigid_body_water_density_type@@YAXJJPAUs_water_physics_model@@@Z",
+      "rva": "0x83014560",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_object_material_physics_drag_class_get",
+      "symbol": "?water_physics_object_material_physics_drag_class_get@@YA?AW4e_material_physics_drag_class@@J@Z",
+      "rva": "0x83014678",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_find_drag_properties",
+      "symbol": "?water_physics_find_drag_properties@@YAPBUs_water_physics_drag_properties@@JPBUs_global_material_definition@@@Z",
+      "rva": "0x83014748",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_model_sphere_should_create_ripple",
+      "symbol": "?water_physics_model_sphere_should_create_ripple@@YA_NPBUs_water_physics_model@@JMMJJ@Z",
+      "rva": "0x83014920",
+      "size_bytes": 1028,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_get_water_ripple_interaction_max_distance",
+      "symbol": "?water_physics_get_water_ripple_interaction_max_distance@@YAMJ@Z",
+      "rva": "0x83014d28",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "create_rigid_body_spheres",
+      "symbol": "?create_rigid_body_spheres@@YAXJJPAUs_water_physics_model@@@Z",
+      "rva": "0x83014da0",
+      "size_bytes": 1812,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "object_is_boat",
+      "symbol": "?object_is_boat@@YA_NJ@Z",
+      "rva": "0x830154b8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_compute_drag",
+      "symbol": "?water_physics_compute_drag@@YAXPBTreal_point3d@@PBTvector3d@@011MM11PBUs_physics_force_function@@2_NPAUs_water_physics_drag_results@@@Z",
+      "rva": "0x83015520",
+      "size_bytes": 1740,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_apply_total_forces",
+      "symbol": "?water_physics_apply_total_forces@@YAXJJPBUs_hull_surface@s_water_physics_model@@MPBTvector3d@@1@Z",
+      "rva": "0x83015bf0",
+      "size_bytes": 1196,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "compute_velocity_damping",
+      "symbol": "?compute_velocity_damping@@YAXPBUs_hull_surface@s_water_physics_model@@MPATvector3d@@1@Z",
+      "rva": "0x830160a0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_test_extruded_water",
+      "symbol": "?water_physics_test_extruded_water@@YA_NJMPBTreal_point3d@@PBTvector3d@@MPAM@Z",
+      "rva": "0x830162b8",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "render_debug_hull_surface",
+      "symbol": "?render_debug_hull_surface@@YAXPBTreal_point3d@@PBTvector3d@@MMM011@Z",
+      "rva": "0x830164e0",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "render_debug_disk",
+      "symbol": "?render_debug_disk@@YAXPBTreal_point3d@@PBTvector3d@@MPBTargb_color@@@Z",
+      "rva": "0x830166a0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "water_physics_render_debug",
+      "symbol": "?water_physics_render_debug@@YAXPBTreal_point3d@@PBTvector3d@@@Z",
+      "rva": "0x83016710",
+      "size_bytes": 1116,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Us_sphere@s_water_physics_model@@$0BA@@@QBAJXZ",
+      "rva": "0x83016b70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "resize@c_static_stack",
+      "symbol": "?resize@?$c_static_stack@Us_sphere@s_water_physics_model@@$0BA@@@QAAXJ@Z",
+      "rva": "0x83016b80",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Us_sphere@s_water_physics_model@@$0BA@@@QAAPAUs_sphere@s_water_physics_model@@J@Z",
+      "rva": "0x83016c08",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Us_rigid_body@s_water_physics_model@@$09@@QBAJXZ",
+      "rva": "0x83016c98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "resize@c_static_stack",
+      "symbol": "?resize@?$c_static_stack@Us_rigid_body@s_water_physics_model@@$09@@QAAXJ@Z",
+      "rva": "0x83016ca8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Us_rigid_body@s_water_physics_model@@$09@@QAAPAUs_rigid_body@s_water_physics_model@@J@Z",
+      "rva": "0x83016d30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@Us_rigid_body@s_water_physics_model@@$09@@QAA@XZ",
+      "rva": "0x83016dc0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "clear@c_static_stack",
+      "symbol": "?clear@?$c_static_stack@Us_water_effects_hull_surface_state@@$0EA@@@QAAXXZ",
+      "rva": "0x83016e10",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "begin@c_data_iterator",
+      "symbol": "?begin@?$c_data_iterator@Us_water_physics_cache@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83016e28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "next@c_data_iterator",
+      "symbol": "?next@?$c_data_iterator@Us_water_physics_cache@@@@QAA_NXZ",
+      "rva": "0x83016e60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "get_datum@c_data_iterator",
+      "symbol": "?get_datum@?$c_data_iterator@Us_water_physics_cache@@@@QBAPAUs_water_physics_cache@@XZ",
+      "rva": "0x83016eb0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "get_index@c_data_iterator",
+      "symbol": "?get_index@?$c_data_iterator@Us_water_physics_cache@@@@QBAJXZ",
+      "rva": "0x83016ec0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkInplaceArray_dtor",
+      "symbol": "??1?$hkInplaceArray@I$0EAA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83016ed0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "sort_range@s_static_array",
+      "symbol": "?sort_range@?$s_static_array@Uinstance_hit_info@@$0IAA@@@QAAXJQ6A_NPBX00@Z0@Z",
+      "rva": "0x83016ef8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkInplaceArray_dtor",
+      "symbol": "??1?$hkInplaceArray@VhkpMoppPrimitiveInfo@@$0EAA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83016f40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "s_rigid_body_ctor",
+      "symbol": "??0s_rigid_body@s_water_physics_model@@QAA@XZ",
+      "rva": "0x83016f68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_sphere@s_water_physics_model@@$0BA@@@QBA_NXZ",
+      "rva": "0x83016f98",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_sphere@s_water_physics_model@@$0BA@@@QBA_NJ@Z",
+      "rva": "0x83016fe0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@Us_sphere@s_water_physics_model@@$0BA@@@QAA@XZ",
+      "rva": "0x83017098",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_rigid_body@s_water_physics_model@@$09@@QBA_NXZ",
+      "rva": "0x830170b0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_rigid_body@s_water_physics_model@@$09@@QBA_NJ@Z",
+      "rva": "0x830170f8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@QBA_NW4e_hull_surface_flags@s_water_physics_hull_surface_definition@@@Z",
+      "rva": "0x830171b0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x83017268",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAAAAVhkpMoppPrimitiveInfo@@H@Z",
+      "symbol": "??A?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAAAAVhkpMoppPrimitiveInfo@@H@Z",
+      "rva": "0x830172e8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "getSize@hkArrayBase",
+      "symbol": "?getSize@?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QBAHXZ",
+      "rva": "0x83017390",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkArray_dtor",
+      "symbol": "??1?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x830173a0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_primitive@s_water_physics_cache@@$0BA@@@QBAABUs_primitive@s_water_physics_cache@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_primitive@s_water_physics_cache@@$0BA@@@QBAABUs_primitive@s_water_physics_cache@@J@Z",
+      "rva": "0x830173d0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkInplaceArray_ctor",
+      "symbol": "??0?$hkInplaceArray@I$0EAA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83017458",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_primitive@s_water_physics_cache@@$0BA@@@QAAAAUs_primitive@s_water_physics_cache@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_primitive@s_water_physics_cache@@$0BA@@@QAAAAUs_primitive@s_water_physics_cache@@J@Z",
+      "rva": "0x83017498",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkInplaceArray_ctor",
+      "symbol": "??0?$hkInplaceArray@VhkpMoppPrimitiveInfo@@$0EAA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83017520",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Uinstance_hit_info@@$0IAA@@@QAAAAUinstance_hit_info@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Uinstance_hit_info@@$0IAA@@@QAAAAUinstance_hit_info@@J@Z",
+      "rva": "0x83017560",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkArray_ctor",
+      "symbol": "??0?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@QAA@PAVhkpMoppPrimitiveInfo@@HH@Z",
+      "rva": "0x830175e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "clearAndDeallocate@hkArray",
+      "symbol": "?clearAndDeallocate@?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83017630",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83017680",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83017698",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_hull_surface_flags@s_water_physics_hull_surface_definition@@@Z",
+      "rva": "0x830176e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@CAGW4e_hull_surface_flags@s_water_physics_hull_surface_definition@@@Z",
+      "rva": "0x83017730",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkArrayBase_ctor",
+      "symbol": "??0?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAA@PAVhkpMoppPrimitiveInfo@@HH@Z",
+      "rva": "0x83017750",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "hkArrayBase_dtor",
+      "symbol": "??1?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAA@XZ",
+      "rva": "0x830178f8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "_clearAndDeallocate@hkArrayBase",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83017a68",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "getCapacity@hkArrayBase",
+      "symbol": "?getCapacity@?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QBAHXZ",
+      "rva": "0x83017af0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_primitive@s_water_physics_cache@@$0BA@@@SA_NJ@Z",
+      "rva": "0x83017b08",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Uinstance_hit_info@@$0IAA@@@SA_NJ@Z",
+      "rva": "0x83017b48",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@CAGXZ",
+      "rva": "0x83017b88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "clear@hkArrayBase",
+      "symbol": "?clear@?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAAXXZ",
+      "rva": "0x83017bb8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_hull_surface_flags@s_water_physics_hull_surface_definition@@G$01Us_default_enum_string_resolver@@@@CAGW4e_hull_surface_flags@s_water_physics_hull_surface_definition@@@Z",
+      "rva": "0x83017c10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "destruct@VhkpMoppPrimitiveInfo",
+      "symbol": "??$destruct@VhkpMoppPrimitiveInfo@@@hkArrayUtil@@SAXPAVhkpMoppPrimitiveInfo@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83017c40",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_ctor",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83017c80",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "allocate@t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83017cd8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "deallocate@t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x83017d28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "reserve_memory@t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x83017d60",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "free_memory@t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x83017e30",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "valid@t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x83017f18",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_dtor",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_water_physics_cache_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83017fa0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f66ba0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f66bd0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f66c00",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84f66d68",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84f66d88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84f66da8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Eg_water_physics_cache_data_allocator",
+      "symbol": "??__Eg_water_physics_cache_data_allocator@@YAXXZ",
+      "rva": "0x84f66dc8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ephysics_force_function_struct_vtable_shim",
+      "symbol": "??__Ephysics_force_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f66e00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ewater_physics_drag_properties_struct_vtable_shim",
+      "symbol": "??__Ewater_physics_drag_properties_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f66e38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ewater_physics_material_override_struct_definition_vtable_shim",
+      "symbol": "??__Ewater_physics_material_override_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f66e70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ewater_physics_hull_surface_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Ewater_physics_hull_surface_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f66ea8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Ewater_physics_drag_properties_struct_definition_vtable_shim",
+      "symbol": "??__Ewater_physics_drag_properties_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f66ee0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Elegacy_water_physics_drag_properties_vtable_shim",
+      "symbol": "??__Elegacy_water_physics_drag_properties_vtable_shim@@YAXXZ",
+      "rva": "0x84f66f18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    },
+    {
+      "name": "__Fg_water_physics_cache_data_allocator",
+      "symbol": "??__Fg_water_physics_cache_data_allocator@@YAXXZ",
+      "rva": "0x8517fa50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/water_physics.cpp"
+    }
+  ]
+}

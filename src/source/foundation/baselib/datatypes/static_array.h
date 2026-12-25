@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "foundation\baselib\algorithms\qsort.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
@@ -91,6 +92,11 @@ public:
                 reinterpret_cast<unsigned long *>(m_elements)[word_index] = fill_word;
             }
         }
+    }
+
+    void sort_range(long count, bool (* const compare_proc)(void const *, void const *, void const *), void const * context)
+    {
+        qsort_elements(m_elements, count, sizeof(t_type), compare_proc, context);
     }
 
     typedef long int32;

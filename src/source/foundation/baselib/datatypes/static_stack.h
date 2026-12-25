@@ -56,6 +56,12 @@ public:
         m_count = 0;
     }
 
+    void resize(long new_count)
+    {
+        m_count = new_count;
+        assert_tag_debug_untracked_jul_11_2011(32, valid());
+    }
+
     long push(void)
     {
         assert_tag_debug_untracked_jul_11_2011(33, !full());

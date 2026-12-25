@@ -26,6 +26,11 @@ enum e_physics_model_constraint_flags
     _physics_model_constraint_not_created_automatically_bit = 3,
 };
 
+enum e_physics_model_rigid_body_runtime_flags
+{
+    _physics_model_rigid_body_override_water_bounds_bit = 2,
+};
+
 /* ---------- definitions */
 
 struct s_physics_model_node_edge_constraint
@@ -47,9 +52,13 @@ struct s_physics_model_node_edge
 
 struct s_physics_model_rigid_body
 {
-    unsigned char m_pad_00[0xA0];
+    unsigned char m_pad_00[0x44];
+    real_rectangle3d water_physics_bounds;
+    unsigned char m_pad_5C[0xA0 - 0x5C];
     unsigned long flags;
-    unsigned char m_pad_A4[0xC0 - 0xA4];
+    unsigned char m_pad_A4[0xB2 - 0xA4];
+    unsigned short runtime_flags;
+    unsigned char m_pad_B4[0xC0 - 0xB4];
 };
 
 struct s_physics_model_definition

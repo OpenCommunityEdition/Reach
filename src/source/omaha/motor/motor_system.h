@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern short motor_system_relaxation_state(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

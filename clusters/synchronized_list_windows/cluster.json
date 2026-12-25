@@ -1,0 +1,75 @@
+{
+  "cluster": "synchronized_list_windows",
+  "description": "interlocked singly linked list wrappers (9 functions, 1076B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "synchronized_list_initialize",
+      "symbol": "?synchronized_list_initialize@@YAXPAUs_synchronized_list_header@@@Z",
+      "rva": "0x83721e08",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_entry_clear",
+      "symbol": "?synchronized_list_entry_clear@@YAXPAUs_synchronized_list_entry@@@Z",
+      "rva": "0x83721e80",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_entry_next",
+      "symbol": "?synchronized_list_entry_next@@YAPAUs_synchronized_list_entry@@PAU1@@Z",
+      "rva": "0x83721ea0",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_entry_set",
+      "symbol": "?synchronized_list_entry_set@@YAPAUs_synchronized_list_entry@@PAU1@0@Z",
+      "rva": "0x83721eb8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_push",
+      "symbol": "?synchronized_list_push@@YAXPAUs_synchronized_list_header@@PAUs_synchronized_list_entry@@@Z",
+      "rva": "0x83721ef0",
+      "size_bytes": 292,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_push_multiple",
+      "symbol": "?synchronized_list_push_multiple@@YAXPAUs_synchronized_list_header@@JPAPAUs_synchronized_list_entry@@@Z",
+      "rva": "0x83722018",
+      "size_bytes": 436,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_pop",
+      "symbol": "?synchronized_list_pop@@YAPAUs_synchronized_list_entry@@PAUs_synchronized_list_header@@@Z",
+      "rva": "0x837221d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_flush",
+      "symbol": "?synchronized_list_flush@@YAPAUs_synchronized_list_entry@@PAUs_synchronized_list_header@@@Z",
+      "rva": "0x83722208",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    },
+    {
+      "name": "synchronized_list_get_count",
+      "symbol": "?synchronized_list_get_count@@YAJPAUs_synchronized_list_header@@@Z",
+      "rva": "0x83722240",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp"
+    }
+  ]
+}

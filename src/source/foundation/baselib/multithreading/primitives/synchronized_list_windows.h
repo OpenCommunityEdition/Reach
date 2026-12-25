@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_synchronized_list_alignment_bits = 4,
+};
+
 /* ---------- definitions */
 
 struct s_synchronized_list_entry

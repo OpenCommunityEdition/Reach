@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T10:20:35Z",
+  "updated_at": "2026-12-25T10:24:58Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -3741,6 +3741,141 @@
       "text_bytes": 180,
       "commit": "15cb6293",
       "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_file_catalog_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2488,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_catalog_summary_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2540,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_deleter",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1060,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_details",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_details.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "text_bytes": 4720,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 4440,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_predefined_search_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_predefined_search_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2504,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_predefined_search_summary",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_predefined_search_summary.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2460,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_recommendation_submit",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_recommendation_submit.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2912,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_recommendations_fetch",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_recommendations_fetch.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2788,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_request",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_request.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 616,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_search",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_search.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2376,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_search_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_search_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2496,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_search_summary",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_search_summary.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2396,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_summary_listing",
+      "tu_file": "src/source/networkinglib/online_file_summary_listing.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 3844,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_tagger",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_tagger.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2836,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
     }
   ]
 }

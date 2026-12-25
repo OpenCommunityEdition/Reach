@@ -1,8 +1,37 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\logic\\network_friends_leaderboard.cpp"
+
 /* ---------- headers */
 
 #include "omaha\networking\logic\network_friends_leaderboard.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "core\corelib\cseries\cseries_string.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game_options.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\input\controllers.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\networking\logic\network_friends.h"
+#include "omaha\networking\logic\network_leaderboard.h"
+#include "omaha\networking\online\online_constants_xenon.h"
+#include "omaha\networking\online\online_friend_xenon.h"
+#include "omaha\networking\online\online_statistics_xenon.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <string.h>
+
 /* ---------- constants */
+
+// first high score column of each hopper leaderboard, indexed by xlast index
+static long const k_hopper_high_score_base_column_ids[k_xlast_max_count] =
+{
+    12, 46, 80, 114, 148, 182, 216, 250,
+    284, 318, 352, 386, 420, 454, 488, 522,
+    556, 590, 624, 658, 692, 726, 760, 794,
+    828, 862, 896, 930, 964, 998, 1032, 1066
+};
 
 /* ---------- definitions */
 
@@ -10,236 +39,309 @@
 
 /* ---------- globals */
 
+bool g_network_friends_leaderboard_test_enabled = false;
+
+static s_network_friends_leaderboard_globals network_friends_leaderboard_globals;
+
 /* ---------- public code */
+
+bool network_friends_leaderboard_initialize(void)
+{
+    controller_change_notification_register(&network_friends_leaderboard_globals.controller_monitor);
+    for (e_controller_index controller_index = first_controller(); controller_index != k_no_controller; controller_index = next_controller(controller_index))
+    {
+        network_friends_leaderboard_initialize_controller(controller_index);
+    }
+    return true;
+}
+
+void network_friends_leaderboard_dispose(void)
+{
+}
+
+void network_friends_leaderboard_update(void)
+{
+    network_friends_leaderboard_update_query();
+}
+
+bool network_friends_leaderboard_ui_enabled(void)
+{
+    bool enabled = false;
+    if (game_options_valid())
+    {
+        s_game_options const * options = game_options_get();
+        enabled = options->matchmaking_enabled && options->matchmaking_options.flags.test(_game_matchmaking_options_flag_3);
+    }
+    enabled |= g_network_friends_leaderboard_test_enabled;
+    return enabled;
+}
+
+bool network_friends_leaderboard_get_ui_friend_score(unsigned __int64 xuid, long score, s_network_friends_leaderboard_friend_score * out_friend_score)
+{
+    bool success = false;
+    assert_tag_debug_untracked_jul_11_2011(183, out_friend_score);
+    for (e_controller_index controller_index = first_controller(); controller_index != k_no_controller; controller_index = next_controller(controller_index))
+    {
+        if (network_friends_leaderboard_globals.controller_monitor.controller_being_monitored(controller_index))
+        {
+            unsigned __int64 controller_xuid = network_friends_leaderboard_globals.controller_monitor.controller_get_xuid(controller_index);
+            if (controller_xuid == xuid)
+            {
+                s_network_friends_leaderboard_controller * controller = &network_friends_leaderboard_globals.controllers[controller_index];
+                if (controller->flags.test(_network_friends_leaderboard_controller_scores_ready))
+                {
+                    long next_greater_friend_index = NONE;
+                    long next_greater_score = 0;
+                    long next_lesser_friend_index = NONE;
+                    long next_lesser_score = 0;
+                    bool found = false;
+                    s_network_friends_leaderboard_friend_score result_friend_score;
+                    memset(&result_friend_score, 0, sizeof(result_friend_score));
+                    for (long friend_index = 0; friend_index < controller->friend_count; friend_index++)
+                    {
+                        s_network_friends_leaderboard_friend_score const * friend_score = &controller->friend_scores[friend_index];
+                        if (friend_score->high_score > score)
+                        {
+                            if (next_greater_friend_index == NONE || friend_score->high_score < next_greater_score)
+                            {
+                                next_greater_friend_index = friend_index;
+                                next_greater_score = friend_score->high_score;
+                            }
+                        }
+                        if (friend_score->high_score < score)
+                        {
+                            if (next_lesser_friend_index == NONE || friend_score->high_score > next_lesser_score)
+                            {
+                                next_lesser_friend_index = friend_index;
+                                next_lesser_score = friend_score->high_score;
+                            }
+                        }
+                    }
+                    if (next_greater_friend_index != NONE)
+                    {
+                        result_friend_score = controller->friend_scores[next_greater_friend_index];
+                        found = true;
+                    }
+                    else if (next_lesser_friend_index != NONE)
+                    {
+                        result_friend_score = controller->friend_scores[next_lesser_friend_index];
+                        found = true;
+                    }
+                    if (found && result_friend_score.high_score > 0)
+                    {
+                        *out_friend_score = result_friend_score;
+                        success = true;
+                    }
+                }
+                break;
+            }
+        }
+    }
+    if (!success && g_network_friends_leaderboard_test_enabled)
+    {
+        csstrnzcpy(out_friend_score->gamertag, "TheBestTheyHad", sizeof(out_friend_score->gamertag));
+        out_friend_score->high_score = 1000000;
+        success = true;
+    }
+    return success;
+}
+
+void network_friends_leaderboard_query(long xlast_index, long column_index)
+{
+    for (e_controller_index controller_index = first_controller(); controller_index != k_no_controller; controller_index = next_controller(controller_index))
+    {
+        if (network_friends_leaderboard_globals.controller_monitor.controller_being_monitored(controller_index))
+        {
+            network_friends_leaderboard_initiate_controller_query(controller_index, xlast_index, column_index);
+        }
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void network_friends_leaderboard_initialize_controller(e_controller_index controller_index)
+{
+    s_network_friends_leaderboard_controller * controller = &network_friends_leaderboard_globals.controllers[controller_index];
+    memset(controller, 0, sizeof(*controller));
+    controller->column_index = NONE;
+    controller->xlast_index = NONE;
+    controller->leaderboard_id = k_online_leaderboard_id_none;
+    controller->column_id = NONE;
+}
 
-// public: static enum e_network_friends_leaderboard_controller_flags const c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@2W4e_network_friends_leaderboard_controller_flags@@B"
-// public: static long const s_static_array<struct s_network_friends_leaderboard_controller, 4>::k_element_count; // "?k_element_count@?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@2JB"
-// bool g_network_friends_leaderboard_test_enabled; // "?g_network_friends_leaderboard_test_enabled@@3_NA"
+void network_friends_leaderboard_initiate_controller_query(e_controller_index controller_index, long xlast_index, long column_index)
+{
+    s_network_friends_leaderboard_controller * controller = &network_friends_leaderboard_globals.controllers[controller_index];
+    assert_tag_debug_untracked_jul_11_2011(313, VALID_INDEX(xlast_index, k_xlast_max_count));
+    assert_tag_debug_untracked_jul_11_2011(314, VALID_INDEX(column_index, k_leaderboard_high_score_column_count));
+    if (controller->flags.test(_network_friends_leaderboard_controller_query_in_progress))
+    {
+        generate_event(_event_message, "networking:friends_leaderboard: controller %d already has query in progress, can't initiate", controller_index);
+    }
+    else
+    {
+        network_friends_leaderboard_initialize_controller(controller_index);
+        unsigned __int64 controller_xuid = network_friends_leaderboard_globals.controller_monitor.controller_get_xuid(controller_index);
+        s_static_array<unsigned __int64, k_online_stat_query_player_count> xuids;
+        long xuid_count = 0;
+        s_online_stat_query leaderboard_query;
+        memset(&leaderboard_query, 0, sizeof(leaderboard_query));
+        leaderboard_query.leaderboard_id = online_constant_get_hopper_leaderboard_id_by_xlast_index(xlast_index);
+        leaderboard_query.column_count = 1;
+        leaderboard_query.column_ids[0] = k_hopper_high_score_base_column_ids[xlast_index] + column_index;
+        xuids[xuid_count] = controller_xuid;
+        xuid_count++;
+        long number_of_friends = 0;
+        if (network_friends_get_friend_count(controller_xuid, &number_of_friends))
+        {
+            for (long friend_index = 0; friend_index < number_of_friends; friend_index++)
+            {
+                s_online_friend online_friend;
+                if (network_friends_get_friend(controller_xuid, friend_index, &online_friend))
+                {
+                    xuids[xuid_count] = online_friend.xuid;
+                    xuid_count++;
+                }
+            }
+        }
+        generate_event(_event_message, "networking:friends_leaderboard: controller %d initiate friend stat query [%d xuids xlast %d column %d actual_column %d]",
+            controller_index, xuid_count, xlast_index, column_index, leaderboard_query.column_ids[0]);
+        if (online_stats_query_initiate(controller_index, xuid_count, xuids.get_elements(), 1, &leaderboard_query))
+        {
+            controller->xlast_index = xlast_index;
+            controller->column_index = column_index;
+            controller->leaderboard_id = leaderboard_query.leaderboard_id;
+            controller->column_id = leaderboard_query.column_ids[0];
+            controller->flags.set(_network_friends_leaderboard_controller_query_in_progress, true);
+        }
+        else
+        {
+            generate_event(_event_warning, "networking:friends_leaderboard: controller %d failed to initiate stat query", controller_index);
+        }
+    }
+}
 
-// bool network_friends_leaderboard_initialize(void);
-// void network_friends_leaderboard_dispose(void);
-// void network_friends_leaderboard_update(void);
-// bool network_friends_leaderboard_ui_enabled(void);
-// bool network_friends_leaderboard_get_ui_friend_score(unsigned __int64, long, struct s_network_friends_leaderboard_friend_score *);
-// void network_friends_leaderboard_query(long, long);
-// void network_friends_leaderboard_initialize_controller(enum e_controller_index);
-// void network_friends_leaderboard_initiate_controller_query(enum e_controller_index, long, long);
-// void network_friends_leaderboard_update_query(void);
-// void network_friends_leaderboard_update_controller_query(enum e_controller_index);
-// public: s_online_stat_query_result::s_online_stat_query_result(void);
-// public: s_online_stat_query_leaderboard_result::s_online_stat_query_leaderboard_result(void);
-// public: s_online_player_stat_collection::s_online_player_stat_collection(void);
-// public: s_online_stat::s_online_stat(void);
-// public: virtual bool c_network_friends_leaderboard_controller_monitor::controller_should_be_monitored(enum e_controller_index, class c_flags<enum e_controller_monitor_flags, unsigned char, 3, struct s_default_enum_string_resolver>);
-// public: virtual void c_network_friends_leaderboard_controller_monitor::handle_controller_sign_in(enum e_controller_index);
-// public: virtual void c_network_friends_leaderboard_controller_monitor::handle_controller_sign_out(enum e_controller_index);
-// public: bool c_flags_no_init<enum e_game_matchmaking_options_flags, unsigned char, 6, struct s_default_enum_string_resolver>::test(enum e_game_matchmaking_options_flags) const;
-// public: bool c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::test(enum e_network_friends_leaderboard_controller_flags) const;
-// public: void c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum e_network_friends_leaderboard_controller_flags, bool);
-// public: struct s_network_friends_leaderboard_controller & s_static_array<struct s_network_friends_leaderboard_controller, 4>::operator[]<enum e_controller_index>(enum e_controller_index);
-// public: struct s_network_friends_leaderboard_friend_score & s_static_array<struct s_network_friends_leaderboard_friend_score, 100>::operator[]<long>(long);
-// public: static bool c_flags_no_init<enum e_game_matchmaking_options_flags, unsigned char, 6, struct s_default_enum_string_resolver>::valid_bit(enum e_game_matchmaking_options_flags);
-// private: static unsigned char c_flags_no_init<enum e_game_matchmaking_options_flags, unsigned char, 6, struct s_default_enum_string_resolver>::flag_size_type(enum e_game_matchmaking_options_flags);
-// public: static bool c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::valid_bit(enum e_network_friends_leaderboard_controller_flags);
-// private: static unsigned char c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::flag_size_type(enum e_network_friends_leaderboard_controller_flags);
-// public: static bool s_static_array<struct s_network_friends_leaderboard_controller, 4>::valid<enum e_controller_index>(enum e_controller_index);
-// public: static bool s_static_array<struct s_network_friends_leaderboard_friend_score, 100>::valid<long>(long);
-// public: s_network_friends_leaderboard_globals::s_network_friends_leaderboard_globals(void);
-// public: c_network_friends_leaderboard_controller_monitor::c_network_friends_leaderboard_controller_monitor(void);
-// public: s_static_array<struct s_network_friends_leaderboard_controller, 4>::s_static_array<struct s_network_friends_leaderboard_controller, 4>(void);
-// public: s_network_friends_leaderboard_controller::s_network_friends_leaderboard_controller(void);
-// public: c_flags<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::c_flags<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::is_clear(void) const;
-// private: static unsigned char c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// private: static unsigned char c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_network_friends_leaderboard_controller_flags);
+void network_friends_leaderboard_update_query(void)
+{
+    for (e_controller_index controller_index = first_controller(); controller_index != k_no_controller; controller_index = next_controller(controller_index))
+    {
+        if (network_friends_leaderboard_globals.controller_monitor.controller_being_monitored(controller_index))
+        {
+            s_network_friends_leaderboard_controller * controller = &network_friends_leaderboard_globals.controllers[controller_index];
+            if (controller->flags.test(_network_friends_leaderboard_controller_query_in_progress))
+            {
+                network_friends_leaderboard_update_controller_query(controller_index);
+            }
+        }
+    }
+}
 
-//bool network_friends_leaderboard_initialize(void)
-//{
-//    mangled_ppc("?network_friends_leaderboard_initialize@@YA_NXZ");
-//};
+void network_friends_leaderboard_update_controller_query(e_controller_index controller_index)
+{
+    s_network_friends_leaderboard_controller * controller = &network_friends_leaderboard_globals.controllers[controller_index];
+    if (controller->flags.test(_network_friends_leaderboard_controller_query_in_progress))
+    {
+        e_online_stats_query_status status = online_stats_query_get_status(controller_index);
+        bool query_complete = true;
+        if (status == _online_stats_query_in_progress)
+        {
+            query_complete = false;
+        }
+        else if (status == _online_stats_query_complete)
+        {
+            s_online_stat_query_result query_result;
+            if (online_stats_query_get_results(controller_index, &query_result))
+            {
+                if (query_result.leaderboard_count != 1)
+                {
+                    generate_event(_event_warning, "networking:friends_leaderboard: controller %d had unexpected leaderboard count %d",
+                        controller_index, query_result.leaderboard_count);
+                }
+                else
+                {
+                    s_online_stat_query_leaderboard_result const * leaderboard_result = &query_result.leaderboard_results[0];
+                    if (leaderboard_result->leaderboard_id != controller->leaderboard_id)
+                    {
+                        generate_event(_event_warning, "networking:friends_leaderboard: controller %d had unexpected leaderboard id [%d/%d]",
+                            controller_index, leaderboard_result->leaderboard_id, controller->leaderboard_id);
+                    }
+                    else
+                    {
+                        unsigned __int64 controller_xuid = network_friends_leaderboard_globals.controller_monitor.controller_get_xuid(controller_index);
+                        for (long player_index = 0; player_index < leaderboard_result->player_count; player_index++)
+                        {
+                            s_online_player_stat_collection const * player_stats = &leaderboard_result->player_stats[player_index];
+                            if (player_stats->stat_count != 1)
+                            {
+                                generate_event(_event_warning, "networking:friends_leaderboard: controller %d had unexpected returned stat count %d",
+                                    controller_index, player_stats->stat_count);
+                            }
+                            else
+                            {
+                                s_online_stat const * stat = &player_stats->stats[0];
+                                if (stat->column_id != controller->column_id)
+                                {
+                                    generate_event(_event_warning, "networking:friends_leaderboard: controller %d had unexpected controller stat %d/%d",
+                                        controller_index, stat->column_id, controller->column_id);
+                                }
+                                else
+                                {
+                                    long high_score = stat->data.data_as_long;
+                                    if (player_stats->xuid == controller_xuid)
+                                    {
+                                        generate_event(_event_message, "networking:friends_leaderboard: controller %d found high score [%d]",
+                                            controller_index, high_score);
+                                        controller->high_score = high_score;
+                                    }
+                                    else if (controller->friend_count < NUMBEROF(controller->friend_scores.m_elements))
+                                    {
+                                        s_network_friends_leaderboard_friend_score * friend_score = &controller->friend_scores[controller->friend_count];
+                                        friend_score->high_score = high_score;
+                                        csstrnzcpy(friend_score->gamertag, player_stats->gamertag, sizeof(friend_score->gamertag));
+                                        generate_event(_event_message, "networking:friends_leaderboard: controller %d found high score for friend %s [%d]",
+                                            controller_index, friend_score->gamertag, friend_score->high_score);
+                                        controller->friend_count++;
+                                    }
+                                }
+                            }
+                        }
+                        generate_event(_event_message, "networking:friends_leaderboard: controller %d friends high scores ready [%d friends]",
+                            controller_index, controller->friend_count);
+                        controller->flags.set(_network_friends_leaderboard_controller_scores_ready, true);
+                    }
+                }
+            }
+            else
+            {
+                generate_event(_event_warning, "networking:friends_leaderboard: controller %d failed to get query results", controller_index);
+            }
+        }
+        else
+        {
+            generate_event(_event_warning, "networking:friends_leaderboard: controller %d query failed [%d]", controller_index, status);
+        }
+        if (query_complete)
+        {
+            controller->flags.set(_network_friends_leaderboard_controller_query_in_progress, false);
+        }
+    }
+}
 
-//void network_friends_leaderboard_dispose(void)
-//{
-//    mangled_ppc("?network_friends_leaderboard_dispose@@YAXXZ");
-//};
+bool c_network_friends_leaderboard_controller_monitor::controller_should_be_monitored(e_controller_index controller_index, c_flags<e_controller_monitor_flags, unsigned char, k_controller_monitor_flags_count> flags)
+{
+    bool should_be_monitored = false;
+    should_be_monitored = flags.test(_controller_monitor_signed_in_to_live_bit) && !flags.test(_controller_monitor_guest_bit);
+    return should_be_monitored;
+}
 
-//void network_friends_leaderboard_update(void)
-//{
-//    mangled_ppc("?network_friends_leaderboard_update@@YAXXZ");
-//};
+void c_network_friends_leaderboard_controller_monitor::handle_controller_sign_in(e_controller_index controller_index)
+{
+    generate_event(_event_message, "networking:friends_leaderboard: controller %d being tracked for friends leaderboards", controller_index);
+    network_friends_leaderboard_initialize_controller(controller_index);
+}
 
-//bool network_friends_leaderboard_ui_enabled(void)
-//{
-//    mangled_ppc("?network_friends_leaderboard_ui_enabled@@YA_NXZ");
-//};
-
-//bool network_friends_leaderboard_get_ui_friend_score(unsigned __int64, long, struct s_network_friends_leaderboard_friend_score *)
-//{
-//    mangled_ppc("?network_friends_leaderboard_get_ui_friend_score@@YA_N_KJPAUs_network_friends_leaderboard_friend_score@@@Z");
-//};
-
-//void network_friends_leaderboard_query(long, long)
-//{
-//    mangled_ppc("?network_friends_leaderboard_query@@YAXJJ@Z");
-//};
-
-//void network_friends_leaderboard_initialize_controller(enum e_controller_index)
-//{
-//    mangled_ppc("?network_friends_leaderboard_initialize_controller@@YAXW4e_controller_index@@@Z");
-//};
-
-//void network_friends_leaderboard_initiate_controller_query(enum e_controller_index, long, long)
-//{
-//    mangled_ppc("?network_friends_leaderboard_initiate_controller_query@@YAXW4e_controller_index@@JJ@Z");
-//};
-
-//void network_friends_leaderboard_update_query(void)
-//{
-//    mangled_ppc("?network_friends_leaderboard_update_query@@YAXXZ");
-//};
-
-//void network_friends_leaderboard_update_controller_query(enum e_controller_index)
-//{
-//    mangled_ppc("?network_friends_leaderboard_update_controller_query@@YAXW4e_controller_index@@@Z");
-//};
-
-//public: s_online_stat_query_result::s_online_stat_query_result(void)
-//{
-//    mangled_ppc("??0s_online_stat_query_result@@QAA@XZ");
-//};
-
-//public: s_online_stat_query_leaderboard_result::s_online_stat_query_leaderboard_result(void)
-//{
-//    mangled_ppc("??0s_online_stat_query_leaderboard_result@@QAA@XZ");
-//};
-
-//public: s_online_player_stat_collection::s_online_player_stat_collection(void)
-//{
-//    mangled_ppc("??0s_online_player_stat_collection@@QAA@XZ");
-//};
-
-//public: s_online_stat::s_online_stat(void)
-//{
-//    mangled_ppc("??0s_online_stat@@QAA@XZ");
-//};
-
-//public: virtual bool c_network_friends_leaderboard_controller_monitor::controller_should_be_monitored(enum e_controller_index, class c_flags<enum e_controller_monitor_flags, unsigned char, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?controller_should_be_monitored@c_network_friends_leaderboard_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: virtual void c_network_friends_leaderboard_controller_monitor::handle_controller_sign_in(enum e_controller_index)
-//{
-//    mangled_ppc("?handle_controller_sign_in@c_network_friends_leaderboard_controller_monitor@@UAAXW4e_controller_index@@@Z");
-//};
-
-//public: virtual void c_network_friends_leaderboard_controller_monitor::handle_controller_sign_out(enum e_controller_index)
-//{
-//    mangled_ppc("?handle_controller_sign_out@c_network_friends_leaderboard_controller_monitor@@UAAXW4e_controller_index@@@Z");
-//};
-
-//public: bool c_flags_no_init<enum e_game_matchmaking_options_flags, unsigned char, 6, struct s_default_enum_string_resolver>::test(enum e_game_matchmaking_options_flags) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_game_matchmaking_options_flags@@E$05Us_default_enum_string_resolver@@@@QBA_NW4e_game_matchmaking_options_flags@@@Z");
-//};
-
-//public: bool c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::test(enum e_network_friends_leaderboard_controller_flags) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_network_friends_leaderboard_controller_flags@@@Z");
-//};
-
-//public: void c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum e_network_friends_leaderboard_controller_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_network_friends_leaderboard_controller_flags@@_N@Z");
-//};
-
-//public: struct s_network_friends_leaderboard_controller & s_static_array<struct s_network_friends_leaderboard_controller, 4>::operator[]<enum e_controller_index>(enum e_controller_index)
-//{
-//    mangled_ppc("??$?AW4e_controller_index@@@?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@QAAAAUs_network_friends_leaderboard_controller@@W4e_controller_index@@@Z");
-//};
-
-//public: struct s_network_friends_leaderboard_friend_score & s_static_array<struct s_network_friends_leaderboard_friend_score, 100>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_network_friends_leaderboard_friend_score@@$0GE@@@QAAAAUs_network_friends_leaderboard_friend_score@@J@Z");
-//};
-
-//public: static bool c_flags_no_init<enum e_game_matchmaking_options_flags, unsigned char, 6, struct s_default_enum_string_resolver>::valid_bit(enum e_game_matchmaking_options_flags)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_game_matchmaking_options_flags@@E$05Us_default_enum_string_resolver@@@@SA_NW4e_game_matchmaking_options_flags@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_game_matchmaking_options_flags, unsigned char, 6, struct s_default_enum_string_resolver>::flag_size_type(enum e_game_matchmaking_options_flags)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_game_matchmaking_options_flags@@E$05Us_default_enum_string_resolver@@@@CAEW4e_game_matchmaking_options_flags@@@Z");
-//};
-
-//public: static bool c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::valid_bit(enum e_network_friends_leaderboard_controller_flags)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_network_friends_leaderboard_controller_flags@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::flag_size_type(enum e_network_friends_leaderboard_controller_flags)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_network_friends_leaderboard_controller_flags@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_network_friends_leaderboard_controller, 4>::valid<enum e_controller_index>(enum e_controller_index)
-//{
-//    mangled_ppc("??$valid@W4e_controller_index@@@?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@SA_NW4e_controller_index@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_network_friends_leaderboard_friend_score, 100>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_network_friends_leaderboard_friend_score@@$0GE@@@SA_NJ@Z");
-//};
-
-//public: s_network_friends_leaderboard_globals::s_network_friends_leaderboard_globals(void)
-//{
-//    mangled_ppc("??0s_network_friends_leaderboard_globals@@QAA@XZ");
-//};
-
-//public: c_network_friends_leaderboard_controller_monitor::c_network_friends_leaderboard_controller_monitor(void)
-//{
-//    mangled_ppc("??0c_network_friends_leaderboard_controller_monitor@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_network_friends_leaderboard_controller, 4>::s_static_array<struct s_network_friends_leaderboard_controller, 4>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@QAA@XZ");
-//};
-
-//public: s_network_friends_leaderboard_controller::s_network_friends_leaderboard_controller(void)
-//{
-//    mangled_ppc("??0s_network_friends_leaderboard_controller@@QAA@XZ");
-//};
-
-//public: c_flags<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::c_flags<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_network_friends_leaderboard_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_network_friends_leaderboard_controller_flags)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_network_friends_leaderboard_controller_flags@@@Z");
-//};
-
+void c_network_friends_leaderboard_controller_monitor::handle_controller_sign_out(e_controller_index controller_index)
+{
+    generate_event(_event_message, "networking:friends_leaderboard: controller %d being tracked for friends leaderboards", controller_index);
+    network_friends_leaderboard_initialize_controller(controller_index);
+}

@@ -1438,6 +1438,7 @@ enum e_online_data_type
 enum
 {
     k_online_xlast_leaderboard_count = 32,
+    k_xlast_max_count = 32,
 };
 
 /* ---------- definitions */

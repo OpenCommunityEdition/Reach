@@ -5,8 +5,13 @@
 /* ---------- headers */
 
 #include "omaha\memory\static_arrays.h"
+
+#include <string.h>
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\logic\\storage\\game\\network_storage_matchmaking_file_definitions.h"
 
 /* ---------- constants */
 
@@ -73,8 +78,36 @@ enum e_hopper_query_weight
 
 enum e_hopper_voting_configuration_flags
 {
+    _hopper_voting_configuration_vote_counts_visible_bit = 1,
+    _hopper_voting_configuration_votes_required_bit = 2,
     k_hopper_voting_configuration_flags_count = 3,
 };
+
+enum e_campaign_difficulty_level;
+enum e_game_skulls;
+enum e_map_id;
+
+enum e_hopper_player_investment_category
+{
+    k_hopper_player_investment_category_count = 3
+};
+
+enum e_hopper_team_allegiance
+{
+    k_hopper_team_allegiance_count = 8
+};
+
+enum e_posse_formation
+{
+    _posse_formation_disabled = 0,
+    _posse_formation_team = 1,
+    _posse_formation_allied_team = 2,
+    _posse_formation_group = 3,
+    k_posse_formation_count = 4
+};
+
+enum e_hopper_voice_configuration;
+enum e_game_engine_team_options_model_override_type;
 
 enum e_game_set_replicated_data_flags
 {
@@ -164,6 +197,9 @@ struct s_hopper_jackpot_configuration
     long maximum; // 0x8
 };
 
+struct s_hopper_voting_configuration;
+enum e_multiplayer_team;
+
 struct s_hopper_universal_configuration
 {
     struct s_per_team_data
@@ -177,7 +213,9 @@ struct s_hopper_universal_configuration
     unsigned char padding0[0x34];
     unsigned short unknown34;
     unsigned short unknown36;
-    unsigned char padding38[4];
+    unsigned char padding38[1];
+    c_enum<e_hopper_player_investment_category, unsigned char, 0, k_hopper_player_investment_category_count> player_investment_category; // 0x39
+    unsigned char padding3A[2];
     unsigned long unknown3C;
     unsigned long unknown40;
     unsigned char padding44[4];
@@ -202,14 +240,23 @@ struct s_hopper_universal_configuration
     unsigned long unknownA4;
     unsigned long unknownA8;
     unsigned long unknownAC;
-    unsigned char paddingB0[9];
+    unsigned char paddingB0[4];
+    bool is_hopper_ranked; // 0xB4
+    unsigned char paddingB5[2];
+    bool opponents_visible; // 0xB7
+    unsigned char paddingB8[1];
     bool even_season_parity; // 0xB9?
     unsigned char paddingBA[2];
     long arena_season_start; // 0xBC
     long arena_season_end; // 0xC0
     bool arena_season_override; // 0xC4?
-    unsigned char paddingC5[3];
-    unsigned long unknownC8;
+    bool high_score_leaderboard; // 0xC5
+    unsigned char paddingC6[2];
+    union
+    {
+        unsigned long unknownC8;
+        c_enum_no_init<e_posse_formation, e_posse_formation, _posse_formation_disabled, k_posse_formation_count> posse_formation; // 0xC8
+    };
     long post_match_countdown_time_seconds; // 0xCC
     unsigned char paddingD0[4];
     unsigned long unknownD4;
@@ -222,15 +269,21 @@ struct s_hopper_universal_configuration
     unsigned char paddingF0[0x14];
     unsigned long unknown104;
     unsigned long unknown108;
-    unsigned char padding10C[4];
+    bool ffa_scoring_for_leaderboard_writes; // 0x10C
+    unsigned char padding10D[3];
     unsigned long unknown110;
     unsigned long unknown114;
-    unsigned long unknown118;
+    union
+    {
+        unsigned long unknown118;
+        float trueskill_tau_dynamics_factor; // 0x118
+    };
     unsigned long unknown11C;
     long pre_match_voice_configuration; // 0x120
     long in_match_voice_configuration; // 0x124
     long post_match_voice_configuration; // 0x128
-    unsigned char padding12C[4];
+    bool restrict_open_channel; // 0x12C
+    unsigned char padding12D[3];
     unsigned long unknown130;
     s_static_array<s_hopper_query_configuration, 4> queries; // 0x134 (592B -> 0x384)
     unsigned char padding384[4];
@@ -256,7 +309,10 @@ public:
     bool is_active_for_current_arena_season(void) const;
     unsigned short get_hopper_identifier(void) const;
     long get_xlast_index(void) const;
-    bool is_ranked(void) const;
+    bool is_ranked(void) const
+    {
+        return is_hopper_ranked;
+    }
     bool require_hosts_on_multiple_teams(void) const;
     bool get_games_use_syncronous_networking(void) const;
     long roll_jackpot(void) const;
@@ -268,6 +324,102 @@ public:
     {
         return unknown430;
     }
+    bool uses_ffa_scoring_for_leaderboard_writes(void) const
+    {
+        return ffa_scoring_for_leaderboard_writes;
+    }
+    e_game_engine_team_options_model_override_type get_ffa_model_override(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(1208, !is_team_based());
+        return static_cast<e_game_engine_team_options_model_override_type>(unknown390);
+    }
+    e_hopper_team_allegiance get_team_allegiance(e_multiplayer_team team) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(1199, is_team_based());
+        assert_tag_debug_untracked_jul_11_2011(1200, get_team_valid(team));
+        return static_cast<e_hopper_team_allegiance>(per_team_data[team].unknownC);
+    }
+    e_game_engine_team_options_model_override_type get_team_model_override(e_multiplayer_team team) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(1190, is_team_based());
+        assert_tag_debug_untracked_jul_11_2011(1191, get_team_valid(team));
+        return static_cast<e_game_engine_team_options_model_override_type>(per_team_data[team].unknown8);
+    }
+    bool uses_high_score_leaderboard(void) const
+    {
+        return high_score_leaderboard;
+    }
+    bool are_opponents_visible(void) const
+    {
+        return opponents_visible;
+    }
+    c_enum<e_hopper_player_investment_category, unsigned char, 0, k_hopper_player_investment_category_count> get_player_investment_category(void) const
+    {
+        return player_investment_category;
+    }
+    bool get_restrict_open_channel(void) const
+    {
+        return restrict_open_channel;
+    }
+    e_hopper_voice_configuration get_post_match_voice_configuration(void) const
+    {
+        return static_cast<e_hopper_voice_configuration>(post_match_voice_configuration);
+    }
+    e_hopper_voice_configuration get_in_match_voice_configuration(void) const
+    {
+        return static_cast<e_hopper_voice_configuration>(in_match_voice_configuration);
+    }
+    e_hopper_voice_configuration get_pre_match_voice_configuration(void) const
+    {
+        return static_cast<e_hopper_voice_configuration>(pre_match_voice_configuration);
+    }
+    long get_trueskill_draw_probability(void) const
+    {
+        return unknown11C;
+    }
+    float get_trueskill_tau_dynamics_factor(void) const
+    {
+        return trueskill_tau_dynamics_factor;
+    }
+    long get_repeated_opponents_skill_throttle_stop(void) const
+    {
+        return unknownDC;
+    }
+    long get_repeated_opponents_skill_throttle_start(void) const
+    {
+        return unknownD8;
+    }
+    long get_repeated_opponents_to_consider_for_penalty(void) const
+    {
+        return unknownD4;
+    }
+    e_posse_formation get_posse_formation(void) const
+    {
+        return posse_formation;
+    }
+    long get_post_match_countdown_time_seconds(void) const
+    {
+        return post_match_countdown_time_seconds;
+    }
+    long get_image_index(void) const
+    {
+        return unknown3C;
+    }
+    short get_hopper_category_identifier(void) const
+    {
+        return unknown36;
+    }
+    bool get_team_valid(e_multiplayer_team team) const;
+    bool are_guests_allowed(void) const;
+    bool is_arbitrated(void) const;
+    bool is_team_based(void) const;
+    utf8 const * get_name(void) const;
+    unsigned char get_hopper_equivalency_id(void) const;
+    unsigned char get_hopper_category_index(void) const;
+    c_flags<e_multiplayer_team, unsigned long, 16> get_valid_team_mask(void) const;
+    c_enum<e_hopper_game_type, unsigned char, 0, k_hopper_game_type_count> get_games_game_type(void) const;
+    float get_trueskill_beta_performance_variation(void) const;
+    s_hopper_voting_configuration const * get_voting_configuration(void) const;
 };
 
 struct s_hopper_category
@@ -312,6 +464,23 @@ struct s_game_set_replicated_data
     float cookie_performance_scaling_factor; // 0x10
 }; // 20B
 
+struct s_game_set_entry_campaign_and_survival_data
+{
+    bool campaign_options_valid; // 0x0
+    unsigned char m_pad_01[3];
+    e_campaign_difficulty_level difficulty; // 0x4
+    unsigned char m_pad_08[4];
+    c_flags<e_game_skulls, unsigned long, 17> initial_skulls; // 0xC
+}; // 16B
+
+struct s_game_set_file
+{
+    bool valid; // 0x0
+    unsigned char m_pad_01[0x10];
+    char name[32]; // 0x11
+    unsigned char hash[20]; // 0x31
+}; // 0x45
+
 struct s_game_set_entry
 {
     unsigned long unknown0;
@@ -321,7 +490,8 @@ struct s_game_set_entry
     unsigned long unknown10;
     unsigned long unknown14;
     unsigned long unknown18;
-    unsigned char padding1C[4];
+    bool campaign_options_valid; // 0x1C
+    unsigned char padding1D[3];
     unsigned long unknown20;
     unsigned char padding24[4];
     unsigned long unknown28;
@@ -333,7 +503,9 @@ struct s_game_set_entry
     unsigned long unknown3C;
     unsigned char padding40[4];
     unsigned long unknown44;
-    unsigned char padding48[212 - 0x48];
+    s_game_set_file game_variant_file; // 0x48
+    s_game_set_file map_variant_file; // 0x8D
+    unsigned char paddingD2[2];
 }; // 212B
 
 struct s_game_set
@@ -346,6 +518,11 @@ struct s_game_set
 
 struct s_hopper_voting_configuration
 {
+    s_hopper_voting_configuration(void)
+    {
+        memset(this, 0, sizeof(*this));
+    }
+
     long number_of_displayed_voting_categories; // 0x0
     long number_of_votes_per_peer; // 0x4
     long number_of_allowed_voting_rounds; // 0x8
@@ -388,5 +565,6 @@ extern void multiplayer_game_hopper_voting_configuration_encode(c_bitstream * pa
 extern bool multiplayer_game_hopper_voting_configuration_decode(c_bitstream * packet, s_hopper_voting_configuration * configuration);
 extern bool multiplayer_game_hopper_game_type_uses_game_variants(c_enum<e_hopper_game_type, unsigned char, 0, 3> game_type);
 extern bool multiplayer_game_hopper_game_type_uses_map_variants(c_enum<e_hopper_game_type, unsigned char, 0, 3> game_type);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __NETWORK_STORAGE_MATCHMAKING_FILE_DEFINITIONS_H__

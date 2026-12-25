@@ -30,12 +30,16 @@ struct s_network_globals
     bool m_print_replication_requests; // 0x011
     unsigned char m_pad_012[0x013 - 0x012];
     bool m_use_experimental_packets; // 0x013
-    unsigned char m_pad_014[0x03A - 0x014];
+    unsigned char m_pad_014[0x02D - 0x014];
+    bool m_skip_countdown; // 0x02D
+    unsigned char m_pad_02E[0x03A - 0x02E];
     bool m_matchmaking_force_no_joining; // 0x03A
     unsigned char m_pad_03B[0x03E - 0x03B];
     bool m_matchmaking_allow_early_start; // 0x03E
     bool m_matchmaking_force_disband; // 0x03F
-    unsigned char m_pad_040[0x04C - 0x040];
+    unsigned char m_pad_040[0x044 - 0x040];
+    long m_test_loop_count; // 0x044
+    unsigned char m_pad_048[0x04C - 0x048];
     long m_online_nat_type_override; // 0x04C
     long experience_base_override; // 0x050
     long ranked_games_played_override; // 0x054
@@ -45,9 +49,11 @@ struct s_network_globals
     bool m_matchmaking_skip_host_migration; // 0x061
     bool m_skip_host_delegation; // 0x062
     bool m_unknown_063; // 0x063
-    unsigned char m_pad_064[0x068 - 0x064];
+    bool m_detached_controller_check_disabled; // 0x064
+    unsigned char m_pad_065[0x068 - 0x065];
     long simulation_stream_bandwidth; // 0x068
-    unsigned char m_pad_06C[0x06E - 0x06C];
+    bool m_distributed_simulation_forced; // 0x06C
+    bool m_distributed_simulation_disabled; // 0x06D
     s_static_string<64> force_host_machine_name; // 0x06E
     s_static_string<64> force_squad_host_machine_name; // 0x0AE
     s_static_string<64> force_posse_host_machine_name; // 0x0EE

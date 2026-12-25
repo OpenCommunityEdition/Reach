@@ -111,9 +111,9 @@ void c_life_cycle_state_handler_matchmaking_select_host::update(void)
 
                 if (should_check_host)
                 {
-                    bool attempted_delegation = *group_session_parameters->m_parameter_58048.get();
+                    bool attempted_delegation = *group_session_parameters->m_parameters.matchmaking_host_selected.get();
                     done_picking_host = c_life_cycle_state_handler_start_game::check_host(group_session, true, &attempted_delegation);
-                    group_session_parameters->m_parameter_58048.set(&attempted_delegation);
+                    group_session_parameters->m_parameters.matchmaking_host_selected.set(&attempted_delegation);
                 }
 
                 if (done_picking_host)
@@ -135,7 +135,7 @@ void c_life_cycle_state_handler_matchmaking_select_host::update(void)
                     if (group_session_membership->peer_property_flag_test(_peer_property_flag_test_all_peers, _network_session_peer_properties_status_match_host_selection_complete_bit))
                     {
                         c_network_session_parameters * session_parameters = group_session->get_session_parameters();
-                        session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_prepare_map);
+                        session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_prepare_map);
                     }
                 }
             }
@@ -259,5 +259,5 @@ void c_life_cycle_state_handler_matchmaking_select_host::update_progress(void)
 
     memset(&replicated_progress, 0, sizeof(replicated_progress));
     replicated_progress.progress_type = _life_cycle_matchmaking_progress_setting_up_match;
-    group_session_parameters->m_matchmaking_progress.set(&replicated_progress);
+    group_session_parameters->m_parameters.matchmaking_progress.set(&replicated_progress);
 }

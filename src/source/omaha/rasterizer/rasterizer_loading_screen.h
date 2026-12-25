@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_rasterizer_loading_screen
+{
+public:
+    static bool start_or_update_fade_out(bool fade_out);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -15,4 +21,3 @@
 /* ---------- public code */
 
 #endif // __RASTERIZER_LOADING_SCREEN_H__
-

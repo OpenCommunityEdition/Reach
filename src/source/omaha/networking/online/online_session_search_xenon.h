@@ -5,12 +5,36 @@
 /* ---------- headers */
 
 #include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\networking\transport\transport_security.h"
 #include "omaha\input\controllers.h"
 #include "omaha\networking\online\online_constants_xenon.h"
 
 /* ---------- constants */
 
+enum e_controller_index;
+
+enum e_online_session_search_status
+{
+    _online_session_search_status_none = 0,
+    _online_session_search_status_searching = 1,
+    _online_session_search_status_succeeded = 2,
+    k_online_session_search_status_count
+};
+
 /* ---------- definitions */
+
+struct s_online_session_search_by_id_result
+{
+    s_transport_secure_identifier session_id; // 0x00
+    s_transport_secure_address host_address; // 0x08
+    s_transport_secure_key key; // 0x2C
+}; // 0x3C
+
+struct s_online_session_search_by_id_results
+{
+    long result_count; // 0x000
+    s_static_array<s_online_session_search_by_id_result, 16> results; // 0x004
+}; // 0x3C4
 
 struct s_online_session_search_parameters
 {
@@ -28,6 +52,10 @@ struct s_online_session_search_parameters
 
 /* ---------- prototypes */
 
+extern bool online_session_search_by_id_initiate(long session_count, s_transport_secure_identifier const * session_ids, e_controller_index controller_index);
+extern e_online_session_search_status online_session_search_by_id_get_status(void);
+extern bool online_session_search_by_id_get_results(s_online_session_search_by_id_results * out_results);
+
 extern void online_session_search_initialize(void);
 extern void online_session_search_dispose(void);
 
@@ -36,4 +64,3 @@ extern void online_session_search_dispose(void);
 /* ---------- public code */
 
 #endif // __ONLINE_SESSION_SEARCH_XENON_H__
-

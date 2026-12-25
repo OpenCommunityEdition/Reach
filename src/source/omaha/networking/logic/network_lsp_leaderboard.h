@@ -1,6 +1,9 @@
 #ifndef __NETWORK_LSP_LEADERBOARD_H__
 #define __NETWORK_LSP_LEADERBOARD_H__
 #pragma once
+enum e_network_file_load_status;
+extern bool network_lsp_leaderboard_enabled(void);
+extern e_network_file_load_status network_lsp_leaderboard_get_load_status(void);
 
 class c_game_results;
 

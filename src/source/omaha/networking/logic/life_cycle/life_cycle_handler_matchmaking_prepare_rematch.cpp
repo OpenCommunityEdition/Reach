@@ -142,7 +142,7 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::handle_missing_requir
     {
         c_network_session * group_session = get_manager()->get_group_session();
         c_network_session_parameters * group_session_parameters = group_session->get_session_parameters();
-        group_session_parameters->m_life_cycle.set_state(_life_cycle_state_post_match);
+        group_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_post_match);
     }
     else
     {
@@ -162,7 +162,7 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_group_host(voi
 
     if (group_session_membership->all_peers_established())
     {
-        s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_matchmaking_hopper.get();
+        s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_parameters.matchmaking_hopper.get();
         if (hopper->posse_formation == _posse_formation_disabled)
         {
             generate_event(_event_message, "networking:logic:life-cycle:prepare-rematch: posse formation is none, so exiting to post match");
@@ -184,7 +184,7 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_group_host(voi
 
             if (peers_ready)
             {
-                if (!group_session_parameters->m_matchmaking_rematch_data.get_allowed())
+                if (!group_session_parameters->m_parameters.matchmaking_rematch_data.get_allowed())
                 {
                     s_static_array<c_flags<long, unsigned long, 16>, 16> rematch_team_peers;
                     s_network_session_parameter_matchmaking_rematch_data rematch_data;
@@ -246,18 +246,18 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_group_host(voi
                                     find_results.get_best_host_peer_index(),
                                     group_session_membership->get_peer(find_results.get_best_host_peer_index())->name);
                                 rematch_team_data.host_peer_index = find_results.get_best_host_peer_index();
-                                rematch_data.valid_teams.set(team_index, true);
+                                rematch_data.team_valid_mask.set(team_index, true);
                             }
                         }
                     }
 
-                    group_session_parameters->m_matchmaking_rematch_data.set(&rematch_data);
+                    group_session_parameters->m_parameters.matchmaking_rematch_data.set(&rematch_data);
                 }
 
                 rematch_complete = true;
                 if (group_session_membership->get_peer_count() > 1)
                 {
-                    s_network_session_parameter_matchmaking_rematch_data const * rematch_data = group_session_parameters->m_matchmaking_rematch_data.get();
+                    s_network_session_parameter_matchmaking_rematch_data const * rematch_data = group_session_parameters->m_parameters.matchmaking_rematch_data.get();
                     assert_tag_debug_untracked_jul_11_2011(305, rematch_data);
 
                     for (long peer_index = group_session_membership->get_first_peer();
@@ -268,7 +268,7 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_group_host(voi
                         {
                             long team_index = get_peer_rematch_team_index(peer_index);
                             if (team_index != NONE &&
-                                rematch_data->valid_teams.test(team_index) &&
+                                rematch_data->team_valid_mask.test(team_index) &&
                                 rematch_data->teams[team_index].host_peer_index != peer_index &&
                                 !group_session_membership->get_peer(peer_index)->status_flags.test(_network_session_peer_properties_status_match_rematch_complete_bit))
                             {
@@ -294,7 +294,7 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_group_host(voi
     if (rematch_complete)
     {
         generate_event(_event_message, "networking:logic:life-cycle:prepare-rematch: rematch is complete");
-        group_session_parameters->m_life_cycle.set_state(_life_cycle_state_post_match);
+        group_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_post_match);
     }
 }
 
@@ -364,13 +364,13 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_posse_host(voi
         c_network_session_parameters * group_session_parameters = group_session->get_session_parameters();
         c_network_session_membership const * group_session_membership = group_session->get_session_membership();
 
-        if (group_session_parameters->m_matchmaking_rematch_data.get_allowed())
+        if (group_session_parameters->m_parameters.matchmaking_rematch_data.get_allowed())
         {
-            s_network_session_parameter_matchmaking_rematch_data const * session_rematch_data = group_session_parameters->m_matchmaking_rematch_data.get();
+            s_network_session_parameter_matchmaking_rematch_data const * session_rematch_data = group_session_parameters->m_parameters.matchmaking_rematch_data.get();
             long local_peer_index = group_session->get_session_membership()->local_peer_index();
             long team_index = get_peer_rematch_team_index(local_peer_index);
 
-            if (team_index != NONE && session_rematch_data->valid_teams.test(team_index))
+            if (team_index != NONE && session_rematch_data->team_valid_mask.test(team_index))
             {
                 s_network_session_parameter_matchmaking_rematch_team_data const & team_data = session_rematch_data->teams[team_index];
                 if (session_rematch_data->teams[team_index].host_peer_index != local_peer_index)
@@ -392,16 +392,16 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_posse_host(voi
                         m_flags.set(_end_match_prepare_rematch_host_invalid_bit, true);
                         m_flags.set(_end_match_prepare_rematch_join_initiated_bit, true);
                     }
-                    else if (team_data.session_description_valid && !m_flags.test(_end_match_prepare_rematch_join_initiated_bit))
+                    else if (team_data.join_data_valid && !m_flags.test(_end_match_prepare_rematch_join_initiated_bit))
                     {
                         generate_event(
                             _event_message,
                             "networking:logic:life_cycle:prepare-rematch: initiating join to posse %S",
                             group_session_membership->get_peer(team_data.host_peer_index)->name);
                         network_join_posse_to_remote_posse(
-                            &team_data.session_description.id,
-                            reinterpret_cast<s_transport_secure_key const *>(team_data.session_description.key),
-                            &team_data.session_description.host_address);
+                            &team_data.host_description.id,
+                            reinterpret_cast<s_transport_secure_key const *>(team_data.host_description.key),
+                            &team_data.host_description.host_address);
                         m_flags.set(_end_match_prepare_rematch_join_in_progress_bit, true);
                         m_flags.set(_end_match_prepare_rematch_join_initiated_bit, true);
                     }
@@ -421,8 +421,8 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_posse_host(voi
 
                     if (managed_session_get_security_information(posse_session->managed_session_index(), false, &session_description, &platform))
                     {
-                        if (!team_data.session_description_valid ||
-                            memcmp(&team_data.session_description, &session_description, sizeof(session_description)) != 0)
+                        if (!team_data.join_data_valid ||
+                            memcmp(&team_data.host_description, &session_description, sizeof(session_description)) != 0)
                         {
                             update_required = true;
                         }
@@ -436,11 +436,11 @@ void c_life_cycle_state_handler_end_match_prepare_rematch::update_posse_host(voi
                     {
                         s_network_session_parameter_matchmaking_rematch_data requested_rematch_data;
                         memset(&requested_rematch_data, 0, sizeof(requested_rematch_data));
-                        requested_rematch_data.valid_teams.set(team_index, true);
+                        requested_rematch_data.team_valid_mask.set(team_index, true);
                         requested_rematch_data.teams[team_index] = session_rematch_data->teams[team_index];
-                        requested_rematch_data.teams[team_index].session_description_valid = true;
-                        requested_rematch_data.teams[team_index].session_description = session_description;
-                        group_session_parameters->m_matchmaking_rematch_data.request_change(&requested_rematch_data);
+                        requested_rematch_data.teams[team_index].join_data_valid = true;
+                        requested_rematch_data.teams[team_index].host_description = session_description;
+                        group_session_parameters->m_parameters.matchmaking_rematch_data.request_change(&requested_rematch_data);
                         generate_event(_event_message, "networking:logic:life_cycle:prepare-rematch: rematch host requested our join data to be updated");
                         m_join_data_request_time = network_time_get();
                     }
@@ -456,7 +456,7 @@ long c_life_cycle_state_handler_end_match_prepare_rematch::get_player_rematch_te
     c_life_cycle_state_manager * manager = get_manager();
     c_network_session * group_session = manager->get_group_session();
     c_network_session_parameters * group_session_parameters = group_session->get_session_parameters();
-    s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_matchmaking_hopper.get();
+    s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_parameters.matchmaking_hopper.get();
 
     if (hopper->posse_formation == _posse_formation_team)
     {

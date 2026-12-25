@@ -203,10 +203,11 @@ struct s_online_url_globals
 
 /* ---------- prototypes */
 
+extern void online_url_use_user_override_hopper_directory(char const * override_directory);
+
 extern void online_url_initialize(void);
 extern void online_url_dispose(void);
 extern void online_url_use_hopper_directory(char const * hopper_directory);
-extern void online_url_use_user_override_hopper_directory(char const * hopper_directory);
 extern void online_url_make_cache_key(c_downloader_url const * url, s_network_storage_cache_key * out_cache_key);
 extern void online_url_make_network_manifest(c_downloader_url * url);
 extern void online_url_make_dlc_map_manifest(c_downloader_url * url);

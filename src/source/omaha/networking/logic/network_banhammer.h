@@ -19,9 +19,13 @@ enum e_network_banhammer_cheat_flags
 
 /* ---------- definitions */
 
+struct s_machine_locality;
+
 class c_game_results;
 
 /* ---------- prototypes */
+
+extern s_machine_locality const * network_banhammer_get_machine_locality(void);
 
 extern void network_banhammer_set_controller_repeated_play_coefficient(enum e_controller_index controller_index, long repeated_play_coefficient);
 extern void network_banhammer_local_box_caught_cheating(c_flags<e_network_banhammer_cheat_flags, unsigned char, k_network_banhammer_cheat_flag_count> flags);

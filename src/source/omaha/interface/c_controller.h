@@ -73,6 +73,8 @@ private:
 
 /* ---------- prototypes */
 
+extern e_controller_index controller_get_first_signed_in_controller_with_real_profile(void);
+
 extern c_controller_interface * controller_get(e_controller_index controller_index);
 extern e_controller_index get_controller_index_from_xuid(unsigned __int64 player_xuid);
 extern bool controller_change_notification_register(c_controller_monitor * controller_monitor);
@@ -83,4 +85,3 @@ extern bool controller_change_notification_unregister(c_controller_monitor * con
 /* ---------- public code */
 
 #endif // __C_CONTROLLER_H__
-

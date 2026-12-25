@@ -7,6 +7,13 @@
 #include "omaha\game\players.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\input\controllers.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
+#include <math.h>
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_encoding.h"
 #include "omaha\simulation\simulation_queue.h"
 
 /* ---------- constants */
@@ -80,6 +87,8 @@ struct s_simulation_update_metadata
 
 extern void simulation_player_update_encode(c_bitstream * bitstream, simulation_player_update const * update);
 extern bool simulation_player_update_decode(c_bitstream * bitstream, simulation_player_update * update);
+extern void bit_block_flags_encode(c_bitstream * packet, c_flags<long, unsigned long, 32> const & bit_block_flags, long bit_count, long block_size_bits);
+extern c_flags<long, unsigned long, 32> bit_block_flags_decode(c_bitstream * packet, long bit_count, long block_size_bits);
 
 extern void simulation_update_encode(c_bitstream * bitstream, simulation_update const * update, bool a3);
 extern bool simulation_update_decode(c_bitstream * bitstream, simulation_update * update, bool a3);
@@ -91,5 +100,35 @@ extern void simulation_read_position(c_bitstream * bitstream, real_point3d * pos
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool bit_block_flags_test(long bit_index, c_flags<long, unsigned long, 32> const & bit_block_flags, long block_size_bits)
+{
+    long block_index = bit_index / block_size_bits;
+    return bit_block_flags.test(block_index);
+}
+template<typename t_flags>
+c_flags<long, unsigned long, 32> bit_block_flags_build(t_flags flags, long bit_count, long block_size_bits)
+{
+    long block_count = static_cast<long>(
+        ceil(static_cast<float>(bit_count) / static_cast<float>(block_size_bits)) +
+        real_sgn(ceil(static_cast<float>(bit_count) / static_cast<float>(block_size_bits))) * 0.5f);
+    c_flags<long, unsigned long, 32> bit_block_flags;
+    assert_tag_debug_untracked_jul_11_2011(165, bit_count<=(bit_block_flags.k_maximum_count * block_size_bits));
+    for (long block_index = 0; block_index < block_count; block_index++)
+    {
+        long block_start_bit = block_index * block_size_bits;
+        for (long bit_index = 0; bit_index < block_size_bits; bit_index++)
+        {
+            typename t_flags::t_flag_enum flag_index = static_cast<typename t_flags::t_flag_enum>(bit_index + block_start_bit);
+            if (t_flags::valid_bit(flag_index) && flags.test(flag_index))
+            {
+                bit_block_flags.set(block_index, true);
+                break;
+            }
+        }
+    }
+    return bit_block_flags;
+}
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __SIMULATION_ENCODING_H__

@@ -34,13 +34,9 @@ enum e_network_session_class
 {
     _network_session_class_offline = 0,
     _network_session_class_system_link = 1,
+    _network_session_class_2 = 2,
     _network_session_class_xbox_live = 3,
     k_network_session_class_count = 4
-};
-
-enum
-{
-    k_network_maximum_sessions = 4
 };
 
 enum e_disband_and_reestablish_policy
@@ -78,6 +74,7 @@ struct s_network_message_player_properties;
 struct s_transport_secure_key;
 class c_network_channel;
 class c_network_session_manager;
+struct s_online_context;
 
 enum e_network_session_boot_reason
 {
@@ -85,6 +82,18 @@ enum e_network_session_boot_reason
     _network_session_boot_reason_2 = 2,
     _network_session_boot_blocking_stats_write = 3,
     k_network_session_boot_reason_count
+};
+
+enum
+{
+    k_network_maximum_sessions = 4
+};
+
+enum e_session_creation_flags
+{
+    _session_creation_master_bit = 0,
+    _session_creation_uses_presence_bit = 1,
+    k_session_creation_flags_count = 4
 };
 
 /* ---------- definitions */
@@ -285,6 +294,52 @@ public:
     void destroy_session(void);
     void idle(void);
     struct s_network_session_find_host_per_peer_result const * get_last_peer_host_quality(long peer_index) const;
+    long session_index(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(980, m_session_index>=0 && m_session_index<k_network_maximum_sessions);
+        return m_session_index;
+    }
+    bool set_closed_mode(e_network_session_closed_status closed_mode)
+    {
+        assert_tag_debug_untracked_jul_11_2011(1030, closed_mode != _network_session_closed_none);
+        return set_privacy_details(_network_session_privacy_none, closed_mode, NONE, NONE);
+    }
+    e_network_session_type session_type(void) const;
+    long get_maximum_player_count(void) const;
+    bool is_leader(void) const;
+    bool membership_is_locked(void) const;
+    bool is_channel_to_host_connected(void) const;
+    bool compare_session_id(s_transport_secure_identifier const * session_id) const;
+    void whack_session_to_offline_session_class(void);
+    void reset_speculative_migration_state(void);
+    c_network_session_membership * get_session_membership_for_update(void);
+    bool leader_request_delegate_leadership(s_transport_secure_address const * leader_address);
+    bool leader_request_boot_machine(s_transport_secure_address const * boot_peer_address, e_network_session_boot_reason reason);
+    bool host_delegate_host(long peer_index, bool a2);
+    e_network_join_refuse_reason peer_request_player_add_status(e_output_user_index output_user_index, s_player_identifier const * player_identifier);
+    void peer_request_player_add(
+        e_output_user_index output_user_index,
+        s_player_identifier const * player_identifier,
+        long player_update_number,
+        e_controller_index controller_index,
+        s_player_configuration_from_client const * player_data_from_client,
+        s_player_voice_settings const * player_voice_settings);
+    void peer_complete_player_add(e_output_user_index output_user_index, s_player_identifier const * player_identifier);
+    bool peer_request_player_remove(e_output_user_index output_user_index);
+    bool peer_request_player_desired_properties_update(
+        e_output_user_index output_user_index,
+        long player_update_number,
+        e_controller_index controller_index,
+        c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> update_flags,
+        s_player_configuration_from_client const * player_data_from_client,
+        bool has_baseline_checksum,
+        unsigned long baseline_checksum,
+        s_player_voice_settings const * player_voice_settings);
+    bool peer_request_properties_update(
+        s_transport_secure_address const * secure_address,
+        s_network_message_membership_update_peer_properties const * peer_properties,
+        bool has_baseline_checksum,
+        unsigned long baseline_checksum);
     c_network_session_parameters * get_session_parameters(void);
     c_network_session_parameters const * get_session_parameters(void) const;
     long get_session_membership_update_number(void) const;
@@ -293,10 +348,7 @@ public:
     bool observing_channel(long channel_index) const;
     long find_peer_index_by_machine_identifier(s_machine_identifier const * machine_identifier) const;
     bool host_boot_machine(long peer_index, e_network_session_boot_reason reason);
-    bool host_delegate_host(long peer_index, bool a2);
     void describe_status(char * buffer, long buffer_length) const;
-    long session_index(void) const;
-    bool compare_session_id(s_transport_secure_identifier const * id) const;
     long managed_session_index(void) const
     {
         assert_tag_debug_untracked_jul_11_2011(1072, m_managed_session_index != NONE);
@@ -305,19 +357,28 @@ public:
     void disband_and_reestablish_as_host(e_disband_and_reestablish_policy policy);
     void set_speculative_host_migration_enabled(bool enabled);
     bool set_mode_based_maximum_player_count(long maximum_player_count);
+    bool set_closed_by_user(bool closed_by_user);
+    bool has_managed_session_connection(void) const;
+    void force_disconnect(void);
+    bool create_host_session(
+        c_flags<e_session_creation_flags, unsigned char, k_session_creation_flags_count> creation_flags,
+        e_network_session_class session_class,
+        e_transport_platform platform,
+        c_network_session_membership const * membership,
+        s_online_context const * creation_contexts,
+        long context_count);
     bool set_privacy_details(e_network_session_privacy privacy, e_network_session_closed_status closed_status, long a3, long a4);
 
     char const * get_id_string(void) const;
     char const * get_state_string(void) const;
     char const * get_peer_description(long peer_index) const;
-    e_network_session_type session_type(void) const;
     e_network_session_class session_class(void) const;
     e_network_channel_manager_owner channel_manager_owner(void) const;
     e_network_session_state current_local_state(void) const;
     c_network_session_membership const * get_session_membership(void) const;
     c_network_session_membership const * get_session_membership_unsafe(void) const;
-    c_network_session_membership * get_session_membership_for_update(void);
     bool is_host(void) const;
+    void leave_session(void);
     bool host_established(void) const
     {
         return current_local_state() == _network_session_state_host_established;
@@ -339,8 +400,6 @@ public:
     long get_connection_identifier(void) const;
     bool disconnected(void) const;
     bool leaving_session(void) const;
-    void force_disconnect(void);
-    void leave_session(void);
     void leave_session_and_disconnect(void);
     bool peer_joining(void) const;
     bool is_peer_joining_this_session(void) const;
@@ -417,6 +476,11 @@ public:
     bool handle_player_refuse(c_network_channel * channel, s_network_message_player_refuse const * message);
     bool handle_player_remove(c_network_channel * channel, s_network_message_player_remove const * message);
     bool handle_player_properties(c_network_channel * channel, s_network_message_player_properties const * message);
+    bool set_privacy_mode(e_network_session_privacy privacy_mode)
+    {
+        assert_tag_debug_untracked_jul_11_2011(1023, privacy_mode != _network_session_privacy_none);
+        return set_privacy_details(privacy_mode, _network_session_closed_none, NONE, NONE);
+    }
 
 private:
     void change_local_state_internal(e_network_session_state new_state, long state_data_size, void const * state_data);
@@ -467,9 +531,10 @@ private:
     c_network_message_gateway * m_message_gateway;
     c_network_channel_manager * m_channel_manager;
     unsigned char m_pad_0014C[0x00150 - 0x0014C];
-    long m_session_index;
+    long m_session_index; // 0x00150
     e_network_session_type m_session_type;
-    unsigned char m_pad_00158[0x00160 - 0x00158];
+    e_network_session_class m_session_class;
+    unsigned char m_pad_0015C[0x00160 - 0x0015C];
     c_network_session_membership m_session_membership;
     unsigned char m_pad_05838[0x05840 - 0x05838];
     c_network_session_membership m_committed_membership;
@@ -490,19 +555,39 @@ private:
         s_network_session_election_state_data election;
         unsigned char raw[0x760];
     } m_local_state_data;
-    unsigned char m_pad_67B70[4];
+    long m_connection_identifier; // 0x67B70
     unsigned long m_time_synchronized_timestamp;
     unsigned char m_pad_67B78[4];
     bool m_time_exists;
     unsigned char m_pad_67B7D[0x67B88 - 0x67B7D];
     long m_managed_session_index;
     long m_disconnection_reason;
-    unsigned char m_pad_67B90[0x67BA0 - 0x67B90];
+    unsigned char m_pad_67B90[0x67B9D - 0x67B90];
+    bool m_speculative_migration_state_reset; // 0x67B9D
+    unsigned char m_pad_67B9E[0x67BA0 - 0x67B9E];
     unsigned long m_host_migration_timestamp;
     unsigned char m_pad_67BA4[0x67BD8 - 0x67BA4];
     s_local_user_player_add m_local_user_player_add[4];
     c_network_session_security m_session_security;
 };
+
+/* ---------- public code */
+
+inline e_network_session_class c_network_session::session_class(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(1065, m_session_class>=0 && m_session_class<k_network_session_class_count);
+    return m_session_class;
+}
+
+inline bool c_network_session::is_leader(void) const
+{
+    return m_session_membership.is_leader();
+}
+
+inline bool c_network_session::set_closed_by_user(bool closed_by_user)
+{
+    return set_privacy_details(_network_session_privacy_none, _network_session_closed_none, closed_by_user != false, NONE);
+}
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

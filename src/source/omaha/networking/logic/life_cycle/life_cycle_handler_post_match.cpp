@@ -75,24 +75,24 @@ void c_life_cycle_state_handler_post_match::get_progress(s_life_cycle_matchmakin
 
     assert_tag_debug_untracked_jul_11_2011(92, progress_out);
 
-    if (group_session_parameters->m_matchmaking_hopper.get_allowed() &&
-        group_session_parameters->m_matchmaking_hopper_list.get_allowed() &&
-        group_session_parameters->m_matchmaking_progress.get_allowed())
+    if (group_session_parameters->m_parameters.matchmaking_hopper.get_allowed() &&
+        group_session_parameters->m_parameters.matchmaking_hopper_list.get_allowed() &&
+        group_session_parameters->m_parameters.matchmaking_progress.get_allowed())
     {
         c_network_session const * posse_session = manager->get_posse_session();
         c_network_session_membership const * group_session_membership = group_session->get_session_membership();
-        s_replicated_life_cycle_matchmaking_progress const * progress = group_session_parameters->m_matchmaking_progress.get();
+        s_replicated_life_cycle_matchmaking_progress const * progress = group_session_parameters->m_parameters.matchmaking_progress.get();
 
         if (progress->progress_type == _life_cycle_matchmaking_progress_post_match)
         {
-            s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_matchmaking_hopper.get();
+            s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_parameters.matchmaking_hopper.get();
             c_network_session_membership const * posse_session_membership = posse_session->get_session_membership();
 
             progress_out->progress_type = _life_cycle_matchmaking_progress_post_match;
             progress_out->post_match.progress = progress->post_match;
-            progress_out->post_match.posse_formation = group_session_parameters->m_matchmaking_hopper.get()->posse_formation;
+            progress_out->post_match.posse_formation = group_session_parameters->m_parameters.matchmaking_hopper.get()->posse_formation;
 
-            s_network_session_matchmaking_hopper_list const * network_hopper_list = group_session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * network_hopper_list = group_session_parameters->m_parameters.matchmaking_hopper_list.get();
             for (long hopper_index = 0; hopper_index < network_hopper_list->count; hopper_index++)
             {
                 if (network_hopper_list->entries[hopper_index].identifier == hopper->identifier)
@@ -102,8 +102,8 @@ void c_life_cycle_state_handler_post_match::get_progress(s_life_cycle_matchmakin
                 }
             }
 
-            progress_out->common.field_48 = false;
-            progress_out->common.field_49 = hopper->flags.test(_network_session_matchmaking_hopper_flag_6);
+            progress_out->common.hopper_is_ranked = false;
+            progress_out->common.hopper_is_team = hopper->flags.test(_network_session_matchmaking_hopper_team_game_bit);
             progress_out->common.current_squad_player_count = posse_session_membership->get_player_count();
             progress_out->common.current_group_player_count = group_session_membership->get_player_count();
         }
@@ -248,7 +248,7 @@ void c_life_cycle_state_handler_post_match::exit(c_life_cycle_state_handler * to
             {
                 generate_event(_event_warning, "networking:logic:life-cycle:post-match: our squad leader has an idle controller, going back to idle");
                 network_session_interface_set_session_messaging(squad_session, _network_session_parameter_session_messaging_idle_controller);
-                squad_session_parameters->m_life_cycle.set_state(_life_cycle_state_pre_game);
+                squad_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_pre_game);
             }
         }
     }
@@ -354,11 +354,11 @@ void c_life_cycle_state_handler_post_match::update_posse_host(void)
 
         if (get_network_configuration().sub_0470_group.sub_0494.m_u8_04D4)
         {
-            posse_session_parameters->m_life_cycle.set_state(_life_cycle_state_pre_game);
+            posse_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_pre_game);
         }
         else
         {
-            posse_session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_recycle);
+            posse_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_recycle);
         }
     }
 }
@@ -370,11 +370,11 @@ void c_life_cycle_state_handler_post_match::get_state_from_progress(s_replicated
     c_network_session_parameters const * group_session_parameters = group_session->get_session_parameters();
 
     memset(progress_out, 0, sizeof(*progress_out));
-    progress_out->countdown_timer = group_session_parameters->m_matchmaking_hopper.get()->post_match_countdown_seconds;
+    progress_out->countdown_timer = group_session_parameters->m_parameters.matchmaking_hopper.get()->post_match_countdown_time_seconds;
 
-    if (group_session_parameters->m_matchmaking_progress.get_allowed())
+    if (group_session_parameters->m_parameters.matchmaking_progress.get_allowed())
     {
-        s_replicated_life_cycle_matchmaking_progress const * progress = group_session_parameters->m_matchmaking_progress.get();
+        s_replicated_life_cycle_matchmaking_progress const * progress = group_session_parameters->m_parameters.matchmaking_progress.get();
         if (progress->progress_type == _life_cycle_matchmaking_progress_post_match)
         {
             *progress_out = progress->post_match;
@@ -392,7 +392,7 @@ void c_life_cycle_state_handler_post_match::update_progress(s_replicated_life_cy
     memset(&progress, 0, sizeof(progress));
     progress.progress_type = _life_cycle_matchmaking_progress_post_match;
     progress.post_match = *progress_in;
-    group_session_parameters->m_matchmaking_progress.set(&progress);
+    group_session_parameters->m_parameters.matchmaking_progress.set(&progress);
 }
 
 bool c_life_cycle_state_handler_post_match::posse_host_ready_for_matchmaking_recycle(void)

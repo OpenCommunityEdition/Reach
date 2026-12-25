@@ -49,6 +49,8 @@ static c_enum<e_remappable_button, char, 0, k_remappable_button_count> const k_r
 
 struct s_online_file_search_query;
 
+struct s_network_social_preferences;
+
 class c_player_profile_interface
 {
 public:
@@ -72,6 +74,8 @@ public:
     unsigned __int64 get_saved_search_share_id(long saved_search_index) const;
     s_online_file_search_query const * get_saved_search_query(long saved_search_index) const;
     long get_saved_search_count(void) const;
+    void get_social_preferences(s_network_social_preferences * out_preferences) const;
+    void set_social_preferences(s_network_social_preferences const * preferences, bool save);
 
 private:
     unsigned char m_pad_000[0xAF4];
@@ -85,4 +89,3 @@ private:
 /* ---------- public code */
 
 #endif // __C_PLAYER_PROFILE_H__
-

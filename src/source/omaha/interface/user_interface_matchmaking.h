@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\memory\static_arrays.h"
+#include "omaha\networking\logic\storage\game\network_storage_matchmaking_file_definitions.h"
 
 /* ---------- constants */
 
@@ -22,7 +23,7 @@ enum e_network_file_load_status
     _network_file_load_in_progress = 1,
     _network_files_load_complete = 2,
     _network_files_load_error = 3,
-    k_network_file_load_status_count
+    k_network_file_load_count
 };
 
 /* ---------- definitions */
@@ -39,8 +40,8 @@ struct s_hopper_information
     unsigned char field_49;              // 0x49
     unsigned char field_4A;              // 0x4A
     unsigned char field_4B;              // 0x4B
-    unsigned char field_4C;              // 0x4C
-    unsigned char field_4D;              // 0x4D
+    c_enum<e_hopper_game_type, unsigned char, _hopper_game_type_none, k_hopper_game_type_count> game_type; // 0x4C
+    c_enum<e_hopper_player_investment_category, unsigned char, 0, k_hopper_player_investment_category_count> player_investment_category; // 0x4D
     unsigned char m_pad_4E[2];           // 0x4E
 };
 

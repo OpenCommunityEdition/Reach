@@ -51,7 +51,7 @@ void c_life_cycle_state_handler_none::update(void)
         if (squad_session->is_host())
         {
             c_network_session_parameters * session_parameters = squad_session->get_session_parameters();
-            session_parameters->m_life_cycle.set_state(_life_cycle_state_pre_game);
+            session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_pre_game);
         }
         generate_event(_event_message, "networking:logic:life-cycle:none: state none with a squad, entering pregame");
         manager->request_state_change(

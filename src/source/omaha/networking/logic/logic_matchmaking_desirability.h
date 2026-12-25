@@ -17,17 +17,17 @@ enum e_matchmaking_search_stage
 
 /* ---------- definitions */
 
-struct s_matchmaking_gather_party_properties
-{
-    long m_unknown_00[2]; // 0x0
-    s_matchmaking_session_properties session_properties; // 0x8
-}; // 0x1DC
-
 struct s_matchmaking_search_party_preferences
 {
     e_matchmaking_search_stage search_stage; // 0x0
     long search_stage_query_index; // 0x4
 };
+
+struct s_matchmaking_gather_party_properties
+{
+    s_matchmaking_search_party_preferences search_party_preferences; // 0x0
+    s_matchmaking_session_properties session_properties; // 0x8
+}; // 0x1DC
 
 struct s_matchmaking_search_party_properties;
 
@@ -46,4 +46,3 @@ extern void network_matchmaking_search_party_properties_set_connection_latency(
 /* ---------- public code */
 
 #endif // __LOGIC_MATCHMAKING_DESIRABILITY_H__
-

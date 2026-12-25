@@ -12,10 +12,25 @@ class c_bitstream;
 class c_network_session;
 enum e_network_session_parameter_type;
 
-struct s_network_session_parameter_quality_data
+enum e_parameter_update_priority
 {
-    long m_field_00;
-    float m_field_04;
+    _parameter_update_priority_default = 0,
+    _parameter_update_priority_high = 1,
+    _parameter_update_priority_low = 2,
+    k_parameter_update_priority_count
+};
+
+enum e_parameter_change_request_access
+{
+    _parameter_change_request_access_default = 0,
+    _parameter_change_request_access_leader = 1,
+    _parameter_change_request_access_peer = 2,
+    k_parameter_change_request_access_count
+};
+
+struct s_network_session_parameter_update
+{
+    void * payload;
 };
 
 struct s_network_session_parameter_speculative_migration
@@ -63,6 +78,26 @@ protected:
     virtual void notify_reset_peer_state(long peer_index);
     virtual void notify_clear(void);
     virtual void notify_transition_state_to_become_host(void);
+    void transition_state_to_become_host(void);
+    void reset_peer_state(long peer_index);
+    void notify_change_request_sent(void);
+    void notify_clear_sent_to_peer(long peer_index);
+    void notify_update_sent_to_peer(long peer_index);
+    void clear(void);
+    unsigned long get_last_peer_update_timestamp(long peer_index) const;
+    e_parameter_update_priority get_update_priority(void) const;
+    bool peer_requires_clear(long peer_index) const;
+    bool peer_requires_update(long peer_index) const;
+    long get_change_request_size(void) const;
+    bool handle_change_request(void const * change_request, long change_request_size);
+    void build_change_request(long local_peer_index, long host_peer_index, void * payload, long payload_size) const;
+    long get_update_size(void) const;
+    bool handle_update(s_network_session_parameter_update const * update, long update_size);
+    void build_update(long peer_index, s_network_session_parameter_update * update, long update_size) const;
+    void set_transmission_periods(float a1, float a2);
+    void initialize(e_network_session_parameter_type parameter_type, char const * parameter_type_description, e_parameter_update_priority update_priority, e_parameter_change_request_access change_request_access, c_network_session * session);
+
+    friend class c_network_session_parameters;
 
     e_network_session_parameter_type m_parameter_type;
     char const * m_parameter_type_description;
@@ -118,15 +153,6 @@ public:
     virtual t_type const * get_request(void) const;
     virtual bool set(t_type const * parameter);
     virtual bool request_change(t_type const * parameter);
-};
-
-class c_network_session_parameter_quality :
-    public c_network_session_parameter_base
-{
-public:
-    virtual s_network_session_parameter_quality_data const * get_value_internal(void) const { return 0; }
-    virtual void vslot_20(void) {}
-    virtual void set_speculative_migration(s_network_session_parameter_speculative_migration const * migration) {}
 };
 
 /* ---------- prototypes */

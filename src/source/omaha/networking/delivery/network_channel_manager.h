@@ -137,6 +137,7 @@ public:
     void log_channel_status_structure(long channel_index, s_network_managed_channel_status const * status);
     long channel_acquire(e_network_channel_manager_owner owner, s_transport_secure_address const * address);
     void channel_release(e_network_channel_manager_owner owner, long channel_index);
+    bool channel_ever_connected(e_network_channel_manager_owner owner, long channel_index) const;
     bool channel_dead(e_network_channel_manager_owner owner, long channel_index) const;
     bool channel_connected(e_network_channel_manager_owner owner, long channel_index) const;
     void channel_initiate_connection(e_network_channel_manager_owner owner, long channel_index);
@@ -165,6 +166,7 @@ public:
 
     bool channel_backlogged(e_network_channel_manager_owner owner, long channel_index, e_network_message_type message_type, bool a4) const;
     static long get_packet_minimum_game_data_bytes(void);
+    void channel_set_waiting_on_backlog(e_network_channel_manager_owner owner, long channel_index, e_network_message_type message_type, bool a4);
 };
 
 /* ---------- prototypes */

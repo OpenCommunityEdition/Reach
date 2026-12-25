@@ -6,6 +6,9 @@
 
 /* ---------- constants */
 
+enum e_game_engine_type;
+enum e_network_game_simulation_protocol;
+
 enum e_game_engine_end_condition
 {
     _game_engine_end_condition_none = 0,
@@ -16,6 +19,7 @@ enum e_game_engine_end_condition
 
 /* ---------- prototypes */
 
+extern e_network_game_simulation_protocol game_engine_get_desired_simulation_protocol(e_game_engine_type game_engine_type);
 extern void game_engine_handle_client_wiped_game_engine_state(void);
 extern long game_engine_get_betrayal_points(void);
 extern float game_engine_calculate_player_probability_of_winning(long player_index);

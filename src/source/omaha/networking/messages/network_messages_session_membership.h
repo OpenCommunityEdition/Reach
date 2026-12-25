@@ -14,11 +14,67 @@
 
 /* ---------- constants */
 
+enum e_peer_properties_connection_update
+{
+    _peer_properties_connection_update_quality_bit = 0,
+    _peer_properties_connection_update_nat_type_bit = 1,
+    _peer_properties_connection_update_language_bit = 2,
+    _peer_properties_connection_update_connectivity_mask_bit = 3,
+    _peer_properties_connection_update_probed_mask_bit = 4,
+    k_peer_properties_connection_update_count = 5
+};
+
 /* ---------- definitions */
 
 struct s_network_message_membership_update_peer_properties
 {
-    unsigned char m_data[0x160];
+    bool state_token_updated; // 0x000
+    long state_token; // 0x004
+    bool peer_name_updated; // 0x008
+    wchar_t peer_name[32]; // 0x00A
+    wchar_t peer_session_name[32]; // 0x04A
+    bool hard_drive_updated; // 0x08A
+    bool has_hard_drive; // 0x08B
+    bool installed_to_hard_drive; // 0x08C
+    unsigned char hard_drive_space; // 0x08D
+    unsigned char hard_drive_free_space; // 0x08E
+    unsigned short ready_hopper_identifier; // 0x090
+    c_enum<e_session_game_start_warning, char, 0, k_session_game_start_warning_count> game_start_warning; // 0x092
+    c_enum<e_session_game_start_error, char, 0, k_session_game_start_error_count> game_start_error; // 0x093
+    bool peer_map_id_updated; // 0x094
+    e_map_id peer_map_id; // 0x098
+    bool peer_map_updated; // 0x09C
+    e_network_session_map_status peer_map_status; // 0x0A0
+    long peer_map_progress_percentage; // 0x0A4
+    bool peer_game_instance_updated; // 0x0A8
+    unsigned __int64 peer_game_instance; // 0x0B0
+    bool available_map_mask_updated; // 0x0B8
+    unsigned __int64 available_map_mask; // 0x0C0
+    bool available_dlc_map_pack_mask_updated; // 0x0C8
+    c_flags_no_init<e_dlc_map_pack, unsigned char, k_dlc_map_pack_count> available_dlc_map_pack_mask; // 0x0C9
+    c_flags<e_peer_properties_connection_update, unsigned long, k_peer_properties_connection_update_count> connection_update_flags; // 0x0CC
+    s_network_quality_estimated estimated_quality; // 0x0D0
+    e_online_nat_type nat_type; // 0x0F4
+    e_language language; // 0x0F8
+    s_network_session_peer_connectivity connectivity; // 0x0FC
+    bool locality_updated; // 0x104
+    s_machine_locality locality; // 0x108
+    bool versions_updated; // 0x114
+    long determinism_version; // 0x118
+    long determinism_compatible_version; // 0x11C
+    bool party_host_peer_masks_updated; // 0x120
+    s_static_array<c_flags<long, unsigned long, 16>, 2> party_host_peer_masks; // 0x124
+    bool matchmaking_team_nonce_updated; // 0x12C
+    unsigned __int64 matchmaking_team_nonce; // 0x130
+    bool social_preferences_updated; // 0x138
+    s_network_social_preferences social_preferences; // 0x13C
+    bool flags_updated; // 0x14C
+    c_network_session_peer_properties_status_flags flags; // 0x150
+    bool online_party_updated; // 0x154
+    char online_party_player_count; // 0x155
+    bool online_party_players_on_enemy_team; // 0x156
+    bool squad_session_updated; // 0x157
+    char squad_session_friend_count; // 0x158
 };
 
 struct s_network_message_membership_update

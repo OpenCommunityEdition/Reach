@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\logic\network_life_cycle.h"
+
 #include "omaha\networking\logic\life_cycle\life_cycle_component_gather.h"
 #include "omaha\networking\logic\life_cycle\life_cycle_component_search.h"
 #include "omaha\networking\logic\life_cycle\life_cycle_manager.h"
@@ -24,8 +26,11 @@ enum e_initial_participants_setup_flags
 
 /* ---------- definitions */
 
+class c_life_cycle_state_manager;
+
 class c_game_variant;
 class c_network_session;
+struct s_network_session_matchmaking_composition;
 struct game_player_options;
 struct s_matchmaking_session_properties;
 struct s_qos_listener_data;
@@ -104,6 +109,8 @@ public:
     static bool get_gather_party_properties(c_network_session const * session, c_life_cycle_component_search const * component_search, c_life_cycle_component_gather const * component_gather, s_matchmaking_gather_party_properties * gather_party_properties);
     static bool is_gathering(c_life_cycle_component_gather const * component_gather);
     static bool target_session_state_valid_for_search_component(c_network_session const * target_session, c_life_cycle_component_search const * component_search);
+    static bool is_map_precached(c_network_session const * session, unsigned long * out_player_mask);
+    static bool session_composition_valid_for_current_hopper_allow_player_drop(c_network_session const * session, e_life_cycle_session_type session_type, s_network_session_matchmaking_composition * composition);
 };
 
 /* ---------- prototypes */
@@ -113,4 +120,3 @@ public:
 /* ---------- public code */
 
 #endif // __LIFE_CYCLE_HELPERS_H__
-

@@ -7,7 +7,6 @@
 #include <xtl.h>
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\game\players.h"
-#include "omaha\networking\logic\life_cycle\life_cycle_helpers.h"
 #include "omaha\networking\logic\logic_matchmaking_composition.h"
 #include "omaha\networking\logic\network_life_cycle.h"
 #include "omaha\networking\logic\storage\game\network_storage_machine_file_definitions.h"
@@ -26,9 +25,11 @@ enum
 
 /* ---------- definitions */
 
+struct s_machine_locality;
+struct s_matchmaking_session_properties;
+
 struct s_matchmaking_quality_voting_round
 {
-    s_matchmaking_quality_voting_round(void);
 
     s_network_session_parameter_matchmaking_voting_descriptions voting_descriptions; // 0x000
     s_static_array<unsigned long, 4> vote_counts; // 0x0FC
@@ -116,7 +117,10 @@ public:
         long joinable_session_count);
     void set_match_start_group_data(s_matchmaking_session_properties const * session_properties, long locality_count, s_machine_locality * machine_localities);
     void set_group_game_host_selection_data(s_network_session_find_host_results const * find_host_results);
-    bool has_set_group_game_host_selection_data(void) const;
+    bool has_set_group_game_host_selection_data(void) const
+    {
+        return m_data.group_game_host_selection_data_valid;
+    }
     void set_voting_round(long round_index, s_matchmaking_quality_voting_round const * voting_round);
     void set_aborted(e_life_cycle_disbanding_reason reason);
     void set_role_searching(void);
@@ -140,4 +144,3 @@ private:
 /* ---------- public code */
 
 #endif // __LIFE_CYCLE_MATCHMAKING_QUALITY_H__
-

@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -23,6 +25,7 @@ enum e_bungienet_user_flags
 enum e_network_session_privacy
 {
     _network_session_privacy_none = 0,
+    _network_session_privacy_1 = 1,
     k_network_session_privacy_count = 4
 };
 
@@ -46,11 +49,28 @@ enum e_network_game_privacy
     k_network_game_privacy_count = 4
 };
 
+enum e_network_social_axis
+{
+    _network_social_axis_motivation = 0,
+    _network_social_axis_tone = 1,
+    _network_social_axis_chattiness = 2,
+    _network_social_axis_teamwork = 3,
+    k_network_social_axis_count = 4,
+};
+
 /* ---------- definitions */
+
+class c_network_session_membership;
+
+struct s_network_social_preferences
+{
+    s_static_array<float, k_network_social_axis_count> axis_values;
+};
 
 struct s_network_session_privacy_mode
 {
     e_network_game_privacy get_game_privacy(void) const;
+    bool is_closed(void) const;
 
     c_enum<e_network_session_privacy, char, 0, k_network_session_privacy_count> privacy_mode;
     c_enum<e_network_session_closed_status, unsigned char, 0, k_network_session_closed_status_count> closed_mode;
@@ -60,9 +80,20 @@ struct s_network_session_privacy_mode
 
 /* ---------- prototypes */
 
+enum e_session_game_start_error;
+enum e_session_game_start_warning;
+
+extern char const * network_game_start_error_to_string(e_session_game_start_error error);
+extern char const * network_game_start_warning_to_string(e_session_game_start_warning warning);
+extern void matchmaking_evaluate_session_composition_host_quality(
+    c_network_session_membership const * membership,
+    long * out_good_host_count,
+    long * out_great_host_count,
+    long * out_best_host_estimated_maximum_player_count,
+    long * out_best_host_peer_index);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __NETWORK_GAME_DEFINITIONS_H__
-

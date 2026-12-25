@@ -104,4 +104,3 @@ private:
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __LIFE_CYCLE_STATE_HANDLER_H__
-

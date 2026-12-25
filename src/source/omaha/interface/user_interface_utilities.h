@@ -10,6 +10,9 @@
 
 /* ---------- definitions */
 
+template<long k_maximum_count>
+class c_static_wchar_string;
+
 /* ---------- prototypes */
 
 extern bool user_interface_global_string_get(long string_id, c_static_wchar_string<1024> * out_string);

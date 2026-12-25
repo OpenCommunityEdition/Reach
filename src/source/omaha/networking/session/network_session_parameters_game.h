@@ -25,24 +25,6 @@ struct s_campaign_armaments
     unsigned char data[112];
 };
 
-struct s_network_session_parameter_synchronous_out_of_sync
-{
-    bool out_of_sync;
-    bool determinism_failure;
-};
-
-struct s_network_session_parameter_leader_properties
-{
-    char override_hopper_directory[64];
-};
-
-struct s_network_session_parameter_synchronous_halt_state
-{
-    bool showing_halt_screen;
-    c_flags_no_init<long, unsigned long, 16> halting_peer_mask;
-    s_static_array<long, 16> peer_halt_countdowns_seconds;
-};
-
 /* ---------- prototypes */
 
 extern void game_campaign_armaments_encode(c_bitstream * packet, s_campaign_armaments const * armaments);

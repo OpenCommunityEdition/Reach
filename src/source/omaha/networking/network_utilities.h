@@ -28,12 +28,14 @@ class c_bitstream;
 /* ---------- prototypes */
 
 extern long get_network_protocol_version(void);
+extern bool network_get_machine_name(wchar_t * name, long maximum_name_length);
+extern bool network_is_random_player_name(wchar_t const * name);
+extern bool network_get_unique_player_name(wchar_t * name, long maximum_name_length, long player_count, wchar_t const ** player_names);
 extern void network_get_build_identifiers(long * executable_type, long * compatible_version, long * minor_version);
 extern void bandwidth_profiler_record_push(e_bandwidth_usage_type type, e_bandwidth_usage_context context, c_bitstream * packet);
 extern void bandwidth_profiler_record_pop(e_bandwidth_usage_type type, e_bandwidth_usage_context context, c_bitstream * packet);
 
 extern void bandwidth_profiler_update(void);
-extern bool network_get_machine_name(wchar_t * machine_name, long maximum_length);
 
 /* ---------- globals */
 

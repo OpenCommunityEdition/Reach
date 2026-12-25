@@ -98,6 +98,8 @@ public:
     c_network_connection const * network_connection_get(void) const;
     bool get_remote_address_list(c_transport_address_list * address_list) const;
     c_network_message_queue const * network_message_queue_get(e_network_channel_message_queue queue_type) const;
+    long get_message_space_available(e_network_channel_message_queue queue_type) const;
+    long get_message_space_maximum_size_bytes(e_network_channel_message_queue queue_type) const;
     void open(c_transport_address_list const * address_list, bool a2, long identifier);
     void close(e_network_channel_closure_reason reason);
     void establish(unsigned long remote_identifier);

@@ -6,6 +6,7 @@
 
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\transport\transport_security.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -22,17 +23,25 @@ enum e_network_message_security_type
 
 class c_bitstream;
 class c_network_message_type_collection;
+enum e_network_session_parameter_type;
 
 struct s_network_message_parameters_update
 {
     s_transport_secure_identifier session_id;
-    unsigned char m_data_08[6176 - 8];
+    bool initial_update;
+    unsigned char m_pad_09[7];
+    c_flags<e_network_session_parameter_type, unsigned __int64, 53> cleared_parameters;
+    c_flags<e_network_session_parameter_type, unsigned __int64, 53> updated_parameters;
+    unsigned char payload[6144];
 };
 
 struct s_network_message_parameters_request
 {
     s_transport_secure_identifier session_id;
-    unsigned char m_data_08[6168 - 8];
+    bool initial_update_received;
+    unsigned char m_pad_09[7];
+    unsigned __int64 change_request_parameters;
+    unsigned char payload[6144];
 };
 
 struct s_network_message_security

@@ -72,20 +72,20 @@ void c_life_cycle_state_handler_matchmaking_start::get_progress(s_life_cycle_mat
     c_network_session const * squad_session = manager->get_squad_session();
     c_network_session_parameters const * squad_session_parameters = squad_session->get_session_parameters();
     assert_tag_debug_untracked_jul_11_2011(67, progress_out);
-    if (squad_session_parameters->m_matchmaking_search_preference.get_allowed() &&
-        squad_session_parameters->m_matchmaking_progress_search_criteria.get_allowed() &&
-        squad_session_parameters->m_matchmaking_hopper_list.get_allowed() &&
-        squad_session_parameters->m_matchmaking_hopper.get_allowed())
+    if (squad_session_parameters->m_parameters.matchmaking_search_preference.get_allowed() &&
+        squad_session_parameters->m_parameters.matchmaking_progress_search_criteria.get_allowed() &&
+        squad_session_parameters->m_parameters.matchmaking_hopper_list.get_allowed() &&
+        squad_session_parameters->m_parameters.matchmaking_hopper.get_allowed())
     {
-        t_matchmaking_preference_flags const * search_preference = squad_session_parameters->m_matchmaking_search_preference.get();
-        s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria = squad_session_parameters->m_matchmaking_progress_search_criteria.get();
+        t_matchmaking_preference_flags const * search_preference = squad_session_parameters->m_parameters.matchmaking_search_preference.get();
+        s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria = squad_session_parameters->m_parameters.matchmaking_progress_search_criteria.get();
         progress_out->progress_type = _life_cycle_matchmaking_progress_searching_for_match;
         progress_out->searching.search_preference = *search_preference;
         progress_out->searching.search_criteria = *search_criteria;
         memset(&progress_out->searching.search_stage, 0, 52);
         c_network_session_membership const * squad_session_membership = squad_session->get_session_membership();
-        s_network_session_matchmaking_hopper_list const * hopper_list = squad_session_parameters->m_matchmaking_hopper_list.get();
-        s_network_session_matchmaking_hopper const * hopper = squad_session_parameters->m_matchmaking_hopper.get();
+        s_network_session_matchmaking_hopper_list const * hopper_list = squad_session_parameters->m_parameters.matchmaking_hopper_list.get();
+        s_network_session_matchmaking_hopper const * hopper = squad_session_parameters->m_parameters.matchmaking_hopper.get();
         for (long hopper_index = 0; hopper_index < hopper_list->count; hopper_index++)
         {
             if (hopper_list->entries[hopper_index].identifier == hopper->identifier)
@@ -94,8 +94,8 @@ void c_life_cycle_state_handler_matchmaking_start::get_progress(s_life_cycle_mat
                 break;
             }
         }
-        progress_out->common.field_48 = false;
-        progress_out->common.field_49 = hopper->flags.test(_network_session_matchmaking_hopper_flag_6);
+        progress_out->common.hopper_is_ranked = false;
+        progress_out->common.hopper_is_team = hopper->flags.test(_network_session_matchmaking_hopper_team_game_bit);
         progress_out->common.current_group_player_count = 0;
         progress_out->common.current_squad_player_count = squad_session_membership->get_player_count();
     }
@@ -302,8 +302,8 @@ bool c_life_cycle_state_handler_matchmaking_start::squad_allowed_to_start_matchm
     c_network_session const * squad_session = manager->get_squad_session();
     c_network_session_parameters const * squad_session_parameters = squad_session->get_session_parameters();
     c_network_session_membership const * squad_session_membership = squad_session->get_session_membership();
-    s_network_session_matchmaking_hopper_list const * hopper_list = squad_session_parameters->m_matchmaking_hopper_list.get();
-    s_network_session_matchmaking_hopper const * hopper = squad_session_parameters->m_matchmaking_hopper.get();
+    s_network_session_matchmaking_hopper_list const * hopper_list = squad_session_parameters->m_parameters.matchmaking_hopper_list.get();
+    s_network_session_matchmaking_hopper const * hopper = squad_session_parameters->m_parameters.matchmaking_hopper.get();
     if (hopper_list->hopper_load_status != _network_files_load_complete)
     {
         if (log_failure)
@@ -351,7 +351,7 @@ void c_life_cycle_state_handler_matchmaking_start::update_posse_creation(void)
         c_network_session * squad_session = manager->get_squad_session();
         c_network_session_parameters * squad_session_parameters = squad_session->get_session_parameters();
         generate_event(_event_message, "networking:logic:life_cycle:matchmaking_start: became host after we entered the state..restarting the state");
-        squad_session_parameters->m_life_cycle.increment_state_token();
+        squad_session_parameters->m_parameters.life_cycle.increment_state_token();
         should_continue = false;
     }
     if (should_continue)
@@ -447,8 +447,8 @@ void c_life_cycle_state_handler_matchmaking_start::update_posse_creation(void)
                         {
                             generate_event(_event_message, "networking:logic:life_cycle:matchmaking_start: squad has joined posse, squad is going to sleep");
                             assert_tag_debug_untracked_jul_11_2011(604, c_life_cycle_helpers::session_get_life_cycle_state(squad_session) == _life_cycle_state_matchmaking_start);
-                            squad_session_parameters->m_life_cycle.set_mode(_life_cycle_mode_sleeping);
-                            posse_session->get_session_parameters()->m_life_cycle.set_state(_life_cycle_state_matchmaking_recycle);
+                            squad_session_parameters->m_parameters.life_cycle.set_mode(_life_cycle_mode_sleeping);
+                            posse_session->get_session_parameters()->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_recycle);
                         }
                     }
                 }
@@ -463,12 +463,12 @@ void c_life_cycle_state_handler_matchmaking_start::create_posse_session(void)
     c_network_session * squad_session = manager->get_squad_session();
     c_network_session_parameters * squad_session_parameters = squad_session->get_session_parameters();
     bool success = true;
-    if (!squad_session_parameters->m_matchmaking_hopper.get_allowed())
+    if (!squad_session_parameters->m_parameters.matchmaking_hopper.get_allowed())
     {
         generate_event(_event_error, "networking:logic:life_cycle:matchmaking_start: failed to get hopper from squad for posse, aborting");
         success = false;
     }
-    if (!squad_session_parameters->m_matchmaking_hopper_list.get_allowed())
+    if (!squad_session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
     {
         generate_event(_event_error, "networking:logic:life_cycle:matchmaking_start: failed to get hopper list from squad for posse, aborting");
         success = false;
@@ -558,22 +558,22 @@ void c_life_cycle_state_handler_matchmaking_start::finish_posse_session_creation
     c_network_session * posse_session = manager->get_posse_session();
     c_network_session_parameters * squad_session_parameters = squad_session->get_session_parameters();
     c_network_session_parameters * posse_session_parameters = posse_session->get_session_parameters();
-    posse_session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_recycle);
+    posse_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_recycle);
     {
-        s_network_session_matchmaking_hopper const * hopper = squad_session_parameters->m_matchmaking_hopper.get();
-        posse_session_parameters->m_matchmaking_hopper.set(hopper);
+        s_network_session_matchmaking_hopper const * hopper = squad_session_parameters->m_parameters.matchmaking_hopper.get();
+        posse_session_parameters->m_parameters.matchmaking_hopper.set(hopper);
     }
     {
-        s_network_session_matchmaking_hopper_list const * hopper_list = squad_session_parameters->m_matchmaking_hopper_list.get();
-        posse_session_parameters->m_matchmaking_hopper_list.set(hopper_list);
+        s_network_session_matchmaking_hopper_list const * hopper_list = squad_session_parameters->m_parameters.matchmaking_hopper_list.get();
+        posse_session_parameters->m_parameters.matchmaking_hopper_list.set(hopper_list);
     }
     {
-        t_matchmaking_preference_flags const * search_preference = squad_session_parameters->m_matchmaking_search_preference.get();
-        posse_session_parameters->m_matchmaking_search_preference.set(search_preference);
+        t_matchmaking_preference_flags const * search_preference = squad_session_parameters->m_parameters.matchmaking_search_preference.get();
+        posse_session_parameters->m_parameters.matchmaking_search_preference.set(search_preference);
     }
     {
         c_hopper_configuration const * hopper_configuration = multiplayer_game_hoppers_get_current_hopper_configuration();
-        posse_session_parameters->m_session_size.set_max_player_count(hopper_configuration->get_maximum_player_count());
+        posse_session_parameters->m_parameters.session_size.set_max_player_count(hopper_configuration->get_maximum_player_count());
     }
     generate_event(_event_message, "networking:logic:life_cycle:matchmaking_start: created posse session");
 }
@@ -585,5 +585,5 @@ void c_life_cycle_state_handler_matchmaking_start::return_squad_to_pre_game(e_ne
     c_network_session_parameters * squad_session_parameters = squad_session->get_session_parameters();
     assert_tag_debug_untracked_jul_11_2011(799, squad_session->is_host());
     network_session_interface_set_session_messaging(squad_session, messaging_type);
-    squad_session_parameters->m_life_cycle.set_state(_life_cycle_state_pre_game);
+    squad_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_pre_game);
 }

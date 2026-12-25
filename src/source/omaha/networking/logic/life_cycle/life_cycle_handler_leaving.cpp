@@ -84,7 +84,7 @@ void c_life_cycle_state_handler_leaving::update(void)
     else
     {
         generate_event(_event_message, "networking:logic:life-cycle:leaving: squad session ready, we can exit");
-        squad_session->get_session_parameters()->m_life_cycle.set_state(_life_cycle_state_pre_game);
+        squad_session->get_session_parameters()->m_parameters.life_cycle.set_state(_life_cycle_state_pre_game);
         m_flags.set(_leaving_ready_for_state_transition_bit, true);
     }
 }
@@ -125,9 +125,9 @@ void c_life_cycle_state_handler_leaving::enter(c_life_cycle_state_handler * from
     m_flags.clear();
     if (!m_leave_and_disconnect)
     {
-        if (!squad_session->disconnected() && squad_session->get_session_parameters()->m_ui_game_mode.get_allowed())
+        if (!squad_session->disconnected() && squad_session->get_session_parameters()->m_parameters.ui_game_mode.get_allowed())
         {
-            m_failure_game_mode = *squad_session->get_session_parameters()->m_ui_game_mode.get();
+            m_failure_game_mode = *squad_session->get_session_parameters()->m_parameters.ui_game_mode.get();
         }
         else
         {

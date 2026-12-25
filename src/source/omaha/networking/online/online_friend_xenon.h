@@ -9,12 +9,22 @@
 
 /* ---------- constants */
 
+enum e_find_a_friend
+{
+    _find_a_friend_in_progress = 0,
+    _find_a_friend_found = 1,
+    _find_a_friend_not_found = 2,
+    k_find_a_friend_count
+};
+
 enum
 {
     k_maximum_online_friends = 100,
 };
 
 /* ---------- definitions */
+
+struct s_transport_secure_identifier;
 
 // same layout as XONLINE_FRIEND
 #pragma pack(push, 4)
@@ -72,6 +82,10 @@ private:
 
 /* ---------- prototypes */
 
+extern void online_cancel_find_a_friend(bool wait_for_completion);
+extern e_find_a_friend online_find_friend(char const * friend_name, unsigned __int64 * out_friend_xuid, s_transport_secure_identifier * out_session_id);
+extern e_find_a_friend online_find_next_joinable_friend(unsigned __int64 * out_friend_xuid, s_transport_secure_identifier * out_session_id);
+
 extern bool online_friend_is_actual_friend(s_online_friend const * your_friend);
 extern void online_friend_update(void);
 
@@ -80,4 +94,3 @@ extern void online_friend_update(void);
 /* ---------- public code */
 
 #endif // __ONLINE_FRIEND_XENON_H__
-

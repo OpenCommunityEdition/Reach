@@ -8,6 +8,8 @@
 
 /* ---------- definitions */
 
+struct s_transport_secure_identifier;
+
 struct s_transport_qos_result
 {
     long probes_sent; // 0x00
@@ -21,6 +23,13 @@ struct s_transport_qos_result
 }; // 0x20
 
 /* ---------- prototypes */
+
+extern long transport_qos_service_new(void);
+extern void transport_qos_delete(long qos_index);
+extern bool transport_qos_is_complete(long qos_index);
+extern bool transport_qos_get_result(long qos_index, long target_index, s_transport_qos_result * result_out);
+extern void transport_qos_listener_set_reply_block(s_transport_secure_identifier const * session_id, bool enabled, long block_size, void const * block_data);
+extern void transport_qos_listener_set_bandwidth_limit(s_transport_secure_identifier const * session_id, bool enabled, long bandwidth_limit_bps);
 
 /* ---------- globals */
 

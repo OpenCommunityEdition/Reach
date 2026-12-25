@@ -982,12 +982,12 @@ bool request_campaign_quit_decode_function(
     assert_tag_debug_untracked_jul_11_2011(1304, update_message_size == sizeof(s_network_session_parameter_request_campaign_quit));
 
     packet->push_structure("campaign-quit", NONE, 0);
-    message->reason = static_cast<e_network_campaign_quit_reason>(packet->read_integer("campaign-quit-reason", 2));
+    message->reason = static_cast<e_network_session_request_campaign_quit_reason>(packet->read_integer("campaign-quit-reason", 2));
     message->peer_index = packet->read_integer("campaign-quitting-peer", 5) - 1;
     packet->pop_structure("campaign-quit", NONE);
 
     success = success && !packet->error_occurred();
-    success = success && message->reason >= 0 && message->reason < k_network_campaign_quit_reason_count;
+    success = success && message->reason >= 0 && message->reason < k_network_session_request_campaign_quit_reason_count;
     return success;
 }
 

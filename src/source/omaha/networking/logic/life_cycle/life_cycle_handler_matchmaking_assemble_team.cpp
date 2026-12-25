@@ -76,17 +76,17 @@ void c_life_cycle_state_handler_matchmaking_assemble_team::get_progress(s_life_c
 
     assert_tag_debug_untracked_jul_11_2011(65, progress_out);
 
-    if (posse_session_parameters->m_matchmaking_search_preference.get_allowed() &&
-        posse_session_parameters->m_matchmaking_progress_search_criteria.get_allowed() &&
-        group_session_parameters->m_matchmaking_progress.get_allowed() &&
-        group_session_parameters->m_matchmaking_hopper_list.get_allowed() &&
-        group_session_parameters->m_matchmaking_hopper.get_allowed())
+    if (posse_session_parameters->m_parameters.matchmaking_search_preference.get_allowed() &&
+        posse_session_parameters->m_parameters.matchmaking_progress_search_criteria.get_allowed() &&
+        group_session_parameters->m_parameters.matchmaking_progress.get_allowed() &&
+        group_session_parameters->m_parameters.matchmaking_hopper_list.get_allowed() &&
+        group_session_parameters->m_parameters.matchmaking_hopper.get_allowed())
     {
-        s_replicated_life_cycle_matchmaking_progress const * progress = group_session_parameters->m_matchmaking_progress.get();
+        s_replicated_life_cycle_matchmaking_progress const * progress = group_session_parameters->m_parameters.matchmaking_progress.get();
         if (progress->progress_type == _life_cycle_matchmaking_progress_assembling_match)
         {
-            t_matchmaking_preference_flags const * search_preference = posse_session_parameters->m_matchmaking_search_preference.get();
-            s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria = posse_session_parameters->m_matchmaking_progress_search_criteria.get();
+            t_matchmaking_preference_flags const * search_preference = posse_session_parameters->m_parameters.matchmaking_search_preference.get();
+            s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria = posse_session_parameters->m_parameters.matchmaking_progress_search_criteria.get();
 
             progress_out->progress_type = _life_cycle_matchmaking_progress_assembling_match;
             progress_out->assembling.assembling_match = progress->assembling_match;
@@ -95,8 +95,8 @@ void c_life_cycle_state_handler_matchmaking_assemble_team::get_progress(s_life_c
 
             c_network_session_membership const * group_session_membership = group_session->get_session_membership();
             c_network_session_membership const * posse_session_membership = posse_session->get_session_membership();
-            s_network_session_matchmaking_hopper_list const * hopper_list = group_session_parameters->m_matchmaking_hopper_list.get();
-            s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_matchmaking_hopper.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = group_session_parameters->m_parameters.matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper const * hopper = group_session_parameters->m_parameters.matchmaking_hopper.get();
 
             for (long hopper_index = 0; hopper_index < hopper_list->count; hopper_index++)
             {
@@ -107,8 +107,8 @@ void c_life_cycle_state_handler_matchmaking_assemble_team::get_progress(s_life_c
                 }
             }
 
-            progress_out->common.field_48 = false;
-            progress_out->common.field_49 = hopper->flags.test(_network_session_matchmaking_hopper_flag_6);
+            progress_out->common.hopper_is_ranked = false;
+            progress_out->common.hopper_is_team = hopper->flags.test(_network_session_matchmaking_hopper_team_game_bit);
             progress_out->common.current_squad_player_count = posse_session_membership->get_player_count();
             progress_out->common.current_group_player_count = group_session_membership->get_established_player_count();
         }
@@ -342,7 +342,7 @@ void c_life_cycle_state_handler_matchmaking_assemble_team::update_group(void)
         generate_event(_event_message, "networking:logic:life_cycle:matchmaking_assemble_team: ready to start, moving to assemble match");
         network_join_leave_group_session_and_swap_if_necessary(_join_destination_target);
         assert_tag_debug_untracked_jul_11_2011(422, network_join_is_leaving_or_will_leave_group());
-        group_session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_assemble_match);
+        group_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_assemble_match);
     }
     else
     {

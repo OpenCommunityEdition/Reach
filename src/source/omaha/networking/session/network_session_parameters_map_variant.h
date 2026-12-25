@@ -7,7 +7,7 @@
 #include "omaha\game\player_rewards\player_grade_definitions.h"
 #include "omaha\memory\wrapped_arrays.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
-#include "omaha\networking\session\network_session_parameters_base.h"
+#include "omaha\networking\session\network_session_parameters_chunked.h"
 #include "omaha\scenario\scenario_map_variant.h"
 
 /* ---------- constants */
@@ -24,7 +24,7 @@ struct s_network_session_parameter_map_variant
 };
 
 class c_network_session_parameter_map_variant :
-    public c_generic_network_session_parameter_data<s_network_session_parameter_map_variant>
+    public c_network_session_parameter_chunked<s_network_session_parameter_map_variant, 28672>
 {
 public:
     bool set(c_map_variant const * map_variant);

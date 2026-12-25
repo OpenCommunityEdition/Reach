@@ -49,7 +49,10 @@ enum e_network_session_parameter_type
     _network_session_parameter_42 = 42,
     _network_session_parameter_43 = 43,
     _network_session_parameter_44 = 44,
-    k_network_session_parameter_type_count = 53, // $0DF in mangled = 0x35 = 53!
+    _network_session_parameter_45 = 45,
+    _network_session_parameter_51 = 51,
+    _network_session_parameter_52 = 52,
+    k_network_session_parameter_type_count = 53
 };
 
 /* ---------- definitions */
@@ -58,6 +61,14 @@ typedef c_flags<e_network_session_parameter_type, unsigned __int64, k_network_se
 typedef c_flags_no_init<e_network_session_parameter_type, unsigned __int64, k_network_session_parameter_type_count> t_network_session_parameter_mask_no_init;
 
 extern void network_session_parameter_types_register(class c_network_session_parameter_type_collection * session_parameter_types);
+/* ---------- prototypes */
+
+inline e_network_session_parameter_type operator++(e_network_session_parameter_type & value, int)
+{
+    e_network_session_parameter_type old_value = value;
+    value = static_cast<e_network_session_parameter_type>(value + 1);
+    return old_value;
+}
 
 /* ---------- globals */
 

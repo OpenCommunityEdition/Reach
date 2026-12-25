@@ -4,13 +4,21 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+
 #include "omaha\cseries\cseries.h"
+#include "omaha\game\game_options.h"
+#include "omaha\networking\logic\network_bandwidth.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\game\players.h"
 #include "omaha\input\controllers.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\game\players.h"
 #include "omaha\networking\logic\storage\game\network_storage_machine_file_definitions.h"
+#include "omaha\networking\logic\logic_matchmaking_composition.h"
+#include "omaha\networking\network_game_definitions.h"
+#include "omaha\networking\session\network_session_parameters.h"
+#include "omaha\networking\transport\transport.h"
 #include "omaha\networking\transport\transport_security.h"
 
 /* ---------- constants */
@@ -66,8 +74,56 @@ enum e_peer_property_flag_test_type
 
 /* ---------- definitions */
 
+class c_bitstream;
+enum e_map_id;
+enum e_network_session_map_status;
+enum e_session_game_start_warning;
+
 struct s_network_message_membership_update;
 struct s_network_message_membership_update_peer_properties;
+typedef c_flags<e_network_session_peer_properties_status_flags, unsigned long, k_network_session_peer_properties_status_flags_count> c_network_session_peer_properties_status_flags;
+
+struct s_network_session_peer_connectivity
+{
+    c_flags<long, unsigned long, 16> peer_connectivity_mask; // 0x0
+    c_flags<long, unsigned long, 16> peer_probed_mask; // 0x4
+};
+
+struct s_network_session_peer_properties
+{
+    void clear_for_checksum(void);
+
+    long state_token; // 0x000
+    wchar_t peer_name[32]; // 0x004
+    wchar_t peer_session_name[32]; // 0x044
+    unsigned __int64 available_map_mask; // 0x088
+    c_flags_no_init<e_dlc_map_pack, unsigned char, k_dlc_map_pack_count> available_dlc_map_pack_mask; // 0x090
+    e_map_id peer_map_id; // 0x094
+    e_network_session_map_status peer_map_status; // 0x098
+    long peer_map_progress_percentage; // 0x09C
+    unsigned __int64 peer_game_instance; // 0x0A0
+    long ready_hopper_identifier; // 0x0A8
+    c_enum<e_session_game_start_warning, char, 0, k_session_game_start_warning_count> game_start_warning; // 0x0AC
+    c_enum<e_session_game_start_error, char, 0, k_session_game_start_error_count> game_start_error; // 0x0AD
+    bool has_hard_drive; // 0x0AE
+    bool installed_to_hard_drive; // 0x0AF
+    unsigned char hard_drive_space; // 0x0B0
+    unsigned char hard_drive_free_space; // 0x0B1
+    s_network_quality_estimated estimated_quality; // 0x0B4
+    e_online_nat_type nat_type; // 0x0D8
+    s_machine_locality locality; // 0x0DC
+    s_network_session_peer_connectivity connectivity; // 0x0E8
+    e_language language; // 0x0F0
+    s_network_social_preferences social_preferences; // 0x0F4
+    long determinism_version; // 0x104
+    long determinism_compatible_version; // 0x108
+    c_network_session_peer_properties_status_flags flags; // 0x10C
+    unsigned __int64 matchmaking_team_nonce; // 0x110
+    char online_party_player_count; // 0x118
+    bool online_party_players_on_enemy_team; // 0x119
+    char squad_session_friend_count; // 0x11A
+    s_static_array<c_flags<long, unsigned long, 16>, 2> party_host_peer_masks; // 0x11C
+};
 
 struct s_network_session_peer
 {
@@ -77,12 +133,28 @@ struct s_network_session_peer
     unsigned long m_creation_timestamp;
     unsigned char m_pad_30[0x04];
     wchar_t name[16];
-    unsigned char m_pad_54[0x10C - 0x54];
+    unsigned char m_pad_54[0x74 - 0x54];
+    wchar_t peer_session_name[32]; // 0x074
+    unsigned char m_pad_B4[0xB8 - 0xB4];
+    unsigned __int64 available_map_mask; // 0x0B8
+    unsigned char m_pad_C0[0xC4 - 0xC0];
+    e_map_id peer_map_id; // 0x0C4
+    e_network_session_map_status peer_map_status; // 0x0C8
+    long peer_map_progress_percentage; // 0x0CC
+    unsigned char m_pad_D0[0xDC - 0xD0];
+    c_enum<e_session_game_start_warning, char, 0, k_session_game_start_warning_count> game_start_warning; // 0x0DC
+    unsigned char m_pad_DD;
+    bool has_hard_drive; // 0x0DE
+    unsigned char m_pad_DF[0x10C - 0xDF];
     s_machine_locality locality; // 0x10C
-    unsigned char m_pad_118[0x13C - 0x118];
+    s_network_session_peer_connectivity connectivity; // 0x118
+    unsigned char m_pad_120[0x13C - 0x120];
     c_flags_no_init<e_network_session_peer_properties_status_flags, unsigned long, k_network_session_peer_properties_status_flags_count> status_flags; // 0x13C
     unsigned __int64 join_nonce;
-    unsigned char m_pad_148[0x164 - 0x148];
+    unsigned char m_pad_148[0x14C - 0x148];
+    s_static_array<c_flags<long, unsigned long, 16>, 2> party_host_peer_masks; // 0x14C
+    unsigned char m_pad_154[0x160 - 0x154];
+    long player_count; // 0x160
     long user_player_indices[4];
     unsigned char m_pad_174[4];
 };
@@ -130,6 +202,7 @@ public:
         return m_host_transition_peer_index;
     }
     long leader_peer_index(void) const;
+    bool is_leader(void) const;
     void set_host_peer_index(long peer_index);
     void set_host_transition_peer_index(long peer_index);
     void set_leader_peer_index(long peer_index);
@@ -159,6 +232,10 @@ public:
     bool peer_property_flag_test_any_peer(e_network_session_peer_properties_status_flags flag) const;
     long get_peer_count(void) const;
     long get_player_count(void) const;
+    long get_player_sequence_number(void) const
+    {
+        return m_player_sequence_number;
+    }
     long get_established_peer_count(void) const;
     long get_established_player_count(void) const;
     bool all_peers_established(void) const;
@@ -230,6 +307,18 @@ public:
         return m_player_valid_flags;
     }
     unsigned long get_player_valid_mask(void) const;
+    s_network_session_player * get_players(void);
+    s_player_configuration const * get_player_data(long player_index) const;
+    long get_player_from_identifier(s_player_identifier const * player_identifier) const;
+    bool does_player_exist(s_player_identifier const * player_identifier, long peer_index, long peer_output_user_index) const;
+    void player_data_updated(void);
+    static void apply_peer_properties_update(
+        s_network_session_peer_properties * properties,
+        s_network_message_membership_update_peer_properties const * update_data);
+    static void build_peer_properties_update(
+        s_network_session_peer_properties const * properties,
+        s_network_session_peer_properties const * baseline_properties,
+        s_network_message_membership_update_peer_properties * update_data);
     s_network_session_player const * get_players(void) const
     {
         return m_players;
@@ -237,9 +326,27 @@ public:
     s_network_session_player const * get_player(long player_index) const;
     s_network_session_player const * get_player_from_peer(long peer_index, e_output_user_index user_index) const;
     bool is_player_valid(long player_index) const;
+    s_player_identifier const * get_player_identifier(long player_index) const;
     long get_first_player(void) const;
     long get_next_player(long player_index) const;
     long get_compatible_determinism_version_from_peers(void) const;
+    bool get_peer_needs_reestablishment(long peer_index) const;
+    bool is_peer_connected(long peer_index) const
+    {
+        return get_peer(peer_index)->connection_state >= _network_session_peer_state_joined;
+    }
+    void pack_player_array(void);
+    c_flags<long, unsigned long, 16> get_player_incompatible_determinism_mask(long determinism_version) const;
+    unsigned __int64 get_available_map_mask(void) const
+    {
+        unsigned __int64 available_map_mask = ~0ui64;
+        for (long peer_index = get_first_peer(); peer_index != NONE; peer_index = get_next_peer(peer_index))
+        {
+            s_network_session_peer const * peer = get_peer(peer_index);
+            available_map_mask &= peer->available_map_mask;
+        }
+        return available_map_mask;
+    }
 
     unsigned char m_pad_0000[0x08];
     long m_update_number;
@@ -253,7 +360,8 @@ public:
     long m_player_count;
     c_flags<long, unsigned long, 16> m_player_valid_flags;
     s_network_session_player m_players[16];
-    unsigned char m_pad_2938[0x527C - (0x17B8 + 16 * 0x118)];
+    long m_player_sequence_number;
+    unsigned char m_pad_293C[0x527C - 0x293C];
     bool m_membership_update_received;
     bool m_completed_first_player_update;
     unsigned char m_pad_527E[2];
@@ -267,9 +375,43 @@ public:
 /* ---------- prototypes */
 
 extern char const * network_session_peer_state_get_string(e_network_session_peer_state state);
+extern void peer_properties_update_encode(c_bitstream * packet, s_network_message_membership_update_peer_properties const * update_data);
+extern bool peer_properties_update_decode(c_bitstream * packet, s_network_message_membership_update_peer_properties * update_data);
 
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\session\\network_session_membership.h"
+
+inline bool c_network_session_membership::has_membership(void) const
+{
+    return m_update_number != NONE;
+}
+
+inline bool c_network_session_membership::is_leader(void) const
+{
+    bool result = false;
+    if (has_membership())
+    {
+        result = m_local_peer_index == m_leader_peer_index;
+    }
+    return result;
+}
+
+inline bool c_network_session_membership::is_player_valid(long player_index) const
+{
+    return m_player_valid_flags.test(player_index);
+}
+
+inline s_network_session_player const * c_network_session_membership::get_player(long player_index) const
+{
+    assert_tag_debug_untracked_jul_11_2011(1218, is_player_valid(player_index));
+    return &m_players[player_index];
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __NETWORK_SESSION_MEMBERSHIP_H__

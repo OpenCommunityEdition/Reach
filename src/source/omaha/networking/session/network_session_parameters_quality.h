@@ -5,7 +5,9 @@
 /* ---------- headers */
 
 #include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\network_bandwidth.h"
+#include "omaha\networking\session\network_session_parameters_base.h"
 #include "omaha\networking\session\network_session_parameters_generic.h"
 
 /* ---------- constants */

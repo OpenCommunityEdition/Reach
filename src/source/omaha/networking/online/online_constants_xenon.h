@@ -1425,14 +1425,15 @@ enum e_online_property_id
 enum e_online_data_type
 {
     _online_data_context = 0,
-    _online_data_integer,
-    _online_data_qword,
-    _online_data_double,
-    _online_data_unicode,
-    _online_data_float,
-    _online_data_binary,
-    _online_data_date_time,
+    _online_data_integer = 1,
+    _online_data_qword = 2,
+    _online_data_double = 3,
+    _online_data_unicode = 4,
+    _online_data_float = 5,
+    _online_data_binary = 6,
+    _online_data_date_time = 7,
     _online_data_null = 255,
+    k_online_data_type_count = 255
 };
 
 enum
@@ -1531,4 +1532,3 @@ extern char const * online_context_id_get_name(e_online_context_id context_id);
 /* ---------- public code */
 
 #endif // __ONLINE_CONSTANTS_XENON_H__
-

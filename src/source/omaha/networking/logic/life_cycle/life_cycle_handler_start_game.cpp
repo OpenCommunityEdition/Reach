@@ -71,13 +71,13 @@ void c_life_cycle_state_handler_start_game::update(void)
         bool attempted_delegation = false;
         bool start_game = false;
 
-        if (squad_session_parameters->m_parameter_58048.get_allowed())
+        if (squad_session_parameters->m_parameters.matchmaking_host_selected.get_allowed())
         {
-            attempted_delegation = *squad_session_parameters->m_parameter_58048.get();
+            attempted_delegation = *squad_session_parameters->m_parameters.matchmaking_host_selected.get();
         }
 
         start_game = check_host(squad_session, m_allow_delegation, &attempted_delegation);
-        squad_session_parameters->m_parameter_58048.set(&attempted_delegation);
+        squad_session_parameters->m_parameters.matchmaking_host_selected.set(&attempted_delegation);
         start_game = start_game && !is_waiting_for_session_parameters();
 
         if (start_game)
@@ -90,8 +90,8 @@ void c_life_cycle_state_handler_start_game::update(void)
             assert_tag_debug_untracked_jul_11_2011(85, success);
 
             set_unique_game_parameters();
-            session_parameters->m_countdown_timer.set(false, 0, _network_game_countdown_delayed_reason_none, NULL);
-            session_parameters->m_life_cycle.set_state(_life_cycle_state_3);
+            session_parameters->m_parameters.countdown_timer.set(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+            session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_in_game);
         }
     }
 }
@@ -108,8 +108,8 @@ e_life_cycle_state_transition_type c_life_cycle_state_handler_start_game::update
     case _life_cycle_state_start_game:
         result = _life_cycle_state_transition_unchanged;
         break;
-    case _life_cycle_state_3:
-        manager->request_state_change(_life_cycle_state_3, c_life_cycle_helpers::session_get_life_cycle_state_token(squad_session), 0, NULL);
+    case _life_cycle_state_in_game:
+        manager->request_state_change(_life_cycle_state_in_game, c_life_cycle_helpers::session_get_life_cycle_state_token(squad_session), 0, NULL);
         result = _life_cycle_state_transition_change_requested;
         break;
     default:
@@ -135,9 +135,9 @@ void c_life_cycle_state_handler_start_game::enter(c_life_cycle_state_handler * f
     get_manager()->get_channel_manager()->prioritize_upload_bandwidth(false);
 
     c_network_session_parameters * squad_session_parameters = squad_session->get_session_parameters();
-    if (squad_session_parameters->m_start_mode.get_allowed())
+    if (squad_session_parameters->m_parameters.start_mode.get_allowed())
     {
-        e_network_game_start_mode start_mode = *squad_session_parameters->m_start_mode.get();
+        e_network_game_start_mode start_mode = *squad_session_parameters->m_parameters.start_mode.get();
         if (start_mode == _network_game_start_mode_film)
         {
             m_allow_delegation = false;
@@ -188,7 +188,7 @@ void c_life_cycle_state_handler_start_game::set_unique_game_parameters(void)
     {
         c_network_session_parameters * session_parameters = squad_session->get_session_parameters();
         bool game_is_film = false;
-        e_gui_game_mode const * ui_game_mode = session_parameters->m_ui_game_mode.get();
+        e_gui_game_mode const * ui_game_mode = session_parameters->m_parameters.ui_game_mode.get();
 
         if (ui_game_mode != NULL && *ui_game_mode == _gui_game_mode_theater_lobby)
         {
@@ -200,17 +200,17 @@ void c_life_cycle_state_handler_start_game::set_unique_game_parameters(void)
             {
                 unsigned __int64 game_instance = 0;
                 transport_secure_random(sizeof(game_instance), reinterpret_cast<unsigned char *>(&game_instance));
-                session_parameters->m_game_instance.set(&game_instance);
+                session_parameters->m_parameters.game_instance.set(&game_instance);
             }
 
             {
-                long random_seed = generate_random_seed();
-                session_parameters->m_random_seed.set(&random_seed);
+                unsigned long random_seed = generate_random_seed();
+                session_parameters->m_parameters.random_seed.set(&random_seed);
             }
 
             {
                 e_language map_language = get_map_language();
-                session_parameters->m_language.set(&map_language);
+                session_parameters->m_parameters.language.set(&map_language);
             }
 
             {
@@ -223,10 +223,10 @@ void c_life_cycle_state_handler_start_game::set_unique_game_parameters(void)
                     game_get_determinism_versions(&local_determinism_version, &local_compatible_determinism_version);
                     assert_tag_debug_untracked_jul_11_2011(273, IN_RANGE_INCLUSIVE(determinism_version, local_compatible_determinism_version, local_determinism_version));
                 }
-                session_parameters->m_determinism_version.set(&determinism_version);
+                session_parameters->m_parameters.determinism_version.set(&determinism_version);
             }
 
-            if (!session_parameters->m_game_variant.get_allowed() || session_parameters->m_game_variant.get() == NULL)
+            if (!session_parameters->m_parameters.game_variant.get_allowed() || session_parameters->m_parameters.game_variant.get() == NULL)
             {
                 generate_event(_event_warning, "networking:logic:session: we don't have a game variant, but we should...not setting up fireteams, and we are about to bail when we move on to in-game");
             }
@@ -238,13 +238,13 @@ void c_life_cycle_state_handler_start_game::set_unique_game_parameters(void)
 
         {
             bool end_game = false;
-            session_parameters->m_end_game.set(&end_game);
+            session_parameters->m_parameters.end_game.set(&end_game);
         }
 
         {
             s_network_session_parameter_request_campaign_quit request_campaign_quit;
             memset(&request_campaign_quit, 0, sizeof(request_campaign_quit));
-            session_parameters->m_request_campaign_quit.set(&request_campaign_quit);
+            session_parameters->m_parameters.request_campaign_quit.set(&request_campaign_quit);
         }
     }
 }
@@ -319,18 +319,18 @@ void c_life_cycle_state_handler_start_game::setup_initial_participants_fireteams
     c_network_session_parameters * session_parameters = session->get_session_parameters();
 
     assert_tag_debug_untracked_jul_11_2011(400, session->is_host());
-    vassert_tag_debug_untracked_jul_11_2011(401, session_parameters->m_game_variant.get_allowed(), "session_parameters->m_parameters.game_variant.get_allowed()");
+    assert_tag_debug_untracked_jul_11_2011(401, session_parameters->m_parameters.game_variant.get_allowed());
 
-    game_variant = session_parameters->m_game_variant.get();
+    game_variant = session_parameters->m_parameters.game_variant.get();
     if (game_engine_variant_has_teams(game_variant) && game_engine_variant_uses_fireteams(game_variant))
     {
         game_machine_options const * machine_options = NULL;
         game_player_options const * player_options = NULL;
 
-        vassert_tag_debug_untracked_jul_11_2011(411, session_parameters->m_initial_participants.get_allowed(), "session_parameters->m_parameters.initial_participants.get_allowed()");
+        assert_tag_debug_untracked_jul_11_2011(411, session_parameters->m_parameters.initial_participants.get_allowed());
         generate_event(_event_message, "networking:logic:life-cycle:start-game: setting up initial participant fireteams");
 
-        if (!session_parameters->m_initial_participants.get(&machine_options, &player_options))
+        if (!session_parameters->m_parameters.initial_participants.get(&machine_options, &player_options))
         {
             halt_tag_debug_untracked_jul_11_2011(417, "initial participants must be valid");
             generate_event(_event_error, "networking:logic:life-cycle:start-game: failed to get initial participants but they are valid?");
@@ -356,7 +356,7 @@ void c_life_cycle_state_handler_start_game::setup_initial_participants_fireteams
                 }
             }
 
-            session_parameters->m_initial_participants.set(machine_options, new_player_options);
+            session_parameters->m_parameters.initial_participants.set(machine_options, new_player_options);
         }
     }
     else

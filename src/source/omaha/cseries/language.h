@@ -8,6 +8,8 @@
 
 enum e_language;
 
+enum e_language;
+
 enum e_region
 {
     _region_invalid = -1,
@@ -29,6 +31,8 @@ enum e_region
 
 /* ---------- prototypes */
 
+extern e_language get_current_language(void);
+
 extern char const * get_current_language_suffix(bool english_is_empty);
 extern char const * get_language_suffix(e_language language, bool use_fallback);
 
@@ -37,4 +41,3 @@ extern char const * get_language_suffix(e_language language, bool use_fallback);
 /* ---------- public code */
 
 #endif // __LANGUAGE_H__
-

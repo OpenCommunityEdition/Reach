@@ -33,6 +33,7 @@ public:
 /* ---------- prototypes */
 
 extern c_game_team game_get_player_team(long player_index);
+extern bool game_player_is_enemy(long player_index, long other_player_index);
 extern bool game_team_is_enemy(c_game_team const & a, c_game_team const & b);
 
 /* ---------- globals */

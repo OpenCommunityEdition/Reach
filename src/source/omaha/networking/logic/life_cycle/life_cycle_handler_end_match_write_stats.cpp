@@ -137,7 +137,7 @@ void c_life_cycle_state_handler_end_match_write_stats::update(void)
         if (group_session_membership->peer_property_flag_test(_peer_property_flag_test_all_peers, _network_session_peer_properties_status_match_stats_written_bit))
         {
             c_network_session_parameters * group_session_parameters = group_session->get_session_parameters();
-            group_session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_prepare_rematch);
+            group_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_prepare_rematch);
         }
     }
 
@@ -166,7 +166,7 @@ void c_life_cycle_state_handler_end_match_write_stats::update(void)
                     group_session->host_boot_machine(group_session_membership->local_peer_index(), _network_session_boot_blocking_stats_write);
                     {
                         c_network_session_parameters * group_session_parameters = group_session->get_session_parameters();
-                        group_session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_prepare_rematch);
+                        group_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_prepare_rematch);
                     }
                 }
                 else

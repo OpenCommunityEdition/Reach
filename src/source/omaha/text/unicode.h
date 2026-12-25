@@ -12,6 +12,11 @@ struct utf8;
 
 /* ---------- prototypes */
 
+extern int ustrcmp(wchar_t const * s1, wchar_t const * s2);
+extern int ustricmp(wchar_t const * s1, wchar_t const * s2);
+extern wchar_t const * ustrstr(wchar_t const * s1, wchar_t const * s2);
+extern unsigned int ustrlen(wchar_t const * s);
+
 extern int usnzprintf(wchar_t * string, long size, wchar_t const * format, ...);
 
 extern wchar_t * ustrncpy(wchar_t * s1, wchar_t const * s2, long size);

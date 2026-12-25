@@ -30,7 +30,10 @@ public:
     virtual e_life_cycle_state_transition_type update_for_state_transition(long state_token);
     virtual void enter(c_life_cycle_state_handler * from, long entry_data_size, void * entry_data);
     virtual void exit(c_life_cycle_state_handler * to);
-    virtual char const * get_state_string(void);
+    virtual char const * get_state_string(void)
+    {
+        return "leaving";
+    }
 
 private:
     c_flags<e_leaving_flags, unsigned char, k_leaving_flags_count> m_flags; // 0x50

@@ -58,17 +58,17 @@ void network_party_update(void)
             memset(&network_party_globals->online_party_local, 0, sizeof(network_party_globals->online_party_local));
             memset(&network_party_globals->online_party_non_local, 0, sizeof(network_party_globals->online_party_non_local));
 
-            for (long user_index = 0; user_index < network_party_globals->online_party.user_count; user_index++)
+            for (long user_index = 0; user_index < network_party_globals->online_party.player_count; user_index++)
             {
-                if (online_party_user_is_local(&network_party_globals->online_party.users[user_index]))
+                if (online_party_user_is_local(&network_party_globals->online_party.players[user_index]))
                 {
-                    network_party_globals->online_party_local.users[network_party_globals->online_party_local.user_count] = network_party_globals->online_party.users[user_index];
-                    network_party_globals->online_party_local.user_count++;
+                    network_party_globals->online_party_local.players[network_party_globals->online_party_local.player_count] = network_party_globals->online_party.players[user_index];
+                    network_party_globals->online_party_local.player_count++;
                 }
                 else
                 {
-                    network_party_globals->online_party_non_local.users[network_party_globals->online_party_non_local.user_count] = network_party_globals->online_party.users[user_index];
-                    network_party_globals->online_party_non_local.user_count++;
+                    network_party_globals->online_party_non_local.players[network_party_globals->online_party_non_local.player_count] = network_party_globals->online_party.players[user_index];
+                    network_party_globals->online_party_non_local.player_count++;
                 }
             }
 

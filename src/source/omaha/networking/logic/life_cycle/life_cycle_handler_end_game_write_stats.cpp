@@ -93,7 +93,7 @@ void c_life_cycle_state_handler_end_game_write_stats::update(void)
         if (squad_session_membership->peer_property_flag_test(_peer_property_flag_test_all_peers, _network_session_peer_properties_status_game_stats_written_bit))
         {
             c_network_session_parameters * squad_session_parameters = squad_session->get_session_parameters();
-            squad_session_parameters->m_life_cycle.set_state(_life_cycle_state_pre_game);
+            squad_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_pre_game);
         }
     }
     if (!data_mine_enabled() &&
@@ -111,7 +111,7 @@ void c_life_cycle_state_handler_end_game_write_stats::update(void)
             {
                 generate_event(_event_warning, "networking:logic:life-cycle:end_game_write_stats: host is taking too long to write stats, bailing!");
                 squad_session->host_boot_machine(squad_session_membership->local_peer_index(), _network_session_boot_blocking_stats_write);
-                squad_session->get_session_parameters()->m_life_cycle.set_state(_life_cycle_state_pre_game);
+                squad_session->get_session_parameters()->m_parameters.life_cycle.set_state(_life_cycle_state_pre_game);
             }
             else
             {
@@ -191,7 +191,7 @@ void c_life_cycle_state_handler_end_game_write_stats::enter(c_life_cycle_state_h
     assert_tag_debug_untracked_jul_11_2011(207, entry_data==NULL);
     c_life_cycle_state_handler::enter(from, 0, NULL);
     m_flags.clear();
-    if (from->get_state() != _life_cycle_state_3)
+    if (from->get_state() != _life_cycle_state_in_game)
     {
         m_flags.set(_end_game_write_stats_bypassed_bit, true);
     }

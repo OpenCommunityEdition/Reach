@@ -31,8 +31,8 @@ struct s_online_party_user
 // mirrors XPARTY_USER_LIST
 struct s_online_party
 {
-    long user_count; // 0x0
-    s_static_array<s_online_party_user, k_maximum_online_party_users> users; // 0x8
+    long player_count; // 0x0
+    s_static_array<s_online_party_user, k_maximum_online_party_users> players; // 0x8
 };
 
 /* ---------- prototypes */

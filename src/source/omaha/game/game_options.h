@@ -58,22 +58,27 @@ enum e_language
 
 enum e_campaign_id
 {
-    k_campaign_id_none = -1
+    _campaign_id_none = -1,
+    k_campaign_id_none = -1,
+    _campaign_id_default = 1
 };
 
 enum e_map_id
 {
     _map_id_use_scenario_path = -2,
+    _map_id_none = -1,
     k_map_id_none = -1
 };
 
 enum e_campaign_difficulty_level
 {
+    _campaign_difficulty_level_normal = 1,
     k_campaign_difficulty_levels_count = 4
 };
 
 enum e_campaign_metagame_scoring
 {
+    _campaign_metagame_scoring_none = 0,
     k_metagame_scoring_count = 3
 };
 
@@ -243,6 +248,5 @@ extern bool game_options_verify(s_game_options const * options, char * error_str
 extern s_game_options const * game_options_get(void);
 extern void game_options_validate(s_game_options * options);
 extern bool game_options_valid(void);
-extern s_game_options const * game_options_get(void);
 
 #endif // __GAME_OPTIONS_H__

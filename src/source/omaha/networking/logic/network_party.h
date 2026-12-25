@@ -18,6 +18,8 @@ enum e_network_party_flags
 
 /* ---------- definitions */
 
+struct s_online_party;
+
 struct s_network_party_globals
 {
     c_flags_no_init<e_network_party_flags, unsigned char, k_network_party_flag_count> flags; // 0x0
@@ -46,4 +48,3 @@ extern void network_party_dispose_internal(void);
 /* ---------- public code */
 
 #endif // __NETWORK_PARTY_H__
-

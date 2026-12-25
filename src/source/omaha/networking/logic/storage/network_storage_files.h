@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\cache\security_functions.h"
 #include "omaha\interface\user_interface_matchmaking.h"
 #include "omaha\networking\logic\storage\network_storage_cache.h"
@@ -107,12 +108,39 @@ struct s_network_storage_user_files
     // recent players file at 0x5D10
 };
 
+#pragma pack(push, 2)
+struct s_online_population_statistic
+{
+    unsigned char type;
+    unsigned char m_pad_01;
+    short identifier;
+    long population;
+};
+
+struct s_online_population_statistics_blf_chunk
+{
+    long total_population;
+    unsigned char m_pad_04[8];
+    short statistic_count;
+    s_static_array<s_online_population_statistic, 256> statistics;
+};
+#pragma pack(pop)
+
+template<>
+inline s_online_population_statistics_blf_chunk const * c_blf_simple_network_storage_file<s_online_population_statistics_blf_chunk>::get(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(259, ready_with_data());
+    return reinterpret_cast<s_online_population_statistics_blf_chunk const *>(reinterpret_cast<unsigned char const *>(this) + 6024);
+}
+
 struct s_network_storage_title_files
 {
     unsigned char m_pad_00[0x10F84];
     c_blf_simple_network_storage_file<s_network_configuration> network_configuration; // 0x10F84
     unsigned char m_pad_10FBC[0x53EC];
     c_network_storage_file_online_file_manifest online_file_manifest; // 0x163A8
+    unsigned char m_pad_163E0[0x5E3CC - 0x163E0];
+    c_blf_simple_network_storage_file<s_online_population_statistics_blf_chunk> online_population_statistics; // 0x5E3CC
 };
 
 /* ---------- prototypes */

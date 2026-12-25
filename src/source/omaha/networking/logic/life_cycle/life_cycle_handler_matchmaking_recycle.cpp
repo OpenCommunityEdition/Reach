@@ -93,20 +93,20 @@ void c_life_cycle_state_handler_matchmaking_recycle::get_progress(s_life_cycle_m
     c_network_session const * posse_session = manager->get_posse_session();
     c_network_session_parameters const * posse_session_parameters = posse_session->get_session_parameters();
     assert_tag_debug_untracked_jul_11_2011(74, progress_out);
-    if (posse_session_parameters->m_matchmaking_search_preference.get_allowed() &&
-        posse_session_parameters->m_matchmaking_progress_search_criteria.get_allowed() &&
-        posse_session_parameters->m_matchmaking_hopper_list.get_allowed() &&
-        posse_session_parameters->m_matchmaking_hopper.get_allowed())
+    if (posse_session_parameters->m_parameters.matchmaking_search_preference.get_allowed() &&
+        posse_session_parameters->m_parameters.matchmaking_progress_search_criteria.get_allowed() &&
+        posse_session_parameters->m_parameters.matchmaking_hopper_list.get_allowed() &&
+        posse_session_parameters->m_parameters.matchmaking_hopper.get_allowed())
     {
-        t_matchmaking_preference_flags const * search_preference = posse_session_parameters->m_matchmaking_search_preference.get();
-        s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria = posse_session_parameters->m_matchmaking_progress_search_criteria.get();
+        t_matchmaking_preference_flags const * search_preference = posse_session_parameters->m_parameters.matchmaking_search_preference.get();
+        s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria = posse_session_parameters->m_parameters.matchmaking_progress_search_criteria.get();
         progress_out->progress_type = _life_cycle_matchmaking_progress_searching_for_match;
         progress_out->searching.search_preference = *search_preference;
         progress_out->searching.search_criteria = *search_criteria;
         memset(&progress_out->searching.search_stage, 0, 52);
         c_network_session_membership const * posse_membership = posse_session->get_session_membership();
-        s_network_session_matchmaking_hopper_list const * hopper_list = posse_session_parameters->m_matchmaking_hopper_list.get();
-        s_network_session_matchmaking_hopper const * hopper = posse_session_parameters->m_matchmaking_hopper.get();
+        s_network_session_matchmaking_hopper_list const * hopper_list = posse_session_parameters->m_parameters.matchmaking_hopper_list.get();
+        s_network_session_matchmaking_hopper const * hopper = posse_session_parameters->m_parameters.matchmaking_hopper.get();
         for (long hopper_index = 0; hopper_index < hopper_list->count; hopper_index++)
         {
             if (hopper_list->entries[hopper_index].identifier == hopper->identifier)
@@ -115,8 +115,8 @@ void c_life_cycle_state_handler_matchmaking_recycle::get_progress(s_life_cycle_m
                 break;
             }
         }
-        progress_out->common.field_48 = false;
-        progress_out->common.field_49 = hopper->flags.test(_network_session_matchmaking_hopper_flag_6);
+        progress_out->common.hopper_is_ranked = false;
+        progress_out->common.hopper_is_team = hopper->flags.test(_network_session_matchmaking_hopper_team_game_bit);
         progress_out->common.current_group_player_count = 0;
         progress_out->common.current_squad_player_count = posse_membership->get_player_count();
     }
@@ -341,12 +341,12 @@ void c_life_cycle_state_handler_matchmaking_recycle::enter(c_life_cycle_state_ha
     if (posse_session->is_host())
     {
         c_network_session_parameters * session_parameters = posse_session->get_session_parameters();
-        if (!session_parameters->m_matchmaking_search_preference.get_allowed())
+        if (!session_parameters->m_parameters.matchmaking_search_preference.get_allowed())
         {
             t_matchmaking_preference_flags search_preference;
             search_preference.clear();
             generate_event(_event_message, "networking:logic:life-cycle:matchmaking_recycle:no matchmaking search preference specified, using default");
-            session_parameters->m_matchmaking_search_preference.set(&search_preference);
+            session_parameters->m_parameters.matchmaking_search_preference.set(&search_preference);
         }
         session_parameters->clear_parameters_with_mask(
             t_network_session_parameter_mask_no_init::make_flag(_network_session_parameter_34) |
@@ -476,8 +476,8 @@ bool c_life_cycle_state_handler_matchmaking_recycle::posse_allowed_to_start_matc
     c_network_session const * posse_session = manager->get_posse_session();
     c_network_session_parameters const * posse_session_parameters = posse_session->get_session_parameters();
     c_network_session_membership const * posse_membership = posse_session->get_session_membership();
-    s_network_session_matchmaking_hopper_list const * hopper_list = posse_session_parameters->m_matchmaking_hopper_list.get();
-    s_network_session_matchmaking_hopper const * hopper = posse_session_parameters->m_matchmaking_hopper.get();
+    s_network_session_matchmaking_hopper_list const * hopper_list = posse_session_parameters->m_parameters.matchmaking_hopper_list.get();
+    s_network_session_matchmaking_hopper const * hopper = posse_session_parameters->m_parameters.matchmaking_hopper.get();
     if (hopper_list->hopper_load_status != _network_files_load_complete)
     {
         if (log_failure)
@@ -618,17 +618,17 @@ void c_life_cycle_state_handler_matchmaking_recycle::update_group_creation(void)
                         {
                             generate_event(_event_message, "networking:logic:life_cycle:matchmaking_recycle: posse has joined group, posse is going to sleep");
                             assert_tag_debug_untracked_jul_11_2011(863, c_life_cycle_helpers::session_get_life_cycle_state(posse_session) == _life_cycle_state_matchmaking_recycle);
-                            posse_session_parameters->m_life_cycle.set_mode(_life_cycle_mode_sleeping);
+                            posse_session_parameters->m_parameters.life_cycle.set_mode(_life_cycle_mode_sleeping);
                             set_matchmaking_quality_posse_data();
                             {
                                 c_hopper_configuration const * hopper_configuration = multiplayer_game_hoppers_get_current_hopper_configuration();
                                 if (hopper_configuration->is_team_matching_enabled())
                                 {
-                                    group_session->get_session_parameters()->m_life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_team);
+                                    group_session->get_session_parameters()->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_team);
                                 }
                                 else
                                 {
-                                    group_session->get_session_parameters()->m_life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_match);
+                                    group_session->get_session_parameters()->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_match);
                                 }
                             }
                         }
@@ -645,12 +645,12 @@ void c_life_cycle_state_handler_matchmaking_recycle::create_group_session(void)
     c_network_session * posse_session = manager->get_posse_session();
     c_network_session_parameters * posse_session_parameters = posse_session->get_session_parameters();
     bool success = true;
-    if (!posse_session_parameters->m_matchmaking_hopper.get_allowed())
+    if (!posse_session_parameters->m_parameters.matchmaking_hopper.get_allowed())
     {
         generate_event(_event_error, "networking:logic:life_cycle:matchmaking_recycle:failed to get hopper from posse for group, aborting");
         success = false;
     }
-    if (!posse_session_parameters->m_matchmaking_hopper_list.get_allowed())
+    if (!posse_session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
     {
         generate_event(_event_error, "networking:logic:life_cycle:matchmaking_recycle:failed to get hopper list from posse for group, aborting");
         success = false;
@@ -677,65 +677,65 @@ void c_life_cycle_state_handler_matchmaking_recycle::finish_group_session_creati
     c_hopper_configuration const * current_hopper_configuration = multiplayer_game_hoppers_get_current_hopper_configuration();
     if (current_hopper_configuration->is_team_matching_enabled())
     {
-        group_session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_team);
+        group_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_team);
     }
     else
     {
-        group_session_parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_match);
+        group_session_parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_find_and_assemble_match);
     }
-    group_session_parameters->m_ui_game_mode.set(_gui_game_mode_matchmaking_lobby);
+    group_session_parameters->m_parameters.ui_game_mode.set(_gui_game_mode_matchmaking_lobby);
     {
-        s_network_session_matchmaking_hopper hopper = *posse_session_parameters->m_matchmaking_hopper.get();
+        s_network_session_matchmaking_hopper hopper = *posse_session_parameters->m_parameters.matchmaking_hopper.get();
         c_hopper_configuration const * hopper_configuration = multiplayer_game_hoppers_get_current_hopper_configuration();
-        hopper.field_6C = hopper_configuration->roll_jackpot();
-        hopper.field_70 = hopper_configuration->get_jackpot_minimum_time_seconds();
+        hopper.jackpot = hopper_configuration->roll_jackpot();
+        hopper.jackpot_seconds = hopper_configuration->get_jackpot_minimum_time_seconds();
         if (network_globals.m_matchmaking_jackpot_override > 0)
         {
-            hopper.field_6C = network_globals.m_matchmaking_jackpot_override;
+            hopper.jackpot = network_globals.m_matchmaking_jackpot_override;
         }
-        hopper.field_6C = PIN(hopper.field_6C, 0, LONG_MAX);
-        group_session_parameters->m_matchmaking_hopper.set(&hopper);
+        hopper.jackpot = PIN(hopper.jackpot, 0, LONG_MAX);
+        group_session_parameters->m_parameters.matchmaking_hopper.set(&hopper);
     }
     {
-        s_network_session_matchmaking_hopper_list const * hopper_list = posse_session_parameters->m_matchmaking_hopper_list.get();
-        group_session_parameters->m_matchmaking_hopper_list.set(hopper_list);
+        s_network_session_matchmaking_hopper_list const * hopper_list = posse_session_parameters->m_parameters.matchmaking_hopper_list.get();
+        group_session_parameters->m_parameters.matchmaking_hopper_list.set(hopper_list);
     }
     {
-        t_matchmaking_preference_flags const * search_preference = posse_session_parameters->m_matchmaking_search_preference.get();
-        group_session_parameters->m_matchmaking_search_preference.set(search_preference);
+        t_matchmaking_preference_flags const * search_preference = posse_session_parameters->m_parameters.matchmaking_search_preference.get();
+        group_session_parameters->m_parameters.matchmaking_search_preference.set(search_preference);
     }
     {
         c_hopper_configuration const * hopper_configuration = multiplayer_game_hoppers_get_current_hopper_configuration();
         e_network_game_simulation_protocol simulation_protocol = hopper_configuration->get_games_use_syncronous_networking() ? _network_game_simulation_protocol_synchronous : _network_game_simulation_protocol_distributed;
-        group_session_parameters->m_simulation_protocol.set(&simulation_protocol);
+        group_session_parameters->m_parameters.simulation_protocol.set(&simulation_protocol);
     }
     {
         c_hopper_configuration const * hopper_configuration = multiplayer_game_hoppers_get_current_hopper_configuration();
-        group_session_parameters->m_session_size.set_max_player_count(hopper_configuration->get_maximum_player_count());
+        group_session_parameters->m_parameters.session_size.set_max_player_count(hopper_configuration->get_maximum_player_count());
     }
     {
         unsigned __int64 game_instance = 0;
         transport_secure_random(sizeof(game_instance), reinterpret_cast<unsigned char *>(&game_instance));
-        group_session_parameters->m_game_instance.set(&game_instance);
+        group_session_parameters->m_parameters.game_instance.set(&game_instance);
     }
     {
         bool parameter_value = false;
-        group_session_parameters->m_parameter_58048.set(&parameter_value);
+        group_session_parameters->m_parameters.matchmaking_host_selected.set(&parameter_value);
     }
     {
-        long random_seed = generate_random_seed();
-        group_session_parameters->m_random_seed.set(&random_seed);
+        unsigned long random_seed = generate_random_seed();
+        group_session_parameters->m_parameters.random_seed.set(&random_seed);
     }
     {
         bool end_game = false;
-        group_session_parameters->m_end_game.set(&end_game);
+        group_session_parameters->m_parameters.end_game.set(&end_game);
     }
     {
         unsigned __int64 arbitration_nonce;
         long managed_session_index = group_session->managed_session_index();
         bool nonce_query_success = managed_session_get_nonce(managed_session_index, &arbitration_nonce);
         assert_tag_debug_untracked_jul_11_2011(1049, nonce_query_success);
-        group_session_parameters->m_matchmaking_arbitration_nonce.set(&arbitration_nonce);
+        group_session_parameters->m_parameters.matchmaking_arbitration_nonce.set(&arbitration_nonce);
     }
     c_life_cycle_helpers::close_advertised_session(group_session, false);
     generate_event(_event_message, "networking:logic:life_cycle:matchmaking_recycle:created group session");
@@ -776,6 +776,6 @@ void c_life_cycle_state_handler_matchmaking_recycle::restart_recycle(void)
     assert_tag_debug_untracked_jul_11_2011(1125, posse_session->is_host());
     generate_event(_event_message, "networking:logic:life_cycle:matchmaking_recycle: restarting recycle");
     network_session_interface_set_peer_status_flag(_network_session_peer_properties_status_match_request_sync_bit, true);
-    posse_session_parameters->m_life_cycle.increment_state_token();
+    posse_session_parameters->m_parameters.life_cycle.increment_state_token();
     network_join_clear_join_result();
 }

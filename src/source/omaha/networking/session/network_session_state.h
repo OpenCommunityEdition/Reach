@@ -53,13 +53,22 @@ enum e_network_join_refuse_reason
 {
     _network_join_refuse_reason_none = 0,
     _network_join_refuse_reason_4 = 4,
+    _network_join_refuse_reason_7 = 7,
+    _network_join_refuse_reason_8 = 8,
     _network_join_refuse_reason_9 = 9,
     _network_join_refuse_reason_10 = 10,
     _network_join_refuse_reason_11 = 11,
     _network_join_refuse_reason_17 = 17,
+    _network_join_refuse_reason_18 = 18,
+    _network_join_refuse_reason_20 = 20,
+    _network_join_refuse_reason_21 = 21,
     _network_join_refuse_reason_25 = 25,
     _network_join_refuse_reason_26 = 26,
     _network_join_refuse_reason_27 = 27,
+    _network_join_refuse_reason_30 = 30,
+    _network_join_refuse_reason_31 = 31,
+    _network_join_refuse_reason_32 = 32,
+    _network_join_refuse_reason_35 = 35,
     k_network_join_refuse_reason_count = 36
 };
 
@@ -83,6 +92,7 @@ enum e_network_election_refuse_reason
 struct s_network_session_find_host_results
 {
     s_network_session_find_host_results(void);
+    void clear(void);
     long get_best_host_peer_index(void);
     c_static_stack<s_network_session_find_host_per_peer_result, 16> per_peer_results;
     long active_factor_count;
@@ -105,5 +115,15 @@ extern void dump_election_decision(s_network_election_decision const * decision,
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline s_network_session_find_host_results::s_network_session_find_host_results(void)
+{
+    clear();
+}
+
+inline void s_network_session_find_host_results::clear(void)
+{
+    memset(this, 0, sizeof(*this));
+}
 
 #endif // __NETWORK_SESSION_STATE_H__

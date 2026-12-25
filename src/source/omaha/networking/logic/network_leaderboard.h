@@ -33,6 +33,8 @@ struct s_network_session_player;
 
 /* ---------- prototypes */
 
+extern bool online_xuid_is_guest_account(unsigned __int64 xuid);
+
 extern bool network_leaderboard_initialize(void);
 extern void network_leaderboard_dispose(void);
 extern void network_leaderboard_update(void);
@@ -50,4 +52,3 @@ extern e_network_leaderboard_write_status network_leaderboard_get_write_status(v
 /* ---------- public code */
 
 #endif // __NETWORK_LEADERBOARD_H__
-

@@ -280,6 +280,16 @@ public:
         }
         pop_structure_internal(name, NONE, _bitstream_value_type_2);
     }
+    bool potentially_overflowed(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(860, writing());
+        return m_potential_space_used_in_bits > m_data_size_bytes * CHAR_BITS;
+    }
+    long get_potential_space_used_in_bits(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(852, writing());
+        return m_potential_space_used_in_bits;
+    }
 
 private:
     enum
@@ -304,7 +314,7 @@ private:
     long m_state; // 0xC
     unsigned char m_data10[0x08];
     s_bitstream_position m_position; // 0x18
-    unsigned char m_data38[0x04];
+    long m_potential_space_used_in_bits; // 0x38
     bool m_error_occurred; // 0x3C
     unsigned char m_data3D[0x44 - 0x3D];
     long m_potential_bit_count; // 0x44

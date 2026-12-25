@@ -10,6 +10,7 @@
 #include "omaha\networking\logic\logic_matchmaking_desirability.h"
 #include "omaha\networking\logic\logic_session_tracker.h"
 #include "omaha\networking\logic\network_join.h"
+#include "omaha\networking\logic\network_life_cycle.h"
 #include "omaha\networking\online\online_session_search_xenon.h"
 
 /* ---------- constants */
@@ -32,12 +33,6 @@ enum e_matchmaking_session_search_query_flags
     _matchmaking_session_search_query_locality_excluded_bit = 5,
     _matchmaking_session_search_query_connection_threshold_excluded_bit = 6,
     k_matchmaking_session_search_query_flags_count = 7,
-};
-
-enum e_matchmaking_search_query_state
-{
-    _matchmaking_search_query_state_none = 0,
-    k_matchmaking_search_query_state_count
 };
 
 /* ---------- definitions */
@@ -138,4 +133,3 @@ private:
 /* ---------- public code */
 
 #endif // __LOGIC_MATCHMAKING_SEEKER_H__
-

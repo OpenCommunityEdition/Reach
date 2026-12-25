@@ -37,6 +37,18 @@ bool operator!=(e_none_sentinel const & lhs, t_type const & rhs)
 #define SET_FLAG(flags, bit, value) ((value) ? ((flags) |= FLAG(bit)) : ((flags) &= ~FLAG(bit)))
 #endif
 
+#ifndef FLAG_64
+#define FLAG_64(bit) (1ULL << (bit))
+#endif
+
+#ifndef TEST_BIT_64
+#define TEST_BIT_64(flags, bit) (((flags) & FLAG_64(bit)) != 0)
+#endif
+
+#ifndef SET_BIT_64
+#define SET_BIT_64(flags, bit, value) ((value) ? ((flags) |= FLAG_64(bit)) : ((flags) &= ~FLAG_64(bit)))
+#endif
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
@@ -111,7 +123,6 @@ extern union rgb_color const * global_real_rgb_red;
 extern union rgb_color const * global_real_rgb_green;
 
 /* ---------- public code */
-
 
 enum { CHAR_BITS = 8 };
 enum { k_char_max = 127 };

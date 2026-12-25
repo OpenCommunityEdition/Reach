@@ -1177,12 +1177,12 @@ static void network_status_lines_update(void)
                             c_static_string<256> parameter_string;
 
                             parameter_string.append_print("%s:PARAMS: ", network_life_cycle_get_session_description(session));
-                            if (session_parameters->m_quality.get_allowed())
+                            if (session_parameters->m_parameters.speculative_migration.get_allowed())
                             {
                                 parameter_string.append_print(
                                     "SMC:%2d; SMRQI:%6.1f",
-                                    session_parameters->m_quality.get_value_internal()->m_field_00,
-                                    session_parameters->m_quality.get_value_internal()->m_field_04);
+                                    session_parameters->m_parameters.speculative_migration.get()->m_field_00,
+                                    session_parameters->m_parameters.speculative_migration.get()->m_required_quality_improvement);
                             }
                             status_line_printf(&g_network_session_status_lines[status_line_index++], parameter_string.get_string());
                         }

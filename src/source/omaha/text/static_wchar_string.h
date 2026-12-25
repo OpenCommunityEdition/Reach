@@ -29,6 +29,7 @@ public:
         return k_maximum_count;
     }
     void set(wchar_t const * string);
+    void set_char(char const * string);
     wchar_t const * print(wchar_t const * format, ...);
     void trim(void);
     void trim_start(void);

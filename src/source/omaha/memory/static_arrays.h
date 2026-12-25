@@ -114,7 +114,6 @@ protected:
     t_storage m_value;
 };
 
-
 template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver = s_default_enum_string_resolver>
 class c_enum :
     public c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver>
@@ -131,8 +130,9 @@ template<typename t_enum, typename t_storage, t_storage k_max, typename t_string
 class c_flags_no_init
 {
 public:
+    typedef t_enum t_flag_enum;
     enum { k_maximum_flag_count = k_max };
-    static t_enum const k_maximum_count;
+    static t_enum const k_maximum_count = static_cast<t_enum>(k_max);
 
     void clear(void);
     void set_all(void);
@@ -172,9 +172,6 @@ private:
 
     t_storage m_flags;
 };
-
-template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
-t_enum const c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::k_maximum_count = static_cast<t_enum>(k_max);
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver = s_default_enum_string_resolver>
 class c_flags :
@@ -393,7 +390,7 @@ long c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::count_set(voi
 {
     t_storage flags = m_flags;
     long set_count = 0;
-    for (long bit_index = 0; bit_index < k_maximum_flag_count; bit_index++)
+    for (long bit_index = 0; bit_index < static_cast<t_enum>(k_max); bit_index++)
     {
         if ((flags & 1) != 0)
         {

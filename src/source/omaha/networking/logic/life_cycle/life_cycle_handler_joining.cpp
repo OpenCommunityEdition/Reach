@@ -112,9 +112,9 @@ void c_life_cycle_state_handler_joining::enter(c_life_cycle_state_handler * from
         generate_event(_event_warning, "networking:logic:life-cycle:joining: entered leaving with a non-disconnected/non-leaving squad, leaving and disconnecting");
         squad_session->leave_session_and_disconnect();
     }
-    if (!squad_session->disconnected() && squad_session->get_session_parameters()->m_ui_game_mode.get_allowed())
+    if (!squad_session->disconnected() && squad_session->get_session_parameters()->m_parameters.ui_game_mode.get_allowed())
     {
-        m_failure_game_mode = *squad_session->get_session_parameters()->m_ui_game_mode.get();
+        m_failure_game_mode = *squad_session->get_session_parameters()->m_parameters.ui_game_mode.get();
     }
     else
     {

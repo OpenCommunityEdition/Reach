@@ -13,6 +13,7 @@ struct s_file_reference;
 /* ---------- prototypes */
 
 extern bool shell_has_utility_drive(void);
+extern bool shell_running_off_hdd(void);
 extern bool shell_file_is_utility_drive_path(char const * path);
 extern bool shell_file_is_utility_drive_path(s_file_reference const * reference);
 extern void shell_flush_utility_drive(void);

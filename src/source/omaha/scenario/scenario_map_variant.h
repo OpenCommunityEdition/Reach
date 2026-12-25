@@ -39,11 +39,14 @@ public:
     bool is_built_from_scenario(void) const;
     void create_default(e_map_id map_id);
     s_variant_object_datum const * get_variant_object_datum(long variant_object_index) const;
+    bool get_built_in(void) const;
 
 private:
     unsigned char m_data_00[0x2B0];
     short m_version;
-    unsigned char m_data_2B2[0xD9AC - 0x2B2];
+    unsigned char m_data_2B2[2];
+    e_map_id m_map_id;
+    unsigned char m_data_2B8[0xD9AC - 0x2B8];
 };
 
 struct s_variant_multiplayer_object_properties_definition
@@ -70,5 +73,12 @@ struct s_variant_object_datum
 /* ---------- prototypes */
 
 extern c_map_variant * game_engine_get_runtime_map_variant(void);
+
+/* ---------- public code */
+
+inline e_map_id c_map_variant::get_map_id(void) const
+{
+    return m_map_id;
+}
 
 #endif // __SCENARIO_MAP_VARIANT_H__

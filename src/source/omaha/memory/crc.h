@@ -13,6 +13,7 @@
 /* ---------- prototypes */
 
 extern unsigned long crc_new(void);
+extern unsigned long fast_checksum_new(void);
 extern unsigned long crc_checksum_buffer(unsigned long crc, void const * buffer, long size);
 extern unsigned long fast_checksum_buffer(unsigned long checksum, void const * buffer, long size);
 extern unsigned long fast_checksum_3(unsigned long checksum, unsigned long a, unsigned long b, unsigned long c);

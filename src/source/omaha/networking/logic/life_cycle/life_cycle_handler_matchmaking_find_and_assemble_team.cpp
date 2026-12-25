@@ -402,7 +402,7 @@ void c_life_cycle_state_handler_matchmaking_find_and_assemble_team::update_gathe
         assert_tag_debug_untracked_jul_11_2011(552, network_join_is_leaving_or_will_leave_group());
 
         c_network_session_parameters * parameters = group_session->get_session_parameters();
-        parameters->m_life_cycle.set_state(_life_cycle_state_matchmaking_assemble_team);
+        parameters->m_parameters.life_cycle.set_state(_life_cycle_state_matchmaking_assemble_team);
         generate_event(_event_message, "networking:logic:life_cycle:find_and_assemble_team: we have been joined, moving to assemble");
     }
 }

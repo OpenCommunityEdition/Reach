@@ -63,9 +63,9 @@ long user_interface_matchmaking_get_category_ids(short (&category_ids)[16])
     if (network_session_interface_get_squad_session(&session))
     {
         c_network_session_parameters const * session_parameters = session->get_session_parameters();
-        if (session_parameters->m_matchmaking_hopper_list.get_allowed())
+        if (session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
         {
-            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_parameters.matchmaking_hopper_list.get();
             if (hopper_list != 0)
             {
                 for (long category_index = 0; category_index < 16; category_index++)
@@ -90,9 +90,9 @@ bool user_interface_matchmaking_get_category_name(short category_identifier, wch
     if (network_session_interface_get_squad_session(&session))
     {
         c_network_session_parameters const * session_parameters = session->get_session_parameters();
-        if (session_parameters->m_matchmaking_hopper_list.get_allowed())
+        if (session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
         {
-            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_parameters.matchmaking_hopper_list.get();
             assert_tag_debug_untracked_jul_11_2011(109, VALID_COUNT(hopper_list->category_count, NUMBEROF(hopper_list->hopper_categories)));
             for (long category_index = 0; category_index < hopper_list->category_count; category_index++)
             {
@@ -115,9 +115,9 @@ bool user_interface_matchmaking_get_category_description(short category_identifi
     if (network_session_interface_get_squad_session(&session))
     {
         c_network_session_parameters const * session_parameters = session->get_session_parameters();
-        if (session_parameters->m_matchmaking_hopper_list.get_allowed())
+        if (session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
         {
-            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_parameters.matchmaking_hopper_list.get();
             assert_tag_debug_untracked_jul_11_2011(142, VALID_COUNT(hopper_list->category_count, NUMBEROF(hopper_list->hopper_categories)));
             for (long category_index = 0; category_index < hopper_list->category_count; category_index++)
             {
@@ -148,9 +148,9 @@ long user_interface_matchmaking_get_category_image_index(short category_identifi
     if (network_session_interface_get_squad_session(&session))
     {
         c_network_session_parameters const * session_parameters = session->get_session_parameters();
-        if (session_parameters->m_matchmaking_hopper_list.get_allowed())
+        if (session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
         {
-            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_parameters.matchmaking_hopper_list.get();
             assert_tag_debug_untracked_jul_11_2011(185, VALID_COUNT(hopper_list->category_count, NUMBEROF(hopper_list->hopper_categories)));
             for (long category_index = 0; category_index < hopper_list->category_count; category_index++)
             {
@@ -172,12 +172,12 @@ long user_interface_matchmaking_get_hopper_ids(short category_id, unsigned short
     if (network_session_interface_get_squad_session(&session))
     {
         c_network_session_parameters const * session_parameters = session->get_session_parameters();
-        if (session_parameters->m_matchmaking_hopper_list.get_allowed())
+        if (session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
         {
-            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_parameters.matchmaking_hopper_list.get();
             for (long hopper_index = 0; hopper_index < hopper_list->count; hopper_index++)
             {
-                s_network_session_matchmaking_hopper_list_entry const * hopper = &hopper_list->entries[hopper_index];
+                s_network_session_matchmaking_hopper_for_list const * hopper = &hopper_list->entries[hopper_index];
                 if (hopper->category_identifier == static_cast<unsigned long>(static_cast<unsigned short>(category_id)))
                 {
                     assert_tag_debug_untracked_jul_11_2011(223, VALID_INDEX(hopper_count, NUMBEROF(hopper_ids)));
@@ -197,9 +197,9 @@ e_network_file_load_status user_interface_matchmaking_hopper_catalog_load_status
     if (network_session_interface_get_squad_session(&session))
     {
         c_network_session_parameters const * session_parameters = session->get_session_parameters();
-        if (session_parameters->m_matchmaking_hopper_list.get_allowed())
+        if (session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
         {
-            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_parameters.matchmaking_hopper_list.get();
             status = hopper_list->hopper_load_status;
         }
     }
@@ -214,25 +214,25 @@ bool user_interface_matchmaking_get_hopper_information(unsigned short hopper_ide
     if (hopper_identifier != 0xFFFF && network_session_interface_get_squad_session(&session))
     {
         c_network_session_parameters const * session_parameters = session->get_session_parameters();
-        if (session_parameters->m_matchmaking_hopper_list.get_allowed())
+        if (session_parameters->m_parameters.matchmaking_hopper_list.get_allowed())
         {
-            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_matchmaking_hopper_list.get();
+            s_network_session_matchmaking_hopper_list const * hopper_list = session_parameters->m_parameters.matchmaking_hopper_list.get();
             for (long hopper_index = 0; hopper_index < hopper_list->count; hopper_index++)
             {
-                s_network_session_matchmaking_hopper_list_entry const * hopper = &hopper_list->entries[hopper_index];
+                s_network_session_matchmaking_hopper_for_list const * hopper = &hopper_list->entries[hopper_index];
                 if (hopper->identifier == hopper_identifier)
                 {
                     utf8_string_to_wchar_string(hopper_list->entries[hopper_index].name, out_hopper_information->name, NUMBEROF(out_hopper_information->name), 0);
                     out_hopper_information->hopper_identifier = hopper->identifier;
                     out_hopper_information->category_identifier = hopper->category_identifier;
-                    out_hopper_information->field_44 = hopper->field_08;
-                    out_hopper_information->field_48 = hopper->field_0C;
-                    out_hopper_information->field_49 = hopper->field_0D;
-                    out_hopper_information->field_4A = hopper->field_0E;
+                    out_hopper_information->field_44 = hopper->hopper_image_index;
+                    out_hopper_information->field_48 = hopper->is_hopper_visible;
+                    out_hopper_information->field_49 = hopper->is_hopper_playable;
+                    out_hopper_information->field_4A = hopper->is_skill_visible;
                     out_hopper_information->field_4B = hopper->field_0F;
-                    out_hopper_information->field_4C = hopper->field_10;
-                    out_hopper_information->field_4D = hopper->field_11;
-                    out_hopper_information->field_4C = hopper->field_10;
+                    out_hopper_information->game_type = hopper->game_type;
+                    out_hopper_information->player_investment_category = hopper->player_investment_category;
+                    out_hopper_information->game_type = hopper->game_type;
                     success = true;
                     break;
                 }
@@ -314,13 +314,13 @@ void user_interface_matchmaking_test_get_fake_progress(void)
             progress->progress_type = _life_cycle_matchmaking_progress_assembling_match;
             progress->assembling.search_criteria = search_criteria;
             progress->assembling.search_preference.set(_matchmaking_preference_flag_2, true);
-            progress->assembling.give_up_timer_seconds = 43;
+            progress->assembling.assembling_match.give_up_timer_seconds = 43;
             if (now > next_pong_time)
             {
-                progress->assembling.qos_listener_data_replies_sent += _random_range(get_local_random_seed_address(), 0, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 427, 1, 8);
+                progress->assembling.assembling_match.qos_listener_data_replies_sent += _random_range(get_local_random_seed_address(), 0, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 427, 1, 8);
                 next_pong_time = now + 4000;
             }
-            progress->assembling.give_up_timer_seconds = (now / 1000) % 30;
+            progress->assembling.assembling_match.give_up_timer_seconds = (now / 1000) % 30;
         }
         break;
         case 2:
@@ -339,63 +339,63 @@ void user_interface_matchmaking_test_get_fake_progress(void)
         case 10:
         {
             progress->progress_type = _life_cycle_matchmaking_progress_configuring_match;
-            progress->configuring_match.give_up_timer_seconds = (now / 1000) % 60;
-            progress->configuring_match.max_countdown = (g_fake_precache_percentage == NONE) ? 33 : g_fake_precache_percentage;
-            progress->configuring_match.field_10 = 1;
-            progress->configuring_match.field_04 = 0;
+            progress->configuring_match.configuring_progress.countdown_timer = (now / 1000) % 60;
+            progress->configuring_match.configuring_progress.map_load_progress = (g_fake_precache_percentage == NONE) ? 33 : g_fake_precache_percentage;
+            progress->configuring_match.configuring_progress.voted_option_index = 1;
+            progress->configuring_match.configuring_progress.voting_round = 0;
 
             static long const k_fake_map_ids[3] = { 1000, 1055, 1040 };
             static wchar_t const * const k_fake_game_variant_names[3] = { L"Team Slayer", L"Slayer", L"CTF" };
             static wchar_t const * const k_fake_map_names[3] = { L"Sword Base", L"Settlement", L"Aftship" };
             for (long option_index = 0; option_index < 3; option_index++)
             {
-                s_network_session_parameter_matchmaking_voting_description & voting_description = progress->configuring_match.voting_descriptions[option_index];
+                s_network_session_parameter_matchmaking_voting_description & voting_description = progress->configuring_match.voting_descriptions.voting_descriptions[option_index];
                 voting_description.map_id = k_fake_map_ids[option_index];
-                voting_description.game_variant_name.set(k_fake_game_variant_names[option_index]);
-                voting_description.map_name.set(k_fake_map_names[option_index]);
+                voting_description.game_variant.display_name.set(k_fake_game_variant_names[option_index]);
+                voting_description.map_variant.display_name.set(k_fake_map_names[option_index]);
             }
 
-            progress->configuring_match.field_10C = true;
-            progress->configuring_match.field_18 = 3;
-            progress->configuring_match.field_14 = 0;
+            progress->configuring_match.voting_descriptions.veto_option_available = true;
+            progress->configuring_match.voting_descriptions.voting_option_count = 3;
+            progress->configuring_match.voting_descriptions.round_index = 0;
             progress->configuring_match.flags.set(_life_cycle_matchmaking_progress_configuring_match_flag_0, true);
             for (long player_index = 0; player_index < 16; player_index++)
             {
-                progress->configuring_match.voting_results_valid_mask.set(player_index, true);
-                progress->configuring_match.peer_voting_results[player_index].vote_flags.set(player_index % 4, true);
+                progress->configuring_match.voting_results.peer_voted_flags.set(player_index, true);
+                progress->configuring_match.voting_results.peer_voting_results[player_index].vote_flags.set(player_index % 4, true);
             }
-            progress->configuring_match.field_110 = 0;
+            progress->configuring_match.voting_results.round_index = 0;
             progress->configuring_match.flags.set(_life_cycle_matchmaking_progress_configuring_match_flag_1, true);
             if (g_network_matchmaking_fake_progress_stage == 3)
             {
-                progress->configuring_match.state = _matchmaking_configuring_match_1;
+                progress->configuring_match.configuring_progress.state = _matchmaking_configuring_match_voting;
             }
             else if (g_network_matchmaking_fake_progress_stage == 4)
             {
-                progress->configuring_match.state = _matchmaking_configuring_match_2;
+                progress->configuring_match.configuring_progress.state = _matchmaking_configuring_match_loading_no_majority;
             }
             else if (g_network_matchmaking_fake_progress_stage == 5)
             {
-                progress->configuring_match.state = _matchmaking_configuring_match_3;
+                progress->configuring_match.configuring_progress.state = _matchmaking_configuring_match_loading_majority;
             }
             else if (g_network_matchmaking_fake_progress_stage == 6)
             {
-                progress->configuring_match.state = _matchmaking_configuring_match_4;
+                progress->configuring_match.configuring_progress.state = _matchmaking_configuring_match_vetoed_countdown;
             }
             else if (g_network_matchmaking_fake_progress_stage == 7)
             {
-                progress->configuring_match.state = _matchmaking_configuring_match_5;
+                progress->configuring_match.configuring_progress.state = _matchmaking_configuring_match_load_failure_countdown;
             }
             else if (g_network_matchmaking_fake_progress_stage == 8)
             {
-                progress->configuring_match.state = _matchmaking_configuring_match_6;
+                progress->configuring_match.configuring_progress.state = _matchmaking_configuring_match_countdown;
             }
             else if (g_network_matchmaking_fake_progress_stage == 9)
             {
-                progress->configuring_match.state = _matchmaking_configuring_match_1;
-                progress->configuring_match.field_04 = 1;
-                progress->configuring_match.field_14 = 1;
-                progress->configuring_match.field_110 = 1;
+                progress->configuring_match.configuring_progress.state = _matchmaking_configuring_match_voting;
+                progress->configuring_match.configuring_progress.voting_round = 1;
+                progress->configuring_match.voting_descriptions.round_index = 1;
+                progress->configuring_match.voting_results.round_index = 1;
             }
             else if (g_network_matchmaking_fake_progress_stage == 10)
             {
@@ -405,15 +405,15 @@ void user_interface_matchmaking_test_get_fake_progress(void)
         case 100:
         {
             progress->progress_type = _life_cycle_matchmaking_progress_post_match;
-            progress->post_match.countdown_running = true;
-            progress->post_match.countdown_timer = 9;
+            progress->post_match.progress.countdown_running = true;
+            progress->post_match.progress.countdown_timer = 9;
         }
         break;
         case 101:
         {
             progress->progress_type = _life_cycle_matchmaking_progress_post_match;
-            progress->post_match.countdown_running = true;
-            progress->post_match.countdown_timer = 9;
+            progress->post_match.progress.countdown_running = true;
+            progress->post_match.progress.countdown_timer = 9;
         }
         break;
         default:

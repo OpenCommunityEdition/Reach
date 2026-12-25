@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\logic\network_active_roster_join_manager.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -23,4 +25,3 @@ extern long network_active_roster_lsp_presence_query_count(void);
 /* ---------- public code */
 
 #endif // __NETWORK_ACTIVE_ROSTER_H__
-

@@ -10,6 +10,7 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\storage\game\network_storage_machine_file_definitions.h"
 #include "omaha\networking\logic\storage\game\network_storage_matchmaking_file_definitions.h"
+#include "omaha\networking\network_game_definitions.h"
 #include "omaha\networking\transport\transport.h"
 
 /* ---------- constants */
@@ -28,15 +29,6 @@ enum e_dlc_map_pack
     _dlc_map_pack_2 = 1,
     _dlc_map_pack_3 = 2,
     k_dlc_map_pack_count = 6,
-};
-
-enum e_network_social_axis
-{
-    _network_social_axis_motivation = 0,
-    _network_social_axis_tone = 1,
-    _network_social_axis_chattiness = 2,
-    _network_social_axis_teamwork = 3,
-    k_network_social_axis_count = 4,
 };
 
 enum e_network_session_matchmaking_composition_build_result
@@ -137,4 +129,3 @@ extern e_network_session_matchmaking_composition_build_result network_session_bu
 /* ---------- public code */
 
 #endif // __LOGIC_MATCHMAKING_COMPOSITION_H__
-

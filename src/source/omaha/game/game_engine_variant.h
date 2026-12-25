@@ -82,6 +82,7 @@ public:
     c_game_engine_social_options const * get_social_options(void) const;
     c_game_engine_map_override_options const * get_map_override_options(void) const;
     s_content_item_metadata const * get_metadata(void) const;
+    wchar_t const * get_name(void) const;
     void set(c_game_engine_base_variant const * variant);
     void set(s_game_engine_base_variant_definition const * variant_definition, e_game_engine_type engine_type);
 
@@ -182,5 +183,8 @@ extern c_game_variant const * current_game_variant(void);
 extern bool game_engine_variant_is_valid(c_game_variant const * variant);
 extern void game_engine_variant_describe_invalidity(c_game_variant const * variant);
 extern bool game_engine_variant_has_teams(c_game_variant const * variant);
+
+enum e_map_id;
+extern long game_engine_variant_get_maximum_team_count(c_game_variant const * variant, e_map_id map_id);
 
 #endif // __GAME_ENGINE_VARIANT_H__

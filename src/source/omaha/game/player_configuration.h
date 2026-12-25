@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\game\player_appearance.h"
+
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\network_banhammer.h"
 #include "omaha\networking\network_game_definitions.h"
@@ -13,8 +15,10 @@
 enum e_multiplayer_team
 {
     _multiplayer_team_none = -1,
+    k_multiplayer_team_none = -1,
     _multiplayer_team_first = 0,
     _multiplayer_team_red = 0,
+    _multiplayer_team_last = 7,
     k_multiplayer_team_count = 8,
     k_network_multiplayer_team_maximum = 16
 };
@@ -24,6 +28,12 @@ enum e_player_configuration_from_client_flags
     _player_configuration_from_client_flag_2 = 2,
     _player_configuration_from_client_flag_3 = 3,
     _player_configuration_from_client_flag_4 = 4,
+    _is_silver_or_gold_live_bit = 0,
+    _is_free_live_gold_account_bit = 1,
+    _is_user_created_content_allowed_bit = 2,
+    _is_friend_created_content_allowed_bit = 3,
+    _is_online_enabled_bit = 4,
+    _player_configuration_from_client_controller_attached_bit = 5,
     k_player_configuration_from_client_flag_count = 9
 };
 
@@ -62,13 +72,21 @@ struct s_player_configuration_from_client
         unsigned char m_data[0xB8];
         struct
         {
-            unsigned char m_pad_00[0x20];
+            wchar_t desired_name[16];
             unsigned __int64 player_xuid;
-            unsigned char m_pad_28[0x29 - 0x28];
-            c_enum_no_init<e_player_color_index, char, k_player_color_index_none, k_player_color_index_count> change_color_index[2];
-            unsigned char m_pad_2B[0x50 - 0x2B];
+            union
+            {
+                s_player_appearance appearance; // 0x28
+                struct
+                {
+                    unsigned char m_pad_28[0x29 - 0x28];
+                    c_enum_no_init<e_player_color_index, char, k_player_color_index_none, k_player_color_index_count> change_color_index[2];
+                    unsigned char m_pad_2B[0x50 - 0x2B];
+                };
+            };
             c_flags_no_init<e_player_configuration_from_client_flags, unsigned short, k_player_configuration_from_client_flag_count> flags;
-            unsigned char m_pad_52[0x08];
+            c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum> user_selected_team_index; // 0x52
+            unsigned char m_pad_53[0x07];
             c_flags_no_init<e_bungienet_user_flags, unsigned short, k_bungienet_user_flag_count> bungienet_user_flags; // 0x5A
             unsigned char m_pad_5C[2];
             c_flags_no_init<e_network_banhammer_ban_flags, unsigned short, 16> ban_flags;
@@ -93,7 +111,10 @@ struct s_player_configuration_from_host
     s_player_configuration_from_host(void);
     wchar_t name[16];
     c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum> team_index;
-    unsigned char m_data[0x30 - 0x21];
+    c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum> assigned_team_index; // 0x21
+    unsigned char m_data[0x28 - 0x22];
+    long skill_level; // 0x28
+    unsigned char m_pad_2C[4];
 };
 
 struct s_player_configuration
@@ -103,6 +124,11 @@ struct s_player_configuration
 };
 
 /* ---------- prototypes */
+
+extern void player_configuration_client_validate(s_player_configuration_from_client const * configuration);
+extern c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> player_configuration_client_build_update_flags(
+    s_player_configuration_from_client const * configuration,
+    s_player_configuration_from_client const * baseline_configuration);
 
 extern void player_configuration_client_encode_simple(c_bitstream * packet, s_player_configuration_from_client const * configuration, e_player_configuration_encoding_type encoding_type);
 extern bool player_configuration_client_decode_simple(c_bitstream * packet, s_player_configuration_from_client * configuration, e_player_configuration_encoding_type encoding_type);

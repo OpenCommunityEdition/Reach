@@ -375,12 +375,12 @@ void c_life_cycle_component_search::set_matchmaking_quality_join_data(void)
         memset(&search_party_preferences, 0, sizeof(search_party_preferences));
 
         network_build_session_search_parameters_from_session_properties_simple(
-            &m_current_session_join_attempt.tracked_session_data.status_data.session_properties,
-            &m_current_session_join_attempt.tracked_session_data.status_data.search_party_preferences,
+            &m_current_session_join_attempt.tracked_session_data.status_data.gather_party_properties.session_properties,
+            &m_current_session_join_attempt.tracked_session_data.status_data.gather_party_properties.search_party_preferences,
             &search_parameters);
 
         m_matchmaking_quality->set_joined_group_data(
-            &m_current_session_join_attempt.tracked_session_data.status_data.session_properties,
+            &m_current_session_join_attempt.tracked_session_data.status_data.gather_party_properties.session_properties,
             &search_parameters,
             m_current_session_join_attempt.tracked_session_data.qos_result.ping_msec_median,
             m_current_session_join_attempt.tracked_session_data.initial_session_score,

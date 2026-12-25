@@ -10,9 +10,10 @@
 
 /* ---------- prototypes */
 
+extern bool user_interface_in_matchmaking_pre_game_lobby(void);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __USER_INTERFACE_SESSION_H__
-

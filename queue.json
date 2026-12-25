@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T10:52:02Z",
+  "updated_at": "2026-12-25T11:02:10Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4021,6 +4021,96 @@
       "text_bytes": 2864,
       "commit": "c8163634",
       "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "cui_emblem_info_property",
+      "tu_file": "src/source/interfacelib/cui_emblem_info_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 48,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "stop_watch",
+      "tu_file": "src/source/omaha/toolbox/stop_watch.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 404,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "cui_const_wchar_ptr_property",
+      "tu_file": "src/source/interfacelib/cui_const_wchar_ptr_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 132,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "perlin",
+      "tu_file": "src/source/omaha/math/perlin.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 1796,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "rockall_allocator",
+      "tu_file": "src/source/omaha/memory/rockall_allocator.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 368,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "misc_helpers",
+      "tu_file": "src/source/omaha/toolbox/misc_helpers.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 516,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "scenario_map_variant_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_definitions.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 444,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "recorded_animation_definitions",
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_definitions.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 364,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "cui_property_description",
+      "tu_file": "src/source/interfacelib/cui_property_description.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 136,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "cui_active_animation",
+      "tu_file": "src/source/interfacelib/cui_active_animation.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 120,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
     }
   ]
 }

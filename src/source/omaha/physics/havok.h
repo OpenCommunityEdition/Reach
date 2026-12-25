@@ -51,6 +51,7 @@ class hkpWorld
 public:
     hkArray<hkpSimulationIsland *> const & getActiveSimulationIslands(void) const;
     hkArray<hkpSimulationIsland *> const & getInactiveSimulationIslands(void) const;
+    hkpSimulationIsland const * getFixedIsland(void) const;
 };
 
 class hkpCollidable;
@@ -315,6 +316,8 @@ extern void havok_recover_from_tag_reload(bool rebuild_environment);
 extern long havok_last_state_reset_time_get(void);
 
 /* ---------- globals */
+
+extern hkpWorld * g_havok_world;
 
 /* ---------- public code */
 

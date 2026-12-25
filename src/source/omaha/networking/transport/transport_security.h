@@ -62,6 +62,7 @@ extern bool transport_secure_identifier_compare(s_transport_secure_identifier co
 extern void transport_secure_address_build_from_identifier(s_transport_unique_identifier const * identifier, s_transport_secure_address * out_address);
 extern s_transport_unique_identifier const * transport_unique_identifier_get(void);
 extern unsigned __int64 transport_secure_nonce_generate(void);
+extern bool transport_secure_address_get_secure_machine_id(s_transport_secure_address const * secure_address, unsigned __int64 * out_machine_id);
 extern bool transport_secure_address_get_local_secure_machine_id(unsigned __int64 * out_machine_id);
 extern bool transport_secure_nonce_compare(unsigned __int64 a, unsigned __int64 b);
 extern char const * transport_secure_identifier_get_string(s_transport_secure_identifier const * identifier);

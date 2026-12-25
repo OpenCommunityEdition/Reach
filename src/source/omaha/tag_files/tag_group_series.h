@@ -90,6 +90,7 @@ struct s_tag_block_definition
     __int64 get_exploded_maximum_block_size(void) const;
     char const *get_block_name(void) const;
     long get_alignment_bits(void) const;
+    long get_element_size(void) const;
     long get_cache_file_element_size(void) const;
     byte_swap_definition *get_byte_swap_definition(void) const;
     c_tag_struct_vtable_interface const *get_struct_vtable(void) const;

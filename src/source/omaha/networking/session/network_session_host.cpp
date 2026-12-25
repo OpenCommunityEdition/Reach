@@ -136,7 +136,7 @@ bool c_network_session::has_potential_hosts_for_matchmaking(bool a1, bool a2) co
                         s_network_session_player const * player = membership->get_player(player_index);
                         if (player->peer_index == peer_result.peer_index)
                         {
-                            teams.set(player->configuration.host.team_index, true);
+                            teams.set(player->player_data.host.team_index, true);
                         }
                     }
                 }
@@ -191,9 +191,9 @@ void c_network_session::process_find_host_results_to_detect_bridging(s_network_s
                 {
                     s_network_session_player const * player = membership->get_player(player_index);
                     if (player->peer_index == peer_result.peer_index &&
-                        full_connectivity_teams.valid_bit(player->configuration.host.team_index))
+                        full_connectivity_teams.valid_bit(player->player_data.host.team_index))
                     {
-                        full_connectivity_teams.set(player->configuration.host.team_index, true);
+                        full_connectivity_teams.set(player->player_data.host.team_index, true);
                     }
                 }
             }
@@ -207,18 +207,18 @@ void c_network_session::process_find_host_results_to_detect_bridging(s_network_s
         for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
         {
             s_network_session_player const * player = membership->get_player(player_index);
-            if (peer_teams[player->peer_index].valid_bit(player->configuration.host.team_index))
+            if (peer_teams[player->peer_index].valid_bit(player->player_data.host.team_index))
             {
-                peer_teams[player->peer_index].set(player->configuration.host.team_index, true);
+                peer_teams[player->peer_index].set(player->player_data.host.team_index, true);
             }
         }
 
         for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
         {
             s_network_session_player const * player = membership->get_player(player_index);
-            if (player_teams.valid_bit(player->configuration.host.team_index))
+            if (player_teams.valid_bit(player->player_data.host.team_index))
             {
-                player_teams.set(player->configuration.host.team_index, true);
+                player_teams.set(player->player_data.host.team_index, true);
             }
         }
 
@@ -526,7 +526,7 @@ void c_host_selector::peer_evaluate_host_qualifications(long peer_index)
         s_network_session_player const * current_player = membership->get_player_from_peer(peer_index, user_index);
         if (current_player != NULL)
         {
-            working_data->ban_flags |= current_player->configuration.client.ban_flags;
+            working_data->ban_flags |= current_player->player_data.client.ban_flags;
         }
     }
 

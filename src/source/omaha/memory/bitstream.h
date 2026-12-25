@@ -40,6 +40,9 @@ struct utf8;
 struct s_transport_secure_address;
 union vector3d;
 
+template<long k_numerator, long k_denominator>
+struct t_quantize_real_float;
+
 template<long k_maximum_count>
 long required_encoding_bits_for_index(void)
 {
@@ -128,6 +131,11 @@ public:
     void write_quantized_real(char const * name, float value, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints);
     float read_quantized_real(char const * name, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints);
     static bool compare_quantized_reals(float a, float b, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints, bool unknown);
+    void write_vector(char const * name, vector3d const * vector, float minimum_magnitude, float maximum_magnitude, long magnitude_size_in_bits, long direction_size_in_bits);
+    void read_vector(char const * name, vector3d * vector, float minimum_magnitude, float maximum_magnitude, long magnitude_size_in_bits, long direction_size_in_bits);
+
+    template<typename t_minimum_value, typename t_maximum_value, long k_size_in_bits, bool k_exact_zero, bool k_exact_endpoints>
+    void write_quantized_real_fast(char const * name, float value);
 
     template<typename t_enum>
     void write_enum(char const * name, t_enum enum_value)

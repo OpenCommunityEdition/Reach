@@ -33,8 +33,8 @@ const float k_cosine60 = 0.5f;
 const float k_sine60 = 0.8660254f;
 const float k_full_circle = k_2pi;
 const float k_half_circle = k_pi;
-const float k_quarter_circle = 1.5707964f;
-const float k_eighth_circle = 0.7853982f;
+const float k_quarter_circle = k_half_pi;
+const float k_eighth_circle = k_quarter_pi;
 const float k_real_epsilon = 0.0001f;
 const float k_valid_real_epsilon = 0.001f;
 const float k_double_epsilon = 0.000001f;
@@ -594,5 +594,8 @@ extern real ease_in_ease_out(real t);
 extern void quaternion_from_unit_vectors(real32_quaternion * quaternion, vector3d const * from, vector3d const * to);
 extern euler_angles3d * euler_angles3d_from_vectors3d(euler_angles3d * angles, vector3d const * forward, vector3d const * up);
 extern void vectors3d_from_euler_angles3d(vector3d * forward, vector3d * up, euler_angles3d const * angles);
+extern bool limit3d(vector3d * vector, float maximum_magnitude);
+extern bool valid_real_vector2d(vector2d const * v);
+extern bool valid_real_euler_angles3d(euler_angles3d const * angles);
 
 #endif // __REAL_MATH_H__

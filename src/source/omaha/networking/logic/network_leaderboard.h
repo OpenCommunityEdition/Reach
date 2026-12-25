@@ -29,6 +29,7 @@ enum
 /* ---------- definitions */
 
 class c_game_results;
+struct game_player_options;
 struct s_network_session_player;
 
 /* ---------- prototypes */
@@ -44,6 +45,15 @@ extern void network_leaderboard_clear_user(e_network_leaderboard_clear_type clea
 extern void network_leaderboard_clear(e_network_leaderboard_clear_type clear_type, char const * password);
 extern bool network_leaderboard_player_stats_valid(s_network_session_player const * player);
 extern void network_leaderboard_refresh(void);
+extern void network_leaderboard_write_initial_stats(
+    long managed_session_index,
+    unsigned short hopper_identifier,
+    bool is_ranked,
+    bool use_team_scoring,
+    long draw_probability,
+    float beta,
+    float tau,
+    game_player_options const * player_options);
 extern void network_leaderboard_write_stats(long managed_session_index, c_game_results const * game_results);
 extern e_network_leaderboard_write_status network_leaderboard_get_write_status(void);
 

@@ -96,6 +96,9 @@ extern bool simulation_update_compare(simulation_update const * update1, simulat
 
 extern void simulation_write_position(c_bitstream * bitstream, real_point3d const * position, long axis_encoding_size_in_bits, real_rectangle3d const * world_bounds);
 extern void simulation_read_position(c_bitstream * bitstream, real_point3d * position, long axis_encoding_size_in_bits, bool exact_midpoints, bool exact_endpoints, real_rectangle3d const * world_bounds);
+extern bool unit_throttle_encode(c_bitstream * packet, vector2d const * throttle, float trigger);
+extern bool unit_throttle_decode(c_bitstream * packet, vector2d * throttle, float * trigger);
+extern bool unit_throttle_compare(vector2d const * throttle1, float trigger1, vector2d * throttle2, float * trigger2);
 
 /* ---------- globals */
 

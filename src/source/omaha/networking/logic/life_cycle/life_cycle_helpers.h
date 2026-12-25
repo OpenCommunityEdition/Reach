@@ -21,6 +21,8 @@ enum e_life_cycle_matchmaking_role
 
 enum e_initial_participants_setup_flags
 {
+    _initial_participants_setup_matchmaking_bit = 0,
+    _initial_participants_setup_modify_skill_update_weight_with_game_quality_bit = 1,
     k_initial_participants_setup_flags_count = 2
 };
 

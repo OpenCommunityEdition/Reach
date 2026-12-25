@@ -25,10 +25,10 @@ struct transport_address
 {
     union
     {
+        unsigned short ipv6_address[8];
         unsigned long ipv4_address;
         unsigned char ina[4];
         unsigned char ina6[16];
-        unsigned short ipv6_address[8];
         char const * file_socket_name;
     } address;
     unsigned short port;

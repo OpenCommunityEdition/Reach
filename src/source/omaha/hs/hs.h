@@ -19,6 +19,7 @@ enum e_hs_type // $todo complete the list of types
     _hs_type_short_integer = 7,
     _hs_type_long_integer = 8,
     _hs_type_string = 9,
+    _hs_type_string_id = 11,
     NUMBER_OF_HS_NODE_TYPES = 89,
 };
 

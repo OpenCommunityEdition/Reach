@@ -34,6 +34,7 @@ extern void transport_endpoint_setup(transport_endpoint * endpoint, e_transport_
 extern void transport_endpoint_delete(transport_endpoint * endpoint);
 extern bool transport_endpoint_bind(transport_endpoint * endpoint, transport_address const * address);
 extern bool transport_endpoint_listen(transport_endpoint * endpoint);
+extern transport_endpoint * transport_endpoint_accept(transport_endpoint * endpoint, char const * name);
 extern transport_endpoint * transport_endpoint_accept_temp_hack(transport_endpoint * endpoint, e_transport_thread_safety_checking thread_safety_checking, char const * name);
 extern bool transport_endpoint_set_blocking(transport_endpoint * endpoint, bool blocking);
 extern bool transport_endpoint_set_option_value(transport_endpoint * endpoint, e_transport_endpoint_option option, long value);
@@ -44,6 +45,7 @@ extern void transport_endpoint_set_is_alpha(transport_endpoint * endpoint, bool 
 extern void transport_endpoint_disconnect(transport_endpoint * endpoint);
 extern bool transport_endpoint_async_connect(transport_endpoint * endpoint, transport_address const * address);
 extern bool transport_endpoint_async_is_connected(transport_endpoint * endpoint, bool * out_connected);
+extern bool transport_endpoint_connected(transport_endpoint * endpoint);
 extern bool transport_endpoint_readable(transport_endpoint * endpoint);
 extern bool transport_endpoint_writeable(transport_endpoint * endpoint);
 extern long transport_endpoint_write(transport_endpoint * endpoint, void const * buffer, long length);

@@ -14,10 +14,17 @@ enum e_object_placement_zone_set_create_mode
 
 /* ---------- definitions */
 
+enum e_object_type;
+struct s_tag_block;
+struct scenario;
+
 /* ---------- prototypes */
 
 extern void object_placement_restore(long game_state_proc_flags);
 extern void object_placement_handle_tag_changes(void);
+extern void object_placement_synchronize_in_game(e_object_type object_type, long scenario_datum_index);
+extern s_tag_block * scenario_get_object_type_scenario_datums(scenario * scenario, e_object_type object_type, long * out_datum_size);
+extern s_tag_block * scenario_get_object_type_scenario_palette(scenario * scenario, e_object_type object_type);
 
 extern void object_placement_create_global_objects(enum e_game_mode game_mode, bool a2);
 extern void object_placement_create_active_zone_set_objects(e_object_placement_zone_set_create_mode create_mode);

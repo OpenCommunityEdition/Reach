@@ -6,9 +6,22 @@
 
 /* ---------- constants */
 
+enum e_aim_assist_encoding_precision
+{
+    _aim_assist_encoding_precision_0 = 0,
+    _aim_assist_encoding_precision_1,
+    k_aim_assist_encoding_precision_count
+};
+
 /* ---------- definitions */
 
+class c_bitstream;
+union vector3d;
+
 /* ---------- prototypes */
+
+extern void aim_assist_encode_lead_vector(c_bitstream * packet, vector3d const * lead_vector, e_aim_assist_encoding_precision precision);
+extern void aim_assist_decode_lead_vector(c_bitstream * packet, vector3d * lead_vector, e_aim_assist_encoding_precision precision);
 
 /* ---------- globals */
 

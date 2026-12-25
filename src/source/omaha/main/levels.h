@@ -32,7 +32,7 @@ struct s_level_datum
     wchar_t name[32]; // 0x008
     unsigned char m_data_048[0x35C - 0x48];
     c_big_flags_typed_no_init<long, 2048> multiplayer_object_types; // 0x35C
-    unsigned char m_data_45C[0x470 - 0x45C];
+    unsigned char m_data_45C[0x46C - 0x45C];
 };
 
 /* ---------- prototypes */

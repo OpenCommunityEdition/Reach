@@ -617,7 +617,7 @@ void c_simulation_watcher::generate_player_updates_from_changed_session_membersh
                             machine_identifier,
                             network_player->peer_user_index,
                             network_player->controller_index,
-                            &network_player->configuration,
+                            &network_player->player_data,
                             join_in_progress);
                     }
                 }
@@ -633,7 +633,7 @@ void c_simulation_watcher::generate_player_updates_from_changed_session_membersh
                 assert_tag_debug_untracked_jul_11_2011(955, !collection_player->left_game);
                 assert_tag_debug_untracked_jul_11_2011(960, memcmp( &collection_player->identifier, &network_player->player_identifier, sizeof(collection_player->identifier))==0);
                 assert_tag_debug_untracked_jul_11_2011(965, memcmp( &collection_player->machine_identifier, &peer_machine_identifiers[network_player->peer_index], sizeof(collection_player->machine_identifier))==0);
-                if (memcmp(&network_player->configuration, &collection_player->configuration, sizeof(collection_player->configuration)) != 0)
+                if (memcmp(&network_player->player_data, &collection_player->configuration, sizeof(collection_player->configuration)) != 0)
                 {
                     simulation_player_update * update = player_update_allocate(player_update_count, maximum_player_update_count, player_updates);
                     generate_event(_event_status, "networking:simulation:watcher: update_generate_configuration() for %d", network_player_index);
@@ -642,7 +642,7 @@ void c_simulation_watcher::generate_player_updates_from_changed_session_membersh
                         &m_player_collection,
                         network_player_index,
                         &network_player->player_identifier,
-                        &network_player->configuration);
+                        &network_player->player_data);
                 }
             }
         }
@@ -831,7 +831,7 @@ c_flags<e_network_banhammer_ban_flags, unsigned short, 16> c_simulation_watcher:
                 s_network_session_player const * player = membership->get_player(player_index);
                 if (player->peer_index == peer_index)
                 {
-                    result |= player->configuration.client.ban_flags;
+                    result |= player->player_data.client.ban_flags;
                 }
             }
         }

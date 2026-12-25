@@ -8,7 +8,13 @@
 
 /* ---------- definitions */
 
+class c_bitstream;
+
 /* ---------- prototypes */
+
+extern void encode_equipment_energy(c_bitstream * packet, float energy);
+extern float decode_equipment_energy(c_bitstream * packet);
+extern bool compare_quantized_equipment_energy(float energy1, float energy2);
 
 /* ---------- globals */
 

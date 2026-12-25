@@ -168,7 +168,7 @@ struct s_network_session_player
     long player_sequence_number; // 0x14
     unsigned char m_pad_18[4];
     e_controller_index controller_index;
-    s_player_configuration configuration;
+    s_player_configuration player_data;
     unsigned char m_pad_108[0x118 - 0x108];
 };
 
@@ -312,6 +312,7 @@ public:
     void set_peer_connection_state(long peer_index, e_network_session_peer_state state);
     void set_peer_needs_reestablishment(long peer_index, bool needs_reestablishment);
     bool all_peers_have_connectivity_information(void) const;
+    c_flags<long, unsigned long, 16> get_peer_connectivity_information_valid_mask(void) const;
     bool any_peer_has_full_connectivity(void) const;
     void get_peer_unique_identifier(long peer_index, s_transport_unique_identifier * out_unique_identifier) const;
 

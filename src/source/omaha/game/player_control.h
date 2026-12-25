@@ -4,7 +4,10 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\networking\replication\replication_encoding.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -18,6 +21,53 @@ enum e_player_action_validity_test_type
     _player_action_validity_test_0 = 0,
     _player_action_validity_test_everything = 1,
     k_player_action_validity_test_type_count = 2
+};
+
+enum e_player_action_control_context
+{
+    _player_action_control_context_none = 0,
+    _player_action_control_context_unit,
+    k_player_action_control_context_count
+};
+
+enum
+{
+    k_maximum_weapons_per_unit = 4,
+    k_maximum_weapon_zoom_levels = 3,
+    k_maximum_weapon_set_identifiers = 7
+};
+
+enum
+{
+    _weapon_trigger_primary = 0,
+    _weapon_trigger_secondary,
+    k_weapon_trigger_count
+};
+
+enum
+{
+    k_player_motion_flag_count = 4,
+    k_player_motion_flag_count_sandbox = 6
+};
+
+enum e_weapon_set_flags
+{
+    _weapon_set_primary_weapon_valid_bit = 0,
+    _weapon_set_secondary_weapon_valid_bit,
+    k_weapon_set_flag_count
+};
+
+enum e_player_prediction_flag
+{
+    _player_prediction_aiming_angles_valid_bit = 0,
+    _player_prediction_object_valid_bit,
+    k_player_prediction_flag_count
+};
+
+enum e_player_prediction_object_flags
+{
+    _player_prediction_object_equipment_active_bit = 0,
+    k_player_prediction_object_flag_count
 };
 
 /* ---------- definitions */
@@ -50,15 +100,41 @@ struct s_player_motion
 {
     s_player_motion(void);
 
-    unsigned __int64 alignment_anchor;
-    unsigned char m_data[72 - 8];
+    e_player_action_control_context control_context; // 0x0
+    unsigned char control_context_identifier; // 0x4
+    vector2d throttle; // 0x8
+    float primary_trigger; // 0x10
+    float secondary_trigger; // 0x14
+    unsigned short motion_flags; // 0x18
+    bool predicted_weapon_fire[k_unit_weapon_set_count][k_weapon_trigger_count]; // 0x1A
+    short weapon_set_identifier; // 0x1E
+    s_unit_weapon_set weapon_set; // 0x20
+    c_flags_no_init<e_weapon_set_flags, unsigned char, k_weapon_set_flag_count> weapon_set_flags; // 0x22
+    bool predicted_aim_assist_valid; // 0x23
+    s_player_predicted_aim_assist predicted_aim_assist; // 0x24
 };
 
 struct s_player_prediction
 {
     s_player_prediction(void);
 
-    unsigned long m_data[116 / 4];
+    c_flags<e_player_prediction_flag, unsigned char, k_player_prediction_flag_count> flags; // 0x0
+    unsigned char control_context_identifier; // 0x1
+    euler_angles3d aiming_angles; // 0x4
+    long idle_aim_assist_entity_index; // 0x10
+    long idle_aim_assist_object_glue_index; // 0x14
+    c_player_prediction_object object; // 0x18
+    short zoom_level; // 0x20
+    float equipment_energy; // 0x24
+    c_player_prediction_object equipment; // 0x28
+    short weapon_set_identifier; // 0x30
+    s_unit_weapon_set weapon_set; // 0x32
+    real_point3d position; // 0x34
+    vector3d forward; // 0x40
+    vector3d up; // 0x4C
+    vector3d translational_velocity; // 0x58
+    vector3d angular_velocity; // 0x64
+    c_flags<e_player_prediction_object_flags, unsigned char, k_player_prediction_object_flag_count> object_flags; // 0x70
 };
 
 struct s_player_control_globals_deterministic

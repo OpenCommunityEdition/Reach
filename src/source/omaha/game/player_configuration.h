@@ -90,7 +90,8 @@ struct s_player_configuration_from_client
             c_flags_no_init<e_bungienet_user_flags, unsigned short, k_bungienet_user_flag_count> bungienet_user_flags; // 0x5A
             unsigned char m_pad_5C[2];
             c_flags_no_init<e_network_banhammer_ban_flags, unsigned short, 16> ban_flags;
-            unsigned char m_pad_60[0x58];
+            long repeated_play_coefficient; // 0x60
+            unsigned char m_pad_64[0xB8 - 0x64];
         };
     };
 };

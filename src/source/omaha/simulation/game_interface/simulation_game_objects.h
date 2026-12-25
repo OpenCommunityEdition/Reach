@@ -16,6 +16,8 @@ enum e_simulation_object_update_flag
 
 /* ---------- prototypes */
 
+extern long simulation_object_get_predictive_entity_safe(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

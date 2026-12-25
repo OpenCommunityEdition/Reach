@@ -462,7 +462,7 @@ long c_life_cycle_state_handler_end_match_prepare_rematch::get_player_rematch_te
     {
         c_network_session_membership const * group_session_membership = group_session->get_session_membership();
         s_network_session_player const * player = group_session_membership->get_player(player_index);
-        rematch_team_index = player->configuration.host.team_index;
+        rematch_team_index = player->player_data.host.team_index;
     }
     else if (hopper->posse_formation == _posse_formation_group)
     {
@@ -472,9 +472,9 @@ long c_life_cycle_state_handler_end_match_prepare_rematch::get_player_rematch_te
     {
         c_network_session_membership const * group_session_membership = group_session->get_session_membership();
         s_network_session_player const * player = group_session_membership->get_player(player_index);
-        if (hopper->valid_teams.test(player->configuration.host.team_index))
+        if (hopper->valid_teams.test(player->player_data.host.team_index))
         {
-            rematch_team_index = hopper->teams[player->configuration.host.team_index].allegiance;
+            rematch_team_index = hopper->teams[player->player_data.host.team_index].allegiance;
         }
     }
 

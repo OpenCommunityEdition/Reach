@@ -17,6 +17,11 @@ enum e_network_banhammer_cheat_flags
     k_network_banhammer_cheat_flag_count = 6
 };
 
+enum
+{
+    k_network_matchmaking_repeated_play_coefficient_none = -1
+};
+
 /* ---------- definitions */
 
 struct s_machine_locality;
@@ -27,6 +32,19 @@ class c_game_results;
 
 extern s_machine_locality const * network_banhammer_get_machine_locality(void);
 
+extern bool network_banhammer_controller_is_xuid(enum e_controller_index controller_index, unsigned __int64 player_xuid);
+extern long network_banhammer_get_controller_repeated_play_coefficient(enum e_controller_index controller_index);
+extern void network_banhammer_modify_repeated_play_list(enum e_controller_index controller_index, unsigned short hopper_identifier, unsigned __int64 const * opponent_xuids, long opponent_count);
+extern void network_banhammer_compute_repeated_play_adjustment_weight(
+    enum e_controller_index controller_index,
+    unsigned short hopper_identifier,
+    long repeated_opponents_to_consider_for_penalty,
+    long repeated_opponents_skill_throttle_start,
+    long repeated_opponents_skill_throttle_stop,
+    unsigned __int64 const * opponent_xuids,
+    long opponent_count,
+    long * skill_adjustment_weight,
+    bool * allow_experience);
 extern void network_banhammer_set_controller_repeated_play_coefficient(enum e_controller_index controller_index, long repeated_play_coefficient);
 extern void network_banhammer_local_box_caught_cheating(c_flags<e_network_banhammer_cheat_flags, unsigned char, k_network_banhammer_cheat_flag_count> flags);
 extern void network_banhammer_notify_match_starting(void);

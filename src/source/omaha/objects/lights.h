@@ -26,6 +26,8 @@ extern bool light_unmarked(long light_index, long marker);
 extern bool light_mark(long light_index, long marker);
 extern bool light_theoretically_produces_light(long light_index, e_output_user_index user_index, long player_window_index);
 extern void light_calculate_priority_and_fade(long light_index, real_point3d const * camera_position, float max_distance, float * priority, float * fade);
+extern bool light_update_from_scenario(long scenario_light_index);
+extern void light_deleted_from_scenario(long scenario_light_index);
 extern void light_get_bounding_sphere(long light_index, real_point3d * center, float * radius);
 
 #endif // __LIGHTS_H__

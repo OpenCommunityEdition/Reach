@@ -820,7 +820,7 @@ e_multiplayer_team network_session_interface_get_team_index(
         long player_index = session_membership->get_local_peer()->user_player_indices[output_user_index];
         if (player_index != NONE)
         {
-            s_player_configuration const * player_data = &session_membership->get_player(player_index)->configuration;
+            s_player_configuration const * player_data = &session_membership->get_player(player_index)->player_data;
             team_index = player_data->host.team_index;
         }
     }
@@ -1544,7 +1544,7 @@ void network_session_interface_update_session(
                                         long local_player_index = session_membership->get_local_peer()->user_player_indices[output_user_index];
                                         if (local_player_index != NONE)
                                         {
-                                            s_player_configuration const * player_data = &session_membership->get_player(local_player_index)->configuration;
+                                            s_player_configuration const * player_data = &session_membership->get_player(local_player_index)->player_data;
                                             if (player_data->host.team_index != user->desired_multiplayer_team)
                                             {
                                                 reset_team = false;
@@ -2054,7 +2054,7 @@ void network_session_update_local_peer_properties(
                     for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
                     {
                         s_network_session_player const * player = membership->get_player(player_index);
-                        if (player->peer_index != membership->local_peer_index() && online_user_is_friend(controller_index, player->configuration.client.player_xuid))
+                        if (player->peer_index != membership->local_peer_index() && online_user_is_friend(controller_index, player->player_data.client.player_xuid))
                         {
                             peer_properties.squad_session_friend_count++;
                         }
@@ -2579,26 +2579,26 @@ void network_session_check_properties(
             needs_team_update = true;
             for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
             {
-                if (players[player_index].configuration.client.desired_name[0] == 0)
+                if (players[player_index].player_data.client.desired_name[0] == 0)
                 {
-                    memset(players[player_index].configuration.host.name, 0, sizeof(players[player_index].configuration.host.name));
+                    memset(players[player_index].player_data.host.name, 0, sizeof(players[player_index].player_data.host.name));
                 }
-                else if (players[player_index].configuration.host.name[0] != 0)
+                else if (players[player_index].player_data.host.name[0] != 0)
                 {
-                    player_names[player_index] = players[player_index].configuration.host.name;
+                    player_names[player_index] = players[player_index].player_data.host.name;
                 }
             }
             for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
             {
-                if (players[player_index].configuration.host.name[0] != 0
-                    && ustrcmp(players[player_index].configuration.client.desired_name, players[player_index].configuration.host.name) != 0)
+                if (players[player_index].player_data.host.name[0] != 0
+                    && ustrcmp(players[player_index].player_data.client.desired_name, players[player_index].player_data.host.name) != 0)
                 {
                     bool is_unique = true;
-                    if (!online_xuid_is_guest_account(players[player_index].configuration.client.player_xuid))
+                    if (!online_xuid_is_guest_account(players[player_index].player_data.client.player_xuid))
                     {
                         for (long probing_player_index = membership->get_first_player(); probing_player_index != NONE; probing_player_index = membership->get_next_player(probing_player_index))
                         {
-                            if (player_names[probing_player_index] != NULL && ustrcmp(players[player_index].configuration.client.desired_name, player_names[probing_player_index]) == 0)
+                            if (player_names[probing_player_index] != NULL && ustrcmp(players[player_index].player_data.client.desired_name, player_names[probing_player_index]) == 0)
                             {
                                 is_unique = false;
                                 break;
@@ -2607,28 +2607,28 @@ void network_session_check_properties(
                     }
                     if (is_unique)
                     {
-                        memset(players[player_index].configuration.host.name, 0, sizeof(players[player_index].configuration.host.name));
-                        ustrncpy(players[player_index].configuration.host.name, players[player_index].configuration.client.desired_name, NUMBEROF(players[player_index].configuration.host.name));
+                        memset(players[player_index].player_data.host.name, 0, sizeof(players[player_index].player_data.host.name));
+                        ustrncpy(players[player_index].player_data.host.name, players[player_index].player_data.client.desired_name, NUMBEROF(players[player_index].player_data.host.name));
                         names_changed = true;
                     }
-                    else if (!network_is_random_player_name(players[player_index].configuration.host.name))
+                    else if (!network_is_random_player_name(players[player_index].player_data.host.name))
                     {
-                        network_get_unique_player_name(players[player_index].configuration.host.name, NUMBEROF(players[player_index].configuration.host.name), NUMBEROF(player_names), player_names);
+                        network_get_unique_player_name(players[player_index].player_data.host.name, NUMBEROF(players[player_index].player_data.host.name), NUMBEROF(player_names), player_names);
                         names_changed = true;
                     }
-                    player_names[player_index] = players[player_index].configuration.host.name;
+                    player_names[player_index] = players[player_index].player_data.host.name;
                 }
             }
             for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
             {
-                if (players[player_index].configuration.client.desired_name[0] != 0 && players[player_index].configuration.host.name[0] == 0)
+                if (players[player_index].player_data.client.desired_name[0] != 0 && players[player_index].player_data.host.name[0] == 0)
                 {
                     bool is_unique = true;
-                    if (!online_xuid_is_guest_account(players[player_index].configuration.client.player_xuid))
+                    if (!online_xuid_is_guest_account(players[player_index].player_data.client.player_xuid))
                     {
                         for (long probing_player_index = membership->get_first_player(); probing_player_index != NONE; probing_player_index = membership->get_next_player(probing_player_index))
                         {
-                            if (player_names[probing_player_index] != NULL && ustrcmp(players[player_index].configuration.client.desired_name, player_names[probing_player_index]) == 0)
+                            if (player_names[probing_player_index] != NULL && ustrcmp(players[player_index].player_data.client.desired_name, player_names[probing_player_index]) == 0)
                             {
                                 is_unique = false;
                                 break;
@@ -2637,16 +2637,16 @@ void network_session_check_properties(
                     }
                     if (is_unique)
                     {
-                        memset(players[player_index].configuration.host.name, 0, sizeof(players[player_index].configuration.host.name));
-                        ustrncpy(players[player_index].configuration.host.name, players[player_index].configuration.client.desired_name, NUMBEROF(players[player_index].configuration.host.name));
+                        memset(players[player_index].player_data.host.name, 0, sizeof(players[player_index].player_data.host.name));
+                        ustrncpy(players[player_index].player_data.host.name, players[player_index].player_data.client.desired_name, NUMBEROF(players[player_index].player_data.host.name));
                         names_changed = true;
                     }
                     else
                     {
-                        network_get_unique_player_name(players[player_index].configuration.host.name, NUMBEROF(players[player_index].configuration.host.name), NUMBEROF(player_names), player_names);
+                        network_get_unique_player_name(players[player_index].player_data.host.name, NUMBEROF(players[player_index].player_data.host.name), NUMBEROF(player_names), player_names);
                         names_changed = true;
                     }
-                    player_names[player_index] = players[player_index].configuration.host.name;
+                    player_names[player_index] = players[player_index].player_data.host.name;
                 }
             }
             if (names_changed)
@@ -2706,10 +2706,10 @@ void network_session_update_team_indices(
         for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
         {
             e_multiplayer_team new_team_index = static_cast<e_multiplayer_team>(player_index);
-            if (new_team_index != players[player_index].configuration.host.team_index)
+            if (new_team_index != players[player_index].player_data.host.team_index)
             {
                 team_indices_updated = true;
-                players[player_index].configuration.host.team_index = new_team_index;
+                players[player_index].player_data.host.team_index = new_team_index;
             }
         }
     }
@@ -2720,13 +2720,13 @@ void network_session_update_team_indices(
         long represented_team_count = 0;
         for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
         {
-            e_multiplayer_team user_selected_team_index = players[player_index].configuration.client.user_selected_team_index;
-            e_multiplayer_team current_team_index = players[player_index].configuration.host.assigned_team_index;
+            e_multiplayer_team user_selected_team_index = players[player_index].player_data.client.user_selected_team_index;
+            e_multiplayer_team current_team_index = players[player_index].player_data.host.assigned_team_index;
             if (current_team_index == _multiplayer_team_none)
             {
                 if (assign_new_players_to_first_team)
                 {
-                    players[player_index].configuration.host.assigned_team_index = _multiplayer_team_first;
+                    players[player_index].player_data.host.assigned_team_index = _multiplayer_team_first;
                     if (players_per_team[_multiplayer_team_first] == 0)
                     {
                         represented_team_count++;
@@ -2737,7 +2737,7 @@ void network_session_update_team_indices(
             }
             else if (user_selected_team_index != _multiplayer_team_none && user_selected_team_index >= _multiplayer_team_first && user_selected_team_index < maximum_team_count && user_selected_team_index != current_team_index)
             {
-                players[player_index].configuration.host.assigned_team_index = user_selected_team_index;
+                players[player_index].player_data.host.assigned_team_index = user_selected_team_index;
                 if (players_per_team[user_selected_team_index] == 0)
                 {
                     represented_team_count++;
@@ -2747,7 +2747,7 @@ void network_session_update_team_indices(
             }
             else if (current_team_index < _multiplayer_team_first || current_team_index >= maximum_team_count)
             {
-                players[player_index].configuration.host.assigned_team_index = _multiplayer_team_none;
+                players[player_index].player_data.host.assigned_team_index = _multiplayer_team_none;
                 team_indices_updated = true;
             }
             else if (current_team_index != _multiplayer_team_none && current_team_index < maximum_team_count)
@@ -2769,7 +2769,7 @@ void network_session_update_team_indices(
         }
         for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
         {
-            e_multiplayer_team current_team_index = players[player_index].configuration.host.assigned_team_index;
+            e_multiplayer_team current_team_index = players[player_index].player_data.host.assigned_team_index;
             if (current_team_index == _multiplayer_team_none)
             {
                 long fewest_players = k_maximum_players;
@@ -2783,16 +2783,16 @@ void network_session_update_team_indices(
                     }
                 }
                 assert_tag_debug_untracked_jul_11_2011(3937, fewest_players_team != k_multiplayer_team_none);
-                players[player_index].configuration.host.assigned_team_index = static_cast<e_multiplayer_team>(fewest_players_team);
+                players[player_index].player_data.host.assigned_team_index = static_cast<e_multiplayer_team>(fewest_players_team);
                 players_per_team[fewest_players_team]++;
                 assert_tag_debug_untracked_jul_11_2011(3943, team_indices_updated == true);
             }
         }
         for (long player_index = membership->get_first_player(); player_index != NONE; player_index = membership->get_next_player(player_index))
         {
-            if (players[player_index].configuration.host.team_index != players[player_index].configuration.host.assigned_team_index)
+            if (players[player_index].player_data.host.team_index != players[player_index].player_data.host.assigned_team_index)
             {
-                players[player_index].configuration.host.team_index = players[player_index].configuration.host.assigned_team_index;
+                players[player_index].player_data.host.team_index = players[player_index].player_data.host.assigned_team_index;
                 team_indices_updated = true;
             }
         }

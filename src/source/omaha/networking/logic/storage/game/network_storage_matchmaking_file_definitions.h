@@ -248,7 +248,8 @@ struct s_hopper_universal_configuration
     unsigned long unknownAC;
     unsigned char paddingB0[4];
     bool is_hopper_ranked; // 0xB4
-    unsigned char paddingB5[2];
+    bool arbitrated; // 0xB5
+    unsigned char paddingB6[1];
     bool opponents_visible; // 0xB7
     unsigned char paddingB8[1];
     bool even_season_parity; // 0xB9?
@@ -264,11 +265,13 @@ struct s_hopper_universal_configuration
         c_enum_no_init<e_posse_formation, e_posse_formation, _posse_formation_disabled, k_posse_formation_count> posse_formation; // 0xC8
     };
     long post_match_countdown_time_seconds; // 0xCC
-    unsigned char paddingD0[4];
+    bool hosts_required_on_multiple_teams; // 0xD0
+    unsigned char paddingD1[3];
     unsigned long unknownD4;
     unsigned long unknownD8;
     unsigned long unknownDC;
-    unsigned char paddingE0[4];
+    bool team_matching_enabled; // 0xE0
+    unsigned char paddingE1[3];
     unsigned long unknownE4;
     union
     {
@@ -284,7 +287,8 @@ struct s_hopper_universal_configuration
     unsigned long unknown104;
     unsigned long unknown108;
     bool ffa_scoring_for_leaderboard_writes; // 0x10C
-    unsigned char padding10D[3];
+    bool modify_skill_update_weight_with_game_quality; // 0x10D
+    unsigned char padding10E[2];
     unsigned long unknown110;
     unsigned long unknown114;
     union
@@ -300,7 +304,8 @@ struct s_hopper_universal_configuration
     unsigned char padding12D[3];
     long unknown130;
     s_static_array<s_hopper_query_configuration, 4> queries; // 0x134 (592B -> 0x384)
-    unsigned char padding384[4];
+    c_enum_no_init<e_hopper_game_type, unsigned char, _hopper_game_type_none, k_hopper_game_type_count> games_game_type; // 0x384
+    unsigned char padding385[3];
     union
     {
         unsigned long unknown388;
@@ -337,6 +342,9 @@ public:
     }
     bool require_hosts_on_multiple_teams(void) const;
     bool get_games_use_syncronous_networking(void) const;
+    bool get_games_are_campaign(void) const;
+    bool get_games_are_firefight(void) const;
+    bool should_modify_skill_update_weight_with_game_quality(void) const;
     long roll_jackpot(void) const;
     bool is_team_matching_enabled(void) const;
     long get_maximum_player_count(void) const;
@@ -551,6 +559,41 @@ public:
     float get_trueskill_beta_performance_variation(void) const;
     s_hopper_voting_configuration const * get_voting_configuration(void) const;
 };
+
+inline bool c_hopper_configuration::is_team_matching_enabled(void) const
+{
+    return team_matching_enabled;
+}
+
+inline bool c_hopper_configuration::require_hosts_on_multiple_teams(void) const
+{
+    return hosts_required_on_multiple_teams;
+}
+
+inline bool c_hopper_configuration::get_games_use_syncronous_networking(void) const
+{
+    return get_games_are_campaign() || get_games_are_firefight();
+}
+
+inline bool c_hopper_configuration::get_games_are_campaign(void) const
+{
+    return games_game_type == _hopper_game_type_2;
+}
+
+inline bool c_hopper_configuration::get_games_are_firefight(void) const
+{
+    return games_game_type == _hopper_game_type_1;
+}
+
+inline bool c_hopper_configuration::should_modify_skill_update_weight_with_game_quality(void) const
+{
+    return modify_skill_update_weight_with_game_quality;
+}
+
+inline bool c_hopper_configuration::is_arbitrated(void) const
+{
+    return arbitrated;
+}
 
 struct s_hopper_category
 {

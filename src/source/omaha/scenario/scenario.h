@@ -43,7 +43,9 @@ struct scenario
     unsigned char pad_090[0x9C - 0x90];
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
-    unsigned char pad_0B4[0x23C - 0xB4];
+    unsigned char pad_0B4[0x224 - 0xB4];
+    s_tag_block lights;
+    s_tag_block light_palette;
     s_tag_block map_variant_palettes;
     unsigned char pad_248[0x2AC - 0x248];
     s_tag_block atmosphere_dumplings;

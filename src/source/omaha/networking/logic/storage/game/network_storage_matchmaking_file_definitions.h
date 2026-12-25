@@ -24,6 +24,14 @@ enum
     k_game_set_entry_count = 256,
 };
 
+enum e_hopper_voice_configuration
+{
+    _hopper_voice_configuration_0 = 0,
+    _hopper_voice_configuration_1 = 1,
+    _hopper_voice_configuration_2 = 2,
+    _hopper_voice_configuration_3 = 3,
+};
+
 enum e_hopper_game_type
 {
     _hopper_game_type_none = 0,

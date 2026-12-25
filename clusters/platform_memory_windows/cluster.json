@@ -1,0 +1,26 @@
+{
+  "cluster": "platform_memory_windows",
+  "description": "platform memory protection (2 functions, 820B .text)",
+  "tus": [
+    "src/source/foundation/baselib/memory/platform/platform_memory_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/memory/platform/platform_memory_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "memory_is_bad_read_pointer",
+      "symbol": "?memory_is_bad_read_pointer@@YA_NPBXI@Z",
+      "rva": "0x837400e8",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/memory/platform/platform_memory_windows.cpp"
+    },
+    {
+      "name": "memory_set_protection",
+      "symbol": "?memory_set_protection@@YAXPAXIW4e_memory_protection@@@Z",
+      "rva": "0x83740138",
+      "size_bytes": 740,
+      "tu_file": "src/source/foundation/baselib/memory/platform/platform_memory_windows.cpp"
+    }
+  ]
+}

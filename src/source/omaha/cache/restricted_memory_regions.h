@@ -6,6 +6,14 @@
 
 #include "omaha\cache\restricted_memory.h"
 
+#include "foundation\baselib\memory\allocation_interface.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\multithreading\threads.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cache\\restricted_memory_regions.h"
+
 /* ---------- constants */
 
 enum
@@ -78,5 +86,60 @@ extern __declspec(thread) bool g_restricted_alias[k_total_restricted_memory_regi
 extern __declspec(thread) void * g_restricted_address[k_total_restricted_memory_regions];
 
 /* ---------- public code */
+
+
+template<long k_region_index, void (*k_primary_update)(void *), void (*k_mirror_update)(void *), void (*k_tls_update)(void *)>
+class t_restricted_allocation_manager : public c_allocation_interface
+{
+public:
+    t_restricted_allocation_manager(void) :
+        m_member_index(-1),
+        m_thread_id(-1)
+    {
+    }
+
+    ~t_restricted_allocation_manager(void)
+    {
+    }
+
+    virtual void * allocate(unsigned int size, char const * file, long line, char const * group, char const * type, char const * name)
+    {
+        return reserve_memory(name, group, size, 0);
+    }
+
+    virtual void deallocate(void * ptr, char const * file, long line)
+    {
+        free_memory();
+    }
+
+    void * reserve_memory(char const * name, char const * file, unsigned int size, long alignment_bits)
+    {
+#line 177
+        assert_tag_debug_untracked_jul_11_2011(177, !valid());
+        m_member_index = restricted_region_add_member(k_region_index, name, file, size, alignment_bits, k_tls_update, k_primary_update, k_mirror_update);
+        m_thread_id = get_current_thread_index();
+        return restricted_region_get_member_address(k_region_index, m_member_index);
+    }
+
+    void free_memory(void)
+    {
+#line 186
+        assert_tag_debug_untracked_jul_11_2011(186, valid());
+        assert_tag_debug_untracked_jul_11_2011(187, m_thread_id== get_current_thread_index());
+        k_tls_update(NULL);
+        restricted_region_free_member(k_region_index, m_member_index);
+    }
+
+    bool valid(void) const
+    {
+        return m_member_index != NONE && m_thread_id != NONE;
+    }
+
+private:
+    long m_member_index;
+    long m_thread_id;
+};
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __RESTRICTED_MEMORY_REGIONS_H__

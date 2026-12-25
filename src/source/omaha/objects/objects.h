@@ -57,7 +57,16 @@ struct s_object_data
 {
     long definition_index;
     c_flags_no_init<e_object_data_flags, unsigned long, k_object_data_flag_count, s_object_data_flags_string_resolver> flags;
-    unsigned char location[0x18];
+    union
+    {
+        unsigned char location[0x18];
+        struct
+        {
+            unsigned char pad_08[0x0C];
+            long parent_object_index;
+            unsigned char pad_18[0x08];
+        };
+    };
     real_point3d position;
     unsigned char pad2C[0x88 - 0x2C];
     c_object_identifier m_object_identifier;
@@ -119,6 +128,14 @@ struct s_weapon_datum_layout
     long m_unknown_32C;
 };
 
+struct s_unit_recent_damage
+{
+    long m_unknown_00;
+    unsigned char pad_04[0x0C - 0x04];
+    long m_unknown_0C;
+    unsigned char pad_10[0x18 - 0x10];
+};
+
 struct s_unit_data_offsets
 {
     unsigned char pad0[0x1BC];
@@ -127,10 +144,14 @@ struct s_unit_data_offsets
     unsigned char team[2];
     unsigned char pad1CA[0x02];
     long m_unknown_1CC;
-    unsigned char pad1D0[0x338 - 0x1D0];
+    unsigned char pad1D0[0x32E - 0x1D0];
+    short m_unknown_32E;
+    unsigned char pad330[0x338 - 0x330];
     float m_unknown_338;
     float m_unknown_33C;
-    unsigned char pad340[0x220];
+    unsigned char pad340[0x4E4 - 0x340];
+    s_unit_recent_damage recent_damage[4];
+    unsigned char pad544[0x560 - 0x544];
     object_header_block_reference animation_storage;
     object_header_block_reference speech_storage;
 };
@@ -185,5 +206,12 @@ extern void * object_get_and_verify_type(long object_index, unsigned long type_m
 extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
 extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
 extern long unit_get_current_or_last_weak_player_index(long unit_index);
+
+extern real_point3d * object_get_origin(long object_index, real_point3d * origin);
+extern void object_get_bounding_sphere(long object_index, real_point3d * center, float * radius);
+extern long object_get_ultimate_parent(long object_index);
+extern long object_get_visible_name_index(long object_index);
+extern void unit_get_head_position(long unit_index, real_point3d * position);
+extern bool unit_get_body_position(long unit_index, real_point3d * position);
 
 #endif // __OBJECTS_H__

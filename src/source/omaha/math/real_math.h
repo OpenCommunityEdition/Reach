@@ -489,6 +489,7 @@ extern vector3d * fast_normalize3d(vector3d * v);
 extern plane3d * plane3d_from_point_and_normal(plane3d * plane, real_point3d const * point, vector3d const * normal);
 extern real fabs(real x);
 extern vector3d * scale_vector3d(vector3d const * v, real scale, vector3d * result);
+extern float distance_squared3d(real_point3d const * a, real_point3d const * b);
 extern real point_to_line_distance_squared3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction, real * out_t);
 extern bool fast_vector_intersects_sphere(real_point3d const * origin, vector3d const * ray, real_point3d const * point, real radius);
 extern real arctangent(real y, real x);

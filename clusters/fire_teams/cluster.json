@@ -1,0 +1,816 @@
+{
+  "cluster": "fire_teams",
+  "description": "TU #8: fire teams (111 funcs, 28456B .text)",
+  "tus": [
+    "src/source/omaha/game/fire_teams.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/omaha/ai/actor_dialogue.h",
+    "src/source/omaha/ai/actor_moving_hints.h",
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/ai_debug.h",
+    "src/source/omaha/ai/ai_directive_manager.h",
+    "src/source/omaha/ai/ai_fire_teams.h",
+    "src/source/omaha/ai/ai_player.h",
+    "src/source/omaha/ai/ai_script.h",
+    "src/source/omaha/ai/squads.h",
+    "src/source/omaha/ai/stimulus.h",
+    "src/source/omaha/cache/restricted_memory_regions.h",
+    "src/source/omaha/cseries/cseries.h",
+    "src/source/omaha/data_mining/data_mine_usability.h",
+    "src/source/omaha/data_mining/data_mining.h",
+    "src/source/omaha/game/fire_teams.h",
+    "src/source/omaha/interface/interface.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/multithreading/threads.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/rasterizer/rasterizer_text.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/sound/game_sound.h",
+    "src/source/omaha/tag_files/tag_groups.h",
+    "src/source/omaha/text/font_cache.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_fire_team_data_allocator",
+      "symbol": "?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z",
+      "rva": "0x82FA9B90",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_initialize",
+      "symbol": "?fire_teams_initialize@@YAXXZ",
+      "rva": "0x82FA9BC8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_dispose",
+      "symbol": "?fire_teams_dispose@@YAXXZ",
+      "rva": "0x82FA9C80",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_initialize_for_new_map",
+      "symbol": "?fire_teams_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82FA9C88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_dispose_from_old_map",
+      "symbol": "?fire_teams_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82FA9CB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_handle_deleted_actor",
+      "symbol": "?fire_teams_handle_deleted_actor@@YAXJ@Z",
+      "rva": "0x82FA9CE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_handle_removed_actor",
+      "symbol": "?fire_team_handle_removed_actor@@YAXJJ@Z",
+      "rva": "0x82FA9D30",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_handle_deleted_object",
+      "symbol": "?fire_teams_handle_deleted_object@@YAXJ@Z",
+      "rva": "0x82FA9EA0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_handle_deleted_player",
+      "symbol": "?fire_teams_handle_deleted_player@@YAXJ@Z",
+      "rva": "0x82FAA010",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_handle_killed_player",
+      "symbol": "?fire_teams_handle_killed_player@@YAXJ@Z",
+      "rva": "0x82FAA330",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_notify_actor_joined",
+      "symbol": "?fire_team_notify_actor_joined@@YAXJJ@Z",
+      "rva": "0x82FAA560",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "clear@s_fire_team_ai_member",
+      "symbol": "?clear@s_fire_team_ai_member@@QAAXXZ",
+      "rva": "0x82FAA9B0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_notify_actor_damaged",
+      "symbol": "?fire_team_notify_actor_damaged@@YAXJJMJ@Z",
+      "rva": "0x82FAAA10",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_notify_actor_died",
+      "symbol": "?fire_team_notify_actor_died@@YAXJJ@Z",
+      "rva": "0x82FAAB00",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "data_mine_insert_fireteam_member_death",
+      "symbol": "?data_mine_insert_fireteam_member_death@@YAXJJ@Z",
+      "rva": "0x82FAAD90",
+      "size_bytes": 1588,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_remove_ai_member",
+      "symbol": "?fire_team_remove_ai_member@@YAXJJ@Z",
+      "rva": "0x82FAB3C8",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_find_ai_member",
+      "symbol": "?fire_team_find_ai_member@@YAJJJ@Z",
+      "rva": "0x82FAB588",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_deactivate_regroup_directive",
+      "symbol": "?fire_team_deactivate_regroup_directive@@YAXJ_N@Z",
+      "rva": "0x82FAB698",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_reset",
+      "symbol": "?fire_teams_reset@@YAXXZ",
+      "rva": "0x82FAB7E0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "clear@fire_team_directive",
+      "symbol": "?clear@fire_team_directive@@QAAXXZ",
+      "rva": "0x82FAB920",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_update",
+      "symbol": "?fire_teams_update@@YAXXZ",
+      "rva": "0x82FAB980",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_update_ai_member_list",
+      "symbol": "?fire_team_update_ai_member_list@@YAXJ@Z",
+      "rva": "0x82FAB9C8",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_new",
+      "symbol": "?fire_team_new@@YAJXZ",
+      "rva": "0x82FABB88",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_delete",
+      "symbol": "?fire_team_delete@@YAXJ@Z",
+      "rva": "0x82FABCB0",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_datum_available_to_current_thread",
+      "symbol": "?fire_team_datum_available_to_current_thread@@YA_NXZ",
+      "rva": "0x82FABE48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_pending_directive_selected_member_unit_index",
+      "symbol": "?fire_team_get_pending_directive_selected_member_unit_index@@YAJJ@Z",
+      "rva": "0x82FABE68",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_contains_alive_actors",
+      "symbol": "?fire_team_contains_alive_actors@@YA_NJ@Z",
+      "rva": "0x82FABFD0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_alive_actor_count",
+      "symbol": "?fire_team_get_alive_actor_count@@YAFJ@Z",
+      "rva": "0x82FAC020",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_total_actor_count",
+      "symbol": "?fire_team_get_total_actor_count@@YAFJ@Z",
+      "rva": "0x82FAC100",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_actor_max",
+      "symbol": "?fire_team_get_actor_max@@YAJJ@Z",
+      "rva": "0x82FAC1A8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_is_full",
+      "symbol": "?fire_team_is_full@@YA_NJ@Z",
+      "rva": "0x82FAC250",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_max_squad_absorb_distance",
+      "symbol": "?fire_team_get_max_squad_absorb_distance@@YAMJ@Z",
+      "rva": "0x82FAC328",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_attach_squad",
+      "symbol": "?fire_team_attach_squad@@YA_NJJ@Z",
+      "rva": "0x82FAC3F0",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_detach_squad",
+      "symbol": "?fire_team_detach_squad@@YA_NJ@Z",
+      "rva": "0x82FAC710",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_attach_player",
+      "symbol": "?fire_team_attach_player@@YA_NJJ@Z",
+      "rva": "0x82FAC9A0",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_detach_player",
+      "symbol": "?fire_team_detach_player@@YA_NJ@Z",
+      "rva": "0x82FACBA0",
+      "size_bytes": 692,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_leader_unit_index",
+      "symbol": "?fire_team_get_leader_unit_index@@YAJJ@Z",
+      "rva": "0x82FACE58",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_closest_actor_to_leader",
+      "symbol": "?fire_team_get_closest_actor_to_leader@@YAJJ@Z",
+      "rva": "0x82FACEB8",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "unit_get_fire_team_index",
+      "symbol": "?unit_get_fire_team_index@@YAJJ@Z",
+      "rva": "0x82FACFB0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_current_directive_target_object_index",
+      "symbol": "?fire_team_get_current_directive_target_object_index@@YAJJ@Z",
+      "rva": "0x82FAD0B8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_pending_directive_target_object_index",
+      "symbol": "?fire_team_get_pending_directive_target_object_index@@YAJJ@Z",
+      "rva": "0x82FAD168",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_next_directive_target_object_index",
+      "symbol": "?fire_team_get_next_directive_target_object_index@@YAJJ@Z",
+      "rva": "0x82FAD218",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_pending_directive_unit",
+      "symbol": "?fire_team_get_pending_directive_unit@@YAJJ@Z",
+      "rva": "0x82FAD2C8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_get_current_directive_unit",
+      "symbol": "?fire_team_get_current_directive_unit@@YAJJ@Z",
+      "rva": "0x82FAD370",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "actor_has_fire_team_directive",
+      "symbol": "?actor_has_fire_team_directive@@YA_NH@Z",
+      "rva": "0x82FAD418",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "actor_has_completed_fire_team_directive",
+      "symbol": "?actor_has_completed_fire_team_directive@@YA_NH@Z",
+      "rva": "0x82FAD678",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_is_regroup_directive_active",
+      "symbol": "?fire_team_is_regroup_directive_active@@YA_NJ@Z",
+      "rva": "0x82FAD808",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_issue_directive",
+      "symbol": "?fire_team_issue_directive@@YAXJW4e_directive_types@@PAUfire_team_directive_data@@@Z",
+      "rva": "0x82FAD848",
+      "size_bytes": 1692,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_performing_directive",
+      "symbol": "?fire_team_performing_directive@@YA_NPBUfire_team_datum@@W4e_directive_types@@PAUfire_team_directive_data@@@Z",
+      "rva": "0x82FADEE8",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_clear_directive",
+      "symbol": "?fire_team_clear_directive@@YAXPAUfire_team_directive@@@Z",
+      "rva": "0x82FAE038",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_directive_data_clear",
+      "symbol": "?fire_team_directive_data_clear@@YAXPAUfire_team_directive_data@@@Z",
+      "rva": "0x82FAE0B8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_scripting_add_player_squad",
+      "symbol": "?fire_team_scripting_add_player_squad@@YAXJJ@Z",
+      "rva": "0x82FAE108",
+      "size_bytes": 928,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_scripting_remove_player_squad",
+      "symbol": "?fire_team_scripting_remove_player_squad@@YAXJJ@Z",
+      "rva": "0x82FAE4A8",
+      "size_bytes": 1324,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_scripting_is_ai_in_fireteam",
+      "symbol": "?fire_team_scripting_is_ai_in_fireteam@@YA_NJ@Z",
+      "rva": "0x82FAE9D8",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_scripting_set_max",
+      "symbol": "?fire_team_scripting_set_max@@YAXJF@Z",
+      "rva": "0x82FAEB90",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "get_fire_team_from_player_unit_index",
+      "symbol": "?get_fire_team_from_player_unit_index@@YAPAUfire_team_datum@@JPBD@Z",
+      "rva": "0x82FAEC60",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_scripting_set_no_max",
+      "symbol": "?fire_team_scripting_set_no_max@@YAXJ@Z",
+      "rva": "0x82FAEE98",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_scripting_set_max_squad_absorb_distance",
+      "symbol": "?fire_team_scripting_set_max_squad_absorb_distance@@YAXJM@Z",
+      "rva": "0x82FAEEE8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_scripting_set_fallback_squad",
+      "symbol": "?fire_team_scripting_set_fallback_squad@@YAXJJ@Z",
+      "rva": "0x82FAEFC0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_iterator_new",
+      "symbol": "?fire_team_iterator_new@@YAXPAUfire_team_iterator@@@Z",
+      "rva": "0x82FAF0C8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_iterator_next",
+      "symbol": "?fire_team_iterator_next@@YAPAUfire_team_datum@@PAUfire_team_iterator@@@Z",
+      "rva": "0x82FAF100",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_squad_iterator_new",
+      "symbol": "?fire_team_squad_iterator_new@@YAXPAUfire_team_squad_iterator@@J@Z",
+      "rva": "0x82FAF160",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_squad_iterator_next",
+      "symbol": "?fire_team_squad_iterator_next@@YAPAUsquad_datum@@PAUfire_team_squad_iterator@@@Z",
+      "rva": "0x82FAF228",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_actor_iterator_new",
+      "symbol": "?fire_team_actor_iterator_new@@YAXPAUfire_team_actor_iterator@@J@Z",
+      "rva": "0x82FAF338",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_actor_iterator_next",
+      "symbol": "?fire_team_actor_iterator_next@@YAPAUactor_datum@@PAUfire_team_actor_iterator@@@Z",
+      "rva": "0x82FAF418",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_ai_member_iterator_new",
+      "symbol": "?fire_team_ai_member_iterator_new@@YAXPAUfire_team_ai_member_iterator@@J@Z",
+      "rva": "0x82FAF5B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_ai_member_iterator_next",
+      "symbol": "?fire_team_ai_member_iterator_next@@YAPAUs_fire_team_ai_member@@PAUfire_team_ai_member_iterator@@@Z",
+      "rva": "0x82FAF640",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_player_iterator_new",
+      "symbol": "?fire_team_player_iterator_new@@YAXPAUfire_team_player_iterator@@J@Z",
+      "rva": "0x82FAF758",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_player_iterator_next",
+      "symbol": "?fire_team_player_iterator_next@@YAPAUplayer_datum@@PAUfire_team_player_iterator@@@Z",
+      "rva": "0x82FAF820",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_debug_render",
+      "symbol": "?fire_teams_debug_render@@YAXXZ",
+      "rva": "0x82FAF9B8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_team_debug_render",
+      "symbol": "?fire_team_debug_render@@YAXJ@Z",
+      "rva": "0x82FAFB10",
+      "size_bytes": 1524,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "fire_teams_debug_add_status_line",
+      "symbol": "?fire_teams_debug_add_status_line@@YAXPBD@Z",
+      "rva": "0x82FB0108",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_directive_types",
+      "symbol": "??0?$c_enum@W4e_directive_types@@G$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_directive_types@@@Z",
+      "rva": "0x82FB0178",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_directive_types",
+      "symbol": "??B?$c_enum_no_init@W4e_directive_types@@G$0A@$05Us_default_enum_string_resolver@@@@QBA?AW4e_directive_types@@XZ",
+      "rva": "0x82FB0198",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_directive_types",
+      "symbol": "??8?$c_enum_no_init@W4e_directive_types@@G$0A@$05Us_default_enum_string_resolver@@@@QBA_NW4e_directive_types@@@Z",
+      "rva": "0x82FB01A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_fireteam_member_state_type",
+      "symbol": "??0?$c_enum@W4e_fireteam_member_state_type@@G$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_fireteam_member_state_type@@@Z",
+      "rva": "0x82FB01D0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_fireteam_member_state_type",
+      "symbol": "??B?$c_enum_no_init@W4e_fireteam_member_state_type@@G$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_fireteam_member_state_type@@XZ",
+      "rva": "0x82FB01F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_fireteam_member_state_type",
+      "symbol": "??8?$c_enum_no_init@W4e_fireteam_member_state_type@@G$0A@$04Us_default_enum_string_resolver@@@@QBA_NW4e_fireteam_member_state_type@@@Z",
+      "rva": "0x82FB0200",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator",
+      "symbol": "?begin@?$c_data_iterator@Ufire_team_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x82FB0228",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator",
+      "symbol": "?next@?$c_data_iterator@Ufire_team_datum@@@@QAA_NXZ",
+      "rva": "0x82FB0260",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator",
+      "symbol": "?get_datum@?$c_data_iterator@Ufire_team_datum@@@@QBAPAUfire_team_datum@@XZ",
+      "rva": "0x82FB02B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "get_index@?$c_data_iterator",
+      "symbol": "?get_index@?$c_data_iterator@Ufire_team_datum@@@@QBAJXZ",
+      "rva": "0x82FB02C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Uai_directive_score",
+      "symbol": "??$?AJ@?$s_static_array@Uai_directive_score@@$0BA@@@QAAAAUai_directive_score@@J@Z",
+      "rva": "0x82FB02D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "$?9H",
+      "symbol": "??$?9H@@YA_NABHABW4e_none_sentinel@@@Z",
+      "rva": "0x82FB0358",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Uai_directive_score",
+      "symbol": "??$valid@J@?$s_static_array@Uai_directive_score@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82FB0398",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "$?8H",
+      "symbol": "??$?8H@@YA_NABHABW4e_none_sentinel@@@Z",
+      "rva": "0x82FB03D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82FB0400",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82FB0458",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82FB04A8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82FB04E0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82FB05B0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82FB0698",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_fire_team_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82FB0720",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F62328",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_leader_ideal_fraction",
+      "symbol": "??__Ek_leader_ideal_fraction@@YAXXZ",
+      "rva": "0x84F62340",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_leader_combat_range_scale",
+      "symbol": "??__Ek_leader_combat_range_scale@@YAXXZ",
+      "rva": "0x84F62358",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F62370",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F623A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F623D0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84F62538",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F62558",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F62588",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F625B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F625E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F62618",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F62648",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F62678",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F626A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Eg_fire_team_data_allocator",
+      "symbol": "??__Eg_fire_team_data_allocator@@YAXXZ",
+      "rva": "0x84F626E8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Eg_fire_team_status_strings",
+      "symbol": "??__Eg_fire_team_status_strings@@YAXXZ",
+      "rva": "0x84F62720",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    },
+    {
+      "name": "__Fg_fire_team_data_allocator",
+      "symbol": "??__Fg_fire_team_data_allocator@@YAXXZ",
+      "rva": "0x8517F860",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/fire_teams.cpp"
+    }
+  ]
+}

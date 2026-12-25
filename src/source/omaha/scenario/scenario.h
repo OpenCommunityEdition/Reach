@@ -4,9 +4,34 @@
 
 /* ---------- headers */
 
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct s_scenario_squad_datum
+{
+    char name[32];
+    unsigned char pad_20[0x0A];
+    short initial_objective_index;
+    short initial_objective_task_index;
+    unsigned char pad_2E[0x6C - 0x2E];
+};
+
+struct s_scenario_objective_datum
+{
+    unsigned char pad_00[0x18];
+    s_tag_block tasks;
+};
+
+struct scenario
+{
+    unsigned char pad_000[0x3AC];
+    s_tag_block squads;
+    unsigned char pad_3B8[0x760 - 0x3B8];
+    s_tag_block objectives;
+};
 
 class c_section_thread_timer
 {
@@ -17,6 +42,8 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern scenario * global_scenario_get(void);
 
 // void scenario_initialize(void);
 // void scenario_dispose(void);

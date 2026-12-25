@@ -13,6 +13,7 @@
 /* ---------- prototypes */
 
 extern bool current_thread_update_stack_high_water_mark_internal(char const * file, long line);
+extern long get_current_thread_index(void);
 
 /* ---------- globals */
 

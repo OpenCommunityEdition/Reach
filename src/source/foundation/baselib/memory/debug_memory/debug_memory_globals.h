@@ -78,6 +78,7 @@ struct s_debug_memory_information
 void debug_memory_initialize_static(void);
 void debug_memory_free_emergency_reserve(void);
 void debug_verify_memory(char const * file, long line);
+void debug_checkpoint_memory(char const * description, char const * file, long line);
 bool thread_can_use_debug_memory(void);
 char const * strip_source_directory(char const * file);
 char const * make_constant_string(char const * string);

@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -15,6 +17,21 @@ enum e_file_location_usage_mode
     _file_location_read = 0,
     _file_location_write = 1,
     k_file_location_usage_mode_count = 2,
+};
+
+enum e_file_location_device
+{
+    _file_location_device_none = 0,
+    _file_location_device_unknown = 1,
+    _file_location_device_dvd = 2,
+    _file_location_device_hard_drive = 3,
+    _file_location_device_memory_unit = 4,
+};
+
+struct s_file_available_location
+{
+    e_file_location_device device;
+    s_static_string<256> root_path;
 };
 
 /* ---------- prototypes */

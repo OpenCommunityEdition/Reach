@@ -109,6 +109,7 @@ public:
         return empty;
     }
     void replace(char find, char replace_char);
+    void to_lower(void);
     void strip_leading(char c);
     void strip_trailing(char c);
     long index_of(char const * string) const;
@@ -148,6 +149,18 @@ template<long k_maximum_count>
 void s_static_string<k_maximum_count>::null_terminate(void)
 {
     m_string[k_maximum_count - 1] = '\0';
+}
+
+template<long k_maximum_count>
+void s_static_string<k_maximum_count>::to_lower(void)
+{
+    long string_length = length();
+    char buffer[k_maximum_count];
+    copy_to(buffer, string_length + 1);
+    for (long index = 0; index < string_length; index++)
+    {
+        m_string[index] = static_cast<char>(ascii_tolower(buffer[index]));
+    }
 }
 
 template<long k_maximum_count>

@@ -1,0 +1,61 @@
+{
+  "cluster": "file_location_manager_xenon",
+  "description": "xenon working and media directory discovery (7 functions, 1960B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_location_manager_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "file_locations_find_working_directory",
+      "symbol": "?file_locations_find_working_directory@@YA_NPAUs_file_available_location@@PA_N@Z",
+      "rva": "0x8374a710",
+      "size_bytes": 188,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+    },
+    {
+      "name": "file_locations_find_media_directory",
+      "symbol": "?file_locations_find_media_directory@@YA_NPAUs_file_available_location@@@Z",
+      "rva": "0x8374a7d0",
+      "size_bytes": 604,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+    },
+    {
+      "name": "file_locations_find_utility_drives",
+      "symbol": "?file_locations_find_utility_drives@@YAKJPAUs_file_available_location@@@Z",
+      "rva": "0x8374aa30",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+    },
+    {
+      "name": "mount_devkit_drive",
+      "symbol": "?mount_devkit_drive@@YA_NPAUs_file_available_location@@PA_N@Z",
+      "rva": "0x8374aa40",
+      "size_bytes": 684,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+    },
+    {
+      "name": "mount_secondary_utility_drive_as_working_directory",
+      "symbol": "?mount_secondary_utility_drive_as_working_directory@@YA_NPAUs_file_available_location@@@Z",
+      "rva": "0x8374acf0",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+    },
+    {
+      "name": "mount_mu_as_working_directory",
+      "symbol": "?mount_mu_as_working_directory@@YA_NPAUs_file_available_location@@@Z",
+      "rva": "0x8374ad08",
+      "size_bytes": 304,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+    },
+    {
+      "name": "to_lower@s_static_string",
+      "symbol": "?to_lower@?$s_static_string@$0BAA@@@QAAXXZ",
+      "rva": "0x8374ae38",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp"
+    }
+  ]
+}

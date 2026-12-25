@@ -4,11 +4,16 @@
 
 /* ---------- headers */
 
+#include "omaha\game\game_options.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern bool user_interface_networking_enter_pregame_location(e_gui_game_mode game_mode);
+extern void user_interface_networking_clear_last_game_started(void);
 
 /* ---------- globals */
 

@@ -36,6 +36,7 @@ public:
     c_network_session * get_target_session(void) const;
     c_matchmaking_quality * get_matchmaking_quality(void);
     c_network_channel_manager * get_channel_manager(void) const;
+    void swap_squad_sessions(void);
 };
 
 /* ---------- prototypes */

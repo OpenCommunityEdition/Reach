@@ -25,7 +25,7 @@
 enum e_network_session_type
 {
     _network_session_type_0 = 0,
-    _network_session_type_1 = 1,
+    _network_session_type_squad = 1,
     _network_session_type_2 = 2,
     k_network_session_type_count = 3
 };
@@ -294,6 +294,7 @@ public:
     char const * get_id_string(void) const;
     char const * get_state_string(void) const;
     char const * get_peer_description(long peer_index) const;
+    e_network_session_type session_type(void) const;
     e_network_session_class session_class(void) const;
     e_network_channel_manager_owner channel_manager_owner(void) const;
     e_network_session_state current_local_state(void) const;

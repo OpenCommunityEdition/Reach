@@ -130,6 +130,7 @@ enum e_posse_formation
 /* ---------- definitions */
 
 class c_bitstream;
+enum e_network_session_class;
 class c_network_session;
 class c_network_channel_manager;
 struct s_matchmaking_gather_party_properties;
@@ -350,6 +351,7 @@ extern void network_force_squad_host_by_machine_name_local_only(char const * mac
 extern void network_force_posse_host_by_machine_name_local_only(char const * machine_name);
 extern void network_force_group_host_by_machine_name_local_only(char const * machine_name);
 extern void network_life_cycle_abort_matchmaking(void);
+extern bool network_life_cycle_create_local_squad(e_network_session_class session_class);
 extern void network_life_cycle_get_matchmaking_progress(s_life_cycle_matchmaking_progress * progress_out);
 extern bool network_squad_session_set_hopper(unsigned short hopper_identifier);
 extern unsigned short network_squad_session_get_hopper(void);

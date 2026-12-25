@@ -2,6 +2,9 @@
 
 #include "networkinglib\voice_shared_definitions.h"
 
+#include "omaha\game\player_configuration.h"
+#include "omaha\memory\bitstream.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,44 +15,26 @@
 
 /* ---------- public code */
 
+void s_player_voice_settings::encode(c_bitstream * packet) const
+{
+    packet->write_flags("mute_mask", mute_mask);
+    packet->write_flags("voluntary_mute_mask", voluntary_mute_mask);
+    packet->write_flags("voice_player_flags", voice_player_flags);
+    if (voice_player_flags.test(_voice_player_flag_has_guest_sponsor))
+    {
+        packet->write_index<16>("guest_sponsor_player_index", guest_sponsor_player_index);
+    }
+}
+
+void s_player_voice_settings::decode(c_bitstream * packet)
+{
+    packet->read_flags("mute_mask", &mute_mask);
+    packet->read_flags("voluntary_mute_mask", &voluntary_mute_mask);
+    packet->read_flags("voice_player_flags", &voice_player_flags);
+    if (voice_player_flags.test(_voice_player_flag_has_guest_sponsor))
+    {
+        guest_sponsor_player_index = packet->read_index<16>("guest_sponsor_player_index");
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: void s_player_voice_settings::encode(class c_bitstream *) const;
-// public: void s_player_voice_settings::decode(class c_bitstream *);
-// public: void c_bitstream::write_flags<class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver> >(char const *, class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::read_flags<class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver> >(char const *, class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver> *);
-// public: unsigned char c_flags_no_init<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver>::get_unsafe(void) const;
-// public: void c_flags_no_init<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver>::set_unsafe(unsigned char);
-
-//public: void s_player_voice_settings::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@s_player_voice_settings@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void s_player_voice_settings::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@s_player_voice_settings@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_bitstream::write_flags<class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver> >(char const *, class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_flags@V?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_flags<class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver> >(char const *, class c_flags<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_flags@V?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: unsigned char c_flags_no_init<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver>::get_unsafe(void) const
-//{
-//    mangled_ppc("?get_unsafe@?$c_flags_no_init@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@QBAEXZ");
-//};
-
-//public: void c_flags_no_init<enum e_voice_player_flag, unsigned char, 7, struct s_default_enum_string_resolver>::set_unsafe(unsigned char)
-//{
-//    mangled_ppc("?set_unsafe@?$c_flags_no_init@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@QAAXE@Z");
-//};
-

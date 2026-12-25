@@ -37,6 +37,12 @@ enum e_player_configuration_encoding_type
     k_player_configuration_encoding_type_count
 };
 
+enum e_voice_player_flag
+{
+    _voice_player_flag_has_guest_sponsor = 6,
+    k_voice_player_flag_count = 7
+};
+
 /* ---------- definitions */
 
 class c_bitstream;
@@ -62,7 +68,13 @@ struct s_player_configuration_from_client
 
 struct s_player_voice_settings
 {
-    unsigned char m_data[0x10];
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+
+    c_flags<long, unsigned long, 16> mute_mask; // 0x0
+    c_flags<long, unsigned long, 16> voluntary_mute_mask; // 0x4
+    c_flags<e_voice_player_flag, unsigned char, k_voice_player_flag_count> voice_player_flags; // 0x8
+    long guest_sponsor_player_index; // 0xC
 };
 
 struct s_player_configuration_from_host

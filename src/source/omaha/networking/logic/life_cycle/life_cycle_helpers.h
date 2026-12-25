@@ -4,13 +4,35 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\logic\life_cycle\life_cycle_component_gather.h"
+#include "omaha\networking\logic\life_cycle\life_cycle_component_search.h"
+#include "omaha\networking\logic\life_cycle\life_cycle_manager.h"
+
 /* ---------- constants */
+
+enum e_life_cycle_matchmaking_role
+{
+    _life_cycle_matchmaking_role_unknown = 0,
+    _life_cycle_matchmaking_role_searching = 1,
+    _life_cycle_matchmaking_role_gathering = 2
+};
 
 /* ---------- definitions */
 
 class c_network_session;
 struct s_matchmaking_session_properties;
 struct s_qos_listener_data;
+struct s_matchmaking_search_party_properties;
+struct s_matchmaking_gather_party_properties;
+
+struct s_life_cycle_qos_listener_data
+{
+    void initialize(void);
+
+    long m_unknown_00[2]; // 0x0
+    unsigned long update_time; // 0x8
+    long m_unknown_0C; // 0xC
+}; // 0x10
 
 class c_life_cycle_helpers
 {
@@ -18,6 +40,34 @@ public:
     static void update_advertised_session(s_matchmaking_session_properties const * session_properties);
     static void close_advertised_session(c_network_session * session, bool a2);
     static void update_qos_listener_data(c_network_session * session, s_qos_listener_data * qos_listener_data);
+    static void session_host_abort_matchmaking(c_network_session * session);
+    static void disband_session(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
+    static void return_session_to_pre_game(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
+    static void return_session_to_matchmaking_recycle(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
+    static bool session_state_valid_for_current_hopper(c_network_session const * session);
+    static bool session_composition_valid_for_current_hopper(c_network_session const * session, e_life_cycle_session_type session_type);
+    static bool session_has_full_team_for_team_matchmaking(c_network_session const * session);
+    static void get_matchmaking_progress_for_search(c_network_session const * session, s_life_cycle_matchmaking_progress * progress);
+    static void update_search_progress(c_network_session * session, c_life_cycle_component_search const * component_search, c_network_session const * group_session, s_life_cycle_qos_listener_data * qos_listener_data);
+    static void update_matchmaking_search_criteria(c_network_session * session, e_life_cycle_session_type session_type, c_network_session * party_session, e_life_cycle_session_type party_session_type, bool a5);
+    static e_life_cycle_state session_get_life_cycle_state(c_network_session const * session);
+    static long session_get_life_cycle_state_token(c_network_session const * session);
+    static e_life_cycle_mode session_get_life_cycle_mode(c_network_session const * session);
+    static e_life_cycle_disbanding_reason session_get_life_cycle_disbanding_reason(c_network_session const * session);
+    static e_life_cycle_state_transition_type update_sleeping_squad_for_state_transition(c_life_cycle_state_manager * manager);
+    static e_life_cycle_state_transition_type update_sleeping_posse_for_state_transition(c_life_cycle_state_manager * manager);
+    static void update_role_for_find_and_assemble(
+        c_network_session * session,
+        e_life_cycle_matchmaking_role * role,
+        unsigned long * role_start_time,
+        c_life_cycle_component_search * component_search,
+        c_life_cycle_component_gather * component_gather,
+        c_matchmaking_quality * matchmaking_quality,
+        c_flags<e_life_cycle_component_gather_start_flags, unsigned char, k_life_cycle_component_gather_start_flags_count> gather_start_flags);
+    static bool get_search_party_properties(c_network_session const * session, c_life_cycle_component_search const * component_search, s_matchmaking_search_party_properties * search_party_properties);
+    static bool get_gather_party_properties(c_network_session const * session, c_life_cycle_component_search const * component_search, c_life_cycle_component_gather const * component_gather, s_matchmaking_gather_party_properties * gather_party_properties);
+    static bool is_gathering(c_life_cycle_component_gather const * component_gather);
+    static bool target_session_state_valid_for_search_component(c_network_session const * target_session, c_life_cycle_component_search const * component_search);
 };
 
 /* ---------- prototypes */

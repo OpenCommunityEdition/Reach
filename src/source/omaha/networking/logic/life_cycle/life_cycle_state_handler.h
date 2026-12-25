@@ -19,10 +19,10 @@
 enum e_life_cycle_state_handler_flags
 {
     _life_cycle_state_handler_requires_squad_session_bit = 0,
-    _life_cycle_state_handler_requires_group_session_bit = 1,
-    _life_cycle_state_handler_allows_group_session_bit = 2,
-    _life_cycle_state_handler_group_session_disconnect_leaves_squad_bit = 3,
-    _life_cycle_state_handler_group_session_disconnect_recreates_group_bit = 4,
+    _life_cycle_state_handler_requires_posse_session_bit = 1,
+    _life_cycle_state_handler_requires_group_session_bit = 2,
+    _life_cycle_state_handler_allows_posse_session_bit = 3,
+    _life_cycle_state_handler_allows_group_session_bit = 4,
     _life_cycle_state_handler_live_disconnection_returns_to_pre_game_bit = 5,
     k_life_cycle_state_handler_flags_count = 6
 };

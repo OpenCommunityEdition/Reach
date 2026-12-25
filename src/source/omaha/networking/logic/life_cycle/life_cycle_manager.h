@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\logic\life_cycle\life_cycle_state_handler.h"
 #include "omaha\networking\logic\network_life_cycle.h"
 
 /* ---------- constants */
@@ -19,6 +20,7 @@ struct s_qos_listener_data
 }; // 0x24
 
 class c_life_cycle_state_handler;
+class c_matchmaking_quality;
 class c_network_session;
 
 class c_life_cycle_state_manager
@@ -26,7 +28,12 @@ class c_life_cycle_state_manager
 public:
     void register_state_handler(e_life_cycle_state state, c_life_cycle_state_handler * handler);
     void deregister_state_handler(e_life_cycle_state state, c_life_cycle_state_handler const * handler);
+    void request_state_change(e_life_cycle_state state, long state_token, long entry_data_size, void const * entry_data);
+    c_network_session * get_squad_session(void) const;
+    c_network_session * get_posse_session(void) const;
+    c_network_session * get_group_session(void) const;
     c_network_session * get_target_session(void) const;
+    c_matchmaking_quality * get_matchmaking_quality(void);
 };
 
 /* ---------- prototypes */

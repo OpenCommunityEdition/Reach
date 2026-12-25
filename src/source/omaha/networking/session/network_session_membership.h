@@ -111,6 +111,7 @@ public:
     long get_peer_count(void) const;
     long get_player_count(void) const;
     long get_established_peer_count(void) const;
+    bool all_peers_established(void) const;
     long get_first_peer(void) const;
     long get_next_peer(long peer_index) const;
     long get_channel_index(long peer_index) const;

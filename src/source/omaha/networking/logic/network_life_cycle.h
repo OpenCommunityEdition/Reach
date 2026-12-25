@@ -23,7 +23,39 @@ enum e_life_cycle_state
 {
     _life_cycle_state_none = 0,
     _life_cycle_state_in_game = 5,
+    _life_cycle_state_matchmaking_start = 7,
+    _life_cycle_state_matchmaking_recycle = 8,
+    _life_cycle_state_matchmaking_find_and_assemble_team = 9,
+    _life_cycle_state_matchmaking_assemble_team = 10,
+    _life_cycle_state_matchmaking_find_and_assemble_match = 11,
+    _life_cycle_state_matchmaking_assemble_match = 12,
+    _life_cycle_state_matchmaking_arbitration = 13,
+    _life_cycle_state_matchmaking_select_host = 14,
+    _life_cycle_state_matchmaking_prepare_map = 15,
+    _life_cycle_state_in_match = 16,
+    _life_cycle_state_end_match_write_stats = 17,
+    _life_cycle_state_matchmaking_prepare_rematch = 18,
+    _life_cycle_state_post_match = 19,
     k_life_cycle_state_count
+};
+
+enum e_life_cycle_mode
+{
+    _life_cycle_mode_active = 0,
+    _life_cycle_mode_disbanding = 1,
+    _life_cycle_mode_sleeping = 2,
+    k_life_cycle_mode_count = 3
+};
+
+enum e_life_cycle_disbanding_reason
+{
+    _life_cycle_disbanding_reason_none = 0,
+    _life_cycle_disbanding_reason_searching_too_long = 1,
+    _life_cycle_disbanding_reason_searching_too_long_pre_game = 2,
+    _life_cycle_disbanding_reason_cant_update_posse = 3,
+    _life_cycle_disbanding_reason_cant_update_group = 4,
+    _life_cycle_disbanding_reason_missing_session_parameters = 5,
+    k_life_cycle_disbanding_reason_count = 34
 };
 
 enum e_life_cycle_matchmaking_progress_type

@@ -39,8 +39,25 @@ enum e_network_social_axis
     k_network_social_axis_count = 4,
 };
 
+enum e_network_session_matchmaking_composition_build_result
+{
+    _network_session_matchmaking_composition_build_result_none = 0,
+    _network_session_matchmaking_composition_build_result_success = 21,
+    k_network_session_matchmaking_composition_build_result_count
+};
+
+enum e_network_session_matchmaking_composition_build_flags
+{
+    _network_session_matchmaking_composition_build_team_matchmaking_bit = 0,
+    k_network_session_matchmaking_composition_build_flags_count = 3
+};
+
 /* ---------- definitions */
 
+class c_network_session;
+enum e_life_cycle_session_type;
+
+typedef c_flags_no_init<e_network_session_matchmaking_composition_build_flags, unsigned char, k_network_session_matchmaking_composition_build_flags_count> t_network_session_matchmaking_composition_build_flags;
 typedef c_flags_no_init<e_network_session_matchmaking_composition_flags, unsigned char, k_network_session_matchmaking_composition_flags_count> t_network_session_matchmaking_composition_flags;
 typedef c_flags_no_init<e_dlc_map_pack, unsigned char, k_dlc_map_pack_count> t_dlc_map_pack_flags;
 
@@ -77,9 +94,45 @@ struct s_matchmaking_session_weighted_properties
     s_static_array<s_matchmaking_session_weighted_property, k_hopper_query_weight_count> properties; // 0x0
 };
 
+struct s_network_session_player_matchmaking_composition
+{
+    long m_unknown_00[9]; // 0x0
+}; // 0x24
+
+struct s_network_session_party_matchmaking_composition
+{
+    long m_unknown_00[11]; // 0x0
+}; // 0x2C
+
+struct s_network_session_matchmaking_composition_parties
+{
+    s_static_array<s_network_session_party_matchmaking_composition, 16> parties; // 0x0
+    long party_count; // 0x2C0
+}; // 0x2C4
+
+struct s_network_session_matchmaking_composition
+{
+    t_network_session_matchmaking_composition_build_flags build_flags; // 0x0
+    unsigned char m_pad_01[3];
+    e_life_cycle_session_type session_type; // 0x4
+    s_matchmaking_session_properties session_properties; // 0x8
+    long m_unknown_1DC; // 0x1DC
+    s_static_array<s_network_session_player_matchmaking_composition, 16> players; // 0x1E0
+    long m_unknown_420; // 0x420
+    s_static_array<s_network_session_matchmaking_composition_parties, 2> parties; // 0x424
+    long m_unknown_9AC[3]; // 0x9AC
+}; // 0x9B8
+
 /* ---------- prototypes */
 
 extern void network_session_matchmaking_composition_build_weighted_properties_normalized_values(s_matchmaking_session_properties const * session_properties, s_matchmaking_session_weighted_properties * weighted_properties_out);
+extern e_network_session_matchmaking_composition_build_result network_session_build_matchmaking_composition(
+    t_network_session_matchmaking_composition_build_flags build_flags,
+    c_network_session const * session,
+    e_life_cycle_session_type session_type,
+    s_network_session_matchmaking_composition * composition);
+
+extern t_network_session_matchmaking_composition_build_flags network_life_cycle_get_matchmaking_composition_build_flags(void);
 
 /* ---------- globals */
 

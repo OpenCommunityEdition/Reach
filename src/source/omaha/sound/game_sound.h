@@ -26,6 +26,25 @@ static s_sound_azimuth_image const k_indentity_azimuth_image =
     0.0f
 };
 
+struct s_game_sound_deterministic_permutation
+{
+    short value;
+};
+
+struct s_game_sound_impulse_datum
+{
+    long sound_definition_index;
+    long start_time;
+    union
+    {
+        long sound_impulse_index;
+        long attached_to_object_index;
+    };
+    s_game_sound_deterministic_permutation deterministic_permutation;
+    bool fake_cinematic_lipsync;
+    unsigned char pad;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

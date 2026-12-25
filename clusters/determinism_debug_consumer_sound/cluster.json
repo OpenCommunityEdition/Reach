@@ -1,0 +1,33 @@
+{
+  "cluster": "determinism_debug_consumer_sound",
+  "description": "Determinism debug consumer for scripted game sound impulses (3 functions, 480B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_sound.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_sound.h"
+  ],
+  "functions": [
+    {
+      "name": "get_deterministic_item_checksum@c_game_state_consumer_game_sound_scripted_impulses",
+      "symbol": "?get_deterministic_item_checksum@c_game_state_consumer_game_sound_scripted_impulses@@UAAKKJPBX@Z",
+      "rva": "0x83677ee0",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_sound.cpp"
+    },
+    {
+      "name": "get_deterministic_item_data@c_game_state_consumer_game_sound_scripted_impulses",
+      "symbol": "?get_deterministic_item_data@c_game_state_consumer_game_sound_scripted_impulses@@UAAXJPBXPAXJPAJ@Z",
+      "rva": "0x83677ff8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_sound.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ff4a18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_sound.cpp"
+    }
+  ]
+}

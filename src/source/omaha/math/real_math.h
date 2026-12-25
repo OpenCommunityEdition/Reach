@@ -39,7 +39,6 @@ const float k_real_epsilon = 0.0001f;
 const float k_valid_real_epsilon = 0.001f;
 const float k_double_epsilon = 0.000001f;
 const float k_root_5 = 2.236068f;
-const float k_golden_ratio = 1.618034f;
 const float k_one_over_golden_ratio = 0.618034f;
 const float k_real_min = -__FLT_MAX__;
 const float k_real_max = __FLT_MAX__;

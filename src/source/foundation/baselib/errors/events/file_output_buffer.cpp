@@ -1,6 +1,11 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\foundation\\baselib\\errors\\events\\file_output_buffer.cpp"
+
 /* ---------- headers */
 
 #include "foundation\baselib\errors\events\file_output_buffer.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_memory.h"
+#include "foundation\baselib\files\file_synchronous_io.h"
 
 /* ---------- constants */
 
@@ -12,62 +17,70 @@
 
 /* ---------- public code */
 
+c_file_output_buffer::c_file_output_buffer(void) :
+    m_file(NULL),
+    m_buffer_length(0)
+{
+}
+
+c_file_output_buffer::~c_file_output_buffer(void)
+{
+    release_file();
+}
+
+void c_file_output_buffer::attach_file(s_file_accessor * file)
+{
+    release_file();
+    assert_tag_debug_untracked_jul_11_2011(34, file_valid(file));
+    assert_tag_debug_untracked_jul_11_2011(35, m_file==NULL);
+    m_file = file;
+}
+
+void c_file_output_buffer::release_file(void)
+{
+    if (m_file)
+    {
+        flush();
+        m_file = NULL;
+    }
+}
+
+void c_file_output_buffer::write(long length, void const * data)
+{
+    if (m_file)
+    {
+        if (m_buffer_length + length > m_buffer.get_count())
+        {
+            flush();
+        }
+
+        if (m_buffer_length + length <= m_buffer.get_count())
+        {
+            csmemcpy(&m_buffer[m_buffer_length], data, length);
+            m_buffer_length += length;
+        }
+        else
+        {
+            assert_tag_debug_untracked_jul_11_2011(67, m_buffer_length==0);
+            write_internal(length, data);
+        }
+    }
+}
+
+void c_file_output_buffer::flush(void)
+{
+    if (m_buffer_length > 0)
+    {
+        assert_tag_debug_untracked_jul_11_2011(78, m_file!=NULL);
+        write_internal(m_buffer_length, m_buffer.get_elements());
+        m_buffer_length = 0;
+    }
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: c_file_output_buffer::c_file_output_buffer(void);
-// public: c_file_output_buffer::~c_file_output_buffer(void);
-// public: void c_file_output_buffer::attach_file(struct s_file_accessor *);
-// public: void c_file_output_buffer::release_file(void);
-// public: void c_file_output_buffer::write(long, void const *);
-// public: void c_file_output_buffer::flush(void);
-// private: void c_file_output_buffer::write_internal(long, void const *);
-// public: static long s_static_array<unsigned char, 16384>::get_count(void);
-// public: unsigned char & s_static_array<unsigned char, 16384>::operator[]<long>(long);
-
-//public: c_file_output_buffer::c_file_output_buffer(void)
-//{
-//    mangled_ppc("??0c_file_output_buffer@@QAA@XZ");
-//};
-
-//public: c_file_output_buffer::~c_file_output_buffer(void)
-//{
-//    mangled_ppc("??1c_file_output_buffer@@QAA@XZ");
-//};
-
-//public: void c_file_output_buffer::attach_file(struct s_file_accessor *)
-//{
-//    mangled_ppc("?attach_file@c_file_output_buffer@@QAAXPAUs_file_accessor@@@Z");
-//};
-
-//public: void c_file_output_buffer::release_file(void)
-//{
-//    mangled_ppc("?release_file@c_file_output_buffer@@QAAXXZ");
-//};
-
-//public: void c_file_output_buffer::write(long, void const *)
-//{
-//    mangled_ppc("?write@c_file_output_buffer@@QAAXJPBX@Z");
-//};
-
-//public: void c_file_output_buffer::flush(void)
-//{
-//    mangled_ppc("?flush@c_file_output_buffer@@QAAXXZ");
-//};
-
-//private: void c_file_output_buffer::write_internal(long, void const *)
-//{
-//    mangled_ppc("?write_internal@c_file_output_buffer@@AAAXJPBX@Z");
-//};
-
-//public: static long s_static_array<unsigned char, 16384>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@E$0EAAA@@@SAJXZ");
-//};
-
-//public: unsigned char & s_static_array<unsigned char, 16384>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@E$0EAAA@@@QAAAAEJ@Z");
-//};
-
+void c_file_output_buffer::write_internal(long length, void const * data)
+{
+    assert_tag_debug_untracked_jul_11_2011(88, m_file!=NULL);
+    file_write(m_file, length, _file_error_normal, data);
+}

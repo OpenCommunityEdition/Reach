@@ -1,0 +1,75 @@
+{
+  "cluster": "file_output_buffer",
+  "description": "Buffered file writer used by the event log manager (9 functions, 1120B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/events/file_output_buffer.h"
+  ],
+  "functions": [
+    {
+      "name": "c_file_output_buffer_ctor",
+      "symbol": "??0c_file_output_buffer@@QAA@XZ",
+      "rva": "0x83753888",
+      "size_bytes": 36,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "c_file_output_buffer_dtor",
+      "symbol": "??1c_file_output_buffer@@QAA@XZ",
+      "rva": "0x837538b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "attach_file@c_file_output_buffer",
+      "symbol": "?attach_file@c_file_output_buffer@@QAAXPAUs_file_accessor@@@Z",
+      "rva": "0x837538d8",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "release_file@c_file_output_buffer",
+      "symbol": "?release_file@c_file_output_buffer@@QAAXXZ",
+      "rva": "0x837539b8",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "write@c_file_output_buffer",
+      "symbol": "?write@c_file_output_buffer@@QAAXJPBX@Z",
+      "rva": "0x83753a00",
+      "size_bytes": 300,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "flush@c_file_output_buffer",
+      "symbol": "?flush@c_file_output_buffer@@QAAXXZ",
+      "rva": "0x83753b30",
+      "size_bytes": 172,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "write_internal@c_file_output_buffer",
+      "symbol": "?write_internal@c_file_output_buffer@@AAAXJPBX@Z",
+      "rva": "0x83753be0",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@E$0EAAA@@@SAJXZ",
+      "rva": "0x83753c70",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@E$0EAAA@@@QAAAAEJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@E$0EAAA@@@QAAAAEJ@Z",
+      "rva": "0x83753c78",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp"
+    }
+  ]
+}

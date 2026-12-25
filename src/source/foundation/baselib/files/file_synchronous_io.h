@@ -50,6 +50,10 @@ struct s_file_time;
 
 extern e_file_open_result file_open(c_file_path const * path, c_flags_zero_init<e_file_open_flags, unsigned long, 8> flags, e_file_error_mode error_mode, s_file_accessor * out_file);
 extern bool file_close(s_file_accessor * file);
+extern bool file_create(c_file_path const * path, e_file_overwrite_mode mode);
+extern bool file_valid(s_file_accessor const * file);
+extern bool file_write(s_file_accessor * file, unsigned int size, e_file_error_mode error_mode, void const * buffer);
+extern void file_print(s_file_accessor * file, char const * string);
 extern unsigned int file_get_eof(s_file_accessor * file);
 extern bool file_set_eof(s_file_accessor * file, unsigned int size);
 extern bool file_read(s_file_accessor * file, unsigned int size, e_file_error_mode error_mode, void * buffer);

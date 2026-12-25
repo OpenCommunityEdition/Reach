@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T08:16:30Z",
+  "updated_at": "2026-12-25T08:33:24Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -2664,6 +2664,222 @@
       "text_bytes": 2132,
       "commit": "1772d25",
       "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "animation_data",
+      "tu_file": "src/source/omaha/animations/animation_data.cpp",
+      "matched_functions": 66,
+      "total_functions": 66,
+      "text_bytes": 13800,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "animation_search_path_iterator",
+      "tu_file": "src/source/omaha/animations/animation_search_path_iterator.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 3696,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "auxilary_channel",
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/auxilary_channel.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "text_bytes": 2536,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "busy_wait",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/busy_wait.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 344,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "compression_tools",
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 13200,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "debug_paths",
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 1292,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "event_log_interface",
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_interface.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 4856,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "event_log_manager",
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "text_bytes": 3888,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "facial_animation_channel",
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp",
+      "matched_functions": 57,
+      "total_functions": 57,
+      "text_bytes": 15024,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "file_location_manager",
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "text_bytes": 2740,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "file_location_manager_xenon",
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager_xenon.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1960,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "initialization_lock",
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 1952,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "mt_profiler_context",
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp",
+      "matched_functions": 48,
+      "total_functions": 48,
+      "text_bytes": 6648,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "mutex_windows",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2940,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "output_handler",
+      "tu_file": "src/source/foundation/baselib/errors/output/output_handler.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "text_bytes": 2636,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "platform_memory_windows",
+      "tu_file": "src/source/foundation/baselib/memory/platform/platform_memory_windows.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 820,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "semaphore_windows",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp",
+      "matched_functions": 23,
+      "total_functions": 23,
+      "text_bytes": 3728,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "synchronization_dependencies",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 1260,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "synchronization_event_windows",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_event_windows.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 1760,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "synchronized_list_windows",
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/synchronized_list_windows.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1076,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "thread_local_storage",
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/thread_local_storage.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 172,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "thread_manipulation_windows",
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 2776,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "thread_safe_linked_list_tests",
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "text_bytes": 7556,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "virtual_guard_block",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1244,
+      "commit": "d880286",
+      "batch": "claude-batch-02"
     }
   ]
 }

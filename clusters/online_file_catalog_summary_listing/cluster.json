@@ -1,0 +1,82 @@
+{
+  "cluster": "online_file_catalog_summary_listing",
+  "description": "Online file share catalog summary download (10 functions, 2540B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.h"
+  ],
+  "functions": [
+    {
+      "name": "start_download@c_online_file_catalog_summary_listing",
+      "symbol": "?start_download@c_online_file_catalog_summary_listing@@QAA_NXZ",
+      "rva": "0x84c1a0c0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85111db8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85111e58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85111e88",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85112068",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85112080",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85112400",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85112530",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85112548",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x851125b8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp"
+    }
+  ]
+}

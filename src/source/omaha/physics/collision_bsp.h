@@ -3,6 +3,22 @@
 #define __COLLISION_BSP_H__
 
 #include "omaha\physics\collision_bsp_definitions.h"
+#include "omaha\physics\collision_bsp_references.h"
+
+union argb_color;
+struct s_breakable_surface_set;
+struct s_collision_materials_extant_flags;
+
+class c_collision_bsp_test_vector_result
+{
+public:
+    float t;
+};
+
+struct collision_bsp_test_pill_result
+{
+    float t;
+};
 
 struct s_small_bsp_types
 {
@@ -32,5 +48,9 @@ struct s_large_bsp_types
 
 extern long collision_surface_polygon(collision_bsp const * bsp, long surface_index, real_point3d * points);
 extern long collision_surface_polygon(large_collision_bsp const * bsp, long surface_index, real_point3d * points);
+extern bool collision_bsp_test_sphere(c_collision_bsp_reference bsp, long breakable_surface_set_count, s_breakable_surface_set const * breakable_surface_set, real_point3d const * center, float radius, collision_bsp_test_sphere_result * result);
+extern bool collision_bsp_test_vector(unsigned long flags, c_collision_bsp_reference bsp, s_collision_materials_extant_flags const * materials_extant_flags, short breakable_surface_set_count, s_breakable_surface_set const * breakable_surface_set, real_point3d const * point, vector3d const * vector, float maximum_t, c_collision_bsp_test_vector_result * result);
+extern bool collision_bsp_test_pill(c_collision_bsp_reference bsp, real_point3d const * point, vector3d const * vector, float radius, float maximum_t, collision_bsp_test_pill_result * result);
+extern void render_debug_collision_bsp(c_collision_bsp_reference bsp, real_matrix4x3 const * matrix, argb_color const * edge_color, argb_color const * surface_color, bool draw_normals, bool immediate);
 
 #endif // __COLLISION_BSP_H__

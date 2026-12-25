@@ -1,0 +1,110 @@
+{
+  "cluster": "collision_models",
+  "description": "Collision model instances, BSP iteration and queries (14 functions, 4924B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_models.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/collision_models.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_model_instance_new",
+      "symbol": "?collision_model_instance_new@@YA_NPAUcollision_model_instance@@J@Z",
+      "rva": "0x8306a5a0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_bsp_iterator_new",
+      "symbol": "?collision_model_bsp_iterator_new@@YAXPAUcollision_model_bsp_iterator@@PBUs_model_definition@@PBUcollision_model_definition@@PBD@Z",
+      "rva": "0x8306a780",
+      "size_bytes": 788,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_bsp_iterator_next",
+      "symbol": "?collision_model_bsp_iterator_next@@YA_NPAUcollision_model_bsp_iterator@@@Z",
+      "rva": "0x8306aa98",
+      "size_bytes": 1092,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_get_bsp",
+      "symbol": "?collision_model_get_bsp@@YA?AVc_collision_bsp_reference@@PBUcollision_model_instance@@K@Z",
+      "rva": "0x8306aee0",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_get_bsp_node_index",
+      "symbol": "?collision_model_get_bsp_node_index@@YAJPBUcollision_model_instance@@K@Z",
+      "rva": "0x8306b078",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_test_point",
+      "symbol": "?collision_model_test_point@@YA_NPBUcollision_model_instance@@PBTreal_point3d@@@Z",
+      "rva": "0x8306b210",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_test_sphere",
+      "symbol": "?collision_model_test_sphere@@YA_NPBUcollision_model_instance@@PBTreal_point3d@@M@Z",
+      "rva": "0x8306b2f0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_test_vector",
+      "symbol": "?collision_model_test_vector@@YA_NPBUcollision_model_instance@@KPBTreal_point3d@@PBTvector3d@@PBUs_collision_materials_extant_flags@@PAUcollision_model_test_vector_result@@@Z",
+      "rva": "0x8306b3a8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_test_pill",
+      "symbol": "?collision_model_test_pill@@YA_NPBUcollision_model_instance@@PBTreal_point3d@@PBTvector3d@@MPAUcollision_model_test_pill_result@@@Z",
+      "rva": "0x8306b500",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "collision_model_get_features_in_sphere",
+      "symbol": "?collision_model_get_features_in_sphere@@YA_NPBUcollision_model_instance@@PBTreal_point3d@@MMMPAUcollision_feature_list@@@Z",
+      "rva": "0x8306b650",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "render_debug_collision_model",
+      "symbol": "?render_debug_collision_model@@YAXPBUcollision_model_instance@@@Z",
+      "rva": "0x8306b790",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84f6aa10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84f6aa40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84f6aa70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_models.cpp"
+    }
+  ]
+}

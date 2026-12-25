@@ -5,11 +5,21 @@
 struct structure_bsp;
 struct collision_bsp;
 struct large_collision_bsp;
+struct collision_model_bsp;
+class c_bsp3d_reference;
 
 class c_collision_bsp_reference
 {
 public:
+    c_collision_bsp_reference(void);
     c_collision_bsp_reference(structure_bsp const * bsp);
+    c_collision_bsp_reference(collision_model_bsp const * bsp);
+    c_bsp3d_reference get_bsp3d_reference(void) const;
+    long get_surface_count(void) const;
+    long get_vertex_count(void) const;
+    long get_edge_count(void) const;
+    void invalidate(void);
+    bool valid(void) const;
     collision_bsp const * get_small_bsp(void) const;
     large_collision_bsp const * get_large_bsp(void) const;
 

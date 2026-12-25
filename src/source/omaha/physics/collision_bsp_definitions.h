@@ -73,6 +73,10 @@ struct collision_bsp_test_sphere_result
     long edge_padding[256];
     long vertex_count;
     long vertex_indices[256];
+    long vertex_padding[256];
+    long leaf_count;
+    long leaf_indices[256];
+    long leaf_padding[256];
 };
 
 #endif // __COLLISION_BSP_DEFINITIONS_H__

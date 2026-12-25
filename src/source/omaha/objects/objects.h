@@ -212,6 +212,7 @@ extern void objects_handle_tag_changes(void);
 extern void * object_header_block_get(long object_index, object_header_block_reference const * reference);
 extern void * object_header_block_get_with_count(long object_index, object_header_block_reference const * reference, unsigned int element_size, long * out_count);
 extern void object_get_region_information(long object_index, long * out_count, char ** out_permutations, object_region_information ** out_information);
+extern real_matrix4x3 const * object_get_node_matrices(long object_index, long * out_count);
 extern void object_delete_immediately(long object_index);
 extern char const * object_describe(long object_index);
 extern e_object_type object_get_type(long object_index);

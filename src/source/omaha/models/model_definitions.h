@@ -64,6 +64,22 @@ struct s_model_instance_group
     unsigned char pad14[4];
 };
 
+struct s_model_permutation
+{
+    long name;                          // 0x00
+    unsigned char pad4[1];
+    char collision_permutation_index;   // 0x05
+    unsigned char pad6[2];
+};
+
+struct s_model_region
+{
+    long name;                          // 0x00
+    char collision_region_index;        // 0x04
+    unsigned char pad5[3];
+    s_tag_block permutations;           // 0x08
+};
+
 
 
 /* ---------- prototypes */

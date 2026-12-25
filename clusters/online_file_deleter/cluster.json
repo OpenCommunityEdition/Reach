@@ -1,0 +1,61 @@
+{
+  "cluster": "online_file_deleter",
+  "description": "Online file share delete request (7 functions, 1060B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/files/online_file_deleter.h"
+  ],
+  "functions": [
+    {
+      "name": "c_online_files_deleter_ctor",
+      "symbol": "??0c_online_files_deleter@@QAA@XZ",
+      "rva": "0x84c19b80",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+    },
+    {
+      "name": "start@c_online_files_deleter",
+      "symbol": "?start@c_online_files_deleter@@QAAX_K00@Z",
+      "rva": "0x84c19bc0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+    },
+    {
+      "name": "stop@c_online_files_deleter",
+      "symbol": "?stop@c_online_files_deleter@@QAAXXZ",
+      "rva": "0x84c19c70",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+    },
+    {
+      "name": "is_busy@c_online_files_deleter",
+      "symbol": "?is_busy@c_online_files_deleter@@QBA_NXZ",
+      "rva": "0x84c19cf0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+    },
+    {
+      "name": "succeeded@c_online_files_deleter",
+      "symbol": "?succeeded@c_online_files_deleter@@QAA_NXZ",
+      "rva": "0x84c19d10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+    },
+    {
+      "name": "failed@c_online_files_deleter",
+      "symbol": "?failed@c_online_files_deleter@@QAA_NXZ",
+      "rva": "0x84c19d30",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+    },
+    {
+      "name": "update@c_online_files_deleter",
+      "symbol": "?update@c_online_files_deleter@@QAAXXZ",
+      "rva": "0x84c19d50",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp"
+    }
+  ]
+}

@@ -16,6 +16,8 @@ enum e_rigid_body_size
 /* ---------- definitions */
 
 class hkpWorldObject;
+class hkpRigidBody;
+struct s_data_array;
 
 struct s_physics_model_constraint_reference
 {
@@ -114,6 +116,7 @@ public:
     bool const has_phantom_shape_in_at_least_one_rigid_body(void) const;
     bool const using_rigid_body_no_phantom_power_version(void) const;
     long get_rigid_body_count(void) const;
+    hkpRigidBody * DEBUG_get_rigid_body(long rigid_body_index);
     e_rigid_body_size get_maximum_rigid_body_size(void) const;
     long get_bodies_in_phantoms_count(void) const;
     long get_constraint_count(void) const;
@@ -147,6 +150,7 @@ private:
 /* ---------- prototypes */
 
 extern c_havok_component * get_havok_component(long havok_component_index);
+extern s_data_array * havok_components_get_data_array(void);
 extern long havok_entity_get_havok_component_index(hkpWorldObject const * world_object);
 
 #endif // __HAVOK_COMPONENT_H__

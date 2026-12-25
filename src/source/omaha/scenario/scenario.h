@@ -44,6 +44,7 @@ public:
 /* ---------- prototypes */
 
 extern scenario * global_scenario_get(void);
+extern long global_structure_bsp_first_active_index_get(void);
 
 // void scenario_initialize(void);
 // void scenario_dispose(void);

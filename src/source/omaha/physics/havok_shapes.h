@@ -4,9 +4,17 @@
 
 /* ---------- headers */
 
+#include "omaha\physics\havok.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_collision_surface_shape : public hkpConvexShape
+{
+public:
+    unsigned char m_data_14[176 - 20];
+};
 
 /* ---------- prototypes */
 

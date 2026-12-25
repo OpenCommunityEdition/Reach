@@ -4,9 +4,19 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class __declspec(align(16)) hkVector4
+{
+public:
+    hkVector4(void);
+
+    float m_quad[4];
+};
 
 struct hkContainerHeapAllocator;
 
@@ -55,7 +65,246 @@ class hkpEntity : public hkpWorldObject
 {
 };
 
+class hkpRigidBodyCinfo
+{
+public:
+    hkpRigidBodyCinfo(void);
+
+    unsigned long m_collisionFilterInfo;
+    class hkpShape const * m_shape;
+    signed char m_collisionResponse;
+    unsigned short m_processContactCallbackDelay;
+    hkVector4 m_position;
+    hkVector4 m_rotation;
+    hkVector4 m_linearVelocity;
+    hkVector4 m_angularVelocity;
+    hkVector4 m_inertiaTensor[3];
+    hkVector4 m_centerOfMass;
+    float m_mass;
+    float m_linearDamping;
+    float m_angularDamping;
+    float m_friction;
+    float m_restitution;
+    float m_maxLinearVelocity;
+    float m_maxAngularVelocity;
+    float m_allowedPenetrationDepth;
+    signed char m_motionType;
+    signed char m_rigidBodyDeactivatorType;
+    signed char m_solverDeactivation;
+    signed char m_qualityType;
+    signed char m_autoRemoveLevel;
+    signed char m_numUserDatasInContactPointProperties;
+    bool m_forceCollideOntoPpu;
+};
+
+class hkpRigidBody : public hkpEntity
+{
+public:
+    void getCinfo(hkpRigidBodyCinfo & info) const;
+    hkVector4 const & getLinearVelocity(void) const;
+    hkVector4 const & getAngularVelocity(void) const;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject(void);
+
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+};
+
+enum hkpShapeType
+{
+    HK_SHAPE_INVALID = 0,
+    HK_SHAPE_SPHERE = 1,
+    HK_SHAPE_CYLINDER = 2,
+    HK_SHAPE_TRIANGLE = 3,
+    HK_SHAPE_BOX = 4,
+    HK_SHAPE_CAPSULE = 5,
+    HK_SHAPE_CONVEX_VERTICES = 6,
+    HK_SHAPE_LIST = 7,
+    HK_SHAPE_MOPP = 8,
+    HK_SHAPE_CONVEX_LIST = 9,
+    HK_SHAPE_MOPP_CODE = 10,
+    HK_SHAPE_CONVEX_TRANSLATE = 11,
+    HK_SHAPE_CONVEX_TRANSFORM = 12,
+    HK_SHAPE_TRANSFORM = 15,
+    HK_SHAPE_COLLISION_SURFACE = 18,
+    HK_SHAPE_BV = 28,
+    HK_SHAPE_COLLISION_SURFACE_COLLECTION = 31,
+    HK_SHAPE_NULL = 33
+};
+
+typedef unsigned int hkpShapeKey;
+
+#define HK_INVALID_SHAPE_KEY 0xffffffff
+
+class hkpShape : public hkReferencedObject
+{
+public:
+    hkpShapeType getType(void) const;
+
+    unsigned long m_userData;
+    hkpShapeType m_type;
+};
+
+class hkpShapeContainer
+{
+public:
+    struct __declspec(align(16)) ShapeBuffer
+    {
+        char m_storage[512];
+    };
+
+    virtual ~hkpShapeContainer(void);
+    virtual int getNumChildShapes(void) const;
+    virtual hkpShapeKey getFirstKey(void) const = 0;
+    virtual hkpShapeKey getNextKey(hkpShapeKey old_key) const = 0;
+    virtual unsigned long getCollisionFilterInfo(hkpShapeKey key) const = 0;
+    virtual hkpShape const * getChildShape(hkpShapeKey key, ShapeBuffer & buffer) const = 0;
+};
+
+class hkpShapeCollection : public hkpShape, public hkpShapeContainer
+{
+};
+
+class hkpCollidable
+{
+public:
+    hkpShape const * getShape(void) const;
+};
+
+class hkpBvShape : public hkpShape
+{
+public:
+    hkpShape const * getBoundingVolumeShape(void) const;
+};
+
+class hkpMoppCode : public hkReferencedObject
+{
+public:
+    int getCodeSize(void) const;
+
+    hkVector4 m_info;
+    hkArray<unsigned char> m_data;
+};
+
+class hkpMoppBvTreeShape : public hkpShape
+{
+public:
+    hkpMoppCode const * getMoppCode(void) const;
+    hkpShapeCollection const * getShapeCollection(void) const;
+};
+
+class hkpSphereRepShape : public hkpShape
+{
+};
+
+class hkpConvexShape : public hkpSphereRepShape
+{
+public:
+    float m_radius;
+};
+
+class hkpSphereShape : public hkpConvexShape
+{
+public:
+    unsigned long m_pad16[3];
+};
+
+class hkpBoxShape : public hkpConvexShape
+{
+public:
+    hkVector4 m_halfExtents;
+};
+
+class hkpCapsuleShape : public hkpConvexShape
+{
+public:
+    hkVector4 m_vertexA;
+    hkVector4 m_vertexB;
+};
+
+class hkpConvexVerticesShape : public hkpConvexShape
+{
+public:
+    struct FourVectors
+    {
+        hkVector4 m_x;
+        hkVector4 m_y;
+        hkVector4 m_z;
+    };
+
+    hkArray<hkVector4> const & getPlaneEquations(void) const;
+
+    hkVector4 m_aabbHalfExtents;
+    hkVector4 m_aabbCenter;
+    hkArray<FourVectors> m_rotatedVertices;
+    int m_numVertices;
+    void * m_externalObject;
+    hkArray<hkVector4> m_planeEquations;
+    void const * m_connectivity;
+};
+
+class hkpSingleShapeContainer : public hkpShapeContainer
+{
+public:
+    virtual hkpShapeKey getFirstKey(void) const;
+    virtual hkpShapeKey getNextKey(hkpShapeKey old_key) const;
+    virtual unsigned long getCollisionFilterInfo(hkpShapeKey key) const;
+    virtual hkpShape const * getChildShape(hkpShapeKey key, ShapeBuffer & buffer) const;
+
+    hkpShape const * m_childShape;
+};
+
+class hkpTransformShape : public hkpShape
+{
+public:
+    hkpShape const * getChildShape(void) const;
+
+    hkpSingleShapeContainer m_childShape;
+    hkVector4 m_rotation;
+    hkVector4 m_transform[4];
+};
+
+class hkpConvexTransformShape : public hkpConvexShape
+{
+public:
+    hkpConvexShape const * getChildShape(void) const;
+
+    hkpSingleShapeContainer m_childShape;
+    hkVector4 m_transform[4];
+};
+
+class hkpConvexTranslateShape : public hkpConvexShape
+{
+public:
+    hkpConvexShape const * getChildShape(void) const;
+
+    hkpSingleShapeContainer m_childShape;
+    hkVector4 m_translation;
+};
+
+class c_environment_surface_shape : public hkpShapeCollection
+{
+public:
+    enum e_identifier_key
+    {
+        _identifier_key_surface = 0,
+        _identifier_key_instanced_geometry,
+        _identifier_key_mopp
+    };
+};
+
 /* ---------- prototypes */
+
+extern void havok_prepare_fpu_for_update(void);
+extern void havok_restore_fpu_from_update(void);
+extern c_environment_surface_shape const * havok_get_environment_surface_shape(long structure_bsp_index);
+extern void hkVector4_from_real_point3d(hkVector4 * vector, real_point3d const * point);
+extern void hkVector4_from_real_vector3d(hkVector4 * out_vector, vector3d const * vector);
+extern void values_from_shape_key(long * index, long * sub_index, long * identifier, unsigned int shape_key);
 
 /* ---------- globals */
 

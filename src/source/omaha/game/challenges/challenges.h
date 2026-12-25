@@ -188,7 +188,7 @@ public:
     bool get(s_active_challenge * out_active_challenge) const;
 
     c_challenge_set m_challenge_set; // 0x0
-    char m_challenge_index; // 0x1
+    unsigned char m_challenge_index; // 0x1
 }; // 0x2
 
 class c_active_challenge_iterator

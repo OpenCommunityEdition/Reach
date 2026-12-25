@@ -269,8 +269,8 @@ void c_simulation_view::attach_channel(c_network_channel_manager * channel_manag
     }
 
     {
-        long client_count = 0;
         unsigned long client_flags[4];
+        long client_count = 0;
         c_network_channel_client * clients[4];
 
         if (is_distributed())
@@ -534,19 +534,19 @@ void c_simulation_view::send_establishment_message(void)
 
 void write_buffer_to_file(char const * file_name, void const * buffer, long buffer_size)
 {
-    c_debug_output_path debug_path;
+    c_debug_output_path output_path;
     unsigned long error_code = 0;
-    s_file_reference file;
-    file_reference_create_from_path(&file, debug_path.get_path(file_name), false);
-    if (file_exists(&file))
+    s_file_reference file_reference;
+    file_reference_create_from_path(&file_reference, output_path.get_path(file_name), false);
+    if (file_exists(&file_reference))
     {
-        file_delete(&file);
+        file_delete(&file_reference);
     }
-    if (file_create(&file) && file_open(&file, 2, &error_code))
+    if (file_create(&file_reference) && file_open(&file_reference, 2, &error_code))
     {
-        file_write(&file, buffer_size, buffer);
+        file_write(&file_reference, buffer_size, buffer);
     }
-    file_close(&file);
+    file_close(&file_reference);
 }
 
 bool c_simulation_view::handle_remote_establishment(
@@ -920,7 +920,7 @@ bool c_simulation_view::handle_player_acknowledge(
             player_in_game_mask.get_unsafe(),
             client_in_game() ? "ingame" : "joining",
             previous_acknowledged_mask.get_unsafe(),
-            established() ? (m_world->view_has_acknowledged_active_players(this) ? "ready" : "pending") : "dying",
+            !established() ? "dying" : (m_world->view_has_acknowledged_active_players(this) ? "ready" : "pending"),
             acknowledged_mask.get_unsafe(),
             m_world->get_player_exists_mask(),
             m_world->get_player_in_game_mask(),
@@ -1616,12 +1616,14 @@ void c_game_results_replicator::send_game_results_update(void)
             message.establishment_identifier = m_view->get_view_establishment_identifier();
             message.update_number = m_update_number;
 
-            bool low_priority = true;
-            if (message.incremental_update.finalized)
             {
-                low_priority = false;
+                bool low_priority = true;
+                if (message.incremental_update.finalized)
+                {
+                    low_priority = false;
+                }
+                m_view->send_message(_network_message_type_distributed_game_results, sizeof(message), &message, false, low_priority);
             }
-            m_view->send_message(_network_message_type_distributed_game_results, sizeof(message), &message, false, low_priority);
             game_results_get_incremental(&m_game_results_incremental);
             m_update_number++;
         }
@@ -1715,12 +1717,14 @@ void c_simulation_view_synchronous_catchup_manager::request_simulation_update_hi
 
     generate_event(_event_message, "networking:simulation:view: sync catchup over %s requesting update history", m_view->get_view_description());
 
-    s_network_message_synchronous_join_catchup join_catchup;
-    memset(&join_catchup, 0, sizeof(join_catchup));
-    join_catchup.m_source = _network_message_synchronous_join_catchup_source_from_host;
-    join_catchup.m_type = _network_message_synchronous_join_catchup_type_request_simulation_update_history_range;
-    m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(join_catchup), &join_catchup, false, false);
-    set_state(_waiting_for_simulation_update_history_range, NULL);
+    {
+        s_network_message_synchronous_join_catchup catchup_message;
+        memset(&catchup_message, 0, sizeof(catchup_message));
+        catchup_message.m_source = _network_message_synchronous_join_catchup_source_from_host;
+        catchup_message.m_type = _network_message_synchronous_join_catchup_type_request_simulation_update_history_range;
+        m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(catchup_message), &catchup_message, false, false);
+        set_state(_waiting_for_simulation_update_history_range, NULL);
+    }
 }
 
 void c_simulation_view_synchronous_catchup_manager::request_simulation_updates(s_simulation_update_range const * range)
@@ -1733,13 +1737,15 @@ void c_simulation_view_synchronous_catchup_manager::request_simulation_updates(s
 
     generate_event(_event_message, "networking:simulation:view: sync catchup over %s requesting simulation updates [%d - %d]", m_view->get_view_description(), range->lower_bound, range->upper_bound);
 
-    s_network_message_synchronous_join_catchup join_catchup;
-    memset(&join_catchup, 0, sizeof(join_catchup));
-    join_catchup.m_source = _network_message_synchronous_join_catchup_source_from_host;
-    join_catchup.m_type = _network_message_synchronous_join_catchup_type_request_simulation_updates;
-    join_catchup.simulation_update_range = *range;
-    m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(join_catchup), &join_catchup, false, false);
-    set_state(_receiving_simulation_updates, range);
+    {
+        s_network_message_synchronous_join_catchup catchup_message;
+        memset(&catchup_message, 0, sizeof(catchup_message));
+        catchup_message.m_source = _network_message_synchronous_join_catchup_source_from_host;
+        catchup_message.m_type = _network_message_synchronous_join_catchup_type_request_simulation_updates;
+        catchup_message.simulation_update_range = *range;
+        m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(catchup_message), &catchup_message, false, false);
+        set_state(_receiving_simulation_updates, range);
+    }
 }
 
 void c_simulation_view_synchronous_catchup_manager::send_simulation_updates(s_simulation_update_range const * range)
@@ -1752,13 +1758,15 @@ void c_simulation_view_synchronous_catchup_manager::send_simulation_updates(s_si
 
     generate_event(_event_message, "networking:simulation:view: sync catchup over %s sending simulation updates [%d - %d]", m_view->get_view_description(), range->lower_bound, range->upper_bound);
 
-    s_network_message_synchronous_join_catchup join_catchup;
-    memset(&join_catchup, 0, sizeof(join_catchup));
-    join_catchup.m_source = _network_message_synchronous_join_catchup_source_from_host;
-    join_catchup.m_type = _network_message_synchronous_join_catchup_type_notify_expected_simulation_updates;
-    join_catchup.simulation_update_range = *range;
-    m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(join_catchup), &join_catchup, false, false);
-    set_state(_sending_simulation_updates, range);
+    {
+        s_network_message_synchronous_join_catchup catchup_message;
+        memset(&catchup_message, 0, sizeof(catchup_message));
+        catchup_message.m_source = _network_message_synchronous_join_catchup_source_from_host;
+        catchup_message.m_type = _network_message_synchronous_join_catchup_type_notify_expected_simulation_updates;
+        catchup_message.simulation_update_range = *range;
+        m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(catchup_message), &catchup_message, false, false);
+        set_state(_sending_simulation_updates, range);
+    }
 }
 
 void c_simulation_view_synchronous_catchup_manager::reset_local_and_remote(void)
@@ -1767,11 +1775,13 @@ void c_simulation_view_synchronous_catchup_manager::reset_local_and_remote(void)
 
     generate_event(_event_message, "networking:simulation:view: sync catchup over %s resetting local and remote state", m_view->get_view_description());
 
-    s_network_message_synchronous_join_catchup join_catchup;
-    memset(&join_catchup, 0, sizeof(join_catchup));
-    join_catchup.m_source = _network_message_synchronous_join_catchup_source_from_host;
-    join_catchup.m_type = _network_message_synchronous_join_catchup_type_reset;
-    m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(join_catchup), &join_catchup, false, false);
+    {
+        s_network_message_synchronous_join_catchup catchup_message;
+        memset(&catchup_message, 0, sizeof(catchup_message));
+        catchup_message.m_source = _network_message_synchronous_join_catchup_source_from_host;
+        catchup_message.m_type = _network_message_synchronous_join_catchup_type_reset;
+        m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(catchup_message), &catchup_message, false, false);
+    }
 }
 
 void c_simulation_view_synchronous_catchup_manager::set_ready(bool ready)
@@ -1925,28 +1935,30 @@ bool c_simulation_view_synchronous_catchup_manager::handle_simulation_update_mes
     assert_tag_debug_untracked_jul_11_2011(2776, IN_RANGE_INCLUSIVE( m_working_simulation_update_number, m_working_simulation_update_range.lower_bound, m_working_simulation_update_range.upper_bound));
     assert_tag_debug_untracked_jul_11_2011(2778, m_working_simulation_update_number == join_catchup->simulation_update_number);
 
-    simulation_update simulation_update;
-    c_bitstream bitstream(static_cast<unsigned char *>(join_catchup->m_buffer), join_catchup->m_encoded_size);
-    bitstream.begin_reading();
-    success = simulation_update_decode(&bitstream, &simulation_update, true);
-    bitstream.finish_reading();
+    {
+        simulation_update simulation_update;
+        c_bitstream bitstream(static_cast<unsigned char *>(join_catchup->m_buffer), join_catchup->m_encoded_size);
+        bitstream.begin_reading();
+        success = simulation_update_decode(&bitstream, &simulation_update, true);
+        bitstream.finish_reading();
 
-    if (!success)
-    {
-        generate_event(_event_critical, "networking:simulation:view: failed to decode simulation update %d for join catchup", join_catchup->simulation_update_number);
-    }
-    else
-    {
-        bool destroy_update = false;
-        assert_tag_debug_untracked_jul_11_2011(2796, join_catchup->simulation_update_number == simulation_update.update_number);
-        success = m_view->get_world()->handle_synchronous_join_catchup_synchronous_update(&simulation_update, &destroy_update);
         if (!success)
         {
-            generate_event(_event_error, "networking:simulation:view: failed to handle join catchup simulation update, destroying it");
+            generate_event(_event_critical, "networking:simulation:view: failed to decode simulation update %d for join catchup", join_catchup->simulation_update_number);
         }
-        if (!success || destroy_update)
+        else
         {
-            simulation_destroy_update(&simulation_update);
+            bool destroy_update = false;
+            assert_tag_debug_untracked_jul_11_2011(2796, join_catchup->simulation_update_number == simulation_update.update_number);
+            success = m_view->get_world()->handle_synchronous_join_catchup_synchronous_update(&simulation_update, &destroy_update);
+            if (!success)
+            {
+                generate_event(_event_error, "networking:simulation:view: failed to handle join catchup simulation update, destroying it");
+            }
+            if (!success || destroy_update)
+            {
+                simulation_destroy_update(&simulation_update);
+            }
         }
     }
 
@@ -2006,14 +2018,14 @@ void c_simulation_view_synchronous_catchup_manager::set_state(e_state state, s_s
 
 void c_simulation_view_synchronous_catchup_manager::send_simulation_update_history_range(void)
 {
-    s_network_message_synchronous_join_catchup join_catchup;
+    s_network_message_synchronous_join_catchup catchup_message;
     assert_tag_debug_untracked_jul_11_2011(2878, !m_flags.test(_sent_simulation_update_history_range_bit));
 
-    memset(&join_catchup, 0, sizeof(join_catchup));
-    join_catchup.m_source = _network_message_synchronous_join_catchup_source_from_client;
-    join_catchup.m_type = _network_message_synchronous_join_catchup_type_response_simulation_update_history_range;
-    m_view->get_world()->get_simulation_update_history_range(&join_catchup.simulation_update_range);
-    m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(join_catchup), &join_catchup, false, false);
+    memset(&catchup_message, 0, sizeof(catchup_message));
+    catchup_message.m_source = _network_message_synchronous_join_catchup_source_from_client;
+    catchup_message.m_type = _network_message_synchronous_join_catchup_type_response_simulation_update_history_range;
+    m_view->get_world()->get_simulation_update_history_range(&catchup_message.simulation_update_range);
+    m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(catchup_message), &catchup_message, false, false);
     m_flags.set(_sent_simulation_update_history_range_bit, true);
 }
 
@@ -2028,22 +2040,22 @@ bool c_simulation_view_synchronous_catchup_manager::update_sending_simulation_up
 
     if (!m_view->observer_channel_backlogged(_network_message_type_synchronous_join_catchup, false))
     {
-        s_network_message_synchronous_join_catchup join_catchup;
-        memset(&join_catchup, 0, sizeof(join_catchup));
+        s_network_message_synchronous_join_catchup catchup_message;
+        memset(&catchup_message, 0, sizeof(catchup_message));
 
         if (m_view->view_type() == _simulation_view_type_synchronous_to_remote_client)
         {
-            join_catchup.m_source = _network_message_synchronous_join_catchup_source_from_host;
+            catchup_message.m_source = _network_message_synchronous_join_catchup_source_from_host;
         }
         else if (m_view->view_type() == _simulation_view_type_synchronous_to_remote_authority)
         {
-            join_catchup.m_source = _network_message_synchronous_join_catchup_source_from_client;
+            catchup_message.m_source = _network_message_synchronous_join_catchup_source_from_client;
         }
         else
         {
             halt_tag_debug_untracked_jul_11_2011(2931, "unexpected view type");
         }
-        join_catchup.m_type = _network_message_synchronous_join_catchup_type_simulation_update;
+        catchup_message.m_type = _network_message_synchronous_join_catchup_type_simulation_update;
 
         long next_simulation_update_number = m_working_simulation_update_number == NONE ? m_working_simulation_update_range.lower_bound : m_working_simulation_update_number + 1;
         assert_tag_debug_untracked_jul_11_2011(2939, next_simulation_update_number <= m_working_simulation_update_range.upper_bound);
@@ -2057,25 +2069,25 @@ bool c_simulation_view_synchronous_catchup_manager::update_sending_simulation_up
         else
         {
             assert_tag_debug_untracked_jul_11_2011(2954, next_simulation_update_history_element->update_number == next_simulation_update_number);
-            join_catchup.simulation_update_range = m_working_simulation_update_range;
-            join_catchup.simulation_update_number = next_simulation_update_number;
-            join_catchup.m_encoded_size = next_simulation_update_history_element->encoded_size;
-            join_catchup.m_buffer = network_heap_allocate_block(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 2967, 13, next_simulation_update_history_element->encoded_size);
-            if (join_catchup.m_buffer == NULL)
+            catchup_message.simulation_update_range = m_working_simulation_update_range;
+            catchup_message.simulation_update_number = next_simulation_update_number;
+            catchup_message.m_encoded_size = next_simulation_update_history_element->encoded_size;
+            catchup_message.m_buffer = network_heap_allocate_block(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 2967, 13, next_simulation_update_history_element->encoded_size);
+            if (catchup_message.m_buffer == NULL)
             {
                 generate_event(_event_critical, "networking:simulation:view: failed to allocate for catchup %d", next_simulation_update_history_element->encoded_size);
             }
             else
             {
-                memcpy(join_catchup.m_buffer, next_simulation_update_history_element->encoded_update, next_simulation_update_history_element->encoded_size);
-                m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(join_catchup), &join_catchup, false, false);
+                memcpy(catchup_message.m_buffer, next_simulation_update_history_element->encoded_update, next_simulation_update_history_element->encoded_size);
+                m_view->send_message(_network_message_type_synchronous_join_catchup, sizeof(catchup_message), &catchup_message, false, false);
                 m_working_simulation_update_number = next_simulation_update_number;
                 if (m_working_simulation_update_number == m_working_simulation_update_range.upper_bound)
                 {
                     m_flags.set(_sent_requested_simulation_updates_bit, true);
                     set_state(_idle, NULL);
                 }
-                network_heap_free_block(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 2999, 13, join_catchup.m_buffer);
+                network_heap_free_block(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 2999, 13, catchup_message.m_buffer);
             }
         }
     }

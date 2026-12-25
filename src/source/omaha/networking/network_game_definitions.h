@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 enum e_bungienet_user_flags
@@ -18,7 +20,43 @@ enum e_bungienet_user_flags
     k_bungienet_user_flag_count = 16
 };
 
+enum e_network_session_privacy
+{
+    _network_session_privacy_none = 0,
+    k_network_session_privacy_count = 4
+};
+
+enum e_network_session_closed_status
+{
+    _network_session_closed_none = 0,
+    _network_session_closed_not_closed = 1,
+    _network_session_closed_in_game = 1,
+    _network_session_closed_2 = 2,
+    _network_session_closed_3 = 3,
+    _network_session_closed_5 = 5,
+    k_network_session_closed_status_count
+};
+
+enum e_network_game_privacy
+{
+    _network_game_privacy_open = 0,
+    _network_game_privacy_friends_only = 1,
+    _network_game_privacy_invite_only = 2,
+    _network_game_privacy_closed = 3,
+    k_network_game_privacy_count = 4
+};
+
 /* ---------- definitions */
+
+struct s_network_session_privacy_mode
+{
+    e_network_game_privacy get_game_privacy(void) const;
+
+    c_enum<e_network_session_privacy, char, 0, k_network_session_privacy_count> privacy_mode;
+    c_enum<e_network_session_closed_status, unsigned char, 0, k_network_session_closed_status_count> closed_mode;
+    unsigned char maximum_player_count;
+    bool is_closed_by_user;
+};
 
 /* ---------- prototypes */
 

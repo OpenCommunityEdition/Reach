@@ -9,6 +9,7 @@
 #include "omaha\networking\delivery\network_channel_manager.h"
 #include "omaha\networking\messages\network_message_gateway.h"
 #include "omaha\networking\network_configuration.h"
+#include "omaha\networking\network_game_definitions.h"
 #include "omaha\networking\session\network_session_membership.h"
 #include "omaha\networking\session\network_session_parameters.h"
 #include "omaha\networking\session\network_session_security.h"
@@ -35,23 +36,6 @@ enum e_network_session_class
     _network_session_class_system_link = 1,
     _network_session_class_xbox_live = 3,
     k_network_session_class_count = 4
-};
-
-enum e_network_session_privacy
-{
-    _network_session_privacy_none = 0,
-    k_network_session_privacy_count = 4
-};
-
-enum e_network_session_closed_status
-{
-    _network_session_closed_none = 0,
-    _network_session_closed_not_closed = 1,
-    _network_session_closed_in_game = 1,
-    _network_session_closed_2 = 2,
-    _network_session_closed_3 = 3,
-    _network_session_closed_5 = 5,
-    k_network_session_closed_status_count
 };
 
 enum e_disband_and_reestablish_policy

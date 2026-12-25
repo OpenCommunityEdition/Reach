@@ -67,14 +67,6 @@ private:
     bool set_internal(bool countdown_running, long countdown_timer, long countdown_delayed_timer, e_network_game_countdown_delayed_reason countdown_delayed_reason, s_player_identifier const * culprit);
 };
 
-struct s_network_session_privacy_mode
-{
-    c_enum<e_network_session_privacy, char, 0, k_network_session_privacy_count> privacy_mode;
-    c_enum<e_network_session_closed_status, unsigned char, 0, k_network_session_closed_status_count> closed_mode;
-    unsigned char maximum_player_count;
-    bool is_closed_by_user;
-};
-
 struct s_network_session_parameter_synchronous_out_of_sync
 {
     bool out_of_sync;

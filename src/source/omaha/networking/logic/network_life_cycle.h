@@ -9,6 +9,8 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\logic_matchmaking_composition.h"
 #include "omaha\networking\logic\logic_matchmaking_desirability.h"
+#include "omaha\networking\network_game_definitions.h"
+#include "omaha\networking\transport\transport_security.h"
 
 /* ---------- constants */
 
@@ -121,14 +123,26 @@ struct s_matchmaking_gather_party_properties;
 
 struct s_matchmaking_search_party_properties;
 
+struct s_network_session_status_data_game_details
+{
+    unsigned char m_pad_00[2];                                                              // 0x00
+    s_network_session_privacy_mode privacy_mode;                                            // 0x02
+    c_enum<e_life_cycle_state, unsigned char, 0, k_life_cycle_state_count> life_cycle_state; // 0x06
+    unsigned char m_pad_07[3];                                                              // 0x07
+    s_transport_session_description description;                                            // 0x0A
+    unsigned char m_pad_46[4146];                                                           // 0x46
+};
+
 struct s_network_session_status_data
 {
     s_network_session_status_data(void);
-    unsigned char m_data[4240];
+    unsigned char m_pad_00[24];                                 // 0x0000
+    s_network_session_status_data_game_details game_details;    // 0x0018
     s_matchmaking_search_party_preferences search_party_preferences; // 0x1090
     s_matchmaking_session_properties session_properties; // 0x1098
     unsigned char m_pad_126C[4];
 };
+typedef char s_network_session_status_data_size_check[sizeof(s_network_session_status_data) == 4720 ? 1 : -1];
 
 struct s_replicated_life_cycle_matchmaking_progress_search_criteria
 {

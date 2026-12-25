@@ -2580,5 +2580,41 @@
     "unique_bodies": 3001,
     "commit_sha": "6b7987a6473a57aca798adba4460c32afb857c6a",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu7-simulation-queue-global-events-01",
+    "timestamp_utc": "2026-12-25T02:07:01.534823+00:00",
+    "worker": "agy",
+    "cluster": "simulation_queue_global_events",
+    "clusters": [
+      "simulation_queue_global_events"
+    ],
+    "allowed_files": [
+      "src/source/omaha/simulation/simulation_queue_global_events.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (4470/4470 BYTE_MATCH, 3041 unique bodies, 1,167,160 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/simulation/simulation_queue_global_events.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 88554,
+    "usage": {
+      "input_tokens": 55081,
+      "output_tokens": 14323,
+      "thinking_tokens": 500,
+      "cache_read_tokens": 163633,
+      "total_tokens": 69404
+    },
+    "conversation_id": "cb664c55-5e7e-4021-8f61-92cd93deaac7",
+    "baseline_verified_text_bytes": 1137736,
+    "after_verified_text_bytes": 1167160,
+    "net_new_verified_text_bytes": 29424,
+    "unique_bodies": 3041,
+    "commit_sha": "a659d23b141e5155391c6df220dcdcc86329a12b",
+    "worktree_cleaned": true
   }
 ]

@@ -20,6 +20,11 @@ enum e_game_results_player_griefing_statistic
 
 struct s_machine_identifier;
 
+struct s_game_results_game_engine_snapshot
+{
+    long m_data[4100 / 4];
+};
+
 /* ---------- prototypes */
 
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);

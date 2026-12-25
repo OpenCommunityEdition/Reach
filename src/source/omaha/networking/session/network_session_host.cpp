@@ -526,7 +526,7 @@ void c_host_selector::peer_evaluate_host_qualifications(long peer_index)
         s_network_session_player const * current_player = membership->get_player_from_peer(peer_index, user_index);
         if (current_player != NULL)
         {
-            working_data->ban_flags |= current_player->configuration.ban_flags;
+            working_data->ban_flags |= current_player->configuration.client.ban_flags;
         }
     }
 

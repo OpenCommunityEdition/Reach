@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T13:10:27Z",
+  "updated_at": "2026-12-25T13:21:57Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4678,6 +4678,15 @@
       "text_bytes": 3332,
       "commit": "a462243",
       "batch": "claude-remote-batch-16"
+    },
+    {
+      "cluster": "cinematic_scripting",
+      "tu_file": "src/source/omaha/cutscene/cinematic_scripting.cpp",
+      "matched_functions": 45,
+      "total_functions": 45,
+      "text_bytes": 7588,
+      "commit": "6031676",
+      "batch": "claude-remote-batch-17"
     }
   ],
   "purviews": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T21:15:33Z",
+  "updated_at": "2026-12-25T22:30:47Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4957,6 +4957,51 @@
       "text_bytes": 1632,
       "commit": "8520c9c8",
       "batch": "claude-batch-16"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_arbitration",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_arbitration.cpp",
+      "matched_functions": 64,
+      "total_functions": 64,
+      "text_bytes": 19928,
+      "commit": "40c31a21",
+      "batch": "claude-batch-17"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_prepare_map",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_prepare_map.cpp",
+      "matched_functions": 98,
+      "total_functions": 98,
+      "text_bytes": 30180,
+      "commit": "40c31a21",
+      "batch": "claude-batch-17"
+    },
+    {
+      "cluster": "life_cycle_handler_pre_game",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp",
+      "matched_functions": 68,
+      "total_functions": 68,
+      "text_bytes": 20860,
+      "commit": "40c31a21",
+      "batch": "claude-batch-17"
+    },
+    {
+      "cluster": "remote_command",
+      "tu_file": "src/source/omaha/networking/tools/remote_command.cpp",
+      "matched_functions": 74,
+      "total_functions": 74,
+      "text_bytes": 19500,
+      "commit": "40c31a21",
+      "batch": "claude-batch-17"
+    },
+    {
+      "cluster": "replication_encoding",
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp",
+      "matched_functions": 48,
+      "total_functions": 48,
+      "text_bytes": 13788,
+      "commit": "40c31a21",
+      "batch": "claude-batch-17"
     }
   ],
   "purviews": {

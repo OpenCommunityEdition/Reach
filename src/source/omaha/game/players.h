@@ -93,6 +93,7 @@ struct player_datum
     unsigned char pad_4EC[0x4F4 - 0x4EC];
     long respawn_target_player_index;
     bool has_desired_respawn_transform;
+    unsigned char pad_4F9[0x578 - 0x4F9];
 };
 
 class c_player_in_game_iterator
@@ -126,6 +127,7 @@ extern void players_get_machines(unsigned long * out_machine_valid_mask, s_machi
 extern bool players_get_local_machine(s_machine_identifier * out_machine_identifier);
 extern void players_set_local_machine(s_machine_identifier const * machine_identifier);
 extern void players_set_machines(unsigned long machine_valid_mask, s_machine_identifier const * machine_identifiers);
+extern void players_initialize_for_saved_game(long game_state_proc_flags);
 extern e_multiplayer_team player_get_multiplayer_team(long player_index);
 
 /* ---------- globals */

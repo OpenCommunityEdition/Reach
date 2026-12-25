@@ -572,5 +572,7 @@ extern real quaternions_dot(real32_quaternion const * a, real32_quaternion const
 extern void quaternion_from_angle_and_vector(real32_quaternion * q, real angle, vector3d const * axis);
 extern void quaternions_multiply(real32_quaternion const * a, real32_quaternion const * b, real32_quaternion * result);
 extern void orientations_multiply(real_orientation const * a, real_orientation const * b, real_orientation * result);
+extern bool valid_real_vector3d_axes2(vector3d const * forward, vector3d const * up);
+extern void real_vector3d_build_axes_from_forward(vector3d const * forward, vector3d * left, vector3d * up);
 
 #endif // __REAL_MATH_H__

@@ -1,0 +1,75 @@
+{
+  "cluster": "character_physics_mode_flying",
+  "description": "Flying character physics mode: velocity update, facing snap and animation state (9 functions, 2464B .text)",
+  "tus": [
+    "src/source/omaha/physics/character_physics_mode_flying.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/character_physics_mode_flying.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_character_physics_mode_flying_datum",
+      "symbol": "?initialize@c_character_physics_mode_flying_datum@@QAAXXZ",
+      "rva": "0x832b85f8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "dispose@c_character_physics_mode_flying_datum",
+      "symbol": "?dispose@c_character_physics_mode_flying_datum@@QAAXXZ",
+      "rva": "0x832b8638",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "update@c_character_physics_mode_flying_datum",
+      "symbol": "?update@c_character_physics_mode_flying_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z",
+      "rva": "0x832b8640",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "snap_facing@c_character_physics_mode_flying_datum",
+      "symbol": "?snap_facing@c_character_physics_mode_flying_datum@@QAAXPATvector3d@@0PBUs_character_physics_update_input_datum@@@Z",
+      "rva": "0x832b87e0",
+      "size_bytes": 1468,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "update_animation@c_character_physics_mode_flying_datum",
+      "symbol": "?update_animation@c_character_physics_mode_flying_datum@@SAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z",
+      "rva": "0x832b8da0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "move@c_character_physics_mode_flying_datum",
+      "symbol": "?move@c_character_physics_mode_flying_datum@@SAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z",
+      "rva": "0x832b8ea0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "disable_turning@c_character_physics_mode_flying_datum",
+      "symbol": "?disable_turning@c_character_physics_mode_flying_datum@@QAAXXZ",
+      "rva": "0x832b8eb0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "is_turning_disabled@c_character_physics_mode_flying_datum",
+      "symbol": "?is_turning_disabled@c_character_physics_mode_flying_datum@@QBA_NXZ",
+      "rva": "0x832b8f60",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84fa44b0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp"
+    }
+  ]
+}

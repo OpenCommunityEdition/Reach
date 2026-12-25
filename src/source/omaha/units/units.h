@@ -122,4 +122,6 @@ static t_unit_control_flags_no_init const k_unit_control_latch_mask =
     t_unit_control_flags_no_init::make_flag(_unit_control_bit_39) |
     t_unit_control_flags_no_init::make_flag(_unit_control_bit_9);
 
+extern void unit_euler_aiming_update(real_matrix4x3 const * parent_matrix, float interpolation, vector3d * vector, vector3d const * desired_vector, float dt, vector3d * angular_velocity, real_rectangle2d const * bounds, float maximum_angular_velocity, float maximum_angular_acceleration, float * remaining_angle);
+
 #endif // __UNITS_H__

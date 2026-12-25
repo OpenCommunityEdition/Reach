@@ -1,0 +1,47 @@
+{
+  "cluster": "job_groups",
+  "description": "job group allocation and activation (5 functions, 1284B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/jobmanager/job/job_groups.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/job/job_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "c_job_group_ctor",
+      "symbol": "??0c_job_group@@QAA@AAVc_jm_work_unit_handle@@@Z",
+      "rva": "0x84bf09a8",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/job/job_groups.cpp"
+    },
+    {
+      "name": "c_job_group_dtor",
+      "symbol": "??1c_job_group@@QAA@XZ",
+      "rva": "0x84bf0a08",
+      "size_bytes": 164,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/job/job_groups.cpp"
+    },
+    {
+      "name": "activate_jobs@c_job_group",
+      "symbol": "?activate_jobs@c_job_group@@QAAXKK@Z",
+      "rva": "0x84bf0ab0",
+      "size_bytes": 520,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/job/job_groups.cpp"
+    },
+    {
+      "name": "allocate_jobs@c_job_group",
+      "symbol": "?allocate_jobs@c_job_group@@QAAXK@Z",
+      "rva": "0x84bf0cb8",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/job/job_groups.cpp"
+    },
+    {
+      "name": "setup@c_job_group",
+      "symbol": "?setup@c_job_group@@QAA?AVc_job_handle@@KAAVc_job_signature@@KKKK@Z",
+      "rva": "0x84bf0d70",
+      "size_bytes": 324,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/job/job_groups.cpp"
+    }
+  ]
+}

@@ -179,6 +179,9 @@ public:
     void relinquish_until_done(c_job_handle const & handle);
     bool job_is_done(c_job_handle const & handle);
     void do_not_use_wait_until_all_work_done(void);
+    bool allocate_inactive(unsigned long num, c_job_handle * out_handles, c_job ** out_jobs);
+    void free_unused_job(c_job * job);
+    void add_to_active(c_job_handle * handles, unsigned long count);
 
     unsigned long m_handle;
 };

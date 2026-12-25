@@ -1,0 +1,54 @@
+{
+  "cluster": "bitmap_usage",
+  "description": "bitmap usage format lookups and tag vtable shims (6 functions, 600B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/bitmap_usage.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_usage.h"
+  ],
+  "functions": [
+    {
+      "name": "get_pc_bitmap_format@c_bitmap_usage",
+      "symbol": "?get_pc_bitmap_format@c_bitmap_usage@@SAJW4e_format@1@@Z",
+      "rva": "0x833f9608",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_usage.cpp"
+    },
+    {
+      "name": "get_xenon_bitmap_format@c_bitmap_usage",
+      "symbol": "?get_xenon_bitmap_format@c_bitmap_usage@@SAJW4e_format@1@@Z",
+      "rva": "0x833f96c8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_usage.cpp"
+    },
+    {
+      "name": "??$?9W4e_format@c_bitmap_usage@@@@YA_NABW4e_format@c_bitmap_usage@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?9W4e_format@c_bitmap_usage@@@@YA_NABW4e_format@c_bitmap_usage@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x833f9788",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_usage.cpp"
+    },
+    {
+      "name": "??$?8W4e_format@c_bitmap_usage@@@@YA_NABW4e_format@c_bitmap_usage@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?8W4e_format@c_bitmap_usage@@@@YA_NABW4e_format@c_bitmap_usage@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x833f97c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_usage.cpp"
+    },
+    {
+      "name": "__Elegacy_bitmap_usage_vtable_shim",
+      "symbol": "??__Elegacy_bitmap_usage_vtable_shim@@YAXXZ",
+      "rva": "0x84fc6ab0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_usage.cpp"
+    },
+    {
+      "name": "__Ebitmap_usage_block_struct_definition_vtable_shim",
+      "symbol": "??__Ebitmap_usage_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc6af0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_usage.cpp"
+    }
+  ]
+}

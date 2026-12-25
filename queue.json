@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T13:06:32Z",
+  "updated_at": "2026-12-25T13:10:27Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4669,6 +4669,15 @@
       "text_bytes": 6704,
       "commit": "aa7833e",
       "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_megalo_manager",
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "text_bytes": 3332,
+      "commit": "a462243",
+      "batch": "claude-remote-batch-16"
     }
   ],
   "purviews": {

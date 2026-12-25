@@ -1,0 +1,173 @@
+{
+  "cluster": "semaphore_windows",
+  "description": "Semaphore creation, reference counting and release (23 functions, 3728B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "semaphore_declare",
+      "symbol": "?semaphore_declare@@YA?AUs_semaphore@@JPBUs_semaphore_definition@@@Z",
+      "rva": "0x8371e6d0",
+      "size_bytes": 492,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_create",
+      "symbol": "?semaphore_create@@YAXPAVc_semaphore_instance@@KJPBUs_semaphore_definition@@@Z",
+      "rva": "0x8371e8c0",
+      "size_bytes": 824,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "set_handle@c_synchronization_handle",
+      "symbol": "?set_handle@c_synchronization_handle@@QAAXPAX@Z",
+      "rva": "0x8371ebf8",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_destroy",
+      "symbol": "?semaphore_destroy@@YAXPAVc_semaphore_instance@@@Z",
+      "rva": "0x8371ec10",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "get_handle@c_synchronization_handle",
+      "symbol": "?get_handle@c_synchronization_handle@@QBAPAXXZ",
+      "rva": "0x8371ed48",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_release_internal",
+      "symbol": "?semaphore_release_internal@@YAJUs_semaphore@@PA_N@Z",
+      "rva": "0x8371ed58",
+      "size_bytes": 252,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "is_universal@c_semaphore_instance",
+      "symbol": "?is_universal@c_semaphore_instance@@QBA_NXZ",
+      "rva": "0x8371ee58",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_take_internal",
+      "symbol": "?semaphore_take_internal@@YAXUs_semaphore@@@Z",
+      "rva": "0x8371ee68",
+      "size_bytes": 204,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_try_and_take_internal",
+      "symbol": "?semaphore_try_and_take_internal@@YA_NUs_semaphore@@@Z",
+      "rva": "0x8371ef38",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_is_valid",
+      "symbol": "?semaphore_is_valid@@YA_NUs_semaphore@@@Z",
+      "rva": "0x8371efc0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_get_initial_count",
+      "symbol": "?semaphore_get_initial_count@@YAJUs_semaphore@@@Z",
+      "rva": "0x8371efe8",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_get_maximum_count",
+      "symbol": "?semaphore_get_maximum_count@@YAJUs_semaphore@@@Z",
+      "rva": "0x8371f020",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "semaphore_get_current_thread_reference_count",
+      "symbol": "?semaphore_get_current_thread_reference_count@@YAJUs_semaphore@@@Z",
+      "rva": "0x8371f058",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "reset_reference_counts@c_semaphore_instance",
+      "symbol": "?reset_reference_counts@c_semaphore_instance@@QAAX_N@Z",
+      "rva": "0x8371f090",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "force_release_if_owned_by_thread@c_semaphore_instance",
+      "symbol": "?force_release_if_owned_by_thread@c_semaphore_instance@@QAAXJ@Z",
+      "rva": "0x8371f0d8",
+      "size_bytes": 412,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "get_object_id@c_synchronization_object",
+      "symbol": "?get_object_id@c_synchronization_object@@QBAKXZ",
+      "rva": "0x8371f278",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "get_reference_count@c_semaphore_instance",
+      "symbol": "?get_reference_count@c_semaphore_instance@@QBAJXZ",
+      "rva": "0x8371f288",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "add_reference@c_semaphore_instance",
+      "symbol": "?add_reference@c_semaphore_instance@@QAAXXZ",
+      "rva": "0x8371f318",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "remove_reference@c_semaphore_instance",
+      "symbol": "?remove_reference@c_semaphore_instance@@QAAXXZ",
+      "rva": "0x8371f378",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@J$0BH@@@QAAXABJ@Z",
+      "rva": "0x8371f3f0",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$0BH@@@QBAABJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$0BH@@@QBAABJJ@Z",
+      "rva": "0x8371f440",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$0BH@@@QAAAAJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$0BH@@@QAAAAJJ@Z",
+      "rva": "0x8371f4c8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@J$0BH@@@SA_NJ@Z",
+      "rva": "0x8371f550",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.cpp"
+    }
+  ]
+}

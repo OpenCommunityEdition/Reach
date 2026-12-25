@@ -33,6 +33,8 @@ struct s_autosave_queue_item
 class c_autosave_queue_enumerate_async
 {
 public:
+    static unsigned int const k_max_item_count = 75;
+
     enum e_state
     {
         _state_start_finding_files = 0,

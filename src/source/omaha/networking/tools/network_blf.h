@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\memory\static_arrays.h"
+#include "omaha\saved_games\content\content_item_metadata.h"
 
 /* ---------- constants */
 
@@ -53,8 +54,22 @@ struct s_blf_chunk_author
     void initialize(void);
 }; // 0x50
 
+struct s_blf_chunk_content_header
+{
+    s_blf_chunk_content_header(void);
+
+    s_blf_header header; // 0x0
+    short build_major; // 0xC
+    short build_minor; // 0xE
+    s_content_item_metadata metadata; // 0x10
+
+    void initialize(void);
+}; // 0x2C0
+
 struct s_blf_chunk_end_of_file
 {
+    s_blf_chunk_end_of_file(void);
+
     s_blf_header header; // 0x0
     long authentication_data_size; // 0xC
     c_enum<e_blf_file_authentication_type, unsigned char, 0, 4> authentication_type; // 0x10

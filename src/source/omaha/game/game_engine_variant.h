@@ -24,6 +24,7 @@ enum e_game_engine_type
 /* ---------- definitions */
 
 class c_bitstream;
+struct s_content_item_metadata;
 class c_game_engine_map_override_options;
 
 struct s_game_engine_base_variant_definition
@@ -74,6 +75,7 @@ class c_game_engine_base_variant
 public:
     c_game_engine_social_options const * get_social_options(void) const;
     c_game_engine_map_override_options const * get_map_override_options(void) const;
+    s_content_item_metadata const * get_metadata(void) const;
     void set(c_game_engine_base_variant const * variant);
     void set(s_game_engine_base_variant_definition const * variant_definition, e_game_engine_type engine_type);
 
@@ -126,6 +128,7 @@ public:
     e_game_engine_type get_game_engine_index(void) const;
     c_game_engine_base_variant const * get_active_variant(void) const;
     c_game_engine_custom_variant const * get_custom_variant(void) const;
+    unsigned __int64 get_unique_id(void) const;
 
 private:
     unsigned char m_data[0xF804];

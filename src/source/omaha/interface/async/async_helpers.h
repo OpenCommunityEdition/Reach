@@ -17,6 +17,15 @@ struct s_async_result_traits
     static e_async_completion get_completion(t_result result);
 };
 
+template<>
+struct s_async_result_traits<e_async_completion>
+{
+    static e_async_completion get_completion(e_async_completion result)
+    {
+        return result;
+    }
+};
+
 class c_async_task_base
 {
 public:
@@ -38,7 +47,38 @@ template<typename t_result>
 class c_async_task : public c_async_task_base
 {
 public:
-    void set_result(t_result const & result);
+    void set_result(t_result const & result)
+    {
+        m_result = result;
+    }
+
+    t_result m_result;
+};
+
+template<>
+class c_async_task<void> : public c_async_task_base
+{
+};
+
+template<typename t_class>
+struct s_async_indirect_function0
+{
+    s_async_indirect_function0(t_class * in_function) :
+        function(in_function)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+        assert_tag_debug_untracked_jul_11_2011(370, function);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    }
+
+    e_async_completion operator()(void)
+    {
+        return (*function)();
+    }
+
+    t_class * function;
 };
 
 template<typename t_class, typename t_arg0>
@@ -102,6 +142,23 @@ struct s_async_indirect_function2
     t_class * function;
 };
 
+template<typename t_result, typename t_func>
+class c_async_function0
+{
+public:
+    c_async_function0(t_func function) :
+        m_function(function)
+    {
+    }
+
+    t_result operator()(void)
+    {
+        return m_function();
+    }
+
+    t_func m_function;
+};
+
 template<typename t_result, typename t_func, typename t_arg0, typename t_arg1>
 class c_async_function2
 {
@@ -145,6 +202,24 @@ struct s_async_callback_context
     t_func m_function;
 };
 
+template<typename t_func>
+struct s_async_callback_context<void, t_func>
+{
+    s_async_callback_context(c_async_task<void> * task, t_func const & function) :
+        m_function(function)
+    {
+    }
+
+    static e_async_completion callback(void * context_ptr)
+    {
+        s_async_callback_context<void, t_func> * context = static_cast<s_async_callback_context<void, t_func> *>(context_ptr);
+        context->m_function();
+        return _async_completion_retry;
+    }
+
+    t_func m_function;
+};
+
 struct s_async_task_functions
 {
     template<typename t_result, typename t_func>
@@ -173,6 +248,18 @@ c_async_function1<enum e_async_completion, s_async_indirect_function1<t_class, t
     return c_async_function1<enum e_async_completion, s_async_indirect_function1<t_class, t_arg0>, t_arg0>(
         s_async_indirect_function1<t_class, t_arg0>(object),
         arg0);
+}
+
+template<typename t_class>
+c_async_function0<e_async_completion, s_async_indirect_function0<t_class> > async_function_make(t_class * object)
+{
+    return c_async_function0<e_async_completion, s_async_indirect_function0<t_class> >(s_async_indirect_function0<t_class>(object));
+}
+
+template<typename t_result>
+c_async_function0<t_result, t_result (*)(void)> async_function_make(t_result (*function)(void))
+{
+    return c_async_function0<t_result, t_result (*)(void)>(function);
 }
 
 template<typename t_class, typename t_arg0, typename t_arg1>

@@ -14,6 +14,7 @@ enum
 /* ---------- definitions */
 
 class c_bitstream;
+struct s_content_item_metadata;
 enum e_map_id;
 
 class c_map_variant
@@ -29,11 +30,20 @@ public:
     void encode(c_bitstream * bitstream) const;
     bool decode(c_bitstream * bitstream);
     bool lossily_compare_to(c_map_variant * other);
+    void rebuild_from(c_map_variant const * other);
+    wchar_t const * get_name(void) const;
+    void set_name(wchar_t const * name);
+    s_content_item_metadata * get_metadata(void);
+    unsigned __int64 get_unique_id(void) const;
 
 private:
     unsigned char m_data_00[0x2B0];
     short m_version;
     unsigned char m_data_2B2[0xD9AC - 0x2B2];
 };
+
+/* ---------- prototypes */
+
+extern c_map_variant * game_engine_get_runtime_map_variant(void);
 
 #endif // __SCENARIO_MAP_VARIANT_H__

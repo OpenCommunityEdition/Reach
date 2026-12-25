@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool game_in_editor(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

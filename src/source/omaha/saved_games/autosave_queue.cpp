@@ -2,7 +2,47 @@
 
 #include "omaha\saved_games\autosave_queue.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\datatypes\static_string.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\editor\editor_stubs.h"
+#include "omaha\game\game.h"
+#include "omaha\game\game_engine.h"
+#include "omaha\game\game_engine_sandbox.h"
+#include "omaha\game\game_engine_variant.h"
+#include "omaha\game\game_options.h"
+#include "omaha\game\game_variant.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\interface\async\async_helpers.h"
+#include "omaha\interface\cui\cui_buffer.h"
+#include "omaha\main\main_game.h"
+#include "omaha\saved_games\autosave_queue_tasks.h"
+#include "omaha\saved_games\saved_film_manager.h"
+#include "omaha\saved_games\saved_game_file_tasks.h"
+#include "omaha\saved_games\saved_game_files.h"
+#include "omaha\scenario\scenario_map_variant.h"
+#include "omaha\scenario\scenario_map_variant_blf.h"
+#include "omaha\tag_files\files.h"
+
+#include <stddef.h>
+#include <time.h>
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games\\autosave_queue.cpp"
+
 /* ---------- constants */
+
+#define AUTOSAVE_QUEUE_DIRECTORY_PATH "cache1:\\autosave"
+#define AUTOSAVE_QUEUE_FILENAME_PREFIX "asq"
+
+enum
+{
+    k_autosave_queue_maximum_film_size = 500 * 1024 * 1024,
+};
 
 /* ---------- definitions */
 
@@ -10,331 +50,385 @@
 
 /* ---------- globals */
 
+unsigned long g_max_queue_sizes[k_autosave_queue_type_count] =
+{
+    600 * 1024, // _autosave_queue_type_game_variant
+    800 * 1024, // _autosave_queue_type_map_variant
+    1500 * 1024 * 1024, // _autosave_queue_type_film
+};
+
 /* ---------- public code */
+
+bool c_recycle_async::submit(c_recycle_async * task, c_async_task<e_async_completion> * out_task)
+{
+    return async_function_submit(async_function_make(task), 6, 4, out_task);
+}
+
+c_recycle_async::c_recycle_async(e_content_item_type type, s_autosave_queue_item * items, unsigned int item_count) :
+    m_max_file_size(get_max_file_size(type)),
+    m_max_queue_size(get_max_queue_size(type)),
+    m_items(items),
+    m_item_count(item_count),
+    m_total_queue_size(0)
+{
+    assert_tag_debug_untracked_jul_11_2011(125, m_items);
+    for (unsigned int item_index = 0; item_index < m_item_count; item_index++)
+    {
+        m_total_queue_size += m_items[item_index].file_size;
+    }
+}
+
+e_async_completion c_recycle_async::operator()(void)
+{
+    // async.h names these two values the other way round: 1 finishes the task, 0 runs it again
+    e_async_completion work_completion = _async_completion_retry;
+    if (m_total_queue_size > m_max_queue_size - m_max_file_size || m_item_count >= k_maximum_autosave_queue_items_per_type)
+    {
+        assert_tag_debug_untracked_jul_11_2011(142, m_item_count);
+        unsigned int oldest_item_index = m_item_count;
+        unsigned int last_item_index = m_item_count - 1;
+        for (unsigned int item_index = 0; item_index < m_item_count; item_index++)
+        {
+            if (oldest_item_index == m_item_count ||
+                file_compare_last_modification_dates(
+                    &m_items[oldest_item_index].modification_date,
+                    &m_items[item_index].modification_date) > 0)
+            {
+                oldest_item_index = item_index;
+            }
+        }
+        assert_tag_debug_untracked_jul_11_2011(160, VALID_INDEX(oldest_item_index, m_item_count));
+        assert_tag_debug_untracked_jul_11_2011(161, VALID_INDEX(last_item_index, m_item_count));
+
+        s_autosave_queue_item oldest_item = m_items[oldest_item_index];
+        m_items[oldest_item_index] = m_items[last_item_index];
+        m_items[last_item_index] = oldest_item;
+        m_item_count--;
+
+        assert_tag_debug_untracked_jul_11_2011(170, m_total_queue_size >= oldest_item.file_size);
+        m_total_queue_size -= oldest_item.file_size;
+
+        if (file_delete(&oldest_item.file))
+        {
+            s_static_string<256> path;
+            generate_event(
+                _event_message,
+                "autosave_queue:recycle_async: deleting \"%s\" to make room",
+                file_reference_get_path(&oldest_item.file, path.get_buffer(), 256));
+        }
+        else
+        {
+            s_static_string<256> path;
+            generate_event(
+                _event_error,
+                "autosave_queue:recycle_async: failed to delete \"%s\"",
+                file_reference_get_path(&oldest_item.file, path.get_buffer(), 256));
+        }
+        work_completion = _async_completion_done;
+    }
+    return work_completion;
+}
+
+void autosave_queue_initialize(void)
+{
+    s_file_reference directory;
+    file_reference_create_from_path(&directory, AUTOSAVE_QUEUE_DIRECTORY_PATH, true);
+    if (!file_create_parent_directories_if_not_present(&directory))
+    {
+        generate_event(
+            _event_warning,
+            "autosave_queue: failed to locate/create directory \"%s\"",
+            AUTOSAVE_QUEUE_DIRECTORY_PATH);
+    }
+}
+
+void autosave_queue_dispose(void)
+{
+}
+
+void autosave_queue_initialize_for_new_map(void)
+{
+    if (game_options_valid() && !game_is_ui_shell() && !main_game_reset_in_progress() && !game_in_editor())
+    {
+        bool save_map_variant = game_is_multiplayer() && !game_engine_is_sandbox();
+        bool save_game_variant = save_map_variant || game_is_survival();
+
+        delete_temp_files_async_blocking();
+        if (!game_is_playback() || saved_film_manager_snippets_available())
+        {
+            make_free_space(_content_item_type_film);
+        }
+        if (save_map_variant)
+        {
+            make_free_space(_content_item_type_map_variant);
+            save_current_map_variant();
+        }
+        if (save_game_variant)
+        {
+            make_free_space(_content_item_type_game_variant);
+            save_current_game_variant();
+        }
+    }
+}
+
+void autosave_queue_dispose_from_old_map(void)
+{
+}
+
+void autosave_queue_free_up_space(void)
+{
+    delete_temp_files_async_blocking();
+    make_free_space(_content_item_type_film);
+    make_free_space(_content_item_type_map_variant);
+    make_free_space(_content_item_type_game_variant);
+}
+
+char const * autosave_queue_get_directory_path(void)
+{
+    char const * directory_path = NULL;
+    directory_path = AUTOSAVE_QUEUE_DIRECTORY_PATH;
+    return directory_path;
+}
+
+char const * autosave_queue_get_filename_prefix(void)
+{
+    char const * filename_prefix = NULL;
+    filename_prefix = AUTOSAVE_QUEUE_FILENAME_PREFIX;
+    return filename_prefix;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void save_current_map_variant(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(346, game_is_multiplayer());
 
-// public: static unsigned int const c_autosave_queue_enumerate_async::k_max_item_count; // "?k_max_item_count@c_autosave_queue_enumerate_async@@2IB"
-// unsigned long *g_max_queue_sizes; // "?g_max_queue_sizes@@3PAKA"
+    s_autosave_queue_item items[k_maximum_autosave_queue_items_per_type];
+    s_game_options const * current_game_options = game_options_get();
+    c_map_variant map_variant;
+    if (game_engine_is_sandbox())
+    {
+        if (!game_engine_sandbox_legal_status(false))
+        {
+            return;
+        }
+        map_variant.rebuild_from(game_engine_get_runtime_map_variant());
+        if (ustrlen(map_variant.get_name()) == 0)
+        {
+            map_variant.set_name(current_game_options->map_variant.get_const()->get_name());
+        }
+    }
+    else
+    {
+        map_variant.rebuild_from(current_game_options->map_variant.get_const());
+    }
 
-// public: static bool c_recycle_async::submit(class c_recycle_async *, class c_async_task<enum e_async_completion> *);
-// public: c_recycle_async::c_recycle_async(enum e_content_item_type, struct s_autosave_queue_item *, unsigned int);
-// public: enum e_async_completion c_recycle_async::operator()(void);
-// void autosave_queue_initialize(void);
-// void autosave_queue_dispose(void);
-// void autosave_queue_initialize_for_new_map(void);
-// bool saved_film_manager_snippets_available(void);
-// void autosave_queue_dispose_from_old_map(void);
-// void autosave_queue_free_up_space(void);
-// char const * autosave_queue_get_directory_path(void);
-// char const * autosave_queue_get_filename_prefix(void);
-// void save_current_map_variant(void);
-// public: s_blffile_map_variant::s_blffile_map_variant(void);
-// public: s_blffile_saved_game_file::s_blffile_saved_game_file(void);
-// void autosave_queue_generate_new_filename(enum e_content_item_type, class c_static_string<256> *);
-// void save_current_game_variant(void);
-// public: s_blffile_game_variant::s_blffile_game_variant(void);
-// public: s_blf_chunk_game_variant::s_blf_chunk_game_variant(void);
-// unsigned long get_max_file_size(enum e_content_item_type);
-// unsigned long get_max_queue_size(enum e_content_item_type);
-// enum e_autosave_queue_type get_queue_type(enum e_content_item_type);
-// void delete_temp_files_async_blocking(void);
-// public: c_async_task<void>::c_async_task<void>(void);
-// void delete_temp_files(void);
-// public: c_async_task<void>::~c_async_task<void>(void);
-// void enumerate_async_blocking(enum e_content_item_type, struct s_autosave_queue_item *, unsigned int, unsigned int *);
-// public: c_async_task<enum e_async_completion>::~c_async_task<enum e_async_completion>(void);
-// void make_free_space(enum e_content_item_type);
-// void recycle_async_blocking(enum e_content_item_type, struct s_autosave_queue_item *, unsigned int);
-// public: c_async_task<enum e_async_completion>::c_async_task<enum e_async_completion>(void);
-// class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > async_function_make<class c_recycle_async>(class c_recycle_async *);
-// bool async_function_submit<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >(class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > const &, long, long, class c_async_task<enum e_async_completion> *);
-// class c_async_function0<void, void (*)(void)> async_function_make<void>(void (*)(void));
-// bool async_function_submit<void, class c_async_function0<void, void (*)(void)> >(class c_async_function0<void, void (*)(void)> const &, long, long, class c_async_task<void> *);
-// public: s_async_indirect_function0<class c_recycle_async>::s_async_indirect_function0<class c_recycle_async>(class c_recycle_async *);
-// public: c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> >::c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> >(struct s_async_indirect_function0<class c_recycle_async>);
-// public: static bool s_async_task_functions::submit<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >(class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > const &, long, long, class c_async_task<enum e_async_completion> *);
-// public: c_async_function0<void, void (*)(void)>::c_async_function0<void, void (*)(void)>(void (*)(void));
-// public: static bool s_async_task_functions::submit<void, class c_async_function0<void, void (*)(void)> >(class c_async_function0<void, void (*)(void)> const &, long, long, class c_async_task<void> *);
-// public: static enum e_async_completion s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >::callback(void *);
-// public: static enum e_async_completion s_async_result_traits<enum e_async_completion>::get_completion(enum e_async_completion);
-// public: s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >::s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >(class c_async_task<enum e_async_completion> *, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: static enum e_async_completion s_async_callback_context<void, class c_async_function0<void, void (*)(void)> >::callback(void *);
-// public: s_async_callback_context<void, class c_async_function0<void, void (*)(void)> >::s_async_callback_context<void, class c_async_function0<void, void (*)(void)> >(class c_async_task<void> *, class c_async_function0<void, void (*)(void)> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > >(long, struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: void c_async_task<enum e_async_completion>::set_result(enum e_async_completion const &);
-// public: enum e_async_completion c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> >::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: void c_async_function0<void, void (*)(void)>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > >(long, struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: enum e_async_completion s_async_indirect_function0<class c_recycle_async>::operator()(void);
-// time;
+    unsigned int item_count = 0;
+    enumerate_async_blocking(_content_item_type_map_variant, items, k_maximum_autosave_queue_items_per_type, &item_count);
 
-//public: static bool c_recycle_async::submit(class c_recycle_async *, class c_async_task<enum e_async_completion> *)
-//{
-//    mangled_ppc("?submit@c_recycle_async@@SA_NPAV1@PAV?$c_async_task@W4e_async_completion@@@@@Z");
-//};
+    unsigned int newest_item_index = item_count;
+    for (unsigned int item_index = 0; item_index < item_count; item_index++)
+    {
+        if (newest_item_index == item_count ||
+            file_compare_last_modification_dates(
+                &items[item_index].modification_date,
+                &items[newest_item_index].modification_date) > 0)
+        {
+            newest_item_index = item_index;
+        }
+    }
 
-//public: c_recycle_async::c_recycle_async(enum e_content_item_type, struct s_autosave_queue_item *, unsigned int)
-//{
-//    mangled_ppc("??0c_recycle_async@@QAA@W4e_content_item_type@@PAUs_autosave_queue_item@@I@Z");
-//};
+    if (newest_item_index == item_count || map_variant.get_unique_id() != items[newest_item_index].metadata.general.uid)
+    {
+        s_blffile_map_variant blffile;
+        s_content_item_metadata * metadata = reinterpret_cast<s_content_item_metadata *>(
+            reinterpret_cast<unsigned char *>(&blffile) + offsetof(s_blffile_saved_game_file, content_header.metadata));
+        c_static_string<256> filename;
 
-//public: enum e_async_completion c_recycle_async::operator()(void)
-//{
-//    mangled_ppc("??Rc_recycle_async@@QAA?AW4e_async_completion@@XZ");
-//};
+        *metadata = *map_variant.get_metadata();
+        blffile.variant.encode_from(&map_variant);
+        blffile.end_of_file.authentication_data_size =
+            reinterpret_cast<char const *>(&blffile.end_of_file) - reinterpret_cast<char const *>(&blffile);
+        autosave_queue_generate_new_filename(_content_item_type_map_variant, &filename);
 
-//void autosave_queue_initialize(void)
-//{
-//    mangled_ppc("?autosave_queue_initialize@@YAXXZ");
-//};
+        s_file_reference file_reference;
+        file_reference_create_from_path(&file_reference, filename.get_string(), false);
+        c_saved_game_file_save_utility_drive_buffer_async utility_drive_save_async(&blffile, sizeof(blffile));
+        c_async_task<e_async_pending_bool> async_task;
+        if (c_saved_game_file_save_utility_drive_buffer_async::submit(&utility_drive_save_async, &file_reference, NULL, &async_task))
+        {
+            async_task.yield_until_done();
+        }
+        else
+        {
+            generate_event(_event_error, "autosave_queue:save_current_map_variant: failed to submit save task");
+        }
+    }
+}
 
-//void autosave_queue_dispose(void)
-//{
-//    mangled_ppc("?autosave_queue_dispose@@YAXXZ");
-//};
+void autosave_queue_generate_new_filename(e_content_item_type type, c_static_string<256> * out_filename)
+{
+    out_filename->set(autosave_queue_get_directory_path());
+    out_filename->append("\\");
+    out_filename->append_print("asq%016lX%s", time(NULL), saved_game_files_get_extension_for_type(type, false));
+}
 
-//void autosave_queue_initialize_for_new_map(void)
-//{
-//    mangled_ppc("?autosave_queue_initialize_for_new_map@@YAXXZ");
-//};
+void save_current_game_variant(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(432, (game_is_multiplayer() && !game_engine_is_sandbox()) || game_is_survival());
 
-//bool saved_film_manager_snippets_available(void)
-//{
-//    mangled_ppc("?saved_film_manager_snippets_available@@YA_NXZ");
-//};
+    s_game_options const * current_game_options = game_options_get();
+    c_game_variant const * game_variant = &current_game_options->game_variant;
 
-//void autosave_queue_dispose_from_old_map(void)
-//{
-//    mangled_ppc("?autosave_queue_dispose_from_old_map@@YAXXZ");
-//};
+    unsigned int item_count = 0;
+    s_autosave_queue_item items[k_maximum_autosave_queue_items_per_type];
+    enumerate_async_blocking(_content_item_type_game_variant, items, k_maximum_autosave_queue_items_per_type, &item_count);
 
-//void autosave_queue_free_up_space(void)
-//{
-//    mangled_ppc("?autosave_queue_free_up_space@@YAXXZ");
-//};
+    unsigned int newest_item_index = item_count;
+    for (unsigned int item_index = 0; item_index < item_count; item_index++)
+    {
+        if (newest_item_index == item_count ||
+            file_compare_last_modification_dates(
+                &items[item_index].modification_date,
+                &items[newest_item_index].modification_date) > 0)
+        {
+            newest_item_index = item_index;
+        }
+    }
 
-//char const * autosave_queue_get_directory_path(void)
-//{
-//    mangled_ppc("?autosave_queue_get_directory_path@@YAPBDXZ");
-//};
+    if (newest_item_index == item_count || game_variant->get_unique_id() != items[newest_item_index].metadata.general.uid)
+    {
+        s_blffile_game_variant blffile;
+        s_content_item_metadata * metadata = reinterpret_cast<s_content_item_metadata *>(
+            reinterpret_cast<unsigned char *>(&blffile) + offsetof(s_blffile_saved_game_file, content_header.metadata));
+        c_static_string<256> filename;
 
-//char const * autosave_queue_get_filename_prefix(void)
-//{
-//    mangled_ppc("?autosave_queue_get_filename_prefix@@YAPBDXZ");
-//};
+        *metadata = *game_variant->get_active_variant()->get_metadata();
+        blffile.end_of_file.authentication_data_size =
+            reinterpret_cast<char const *>(&blffile.end_of_file) - reinterpret_cast<char const *>(&blffile);
+        blffile.variant.encode_from(game_variant);
+        autosave_queue_generate_new_filename(_content_item_type_game_variant, &filename);
 
-//void save_current_map_variant(void)
-//{
-//    mangled_ppc("?save_current_map_variant@@YAXXZ");
-//};
+        s_file_reference file_reference;
+        file_reference_create_from_path(&file_reference, filename.get_string(), false);
+        c_saved_game_file_save_utility_drive_buffer_async utility_drive_save_async(&blffile, sizeof(blffile));
+        c_async_task<e_async_pending_bool> async_task;
+        if (c_saved_game_file_save_utility_drive_buffer_async::submit(&utility_drive_save_async, &file_reference, NULL, &async_task))
+        {
+            async_task.yield_until_done();
+        }
+        else
+        {
+            generate_event(_event_error, "autosave_queue:save_current_game_variant: failed to submit save task");
+        }
+    }
+}
 
-//public: s_blffile_map_variant::s_blffile_map_variant(void)
-//{
-//    mangled_ppc("??0s_blffile_map_variant@@QAA@XZ");
-//};
+unsigned long get_max_file_size(e_content_item_type type)
+{
+    unsigned long max_file_size = 0;
+    switch (type)
+    {
+    case _content_item_type_film:
+        max_file_size = k_autosave_queue_maximum_film_size;
+        break;
+    case _content_item_type_map_variant:
+        max_file_size = sizeof(s_blffile_map_variant);
+        break;
+    case _content_item_type_game_variant:
+        max_file_size = sizeof(s_blffile_game_variant);
+        break;
+    }
+    return max_file_size;
+}
 
-//public: s_blffile_saved_game_file::s_blffile_saved_game_file(void)
-//{
-//    mangled_ppc("??0s_blffile_saved_game_file@@QAA@XZ");
-//};
+unsigned long get_max_queue_size(e_content_item_type type)
+{
+    e_autosave_queue_type queue_type = get_queue_type(type);
+    assert_tag_debug_untracked_jul_11_2011(521, VALID_INDEX(queue_type, k_autosave_queue_type_count));
+    return g_max_queue_sizes[queue_type];
+}
 
-//void autosave_queue_generate_new_filename(enum e_content_item_type, class c_static_string<256> *)
-//{
-//    mangled_ppc("?autosave_queue_generate_new_filename@@YAXW4e_content_item_type@@PAV?$c_static_string@$0BAA@@@@Z");
-//};
+e_autosave_queue_type get_queue_type(e_content_item_type type)
+{
+    e_autosave_queue_type queue_type = k_autosave_queue_type_none;
+    switch (type)
+    {
+    case _content_item_type_film:
+        queue_type = _autosave_queue_type_film;
+        break;
+    case _content_item_type_map_variant:
+        queue_type = _autosave_queue_type_map_variant;
+        break;
+    case _content_item_type_game_variant:
+        queue_type = _autosave_queue_type_game_variant;
+        break;
+    }
+    return queue_type;
+}
 
-//void save_current_game_variant(void)
-//{
-//    mangled_ppc("?save_current_game_variant@@YAXXZ");
-//};
+void delete_temp_files_async_blocking(void)
+{
+    c_async_task<void> async_task;
+    if (async_function_submit(async_function_make(delete_temp_files), 6, 4, &async_task))
+    {
+        async_task.yield_until_done();
+    }
+    else
+    {
+        generate_event(_event_error, "autosave_queue:delete_temp_files_async_blocking: failed to submit delete_temp_files task");
+    }
+}
 
-//public: s_blffile_game_variant::s_blffile_game_variant(void)
-//{
-//    mangled_ppc("??0s_blffile_game_variant@@QAA@XZ");
-//};
+void delete_temp_files(void)
+{
+    s_find_file_data find_file_data;
+    s_file_reference file;
+    s_file_reference directory;
 
-//public: s_blf_chunk_game_variant::s_blf_chunk_game_variant(void)
-//{
-//    mangled_ppc("??0s_blf_chunk_game_variant@@QAA@XZ");
-//};
+    file_reference_create_from_path(&directory, autosave_queue_get_directory_path(), true);
+    find_files_start_with_search_spec(&find_file_data, 0, &directory, "*.temp");
+    while (find_files_next(&find_file_data, &file, NULL))
+    {
+        file_delete(&file);
+    }
+    find_files_end(&find_file_data);
+}
 
-//unsigned long get_max_file_size(enum e_content_item_type)
-//{
-//    mangled_ppc("?get_max_file_size@@YAKW4e_content_item_type@@@Z");
-//};
+void enumerate_async_blocking(e_content_item_type type, s_autosave_queue_item * out_items, unsigned int max_item_count, unsigned int * out_item_count)
+{
+    c_autosave_queue_enumerate_async enumerate_async(type, out_items, max_item_count, out_item_count);
+    c_async_task<e_async_completion> async_task;
+    if (c_autosave_queue_enumerate_async::submit(&enumerate_async, NULL, &async_task))
+    {
+        async_task.yield_until_done();
+    }
+    else
+    {
+        generate_event(_event_error, "autosave_queue:enumerate_async_blocking: failed to submit enumerate task");
+    }
+}
 
-//unsigned long get_max_queue_size(enum e_content_item_type)
-//{
-//    mangled_ppc("?get_max_queue_size@@YAKW4e_content_item_type@@@Z");
-//};
+void make_free_space(e_content_item_type type)
+{
+    unsigned int item_count = 0;
+    s_autosave_queue_item items[2 * k_maximum_autosave_queue_items_per_type];
+    enumerate_async_blocking(type, items, 2 * k_maximum_autosave_queue_items_per_type, &item_count);
+    recycle_async_blocking(type, items, item_count);
+}
 
-//enum e_autosave_queue_type get_queue_type(enum e_content_item_type)
-//{
-//    mangled_ppc("?get_queue_type@@YA?AW4e_autosave_queue_type@@W4e_content_item_type@@@Z");
-//};
+void recycle_async_blocking(e_content_item_type type, s_autosave_queue_item * items, unsigned int item_count)
+{
+    c_recycle_async recycle_async(type, items, item_count);
+    c_async_task<e_async_completion> async_task;
+    if (c_recycle_async::submit(&recycle_async, &async_task))
+    {
+        async_task.yield_until_done();
+    }
+    else
+    {
+        generate_event(_event_error, "autosave_queue:recycle_async_blocking: failed to submit recycle task");
+    }
+}
 
-//void delete_temp_files_async_blocking(void)
-//{
-//    mangled_ppc("?delete_temp_files_async_blocking@@YAXXZ");
-//};
-
-//public: c_async_task<void>::c_async_task<void>(void)
-//{
-//    mangled_ppc("??0?$c_async_task@X@@QAA@XZ");
-//};
-
-//void delete_temp_files(void)
-//{
-//    mangled_ppc("?delete_temp_files@@YAXXZ");
-//};
-
-//public: c_async_task<void>::~c_async_task<void>(void)
-//{
-//    mangled_ppc("??1?$c_async_task@X@@QAA@XZ");
-//};
-
-//void enumerate_async_blocking(enum e_content_item_type, struct s_autosave_queue_item *, unsigned int, unsigned int *)
-//{
-//    mangled_ppc("?enumerate_async_blocking@@YAXW4e_content_item_type@@PAUs_autosave_queue_item@@IPAI@Z");
-//};
-
-//public: c_async_task<enum e_async_completion>::~c_async_task<enum e_async_completion>(void)
-//{
-//    mangled_ppc("??1?$c_async_task@W4e_async_completion@@@@QAA@XZ");
-//};
-
-//void make_free_space(enum e_content_item_type)
-//{
-//    mangled_ppc("?make_free_space@@YAXW4e_content_item_type@@@Z");
-//};
-
-//void recycle_async_blocking(enum e_content_item_type, struct s_autosave_queue_item *, unsigned int)
-//{
-//    mangled_ppc("?recycle_async_blocking@@YAXW4e_content_item_type@@PAUs_autosave_queue_item@@I@Z");
-//};
-
-//public: c_async_task<enum e_async_completion>::c_async_task<enum e_async_completion>(void)
-//{
-//    mangled_ppc("??0?$c_async_task@W4e_async_completion@@@@QAA@XZ");
-//};
-
-//class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > async_function_make<class c_recycle_async>(class c_recycle_async *)
-//{
-//    mangled_ppc("??$async_function_make@Vc_recycle_async@@@@YA?AV?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@PAVc_recycle_async@@@Z");
-//};
-
-//bool async_function_submit<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >(class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > const &, long, long, class c_async_task<enum e_async_completion> *)
-//{
-//    mangled_ppc("??$async_function_submit@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@@YA_NABV?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z");
-//};
-
-//class c_async_function0<void, void (*)(void)> async_function_make<void>(void (*)(void))
-//{
-//    mangled_ppc("??$async_function_make@X@@YA?AV?$c_async_function0@XP6AXXZ@@P6AXXZ@Z");
-//};
-
-//bool async_function_submit<void, class c_async_function0<void, void (*)(void)> >(class c_async_function0<void, void (*)(void)> const &, long, long, class c_async_task<void> *)
-//{
-//    mangled_ppc("??$async_function_submit@XV?$c_async_function0@XP6AXXZ@@@@YA_NABV?$c_async_function0@XP6AXXZ@@JJPAV?$c_async_task@X@@@Z");
-//};
-
-//public: s_async_indirect_function0<class c_recycle_async>::s_async_indirect_function0<class c_recycle_async>(class c_recycle_async *)
-//{
-//    mangled_ppc("??0?$s_async_indirect_function0@Vc_recycle_async@@@@QAA@PAVc_recycle_async@@@Z");
-//};
-
-//public: c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> >::c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> >(struct s_async_indirect_function0<class c_recycle_async>)
-//{
-//    mangled_ppc("??0?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@QAA@U?$s_async_indirect_function0@Vc_recycle_async@@@@@Z");
-//};
-
-//public: static bool s_async_task_functions::submit<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >(class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > const &, long, long, class c_async_task<enum e_async_completion> *)
-//{
-//    mangled_ppc("??$submit@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@s_async_task_functions@@SA_NABV?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z");
-//};
-
-//public: c_async_function0<void, void (*)(void)>::c_async_function0<void, void (*)(void)>(void (*)(void))
-//{
-//    mangled_ppc("??0?$c_async_function0@XP6AXXZ@@QAA@P6AXXZ@Z");
-//};
-
-//public: static bool s_async_task_functions::submit<void, class c_async_function0<void, void (*)(void)> >(class c_async_function0<void, void (*)(void)> const &, long, long, class c_async_task<void> *)
-//{
-//    mangled_ppc("??$submit@XV?$c_async_function0@XP6AXXZ@@@s_async_task_functions@@SA_NABV?$c_async_function0@XP6AXXZ@@JJPAV?$c_async_task@X@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: static enum e_async_completion s_async_result_traits<enum e_async_completion>::get_completion(enum e_async_completion)
-//{
-//    mangled_ppc("?get_completion@?$s_async_result_traits@W4e_async_completion@@@@SA?AW4e_async_completion@@W42@@Z");
-//};
-
-//public: s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >::s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > >(class c_async_task<enum e_async_completion> *, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@@QAA@PAV?$c_async_task@W4e_async_completion@@@@ABV?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<void, class c_async_function0<void, void (*)(void)> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@XV?$c_async_function0@XP6AXXZ@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<void, class c_async_function0<void, void (*)(void)> >::s_async_callback_context<void, class c_async_function0<void, void (*)(void)> >(class c_async_task<void> *, class c_async_function0<void, void (*)(void)> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@XV?$c_async_function0@XP6AXXZ@@@@QAA@PAV?$c_async_task@X@@ABV?$c_async_function0@XP6AXXZ@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > >(long, struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@XV?$c_async_function0@XP6AXXZ@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@XV?$c_async_function0@XP6AXXZ@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: void c_async_task<enum e_async_completion>::set_result(enum e_async_completion const &)
-//{
-//    mangled_ppc("?set_result@?$c_async_task@W4e_async_completion@@@@QAAXABW4e_async_completion@@@Z");
-//};
-
-//public: enum e_async_completion c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> >::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@QAA?AW4e_async_completion@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function0<enum e_async_completion, struct s_async_indirect_function0<class c_recycle_async> > > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_function0@W4e_async_completion@@U?$s_async_indirect_function0@Vc_recycle_async@@@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: void c_async_function0<void, void (*)(void)>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function0@XP6AXXZ@@QAAXXZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > >(long, struct s_async_callback_context<void, class c_async_function0<void, void (*)(void)> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@XV?$c_async_function0@XP6AXXZ@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@XV?$c_async_function0@XP6AXXZ@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: enum e_async_completion s_async_indirect_function0<class c_recycle_async>::operator()(void)
-//{
-//    mangled_ppc("??R?$s_async_indirect_function0@Vc_recycle_async@@@@QAA?AW4e_async_completion@@XZ");
-//};
-
-//time
-//{
-//    mangled_ppc("time");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

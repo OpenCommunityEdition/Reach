@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool game_engine_sandbox_legal_status(bool display_errors);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -89,5 +89,10 @@ extern void saved_film_reference_set_display_name(
 
 /* ---------- public code */
 
+inline bool saved_film_manager_snippets_available(void)
+{
+    return false;
+}
+
 #endif // __SAVED_FILM_MANAGER_H__
 

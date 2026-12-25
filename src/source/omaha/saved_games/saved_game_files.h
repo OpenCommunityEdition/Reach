@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\saved_games\content\content_item_metadata.h"
+#include "omaha\networking\tools\network_blf.h"
 
 /* ---------- constants */
 
@@ -12,11 +13,17 @@
 
 struct s_file_reference;
 
+#pragma pack(push, 1)
 struct s_blffile_saved_game_file
 {
-    s_blffile_saved_game_file(void);
-    unsigned char m_data[752];
-};
+    s_blffile_saved_game_file(void)
+    {
+    }
+
+    s_blf_chunk_start_of_file start_of_file; // 0x0
+    s_blf_chunk_content_header content_header; // 0x30
+}; // 0x2F0
+#pragma pack(pop)
 
 /* ---------- prototypes */
 

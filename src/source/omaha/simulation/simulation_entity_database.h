@@ -41,6 +41,7 @@ public:
 /* ---------- prototypes */
 
 extern e_simulation_entity_type simulation_entity_get_type(long entity_index);
+extern long simulation_entity_get_simulation_object_glue_index(long entity_index);
 
 /* ---------- globals */
 

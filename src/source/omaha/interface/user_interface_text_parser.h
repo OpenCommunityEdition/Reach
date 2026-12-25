@@ -8,11 +8,51 @@
 
 /* ---------- definitions */
 
+typedef bool (*t_magic_string_game_tag_parser_callback)(void * data, wchar_t * buffer, long buffer_length);
+
+class c_game_tag_parser
+{
+public:
+    c_game_tag_parser(wchar_t const * tag_name);
+    virtual ~c_game_tag_parser(void);
+    virtual bool parse_tag(wchar_t const * input, long * input_offset, wchar_t * output, long output_length, long * output_offset) = 0;
+    virtual bool get_magic_string(wchar_t * buffer, long buffer_length) = 0;
+
+protected:
+    wchar_t const * m_tag_name;
+    wchar_t m_magic_character;
+};
+
+class c_simple_game_tag_parser :
+    public c_game_tag_parser
+{
+public:
+    c_simple_game_tag_parser(wchar_t const * tag_name);
+    virtual ~c_simple_game_tag_parser(void);
+    virtual bool parse_tag(wchar_t const * input, long * input_offset, wchar_t * output, long output_length, long * output_offset);
+    virtual bool get_magic_string(wchar_t * buffer, long buffer_length);
+};
+
+class c_magic_string_game_tag_parser :
+    public c_game_tag_parser
+{
+public:
+    c_magic_string_game_tag_parser(wchar_t const * tag_name, void * callback_data, t_magic_string_game_tag_parser_callback callback);
+    virtual bool parse_tag(wchar_t const * input, long * input_offset, wchar_t * output, long output_length, long * output_offset);
+    virtual bool get_magic_string(wchar_t * buffer, long buffer_length);
+
+protected:
+    void * m_callback_data;
+    t_magic_string_game_tag_parser_callback m_callback;
+};
+
 /* ---------- prototypes */
+
+extern void user_interface_text_parser_register(c_game_tag_parser * parser, long screen_index);
+extern void user_interface_text_parser_unregister(c_game_tag_parser * parser, long screen_index);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __USER_INTERFACE_TEXT_PARSER_H__
-

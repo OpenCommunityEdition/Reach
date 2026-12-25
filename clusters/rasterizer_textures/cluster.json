@@ -1,0 +1,63 @@
+{
+  "cluster": "rasterizer_textures",
+  "description": "Swarm Batch 6: source/omaha/rasterizer/rasterizer_textures.cpp (7 funcs, 1144B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_main.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/rasterizer/rasterizer_textures.h"
+  ],
+  "functions": [
+    {
+      "name": "texture_lock@c_rasterizer",
+      "symbol": "?texture_lock@c_rasterizer@@SAPAXVc_rasterizer_texture_ref@@JPAJ@Z",
+      "rva": "0x827061E8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+    },
+    {
+      "name": "texture_unlock@c_rasterizer",
+      "symbol": "?texture_unlock@c_rasterizer@@SAXVc_rasterizer_texture_ref@@@Z",
+      "rva": "0x82706298",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+    },
+    {
+      "name": "get_xenon_d3d_format@c_rasterizer_texture_ref",
+      "symbol": "?get_xenon_d3d_format@c_rasterizer_texture_ref@@SAKPBUbitmap_data@@@Z",
+      "rva": "0x827062E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+    },
+    {
+      "name": "lock@c_rasterizer_texture_ref",
+      "symbol": "?lock@c_rasterizer_texture_ref@@QAAPAXPAJ@Z",
+      "rva": "0x827063A8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+    },
+    {
+      "name": "unlock@c_rasterizer_texture_ref",
+      "symbol": "?unlock@c_rasterizer_texture_ref@@QAAXXZ",
+      "rva": "0x82706420",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+    },
+    {
+      "name": "bitmap_format_to_hardware_format_pc_unchecked@c_rasterizer",
+      "symbol": "?bitmap_format_to_hardware_format_pc_unchecked@c_rasterizer@@SAKF_N00@Z",
+      "rva": "0x82706458",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+    },
+    {
+      "name": "bitmap_format_to_hardware_format@c_rasterizer",
+      "symbol": "?bitmap_format_to_hardware_format@c_rasterizer@@SAKF_N00@Z",
+      "rva": "0x827065C8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures.cpp"
+    }
+  ]
+}

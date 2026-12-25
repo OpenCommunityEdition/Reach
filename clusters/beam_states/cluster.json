@@ -1,0 +1,99 @@
+{
+  "cluster": "beam_states",
+  "description": "Swarm Batch 6: source/omaha/effects/beam_states.cpp (12 funcs, 1636B .text)",
+  "tus": [
+    "src/source/omaha/effects/beam_states.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/beam_definitions.h",
+    "src/source/omaha/effects/beam_states.h",
+    "src/source/omaha/effects/beams.h",
+    "src/source/omaha/render/render.h"
+  ],
+  "functions": [
+    {
+      "name": "allocate_random_seed@c_beam_states",
+      "symbol": "?allocate_random_seed@c_beam_states@@SAXPAKPAE@Z",
+      "rva": "0x82EA3B18",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "update_states@c_beam_states",
+      "symbol": "?update_states@c_beam_states@@QAAXK@Z",
+      "rva": "0x82EA3CD8",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "get_age@c_beam_system",
+      "symbol": "?get_age@c_beam_system@@QBAMXZ",
+      "rva": "0x82EA3F00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "get_effect_scale_a@c_beam_system",
+      "symbol": "?get_effect_scale_a@c_beam_system@@QBAMXZ",
+      "rva": "0x82EA3F10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "get_effect_scale_b@c_beam_system",
+      "symbol": "?get_effect_scale_b@c_beam_system@@QBAMXZ",
+      "rva": "0x82EA3F20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "get_lod@c_beam_system",
+      "symbol": "?get_lod@c_beam_system@@QBAJXZ",
+      "rva": "0x82EA3F30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "get_random_seed@c_beam",
+      "symbol": "?get_random_seed@c_beam@@QBAMJ@Z",
+      "rva": "0x82EA3F40",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "get_beam_system_used_states@c_beam_states",
+      "symbol": "?get_beam_system_used_states@c_beam_states@@QBAKXZ",
+      "rva": "0x82EA3F60",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "set_beam_system@c_beam_states",
+      "symbol": "?set_beam_system@c_beam_states@@QAAXPBVc_beam_system@@@Z",
+      "rva": "0x82EA4000",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "invalidate_states@c_beam_states",
+      "symbol": "?invalidate_states@c_beam_states@@QAAXK@Z",
+      "rva": "0x82EA40A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "set_beam_location@c_beam_states",
+      "symbol": "?set_beam_location@c_beam_states@@QAAXPBVc_beam_location@@@Z",
+      "rva": "0x82EA40C8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    },
+    {
+      "name": "set_beam@c_beam_states",
+      "symbol": "?set_beam@c_beam_states@@QAAXPBVc_beam@@@Z",
+      "rva": "0x82EA4128",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/beam_states.cpp"
+    }
+  ]
+}

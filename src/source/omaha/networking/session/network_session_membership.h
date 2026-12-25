@@ -166,6 +166,7 @@ public:
     void set_peer_connection_state(long peer_index, e_network_session_peer_state state);
     void set_peer_needs_reestablishment(long peer_index, bool needs_reestablishment);
     bool all_peers_have_connectivity_information(void) const;
+    bool all_peers_established(void) const;
     bool any_peer_has_full_connectivity(void) const;
     void get_peer_unique_identifier(long peer_index, s_transport_unique_identifier * out_unique_identifier) const;
 

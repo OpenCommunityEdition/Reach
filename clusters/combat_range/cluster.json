@@ -1,0 +1,120 @@
+{
+  "cluster": "combat_range",
+  "description": "Swarm Batch 6: source/omaha/ai/combat_range.cpp (15 funcs, 2528B .text)",
+  "tus": [
+    "src/source/omaha/ai/combat_range.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/character_definitions.h",
+    "src/source/omaha/ai/combat_range.h",
+    "src/source/omaha/units/bipeds.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "place_actor@c_combat_range",
+      "symbol": "?place_actor@c_combat_range@@QAA_NJ@Z",
+      "rva": "0x83978870",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "set_weapon_range_from_actor@c_combat_range",
+      "symbol": "?set_weapon_range_from_actor@c_combat_range@@QAA_NJ@Z",
+      "rva": "0x839789B8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "get_actor_weapon_bounds@c_combat_range",
+      "symbol": "?get_actor_weapon_bounds@c_combat_range@@SA_NJPAM00@Z",
+      "rva": "0x83978B28",
+      "size_bytes": 924,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "get_actor_max_firing_range@c_combat_range",
+      "symbol": "?get_actor_max_firing_range@c_combat_range@@SAMJ@Z",
+      "rva": "0x83978EC8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "set_custom_weapon_range@c_combat_range",
+      "symbol": "?set_custom_weapon_range@c_combat_range@@QAAXMMM@Z",
+      "rva": "0x83978F10",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8500AFB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8500AFE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8500B010",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8500B178",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8500B1A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8500B1D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8500B208",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8500B238",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8500B268",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x8500B298",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/combat_range.cpp"
+    }
+  ]
+}

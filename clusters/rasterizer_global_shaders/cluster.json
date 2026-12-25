@@ -1,0 +1,48 @@
+{
+  "cluster": "rasterizer_global_shaders",
+  "description": "Swarm Batch 6: source/omaha/rasterizer/rasterizer_global_shaders.cpp (5 funcs, 1884B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_global_shaders.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_global_shaders.h",
+    "src/source/omaha/rasterizer/rasterizer_global_shaders_bytecode.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_rasterizer_global_shaders",
+      "symbol": "?initialize@c_rasterizer_global_shaders@@SAXXZ",
+      "rva": "0x8268FF00",
+      "size_bytes": 628,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_shaders.cpp"
+    },
+    {
+      "name": "dispose@c_rasterizer_global_shaders",
+      "symbol": "?dispose@c_rasterizer_global_shaders@@SAXXZ",
+      "rva": "0x82690178",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_shaders.cpp"
+    },
+    {
+      "name": "setup_global_shader@c_rasterizer_global_shaders",
+      "symbol": "?setup_global_shader@c_rasterizer_global_shaders@@SAXW4e_global_shader_type@@@Z",
+      "rva": "0x826902D8",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_shaders.cpp"
+    },
+    {
+      "name": "get_global_vertex_shader_code@c_rasterizer_global_shaders",
+      "symbol": "?get_global_vertex_shader_code@c_rasterizer_global_shaders@@CAPBKW4e_global_shader_type@@@Z",
+      "rva": "0x82690450",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_shaders.cpp"
+    },
+    {
+      "name": "get_global_pixel_shader_code@c_rasterizer_global_shaders",
+      "symbol": "?get_global_pixel_shader_code@c_rasterizer_global_shaders@@CAPBKW4e_global_shader_type@@@Z",
+      "rva": "0x82690558",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_shaders.cpp"
+    }
+  ]
+}

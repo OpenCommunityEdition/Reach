@@ -1,0 +1,281 @@
+{
+  "cluster": "life_cycle_handler_matchmaking_find_and_assemble_match",
+  "description": "Swarm Batch 6: source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp (38 funcs, 8028B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.h",
+    "src/source/omaha/networking/logic/network_join.h",
+    "src/source/omaha/networking/network_time.h",
+    "src/source/omaha/networking/session/network_session_membership.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?initialize@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAAXPAVc_life_cycle_state_manager@@@Z",
+      "rva": "0x829C65D0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "dispose@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?dispose@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAAXXZ",
+      "rva": "0x829C6680",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "get_progress@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?get_progress@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAAXPAUs_life_cycle_matchmaking_progress@@@Z",
+      "rva": "0x829C66A8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "get_search_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?get_search_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAA_NPAUs_matchmaking_search_party_properties@@@Z",
+      "rva": "0x829C66F0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "get_gather_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?get_gather_party_properties@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QAA_NPAUs_matchmaking_gather_party_properties@@@Z",
+      "rva": "0x829C6750",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "is_gathering@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?is_gathering@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@QBA_NXZ",
+      "rva": "0x829C67C0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXXZ",
+      "rva": "0x829C6800",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_for_state_transition@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAA?AW4e_life_cycle_state_transition_type@@J@Z",
+      "rva": "0x829C69D8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "enter@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?enter@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z",
+      "rva": "0x829C6B78",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "exit@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?exit@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXPAVc_life_cycle_state_handler@@@Z",
+      "rva": "0x829C6CB8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "handle_missing_required_session_parameter@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?handle_missing_required_session_parameter@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@UAAXW4e_life_cycle_session_type@@@Z",
+      "rva": "0x829C6DC8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "continue_updating_posse@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?continue_updating_posse@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAA_NXZ",
+      "rva": "0x829C6EC0",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "continue_updating_group@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?continue_updating_group@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAA_NXZ",
+      "rva": "0x829C7050",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_group@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_group@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ",
+      "rva": "0x829C7288",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_posse@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_posse@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ",
+      "rva": "0x829C7338",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_role@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_role@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ",
+      "rva": "0x829C73D0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_progress@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_progress@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ",
+      "rva": "0x829C7580",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_gathering@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_gathering@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ",
+      "rva": "0x829C7600",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_searching@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_searching@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ",
+      "rva": "0x829C77A8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "update_leaving@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?update_leaving@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAAXXZ",
+      "rva": "0x829C7828",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x829C7A20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x829C7A50",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x829C7AA0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x829C7AC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "build_gather_start_flags@c_life_cycle_state_handler_matchmaking_find_and_assemble_match",
+      "symbol": "?build_gather_start_flags@c_life_cycle_state_handler_matchmaking_find_and_assemble_match@@AAA?AV?$c_flags@W4e_life_cycle_component_gather_start_flags@@E$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x829C7AD8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84EE39B0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84EE3A50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84EE3A80",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84EE3C60",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84EE3C78",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84EE3FF8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84EE4128",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84EE4140",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84EE41B0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84EE4278",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EE42A8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EE4320",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EE4338",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_match.cpp"
+    }
+  ]
+}

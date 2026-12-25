@@ -14,6 +14,8 @@ enum e_vehicle_type
 
 /* ---------- definitions */
 
+struct s_damage_owner;
+
 struct s_vehicle_physics_cache
 {
     unsigned char pad[32];
@@ -22,5 +24,10 @@ struct s_vehicle_physics_cache
 /* ---------- prototypes */
 
 extern e_vehicle_type vehicle_get_type(long vehicle_index);
+extern bool vehicle_get_auto_turret_damage_owner(long object_index, s_damage_owner * damage_owner);
+
+/* ---------- globals */
+
+/* ---------- public code */
 
 #endif // __VEHICLES_H__

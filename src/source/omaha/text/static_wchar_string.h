@@ -15,6 +15,7 @@ public:
     c_static_wchar_string(void);
     void clear(void);
     wchar_t const * get_string(void) const;
+    wchar_t * copy_to(wchar_t * buffer, unsigned int buffer_size) const;
     operator wchar_t const *(void) const;
     unsigned int max_length(void) const
     {

@@ -11,4 +11,8 @@ enum e_biped_flag
     k_biped_flag_count = 17,
 };
 
+/* ---------- prototypes */
+
+extern long biped_get_current_weapon(long biped_index);
+
 #endif // __BIPEDS_H__

@@ -1,0 +1,92 @@
+{
+  "cluster": "contrail_states",
+  "description": "Swarm Batch 6: source/omaha/effects/contrail_states.cpp (11 funcs, 2388B .text)",
+  "tus": [
+    "src/source/omaha/effects/contrail_states.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/render_time.h",
+    "src/source/omaha/effects/contrail_definitions.h",
+    "src/source/omaha/effects/contrail_states.h",
+    "src/source/omaha/effects/contrails.h"
+  ],
+  "functions": [
+    {
+      "name": "allocate_random_seed@c_contrail_states",
+      "symbol": "?allocate_random_seed@c_contrail_states@@SAXPAKPAE@Z",
+      "rva": "0x82ECD768",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "update_states@c_contrail_states",
+      "symbol": "?update_states@c_contrail_states@@QAAXK@Z",
+      "rva": "0x82ECDAD8",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "get_effect_scale_b@c_contrail_system",
+      "symbol": "?get_effect_scale_b@c_contrail_system@@QBAMXZ",
+      "rva": "0x82ECDD60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "get_lod@c_contrail_system",
+      "symbol": "?get_lod@c_contrail_system@@QBAJXZ",
+      "rva": "0x82ECDD70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "get_velocity@c_contrail_location",
+      "symbol": "?get_velocity@c_contrail_location@@QBAPBTvector3d@@XZ",
+      "rva": "0x82ECDD80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "get_random_seed@c_contrail",
+      "symbol": "?get_random_seed@c_contrail@@QBAMJ@Z",
+      "rva": "0x82ECDD90",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "get_random_seed@c_contrail_profile",
+      "symbol": "?get_random_seed@c_contrail_profile@@QBAMJ@Z",
+      "rva": "0x82ECDE20",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "get_contrail_system_used_states@c_contrail_states",
+      "symbol": "?get_contrail_system_used_states@c_contrail_states@@QBAKXZ",
+      "rva": "0x82ECDEC8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "set_contrail_system@c_contrail_states",
+      "symbol": "?set_contrail_system@c_contrail_states@@QAAXPBVc_contrail_system@@@Z",
+      "rva": "0x82ECDF68",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "set_contrail_location@c_contrail_states",
+      "symbol": "?set_contrail_location@c_contrail_states@@QAAXPBVc_contrail_location@@@Z",
+      "rva": "0x82ECE010",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    },
+    {
+      "name": "set_contrail@c_contrail_states",
+      "symbol": "?set_contrail@c_contrail_states@@QAAXPBVc_contrail@@@Z",
+      "rva": "0x82ECE070",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/contrail_states.cpp"
+    }
+  ]
+}

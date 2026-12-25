@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "baselib\system_time_xenon.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -19,6 +21,10 @@ struct s_network_time_globals
     c_network_session_manager * session_manager;
 };
 
+/* ---------- globals */
+
+extern s_network_time_globals network_time_globals;
+
 /* ---------- prototypes */
 
 extern void network_time_lock(bool locked);
@@ -28,14 +34,34 @@ extern bool network_session_time_exists(s_transport_secure_identifier const * se
 extern unsigned long network_session_time_get_time(s_transport_secure_identifier const * session_id);
 extern bool network_session_time_get_id_and_time(long session_index, s_transport_secure_identifier * session_id, unsigned long * time);
 
-extern long network_time_since(unsigned long timestamp);
-extern unsigned long network_time_get(void);
-extern unsigned long network_time_get_exact(void);
-extern long network_time_difference_msec(unsigned long start_time, unsigned long end_time);
+inline long network_time_difference_msec(unsigned long start_time, unsigned long end_time)
+{
+    return end_time - start_time;
+}
 
-/* ---------- globals */
+inline unsigned long network_time_get_exact(void)
+{
+    return system_milliseconds();
+}
 
-extern s_network_time_globals network_time_globals;
+inline unsigned long network_time_get(void)
+{
+    unsigned long time;
+    if (network_time_globals.clock_paused)
+    {
+        time = network_time_globals.time;
+    }
+    else
+    {
+        time = network_time_get_exact();
+    }
+    return time;
+}
+
+inline long network_time_since(unsigned long timestamp)
+{
+    return network_time_difference_msec(timestamp, network_time_get());
+}
 
 /* ---------- public code */
 

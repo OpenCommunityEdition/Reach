@@ -29,6 +29,8 @@ enum e_tessellation_primitive_type
 
 /* ---------- definitions */
 
+class c_rasterizer_texture_ref;
+
 class c_rasterizer_index_buffer
 {
 public:
@@ -81,6 +83,12 @@ public:
     static unsigned long rasterizer_insert_fence(void);
     static void rasterizer_block_on_fence(unsigned long fence);
     static bool rasterizer_is_fence_pending(unsigned long fence);
+
+    static void * texture_lock(c_rasterizer_texture_ref texture, long level, long * pitch);
+    static void texture_unlock(c_rasterizer_texture_ref texture);
+    static unsigned long bitmap_format_to_hardware_format_xenon_unchecked(short format, bool tiled, bool color_srgb, bool alpha_srgb);
+    static unsigned long bitmap_format_to_hardware_format_pc_unchecked(short format, bool tiled, bool color_srgb, bool alpha_srgb);
+    static unsigned long bitmap_format_to_hardware_format(short format, bool tiled, bool color_srgb, bool alpha_srgb);
 
 private:
     static D3DDevice * g_device;

@@ -11,6 +11,7 @@
 #include "omaha\objects\object_types.h"
 #include "baselib\synchronized_value_windows.h"
 
+struct s_damage_owner;
 struct s_location;
 
 /* ---------- constants */
@@ -187,7 +188,9 @@ struct s_unit_data_offsets
     unsigned char pad330[0x338 - 0x330];
     float m_unknown_338;
     float m_unknown_33C;
-    unsigned char pad340[0x4E4 - 0x340];
+    unsigned char pad340[0x388 - 0x340];
+    long motion_control_unit_index;
+    unsigned char pad38C[0x4E4 - 0x38C];
     s_unit_recent_damage recent_damage[4];
     unsigned char pad544[0x560 - 0x544];
     object_header_block_reference animation_storage;
@@ -248,7 +251,9 @@ extern void object_delete_immediately(long object_index);
 extern char const * object_describe(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
+extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
 extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
+extern void object_get_damage_owner(long object_index, s_damage_owner * damage_owner);
 extern void object_get_velocities(long object_index, vector3d * linear_velocity, vector3d * angular_velocity);
 extern void object_set_velocities(long object_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
 extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);

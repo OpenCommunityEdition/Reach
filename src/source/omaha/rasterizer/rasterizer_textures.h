@@ -21,10 +21,14 @@ public:
     static c_rasterizer_texture_ref allocate(bitmap_data const * bitmap);
     static void release(c_rasterizer_texture_ref & texture);
     static void initialize_xenon_texture_header(bitmap_data const * bitmap, struct D3DBaseTexture * texture);
+    static unsigned long get_xenon_d3d_format(bitmap_data const * bitmap);
 
     void clear(void);
     bool valid(void) const;
     void copy_from_bitmap(bitmap_data const * bitmap);
+    D3DBaseTexture * get_d3d_texture(void) const;
+    void * lock(long * pitch);
+    void unlock(void);
 
 private:
     long m_datum_index;

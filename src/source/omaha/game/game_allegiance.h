@@ -23,6 +23,7 @@ class c_game_team
 public:
     c_game_team(void);
     void clear(void);
+    bool is_valid(void) const;
     c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum, s_default_enum_string_resolver> get_multiplayer_team(void) const;
 
     c_enum_no_init<e_campaign_team, char, k_campaign_team_none, k_campaign_team_count, s_default_enum_string_resolver> m_campaign_team;

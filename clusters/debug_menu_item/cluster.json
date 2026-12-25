@@ -1,0 +1,147 @@
+{
+  "cluster": "debug_menu_item",
+  "description": "Swarm Batch 6: source/omaha/interface/debug_menu/debug_menu_item.cpp (19 funcs, 1968B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/debug_menu/debug_menu.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_main.h"
+  ],
+  "functions": [
+    {
+      "name": "2c_debug_menu_item",
+      "symbol": "??2c_debug_menu_item@@SAPAXI@Z",
+      "rva": "0x84BAA6A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "2c_debug_menu_item",
+      "symbol": "??2c_debug_menu_item@@SAPAXIPAX@Z",
+      "rva": "0x84BAA6D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "0c_debug_menu_item",
+      "symbol": "??0c_debug_menu_item@@QAA@PAVc_debug_menu@@PBD0_N2@Z",
+      "rva": "0x84BAA6E0",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "set_active@c_debug_menu_item",
+      "symbol": "?set_active@c_debug_menu_item@@QAAX_N@Z",
+      "rva": "0x84BAA808",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item",
+      "symbol": "?notify_left@c_debug_menu_item@@UAAXXZ",
+      "rva": "0x84BAA820",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item",
+      "symbol": "?notify_right@c_debug_menu_item@@UAAXXZ",
+      "rva": "0x84BAA828",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "set_data@c_debug_menu_item",
+      "symbol": "?set_data@c_debug_menu_item@@QAAXJ@Z",
+      "rva": "0x84BAA830",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "1c_debug_menu_item",
+      "symbol": "??1c_debug_menu_item@@QAA@XZ",
+      "rva": "0x84BAA848",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "update@c_debug_menu_item",
+      "symbol": "?update@c_debug_menu_item@@UAAXXZ",
+      "rva": "0x84BAA8B8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "get_enabled_color@c_debug_menu_item",
+      "symbol": "?get_enabled_color@c_debug_menu_item@@UAAPBTargb_color@@XZ",
+      "rva": "0x84BAA8C0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "get_background_color@c_debug_menu_item",
+      "symbol": "?get_background_color@c_debug_menu_item@@UAAPBTargb_color@@XZ",
+      "rva": "0x84BAA910",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "render@c_debug_menu_item",
+      "symbol": "?render@c_debug_menu_item@@UAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z",
+      "rva": "0x84BAAAD8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "get_menu@c_debug_menu_item",
+      "symbol": "?get_menu@c_debug_menu_item@@QAAPAVc_debug_menu@@XZ",
+      "rva": "0x84BAABC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "set_name@c_debug_menu_item",
+      "symbol": "?set_name@c_debug_menu_item@@QAAXPBD@Z",
+      "rva": "0x84BAABD8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "get_name@c_debug_menu_item",
+      "symbol": "?get_name@c_debug_menu_item@@QBAPBDXZ",
+      "rva": "0x84BAAC90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "get_is_selection@c_debug_menu_item",
+      "symbol": "?get_is_selection@c_debug_menu_item@@IAA_NXZ",
+      "rva": "0x84BAACC8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "get_index@c_debug_menu_item",
+      "symbol": "?get_index@c_debug_menu_item@@IAAFXZ",
+      "rva": "0x84BAAD20",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_item",
+      "symbol": "?notify_selected@c_debug_menu_item@@UAAXXZ",
+      "rva": "0x84BAADF8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    },
+    {
+      "name": "open@c_debug_menu_item",
+      "symbol": "?open@c_debug_menu_item@@UAAXXZ",
+      "rva": "0x84BAAE38",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item.cpp"
+    }
+  ]
+}

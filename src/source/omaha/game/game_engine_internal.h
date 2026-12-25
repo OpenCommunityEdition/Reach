@@ -11,6 +11,13 @@
 
 /* ---------- definitions */
 
+class c_game_engine_scope_lock
+{
+public:
+    c_game_engine_scope_lock(void);
+    ~c_game_engine_scope_lock(void);
+};
+
 struct s_player_navpoint_data
 {
     bool last_living_location_valid;

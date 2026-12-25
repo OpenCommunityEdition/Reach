@@ -101,6 +101,21 @@ struct unit_seat_source
     unit_seat const * seat; // 0x8
 };
 
+class c_multi_unit_passenger_iterator
+{
+private:
+    long m_primary_unit_index; // 0x0
+    long m_current_unit_index; // 0x4
+    long m_next_child_index;   // 0x8
+public:
+    long m_passenger_parent_unit_index; // 0xC
+    long m_passenger_unit_index;        // 0x10
+    short m_passenger_seat_index;       // 0x14
+
+    void begin(long unit_index);
+    bool next(void);
+};
+
 extern short unit_get_all_seats(long unit_index, unit_seat_source * out_seats, short maximum_seat_count, bool include_children);
 extern bool unit_seat_filled(long unit_index, short seat_index);
 

@@ -1,0 +1,122 @@
+{
+  "cluster": "version",
+  "description": "Swarm Batch 6: source/core/corelib/config/version.cpp (16 funcs, 1724B .text)",
+  "tus": [
+    "src/source/core/corelib/config/version.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "version_is_tracked_build",
+      "symbol": "?version_is_tracked_build@@YA_NXZ",
+      "rva": "0x827A1008",
+      "size_bytes": 12,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_full_string",
+      "symbol": "?version_get_full_string@@YAPBDXZ",
+      "rva": "0x827A1018",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_build_string",
+      "symbol": "?version_get_build_string@@YAPBDXZ",
+      "rva": "0x827A1028",
+      "size_bytes": 12,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_build_name",
+      "symbol": "?version_get_build_name@@YAPBDXZ",
+      "rva": "0x827A1038",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_build_identifier_string",
+      "symbol": "?version_get_build_identifier_string@@YAPBDXZ",
+      "rva": "0x827A1048",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_build_number",
+      "symbol": "?version_get_build_number@@YAJXZ",
+      "rva": "0x827A1058",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_build_number_sequence_identifier",
+      "symbol": "?version_get_build_number_sequence_identifier@@YAJXZ",
+      "rva": "0x827A1068",
+      "size_bytes": 8,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_build_identifier",
+      "symbol": "?version_get_build_identifier@@YA_JXZ",
+      "rva": "0x827A1070",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_target_application",
+      "symbol": "?version_get_target_application@@YAPBDXZ",
+      "rva": "0x827A1080",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_target_variant",
+      "symbol": "?version_get_target_variant@@YAPBDXZ",
+      "rva": "0x827A1090",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_target_configuration",
+      "symbol": "?version_get_target_configuration@@YAPBDXZ",
+      "rva": "0x827A10A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_project_name",
+      "symbol": "?version_get_project_name@@YAPBDXZ",
+      "rva": "0x827A10B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_project_xsync_directory",
+      "symbol": "?version_get_project_xsync_directory@@YAPBDXZ",
+      "rva": "0x827A10C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_project_branch_name",
+      "symbol": "?version_get_project_branch_name@@YAPBDXZ",
+      "rva": "0x827A10D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_get_project_executable_name",
+      "symbol": "?version_get_project_executable_name@@YAPBDXZ",
+      "rva": "0x827A10E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    },
+    {
+      "name": "version_set_project",
+      "symbol": "?version_set_project@@YAXPBUs_project_version@@@Z",
+      "rva": "0x827A10F0",
+      "size_bytes": 1500,
+      "tu_file": "src/source/core/corelib/config/version.cpp"
+    }
+  ]
+}

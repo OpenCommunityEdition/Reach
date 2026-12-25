@@ -1,0 +1,55 @@
+{
+  "cluster": "megalogamengine_player_objective_data",
+  "description": "Swarm Batch 6: source/blamlib/megalogamengine_player_objective_data.cpp (6 funcs, 1164B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_player_objective_data.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_player_objective_data.h",
+    "src/source/omaha/game/megalogamengine/megalogamengine_text.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@s_player_objective_data",
+      "symbol": "?initialize@s_player_objective_data@@QAAXXZ",
+      "rva": "0x8315B570",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/megalogamengine_player_objective_data.cpp"
+    },
+    {
+      "name": "build_update@s_player_objective_data",
+      "symbol": "?build_update@s_player_objective_data@@QBA_NPAU1@@Z",
+      "rva": "0x8315B5C0",
+      "size_bytes": 328,
+      "tu_file": "src/source/blamlib/megalogamengine_player_objective_data.cpp"
+    },
+    {
+      "name": "apply_update@s_player_objective_data",
+      "symbol": "?apply_update@s_player_objective_data@@QAAXPBU1@@Z",
+      "rva": "0x8315B708",
+      "size_bytes": 320,
+      "tu_file": "src/source/blamlib/megalogamengine_player_objective_data.cpp"
+    },
+    {
+      "name": "encode@s_player_objective_data",
+      "symbol": "?encode@s_player_objective_data@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8315B848",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/megalogamengine_player_objective_data.cpp"
+    },
+    {
+      "name": "decode@s_player_objective_data",
+      "symbol": "?decode@s_player_objective_data@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8315B8A0",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/megalogamengine_player_objective_data.cpp"
+    },
+    {
+      "name": "$write_index@$0IA@J@c_bitstream",
+      "symbol": "??$write_index@$0IA@J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x8315B8F8",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/megalogamengine_player_objective_data.cpp"
+    }
+  ]
+}

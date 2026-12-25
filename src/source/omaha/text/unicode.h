@@ -13,10 +13,10 @@
 extern wchar_t * ustrncpy(wchar_t * s1, wchar_t const * s2, long size);
 extern wchar_t * ustrnzcpy(wchar_t * s1, wchar_t const * s2, long s1_size);
 extern int ustrncmp(wchar_t const * s1, wchar_t const * s2, long size);
+extern int usnzprintf(wchar_t * buffer, long buffer_size, wchar_t const * format, ...);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __UNICODE_H__
-

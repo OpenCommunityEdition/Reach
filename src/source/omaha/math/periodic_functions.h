@@ -40,6 +40,11 @@ enum e_transition_function
 	k_transition_functions_count
 };
 
+enum
+{
+	FUNCTION_TABLE_SIZE = 1024,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

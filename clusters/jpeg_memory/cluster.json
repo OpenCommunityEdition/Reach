@@ -1,0 +1,85 @@
+{
+  "cluster": "jpeg_memory",
+  "description": "libjpeg jmemsys backend that forwards to a c_jpeg_allocator taken from cinfo->client_data (c_jpeg_operator) (10 functions, 696 B .text)",
+  "tus": [
+    "src/source/interfacelib/jpeg_memory.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/jpeg_memory.h",
+    "src/libjpeg/jpeglib.h",
+    "src/libjpeg/jerror.h",
+    "src/libjpeg/jmemsys.h"
+  ],
+  "functions": [
+    {
+      "name": "jpeg_get_small",
+      "symbol": "jpeg_get_small",
+      "rva": "0x84CF8BE0",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "get_allocator",
+      "symbol": "?get_allocator@@YAPAVc_jpeg_allocator@@PAUjpeg_common_struct@@@Z",
+      "rva": "0x84CF8C30",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "c_jpeg_operator::get_allocator",
+      "symbol": "?get_allocator@c_jpeg_operator@@QBAPAVc_jpeg_allocator@@XZ",
+      "rva": "0x84CF8C68",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "jpeg_free_small",
+      "symbol": "jpeg_free_small",
+      "rva": "0x84CF8C78",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "jpeg_get_large",
+      "symbol": "jpeg_get_large",
+      "rva": "0x84CF8CD0",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "jpeg_free_large",
+      "symbol": "jpeg_free_large",
+      "rva": "0x84CF8D20",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "jpeg_mem_available",
+      "symbol": "jpeg_mem_available",
+      "rva": "0x84CF8D78",
+      "size_bytes": 92,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "jpeg_open_backing_store",
+      "symbol": "jpeg_open_backing_store",
+      "rva": "0x84CF8DD8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "jpeg_mem_init",
+      "symbol": "jpeg_mem_init",
+      "rva": "0x84CF8E28",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    },
+    {
+      "name": "jpeg_mem_term",
+      "symbol": "jpeg_mem_term",
+      "rva": "0x84CF8E70",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "cluster": "persist",
+  "description": "c_persist_stream base virtuals (reserve_write, seek_to_align_absolute_position, position-relative helpers, get_ancestor_stream, read_bs/write_bs) plus the real_quaternion byte-swap definition and its initializer (9 functions, 1540 B .text)",
+  "tus": [
+    "src/source/omaha/memory/persist.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/persist.h"
+  ],
+  "functions": [
+    {
+      "name": "c_persist_stream::reserve_write",
+      "symbol": "?reserve_write@c_persist_stream@@UAA_NKK@Z",
+      "rva": "0x833D8618",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "c_persist_stream::seek_to_align_absolute_position",
+      "symbol": "?seek_to_align_absolute_position@c_persist_stream@@UAA_NJPAK@Z",
+      "rva": "0x833D8630",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "c_persist_stream::get_position_relative_to_stream",
+      "symbol": "?get_position_relative_to_stream@c_persist_stream@@UAA_NPAV1@PAK@Z",
+      "rva": "0x833D8700",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "c_persist_stream::get_absolute_position_relative_to_stream",
+      "symbol": "?get_absolute_position_relative_to_stream@c_persist_stream@@UAA_NPAV1@KPAK@Z",
+      "rva": "0x833D8800",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "c_persist_stream::get_ancestor_stream",
+      "symbol": "?get_ancestor_stream@c_persist_stream@@UAAPAV1@XZ",
+      "rva": "0x833D88F8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "c_persist_stream::read_bs",
+      "symbol": "?read_bs@c_persist_stream@@UAA_NPAXJJPAUbyte_swap_definition@@@Z",
+      "rva": "0x833D8908",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "c_persist_stream::write_bs",
+      "symbol": "?write_bs@c_persist_stream@@UAA_NPAXJJPAUbyte_swap_definition@@@Z",
+      "rva": "0x833D8A60",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "?get_bs_definition@?$c_byte_swap_traits@Ureal32_quaternion@@@@SAPAUbyte_swap_definition@@XZ",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Ureal32_quaternion@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833D8BE0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Ureal32_quaternion@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Ureal32_quaternion@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84FC5168",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/persist.cpp"
+    }
+  ]
+}

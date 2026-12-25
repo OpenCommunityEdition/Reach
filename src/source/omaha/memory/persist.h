@@ -29,7 +29,7 @@ public:
     virtual bool get_absolute_position_relative_to_stream(c_persist_stream * other, unsigned long offset, unsigned long * position);
     virtual c_persist_stream * get_ancestor_stream(void);
     virtual bool read_bs(void * buffer, long element_size, long count, byte_swap_definition * bs_definition);
-    virtual bool write_bs(void const * buffer, long element_size, long count, byte_swap_definition * bs_definition);
+    virtual bool write_bs(void * buffer, long element_size, long count, byte_swap_definition * bs_definition);
 
     template<typename t_type>
     bool write_typed(t_type * data, long count)

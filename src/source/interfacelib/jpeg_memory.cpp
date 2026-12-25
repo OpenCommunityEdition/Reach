@@ -1,3 +1,4 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\jpeg_memory.cpp"
 /* ---------- headers */
 
 #include "interfacelib\jpeg_memory.h"
@@ -8,72 +9,63 @@
 
 /* ---------- prototypes */
 
+inline c_jpeg_allocator * get_allocator(j_common_ptr cinfo);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
+void * jpeg_get_small(j_common_ptr cinfo, size_t sizeofobject)
+{
+    c_jpeg_allocator * allocator = get_allocator(cinfo);
+    return allocator->allocate_small(sizeofobject);
+}
+
+void jpeg_free_small(j_common_ptr cinfo, void * object, size_t sizeofobject)
+{
+    c_jpeg_allocator * allocator = get_allocator(cinfo);
+    allocator->free_small(object, sizeofobject);
+}
+
+void * jpeg_get_large(j_common_ptr cinfo, size_t sizeofobject)
+{
+    c_jpeg_allocator * allocator = get_allocator(cinfo);
+    return allocator->allocate_large(sizeofobject);
+}
+
+void jpeg_free_large(j_common_ptr cinfo, void * object, size_t sizeofobject)
+{
+    c_jpeg_allocator * allocator = get_allocator(cinfo);
+    allocator->free_large(object, sizeofobject);
+}
+
+long jpeg_mem_available(j_common_ptr cinfo, long min_bytes_needed, long max_bytes_needed, long already_allocated)
+{
+    c_jpeg_allocator * allocator = get_allocator(cinfo);
+    return allocator->get_available_memory(min_bytes_needed, max_bytes_needed, already_allocated);
+}
+
+void jpeg_open_backing_store(j_common_ptr cinfo, backing_store_ptr info, long total_bytes_needed)
+{
+    ERREXIT(cinfo, JERR_NO_BACKING_STORE);
+}
+
+long jpeg_mem_init(j_common_ptr cinfo)
+{
+    c_jpeg_allocator * allocator = get_allocator(cinfo);
+    return allocator->initialize();
+}
+
+void jpeg_mem_term(j_common_ptr cinfo)
+{
+    c_jpeg_allocator * allocator = get_allocator(cinfo);
+    allocator->dispose();
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// jpeg_get_small;
-// class c_jpeg_allocator * get_allocator(struct jpeg_common_struct *);
-// public: class c_jpeg_allocator * c_jpeg_operator::get_allocator(void) const;
-// jpeg_free_small;
-// jpeg_get_large;
-// jpeg_free_large;
-// jpeg_mem_available;
-// jpeg_open_backing_store;
-// jpeg_mem_init;
-// jpeg_mem_term;
-
-//jpeg_get_small
-//{
-//    mangled_ppc("jpeg_get_small");
-//};
-
-//class c_jpeg_allocator * get_allocator(struct jpeg_common_struct *)
-//{
-//    mangled_ppc("?get_allocator@@YAPAVc_jpeg_allocator@@PAUjpeg_common_struct@@@Z");
-//};
-
-//public: class c_jpeg_allocator * c_jpeg_operator::get_allocator(void) const
-//{
-//    mangled_ppc("?get_allocator@c_jpeg_operator@@QBAPAVc_jpeg_allocator@@XZ");
-//};
-
-//jpeg_free_small
-//{
-//    mangled_ppc("jpeg_free_small");
-//};
-
-//jpeg_get_large
-//{
-//    mangled_ppc("jpeg_get_large");
-//};
-
-//jpeg_free_large
-//{
-//    mangled_ppc("jpeg_free_large");
-//};
-
-//jpeg_mem_available
-//{
-//    mangled_ppc("jpeg_mem_available");
-//};
-
-//jpeg_open_backing_store
-//{
-//    mangled_ppc("jpeg_open_backing_store");
-//};
-
-//jpeg_mem_init
-//{
-//    mangled_ppc("jpeg_mem_init");
-//};
-
-//jpeg_mem_term
-//{
-//    mangled_ppc("jpeg_mem_term");
-//};
-
+inline c_jpeg_allocator * get_allocator(j_common_ptr cinfo)
+{
+    c_jpeg_operator * jpeg_operator = static_cast<c_jpeg_operator *>(cinfo->client_data);
+    return jpeg_operator->get_allocator();
+}

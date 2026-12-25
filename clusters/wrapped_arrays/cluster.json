@@ -1,0 +1,68 @@
+{
+  "cluster": "wrapped_arrays",
+  "description": "c_basic_buffer scratch allocation/free and buffer helpers (address/buffer containment, contents compare, copy, move): 8 functions, 1368 B .text",
+  "tus": [
+    "src/source/omaha/memory/wrapped_arrays.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/wrapped_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "allocate_scratch_buffer",
+      "symbol": "?allocate_scratch_buffer@@YA?AV?$c_basic_buffer@X@@PAVc_allocation_interface@@K@Z",
+      "rva": "0x833DCBA8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    },
+    {
+      "name": "allocate_tracked_scratch_buffer",
+      "symbol": "?allocate_tracked_scratch_buffer@@YA?AV?$c_basic_buffer@X@@PAVc_allocation_interface@@KPBD@Z",
+      "rva": "0x833DCBE8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    },
+    {
+      "name": "free_scratch_buffer",
+      "symbol": "?free_scratch_buffer@@YAXPAVc_allocation_interface@@PAV?$c_basic_buffer@X@@@Z",
+      "rva": "0x833DCD18",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    },
+    {
+      "name": "address_in_buffer",
+      "symbol": "?address_in_buffer@@YA_NPBXV?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x833DCDD0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    },
+    {
+      "name": "buffer_in_buffer",
+      "symbol": "?buffer_in_buffer@@YA_NV?$c_basic_buffer@$$CBX@@0@Z",
+      "rva": "0x833DCE38",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    },
+    {
+      "name": "buffer_contents_equal",
+      "symbol": "?buffer_contents_equal@@YA_NV?$c_basic_buffer@$$CBX@@0@Z",
+      "rva": "0x833DCEF0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    },
+    {
+      "name": "copy_buffer",
+      "symbol": "?copy_buffer@@YAXV?$c_basic_buffer@X@@V?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x833DCF90",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    },
+    {
+      "name": "move_buffer",
+      "symbol": "?move_buffer@@YAXV?$c_basic_buffer@X@@V?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x833DD050",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp"
+    }
+  ]
+}

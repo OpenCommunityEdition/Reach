@@ -701,6 +701,10 @@ extern c_basic_buffer<void> allocate_scratch_buffer(c_allocation_interface * all
 extern void free_scratch_buffer(c_allocation_interface * allocator, c_basic_buffer<void> * buffer);
 extern bool buffer_in_buffer(c_basic_buffer<void const> buffer, c_basic_buffer<void const> container);
 extern void copy_buffer(c_basic_buffer<void> destination, c_basic_buffer<void const> source);
+extern c_basic_buffer<void> allocate_tracked_scratch_buffer(c_allocation_interface * allocator, unsigned long size, char const * name);
+extern bool address_in_buffer(void const * address, c_basic_buffer<void const> buffer);
+extern bool buffer_contents_equal(c_basic_buffer<void const> buffer_a, c_basic_buffer<void const> buffer_b);
+extern void move_buffer(c_basic_buffer<void> destination, c_basic_buffer<void const> source);
 
 template<typename t_left, typename t_right>
 extern bool wrapped_arrays_match(c_wrapped_array_no_init<t_left> const & left, c_wrapped_array_no_init<t_right> const & right);

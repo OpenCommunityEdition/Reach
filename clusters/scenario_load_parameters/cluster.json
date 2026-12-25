@@ -1,0 +1,47 @@
+{
+  "cluster": "scenario_load_parameters",
+  "description": "Scenario load-parameter globals: begin/end load, per-scenario parameters block lookup, command/argument line parser, struct vtable shim initializer (5 functions, 2068 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_load_parameters.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_load_parameters.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_load_parameters_begin",
+      "symbol": "?scenario_load_parameters_begin@@YAXPBD@Z",
+      "rva": "0x83301248",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/scenario/scenario_load_parameters.cpp"
+    },
+    {
+      "name": "scenario_load_parameters_end",
+      "symbol": "?scenario_load_parameters_end@@YAXXZ",
+      "rva": "0x83301328",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/scenario/scenario_load_parameters.cpp"
+    },
+    {
+      "name": "scenario_load_parameters_get",
+      "symbol": "?scenario_load_parameters_get@@YAPBUs_scenario_load_parameters@@JPBUs_tag_block@@@Z",
+      "rva": "0x833013A0",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/scenario/scenario_load_parameters.cpp"
+    },
+    {
+      "name": "scenario_load_parameters_parse_string",
+      "symbol": "?scenario_load_parameters_parse_string@@YA_NPBUs_tag_data@@PAJJPADJ2@Z",
+      "rva": "0x83301548",
+      "size_bytes": 1248,
+      "tu_file": "src/source/omaha/scenario/scenario_load_parameters.cpp"
+    },
+    {
+      "name": "__Eglobal_scenario_load_parameters_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_scenario_load_parameters_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA68F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_load_parameters.cpp"
+    }
+  ]
+}

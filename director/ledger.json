@@ -3231,5 +3231,62 @@
     "unique_bodies": 3744,
     "commit_sha": "e0894c7b78d279aa38024b91f01cc7e6be492c4d",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu10-swarm-batch-09",
+    "timestamp_utc": "2026-12-25T06:41:47.787358+00:00",
+    "worker": "agy",
+    "cluster": "swarm_batch_05",
+    "clusters": [
+      "user_interface_matchmaking",
+      "render_models",
+      "network_session_parameter_type_collection",
+      "security_functions",
+      "font_package_cache",
+      "simulation_game_entities",
+      "data_packets",
+      "activities"
+    ],
+    "allowed_files": [
+      "src/source/omaha/interface/user_interface_matchmaking.cpp",
+      "src/source/omaha/models/render_models.cpp",
+      "src/source/omaha/networking/session/network_session_parameter_type_collection.cpp",
+      "src/source/omaha/cache/security_functions.cpp",
+      "src/source/omaha/text/font_package_cache.cpp",
+      "src/source/omaha/simulation/game_interface/simulation_game_entities.cpp",
+      "src/source/omaha/memory/data_packets.cpp",
+      "src/source/omaha/ai/activities.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (5959/5959 BYTE_MATCH, 3835 unique bodies, 1,500,120 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/ai/activities.cpp",
+      "src/source/omaha/cache/security_functions.cpp",
+      "src/source/omaha/interface/user_interface_matchmaking.cpp",
+      "src/source/omaha/memory/data_packets.cpp",
+      "src/source/omaha/models/render_models.cpp",
+      "src/source/omaha/networking/session/network_session_parameter_type_collection.cpp",
+      "src/source/omaha/simulation/game_interface/simulation_game_entities.cpp",
+      "src/source/omaha/text/font_package_cache.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 277575,
+    "usage": {
+      "input_tokens": 171196,
+      "output_tokens": 47788,
+      "thinking_tokens": 1390,
+      "cache_read_tokens": 128850,
+      "total_tokens": 218984
+    },
+    "conversation_id": "a7a9119f-44bc-4dc2-b864-51e0c8e2054b",
+    "baseline_verified_text_bytes": 1444452,
+    "after_verified_text_bytes": 1500120,
+    "net_new_verified_text_bytes": 55668,
+    "unique_bodies": 3835,
+    "commit_sha": "499ecc39b93f81c184b6205865a97544ced359ee",
+    "worktree_cleaned": true
   }
 ]

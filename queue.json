@@ -869,6 +869,131 @@
       "tu_file": "src/source/omaha/ai/zone.cpp",
       "category": "frozen_oracle_limitation",
       "reason": "pre-screen leaf extent error on fp_qsort @ 0x838F5E40"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp",
+      "category": "pre_screen_skip",
+      "reason": "Wave 8 pre-screen skip (collision_log_compare_users)"
+    },
+    {
+      "tu_file": "src/source/omaha/units/vehicle_type_mantis.cpp",
+      "category": "pre_screen_skip",
+      "reason": "Wave 8 pre-screen skip (count_bits)"
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_information.cpp",
+      "category": "pre_screen_skip",
+      "reason": "Wave 8 pre-screen skip (list_iterator_next)"
+    },
+    {
+      "tu_file": "src/source/omaha/effects/light_volume_definitions.cpp",
+      "category": "pre_screen_skip",
+      "reason": "Wave 8 pre-screen skip (c_editable_property_type_base<real_point2d>::postprocess)"
+    },
+    {
+      "tu_file": "src/source/omaha/replication/replication_event_manager.cpp",
+      "category": "pre_screen_skip",
+      "reason": "Wave 8 pre-screen skip (clear_outgoing_bit)"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/havok_proxies.cpp",
+      "category": "pre_screen_skip",
+      "reason": "Wave 8 pre-screen skip (hkVector4::addMul4)"
+    },
+    {
+      "tu_file": "src/source/omaha/units/vehicle_type_chopper.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "16/18 BYTE_MATCH (2,732/8,160B); 15.00.8153 branchless fsel lowering"
+    },
+    {
+      "tu_file": "src/source/omaha/game/player_rumble.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "51/52 BYTE_MATCH (8,212/8,420B); TLS reloc 0xf in local .text __tls_set_g_rumble_globals_allocator"
+    },
+    {
+      "tu_file": "src/source/omaha/main/loading.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "60/61 BYTE_MATCH (9,312/9,356B); duplicate .rdata __real@3d088889 @ 0x8213BA6C"
+    },
+    {
+      "tu_file": "src/source/omaha/effects/particle_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "27/44 BYTE_MATCH (4,128/11,816B); SET_FLAG temp-spill + duplicate __real@3d088889 + splits.txt .bss"
+    },
+    {
+      "tu_file": "src/source/omaha/render/simple_font.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "49/53 BYTE_MATCH (6,416/10,540B); SET_FLAG temp-spill + merged_8273C880 deleting dtor"
+    },
+    {
+      "tu_file": "src/source/omaha/objects/scenery.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "28/32 BYTE_MATCH (7,884/9,932B); SET_FLAG temp-spill across 4 funcs"
+    },
+    {
+      "tu_file": "src/source/omaha/ai/ai_reference_frame.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "36/38 BYTE_MATCH (7,908/9,044B); SET_BIT temp-slot interleaving"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/transport/transport_qos.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "25/29 BYTE_MATCH (6,844/9,984B); SET_FLAG temp-spill + 3 stack slots"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_simulation.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "39/41 BYTE_MATCH (5,632/8,704B); SET_FLAG temp-spill on TLS struct ptr"
+    },
+    {
+      "tu_file": "src/source/omaha/interface/chud/chud_navpoints.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "54/59 BYTE_MATCH (5,424/10,052B); 15.00.8153 pre-decrement temp-spill + 3 stack slots"
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_render_targets.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "33/36 BYTE_MATCH (4,484/9,696B); duplicate __real@38d1b717 + SET_FLAG temp-spill"
+    },
+    {
+      "tu_file": "src/source/omaha/devices/device_machines.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "27/30 BYTE_MATCH (4,604/8,188B); SET_FLAG temp-spill across 3 funcs"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/game_audibility.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "41/42 BYTE_MATCH (9,492/9,932B); BIT_VECTOR_SET_FLAG temp-slot order"
+    },
+    {
+      "tu_file": "src/source/omaha/main/main_time.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "52/54 BYTE_MATCH (7,968/9,584B); __savefpr_28/__restfpr_28 unanchored + TLS reloc 0xf"
+    },
+    {
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "21/24 BYTE_MATCH (5,992/8,960B); 3 exact-size stack-slot funcs"
+    },
+    {
+      "tu_file": "src/source/omaha/objects/object_lights.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "12/14 BYTE_MATCH (2,388/9,252B); 2 exact-size stack-slot funcs"
+    },
+    {
+      "tu_file": "src/source/omaha/structures/structures.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "52/53 BYTE_MATCH (8,768/9,560B); 1 exact-size 9-word temp-slot shift"
+    },
+    {
+      "tu_file": "src/source/omaha/motor/unit_custom_animation_motor_program.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "10/22 BYTE_MATCH (2,572/9,316B); splits.txt .data + SET_BIT spill + 2 stack slots"
+    },
+    {
+      "tu_file": "src/source/omaha/motor/biped_airborne_motor_program.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "12/33 BYTE_MATCH (2,848/9,692B); 33/33 insn-exact, splits.txt .data + 3 stack slots"
     }
   ],
   "sprint_clusters": [
@@ -1575,6 +1700,78 @@
       "text_bytes": 5748,
       "status": "ACCEPTED",
       "commit": "e0894c7"
+    },
+    {
+      "cluster": "user_interface_matchmaking",
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "text_bytes": 8012,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "render_models",
+      "tu_file": "src/source/omaha/models/render_models.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 7860,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "network_session_parameter_type_collection",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_type_collection.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "text_bytes": 7600,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "security_functions",
+      "tu_file": "src/source/omaha/cache/security_functions.cpp",
+      "matched_functions": 28,
+      "total_functions": 28,
+      "text_bytes": 7472,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "font_package_cache",
+      "tu_file": "src/source/omaha/text/font_package_cache.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "text_bytes": 7416,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "simulation_game_entities",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_entities.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 7192,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "data_packets",
+      "tu_file": "src/source/omaha/memory/data_packets.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 5364,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "activities",
+      "tu_file": "src/source/omaha/ai/activities.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 4752,
+      "commit": "499ecc3",
+      "batch": "tu10-swarm-batch-09"
     }
   ]
 }

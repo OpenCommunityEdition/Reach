@@ -4,7 +4,7 @@
 
 /* ---------- headers */
 
-#include "omaha\game\game_options.h"
+#include "omaha\input\controllers.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -40,6 +40,12 @@ enum e_content_item_author_flag
     k_content_item_author_flag_count = 1
 };
 
+enum e_gui_game_mode;
+enum e_game_mode;
+enum e_game_engine_type;
+enum e_campaign_difficulty_level;
+enum e_campaign_metagame_scoring;
+
 enum
 {
     k_content_item_author_name_length = 16,
@@ -51,8 +57,8 @@ enum
 class c_bitstream;
 
 typedef c_enum_no_init<e_content_item_type, char, k_content_item_type_none, k_content_item_type_count> c_content_item_type;
-typedef c_enum_no_init<e_gui_game_mode, char, k_gui_game_mode_none, k_gui_game_mode_count> c_content_item_activity;
-typedef c_enum_no_init<e_game_engine_type, char, _game_engine_type_none, _game_engine_type_5> c_content_item_game_engine_type;
+typedef c_enum_no_init<e_gui_game_mode, char, -1, 7> c_content_item_activity;
+typedef c_enum_no_init<e_game_engine_type, char, 0, 5> c_content_item_game_engine_type;
 
 #pragma pack(push, 4)
 

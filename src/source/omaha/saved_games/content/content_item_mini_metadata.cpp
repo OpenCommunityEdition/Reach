@@ -7,6 +7,7 @@
 #include "core\corelib\cseries\cseries_events.h"
 #include "core\corelib\cseries\cseries_macros.h"
 #include "omaha\cseries\cseries.h"
+#include "omaha\game\game_options.h"
 #include "omaha\memory\ascii_encoder.h"
 #include "omaha\memory\bitstream.h"
 #include "omaha\saved_games\content\content_container_names.h"

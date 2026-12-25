@@ -1,0 +1,180 @@
+{
+  "cluster": "content_extensions",
+  "description": "Content item rename task (open, create, copy, patch metadata, close, delete) (24 functions, 6880B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/content/content_extensions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/saved_games/content/content_extensions.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_content_rename_item_task",
+      "symbol": "?initialize@c_content_rename_item_task@@QAAXJPBUs_content_item_platform_handle@@PBV?$c_static_wchar_string@$0IA@@@PBV?$s_static_string@$0BAA@@@JJ@Z",
+      "rva": "0x83701448",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "s_content_rename_item_private_data_ctor",
+      "symbol": "??0s_content_rename_item_private_data@@QAA@XZ",
+      "rva": "0x83701618",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "submit@c_content_rename_item_task",
+      "symbol": "?submit@c_content_rename_item_task@@QAA_NW4e_controller_index@@@Z",
+      "rva": "0x837016b8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "content_rename_item_task_async_work_callback",
+      "symbol": "?content_rename_item_task_async_work_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83701740",
+      "size_bytes": 2344,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "handle_early_termination",
+      "symbol": "?handle_early_termination@@YAXQAVc_content_rename_item_task@@@Z",
+      "rva": "0x83702068",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "check_for_timeout",
+      "symbol": "?check_for_timeout@@YA_NQAVc_content_rename_item_task@@@Z",
+      "rva": "0x837021c0",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "handle_timeout",
+      "symbol": "?handle_timeout@@YAXQAVc_content_rename_item_task@@@Z",
+      "rva": "0x83702348",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "timeout_has_elapsed",
+      "symbol": "?timeout_has_elapsed@@YA_NQBVc_content_rename_item_task@@@Z",
+      "rva": "0x83702370",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "submit_child_task",
+      "symbol": "?submit_child_task@@YA_NQAVc_content_rename_item_task@@QAVc_content_task@@@Z",
+      "rva": "0x83702408",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "poll_child_task",
+      "symbol": "?poll_child_task@@YA_NQAVc_content_rename_item_task@@QAVc_content_task@@PA_N@Z",
+      "rva": "0x83702530",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "increment_task_state",
+      "symbol": "?increment_task_state@@YAXQAVc_content_rename_item_task@@@Z",
+      "rva": "0x837025c8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "decrement_task_state",
+      "symbol": "?decrement_task_state@@YAXQAVc_content_rename_item_task@@@Z",
+      "rva": "0x83702610",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_rename_item_private_data@@$0CNOI@$07@@QAAPAUs_content_rename_item_private_data@@XZ",
+      "rva": "0x83702658",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "get_const@c_opaque_data",
+      "symbol": "?get_const@?$c_opaque_data@Us_content_rename_item_private_data@@$0CNOI@$07@@QBAPBUs_content_rename_item_private_data@@XZ",
+      "rva": "0x83702678",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "max_length@c_static_wchar_string",
+      "symbol": "?max_length@?$c_static_wchar_string@$0IA@@@QBAIXZ",
+      "rva": "0x83702698",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ff7890",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ff7930",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ff7960",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ff7b40",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ff7b58",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ff7ed8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ff8008",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ff8020",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ff8090",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp"
+    }
+  ]
+}

@@ -13,7 +13,9 @@
 #include "omaha\game\megalogamengine\string_table.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\saved_games\content\content_item_metadata.h"
 #include "omaha\tag_files\tag_groups.h"
+#include "omaha\text\static_wchar_string.h"
 
 /* ---------- constants */
 
@@ -74,24 +76,6 @@ enum e_game_engine_team_options_team_flags
 /* ---------- definitions */
 
 struct s_multiplayer_team_designator_string_resolver;
-
-template<long k_maximum_count>
-class c_static_wchar_string
-{
-public:
-    c_static_wchar_string(void);
-    void clear(void);
-    wchar_t const * get_string(void) const;
-    operator wchar_t const *(void) const;
-
-private:
-    wchar_t m_string[k_maximum_count];
-};
-
-struct s_content_item_metadata
-{
-    unsigned char m_data[0x2b0];
-};
 
 struct s_game_engine_player_traits;
 
@@ -364,7 +348,6 @@ extern long multiplayer_get_vehicle_set_name(long index);
 extern void game_engine_get_string(long string_id, c_static_wchar_string<1024> * buffer);
 extern s_game_globals * scenario_try_and_get_game_globals(void);
 extern bool string_list_get_interface_string(long string_list_index, long string_id, c_static_wchar_string<1024> * buffer, bool * out_found = NULL);
-extern void content_item_metadata_set_display_information(s_content_item_metadata * metadata, wchar_t const * name, wchar_t const * description);
 extern bool security_calculate_hash(void const * data, unsigned long size, bool secure, s_network_http_request_hash * out_hash);
 extern unsigned __int64 game_engine_variant_get_uid(c_game_engine_base_variant const * variant, unsigned int variant_size);
 

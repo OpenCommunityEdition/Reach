@@ -40,6 +40,7 @@ extern bool file_write(s_file_reference * reference, unsigned long size, void co
 extern bool file_get_size(s_file_reference const * reference, unsigned long * out_file_size);
 extern void file_printf(s_file_reference * reference, char const * format, ...);
 extern bool file_delete(s_file_reference * reference);
+extern bool file_copy_to(s_file_reference const * source, s_file_reference const * destination, bool overwrite);
 extern bool file_create_parent_directories_if_not_present(s_file_reference const * reference);
 extern void find_files_start(s_find_file_data * data, unsigned long flags, s_file_reference const * directory);
 extern void find_files_start_with_search_spec(s_find_file_data * data, unsigned long flags, s_file_reference const * directory, char const * search_spec);

@@ -45,6 +45,7 @@ struct s_content_item_mini_metadata_input
 struct s_content_item_mini_metadata :
     public s_content_item_mini_metadata_input
 {
+    s_content_item_mini_metadata(void);
     void initialize_to_defaults(void);
 
     unsigned __int64 timestamp; // 0x20

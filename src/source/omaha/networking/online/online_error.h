@@ -10,9 +10,15 @@
 
 /* ---------- definitions */
 
+struct s_online_error_entry
+{
+    unsigned long error;
+    char const * name;
+};
+
 /* ---------- prototypes */
 
-extern c_static_string<256> const online_error_get_string(unsigned long error);
+extern c_static_string<256> const online_error_get_string(unsigned long hresult);
 
 /* ---------- globals */
 

@@ -1,0 +1,47 @@
+{
+  "cluster": "online_error",
+  "description": "Online, COM and Windows error code to string lookup (5 functions, 1028B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_error.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_error.h"
+  ],
+  "functions": [
+    {
+      "name": "add_error",
+      "symbol": "?add_error@@YAXPBDPAV?$c_static_string@$0BAA@@@_N@Z",
+      "rva": "0x827ab570",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/online/online_error.cpp"
+    },
+    {
+      "name": "online_error_get_string",
+      "symbol": "?online_error_get_string@@YA?BV?$c_static_string@$0BAA@@@K@Z",
+      "rva": "0x827ab5e8",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/networking/online/online_error.cpp"
+    },
+    {
+      "name": "append@s_static_string",
+      "symbol": "?append@?$s_static_string@$0BAA@@@QAAPBDPBD@Z",
+      "rva": "0x827ab8e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/online_error.cpp"
+    },
+    {
+      "name": "is_empty@s_static_string",
+      "symbol": "?is_empty@?$s_static_string@$0BAA@@@QBA_NXZ",
+      "rva": "0x827ab920",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/networking/online/online_error.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0BAA@@@QAA@PBD@Z",
+      "rva": "0x827ab948",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/online/online_error.cpp"
+    }
+  ]
+}

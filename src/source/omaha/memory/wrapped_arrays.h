@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries.h"
 #include "foundation\baselib\datatypes\static_array.h"
 #include <new>
 
@@ -424,15 +425,17 @@ public:
 	c_raw_storage_buffer_iterator(void) :
 		m_buffer_begin(NULL),
 		m_buffer_end(NULL),
-		m_buffer_current(NULL)
+		m_buffer_iterator(NULL)
 	{
 	}
+
+	c_raw_storage_buffer_iterator(void * buffer, long size);
 
 	void initialize(void * buffer_begin, void * buffer_end)
 	{
 		m_buffer_begin = buffer_begin;
 		m_buffer_end = buffer_end;
-		m_buffer_current = m_buffer_begin;
+		m_buffer_iterator = m_buffer_begin;
 #line 859
 		assert_tag_debug_untracked_jul_11_2011(859, m_buffer_begin<=m_buffer_end);
 	}
@@ -458,8 +461,28 @@ public:
 private:
 	void * m_buffer_begin;
 	void * m_buffer_end;
-	void * m_buffer_current;
+	void * m_buffer_iterator;
 };
+
+inline c_raw_storage_buffer_iterator::c_raw_storage_buffer_iterator(void * buffer, long size) :
+	m_buffer_begin(buffer),
+	m_buffer_end(offset_pointer(buffer, size)),
+	m_buffer_iterator(buffer)
+{
+	assert_tag_debug_untracked_jul_11_2011(845, m_buffer_begin<=m_buffer_end);
+}
+
+inline void * c_raw_storage_buffer_iterator::get_array_elements_explicit(unsigned long element_size, long alignment_bits, long count)
+{
+	void * result = NULL;
+	if (element_size > 0)
+	{
+		result = align_pointer(m_buffer_iterator, alignment_bits);
+		m_buffer_iterator = offset_pointer(result, element_size * count);
+		assert_tag_debug_untracked_jul_11_2011(902, m_buffer_iterator<=m_buffer_end);
+	}
+	return result;
+}
 
 #define k_int32_bits 32
 #define k_int32_bits_bits 5
@@ -519,6 +542,13 @@ private:
 	void * m_bit_storage;
 	long m_bit_count;
 };
+
+inline void c_wrapped_flags::set_bits(void * storage, unsigned long bit_count)
+{
+	assert_tag_debug_untracked_jul_11_2011(1225, storage || bit_count==0);
+	m_bit_storage = storage;
+	m_bit_count = bit_count;
+}
 
 
 template<typename t_element, long k_maximum_count>

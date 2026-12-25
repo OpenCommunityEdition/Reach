@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha/memory/static_arrays.h"
+#include "omaha\tag_files\tag_group_series.h"
 
 /* ---------- constants */
 
@@ -67,10 +68,72 @@ struct s_tag_data_definition
     char const *name;
     unsigned long flags;
     long alignment_bits;
-    unsigned char unknownC[12];
+    long maximum_size;
+    char const *maximum_size_string;
+    void const *format_proc;
     void (*byte_swap_proc)(void *, void *, long, bool);
+    void (*copy_proc)(void *, void *, long, bool);
+    c_tag_memory_attributes memory_attributes;
 
     c_tag_memory_attributes get_memory_attributes(void) const;
+};
+
+struct s_block_index_custom_search_definition
+{
+    char const *name;
+    long (*get_block_index_proc)(long, s_tag_field const *, void const *);
+    bool (*is_source_valid_proc)(long, s_tag_block const *);
+};
+
+class c_tag_struct_vtable_interface;
+
+struct s_tag_struct_runtime_data
+{
+    __int64 exploded_struct_size;
+    c_tag_memory_attributes memory_attributes;
+    unsigned long validation_flags;
+    unsigned long byte_swap_definition_storage[8];
+    unsigned long runtime_flags;
+    long cache_file_alignment_bits;
+    long cache_file_struct_size;
+    unsigned long scan_flags[4];
+    c_big_flags_typed_no_init<long, k_tag_field_count> field_types;
+    c_big_flags_typed_no_init<long, k_tag_field_count> recursive_field_types;
+    s_tag_struct_definition *descendent_definition;
+    s_tag_struct_definition *next_definition;
+};
+
+struct s_tag_struct_definition
+{
+    char const *pretty_name;
+    char const *name;
+    char const *file;
+    long line;
+    s_tag_persistent_identifier persistent_identifier;
+    s_tag_field const *fields;
+    long struct_size;
+    char const *struct_size_string;
+    long alignment_bits;
+    long legacy_struct_tag;
+    long legacy_struct_version;
+    s_tag_struct_definition *ancestor_definition;
+    long legacy_version;
+    unsigned long flags;
+    void const *type_key;
+    byte_swap_definition *legacy_byte_swap_definition;
+    bool does_not_exist_in_cache_build;
+    c_tag_struct_vtable_interface const *struct_vtable;
+    s_tag_struct_runtime_data runtime_data;
+
+    s_tag_field const *get_fields(void) const;
+    long get_struct_size(void) const;
+    __int64 get_exploded_struct_size(void) const;
+    long get_alignment_bits(void) const;
+    c_tag_struct_vtable_interface const *get_struct_vtable(void) const;
+    s_tag_struct_definition const *get_ancestor_definition(void) const;
+    s_tag_struct_definition const *get_descendent_definition(void) const;
+    char const *get_name(void) const;
+    s_tag_persistent_identifier const &get_persistent_identifier(void) const;
 };
 
 struct s_tag_interop;
@@ -266,6 +329,10 @@ private:
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern s_tag_reference_definition g_non_traversed_reference_definition;
+extern s_block_index_custom_search_definition g_null_custom_search_block_reference;
+extern c_legacy_tag_struct_vtable_shim g_empty_tag_struct_legacy_vtable_shim;
 
 /* ---------- public code */
 

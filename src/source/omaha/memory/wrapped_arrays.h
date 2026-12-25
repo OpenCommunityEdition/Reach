@@ -397,6 +397,65 @@ private:
 	unsigned long m_size;
 };
 
+template<typename t_type>
+struct s_type_alignment
+{
+	enum
+	{
+		k_alignment = __alignof(t_type),
+		k_alignment_bits = k_alignment == 1 ? 0 : k_alignment == 2 ? 1 : k_alignment == 4 ? 2 : k_alignment == 8 ? 3 : 4
+	};
+};
+
+template<typename t_type>
+unsigned long get_total_unaligned_raw_size(long count)
+{
+	return count * sizeof(t_type) + __alignof(t_type) - 1;
+}
+
+class c_raw_storage_buffer_iterator
+{
+public:
+	c_raw_storage_buffer_iterator(void) :
+		m_buffer_begin(NULL),
+		m_buffer_end(NULL),
+		m_buffer_current(NULL)
+	{
+	}
+
+	void initialize(void * buffer_begin, void * buffer_end)
+	{
+		m_buffer_begin = buffer_begin;
+		m_buffer_end = buffer_end;
+		m_buffer_current = m_buffer_begin;
+#line 859
+		assert_tag_debug_untracked_jul_11_2011(859, m_buffer_begin<=m_buffer_end);
+	}
+
+	void * get_array_elements_explicit(unsigned long element_size, long alignment_bits, long count);
+
+	template<typename t_element>
+	t_element * get_array_elements(long count)
+	{
+		t_element * elements = count == 0 ?
+			NULL :
+			static_cast<t_element *>(get_array_elements_explicit(sizeof(t_element), s_type_alignment<t_element>::k_alignment_bits, count));
+		return elements;
+	}
+
+	template<template<typename> class t_array, typename t_element>
+	void set_wrapped_array(t_array<t_element> & array, long count)
+	{
+		t_element * elements = get_array_elements<t_element>(count);
+		array.set_elements(elements, count);
+	}
+
+private:
+	void * m_buffer_begin;
+	void * m_buffer_end;
+	void * m_buffer_current;
+};
+
 #define k_int32_bits 32
 #define k_int32_bits_bits 5
 typedef long int32;

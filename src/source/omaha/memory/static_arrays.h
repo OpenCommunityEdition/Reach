@@ -516,6 +516,7 @@ public:
     static long const k_flag_chunk_count = (k_bit_count + 31) / 32;
 
     void clear(void);
+    void set_all(void);
     void set(t_enum bit_index, bool value);
     bool test(t_enum bit_index) const;
     bool is_clear(void) const;
@@ -717,6 +718,19 @@ bool c_big_flags_typed_no_init<t_enum, k_bit_count>::valid(void) const
         result = result && ((m_storage[last_chunk_index] & invalid_mask) == 0);
     }
     return result;
+}
+
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::set_all(void)
+{
+    memset(m_storage, -1, sizeof(m_storage));
+    if (k_flag_chunk_count > 0)
+    {
+        unsigned long invalid_mask = get_mask_of_second_slice_of_chunk_inclusive(k_maximum_count);
+        m_storage[k_flag_chunk_count - 1] &= ~invalid_mask;
+    }
+#line 2345
+    assert_tag_debug_untracked_jul_11_2011(2345, valid());
 }
 
 template<typename t_enum, long k_bit_count>

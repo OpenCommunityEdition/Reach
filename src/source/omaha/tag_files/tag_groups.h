@@ -11,6 +11,7 @@
 struct s_tag_block_definition;
 struct s_tag_data_definition;
 struct s_tag_group;
+struct s_tag_field;
 class c_string_builder;
 
 struct s_tag_block
@@ -62,6 +63,8 @@ extern char const * tag_name_strip_path(char const * name);
 extern char const * tag_group_get_name(unsigned long group_tag);
 extern void tag_reference_clear(s_tag_reference * reference);
 extern void tag_reference_set_from_tag_index(s_tag_reference * reference, long tag_index);
+extern char const * tag_field_type_name(long field_type);
+extern bool tag_field_is_persistent(s_tag_field const * field);
 
 /* ---------- globals */
 

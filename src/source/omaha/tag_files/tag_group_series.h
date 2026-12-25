@@ -18,15 +18,19 @@ enum e_tag_field
     _field_pad = 52,
     _field_useless_pad = 53,
     _field_skip = 54,
+    _field_custom = 56,
     _field_struct = 57,
     _field_array = 58,
     _field_resource = 59,
     _field_interop = 60,
+    _field_terminator = 61,
+    k_tag_field_count = 62,
 };
 
 enum e_tag_field_base_type
 {
     _tag_field_base_type_block = 1,
+    _tag_field_base_type_custom_block_index = 2,
     _tag_field_base_type_char_enum = 4,
     _tag_field_base_type_custom_block = 5,
     _tag_field_base_type_long_block_flags = 7,
@@ -41,10 +45,25 @@ class c_tag_struct_vtable_interface;
 class c_tag_memory_attributes;
 template<typename t_type> class c_wrapped_array;
 
+struct s_block_index_custom_search_definition;
+struct s_tag_resource_definition;
+
+struct s_string_list_definition
+{
+    char const *name;
+    long string_count;
+    char const * const *strings;
+    void const *postprocess_proc;
+    void const *postprocess_context;
+    unsigned long runtime_data[2];
+};
+
 struct s_tag_block_definition
 {
     char const *name;
-    unsigned char pad[12];
+    char const *block_name;
+    long maximum_element_count;
+    char const *maximum_element_count_string;
     s_tag_struct_definition *struct_definition;
     __int64 get_exploded_maximum_block_size(void) const;
     char const *get_block_name(void) const;
@@ -54,16 +73,22 @@ struct s_tag_block_definition
     c_tag_struct_vtable_interface const *get_struct_vtable(void) const;
     bool does_not_exist_in_cache_build(void) const;
     c_tag_memory_attributes const &get_memory_attributes(void) const;
+    struct s_tag_persistent_identifier const &get_persistent_identifier(void) const;
 };
 
 struct s_tag_array_definition
 {
-    unsigned char pad[4];
+    char const *name;
     long element_count;
-    unsigned char pad2[4];
+    char const *element_count_string;
     s_tag_struct_definition *struct_definition;
     long get_element_size(void) const;
     char const *get_array_name(void) const;
+};
+
+struct s_tag_resource_definition_runtime_data
+{
+    s_tag_resource_definition const *next_definition;
 };
 
 struct s_tag_resource_definition
@@ -71,6 +96,11 @@ struct s_tag_resource_definition
     char const * name;
     unsigned long flags;
     s_tag_struct_definition *struct_definition;
+    void const *resource_vtable;
+    unsigned long persistent_flags;
+    char const *file;
+    long line;
+    s_tag_resource_definition_runtime_data runtime_data;
     char const *get_resource_name(void) const;
     long get_alignment_bits(void) const;
     long get_resource_size(void) const;
@@ -98,6 +128,8 @@ struct s_tag_interop_definition
     s_tag_persistent_identifier identifier;
     s_tag_struct_definition *descriptor_struct_definition;
     c_tag_interop_vtable_interface const *interop_vtable;
+    char const *name;
+    s_tag_interop_definition const *next_definition;
 
     long get_descriptor_size(void) const;
     c_tag_interop_vtable_interface const *get_interop_vtable(void) const;
@@ -147,6 +179,7 @@ template<e_tag_field_base_type k_field_base_type>
 struct s_tag_field_base_type_traits;
 
 template<> struct s_tag_field_base_type_traits<_tag_field_base_type_block> { typedef s_tag_block_definition t_definition; };
+template<> struct s_tag_field_base_type_traits<_tag_field_base_type_custom_block_index> { typedef s_block_index_custom_search_definition t_definition; };
 template<> struct s_tag_field_base_type_traits<_tag_field_base_type_char_enum> { typedef s_string_list_definition t_definition; };
 template<> struct s_tag_field_base_type_traits<_tag_field_base_type_custom_block> { typedef s_tag_block_definition t_definition; };
 template<> struct s_tag_field_base_type_traits<_tag_field_base_type_long_block_flags> { typedef s_string_list_definition t_definition; };
@@ -158,6 +191,7 @@ extern long tag_field_cache_size(s_tag_field const *field);
 extern char *append_tag_field_name(char *buffer, char const *name, long buffer_length);
 extern c_wrapped_array<char const> get_bounded_tag_field_name(char const *name);
 extern e_tag_field_base_type tag_field_get_base_type(s_tag_field const *field);
+extern e_tag_field_base_type tag_field_type_get_base_type(e_tag_field field_type);
 
 template<e_tag_field k_field_type>
 extern typename s_tag_field_type_traits<k_field_type>::t_definition *get_field_definition(s_tag_field const *field);

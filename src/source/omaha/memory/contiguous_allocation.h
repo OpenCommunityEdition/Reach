@@ -22,26 +22,6 @@ struct s_allocation_description_holder
 	unsigned char m_data[32];
 };
 
-class c_raw_storage_buffer_iterator
-{
-public:
-	void * get_array_elements_explicit(unsigned long element_size, long alignment_bits, long count);
-
-	template<typename t_element>
-	t_element * get_array_elements(long count)
-	{
-		t_element * result = count == 0 ? NULL : static_cast<t_element *>(get_array_elements_explicit(sizeof(t_element), (__alignof(t_element) >= 16 ? 4 : (__alignof(t_element) >= 8 ? 3 : 2)), count));
-		return result;
-	}
-
-	template<template<typename> class t_array, typename t_element>
-	void set_wrapped_array(t_array<t_element> & array, long count)
-	{
-		t_element * elements = get_array_elements<t_element>(count);
-		array.set_elements(elements, count);
-	}
-};
-
 class c_allocation_description
 {
 public:
@@ -50,12 +30,6 @@ public:
 	virtual unsigned long get_alignment_bits(void) const = 0;
 	virtual void assign_storage(c_raw_storage_buffer_iterator & iterator) const = 0;
 };
-
-template<typename t_element>
-unsigned long get_total_unaligned_raw_size(long count)
-{
-	return (sizeof(t_element) * count) + (1 << (__alignof(t_element) >= 16 ? 4 : (__alignof(t_element) >= 8 ? 3 : 2))) - 1;
-}
 
 template<typename t_element>
 class c_wrapped_array_allocation_description :

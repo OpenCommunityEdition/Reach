@@ -4,9 +4,47 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+#include "omaha\tag_files\string_ids.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
+enum
+{
+    UNIT_DEFINITION_TAG = 'unit',
+};
+
+enum e_unit_seat_flags
+{
+    _unit_seat_is_invisible_bit = 0,
+    _unit_seat_is_locked_bit,
+    _unit_seat_is_driver_bit,
+    _unit_seat_is_gunner_bit,
+    k_unit_seat_flag_count = 32,
+};
+
+#define unit_definition_get(definition_index) (static_cast< ::unit_definition *>(tag_get(UNIT_DEFINITION_TAG, (definition_index))))
+
 /* ---------- definitions */
+
+struct unit_seat
+{
+    c_flags_no_init<e_unit_seat_flags, unsigned long, k_unit_seat_flag_count> flags; // 0x0
+    c_old_string_id label; // 0x4
+    unsigned char pad_08[0x13C - 0x08];
+};
+
+struct _unit_definition
+{
+    unsigned char pad_000[0x488];
+    s_tag_block seats; // 0x488
+};
+
+struct unit_definition
+{
+    _unit_definition unit;
+};
 
 /* ---------- prototypes */
 

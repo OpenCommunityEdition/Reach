@@ -1,0 +1,68 @@
+{
+  "cluster": "hs_unit_seats",
+  "description": "Halo script unit seat mapping and queries (8 functions, 2596B .text)",
+  "tus": [
+    "src/source/omaha/hs/hs_unit_seats.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/hs/hs_unit_seats.h"
+  ],
+  "functions": [
+    {
+      "name": "hs_get_unit_seats",
+      "symbol": "?hs_get_unit_seats@@YAJJJW4e_vehicle_seat_desire@@W4e_unit_seat_occupancy_type@@PAUunit_seat_source@@J@Z",
+      "rva": "0x832b7d90",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    },
+    {
+      "name": "hs_unit_in_seat",
+      "symbol": "?hs_unit_in_seat@@YA_NJJ@Z",
+      "rva": "0x832b8010",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    },
+    {
+      "name": "hs_match_unit_seat_internal",
+      "symbol": "?hs_match_unit_seat_internal@@YA_NJJJ@Z",
+      "rva": "0x832b80b8",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    },
+    {
+      "name": "hs_encode_unit_seat_mapping",
+      "symbol": "?hs_encode_unit_seat_mapping@@YAJJJ@Z",
+      "rva": "0x832b82d8",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    },
+    {
+      "name": "hs_get_unit_seats_from_substring",
+      "symbol": "?hs_get_unit_seats_from_substring@@YA_NJPBDPAV?$c_big_flags_typed_no_init@J$0EA@@@@Z",
+      "rva": "0x832b8428",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fa42e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fa4318",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fa4348",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp"
+    }
+  ]
+}

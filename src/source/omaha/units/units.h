@@ -28,6 +28,13 @@ enum e_unit_control_flags
     k_unit_control_flag_count = 47
 };
 
+enum e_unit_seat_occupancy_type
+{
+    _unit_seat_occupancy_any = 0,
+    _unit_seat_occupied,
+    _unit_seat_empty,
+};
+
 enum
 {
     _unit_weapon_set_primary = 0,
@@ -84,6 +91,18 @@ struct unit_control_data
     vector3d looking_vector;
     unsigned char pad54[0x3C];
 };
+
+struct unit_seat;
+
+struct unit_seat_source
+{
+    long unit_index; // 0x0
+    short seat_index; // 0x4
+    unit_seat const * seat; // 0x8
+};
+
+extern short unit_get_all_seats(long unit_index, unit_seat_source * out_seats, short maximum_seat_count, bool include_children);
+extern bool unit_seat_filled(long unit_index, short seat_index);
 
 static t_unit_control_flags_no_init const k_unit_control_motion_mask =
     t_unit_control_flags_no_init::make_mask_from_range(_unit_control_bit_0, _unit_control_bit_24);

@@ -95,6 +95,19 @@ struct unit_control_data
     unsigned char pad54[0x3C];
 };
 
+struct s_unit_data
+{
+    unsigned char pad_1B8[0x1BC - 0x1B8];
+    long actor_index; // 0x1BC
+    long simulation_actor_index; // 0x1C0
+};
+
+struct unit_datum
+{
+    unsigned char object_and_mover_data[0x1B8];
+    s_unit_data unit; // 0x1B8
+};
+
 struct unit_seat;
 
 struct unit_seat_source
@@ -120,6 +133,8 @@ public:
 };
 
 extern short unit_get_all_seats(long unit_index, unit_seat_source * out_seats, short maximum_seat_count, bool include_children);
+extern void unit_control_clear(unit_control_data * control);
+extern void unit_control_verify(unit_control_data const * control);
 extern bool unit_seat_filled(long unit_index, short seat_index);
 extern void unit_get_camera_position(long unit_index, real_point3d * position);
 

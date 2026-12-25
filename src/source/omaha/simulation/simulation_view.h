@@ -228,7 +228,6 @@ public:
     void distributed_join_abort(void);
     void get_statistics(s_simulation_view_statistics * statistics);
     static char const * get_type_string(long view_type);
-    bool established(void) const;
     bool active(void) const;
     c_simulation_world * get_world(void) const;
     long get_world_view_index(void) const;
@@ -244,7 +243,6 @@ public:
     c_flags_no_init<long, unsigned long, 16> get_acknowledged_player_mask(void) const;
     c_replication_control_view * get_control_view(void);
 
-    long get_world_view_index(void) const;
     long get_channel_index(void) const;
     c_network_channel * get_channel(void) const;
     char const * get_machine_name(void) const;

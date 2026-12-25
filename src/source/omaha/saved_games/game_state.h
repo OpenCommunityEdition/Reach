@@ -10,7 +10,20 @@
 
 /* ---------- prototypes */
 
+extern void game_state_reset_mapping(long game_state_proc_flags);
+extern void game_state_handle_saved_game(long game_state_proc_flags);
+extern void game_state_set_revert_time(long game_state_proc_flags);
+extern void game_state_restore_internal(long game_state_proc_flags);
+extern void game_state_store_tag_file_checksum(long game_state_proc_flags);
+extern void game_state_lock(bool lock);
+extern void game_state_security_write_signature(bool use_insecure_signature, void * header);
+extern void game_state_security_invalidate_signature(void);
+extern bool game_state_security_verify_signature_secure(void * header);
+extern bool game_state_security_verify_signature_insecure(void * header);
+
 /* ---------- globals */
+
+extern bool game_state_verify_on_write;
 
 /* ---------- public code */
 

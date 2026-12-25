@@ -67,6 +67,7 @@ public:
     };
 
     static D3DDevice * get_device(void);
+    static void block_on_last_fence(void);
     static unsigned long get_managed_pool_type(void);
     static unsigned long get_managed_usage(void);
     static void get_fullscreen_render_title_safe_pixel_bounds(union short_rectangle2d * bounds);

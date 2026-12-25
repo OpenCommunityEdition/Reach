@@ -229,6 +229,8 @@ extern void object_get_uninterpolated_version_of_node_or_marker_transform(long o
 extern long object_get_visible_name_index(long object_index);
 extern void unit_get_head_position(long unit_index, real_point3d * position);
 extern bool unit_get_body_position(long unit_index, real_point3d * position);
+extern void objects_initialize_for_saved_game(long game_state_proc_flags);
+extern void game_state_after_load_objects_setup_structure_bsp_fake_lightprobes(long game_state_proc_flags);
 
 extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);

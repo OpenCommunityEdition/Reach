@@ -116,6 +116,7 @@ extern void players_get_machines(unsigned long * out_machine_valid_mask, s_machi
 extern bool players_get_local_machine(s_machine_identifier * out_machine_identifier);
 extern void players_set_local_machine(s_machine_identifier const * machine_identifier);
 extern void players_set_machines(unsigned long machine_valid_mask, s_machine_identifier const * machine_identifiers);
+extern void players_initialize_for_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */
 

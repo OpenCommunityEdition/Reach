@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void object_placement_restore(long game_state_proc_flags);
+
 /* ---------- globals */
 
 /* ---------- public code */

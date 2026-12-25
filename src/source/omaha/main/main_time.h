@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void main_time_restore(long game_state_proc_flags);
+
 /* ---------- globals */
 
 extern bool debug_disable_frame_rate_throttle;

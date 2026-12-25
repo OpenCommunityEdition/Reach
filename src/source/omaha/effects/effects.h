@@ -33,6 +33,8 @@ struct effect_location_datum
 
 /* ---------- prototypes */
 
+extern void effects_handle_game_state_after_load(long game_state_proc_flags);
+
 /* ---------- globals */
 
 /* ---------- public code */

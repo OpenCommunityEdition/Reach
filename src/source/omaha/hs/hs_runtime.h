@@ -65,6 +65,7 @@ extern void hs_thread_try_to_delete(long thread_index, bool validate);
 extern void hs_thread_delete(long thread_index, bool validate);
 extern void hs_thread_main(long thread_index);
 extern bool hs_evaluate(long thread_index, long expression_index, hs_destination_pointer destination, long * out_cast);
+extern void hs_restore_from_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */
 

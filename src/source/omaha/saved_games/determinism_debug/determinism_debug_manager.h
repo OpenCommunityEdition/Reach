@@ -24,6 +24,7 @@ extern s_determinism_debug_manager * get_determinism_debug_manager(void);
 extern bool determinism_debug_manager_consumer_index_valid(long consumer_index);
 extern char const * determinism_debug_manager_consumer_get_name(long consumer_index);
 extern c_game_state_consumer_interface * determinism_debug_manager_get_consumer_interface(long consumer_index);
+extern void determinism_debug_manager_initialize_for_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */
 

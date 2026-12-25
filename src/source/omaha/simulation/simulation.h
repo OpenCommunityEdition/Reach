@@ -26,6 +26,8 @@ extern bool simulation_performed_main_save_and_exit_campaign_immediately_this_ma
 extern void simulation_set_performed_main_save_and_exit_campaign_immediately_this_map(bool value);
 extern void simulation_action_game_engine_player_update(short player_index, c_flags<long, unsigned __int64, 64> update_flags);
 extern void simulation_notify_synchronous_actions_message_send_delay(long delay_msec);
+extern void simulation_prepare_to_load_saved_game(long game_state_proc_flags);
+extern void simulation_initialize_for_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */
 

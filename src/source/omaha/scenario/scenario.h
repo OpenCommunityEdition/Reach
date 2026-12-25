@@ -55,6 +55,16 @@ public:
 	unsigned char m_storage[48];
 };
 
+class c_tag_resources_game_lock
+{
+public:
+	c_tag_resources_game_lock(void);
+	~c_tag_resources_game_lock(void);
+
+private:
+	long m_lock_token;
+};
+
 /* ---------- prototypes */
 
 extern scenario * global_scenario_get(void);

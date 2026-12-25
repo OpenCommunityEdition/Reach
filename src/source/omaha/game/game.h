@@ -27,6 +27,7 @@ extern bool game_is_campaign_or_survival(void);
 extern bool game_is_multiplayer(void);
 extern bool game_is_survival(void);
 extern bool game_is_authoritative(void);
+extern void game_options_validate_for_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */
 

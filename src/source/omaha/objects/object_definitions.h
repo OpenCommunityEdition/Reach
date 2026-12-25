@@ -50,6 +50,17 @@ struct object_definition
 
 /* ---------- globals */
 
+static char const * g_hard_coded_object_marker_names[] =
+{
+    "NONE",
+    "world",
+    "self",
+    "parent",
+    "primary_weapon",
+    "secondary_weapon",
+    "assassination",
+};
+
 /* ---------- public code */
 
 #endif // __OBJECT_DEFINITIONS_H__

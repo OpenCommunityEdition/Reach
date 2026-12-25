@@ -40,6 +40,7 @@ private:
 extern long profiler_add_new_definition(char const * name, long flags, char const * file, long line);
 extern unsigned short profiler_get_index(char const * group, char const * name, e_mt_color color);
 extern void profiler_notify_gpu_stall_time(long stall_type, float stall_time_ms);
+extern void profiler_pause_reporting(void);
 
 /* ---------- globals */
 

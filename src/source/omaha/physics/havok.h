@@ -305,6 +305,10 @@ extern c_environment_surface_shape const * havok_get_environment_surface_shape(l
 extern void hkVector4_from_real_point3d(hkVector4 * vector, real_point3d const * point);
 extern void hkVector4_from_real_vector3d(hkVector4 * out_vector, vector3d const * vector);
 extern void values_from_shape_key(long * index, long * sub_index, long * identifier, unsigned int shape_key);
+extern void havok_save_to_game_state(long game_state_proc_flags);
+extern void havok_after_save_to_game_state(long game_state_proc_flags);
+extern void havok_prepare_for_game_state_load(long game_state_proc_flags);
+extern void havok_load_from_game_state(long game_state_proc_flags);
 
 /* ---------- globals */
 

@@ -9,6 +9,9 @@
 
 /* ---------- constants */
 
+static float const k_horizontal_field_of_view_min = 1.0f * k_degrees_to_radians;
+static float const k_horizontal_field_of_view_max = 150.0f * k_degrees_to_radians;
+
 /* ---------- definitions */
 
 struct s_observer_result
@@ -24,6 +27,9 @@ struct s_observer_result
 /* ---------- prototypes */
 
 extern s_observer_result const * observer_get_camera(e_output_user_index user_index);
+extern void observer_initialize_before_saved_game(long game_state_proc_flags);
+extern void observer_initialize_for_saved_game(long game_state_proc_flags);
+extern void observer_initialize_after_load_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */
 

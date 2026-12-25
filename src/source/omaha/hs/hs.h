@@ -6,15 +6,23 @@
 
 /* ---------- constants */
 
-enum e_hs_type
+enum e_hs_type // $todo complete the list of types
 {
     _hs_unparsed = 0,
     _hs_special_form = 1,
     _hs_function_name = 2,
     _hs_passthrough = 3,
-    _hs_type_void = 4,
-    // $todo define the remaining types here
+    FIRST_HS_TYPE = 4,
+    _hs_type_void = FIRST_HS_TYPE,
+    _hs_type_boolean = 5,
+    _hs_type_real = 6,
+    _hs_type_short_integer = 7,
+    _hs_type_long_integer = 8,
+    _hs_type_string = 9,
+    NUMBER_OF_HS_NODE_TYPES = 89,
 };
+
+#define hs_type_valid(type) ((type) >= FIRST_HS_TYPE && (type) < NUMBER_OF_HS_NODE_TYPES)
 
 /* ---------- definitions */
 
@@ -106,6 +114,8 @@ extern void hs_rebuild_and_compile(char *, long, bool);
 // public: c_wrapped_array<char>::ctor<4096>(char (&)[4096]);
 
 /* ---------- globals */
+
+extern short const hs_type_sizes[];
 
 /* ---------- public code */
 

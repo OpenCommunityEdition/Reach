@@ -1,0 +1,75 @@
+{
+  "cluster": "hs_scenario_definitions",
+  "description": "HaloScript scenario block tag definitions: source file postprocess, syntax data cache writer and vtable shim initializers (9 functions, 1276B .text)",
+  "tus": [
+    "src/source/omaha/hs/hs_scenario_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/hs/hs_scenario_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_hs_source_file",
+      "symbol": "?postprocess_hs_source_file@@YA_NJPAX_N@Z",
+      "rva": "0x83444b48",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "write_hs_syntax_data_to_cache_file",
+      "symbol": "?write_hs_syntax_data_to_cache_file@@YAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x83444b98",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Ehs_script_parameters_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehs_script_parameters_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2ba8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Ehs_scripts_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehs_scripts_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2be0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Ehs_globals_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehs_globals_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2c18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Ehs_references_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehs_references_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2c50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Ehs_source_files_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehs_source_files_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2c88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Ehs_syntax_datum_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehs_syntax_datum_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2cc0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Ehs_unit_seat_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehs_unit_seat_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2cf8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp"
+    }
+  ]
+}

@@ -34,7 +34,9 @@ struct scenario
     s_tag_block zone_sets;
     unsigned char pad_0B4[0x3AC - 0xB4];
     s_tag_block squads;
-    unsigned char pad_3B8[0x4D0 - 0x3B8];
+    unsigned char pad_3B8[0x430 - 0x3B8];
+    s_tag_data hs_string_constants;
+    unsigned char pad_444[0x4D0 - 0x444];
     s_tag_block hs_unit_seats;
     unsigned char pad_4DC[0x760 - 0x4DC];
     s_tag_block objectives;

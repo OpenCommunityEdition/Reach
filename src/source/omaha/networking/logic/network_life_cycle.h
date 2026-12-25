@@ -31,6 +31,7 @@ enum e_life_cycle_state
     _life_cycle_state_3 = 3,
     _life_cycle_state_end_game_write_stats = 4,
     _life_cycle_state_in_game = 5,
+    _life_cycle_state_leaving = 5,
     _life_cycle_state_joining = 6,
     _life_cycle_state_matchmaking_start = 7,
     _life_cycle_state_matchmaking_recycle = 8,

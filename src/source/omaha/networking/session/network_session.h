@@ -314,6 +314,7 @@ public:
     bool disconnected(void) const;
     bool leaving_session(void) const;
     void force_disconnect(void);
+    void leave_session(void);
     void leave_session_and_disconnect(void);
     bool peer_joining(void) const;
     bool is_peer_joining_this_session(void) const;

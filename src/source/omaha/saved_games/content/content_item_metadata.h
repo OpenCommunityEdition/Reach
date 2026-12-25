@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\game\game_options.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -11,7 +12,26 @@
 enum e_content_item_type
 {
     k_content_item_type_none = -1,
+    _content_item_type_dlc = 0,
+    _content_item_type_campaign_save = 1,
+    _content_item_type_screenshot = 2,
+    _content_item_type_film = 3,
+    _content_item_type_film_clip = 4,
+    _content_item_type_map_variant = 5,
+    _content_item_type_game_variant = 6,
+    _content_item_type_playlist = 7,
     k_content_item_type_count = 8,
+};
+
+enum e_content_item_category
+{
+    k_content_item_category_none = -1,
+    _content_item_category_screenshot = 0,
+    _content_item_category_film = 1,
+    _content_item_category_map_variant = 2,
+    _content_item_category_game_variant = 3,
+    _content_item_category_playlist = 4,
+    k_content_item_category_count = 5,
 };
 
 enum e_content_item_author_flag
@@ -20,12 +40,6 @@ enum e_content_item_author_flag
     k_content_item_author_flag_count = 1
 };
 
-enum e_gui_game_mode;
-enum e_game_mode;
-enum e_game_engine_type;
-enum e_campaign_difficulty_level;
-enum e_campaign_metagame_scoring;
-
 enum
 {
     k_content_item_author_name_length = 16,
@@ -33,6 +47,8 @@ enum
 };
 
 /* ---------- definitions */
+
+class c_bitstream;
 
 #pragma pack(push, 4)
 
@@ -66,9 +82,23 @@ struct s_content_item_display_metadata
     wchar_t description[k_content_item_display_string_length];
 };
 
+struct s_content_item_film_metadata
+{
+    unsigned long length_seconds;
+};
+
+struct s_content_item_game_variant_metadata
+{
+    char icon_index;
+};
+
 struct s_content_item_matchmaking_metadata
 {
     unsigned short hopper_identifier;
+};
+
+struct s_content_item_forge_metadata
+{
 };
 
 struct s_content_item_campaign_metadata
@@ -86,32 +116,109 @@ struct s_content_item_firefight_metadata
     unsigned long active_skulls;
 };
 
+struct s_content_item_multiplayer_metadata
+{
+};
+
 struct s_content_item_metadata
 {
     s_content_item_general_metadata general;
     s_content_item_history creation_history;
     s_content_item_history modification_history;
     s_content_item_display_metadata display;
-    unsigned char type_specific_data[16];
+    union
+    {
+        s_content_item_film_metadata film;
+        s_content_item_game_variant_metadata game_variant;
+        unsigned char type_specific_data[16];
+    };
     union
     {
         s_content_item_matchmaking_metadata matchmaking;
+        s_content_item_forge_metadata forge;
         unsigned char gui_game_mode_specific_data[16];
     };
     union
     {
         s_content_item_campaign_metadata campaign;
         s_content_item_firefight_metadata firefight;
+        s_content_item_multiplayer_metadata multiplayer;
         unsigned char game_mode_specific_data[16];
     };
+};
+
+class c_content_item_metadata :
+    public s_content_item_metadata
+{
+public:
+    c_content_item_metadata(void);
 };
 
 #pragma pack(pop)
 
 /* ---------- prototypes */
 
+extern bool operator==(s_content_item_general_metadata const & lhs, s_content_item_general_metadata const & rhs);
+extern bool operator==(s_content_item_history const & lhs, s_content_item_history const & rhs);
+extern bool operator==(s_content_item_display_metadata const & lhs, s_content_item_display_metadata const & rhs);
+extern bool operator==(s_content_item_campaign_metadata const & lhs, s_content_item_campaign_metadata const & rhs);
+extern bool operator==(s_content_item_firefight_metadata const & lhs, s_content_item_firefight_metadata const & rhs);
+extern bool operator==(s_content_item_metadata const & lhs, s_content_item_metadata const & rhs);
+
+extern void content_item_metadata_initialize(s_content_item_metadata * metadata, e_content_item_type type, unsigned long file_size, wchar_t const * display_name, wchar_t const * display_description);
+extern void content_item_metadata_create(s_content_item_metadata * metadata, e_controller_index controller_index);
+extern void content_item_metadata_modify(s_content_item_metadata * metadata, e_controller_index controller_index);
+extern void content_item_metadata_create_or_modify(s_content_item_metadata * metadata, bool force_create, e_controller_index controller_index);
+extern unsigned __int64 content_item_metadata_get_built_in_timestamp(void);
+extern void content_item_metadata_initialize_built_in_history(s_content_item_metadata * metadata, unsigned __int64 timestamp);
+extern e_content_item_category content_item_metadata_get_category(e_content_item_type type);
+extern void content_item_metadata_set_display_name(s_content_item_metadata * metadata, wchar_t const * display_name);
+extern void content_item_metadata_set_display_description(s_content_item_metadata * metadata, wchar_t const * display_description);
+extern void content_item_metadata_set_display_information(s_content_item_metadata * metadata, wchar_t const * name, wchar_t const * description);
+extern void content_item_metadata_set_creation_author_name(s_content_item_metadata * metadata, char const * author_name);
+extern void content_item_metadata_clean_strings(s_content_item_metadata * in_out_metadata);
+extern void content_item_metadata_set_defaults(s_content_item_metadata * metadata);
+extern bool content_item_general_metadata_valid(s_content_item_general_metadata const * general);
+extern bool content_item_campaign_metadata_valid(s_content_item_campaign_metadata const * campaign);
+extern bool content_item_firefight_metadata_valid(s_content_item_firefight_metadata const * firefight);
+extern bool content_item_metadata_valid(s_content_item_metadata const * metadata);
+extern void content_item_metadata_encode(s_content_item_metadata const * metadata, c_bitstream * packet);
+extern void content_item_metadata_decode(c_bitstream * packet, s_content_item_metadata * out_metadata);
+extern void content_item_metadata_set_file_information(s_content_item_metadata * metadata, e_content_item_type type, unsigned long file_size);
+extern void content_item_metadata_set_film_information(s_content_item_metadata * metadata, unsigned long length_seconds);
+extern long content_item_metadata_get_game_engine_icon_index(s_content_item_metadata const * metadata);
+extern void clean_history_strings(s_content_item_history * history);
+extern void encode_history(s_content_item_history const * history, c_bitstream * packet);
+extern void decode_history(c_bitstream * packet, s_content_item_history * history);
+extern bool content_item_metadata_get_current_built_in_author(char * out_author_name, long author_buffer_size);
+
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool operator==(s_content_item_film_metadata const & lhs, s_content_item_film_metadata const & rhs)
+{
+    return lhs.length_seconds == rhs.length_seconds;
+}
+
+inline bool operator==(s_content_item_game_variant_metadata const & lhs, s_content_item_game_variant_metadata const & rhs)
+{
+    return lhs.icon_index == rhs.icon_index;
+}
+
+inline bool operator==(s_content_item_matchmaking_metadata const & lhs, s_content_item_matchmaking_metadata const & rhs)
+{
+    return lhs.hopper_identifier == rhs.hopper_identifier;
+}
+
+inline bool operator==(s_content_item_multiplayer_metadata const & lhs, s_content_item_multiplayer_metadata const & rhs)
+{
+    return true;
+}
+
+inline bool operator==(s_content_item_forge_metadata const & lhs, s_content_item_forge_metadata const & rhs)
+{
+    return true;
+}
 
 #endif // __CONTENT_ITEM_METADATA_H__

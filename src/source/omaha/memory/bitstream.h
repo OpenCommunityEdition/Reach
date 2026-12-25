@@ -88,6 +88,8 @@ public:
     bool read_bool(char const * name);
     void write_integer(char const * name, unsigned long value, long size_in_bits);
     unsigned long read_integer(char const * name, long size_in_bits);
+    void write_signed_integer(char const * name, long value, long size_in_bits);
+    long read_signed_integer(char const * name, long size_in_bits);
     void write_qword(char const * name, unsigned __int64 value, long size_in_bits);
     unsigned __int64 read_qword(char const * name, long size_in_bits);
     void write_raw_data(char const * name, void const * data, long size_in_bits);
@@ -96,6 +98,8 @@ public:
     void read_secure_address(char const * name, s_transport_secure_address * address);
     void write_string(char const * name, char const * string, long maximum_length);
     void read_string(char const * name, char * string, long maximum_length);
+    void write_string_wchar(char const * name, wchar_t const * string, long maximum_length);
+    void read_string_wchar(char const * name, wchar_t * string, long maximum_length);
     void write_string_utf8(char const * name, utf8 const * string, long maximum_length);
     void read_string_utf8(char const * name, utf8 * string, long maximum_length);
     void write_quantized_real(char const * name, float value, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints);
@@ -245,6 +249,30 @@ private:
     unsigned char m_data10[0x2C];
     bool m_error_occurred; // 0x3C
     unsigned char m_data3D[0x10160 - 0x3D];
+};
+
+class c_scoped_bitstream_structure
+{
+public:
+    c_scoped_bitstream_structure(c_bitstream * bitstream, char const * structure_name) :
+        m_bitstream(bitstream),
+        m_structure_name(structure_name)
+    {
+#line 1378
+        assert_tag_debug_untracked_jul_11_2011(1378, m_bitstream);
+#line 1379
+        assert_tag_debug_untracked_jul_11_2011(1379, m_structure_name);
+        m_bitstream->push_structure(m_structure_name, NONE, 0);
+    }
+
+    ~c_scoped_bitstream_structure(void)
+    {
+        m_bitstream->pop_structure(m_structure_name, NONE);
+    }
+
+private:
+    c_bitstream * m_bitstream; // 0x0
+    char const * m_structure_name; // 0x4
 };
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -39,6 +39,7 @@ struct s_tag_reference
 
 /* ---------- prototypes */
 
+extern void * tag_get(unsigned long group_tag, long tag_index);
 extern unsigned long tag_get_group_tag(long tag_index);
 extern s_tag_group const * tag_group_get(unsigned long group_tag);
 extern s_tag_block * tag_get_root_block(long tag_index);

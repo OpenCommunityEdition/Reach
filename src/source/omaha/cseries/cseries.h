@@ -12,9 +12,15 @@ enum e_none_sentinel
 };
 
 template<typename t_type>
-extern bool operator==(t_type const & lhs, e_none_sentinel const & rhs);
+bool operator==(t_type const & lhs, e_none_sentinel const & rhs)
+{
+    return static_cast<unsigned int>(NONE) == static_cast<unsigned int>(lhs);
+}
 template<typename t_type>
-extern bool operator!=(t_type const & lhs, e_none_sentinel const & rhs);
+bool operator!=(t_type const & lhs, e_none_sentinel const & rhs)
+{
+    return !(lhs == rhs);
+}
 template<typename t_type>
 extern bool operator==(e_none_sentinel const & lhs, t_type const & rhs);
 template<typename t_type>
@@ -80,6 +86,8 @@ extern union argb_color const * global_real_argb_black;
 extern union argb_color const * global_real_argb_red;
 extern union argb_color const * global_real_argb_green;
 extern union argb_color const * global_real_argb_blue;
+extern union argb_color const * global_real_argb_yellow;
+extern union argb_color const * global_real_argb_orange;
 
 /* ---------- public code */
 

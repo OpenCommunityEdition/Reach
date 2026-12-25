@@ -2,17 +2,8 @@
 #ifndef __ACTOR_MOVING_HINTS_H__
 #define __ACTOR_MOVING_HINTS_H__
 
-/* ---------- headers */
+#include "omaha\math\real_math.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
+static float const k_hint_broadly_facing_dot = k_cosine30;
 
 #endif // __ACTOR_MOVING_HINTS_H__
-

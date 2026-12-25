@@ -32,4 +32,14 @@ static s_sound_azimuth_image const k_indentity_azimuth_image =
 
 /* ---------- public code */
 
+enum e_campaign_unspatialized_sound
+{
+    _campaign_unspatialized_sound_0 = 0,
+    _campaign_unspatialized_sound_1 = 1,
+    _campaign_unspatialized_sound_2 = 2,
+    _campaign_unspatialized_sound_3 = 3,
+};
+
+extern long unspatialized_campaign_impulse_sound_new(e_campaign_unspatialized_sound sound, float volume);
+
 #endif // __GAME_SOUND_H__

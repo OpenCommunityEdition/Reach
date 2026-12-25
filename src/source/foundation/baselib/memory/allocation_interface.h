@@ -11,6 +11,7 @@
 class c_allocation_interface
 {
 public:
+    c_allocation_interface(void);
     virtual void * allocate(unsigned int size, char const * file, long line, char const * group, char const * type, char const * name) = 0;
     virtual void deallocate(void * ptr, char const * file, long line) = 0;
 };

@@ -2,17 +2,35 @@
 #ifndef __SQUADS_H__
 #define __SQUADS_H__
 
-/* ---------- headers */
+struct squad_datum
+{
+    unsigned char pad_00[0x20];
+    short alive_actor_count;
+    unsigned char pad_22[0x2A - 0x22];
+    short m_unknown_2A;
+    short m_unknown_2C;
+    unsigned char pad_2E[0x94 - 0x2E];
+    short m_unknown_94;
+    unsigned char pad_96[0xB0 - 0x96];
+    long fire_team_index;
+    long next_fire_team_squad_index;
+};
 
-/* ---------- constants */
+struct squad_actor_iterator
+{
+    long squad_index;
+    long current_actor_index;
+    long next_actor_index;
+    bool living_only;
+};
 
-/* ---------- definitions */
+extern __declspec(thread) struct s_data_array * squad_data;
 
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
+extern bool squad_datum_available_to_current_thread(void);
+extern bool squad_activate(long squad_index);
+extern void squad_actor_iterator_new(squad_actor_iterator * iterator, long squad_index, bool living_only);
+extern struct actor_datum * squad_actor_iterator_next(squad_actor_iterator * iterator);
+extern long squad_get_fireteam_index(long squad_index);
+extern bool squad_set_objective(long squad_index, short objective_index, short task_index, bool unknown);
 
 #endif // __SQUADS_H__
-

@@ -1030,27 +1030,28 @@ struct s_network_configuration_sub_17F0
     long m_u32_17FC; // 0x17FC (rel +0x000C)
     long m_u32_1800; // 0x1800 (rel +0x0010)
 }; // 0x14
-struct s_network_configuration_sub_1804
+struct s_griefer_configuration
 {
-    float m_f32_1804; // 0x1804 (rel +0x0000)
-    float m_f32_1808; // 0x1808 (rel +0x0004)
-    float m_f32_180C; // 0x180C (rel +0x0008)
-    float m_f32_1810; // 0x1810 (rel +0x000C)
-    float m_f32_1814; // 0x1814 (rel +0x0010)
-    float m_f32_1818; // 0x1818 (rel +0x0014)
-    float m_f32_181C; // 0x181C (rel +0x0018)
-    float m_f32_1820; // 0x1820 (rel +0x001C)
-    float m_f32_1824; // 0x1824 (rel +0x0020)
-    float m_f32_1828; // 0x1828 (rel +0x0024)
-    float m_f32_182C; // 0x182C (rel +0x0028)
-    float m_f32_1830; // 0x1830 (rel +0x002C)
-    float m_f32_1834; // 0x1834 (rel +0x0030)
-    float m_f32_1838; // 0x1838 (rel +0x0034)
-    float m_f32_183C; // 0x183C (rel +0x0038)
-    float m_f32_1840; // 0x1840 (rel +0x003C)
-    float m_f32_1844; // 0x1844 (rel +0x0040)
-    float m_f32_1848; // 0x1848 (rel +0x0044)
+    union { float ranked_matchmaking_multiplier; float m_f32_1804; }; // 0x1804 (rel +0x0000)
+    union { float social_matchmaking_multiplier; float m_f32_1808; }; // 0x1808 (rel +0x0004)
+    union { float custom_game_multiplier; float m_f32_180C; }; // 0x180C (rel +0x0008)
+    union { float ai_multiplier; float m_f32_1810; }; // 0x1810 (rel +0x000C)
+    union { float self_damage_multiplier; float m_f32_1814; }; // 0x1814 (rel +0x0010)
+    union { float falling_damage_multiplier; float m_f32_1818; }; // 0x1818 (rel +0x0014)
+    union { float same_squad_multiplier; float m_f32_181C; }; // 0x181C (rel +0x0018)
+    union { float enemy_ai_nearby_multiplier; float m_f32_1820; }; // 0x1820 (rel +0x001C)
+    union { float enemy_player_nearby_multiplier; float m_f32_1824; }; // 0x1824 (rel +0x0020)
+    union { float unused_multiplier; float m_f32_1828; }; // 0x1828 (rel +0x0024)
+    union { float objects_in_sphere_radius; float m_f32_182C; }; // 0x182C (rel +0x0028)
+    union { float shield_damage_base_penalty; float m_f32_1830; }; // 0x1830 (rel +0x002C)
+    union { float body_damage_base_penalty; float m_f32_1834; }; // 0x1834 (rel +0x0030)
+    union { float betrayal_base_penalty; float m_f32_1838; }; // 0x1838 (rel +0x0034)
+    union { float betrayal_decay_seconds; float m_f32_183C; }; // 0x183C (rel +0x0038)
+    union { float eject_decay_seconds; float m_f32_1840; }; // 0x1840 (rel +0x003C)
+    union { float betrayal_boot_cutoff; float m_f32_1844; }; // 0x1844 (rel +0x0040)
+    union { float ejection_cutoff; float m_f32_1848; }; // 0x1848 (rel +0x0044)
 }; // 0x48
+typedef s_griefer_configuration s_network_configuration_sub_1804;
 struct s_network_configuration_sub_184C
 {
     long m_u32_184C; // 0x184C (rel +0x0000)
@@ -1246,7 +1247,11 @@ struct s_network_configuration
     s_network_configuration_sub_17A8 sub_17A8;
     s_network_configuration_sub_17C8 sub_17C8;
     s_network_configuration_sub_17F0 sub_17F0;
-    s_network_configuration_sub_1804 sub_1804;
+    union
+    {
+        s_griefer_configuration griefer;
+        s_network_configuration_sub_1804 sub_1804;
+    };
     s_network_configuration_sub_184C sub_184C;
     s_network_configuration_sub_1854 sub_1854;
     s_network_configuration_sub_186C sub_186C;

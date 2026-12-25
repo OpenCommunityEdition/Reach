@@ -40,7 +40,9 @@ struct s_network_session_peer
     unsigned long m_creation_timestamp;
     unsigned char m_pad_30[0x04];
     wchar_t name[16];
-    unsigned char m_pad_54[0x164 - 0x54];
+    unsigned char m_pad_54[0x140 - 0x54];
+    unsigned __int64 join_nonce;
+    unsigned char m_pad_148[0x164 - 0x148];
     long player_indices[4];
     unsigned char m_pad_174[4];
 };

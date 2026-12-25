@@ -273,6 +273,14 @@ public:
         _connection_state_reset_disconnect = 1,
     };
 
+    virtual bool desire_channel_heartbeat(long channel_index) const;
+    virtual long channel_get_state(long channel_index) const;
+    virtual bool attempt_channel_reconnection(long channel_index, bool a2) const;
+    virtual void notify_channel_connection(long channel_index, unsigned long a2, bool a3);
+    virtual void notify_channel_died(long channel_index);
+    virtual long get_player_count(void) const;
+    virtual bool channel_connects_to_tracked_peer(long channel_index) const;
+
     static char const * get_type_string(e_network_session_type type);
     c_network_session_parameters * get_session_parameters(void);
     c_network_session_parameters const * get_session_parameters(void) const;
@@ -421,7 +429,7 @@ private:
     bool send_message_to_peer(e_session_message_transmission_type transmission_type, long peer_index, e_network_message_type message_type, long data_length, void const * data) const;
     void send_message_to_all_peers(e_session_message_transmission_type transmission_type, e_network_message_type message_type, long data_length, void const * data) const;
 
-    unsigned char m_pad_00000[0x00144];
+    unsigned char m_pad_00000[0x0013C];
     c_network_message_gateway * m_message_gateway;
     c_network_channel_manager * m_channel_manager;
     unsigned char m_pad_0014C[0x00154 - 0x0014C];

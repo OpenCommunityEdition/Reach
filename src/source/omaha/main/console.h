@@ -15,12 +15,18 @@ enum e_status_line_flags
 
 struct c_status_line
 {
+    c_status_line(void);
+    char const * printf(char const * format, ...);
+    char const * appendf(char const * format, ...);
+
     unsigned long m_storage[73];
 };
 
 /* ---------- prototypes */
 
 void status_lines_initialize_simple(struct c_status_line * lines, bool * initialized, char const * name, long count);
+void status_lines_initialize(struct c_status_line * lines, bool * render_debug_flag, long count);
+void status_lines_clear_text(struct c_status_line * lines, long count);
 void status_lines_dispose(struct c_status_line * lines, long count);
 void status_line_set_flag(struct c_status_line * line, enum e_status_line_flags flag, bool value);
 char const * status_line_printf(struct c_status_line * line, char const * format, ...);

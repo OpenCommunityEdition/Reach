@@ -29,6 +29,9 @@ enum e_controller_index
 
 extern e_input_user_index first_input_user(void);
 extern e_input_user_index next_input_user(e_input_user_index input_user);
+extern e_controller_index first_controller(void);
+extern e_controller_index next_controller(e_controller_index controller_index);
+extern e_controller_index operator++(e_controller_index & controller_index, int);
 
 /* ---------- globals */
 

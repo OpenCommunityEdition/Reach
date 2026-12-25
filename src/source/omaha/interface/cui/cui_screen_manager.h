@@ -8,11 +8,14 @@
 
 /* ---------- definitions */
 
+class c_cui_screen_manager;
+
 /* ---------- prototypes */
+
+extern c_cui_screen_manager * cui_screen_manager_get(void);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __CUI_SCREEN_MANAGER_H__
-

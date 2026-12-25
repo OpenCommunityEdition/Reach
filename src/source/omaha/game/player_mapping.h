@@ -4,23 +4,17 @@
 
 /* ---------- headers */
 
-/* ---------- constants */
+#include "omaha\game\players.h"
+#include "omaha\input\controllers.h"
 
-enum e_output_user_index
-{
-    k_output_user_none = -1,
-    _output_user_0, // $unsure
-    _output_user_1, // $unsure
-    _output_user_2, // $unsure
-    _output_user_3, // $unsure
-    k_number_of_users
-};
+/* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
-long player_mapping_get_unit_by_output_user(e_output_user_index user_index);
+extern long player_mapping_get_unit_by_output_user(e_output_user_index user_index);
+extern e_input_user_index player_mapping_get_input_user(long player_index);
 
 /* ---------- globals */
 

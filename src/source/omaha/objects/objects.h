@@ -6,7 +6,11 @@
 
 #include "foundation\baselib\datatypes\data_array.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\game\game_allegiance.h"
+#include "omaha\math\real_math.h"
 #include "omaha\objects\object_types.h"
+
+struct s_location;
 
 /* ---------- constants */
 
@@ -53,7 +57,9 @@ struct s_object_data
 {
     long definition_index;
     c_flags_no_init<e_object_data_flags, unsigned long, k_object_data_flag_count, s_object_data_flags_string_resolver> flags;
-    unsigned char pad08[0x80];
+    unsigned char location[0x18];
+    real_point3d position;
+    unsigned char pad2C[0x88 - 0x2C];
     c_object_identifier m_object_identifier;
     unsigned char pad90[0x3C];
     long havok_component_index;
@@ -115,7 +121,13 @@ struct s_weapon_datum_layout
 
 struct s_unit_data_offsets
 {
-    unsigned char pad0[0x338];
+    unsigned char pad0[0x1BC];
+    long m_unknown_1BC;
+    unsigned char pad1C0[0x08];
+    unsigned char team[2];
+    unsigned char pad1CA[0x02];
+    long m_unknown_1CC;
+    unsigned char pad1D0[0x338 - 0x1D0];
     float m_unknown_338;
     float m_unknown_33C;
     unsigned char pad340[0x220];
@@ -168,5 +180,10 @@ extern void * object_header_block_get_with_count(long object_index, object_heade
 extern void object_get_region_information(long object_index, long * out_count, char ** out_permutations, object_region_information ** out_information);
 extern void object_delete_immediately(long object_index);
 extern char const * object_describe(long object_index);
+extern e_object_type object_get_type(long object_index);
+extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
+extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
+extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
+extern long unit_get_current_or_last_weak_player_index(long unit_index);
 
 #endif // __OBJECTS_H__

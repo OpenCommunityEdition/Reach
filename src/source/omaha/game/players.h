@@ -41,6 +41,8 @@ struct s_player_configuration;
 
 struct s_player_identifier
 {
+    bool is_equal(s_player_identifier const * other) const;
+
     unsigned char data[8];
 };
 
@@ -83,6 +85,8 @@ public:
     void begin(void);
     bool next(void);
     player_datum * get_datum(void);
+    long get_index(void) const;
+    short get_absolute_index(void) const;
 
 private:
     c_data_iterator<player_datum> m_iterator;
@@ -91,6 +95,7 @@ private:
 /* ---------- prototypes */
 
 extern long player_index_from_absolute_player_index(long absolute_player_index);
+extern long player_get_unit_index_even_if_dead(long player_index);
 extern bool player_identifier_compare(s_player_identifier const * a, s_player_identifier const * b);
 extern bool game_engine_boot_player_safe(long booting_player_index, long booted_player_index);
 extern void game_engine_player_activated(long player_index);

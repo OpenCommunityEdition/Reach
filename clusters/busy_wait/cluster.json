@@ -1,0 +1,33 @@
+{
+  "cluster": "busy_wait",
+  "description": "busy wait declaration and timer (3 functions, 344B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/busy_wait.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/busy_wait.h"
+  ],
+  "functions": [
+    {
+      "name": "busy_wait_declare",
+      "symbol": "?busy_wait_declare@@YA?AUs_busy_wait@@JPBUs_busy_wait_definition@@@Z",
+      "rva": "0x8373a4d8",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/busy_wait.cpp"
+    },
+    {
+      "name": "c_busy_wait_timer_ctor",
+      "symbol": "??0c_busy_wait_timer@@QAA@Us_busy_wait@@@Z",
+      "rva": "0x8373a610",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/busy_wait.cpp"
+    },
+    {
+      "name": "c_busy_wait_timer_dtor",
+      "symbol": "??1c_busy_wait_timer@@QAA@XZ",
+      "rva": "0x8373a630",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/busy_wait.cpp"
+    }
+  ]
+}

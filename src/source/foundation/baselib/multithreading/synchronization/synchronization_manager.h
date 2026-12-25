@@ -13,6 +13,7 @@
 
 class c_lock_hierarchy;
 class c_semaphore_instance;
+struct s_busy_wait_definition;
 struct s_mutex_definition;
 struct s_semaphore_definition;
 struct s_synchronization_event_definition;
@@ -51,6 +52,7 @@ extern bool wait_for_single_object_internal(void * handle, long timeout_millisec
 extern long synchronization_declare_object_group(void);
 extern void synchronization_create_object_group(long group_index);
 extern void synchronization_destroy_object_group(long group_index);
+extern unsigned long synchronization_declare_busy_wait(long lock_level, s_busy_wait_definition const * definition);
 
 /* ---------- globals */
 

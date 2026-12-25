@@ -96,6 +96,7 @@ extern void tag_block_swap_all_elements(s_tag_block * block0, s_tag_block * bloc
 extern void tag_groups_register_instance_loader(e_tag_instance_loader_priority priority, c_tag_instance_loader_redirector * redirector);
 extern void tag_groups_unregister_instance_loader(e_tag_instance_loader_priority priority, c_tag_instance_loader_redirector * redirector);
 extern void tag_block_delete_all_elements_internal(s_tag_block * block, bool unknown, char const * name);
+extern void * tag_data_get_pointer(s_tag_data const * data, long offset, long size);
 extern unsigned __int64 tag_groups_get_total_allocation_time(void);
 extern char const * tag_get_name(long tag_index);
 extern char const * tag_name_strip_path(char const * name);

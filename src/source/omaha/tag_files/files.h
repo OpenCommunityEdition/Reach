@@ -25,7 +25,7 @@ struct s_find_file_data
 
 struct s_file_last_modification_date
 {
-    unsigned long m_data[2];
+    unsigned char m_data[8];
 };
 
 /* ---------- prototypes */
@@ -37,6 +37,8 @@ extern bool file_close(s_file_reference * reference);
 extern bool file_exists(s_file_reference const * reference);
 extern bool file_read(s_file_reference * reference, unsigned long size, bool print_error, void * buffer);
 extern bool file_write(s_file_reference * reference, unsigned long size, void const * buffer);
+extern void * file_read_into_memory(s_file_reference * reference, unsigned long * out_size);
+extern bool file_get_last_modification_date(s_file_reference const * reference, s_file_last_modification_date * out_date);
 extern bool file_get_size(s_file_reference const * reference, unsigned long * out_file_size);
 extern void file_printf(s_file_reference * reference, char const * format, ...);
 extern bool file_delete(s_file_reference * reference);

@@ -1,0 +1,138 @@
+{
+  "cluster": "tag_import_definitions",
+  "description": "Tag import information: version checks, file archiving, import event logger and tag definitions (18 functions, 5544B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_import_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_import_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_import_check_previous_version",
+      "symbol": "?tag_import_check_previous_version@@YA_NPBUs_tag_block@@@Z",
+      "rva": "0x833937f0",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_import_begin",
+      "symbol": "?tag_import_begin@@YA_NPAUs_tag_block@@@Z",
+      "rva": "0x83393a28",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_import_add_file",
+      "symbol": "?tag_import_add_file@@YA_NPAUs_tag_block@@PAUs_file_reference@@@Z",
+      "rva": "0x83393ca0",
+      "size_bytes": 1620,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_import_end",
+      "symbol": "?tag_import_end@@YAXPAUs_tag_block@@PAJ@Z",
+      "rva": "0x833942f8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_import_build_checksum",
+      "symbol": "?tag_import_build_checksum@@YAJPBUs_tag_import_information@@@Z",
+      "rva": "0x83394518",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_import_extract_to_file",
+      "symbol": "?tag_import_extract_to_file@@YA_NPBUs_tag_block@@JPAUs_file_reference@@@Z",
+      "rva": "0x83394608",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "c_tag_import_event_logger_ctor",
+      "symbol": "??0c_tag_import_event_logger@@QAA@JPBDW4e_event_level@@@Z",
+      "rva": "0x83394888",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "c_tag_import_event_logger_dtor",
+      "symbol": "??1c_tag_import_event_logger@@QAA@XZ",
+      "rva": "0x83394948",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "handle_event@c_tag_import_event_logger",
+      "symbol": "?handle_event@c_tag_import_event_logger@@UAAXW4e_event_level@@PBD@Z",
+      "rva": "0x833949e0",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_try_and_get_import_information",
+      "symbol": "?tag_try_and_get_import_information@@YAPAUs_tag_block@@J@Z",
+      "rva": "0x83394bd0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_get_or_create_import_information",
+      "symbol": "?tag_get_or_create_import_information@@YAPAUs_tag_block@@J@Z",
+      "rva": "0x83394c08",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "tag_clear_import_information",
+      "symbol": "?tag_clear_import_information@@YAXJ@Z",
+      "rva": "0x83394c50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_event_level@@J$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_event_level@@@Z",
+      "rva": "0x83394c98",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "ctime",
+      "symbol": "ctime",
+      "rva": "0x83394cb8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x83394ce0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "__Etag_import_file_block_struct_definition_vtable_shim",
+      "symbol": "??__Etag_import_file_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbbda8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "__Etag_import_event_block_struct_definition_vtable_shim",
+      "symbol": "??__Etag_import_event_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbbde0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    },
+    {
+      "name": "__Enot_global_tag_import_info_block_struct_definition_vtable_shim",
+      "symbol": "??__Enot_global_tag_import_info_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbbe18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp"
+    }
+  ]
+}

@@ -56,8 +56,9 @@ struct s_tag_stream_definition
 	char const *name;
 	unsigned long flags;
 	unsigned long stream_tag;
-	unsigned char pad[4];
+	bool (*build_from_tag_proc)(s_tag_block const *, s_tag_block *);
 	s_tag_block_definition *block_definition;
+	unsigned long unknown14;
 };
 
 struct tag_field_scan_state;

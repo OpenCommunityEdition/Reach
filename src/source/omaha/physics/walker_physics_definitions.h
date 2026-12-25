@@ -30,15 +30,21 @@ struct s_walker_physics_leg
     unsigned char leg_side;             // 0x01
     char leg_side_order;                // 0x02
     bool valid;                         // 0x03
-    unsigned char m_pad_04[0x14 - 0x04];
+    long hip_node_a_name;               // 0x04
+    long hip_node_b_name;               // 0x08
+    long knee_node_a_name;              // 0x0C
+    long knee_node_b_name;              // 0x10
     long foot_marker_group_name;        // 0x14
     unsigned char m_pad_18[0x54 - 0x18];
     long flags;                         // 0x54
     vector3d initial_hip_to_foot_offset; // 0x58
-    unsigned char m_pad_64[0x70 - 0x64];
+    vector3d initial_hip_position;      // 0x64
     float upper_leg_length;             // 0x70
     float lower_leg_length;             // 0x74
-    unsigned char m_pad_78[0x80 - 0x78];
+    short runtime_hip_node_a_index;     // 0x78
+    short runtime_hip_node_b_index;     // 0x7A
+    short runtime_knee_node_a_index;    // 0x7C
+    short runtime_knee_node_b_index;    // 0x7E
     short runtime_foot_marker_group_index; // 0x80
     short runtime_foot_node_index;      // 0x82
     short runtime_hip_node_index;       // 0x84
@@ -49,13 +55,26 @@ struct s_walker_physics_leg
 
 struct s_walker_physics_definition
 {
-    unsigned char m_pad_00[0x10];
+    vector3d maximum_leg_motion;        // 0x00
+    float maximum_turn;                 // 0x0C
     s_tag_block legs;                   // 0x10
-    unsigned char m_pad_1C[0x28 - 0x1C];
+    float leg_apex_fraction;            // 0x1C
+    unsigned char m_pad_20[0x28 - 0x20];
     real_point3d object_space_pivot_position; // 0x28
 };
 
+struct s_defalt_node_transforms
+{
+    real_orientation orientation;       // 0x00
+    real_matrix4x3 local_matrix;        // 0x20
+    real_matrix4x3 world_matrix;        // 0x54
+};
+
 /* ---------- prototypes */
+
+extern void walker_physics_definition_struct_postprocess(s_walker_physics_definition * walker_physics, bool for_editor, long tag_index);
+extern void walker_physics_definition_leg_block_postprocess(s_walker_physics_leg * leg, long tag_index, bool for_editor);
+extern void walker_physics_build_default_matrices(long render_model_index, long maximum_transform_count, s_defalt_node_transforms * transforms, long node_index);
 
 /* ---------- globals */
 

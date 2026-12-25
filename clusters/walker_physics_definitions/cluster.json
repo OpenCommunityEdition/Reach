@@ -1,0 +1,47 @@
+{
+  "cluster": "walker_physics_definitions",
+  "description": "Walker physics definition postprocessing and default node matrices (5 functions, 7056B .text)",
+  "tus": [
+    "src/source/omaha/physics/walker_physics_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/walker_physics_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "walker_physics_definition_struct_postprocess",
+      "symbol": "?walker_physics_definition_struct_postprocess@@YAXPAUs_walker_physics_definition@@_NJ@Z",
+      "rva": "0x832b58d0",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/physics/walker_physics_definitions.cpp"
+    },
+    {
+      "name": "walker_physics_definition_leg_block_postprocess",
+      "symbol": "?walker_physics_definition_leg_block_postprocess@@YAXPAUs_walker_physics_leg@@J_N@Z",
+      "rva": "0x832b5b40",
+      "size_bytes": 5752,
+      "tu_file": "src/source/omaha/physics/walker_physics_definitions.cpp"
+    },
+    {
+      "name": "walker_physics_build_default_matrices",
+      "symbol": "?walker_physics_build_default_matrices@@YAXJJPAUs_defalt_node_transforms@@J@Z",
+      "rva": "0x832b71b8",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/physics/walker_physics_definitions.cpp"
+    },
+    {
+      "name": "__Ewalker_physics_leg_block_struct_definition_vtable_shim",
+      "symbol": "??__Ewalker_physics_leg_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa41d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/walker_physics_definitions.cpp"
+    },
+    {
+      "name": "__Ewalker_physics_struct_vtable_shim",
+      "symbol": "??__Ewalker_physics_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fa4210",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/walker_physics_definitions.cpp"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\math\real_math.h"
+#include "omaha\physics\havok_component.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -20,7 +21,29 @@ enum e_physics_model_rigid_body_flags
     _physics_model_rigid_body_is_expensive_plant_bit_19 = 19,
 };
 
+enum e_physics_model_constraint_flags
+{
+    _physics_model_constraint_not_created_automatically_bit = 3,
+};
+
 /* ---------- definitions */
+
+struct s_physics_model_node_edge_constraint
+{
+    s_physics_model_constraint_reference reference; // 0x00
+    long flags;                         // 0x04
+    unsigned char m_pad_08[0x24 - 0x08];
+};
+
+struct s_physics_model_node_edge
+{
+    long runtime_material_type;         // 0x00
+    short node_a;                       // 0x04
+    short node_b;                       // 0x06
+    s_tag_block constraints;            // 0x08
+    long node_a_material;               // 0x14
+    long node_b_material;               // 0x18
+};
 
 struct s_physics_model_rigid_body
 {
@@ -33,11 +56,9 @@ struct s_physics_model_definition
 {
     unsigned char m_pad_00[0x44];
     s_tag_block powered_chains;         // 0x44
-    unsigned char m_pad_50[0x5C - 0x50];
+    s_tag_block node_edges;             // 0x50
     s_tag_block rigid_bodies;
 };
-
-struct s_physics_model_constraint_reference;
 
 struct s_physics_model_powered_chain
 {

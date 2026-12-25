@@ -100,6 +100,8 @@ struct render_model_definition
 
 /* ---------- prototypes */
 
+extern void render_model_definition_get_node_orientation(render_model_definition const * render_model, short node_index, real_orientation * orientation);
+
 /* ---------- globals */
 
 /* ---------- public code */

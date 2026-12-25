@@ -43,6 +43,7 @@ struct bitmap_group
     short sprite_spacing;
     unsigned char bitmap_group_data[0x68];
     s_tag_block sequences;
+    s_tag_block bitmaps;
 };
 
 /* ---------- prototypes */

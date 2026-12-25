@@ -64,13 +64,16 @@ struct scenario
     s_tag_block designer_zones;
     unsigned char pad_778[0x7A8 - 0x778];
     s_tag_block cinematics;
+    unsigned char pad_7B4[0x7E4 - 0x7B4];
+    s_tag_block cubemaps;
 };
 
 struct scenario_structure_bsp_reference
 {
     unsigned char pad_000[0x52];
     short default_sky_index;
-    unsigned char pad_054[0x68 - 0x54];
+    unsigned char pad_054[0x58 - 0x54];
+    s_tag_reference cubemap_bitmap_group_reference;
     s_tag_reference wind;
     unsigned char pad_078[0xAC - 0x78];
 };

@@ -58,7 +58,13 @@ struct structure_cluster
     s_tag_block portal_indices;
     short mesh_index;
     s_tag_block seam_indices;
-    unsigned char unknown_50[0x8C - 0x50];
+    unsigned char unknown_50[0x80 - 0x50];
+    s_tag_block cubemaps;
+};
+
+struct structure_leaf
+{
+    unsigned char cluster;
 };
 
 struct cluster_portal
@@ -95,7 +101,7 @@ struct structure_bsp
     long import_version;
     unsigned char unknown_38[0x58 - 0x38];
     s_tag_block materials;
-    unsigned char unknown_64[0x70 - 0x64];
+    s_tag_block leaves;
     s_tag_block super_node_aabbs;
     s_tag_block super_node_mappings;
     s_tag_block super_node_recursable_masks;

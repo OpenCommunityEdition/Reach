@@ -1,0 +1,86 @@
+{
+  "cluster": "scenario_cubemap_definitions",
+  "description": "scenario cubemap tag definitions + per-BSP cluster cubemap builder (4 functions + 6 static initializers, 3796 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_cubemap_definitions.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h",
+    "src/source/omaha/memory/crc.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/bitmaps/bitmap_group.h"
+  ],
+  "functions": [
+    {
+      "name": "format_scenario_cubemap_name",
+      "symbol": "?format_scenario_cubemap_name@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x8306E1B0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "structure_cluster_try_and_get_cubemap_info",
+      "symbol": "?structure_cluster_try_and_get_cubemap_info@@YAPAUs_structure_cluster_cubemap_info@@Us_cluster_reference@@J@Z",
+      "rva": "0x8306E220",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "build_cubemap_position_checksum",
+      "symbol": "?build_cubemap_position_checksum@@YA?ATint16_point2d@@PBTreal_point3d@@@Z",
+      "rva": "0x8306E2E0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "structure_bsp_build_cubemaps_from_scenario",
+      "symbol": "?structure_bsp_build_cubemaps_from_scenario@@YAXPAUscenario@@PAUstructure_bsp@@F@Z",
+      "rva": "0x8306E3B0",
+      "size_bytes": 2980,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F6AB30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F6AB60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F6AB90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "__Ecubemap_reference_points_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecubemap_reference_points_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F6ABC0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_cubemap_block_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_cubemap_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F6ABF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_cluster_cubemap_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_cluster_cubemap_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F6AC30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_cubemap_definitions.cpp"
+    }
+  ]
+}

@@ -4,12 +4,11 @@
 
 /* ---------- headers */
 
+#include "omaha\cache\optional_cache_constants.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\online\online_party_xenon.h"
 
 /* ---------- constants */
-
-enum e_map_memory_configuration;
 
 enum e_network_party_flags
 {

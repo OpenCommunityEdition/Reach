@@ -4,14 +4,26 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\async_xoverlapped_memory.h"
 #include "omaha\memory\static_arrays.h"
+
+#include <stddef.h>
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cseries\\async_xoverlapped.h"
 
 /* ---------- constants */
 
 enum e_overlapped_task_state
 {
     _overlapped_task_state_none = 0,
+    _overlapped_task_state_starting = 1,
+    _overlapped_task_state_pending = 2,
     _overlapped_task_state_completing = 3,
+    _overlapped_task_state_succeeded = 4,
+    _overlapped_task_state_failed = 5,
     k_overlapped_task_state_count = 6
 };
 
@@ -51,8 +63,8 @@ public:
     bool task_was_recycled_during_completion(void) const;
 
 private:
-    c_flags_no_init<e_overlapped_task_flags, unsigned short, k_overlapped_task_flags_count> m_flags; // 0x4
-    c_enum_no_init<e_overlapped_task_state, unsigned short, 0, k_overlapped_task_state_count> m_task_state; // 0x6
+    c_flags<e_overlapped_task_flags, unsigned short, k_overlapped_task_flags_count> m_flags; // 0x4
+    c_enum<e_overlapped_task_state, unsigned short, _overlapped_task_state_none, k_overlapped_task_state_count> m_task_state; // 0x6
     char const * m_file; // 0x8
     long m_line; // 0xC
     unsigned long m_minimum_duration_milliseconds; // 0x10
@@ -62,10 +74,21 @@ private:
 /* ---------- prototypes */
 
 extern bool overlapped_task_start_internal(c_overlapped_task * task, char const * file, long line);
+extern void overlapped_task_block_until_finished(c_overlapped_task const * task);
 
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<typename t_type>
+void overlapped_track_delete(t_type * object)
+{
+    assert_tag_debug_untracked_jul_11_2011(298, object!=NULL);
+    object->~t_type();
+    overlapped_free(object);
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __ASYNC_XOVERLAPPED_H__
 

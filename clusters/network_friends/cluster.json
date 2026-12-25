@@ -1,0 +1,299 @@
+{
+  "cluster": "network_friends",
+  "description": "Online friends list tracking: controller monitoring and friend enumeration (41 functions, 7392B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_friends.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/network_friends.h"
+  ],
+  "functions": [
+    {
+      "name": "network_friends_initialize",
+      "symbol": "?network_friends_initialize@@YA_NXZ",
+      "rva": "0x828b18d0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_memory_initialize",
+      "symbol": "?network_friends_memory_initialize@@YAXW4e_map_memory_configuration@@@Z",
+      "rva": "0x828b18d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_memory_dispose",
+      "symbol": "?network_friends_memory_dispose@@YAXXZ",
+      "rva": "0x828b1908",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_update",
+      "symbol": "?network_friends_update@@YAXXZ",
+      "rva": "0x828b1928",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_dispose",
+      "symbol": "?network_friends_dispose@@YAXXZ",
+      "rva": "0x828b1958",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_notify_controller_friend_state_changed",
+      "symbol": "?network_friends_notify_controller_friend_state_changed@@YA_N_K@Z",
+      "rva": "0x828b1988",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_get_friend_count",
+      "symbol": "?network_friends_get_friend_count@@YA_N_KPAJ@Z",
+      "rva": "0x828b1a60",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_get_friend",
+      "symbol": "?network_friends_get_friend@@YA_N_KJPAUs_online_friend@@@Z",
+      "rva": "0x828b1b48",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_initialize_internal",
+      "symbol": "?network_friends_initialize_internal@@YAXXZ",
+      "rva": "0x828b1cb0",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_initialize_state",
+      "symbol": "?network_friends_initialize_state@@YAXXZ",
+      "rva": "0x828b1e58",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_dispose_internal",
+      "symbol": "?network_friends_dispose_internal@@YAXXZ",
+      "rva": "0x828b1e90",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_friends_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_friends_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x828b1f60",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_friends_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_friends_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828b1fe8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_friends_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_friends_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828b20a8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_register_online_user_notification",
+      "symbol": "?network_friends_register_online_user_notification@@YAXXZ",
+      "rva": "0x828b2168",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "c_friends_controller_monitor_ctor",
+      "symbol": "??0c_friends_controller_monitor@@QAA@XZ",
+      "rva": "0x828b2220",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_unregister_online_user_notification",
+      "symbol": "?network_friends_unregister_online_user_notification@@YAXXZ",
+      "rva": "0x828b2260",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "network_friends_update_enumeration",
+      "symbol": "?network_friends_update_enumeration@@YAXXZ",
+      "rva": "0x828b22e0",
+      "size_bytes": 1168,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "get_controller_index@c_online_friends_enumerate_task",
+      "symbol": "?get_controller_index@c_online_friends_enumerate_task@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x828b2770",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "get_friends_count@c_online_friends_enumerate_task",
+      "symbol": "?get_friends_count@c_online_friends_enumerate_task@@QBAKXZ",
+      "rva": "0x828b2780",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_network_friend_controller_flags@@@Z",
+      "rva": "0x828b2790",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_network_friend_controller_flags@@_N@Z",
+      "rva": "0x828b2848",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_friend_controller@@$03@@QAAAAUs_network_friend_controller@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_friend_controller@@$03@@QAAAAUs_network_friend_controller@@W4e_controller_index@@@Z",
+      "rva": "0x828b2920",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_friend@@$0GE@@@QBAABUs_online_friend@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_friend@@$0GE@@@QBAABUs_online_friend@@J@Z",
+      "rva": "0x828b29a8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "overlapped_track_delete@Vc_online_friends_enumerate_task",
+      "symbol": "??$overlapped_track_delete@Vc_online_friends_enumerate_task@@@@YAXPAVc_online_friends_enumerate_task@@@Z",
+      "rva": "0x828b2a30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_friend@@$0GE@@@QAAAAUs_online_friend@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_friend@@$0GE@@@QAAAAUs_online_friend@@J@Z",
+      "rva": "0x828b2ac0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_network_friend_controller_flags@@@Z",
+      "rva": "0x828b2b48",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_network_friend_controller_flags@@@Z",
+      "rva": "0x828b2b90",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_network_friend_controller@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x828b2bb0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_friend@@$0GE@@@SA_NJ@Z",
+      "rva": "0x828b2bf0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eb66e0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eb6780",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eb67b0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eb6990",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eb69a8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eb6d28",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eb6e58",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eb6e70",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eb6ee0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eb6fa8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84eb6fd8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp"
+    }
+  ]
+}

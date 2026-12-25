@@ -4,7 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\async_xoverlapped.h"
+#include "omaha\input\controllers.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_maximum_online_friends = 100,
+};
 
 /* ---------- definitions */
 
@@ -25,7 +33,46 @@ struct s_online_friend
 }; // 0xC4
 #pragma pack(pop)
 
+class c_online_friends_enumerate_task :
+    public c_overlapped_task
+{
+public:
+    c_online_friends_enumerate_task(char const * file, long line);
+    c_online_friends_enumerate_task(void);
+    virtual ~c_online_friends_enumerate_task(void);
+    virtual char const * get_context_string(void) const;
+    virtual unsigned long start(void * overlapped);
+    virtual void success(unsigned long return_result);
+    virtual void complete(void);
+    virtual void reset(void);
+    virtual bool is_result_successful(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error);
+
+    void initialize(e_controller_index controller_index);
+    s_online_friend * get_friend_absolute_index(long absolute_index, s_online_friend * your_friend);
+    bool get_friend(s_online_friend * target_friend, unsigned __int64 friend_xuid);
+
+    e_controller_index get_controller_index(void) const
+    {
+        return m_controller_index;
+    }
+
+    unsigned long get_friends_count(void) const
+    {
+        return m_friend_count;
+    }
+
+private:
+    void cleanup(void);
+
+    e_controller_index m_controller_index;
+    void * m_enumeration_handle;
+    s_online_friend m_overlapped_results_buffer[k_maximum_online_friends];
+    unsigned long m_friend_count;
+};
+
 /* ---------- prototypes */
+
+extern bool online_friend_is_actual_friend(s_online_friend const * your_friend);
 
 /* ---------- globals */
 

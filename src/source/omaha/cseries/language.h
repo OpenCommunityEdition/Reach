@@ -6,11 +6,31 @@
 
 /* ---------- constants */
 
+enum e_language;
+
+enum e_region
+{
+    _region_invalid = -1,
+    _region_north_america = 0,
+    _region_asia_all,
+    _region_asia_japan,
+    _region_asia_china,
+    _region_asia_remainder,
+    _region_europe_all,
+    _region_europe_australia_new_zealand,
+    _region_europe_remainder,
+    _region_planet_earth_remainder,
+    _region_devkit,
+    _region_manufacturing,
+    k_region_count
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
 extern char const * get_current_language_suffix(bool english_is_empty);
+extern char const * get_language_suffix(e_language language, bool use_fallback);
 
 /* ---------- globals */
 

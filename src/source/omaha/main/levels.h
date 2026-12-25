@@ -8,6 +8,8 @@
 
 /* ---------- constants */
 
+enum e_language;
+
 /* ---------- definitions */
 
 enum e_map_id;
@@ -22,6 +24,7 @@ struct s_level_datum
 /* ---------- prototypes */
 
 extern bool levels_try_and_get_multiplayer_map(e_map_id map_id, s_level_datum * level);
+extern e_language levels_get_disk_language(void);
 
 /* ---------- globals */
 

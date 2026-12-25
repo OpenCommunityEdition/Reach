@@ -51,6 +51,7 @@ enum e_gui_game_mode
 
 enum e_language
 {
+    _language_invalid = -1,
     _language_english = 0,
     k_language_count = 12
 };

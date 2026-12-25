@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_string_debug.h"
 #include "foundation\baselib\errors\events\event_manager.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

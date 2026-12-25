@@ -97,7 +97,7 @@ public:
     }
     bool is_equal(char const * string) const
     {
-        bool equal = (strncmp_debug(m_string, string, k_maximum_count) == 0) ? true : false;
+        bool equal = (strncmp(m_string, string, k_maximum_count) == 0) ? true : false;
         return equal;
     }
     bool is_equal_case_insensitive(char const * string) const
@@ -176,6 +176,13 @@ template<long k_maximum_count>
 void s_static_string<k_maximum_count>::null_terminate(void)
 {
     m_string[k_maximum_count - 1] = '\0';
+}
+
+template<long k_maximum_count>
+char * s_static_string<k_maximum_count>::copy_to(char * buffer, unsigned int buffer_size) const
+{
+    long max_length = int_min<long>(buffer_size, k_maximum_count);
+    return csstrnzcpy(buffer, m_string, max_length);
 }
 
 template<long k_maximum_count>

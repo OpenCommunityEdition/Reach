@@ -8,6 +8,22 @@
 
 /* ---------- definitions */
 
+struct s_jpeg_argb_image
+{
+    unsigned long * pixels;
+    unsigned int width;
+    unsigned int height;
+    unsigned int pitch;
+};
+
+struct s_jpeg_const_argb_image
+{
+    unsigned long const * pixels;
+    unsigned int width;
+    unsigned int height;
+    unsigned int pitch;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

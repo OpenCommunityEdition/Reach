@@ -1,0 +1,99 @@
+{
+  "cluster": "jpeg_internal",
+  "description": "C-linkage libjpeg glue: setjmp-guarded compressor/decompressor init, header read, start, ARGB<->RGB scanline loops and finish, plus 2 pixel converters (12 functions, 2484 B .text)",
+  "tus": [
+    "src/source/interfacelib/jpeg_internal.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/jpeg_internal.h",
+    "src/source/omaha/interface/jpeg/jpeg_argb_image.h",
+    "src/libjpeg/jpeglib.h",
+    "src/libjpeg/jmorecfg.h"
+  ],
+  "functions": [
+    {
+      "name": "jpeg_target_compressor_init",
+      "symbol": "jpeg_target_compressor_init",
+      "rva": "0x84BE0DF8",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_file_compressor_init",
+      "symbol": "jpeg_file_compressor_init",
+      "rva": "0x84BE0E98",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_compressor_compress_argb_as_rgb",
+      "symbol": "jpeg_compressor_compress_argb_as_rgb",
+      "rva": "0x84BE0F38",
+      "size_bytes": 372,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_source_decompressor_init",
+      "symbol": "jpeg_source_decompressor_init",
+      "rva": "0x84BE10B0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_file_decompressor_init",
+      "symbol": "jpeg_file_decompressor_init",
+      "rva": "0x84BE1150",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_decompressor_read_header",
+      "symbol": "jpeg_decompressor_read_header",
+      "rva": "0x84BE11F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_decompressor_decompress_complete_as_argb",
+      "symbol": "jpeg_decompressor_decompress_complete_as_argb",
+      "rva": "0x84BE1260",
+      "size_bytes": 408,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_decompressor_start",
+      "symbol": "jpeg_decompressor_start",
+      "rva": "0x84BE13F8",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_decompressor_decompress_partial_as_argb",
+      "symbol": "jpeg_decompressor_decompress_partial_as_argb",
+      "rva": "0x84BE14A8",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "jpeg_decompressor_finish",
+      "symbol": "jpeg_decompressor_finish",
+      "rva": "0x84BE15D0",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "convert_argb_to_rgb",
+      "symbol": "?convert_argb_to_rgb@@YAXPBEIPAEI@Z",
+      "rva": "0x84BE1638",
+      "size_bytes": 212,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    },
+    {
+      "name": "convert_rgb_to_argb",
+      "symbol": "?convert_rgb_to_argb@@YAXPBEIPAEI@Z",
+      "rva": "0x84BE1710",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp"
+    }
+  ]
+}

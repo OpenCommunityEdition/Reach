@@ -1,0 +1,124 @@
+{
+  "cluster": "quick_preview",
+  "description": "Quick preview tag reloading and in-place field preview (16 functions, 2188B .text)",
+  "tus": [
+    "src/source/networkinglib/quick_preview.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/quick_preview.h"
+  ],
+  "functions": [
+    {
+      "name": "c_quick_preview_ctor",
+      "symbol": "??0c_quick_preview@@QAA@XZ",
+      "rva": "0x84c1a208",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "c_quick_preview_dtor",
+      "symbol": "??1c_quick_preview@@QAA@XZ",
+      "rva": "0x84c1a218",
+      "size_bytes": 8,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "initialize@c_quick_preview",
+      "symbol": "?initialize@c_quick_preview@@SAXXZ",
+      "rva": "0x84c1a220",
+      "size_bytes": 56,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "dispose@c_quick_preview",
+      "symbol": "?dispose@c_quick_preview@@SAXXZ",
+      "rva": "0x84c1a258",
+      "size_bytes": 40,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "get_status@c_quick_preview",
+      "symbol": "?get_status@c_quick_preview@@SA?AW4e_quick_preview_status@@XZ",
+      "rva": "0x84c1a280",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "set_status@c_quick_preview",
+      "symbol": "?set_status@c_quick_preview@@SAXW4e_quick_preview_status@@@Z",
+      "rva": "0x84c1a290",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "quick_preview_tag@c_quick_preview",
+      "symbol": "?quick_preview_tag@c_quick_preview@@SAXPBDK_NPBXJ@Z",
+      "rva": "0x84c1a2a8",
+      "size_bytes": 332,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "quick_preview_prepare_ifp_tag@c_quick_preview",
+      "symbol": "?quick_preview_prepare_ifp_tag@c_quick_preview@@SAXPBDK_NPBXJ@Z",
+      "rva": "0x84c1a3f8",
+      "size_bytes": 332,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "quick_preview_individual_fields@c_quick_preview",
+      "symbol": "?quick_preview_individual_fields@c_quick_preview@@SAXPBDKJ_NPBXJ@Z",
+      "rva": "0x84c1a548",
+      "size_bytes": 416,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "c_set_tag_field_visitor_ctor",
+      "symbol": "??0c_set_tag_field_visitor@@QAA@_JPAXJ@Z",
+      "rva": "0x84c1a6e8",
+      "size_bytes": 108,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "initialize_tag_scanner@c_set_tag_field_visitor",
+      "symbol": "?initialize_tag_scanner@c_set_tag_field_visitor@@UAAXPAVc_tag_field_scanner@@@Z",
+      "rva": "0x84c1a758",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "visit_field@c_set_tag_field_visitor",
+      "symbol": "?visit_field@c_set_tag_field_visitor@@UAA_NPBUs_tag_field@@AAV?$c_basic_buffer@X@@@Z",
+      "rva": "0x84c1a788",
+      "size_bytes": 456,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "quick_preview_tag_from_file@c_quick_preview",
+      "symbol": "?quick_preview_tag_from_file@c_quick_preview@@SAXPBDK_NPAUs_file_reference@@@Z",
+      "rva": "0x84c1a950",
+      "size_bytes": 188,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "quick_preview_create_file_reference@c_quick_preview",
+      "symbol": "?quick_preview_create_file_reference@c_quick_preview@@SAXPBDK_NPAUs_file_reference@@@Z",
+      "rva": "0x84c1aa10",
+      "size_bytes": 72,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "??__E?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A@@YAXXZ",
+      "symbol": "??__E?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A@@YAXXZ",
+      "rva": "0x85112680",
+      "size_bytes": 52,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    },
+    {
+      "name": "??__F?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A@@YAXXZ",
+      "symbol": "??__F?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A@@YAXXZ",
+      "rva": "0x85183608",
+      "size_bytes": 40,
+      "tu_file": "src/source/networkinglib/quick_preview.cpp"
+    }
+  ]
+}

@@ -34,6 +34,7 @@ protected:
     virtual bool visit_tag_interop_recursive(s_tag_interop * interop);
     bool visit_field_default(s_tag_field const * field, c_basic_buffer<void> & data);
     char const * get_scope_string(void);
+    __int64 get_field_locator(void);
 
 private:
     __int64 m_location_storage[364];

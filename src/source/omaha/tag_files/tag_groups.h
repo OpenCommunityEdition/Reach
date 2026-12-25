@@ -19,6 +19,13 @@ class c_string_builder;
 class c_tag_instance_loader_redirector;
 enum e_tag_instance_loader_priority;
 
+enum e_tag_instance_loader_priority
+{
+    _tag_instance_loader_priority_default = 0,
+    _tag_instance_loader_priority_remote,
+    k_tag_instance_loader_priority_count,
+};
+
 struct s_tag_block
 {
     long count;
@@ -70,6 +77,8 @@ struct tag_iterator
 /* ---------- prototypes */
 
 extern s_tag_group const * tag_get_group(long tag_index);
+extern long tag_loaded(unsigned long group_tag, char const * name);
+extern void const * tag_field_type_byte_swap_codes(long field_type);
 extern long tag_loaded_even_if_missing(unsigned long group_tag, char const * name);
 extern bool tag_needs_reloading(long tag_index);
 extern void tag_iterator_new(tag_iterator * iterator, unsigned long key_group_tag);

@@ -42,7 +42,7 @@ struct scenario
     s_tag_block structure_design_references;
     unsigned char pad_064[0x84 - 0x64];
     s_tag_block sky_references;
-    unsigned char pad_090[0x9C - 0x90];
+    s_tag_block zone_set_pvs;
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
     unsigned char pad_0B4[0x224 - 0xB4];
@@ -98,7 +98,9 @@ struct s_scenario_atmosphere_palette_entry
 
 struct s_scenario_zone_set
 {
-    unsigned char pad_000[0x114];
+    unsigned char pad_000[0x104];
+    long zone_set_pvs_index;
+    unsigned char pad_108[0x114 - 0x108];
     unsigned long bsp_zone_flags;
     unsigned char pad_118[0x11C - 0x118];
     unsigned long required_designer_zone_flags;

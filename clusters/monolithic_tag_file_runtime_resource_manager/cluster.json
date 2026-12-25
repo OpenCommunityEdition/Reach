@@ -1,0 +1,68 @@
+{
+  "cluster": "monolithic_tag_file_runtime_resource_manager",
+  "description": "monolithic tag file runtime resource manager: tag allocator wrapper and single zone set resource set (8 functions, 952B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "c_tag_allocator_wrapper_to_allocation_base_ctor",
+      "symbol": "??0c_tag_allocator_wrapper_to_allocation_base@@QAA@XZ",
+      "rva": "0x8370adb0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    },
+    {
+      "name": "set_allocator@c_tag_allocator_wrapper_to_allocation_base",
+      "symbol": "?set_allocator@c_tag_allocator_wrapper_to_allocation_base@@QAAXPAVc_tag_allocator@@@Z",
+      "rva": "0x8370adf8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    },
+    {
+      "name": "allocate@c_tag_allocator_wrapper_to_allocation_base",
+      "symbol": "?allocate@c_tag_allocator_wrapper_to_allocation_base@@UAAPAXIPBDJ000@Z",
+      "rva": "0x8370ae10",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    },
+    {
+      "name": "deallocate@c_tag_allocator_wrapper_to_allocation_base",
+      "symbol": "?deallocate@c_tag_allocator_wrapper_to_allocation_base@@UAAXPAXPBDJ@Z",
+      "rva": "0x8370aec8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    },
+    {
+      "name": "initialize@c_monolithic_tag_file_single_zone_set_resource_set",
+      "symbol": "?initialize@c_monolithic_tag_file_single_zone_set_resource_set@@QAAXPAVc_tag_resource_runtime_listener@@@Z",
+      "rva": "0x8370af70",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    },
+    {
+      "name": "any_resources_active@c_monolithic_tag_file_single_zone_set_resource_set",
+      "symbol": "?any_resources_active@c_monolithic_tag_file_single_zone_set_resource_set@@UBA_NXZ",
+      "rva": "0x8370af88",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    },
+    {
+      "name": "is_resource_required@c_monolithic_tag_file_single_zone_set_resource_set",
+      "symbol": "?is_resource_required@c_monolithic_tag_file_single_zone_set_resource_set@@UBA_NJJ@Z",
+      "rva": "0x8370b018",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    },
+    {
+      "name": "is_resource_deferred@c_monolithic_tag_file_single_zone_set_resource_set",
+      "symbol": "?is_resource_deferred@c_monolithic_tag_file_single_zone_set_resource_set@@UBA_NJJ@Z",
+      "rva": "0x8370b0c0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp"
+    }
+  ]
+}

@@ -637,7 +637,7 @@ void c_network_link::process_packet_internal(s_link_packet const * packet)
             c_bitstream bitstream(const_cast<unsigned char *>(packet->game_data), packet->game_data_length);
             if (m_out_of_band_consumer != NULL)
             {
-                m_out_of_band_consumer->process_incoming_packet(&packet->address, packet->reception_time, &bitstream);
+                m_out_of_band_consumer->receive_out_of_band_packet(&packet->address, packet->reception_time, &bitstream);
             }
             break;
         }

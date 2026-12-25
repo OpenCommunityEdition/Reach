@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\bitstream.h"
+#include "omaha\networking\delivery\network_link.h"
 #include "omaha\networking\transport\transport_address.h"
 
 /* ---------- constants */
@@ -69,18 +71,40 @@ enum e_network_message_type
 /* ---------- definitions */
 
 class c_network_message_handler;
+class c_network_message_type_collection;
 
-class c_network_message_gateway
+class c_network_message_gateway : public c_network_out_of_band_consumer
 {
 public:
+    bool initialize_gateway(c_network_link * link, c_network_message_type_collection const * message_types);
     void attach_handler(c_network_message_handler * handler);
+    void destroy_gateway(void);
+    virtual bool receive_out_of_band_packet(transport_address const * incoming_address, unsigned long incoming_time, c_bitstream * packet);
     bool send_message_broadcast(e_network_message_type message_type, long data_length, void const * data);
     bool send_message_directed(transport_address const * outgoing_address, e_network_message_type message_type, long data_length, void const * data);
+    void send_all_pending_messages(void);
+    void send_pending_messages_to_address(transport_address const * outgoing_address);
+
+private:
+    static bool read_packet_header(c_bitstream * packet);
+    void write_packet_header(void);
+
+    bool m_initialized;                                                             // 0x004
+    c_network_link * m_link;                                                        // 0x008
+    c_network_message_type_collection const * m_message_types;                      // 0x00C
+    c_network_message_handler * m_message_handler;                                  // 0x010
+    bool m_outgoing_packet_pending;                                                 // 0x014
+    unsigned char m_outgoing_packet_storage[k_network_link_maximum_game_data_size]; // 0x015
+    transport_address m_outgoing_packet_address;                                    // 0x618
+    c_bitstream m_outgoing_packet;                                                  // 0x630
 };
 
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern char const * const k_network_message_packet_header;
+extern char const * const k_network_message_experimental_packet_header;
 
 /* ---------- public code */
 

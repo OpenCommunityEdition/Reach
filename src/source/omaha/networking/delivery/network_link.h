@@ -24,6 +24,11 @@ enum
     k_network_link_maximum_voice_data_size = 512,
 };
 
+enum
+{
+    k_network_port_broadcast = 1001,
+};
+
 /* ---------- definitions */
 
 struct transport_endpoint;
@@ -33,7 +38,7 @@ class c_network_channel;
 class c_network_out_of_band_consumer
 {
 public:
-    virtual void process_incoming_packet(transport_address const * incoming_address, unsigned long incoming_time, c_bitstream * packet) = 0;
+    virtual bool receive_out_of_band_packet(transport_address const * incoming_address, unsigned long incoming_time, c_bitstream * packet) = 0;
 };
 
 class c_network_link

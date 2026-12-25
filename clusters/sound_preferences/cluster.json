@@ -1,0 +1,54 @@
+{
+  "cluster": "sound_preferences",
+  "description": "sound preference defaults (6 functions, 180B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_preferences.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_preferences.h"
+  ],
+  "functions": [
+    {
+      "name": "read_sound_preferences",
+      "symbol": "?read_sound_preferences@@YAXPAPBUs_sound_preferences@@@Z",
+      "rva": "0x83326c00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_preferences.cpp"
+    },
+    {
+      "name": "write_sound_preferences",
+      "symbol": "?write_sound_preferences@@YAXXZ",
+      "rva": "0x83326c18",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/sound/sound_preferences.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84fa7b60",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_preferences.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fa7b78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_preferences.cpp"
+    },
+    {
+      "name": "__Eoo_speed_of_sound",
+      "symbol": "??__Eoo_speed_of_sound@@YAXXZ",
+      "rva": "0x84fa7bb8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/sound_preferences.cpp"
+    },
+    {
+      "name": "__Edefault_sound_preferences",
+      "symbol": "??__Edefault_sound_preferences@@YAXXZ",
+      "rva": "0x84fa7be8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_preferences.cpp"
+    }
+  ]
+}

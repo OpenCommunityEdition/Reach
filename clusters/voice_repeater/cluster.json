@@ -1,0 +1,22 @@
+{
+  "cluster": "voice_repeater",
+  "description": "Voice repeater host outputs reset (1 functions, 20B .text)",
+  "tus": [
+    "src/source/networkinglib/voice_repeater.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/voice_repeater.h"
+  ],
+  "functions": [
+    {
+      "name": "clear@s_peer_voice_repeater_configuration_host_outputs",
+      "symbol": "?clear@s_peer_voice_repeater_configuration_host_outputs@@QAAXXZ",
+      "rva": "0x82b02240",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/voice_repeater.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/networkinglib/voice_repeater.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

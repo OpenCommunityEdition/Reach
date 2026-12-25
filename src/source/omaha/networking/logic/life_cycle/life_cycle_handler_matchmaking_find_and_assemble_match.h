@@ -6,6 +6,7 @@
 
 #include "omaha\networking\logic\life_cycle\life_cycle_component_gather.h"
 #include "omaha\networking\logic\life_cycle\life_cycle_component_search.h"
+#include "omaha\networking\logic\life_cycle\life_cycle_helpers.h"
 #include "omaha\networking\logic\life_cycle\life_cycle_state_handler.h"
 
 /* ---------- constants */
@@ -42,13 +43,24 @@ public:
     virtual void handle_missing_required_session_parameter(e_life_cycle_session_type session_type);
 
 private:
-    unsigned char m_pad_50[0x58 - 0x50];
-    c_flags<e_matchmaking_find_and_assemble_match_flags, unsigned short, k_matchmaking_find_and_assemble_match_flags_count> m_flags;
-    unsigned char m_pad_5A[0x60 - 0x5A];
-    c_life_cycle_component_search m_search;
-    c_life_cycle_component_gather m_gather;
-    unsigned char m_pad_855C[0x8570 - 0x855C];
-};
+    bool continue_updating_posse(void);
+    bool continue_updating_group(void);
+    void update_group(void);
+    void update_posse(void);
+    void update_role(void);
+    void update_progress(void);
+    void update_gathering(void);
+    void update_searching(void);
+    void update_leaving(void);
+    c_flags<e_life_cycle_component_gather_start_flags, unsigned char, k_life_cycle_component_gather_start_flags_count> build_gather_start_flags(void);
+
+    e_life_cycle_matchmaking_role m_role; // 0x50
+    unsigned long m_role_start_time; // 0x54
+    c_flags<e_matchmaking_find_and_assemble_match_flags, unsigned short, k_matchmaking_find_and_assemble_match_flags_count> m_flags; // 0x58
+    c_life_cycle_component_search m_component_search; // 0x60
+    c_life_cycle_component_gather m_component_gather; // 0x8358
+    s_life_cycle_qos_listener_data m_qos_listener_data; // 0x855C
+}; // 0x8570
 
 /* ---------- prototypes */
 

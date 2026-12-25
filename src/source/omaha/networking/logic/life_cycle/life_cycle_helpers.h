@@ -68,6 +68,7 @@ public:
     static bool session_composition_valid_for_current_hopper(c_network_session const * session, e_life_cycle_session_type session_type);
     static bool session_peers_established_in_session(c_network_session const * session, c_network_session const * target_session);
     static bool session_has_full_team_for_team_matchmaking(c_network_session const * session);
+    static bool session_has_minimum_player_and_peer_count_to_start_game_in_hopper(c_network_session const * session);
     static bool all_players_in_group_are_in_single_posse(c_network_session const * group_session);
     static void get_matchmaking_progress_for_search(c_network_session const * session, s_life_cycle_matchmaking_progress * progress);
     static void get_matchmaking_progress_for_setting_up_match(c_network_session * posse_session, c_network_session * group_session, s_life_cycle_matchmaking_progress * progress_out);

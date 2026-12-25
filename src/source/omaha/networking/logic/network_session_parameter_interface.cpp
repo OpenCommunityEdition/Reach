@@ -1,6 +1,19 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\logic\\network_session_parameter_interface.cpp"
+
 /* ---------- headers */
 
 #include "omaha\networking\logic\network_session_parameter_interface.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_string.h"
+#include "omaha\game\game_engine.h"
+#include "omaha\networking\logic\network_life_cycle.h"
+#include "omaha\networking\logic\network_session_interface.h"
+#include "omaha\networking\logic\storage\network_storage_files.h"
+#include "omaha\networking\network_globals.h"
+
+#include <string.h>
 
 /* ---------- constants */
 
@@ -12,344 +25,992 @@
 
 /* ---------- public code */
 
+bool network_squad_session_can_set_game_settings(void)
+{
+    c_network_session * session = NULL;
+    bool is_session_leader = false;
+    bool in_valid_state = false;
+
+    if (network_session_interface_get_squad_session(&session) && session->established() && session->is_leader())
+    {
+        is_session_leader = true;
+    }
+
+    e_life_cycle_state life_cycle_state = network_life_cycle_get_state();
+    switch (life_cycle_state)
+    {
+    case _life_cycle_state_none:
+    case _life_cycle_state_pre_game:
+        in_valid_state = true;
+        break;
+    }
+
+    return is_session_leader && in_valid_state;
+}
+
+bool network_squad_session_set_start_mode(e_network_game_start_mode start_mode)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.start_mode.request_change(&start_mode);
+        }
+    }
+
+    return success;
+}
+
+void network_squad_session_get_map(e_campaign_id * campaign_id, e_map_id * map_id, char * scenario_path)
+{
+    c_network_session * session = NULL;
+
+    *campaign_id = k_campaign_id_none;
+    *map_id = _map_id_none;
+    *scenario_path = '\0';
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.map.get_allowed())
+        {
+            s_network_session_parameter_map const * map_parameter = session_parameters->m_parameters.map.get();
+            if (map_parameter != NULL)
+            {
+                *campaign_id = map_parameter->campaign_id;
+                *map_id = map_parameter->map_id;
+                csstrnzcpy(scenario_path, map_parameter->scenario_path, sizeof(map_parameter->scenario_path));
+            }
+        }
+    }
+}
+
+bool network_squad_session_set_map(e_campaign_id campaign_id, e_map_id map_id, char const * scenario_path)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    assert_tag_debug_untracked_jul_11_2011(105, scenario_path!=NULL);
+    assert_tag_debug_untracked_jul_11_2011(106, scenario_path[0]!='\0');
+    assert_tag_debug_untracked_jul_11_2011(107, map_id!=_map_id_none);
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            s_network_session_parameter_map map_parameter;
+
+            memset(&map_parameter, 0, sizeof(map_parameter));
+            map_parameter.campaign_id = campaign_id;
+            map_parameter.map_id = map_id;
+            csstrnzcpy(map_parameter.scenario_path, scenario_path, sizeof(map_parameter.scenario_path));
+            success = session_parameters->m_parameters.map.request_change(&map_parameter);
+            success = success && session_parameters->m_parameters.countdown_timer.request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+            assert_tag_debug_untracked_jul_11_2011(128, success);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_hopper(unsigned short hopper_identifier)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.matchmaking_requested_hopper.request_change(&hopper_identifier);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_matchmaking_preferences(t_matchmaking_preference_flags preferences)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.matchmaking_search_preference.request_change(&preferences);
+        }
+    }
+
+    return success;
+}
+
+unsigned short network_squad_session_get_hopper(void)
+{
+    c_network_session * session = NULL;
+    unsigned short hopper_identifier = static_cast<unsigned short>(NONE);
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.matchmaking_hopper.get_allowed())
+        {
+            hopper_identifier = session_parameters->m_parameters.matchmaking_hopper.get()->identifier;
+        }
+    }
+
+    return hopper_identifier;
+}
+
+long network_squad_session_get_hopper_xlast_index(void)
+{
+    c_network_session * session = NULL;
+    long xlast_index = NONE;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.matchmaking_hopper.get_allowed())
+        {
+            xlast_index = session_parameters->m_parameters.matchmaking_hopper.get()->xlast_index;
+        }
+    }
+
+    return xlast_index;
+}
+
+t_matchmaking_preference_flags network_squad_session_get_matchmaking_search_preference(void)
+{
+    c_network_session * session = NULL;
+    t_matchmaking_preference_flags search_preference;
+    search_preference.clear();
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.matchmaking_search_preference.get_allowed())
+        {
+            search_preference = *session_parameters->m_parameters.matchmaking_search_preference.get();
+        }
+    }
+
+    return search_preference;
+}
+
+bool network_squad_session_set_simulation_protocol(e_network_game_simulation_protocol simulation_protocol)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.simulation_protocol.request_change(&simulation_protocol);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_ui_game_mode(e_gui_game_mode game_mode)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.ui_game_mode.request_change(game_mode);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_map_variant(c_map_variant const * map_variant)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.map_variant.request_change(map_variant);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_game_variant(c_game_variant const * game_variant)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            e_network_game_simulation_protocol simulation_protocol;
+
+            if (network_globals.m_distributed_simulation_forced)
+            {
+                simulation_protocol = _network_game_simulation_protocol_distributed;
+            }
+            else if (network_globals.m_distributed_simulation_disabled)
+            {
+                simulation_protocol = _network_game_simulation_protocol_synchronous;
+            }
+            else if (session->session_class() == _network_session_class_system_link)
+            {
+                simulation_protocol = _network_game_simulation_protocol_none;
+            }
+            else if (game_variant == NULL)
+            {
+                simulation_protocol = _network_game_simulation_protocol_none;
+            }
+            else
+            {
+                simulation_protocol = game_engine_get_desired_simulation_protocol(game_variant->get_game_engine_index());
+            }
+
+            success = session_parameters->m_parameters.game_variant.request_change(game_variant);
+            success = success && session_parameters->m_parameters.simulation_protocol.request_change(&simulation_protocol);
+            success = success && session_parameters->m_parameters.countdown_timer.request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_film(s_saved_film_description const * film)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            // the original assigns this pointer to itself
+            c_network_session_parameters * session_parameters = session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.saved_film_description.request_change(film);
+            success = success && session_parameters->m_parameters.countdown_timer.request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+        }
+    }
+
+    return success;
+}
+
+e_campaign_difficulty_level network_squad_session_get_campaign_difficulty(void)
+{
+    c_network_session * session = NULL;
+    e_campaign_difficulty_level campaign_difficulty = _campaign_difficulty_level_normal;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.campaign_difficulty.get_allowed())
+        {
+            campaign_difficulty = *session_parameters->m_parameters.campaign_difficulty.get();
+        }
+    }
+
+    return campaign_difficulty;
+}
+
+bool network_squad_session_set_campaign_difficulty(e_campaign_difficulty_level campaign_difficulty)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    assert_tag_debug_untracked_jul_11_2011(377, campaign_difficulty==NONE || (campaign_difficulty>=0 && campaign_difficulty<k_campaign_difficulty_levels_count));
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.campaign_difficulty.request_change(&campaign_difficulty);
+            success = success && session_parameters->m_parameters.countdown_timer.request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_controls_coop_game_options(bool * out_is_host)
+{
+    bool in_squad_session = false;
+    c_network_session * session = NULL;
+    bool is_host = false;
+
+    assert_tag_debug_untracked_jul_11_2011(399, out_is_host);
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        in_squad_session = true;
+        is_host = session->is_host();
+    }
+
+    *out_is_host = is_host;
+    return in_squad_session;
+}
+
+bool network_squad_session_set_coop_game_options(e_campaign_id campaign_id, e_map_id map_id, char const * scenario_path, short insertion_point, s_campaign_armaments * campaign_armaments, unsigned __int64 game_instance)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        if (session->is_host())
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            s_network_session_parameter_map map_parameter;
+
+            memset(&map_parameter, 0, sizeof(map_parameter));
+            map_parameter.campaign_id = campaign_id;
+            map_parameter.map_id = map_id;
+            *reinterpret_cast<s_campaign_armaments *>(map_parameter.campaign_progression) = *campaign_armaments;
+            csstrnzcpy(map_parameter.scenario_path, scenario_path, sizeof(map_parameter.scenario_path));
+            success = session_parameters->m_parameters.map.set(&map_parameter);
+            success = success && session_parameters->m_parameters.campaign_insertion_point.set(&insertion_point);
+            success = success && session_parameters->m_parameters.game_instance.set(&game_instance);
+        }
+        else
+        {
+            success = true;
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_active_skulls(c_flags<e_game_skulls, unsigned long, k_game_skulls_count> active_skulls)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.campaign_active_skulls.request_change(&active_skulls);
+            success = success && session_parameters->m_parameters.countdown_timer.request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+        }
+    }
+
+    return success;
+}
+
+e_campaign_metagame_scoring network_squad_session_get_campaign_metagame_scoring(void)
+{
+    c_network_session * session = NULL;
+    e_campaign_metagame_scoring metagame_scoring = _campaign_metagame_scoring_none;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.campaign_metagame_scoring.get_allowed())
+        {
+            metagame_scoring = *session_parameters->m_parameters.campaign_metagame_scoring.get();
+        }
+    }
+
+    return metagame_scoring;
+}
+
+bool network_squad_session_set_campaign_metagame_scoring(e_campaign_metagame_scoring metagame_scoring)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.campaign_metagame_scoring.request_change(&metagame_scoring);
+            success = success && session_parameters->m_parameters.countdown_timer.request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_set_campaign_insertion_point(short insertion_point)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_squad_session_can_set_game_settings())
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            c_network_session_parameters * session_parameters = session->get_session_parameters();
+            success = session_parameters->m_parameters.campaign_insertion_point.request_change(&insertion_point);
+            success = success && session_parameters->m_parameters.countdown_timer.request_change(false, 0, _network_game_countdown_delayed_reason_none, NULL);
+        }
+    }
+
+    return success;
+}
+
+e_network_game_start_mode network_squad_session_get_start_mode(void)
+{
+    c_network_session * session = NULL;
+    e_network_game_start_mode start_mode = _network_game_start_mode_none;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.start_mode.get_allowed())
+        {
+            start_mode = *session_parameters->m_parameters.start_mode.get();
+        }
+    }
+
+    return start_mode;
+}
+
+bool network_squad_session_set_session_privacy_mode(e_network_session_privacy privacy_mode)
+{
+    c_network_session * session = NULL;
+    bool success = false;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        success = session->set_privacy_mode(privacy_mode);
+    }
+
+    return success;
+}
+
+e_network_game_privacy network_squad_session_get_game_privacy_mode(void)
+{
+    c_network_session * session = NULL;
+    e_network_game_privacy game_privacy_mode = _network_game_privacy_open;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.privacy_mode.get_allowed())
+        {
+            game_privacy_mode = session_parameters->m_parameters.privacy_mode.get()->get_game_privacy();
+        }
+    }
+
+    return game_privacy_mode;
+}
+
+e_network_session_privacy network_squad_session_get_session_privacy_mode(void)
+{
+    c_network_session * session = NULL;
+    e_network_session_privacy session_privacy_mode = _network_session_privacy_1;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.privacy_mode.get_allowed())
+        {
+            session_privacy_mode = session_parameters->m_parameters.privacy_mode.get()->privacy_mode;
+        }
+    }
+
+    return session_privacy_mode;
+}
+
+bool network_squad_session_get_closed(void)
+{
+    c_network_session * session = NULL;
+    bool session_closed = true;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.privacy_mode.get_allowed())
+        {
+            s_network_session_privacy_mode const * privacy = session_parameters->m_parameters.privacy_mode.get();
+            session_closed = privacy->is_closed();
+        }
+    }
+
+    return session_closed;
+}
+
+bool network_squad_session_get_hopper_statistics(unsigned short hopper_identifier, s_matchmaking_single_hopper_statistics * hopper_statistics)
+{
+    bool success = false;
+
+    if (network_life_cycle_can_change_network_files())
+    {
+        s_network_storage_title_files const * title_files = network_storage_files_get_title_files();
+
+        memset(hopper_statistics, 0, sizeof(*hopper_statistics));
+        hopper_statistics->hopper_population = NONE;
+        hopper_statistics->total_population = NONE;
+
+        if (title_files->online_population_statistics.ready_with_data())
+        {
+            s_online_population_statistics_blf_chunk const * population_statistics = title_files->online_population_statistics.get();
+
+            hopper_statistics->hopper_population = 0;
+            hopper_statistics->total_population = population_statistics->total_population;
+
+            if (hopper_identifier != static_cast<unsigned short>(NONE))
+            {
+                for (long statistic_index = 0; statistic_index < population_statistics->statistic_count; statistic_index++)
+                {
+                    s_online_population_statistic const * statistic = &population_statistics->statistics[statistic_index];
+
+                    if (statistic->type == 2 && statistic->identifier == hopper_identifier)
+                    {
+                        hopper_statistics->hopper_population += statistic->population;
+                    }
+                }
+            }
+
+            success = true;
+        }
+    }
+
+    return success;
+}
+
+bool network_squad_session_get_current_hopper_statistics(s_matchmaking_single_hopper_statistics * hopper_statistics)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.matchmaking_hopper_statistics.get_allowed())
+        {
+            *hopper_statistics = *session_parameters->m_parameters.matchmaking_hopper_statistics.get();
+            success = true;
+        }
+    }
+
+    return success;
+}
+
+long network_squad_session_get_matchmaking_tip(void)
+{
+    long tip_index = 0;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.matchmaking_tip.get_allowed())
+        {
+            tip_index = *session_parameters->m_parameters.matchmaking_tip.get();
+        }
+    }
+
+    return tip_index;
+}
+
+bool network_squad_session_set_matchmaking_tip(long matchmaking_tip_index)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters * session_parameters = session->get_session_parameters();
+        success = session_parameters->m_parameters.matchmaking_tip.set(&matchmaking_tip_index);
+    }
+
+    return success;
+}
+
+bool network_squad_session_end_game(void)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+    bool end_game_request;
+
+    if (network_life_cycle_get_state() == _life_cycle_state_in_game)
+    {
+        if (network_session_interface_get_squad_session(&session))
+        {
+            if (session->is_leader())
+            {
+                c_network_session_parameters * session_parameters = session->get_session_parameters();
+
+                end_game_request = true;
+                if (session_parameters->m_parameters.end_game.request_change(&end_game_request))
+                {
+                    success = true;
+                }
+                else
+                {
+                    generate_event(_event_error, "networking:logic:squad: failed to request end game");
+                }
+            }
+            else
+            {
+                generate_event(_event_error, "networking:logic:squad: can not end game, we are not leader of our squad");
+            }
+        }
+        else
+        {
+            generate_event(_event_error, "networking:logic:squad: can not end game, no squad session exists");
+        }
+    }
+    else
+    {
+        generate_event(_event_message, "networking:logic:squad: can not end game, not in correct life cycle state (current state=%d)", network_life_cycle_get_state());
+    }
+
+    return success;
+}
+
+long network_squad_session_get_countdown_timer(void)
+{
+    c_network_session * session = NULL;
+    long countdown_timer = NONE;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.countdown_timer.get_allowed())
+        {
+            countdown_timer = session_parameters->m_parameters.countdown_timer.get_countdown_timer();
+        }
+    }
+
+    return countdown_timer;
+}
+
+e_network_game_countdown_delayed_reason network_squad_session_get_countdown_delayed_reason(void)
+{
+    e_network_game_countdown_delayed_reason delayed_reason = _network_game_countdown_delayed_reason_none;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.countdown_timer.get_allowed())
+        {
+            delayed_reason = session_parameters->m_parameters.countdown_timer.get_countdown_delayed_reason();
+        }
+    }
+
+    return delayed_reason;
+}
+
+long network_squad_session_get_countdown_delayed_culprit(void)
+{
+    c_network_session * session = NULL;
+    long culprit_player_index = NONE;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.countdown_timer.get_allowed())
+        {
+            s_player_identifier const * culprit = session_parameters->m_parameters.countdown_timer.get_countdown_delayed_culprit();
+            if (culprit != NULL)
+            {
+                c_network_session_membership const * membership = session->get_session_membership();
+                for (long player_index = membership->get_first_player();
+                    player_index != NONE;
+                    player_index = membership->get_next_player(player_index))
+                {
+                    if (memcmp(membership->get_player_identifier(player_index), culprit, sizeof(*culprit)) == 0)
+                    {
+                        culprit_player_index = player_index;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    return culprit_player_index;
+}
+
+long network_squad_session_get_percent_loaded(void)
+{
+    c_network_session * session = NULL;
+    long percent_loaded = NONE;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.game_start_status.get_allowed())
+        {
+            s_network_session_parameter_game_start_status const * game_start_status = session_parameters->m_parameters.game_start_status.get();
+            if (game_start_status->start_error == _session_game_start_error_map_load_precaching)
+            {
+                percent_loaded = game_start_status->map_load_progress;
+            }
+        }
+    }
+
+    return percent_loaded;
+}
+
+bool network_squad_session_get_map(e_campaign_id * campaign_id, e_map_id * map_id)
+{
+    c_network_session * session = NULL;
+    bool success = false;
+
+    assert_tag_debug_untracked_jul_11_2011(873, campaign_id);
+    assert_tag_debug_untracked_jul_11_2011(874, map_id);
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.map.get_allowed())
+        {
+            s_network_session_parameter_map const * map_parameter = session_parameters->m_parameters.map.get();
+            *campaign_id = map_parameter->campaign_id;
+            *map_id = map_parameter->map_id;
+            success = true;
+        }
+    }
+
+    return success;
+}
+
+c_game_variant const * network_squad_session_get_game_variant(void)
+{
+    c_network_session * session = NULL;
+    c_game_variant const * game_variant = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.game_variant.get_allowed())
+        {
+            game_variant = session_parameters->m_parameters.game_variant.get();
+        }
+    }
+
+    return game_variant;
+}
+
+bool network_squad_session_game_variant_change_request_in_flight(void)
+{
+    bool request_in_flight = false;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session->is_leader() && session_parameters->m_parameters.game_variant.desires_change_request())
+        {
+            request_in_flight = true;
+        }
+    }
+
+    return request_in_flight;
+}
+
+bool network_squad_session_game_variant_incoming(void)
+{
+    bool variant_incoming = false;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.game_variant.change_incoming())
+        {
+            variant_incoming = true;
+        }
+    }
+
+    return variant_incoming;
+}
+
+s_saved_film_description const * network_squad_session_get_film(void)
+{
+    c_network_session * session = NULL;
+    s_saved_film_description const * film = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.saved_film_description.get_allowed())
+        {
+            film = session_parameters->m_parameters.saved_film_description.get();
+        }
+    }
+
+    return film;
+}
+
+c_map_variant const * network_squad_session_get_map_variant(void)
+{
+    c_network_session * session = NULL;
+    c_map_variant const * map_variant = NULL;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.map_variant.get_allowed())
+        {
+            map_variant = session_parameters->m_parameters.map_variant.get();
+        }
+    }
+
+    return map_variant;
+}
+
+c_flags<e_game_skulls, unsigned long, k_game_skulls_count> network_squad_session_get_active_skulls(void)
+{
+    c_network_session * session = NULL;
+    c_flags<e_game_skulls, unsigned long, k_game_skulls_count> active_skulls;
+    active_skulls.clear();
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.campaign_active_skulls.get_allowed())
+        {
+            active_skulls = *session_parameters->m_parameters.campaign_active_skulls.get();
+        }
+    }
+
+    return active_skulls;
+}
+
+short network_squad_session_get_campaign_insertion_point(void)
+{
+    c_network_session * session = NULL;
+    short insertion_point = 0;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.campaign_insertion_point.get_allowed())
+        {
+            insertion_point = *session_parameters->m_parameters.campaign_insertion_point.get();
+        }
+    }
+
+    return insertion_point;
+}
+
+e_gui_game_mode network_squad_session_get_ui_game_mode(void)
+{
+    c_network_session * session = NULL;
+    e_gui_game_mode game_mode = k_gui_game_mode_none;
+
+    if (network_session_interface_get_squad_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.ui_game_mode.get_allowed())
+        {
+            game_mode = *session_parameters->m_parameters.ui_game_mode.get();
+        }
+    }
+
+    return game_mode;
+}
+
+bool network_interactive_session_request_campaign_quit(e_network_session_request_campaign_quit_reason quit_reason, long channel_index)
+{
+    bool success = false;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_interactive_session(&session))
+    {
+        c_network_session_membership const * session_membership = session->get_session_membership();
+        c_network_session_parameters * session_parameters = session->get_session_parameters();
+        long peer_index = NONE;
+        s_network_session_parameter_request_campaign_quit quit_data;
+
+        if (channel_index != NONE)
+        {
+            peer_index = session_membership->get_peer_from_managed_channel(channel_index);
+        }
+
+        quit_data.reason = static_cast<e_network_session_request_campaign_quit_reason>(quit_reason);
+        quit_data.peer_index = peer_index != NONE ? peer_index : session_membership->local_peer_index();
+        success = session_parameters->m_parameters.request_campaign_quit.request_change(&quit_data);
+    }
+
+    return success;
+}
+
+bool network_interactive_session_get_campaign_quit(void)
+{
+    bool campaign_quit = false;
+    c_network_session * session = NULL;
+
+    if (network_session_interface_get_interactive_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.request_campaign_quit.get_allowed())
+        {
+            campaign_quit = session_parameters->m_parameters.request_campaign_quit.get()->reason != 0;
+        }
+    }
+
+    return campaign_quit;
+}
+
+c_game_variant const * network_interactive_session_get_game_variant(void)
+{
+    c_network_session * session = NULL;
+    c_game_variant const * game_variant = NULL;
+
+    if (network_session_interface_get_interactive_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.game_variant.get_allowed())
+        {
+            game_variant = session_parameters->m_parameters.game_variant.get();
+        }
+    }
+
+    return game_variant;
+}
+
+void network_interactive_session_get_map(e_campaign_id * campaign_id, e_map_id * map_id, char * scenario_path)
+{
+    c_network_session * session = NULL;
+
+    *campaign_id = k_campaign_id_none;
+    *map_id = _map_id_none;
+    *scenario_path = '\0';
+
+    if (network_session_interface_get_interactive_session(&session))
+    {
+        c_network_session_parameters const * session_parameters = session->get_session_parameters();
+        if (session_parameters->m_parameters.map.get_allowed())
+        {
+            s_network_session_parameter_map const * map_parameter = session_parameters->m_parameters.map.get();
+            if (map_parameter != NULL)
+            {
+                *campaign_id = map_parameter->campaign_id;
+                *map_id = map_parameter->map_id;
+                csstrnzcpy(scenario_path, map_parameter->scenario_path, sizeof(map_parameter->scenario_path));
+            }
+        }
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// bool network_squad_session_can_set_game_settings(void);
-// bool network_squad_session_set_start_mode(enum e_network_game_start_mode);
-// void network_squad_session_get_map(enum e_campaign_id *, enum e_map_id *, char *);
-// bool network_squad_session_set_map(enum e_campaign_id, enum e_map_id, char const *);
-// bool network_squad_session_set_hopper(unsigned short);
-// bool network_squad_session_set_matchmaking_preferences(class c_flags_no_init<enum e_matchmaking_preference_flags, unsigned char, 3, struct s_default_enum_string_resolver>);
-// unsigned short network_squad_session_get_hopper(void);
-// long network_squad_session_get_hopper_xlast_index(void);
-// class c_flags_no_init<enum e_matchmaking_preference_flags, unsigned char, 3, struct s_default_enum_string_resolver> network_squad_session_get_matchmaking_search_preference(void);
-// bool network_squad_session_set_simulation_protocol(enum e_network_game_simulation_protocol);
-// bool network_squad_session_set_ui_game_mode(enum e_gui_game_mode);
-// bool network_squad_session_set_map_variant(class c_map_variant const *);
-// bool network_squad_session_set_game_variant(class c_game_variant const *);
-// bool network_squad_session_set_film(struct s_saved_film_description const *);
-// enum e_campaign_difficulty_level network_squad_session_get_campaign_difficulty(void);
-// bool network_squad_session_set_campaign_difficulty(enum e_campaign_difficulty_level);
-// bool network_squad_session_controls_coop_game_options(bool *);
-// bool network_squad_session_set_coop_game_options(enum e_campaign_id, enum e_map_id, char const *, short, struct s_campaign_armaments *, unsigned __int64);
-// bool network_squad_session_set_active_skulls(class c_flags<enum e_game_skulls, unsigned long, 17, struct s_default_enum_string_resolver>);
-// enum e_campaign_metagame_scoring network_squad_session_get_campaign_metagame_scoring(void);
-// bool network_squad_session_set_campaign_metagame_scoring(enum e_campaign_metagame_scoring);
-// bool network_squad_session_set_campaign_insertion_point(short);
-// enum e_network_game_start_mode network_squad_session_get_start_mode(void);
-// bool network_squad_session_set_session_privacy_mode(enum e_network_session_privacy);
-// public: bool c_network_session::set_privacy_mode(enum e_network_session_privacy);
-// enum e_network_game_privacy network_squad_session_get_game_privacy_mode(void);
-// enum e_network_session_privacy network_squad_session_get_session_privacy_mode(void);
-// bool network_squad_session_get_closed(void);
-// bool network_squad_session_get_hopper_statistics(unsigned short, struct s_matchmaking_single_hopper_statistics *);
-// bool network_squad_session_get_current_hopper_statistics(struct s_matchmaking_single_hopper_statistics *);
-// long network_squad_session_get_matchmaking_tip(void);
-// bool network_squad_session_set_matchmaking_tip(long);
-// bool network_squad_session_end_game(void);
-// long network_squad_session_get_countdown_timer(void);
-// enum e_network_game_countdown_delayed_reason network_squad_session_get_countdown_delayed_reason(void);
-// long network_squad_session_get_countdown_delayed_culprit(void);
-// long network_squad_session_get_percent_loaded(void);
-// bool network_squad_session_get_map(enum e_campaign_id *, enum e_map_id *);
-// class c_game_variant const * network_squad_session_get_game_variant(void);
-// bool network_squad_session_game_variant_change_request_in_flight(void);
-// bool network_squad_session_game_variant_incoming(void);
-// struct s_saved_film_description const * network_squad_session_get_film(void);
-// class c_map_variant const * network_squad_session_get_map_variant(void);
-// class c_flags<enum e_game_skulls, unsigned long, 17, struct s_default_enum_string_resolver> network_squad_session_get_active_skulls(void);
-// short network_squad_session_get_campaign_insertion_point(void);
-// enum e_gui_game_mode network_squad_session_get_ui_game_mode(void);
-// bool network_interactive_session_request_campaign_quit(enum e_network_session_request_campaign_quit_reason, long);
-// bool network_interactive_session_get_campaign_quit(void);
-// class c_game_variant const * network_interactive_session_get_game_variant(void);
-// void network_interactive_session_get_map(enum e_campaign_id *, enum e_map_id *, char *);
-// public: bool c_enum_no_init<enum e_session_game_start_error, char, 0, 73, struct s_default_enum_string_resolver>::operator==(enum e_session_game_start_error) const;
-// public: void c_flags_no_init<enum e_matchmaking_preference_flags, unsigned char, 3, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_network_session_parameter_chunked<struct s_network_session_parameter_game_variant, 20480>::change_incoming(void) const;
-// public: struct s_online_population_statistics_blf_chunk const * c_blf_simple_network_storage_file<struct s_online_population_statistics_blf_chunk>::get(void) const;
-// public: struct s_online_population_statistic const & s_static_array<struct s_online_population_statistic, 256>::operator[]<long>(long) const;
-// public: static bool s_static_array<struct s_online_population_statistic, 256>::valid<long>(long);
-
-//bool network_squad_session_can_set_game_settings(void)
-//{
-//    mangled_ppc("?network_squad_session_can_set_game_settings@@YA_NXZ");
-//};
-
-//bool network_squad_session_set_start_mode(enum e_network_game_start_mode)
-//{
-//    mangled_ppc("?network_squad_session_set_start_mode@@YA_NW4e_network_game_start_mode@@@Z");
-//};
-
-//void network_squad_session_get_map(enum e_campaign_id *, enum e_map_id *, char *)
-//{
-//    mangled_ppc("?network_squad_session_get_map@@YAXPAW4e_campaign_id@@PAW4e_map_id@@PAD@Z");
-//};
-
-//bool network_squad_session_set_map(enum e_campaign_id, enum e_map_id, char const *)
-//{
-//    mangled_ppc("?network_squad_session_set_map@@YA_NW4e_campaign_id@@W4e_map_id@@PBD@Z");
-//};
-
-//bool network_squad_session_set_hopper(unsigned short)
-//{
-//    mangled_ppc("?network_squad_session_set_hopper@@YA_NG@Z");
-//};
-
-//bool network_squad_session_set_matchmaking_preferences(class c_flags_no_init<enum e_matchmaking_preference_flags, unsigned char, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?network_squad_session_set_matchmaking_preferences@@YA_NV?$c_flags_no_init@W4e_matchmaking_preference_flags@@E$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//unsigned short network_squad_session_get_hopper(void)
-//{
-//    mangled_ppc("?network_squad_session_get_hopper@@YAGXZ");
-//};
-
-//long network_squad_session_get_hopper_xlast_index(void)
-//{
-//    mangled_ppc("?network_squad_session_get_hopper_xlast_index@@YAJXZ");
-//};
-
-//class c_flags_no_init<enum e_matchmaking_preference_flags, unsigned char, 3, struct s_default_enum_string_resolver> network_squad_session_get_matchmaking_search_preference(void)
-//{
-//    mangled_ppc("?network_squad_session_get_matchmaking_search_preference@@YA?AV?$c_flags_no_init@W4e_matchmaking_preference_flags@@E$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool network_squad_session_set_simulation_protocol(enum e_network_game_simulation_protocol)
-//{
-//    mangled_ppc("?network_squad_session_set_simulation_protocol@@YA_NW4e_network_game_simulation_protocol@@@Z");
-//};
-
-//bool network_squad_session_set_ui_game_mode(enum e_gui_game_mode)
-//{
-//    mangled_ppc("?network_squad_session_set_ui_game_mode@@YA_NW4e_gui_game_mode@@@Z");
-//};
-
-//bool network_squad_session_set_map_variant(class c_map_variant const *)
-//{
-//    mangled_ppc("?network_squad_session_set_map_variant@@YA_NPBVc_map_variant@@@Z");
-//};
-
-//bool network_squad_session_set_game_variant(class c_game_variant const *)
-//{
-//    mangled_ppc("?network_squad_session_set_game_variant@@YA_NPBVc_game_variant@@@Z");
-//};
-
-//bool network_squad_session_set_film(struct s_saved_film_description const *)
-//{
-//    mangled_ppc("?network_squad_session_set_film@@YA_NPBUs_saved_film_description@@@Z");
-//};
-
-//enum e_campaign_difficulty_level network_squad_session_get_campaign_difficulty(void)
-//{
-//    mangled_ppc("?network_squad_session_get_campaign_difficulty@@YA?AW4e_campaign_difficulty_level@@XZ");
-//};
-
-//bool network_squad_session_set_campaign_difficulty(enum e_campaign_difficulty_level)
-//{
-//    mangled_ppc("?network_squad_session_set_campaign_difficulty@@YA_NW4e_campaign_difficulty_level@@@Z");
-//};
-
-//bool network_squad_session_controls_coop_game_options(bool *)
-//{
-//    mangled_ppc("?network_squad_session_controls_coop_game_options@@YA_NPA_N@Z");
-//};
-
-//bool network_squad_session_set_coop_game_options(enum e_campaign_id, enum e_map_id, char const *, short, struct s_campaign_armaments *, unsigned __int64)
-//{
-//    mangled_ppc("?network_squad_session_set_coop_game_options@@YA_NW4e_campaign_id@@W4e_map_id@@PBDFPAUs_campaign_armaments@@_K@Z");
-//};
-
-//bool network_squad_session_set_active_skulls(class c_flags<enum e_game_skulls, unsigned long, 17, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?network_squad_session_set_active_skulls@@YA_NV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//enum e_campaign_metagame_scoring network_squad_session_get_campaign_metagame_scoring(void)
-//{
-//    mangled_ppc("?network_squad_session_get_campaign_metagame_scoring@@YA?AW4e_campaign_metagame_scoring@@XZ");
-//};
-
-//bool network_squad_session_set_campaign_metagame_scoring(enum e_campaign_metagame_scoring)
-//{
-//    mangled_ppc("?network_squad_session_set_campaign_metagame_scoring@@YA_NW4e_campaign_metagame_scoring@@@Z");
-//};
-
-//bool network_squad_session_set_campaign_insertion_point(short)
-//{
-//    mangled_ppc("?network_squad_session_set_campaign_insertion_point@@YA_NF@Z");
-//};
-
-//enum e_network_game_start_mode network_squad_session_get_start_mode(void)
-//{
-//    mangled_ppc("?network_squad_session_get_start_mode@@YA?AW4e_network_game_start_mode@@XZ");
-//};
-
-//bool network_squad_session_set_session_privacy_mode(enum e_network_session_privacy)
-//{
-//    mangled_ppc("?network_squad_session_set_session_privacy_mode@@YA_NW4e_network_session_privacy@@@Z");
-//};
-
-//public: bool c_network_session::set_privacy_mode(enum e_network_session_privacy)
-//{
-//    mangled_ppc("?set_privacy_mode@c_network_session@@QAA_NW4e_network_session_privacy@@@Z");
-//};
-
-//enum e_network_game_privacy network_squad_session_get_game_privacy_mode(void)
-//{
-//    mangled_ppc("?network_squad_session_get_game_privacy_mode@@YA?AW4e_network_game_privacy@@XZ");
-//};
-
-//enum e_network_session_privacy network_squad_session_get_session_privacy_mode(void)
-//{
-//    mangled_ppc("?network_squad_session_get_session_privacy_mode@@YA?AW4e_network_session_privacy@@XZ");
-//};
-
-//bool network_squad_session_get_closed(void)
-//{
-//    mangled_ppc("?network_squad_session_get_closed@@YA_NXZ");
-//};
-
-//bool network_squad_session_get_hopper_statistics(unsigned short, struct s_matchmaking_single_hopper_statistics *)
-//{
-//    mangled_ppc("?network_squad_session_get_hopper_statistics@@YA_NGPAUs_matchmaking_single_hopper_statistics@@@Z");
-//};
-
-//bool network_squad_session_get_current_hopper_statistics(struct s_matchmaking_single_hopper_statistics *)
-//{
-//    mangled_ppc("?network_squad_session_get_current_hopper_statistics@@YA_NPAUs_matchmaking_single_hopper_statistics@@@Z");
-//};
-
-//long network_squad_session_get_matchmaking_tip(void)
-//{
-//    mangled_ppc("?network_squad_session_get_matchmaking_tip@@YAJXZ");
-//};
-
-//bool network_squad_session_set_matchmaking_tip(long)
-//{
-//    mangled_ppc("?network_squad_session_set_matchmaking_tip@@YA_NJ@Z");
-//};
-
-//bool network_squad_session_end_game(void)
-//{
-//    mangled_ppc("?network_squad_session_end_game@@YA_NXZ");
-//};
-
-//long network_squad_session_get_countdown_timer(void)
-//{
-//    mangled_ppc("?network_squad_session_get_countdown_timer@@YAJXZ");
-//};
-
-//enum e_network_game_countdown_delayed_reason network_squad_session_get_countdown_delayed_reason(void)
-//{
-//    mangled_ppc("?network_squad_session_get_countdown_delayed_reason@@YA?AW4e_network_game_countdown_delayed_reason@@XZ");
-//};
-
-//long network_squad_session_get_countdown_delayed_culprit(void)
-//{
-//    mangled_ppc("?network_squad_session_get_countdown_delayed_culprit@@YAJXZ");
-//};
-
-//long network_squad_session_get_percent_loaded(void)
-//{
-//    mangled_ppc("?network_squad_session_get_percent_loaded@@YAJXZ");
-//};
-
-//bool network_squad_session_get_map(enum e_campaign_id *, enum e_map_id *)
-//{
-//    mangled_ppc("?network_squad_session_get_map@@YA_NPAW4e_campaign_id@@PAW4e_map_id@@@Z");
-//};
-
-//class c_game_variant const * network_squad_session_get_game_variant(void)
-//{
-//    mangled_ppc("?network_squad_session_get_game_variant@@YAPBVc_game_variant@@XZ");
-//};
-
-//bool network_squad_session_game_variant_change_request_in_flight(void)
-//{
-//    mangled_ppc("?network_squad_session_game_variant_change_request_in_flight@@YA_NXZ");
-//};
-
-//bool network_squad_session_game_variant_incoming(void)
-//{
-//    mangled_ppc("?network_squad_session_game_variant_incoming@@YA_NXZ");
-//};
-
-//struct s_saved_film_description const * network_squad_session_get_film(void)
-//{
-//    mangled_ppc("?network_squad_session_get_film@@YAPBUs_saved_film_description@@XZ");
-//};
-
-//class c_map_variant const * network_squad_session_get_map_variant(void)
-//{
-//    mangled_ppc("?network_squad_session_get_map_variant@@YAPBVc_map_variant@@XZ");
-//};
-
-//class c_flags<enum e_game_skulls, unsigned long, 17, struct s_default_enum_string_resolver> network_squad_session_get_active_skulls(void)
-//{
-//    mangled_ppc("?network_squad_session_get_active_skulls@@YA?AV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//short network_squad_session_get_campaign_insertion_point(void)
-//{
-//    mangled_ppc("?network_squad_session_get_campaign_insertion_point@@YAFXZ");
-//};
-
-//enum e_gui_game_mode network_squad_session_get_ui_game_mode(void)
-//{
-//    mangled_ppc("?network_squad_session_get_ui_game_mode@@YA?AW4e_gui_game_mode@@XZ");
-//};
-
-//bool network_interactive_session_request_campaign_quit(enum e_network_session_request_campaign_quit_reason, long)
-//{
-//    mangled_ppc("?network_interactive_session_request_campaign_quit@@YA_NW4e_network_session_request_campaign_quit_reason@@J@Z");
-//};
-
-//bool network_interactive_session_get_campaign_quit(void)
-//{
-//    mangled_ppc("?network_interactive_session_get_campaign_quit@@YA_NXZ");
-//};
-
-//class c_game_variant const * network_interactive_session_get_game_variant(void)
-//{
-//    mangled_ppc("?network_interactive_session_get_game_variant@@YAPBVc_game_variant@@XZ");
-//};
-
-//void network_interactive_session_get_map(enum e_campaign_id *, enum e_map_id *, char *)
-//{
-//    mangled_ppc("?network_interactive_session_get_map@@YAXPAW4e_campaign_id@@PAW4e_map_id@@PAD@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_session_game_start_error, char, 0, 73, struct s_default_enum_string_resolver>::operator==(enum e_session_game_start_error) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_session_game_start_error@@D$0A@$0EJ@Us_default_enum_string_resolver@@@@QBA_NW4e_session_game_start_error@@@Z");
-//};
-
-//public: void c_flags_no_init<enum e_matchmaking_preference_flags, unsigned char, 3, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@W4e_matchmaking_preference_flags@@E$02Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_network_session_parameter_chunked<struct s_network_session_parameter_game_variant, 20480>::change_incoming(void) const
-//{
-//    mangled_ppc("?change_incoming@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@$0FAAA@@@QBA_NXZ");
-//};
-
-//public: struct s_online_population_statistics_blf_chunk const * c_blf_simple_network_storage_file<struct s_online_population_statistics_blf_chunk>::get(void) const
-//{
-//    mangled_ppc("?get@?$c_blf_simple_network_storage_file@Us_online_population_statistics_blf_chunk@@@@QBAPBUs_online_population_statistics_blf_chunk@@XZ");
-//};
-
-//public: struct s_online_population_statistic const & s_static_array<struct s_online_population_statistic, 256>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_online_population_statistic@@$0BAA@@@QBAABUs_online_population_statistic@@J@Z");
-//};
-
-//public: static bool s_static_array<struct s_online_population_statistic, 256>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_online_population_statistic@@$0BAA@@@SA_NJ@Z");
-//};
-

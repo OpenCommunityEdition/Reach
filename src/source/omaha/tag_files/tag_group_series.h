@@ -84,6 +84,13 @@ struct s_tag_persistent_identifier
     unsigned long data[4];
 };
 
+class c_tag_resource_definition_dictionary
+{
+public:
+    c_tag_resource_definition_dictionary(void);
+    virtual s_tag_resource_definition const * lookup_resource_definition(s_tag_persistent_identifier const & identifier) = 0;
+};
+
 class c_tag_interop_vtable_interface;
 
 struct s_tag_interop_definition

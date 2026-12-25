@@ -568,12 +568,15 @@ private:
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
+typedef c_basic_buffer<void const> c_const_buffer;
+
 /* ---------- prototypes */
 
 class c_allocation_interface;
 
 extern c_basic_buffer<void> allocate_scratch_buffer(c_allocation_interface * allocator, unsigned long size);
 extern void free_scratch_buffer(c_allocation_interface * allocator, c_basic_buffer<void> * buffer);
+extern bool buffer_in_buffer(c_basic_buffer<void const> buffer, c_basic_buffer<void const> container);
 extern void copy_buffer(c_basic_buffer<void> destination, c_basic_buffer<void const> source);
 
 template<typename t_left, typename t_right>

@@ -1,0 +1,40 @@
+{
+  "cluster": "tag_resource_handle_persist",
+  "description": "Saves and restores resource handle datums with their persistent definition identifiers (4 functions, 832B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_resource_handle_persist.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_resource_handle_persist.h"
+  ],
+  "functions": [
+    {
+      "name": "save_or_load_resource_handle_datum",
+      "symbol": "?save_or_load_resource_handle_datum@@YA_NV?$c_basic_buffer@X@@PAUs_tag_persistent_identifier@@PAVc_persist_stream@@W4e_chunk_archive_action@@@Z",
+      "rva": "0x8370d558",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_handle_persist.cpp"
+    },
+    {
+      "name": "save_resource_handle_datum",
+      "symbol": "?save_resource_handle_datum@@YA_NV?$c_basic_buffer@$$CBX@@PBUs_tag_resource_definition@@PAVc_persist_stream@@@Z",
+      "rva": "0x8370d640",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_handle_persist.cpp"
+    },
+    {
+      "name": "load_resource_handle_datum",
+      "symbol": "?load_resource_handle_datum@@YA_NV?$c_basic_buffer@X@@PAPBUs_tag_resource_definition@@PAVc_tag_resource_definition_dictionary@@PAVc_persist_stream@@@Z",
+      "rva": "0x8370d718",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_handle_persist.cpp"
+    },
+    {
+      "name": "make_raw_section_archiver@Us_tag_persistent_identifier",
+      "symbol": "??$make_raw_section_archiver@Us_tag_persistent_identifier@@@@YA?AVc_raw_buffer_chunk_section_archiver@@PBDKJPAUs_tag_persistent_identifier@@@Z",
+      "rva": "0x8370d840",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_handle_persist.cpp"
+    }
+  ]
+}

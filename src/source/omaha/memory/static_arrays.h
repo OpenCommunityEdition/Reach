@@ -160,6 +160,7 @@ public:
     c_flags_no_init & operator>>=(long shift);
     c_flags_no_init operator|(c_flags_no_init const & rhs) const;
     c_flags_no_init operator&(c_flags_no_init const & rhs) const;
+    c_flags_no_init operator^(c_flags_no_init const & rhs) const;
     c_flags_no_init operator~(void) const;
     bool operator==(c_flags_no_init const & rsa) const;
     bool operator!=(c_flags_no_init const & rsa) const;
@@ -188,6 +189,11 @@ public:
     c_flags(c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> other)
     {
         this->set_unsafe(other.get_unsafe());
+    }
+    c_flags & operator=(c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> const & rhs)
+    {
+        this->set_unsafe(rhs.get_unsafe());
+        return *this;
     }
 };
 
@@ -311,6 +317,14 @@ c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_e
 {
     c_flags_no_init result;
     result.set_unsafe(m_flags & rhs.m_flags);
+    return result;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator^(c_flags_no_init const & rhs) const
+{
+    c_flags_no_init result;
+    result.set_unsafe(m_flags ^ rhs.m_flags);
     return result;
 }
 

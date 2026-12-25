@@ -47,5 +47,6 @@ extern void network_session_interface_notify_game_variant_changed(c_network_sess
 extern void network_session_interface_set_matchmaking_team_nonce(unsigned __int64 team_nonce);
 extern void network_session_interface_set_ready_hopper_identifier(unsigned short hopper_identifier);
 extern void network_session_interface_set_game_start_error(e_session_game_start_error error);
+extern void network_session_interface_set_peer_status_flag(e_network_session_peer_properties_status_flags flag, bool enable);
 
 #endif // __NETWORK_SESSION_INTERFACE_H__

@@ -12,6 +12,7 @@
 #include "omaha\networking\session\network_session_parameters_base.h"
 #include "omaha\networking\session\network_session_parameters_game_variant.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\networking\transport\transport_security.h"
 
 /* ---------- constants */
 
@@ -55,6 +56,11 @@ enum e_network_session_matchmaking_hopper_flags
 enum e_matchmaking_game_configuration_flags
 {
     k_matchmaking_game_configuration_flags_count = 1
+};
+
+enum e_hopper_team_allegiance
+{
+    k_hopper_team_allegiance_count = 8
 };
 
 /* ---------- definitions */
@@ -105,7 +111,7 @@ struct s_network_session_parameter_game_start_status
 struct s_network_session_matchmaking_hopper_team_data
 {
     c_enum_no_init<e_game_engine_team_options_model_override_type, unsigned char, 0, 5> model_override_type;
-    unsigned char m_pad_01;
+    c_enum_no_init<e_hopper_team_allegiance, unsigned char, 0, k_hopper_team_allegiance_count> allegiance;
 };
 
 struct s_network_session_matchmaking_hopper
@@ -173,6 +179,19 @@ struct s_network_session_matchmaking_hopper_list
     s_network_session_matchmaking_hopper_category hopper_categories[16];
     long count;
     s_network_session_matchmaking_hopper_list_entry entries[16];
+};
+
+struct s_network_session_parameter_matchmaking_rematch_team_data
+{
+    long host_peer_index;
+    bool session_description_valid;
+    s_transport_session_description session_description;
+};
+
+struct s_network_session_parameter_matchmaking_rematch_data
+{
+    c_flags<long, unsigned long, 16> valid_teams;
+    s_static_array<s_network_session_parameter_matchmaking_rematch_team_data, 16> teams;
 };
 
 class c_network_session_parameter_session_size :
@@ -295,7 +314,9 @@ public:
     c_generic_network_session_parameter<t_matchmaking_preference_flags> m_matchmaking_search_preference; // 0x59590
     c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress> m_matchmaking_progress; // 0x59604
     c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress_search_criteria> m_matchmaking_progress_search_criteria; // 0x596E4
-    unsigned char m_pad_5977C[0x5BA28 - 0x596E4 - sizeof(c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress_search_criteria>)];
+    unsigned char m_pad_5977C[0x597F4 - 0x596E4 - sizeof(c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress_search_criteria>)];
+    c_generic_network_session_parameter<s_network_session_parameter_matchmaking_rematch_data> m_matchmaking_rematch_data; // 0x597F4
+    unsigned char m_pad_5A0EC[0x5BA28 - 0x597F4 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_matchmaking_rematch_data>)];
     c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration> m_matchmaking_game_configuration; // 0x5BA28
     unsigned char m_pad_5BAC4[0x5BD38 - 0x5BA28 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration>)];
     c_network_session_parameter_quality m_quality; // 0x5BD38

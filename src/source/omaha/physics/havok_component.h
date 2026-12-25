@@ -25,6 +25,12 @@ struct s_physics_model_constraint_reference
     short index;
 };
 
+struct s_physics_model_powered_chain_constraint
+{
+    s_physics_model_constraint_reference constraint_reference; // 0x00
+    unsigned char m_pad_04[0x10 - 0x04];
+};
+
 struct s_object_havok_component_data
 {
     long heap_memory_a;
@@ -99,6 +105,12 @@ struct s_constraint_info
 class c_havok_component
 {
 public:
+    struct s_powered_chain_link_reference
+    {
+        short constraint_index;
+        short link_index;
+    };
+
     long calculate_heap_memory_usage(long *, long *, long *, long *) const;
     long const get_object_index(void) const;
     short const get_object_postion_controlling_rigid_body_index(void) const;
@@ -142,6 +154,8 @@ public:
     void get_constraint_rigid_bodies(long constraint_index, long * rb1, long * rb2, long * rb3, long * rb4) const;
     void get_constraint_pivots(long constraint_index, real_point3d * pivot_a, real_point3d * pivot_b) const;
     bool is_constraint_powered(long constraint_index) const;
+    s_powered_chain_link_reference find_powered_chain_reference_connecting_nodes(long parent_node_index, long child_node_index) const;
+    void keyframe_powered_chain_link(s_powered_chain_link_reference link_reference, matrix3x3 const * rotation);
 
 private:
     unsigned char m_data[144];
@@ -152,5 +166,9 @@ private:
 extern c_havok_component * get_havok_component(long havok_component_index);
 extern s_data_array * havok_components_get_data_array(void);
 extern long havok_entity_get_havok_component_index(hkpWorldObject const * world_object);
+
+/* ---------- globals */
+
+extern c_havok_component::s_powered_chain_link_reference const k_invalid_powered_chain_link_reference;
 
 #endif // __HAVOK_COMPONENT_H__

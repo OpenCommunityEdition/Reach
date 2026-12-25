@@ -14,7 +14,8 @@ struct render_model_definition;
 
 struct s_model_definition
 {
-    unsigned char pad0[0x30];
+    s_tag_reference render_model;       // index at 0x0C
+    unsigned char pad10[0x20];
     s_tag_reference physics_model;      // index at 0x3C
     unsigned char pad40[0x44];
     s_tag_block variants;               // 0x84 (132)
@@ -22,8 +23,18 @@ struct s_model_definition
     s_tag_block instance_groups;        // 0x9C (156)
     unsigned char padA8[0x78];
     s_tag_block runtime_regions;        // 0x120 (288)
-    unsigned char pad12C[0x38];
+    s_tag_block runtime_nodes;          // 0x12C (300)
+    unsigned char pad138[0x2C];
     c_big_flags_typed_no_init<long, 256> active_nodes; // 0x164 (356)
+};
+
+struct s_model_node
+{
+    long name;                          // 0x00
+    short parent_node_index;            // 0x04
+    short first_child_node_index;       // 0x06
+    short next_sibling_node_index;      // 0x08
+    unsigned char padA[0x52];
 };
 
 /* ---------- prototypes */

@@ -554,4 +554,12 @@ extern void quaternions_interpolate_and_normalize(real32_quaternion const * q1, 
 extern void matrix4x3_two_bone_ik_adjust_matrices(real_matrix4x3 * target_matrix, real_matrix4x3 * base_matrix, real_matrix4x3 * joint_matrix, real_matrix4x3 * effector_matrix, real_point3d const * bend_target);
 extern void matrix4x3_three_bone_ik_adjust_matrices(real_matrix4x3 * target_matrix, real_matrix4x3 * base_matrix, real_matrix4x3 * joint_1_matrix, real_matrix4x3 * joint_2_matrix, real_matrix4x3 * effector_matrix, real_point3d const * bend_target);
 
+extern real sine(real angle);
+extern real arccosine(real x);
+extern float signed_angle_between_vectors2d(vector2d const * a, vector2d const * b);
+extern vector3d * rotate_vector_about_axis(vector3d * vector, vector3d const * axis, float sin_angle, float cos_angle);
+extern float normalize3d_with_default(vector3d * v, vector3d const * default_vector);
+extern matrix3x3 * matrix3x3_multiply(matrix3x3 const * left, matrix3x3 const * right, matrix3x3 * output);
+extern real_point3d * matrix4x3_transform_point(real_matrix4x3 const * m, real_point3d const * p, real_point3d * result);
+
 #endif // __REAL_MATH_H__

@@ -8,6 +8,7 @@ class c_havok_contact_point
 {
 public:
     void set_impact_datum_index(long index);
+    long get_rigid_body_index_a(void) const;
 
 private:
     unsigned char m_data[80];

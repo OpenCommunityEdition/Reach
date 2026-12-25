@@ -216,4 +216,7 @@ extern long object_get_visible_name_index(long object_index);
 extern void unit_get_head_position(long unit_index, real_point3d * position);
 extern bool unit_get_body_position(long unit_index, real_point3d * position);
 
+extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);
+extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);
+
 #endif // __OBJECTS_H__

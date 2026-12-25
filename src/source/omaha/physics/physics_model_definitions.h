@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -30,11 +31,32 @@ struct s_physics_model_rigid_body
 
 struct s_physics_model_definition
 {
-    unsigned char m_pad_00[0x5C];
+    unsigned char m_pad_00[0x44];
+    s_tag_block powered_chains;         // 0x44
+    unsigned char m_pad_50[0x5C - 0x50];
     s_tag_block rigid_bodies;
 };
 
+struct s_physics_model_constraint_reference;
+
+struct s_physics_model_powered_chain
+{
+    unsigned char m_pad_00[0x0C];
+    s_tag_block constraints;            // 0x0C
+};
+
+struct s_physics_model_constraint_bodies
+{
+    long name;                          // 0x00
+    short node_index_a;                 // 0x04
+    short node_index_b;                 // 0x06
+    real_matrix4x3 transform_a;         // 0x08
+    real_matrix4x3 transform_b;         // 0x3C
+};
+
 /* ---------- prototypes */
+
+extern s_physics_model_constraint_bodies const * physics_model_constraint_reference_get_constraint_bodies(s_physics_model_definition * physics_model, s_physics_model_constraint_reference const * constraint_reference);
 
 /* ---------- globals */
 

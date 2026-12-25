@@ -85,6 +85,7 @@ extern void saved_film_reference_set_display_name(
     s_saved_film_reference * reference,
     wchar_t const * display_name);
 extern long saved_film_manager_get_current_tick_estimate(void);
+extern bool saved_film_manager_seek_to_marker_hs(long marker_index);
 
 /* ---------- globals */
 

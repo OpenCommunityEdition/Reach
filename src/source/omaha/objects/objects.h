@@ -96,7 +96,9 @@ struct s_object_data
             long next_object_index;
             long first_child_object_index;
             long parent_object_index;
-            unsigned char pad_18[0x08];
+            unsigned char pad_18[0x04];
+            short map_variant_index;
+            unsigned char pad_1E[0x02];
         };
     };
     real_point3d position;

@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "blamlib\megalogamengine_user_defined_options.h"
+#include "foundation\baselib\datatypes\static_array.h"
+#include "foundation\baselib\datatypes\static_stack.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -28,6 +31,7 @@ struct s_content_item_metadata;
 class c_game_engine_map_override_options;
 enum e_map_id;
 struct s_custom_game_engine_definition;
+struct utf8;
 
 struct s_game_engine_base_variant_definition
 {
@@ -90,6 +94,11 @@ public:
     virtual void validate(void);
     virtual void encode(c_bitstream * packet) const;
     virtual void decode(c_bitstream * packet);
+    virtual bool lossy_compare(c_game_engine_base_variant * other);
+    virtual bool can_add_to_recent_list(void) const;
+    virtual bool fire_teams_enabled(void) const;
+    virtual long get_score_to_win_round(void) const;
+    virtual void set_score_to_win_round(long score_to_win_round);
 
 protected:
     unsigned char m_metadata[0x2B0];
@@ -106,9 +115,23 @@ public:
     virtual void encode(c_bitstream * packet) const;
     virtual void decode(c_bitstream * packet);
     bool is_valid(void) const;
+    virtual bool fire_teams_enabled(void) const;
+    virtual long get_score_to_win_round(void) const;
+    virtual void set_score_to_win_round(long score_to_win_round);
 
     s_custom_game_engine_definition const * get_game_engine(void) const;
     bool allowed_on_default_map(e_map_id map_id) const;
+    s_user_defined_option * get_user_defined_option(long user_defined_option_index);
+    long get_user_defined_option_value(long user_defined_option_index) const;
+    void set_user_defined_option_value(long user_defined_option_index, long value);
+    long get_user_defined_option_value_index(long user_defined_option_index) const;
+    void set_user_defined_option_value_index(long user_defined_option_index, long value_index);
+    utf8 const * get_string(long string_index) const;
+
+    void set_fire_teams_enabled(bool fire_teams_enabled)
+    {
+        m_fire_teams_enabled = fire_teams_enabled;
+    }
 
     long get_category_index(void) const
     {
@@ -116,9 +139,14 @@ public:
     }
 
 protected:
-    unsigned char m_custom_data[0xF714 - 0x2F8];
+    unsigned char m_custom_data[0x60C4 - 0x2F8];
+    c_static_stack<s_user_defined_option, k_maximum_user_defined_options> user_defined_options; // 0x60C4
+    s_static_array<short, k_maximum_user_defined_options> user_defined_option_values; // 0x6388
+    unsigned char m_custom_data_63A8[0xF714 - 0x63A8];
     long m_category_index; // 0xF714
-    unsigned char m_custom_data_F718[0xF7A8 - 0xF718];
+    unsigned char m_custom_data_F718[0xF7A6 - 0xF718];
+    bool m_fire_teams_enabled; // 0xF7A6
+    unsigned char m_custom_data_F7A7[0xF7A8 - 0xF7A7];
 };
 
 class c_game_variant

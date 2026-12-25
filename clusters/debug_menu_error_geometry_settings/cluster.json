@@ -1,0 +1,70 @@
+{
+  "cluster": "debug_menu_error_geometry_settings",
+  "description": "Debug-menu page for error-geometry toggles: hs-command + bool items, one bool item per structure BSP, caption from enabled-BSP mask (7 functions, 1680 B .text)",
+  "tus": [
+    "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_error_geometry_settings.h",
+    "src/source/omaha/errors/error_report_render.h",
+    "src/source/omaha/interface/debug_menu/debug_menu.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_hs_command.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_type.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_main.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_scroll.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_value_hs_global_external.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_error_geometry_settings_ctor",
+      "symbol": "??0c_debug_menu_error_geometry_settings@@QAA@PAVc_debug_menu@@FPBD@Z",
+      "rva": "0x84BB6180",
+      "size_bytes": 1192,
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+    },
+    {
+      "name": "c_debug_menu_error_geometry_settings::notify_up",
+      "symbol": "?notify_up@c_debug_menu_error_geometry_settings@@UAAXXZ",
+      "rva": "0x84BB6628",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+    },
+    {
+      "name": "c_debug_menu_error_geometry_settings::notify_down",
+      "symbol": "?notify_down@c_debug_menu_error_geometry_settings@@UAAXXZ",
+      "rva": "0x84BB6658",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+    },
+    {
+      "name": "c_debug_menu_error_geometry_settings::open",
+      "symbol": "?open@c_debug_menu_error_geometry_settings@@UAAXXZ",
+      "rva": "0x84BB6688",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+    },
+    {
+      "name": "c_debug_menu_error_geometry_settings::notify_selected",
+      "symbol": "?notify_selected@c_debug_menu_error_geometry_settings@@UAAXF@Z",
+      "rva": "0x84BB66B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+    },
+    {
+      "name": "c_debug_menu_error_geometry_settings::update_caption",
+      "symbol": "?update_caption@c_debug_menu_error_geometry_settings@@AAAXXZ",
+      "rva": "0x84BB66F0",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+    },
+    {
+      "name": "c_debug_menu_error_geometry_settings::get_caption",
+      "symbol": "?get_caption@c_debug_menu_error_geometry_settings@@UAAPBDXZ",
+      "rva": "0x84BB6800",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp"
+    }
+  ]
+}

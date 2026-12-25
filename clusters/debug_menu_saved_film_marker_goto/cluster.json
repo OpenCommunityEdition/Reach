@@ -1,0 +1,101 @@
+{
+  "cluster": "debug_menu_saved_film_marker_goto",
+  "description": "Saved-film 'goto marker' debug scroll menu: ctor lists markers, stub marker query, notify_selected seeks and closes; plus 9 network_session_parameter mask static initializers from the included header (12 functions, 2596 B .text)",
+  "tus": [
+    "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_saved_film_marker_goto.h",
+    "src/source/omaha/interface/debug_menu/debug_menu.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_main.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_scroll.h",
+    "src/source/omaha/saved_games/saved_film_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_saved_film_marker_goto_ctor",
+      "symbol": "??0c_debug_menu_saved_film_marker_goto@@QAA@PAVc_debug_menu@@FPBD@Z",
+      "rva": "0x84BB6000",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "saved_film_manager_get_marker_information",
+      "symbol": "?saved_film_manager_get_marker_information@@YA_NJPAJPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x84BB6130",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "c_debug_menu_saved_film_marker_goto::notify_selected",
+      "symbol": "?notify_selected@c_debug_menu_saved_film_marker_goto@@UAAXF@Z",
+      "rva": "0x84BB6148",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850F52D0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850F5370",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850F53A0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850F5580",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850F5598",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850F5918",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850F5A48",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850F5A60",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850F5AD0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp"
+    }
+  ]
+}

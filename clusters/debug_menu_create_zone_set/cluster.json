@@ -1,0 +1,84 @@
+{
+  "cluster": "debug_menu_create_zone_set",
+  "description": "Debug menu for building a zone set from BSP and designer-zone checkboxes (9 functions, 2084 B .text)",
+  "tus": [
+    "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_create_zone_set.h",
+    "src/source/omaha/interface/debug_menu/debug_menu.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_type.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_main.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_scroll.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_value_hs_global_external.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_create_zone_set_ctor",
+      "symbol": "??0c_debug_menu_create_zone_set@@QAA@PAVc_debug_menu@@FPBD@Z",
+      "rva": "0x84BB6810",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "c_debug_menu_create_zone_set::rebuild_menu",
+      "symbol": "?rebuild_menu@c_debug_menu_create_zone_set@@AAAXXZ",
+      "rva": "0x84BB68A0",
+      "size_bytes": 916,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "c_debug_menu_create_zone_set::notify_up",
+      "symbol": "?notify_up@c_debug_menu_create_zone_set@@UAAXXZ",
+      "rva": "0x84BB6C38",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "c_debug_menu_create_zone_set::notify_down",
+      "symbol": "?notify_down@c_debug_menu_create_zone_set@@UAAXXZ",
+      "rva": "0x84BB6C68",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "c_debug_menu_create_zone_set::open",
+      "symbol": "?open@c_debug_menu_create_zone_set@@UAAXXZ",
+      "rva": "0x84BB6C98",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "c_debug_menu_create_zone_set::notify_selected",
+      "symbol": "?notify_selected@c_debug_menu_create_zone_set@@UAAXF@Z",
+      "rva": "0x84BB6CD0",
+      "size_bytes": 528,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "c_debug_menu_create_zone_set::update_caption",
+      "symbol": "?update_caption@c_debug_menu_create_zone_set@@AAAXXZ",
+      "rva": "0x84BB6EE0",
+      "size_bytes": 256,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "c_debug_menu_create_zone_set::get_caption",
+      "symbol": "?get_caption@c_debug_menu_create_zone_set@@UAAPBDXZ",
+      "rva": "0x84BB6FE0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    },
+    {
+      "name": "?set_all@?$s_static_array@_N$07@@QAAXAB_N@Z",
+      "symbol": "?set_all@?$s_static_array@_N$07@@QAAXAB_N@Z",
+      "rva": "0x84BB6FF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp"
+    }
+  ]
+}

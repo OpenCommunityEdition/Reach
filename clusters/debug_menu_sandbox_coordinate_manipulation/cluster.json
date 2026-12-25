@@ -1,0 +1,152 @@
+{
+  "cluster": "debug_menu_sandbox_coordinate_manipulation",
+  "description": "sandbox coordinate manipulation debug menu: 19 functions (class + two float item-type-template instantiations + traits), 2944 B .text",
+  "tus": [
+    "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.h",
+    "src/source/omaha/game/game_engine_sandbox.h",
+    "src/source/omaha/interface/debug_menu/debug_menu.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_type.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_value_hs_global_external.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_sandbox_coordinate_manipulation_ctor",
+      "symbol": "??0c_debug_menu_sandbox_coordinate_manipulation@@QAA@XZ",
+      "rva": "0x84BDE5B8",
+      "size_bytes": 576,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_coordinate_manipulation::initialize",
+      "symbol": "?initialize@c_debug_menu_sandbox_coordinate_manipulation@@QAAXJJ@Z",
+      "rva": "0x84BDE7F8",
+      "size_bytes": 836,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_coordinate_manipulation::update",
+      "symbol": "?update@c_debug_menu_sandbox_coordinate_manipulation@@UAAXXZ",
+      "rva": "0x84BDEB40",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_coordinate_manipulation::notify_left",
+      "symbol": "?notify_left@c_debug_menu_sandbox_coordinate_manipulation@@MAAXXZ",
+      "rva": "0x84BDEB90",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_coordinate_manipulation::notify_right",
+      "symbol": "?notify_right@c_debug_menu_sandbox_coordinate_manipulation@@MAAXXZ",
+      "rva": "0x84BDEBA8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_coordinate_manipulation::notify_selected",
+      "symbol": "?notify_selected@c_debug_menu_sandbox_coordinate_manipulation@@MAAXF@Z",
+      "rva": "0x84BDEBC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_coordinate_manipulation::apply",
+      "symbol": "?apply@c_debug_menu_sandbox_coordinate_manipulation@@AAAXXZ",
+      "rva": "0x84BDEBD8",
+      "size_bytes": 264,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "??0?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@QAA@PAVc_debug_menu@@PBDPAM_N@Z",
+      "symbol": "??0?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@QAA@PAVc_debug_menu@@PBDPAM_N@Z",
+      "rva": "0x84BDECE0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?notify_selected@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@UAAXXZ",
+      "symbol": "?notify_selected@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@UAAXXZ",
+      "rva": "0x84BDED48",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?notify_left@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@UAAXXZ",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@UAAXXZ",
+      "rva": "0x84BDEDB8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?notify_right@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@UAAXXZ",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@UAAXXZ",
+      "rva": "0x84BDEE28",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?to_string@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@MAAXPADJ@Z",
+      "symbol": "?to_string@?$c_debug_menu_item_type_template@MUs_coordinate_item_type_traits@@@@MAAXPADJ@Z",
+      "rva": "0x84BDEE98",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "s_coordinate_item_type_traits::to_string",
+      "symbol": "?to_string@s_coordinate_item_type_traits@@SAXPADJM@Z",
+      "rva": "0x84BDEED8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "??0?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@QAA@PAVc_debug_menu@@PBDPAM_N@Z",
+      "symbol": "??0?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@QAA@PAVc_debug_menu@@PBDPAM_N@Z",
+      "rva": "0x84BDEF20",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?notify_selected@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@UAAXXZ",
+      "symbol": "?notify_selected@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@UAAXXZ",
+      "rva": "0x84BDEF88",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?notify_left@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@UAAXXZ",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@UAAXXZ",
+      "rva": "0x84BDEFF8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?notify_right@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@UAAXXZ",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@UAAXXZ",
+      "rva": "0x84BDF068",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "?to_string@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@MAAXPADJ@Z",
+      "symbol": "?to_string@?$c_debug_menu_item_type_template@MUs_angle_item_type_traits@@@@MAAXPADJ@Z",
+      "rva": "0x84BDF0D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    },
+    {
+      "name": "s_angle_item_type_traits::to_string",
+      "symbol": "?to_string@s_angle_item_type_traits@@SAXPADJM@Z",
+      "rva": "0x84BDF118",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp"
+    }
+  ]
+}

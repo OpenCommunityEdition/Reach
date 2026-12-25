@@ -4,11 +4,24 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
+#include "omaha\interface\debug_menu\debug_menu_scroll.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+class c_debug_menu_saved_film_marker_goto :
+    public c_debug_menu_scroll
+{
+public:
+    c_debug_menu_saved_film_marker_goto(c_debug_menu * parent, short num_visible, char const * name);
+    virtual void notify_selected(short selection);
+};
+
 /* ---------- prototypes */
+
+extern bool saved_film_manager_get_marker_information(long marker_index, long * out_marker_time, c_static_string<256> * out_marker_name);
 
 /* ---------- globals */
 

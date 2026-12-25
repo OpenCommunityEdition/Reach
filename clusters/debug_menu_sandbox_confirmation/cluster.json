@@ -1,0 +1,41 @@
+{
+  "cluster": "debug_menu_sandbox_confirmation",
+  "description": "Forge debug-menu yes/no confirmation menu and its delete-all subclass (4 functions, 464 B .text)",
+  "tus": [
+    "src/source/interfacelib/debug_menu_sandbox_confirmation.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_sandbox_confirmation.h",
+    "src/source/omaha/interface/debug_menu/debug_menu.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_sandbox_confirmation_ctor",
+      "symbol": "??0c_debug_menu_sandbox_confirmation@@QAA@PBD@Z",
+      "rva": "0x84BDF160",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_confirmation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_confirmation::notify_yes",
+      "symbol": "?notify_yes@c_debug_menu_sandbox_confirmation@@MAAXXZ",
+      "rva": "0x84BDF250",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_confirmation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_confirmation::notify_selected",
+      "symbol": "?notify_selected@c_debug_menu_sandbox_confirmation@@EAAXF@Z",
+      "rva": "0x84BDF258",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_confirmation.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_delete_all_confirmation::notify_yes",
+      "symbol": "?notify_yes@c_debug_menu_sandbox_delete_all_confirmation@@MAAXXZ",
+      "rva": "0x84BDF2D8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_confirmation.cpp"
+    }
+  ]
+}

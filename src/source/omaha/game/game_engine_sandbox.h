@@ -9,6 +9,8 @@
 /* ---------- definitions */
 
 class c_sandbox_action;
+struct real_matrix4x3;
+union real_point3d;
 
 template<long k_maximum_count>
 class c_static_string;
@@ -27,8 +29,15 @@ struct s_sandbox_rotation_snap_string_resolver
 
 extern bool game_engine_sandbox_legal_status(bool display_errors);
 extern void game_engine_sandbox_apply_action(c_sandbox_action const * action);
+extern void game_engine_sandbox_get_player_object_creation_position(long player_index, real_point3d * position, long object_index);
+extern void game_engine_sandbox_get_player_desired_object_transform(long player_index, real_matrix4x3 * transform);
+extern bool game_engine_sandbox_is_player_editing_object(long player_index);
+extern e_sandbox_rotation_snap game_engine_sandbox_get_player_rotation_snap(long player_index);
+extern bool game_engine_sandbox_get_megalo_running(void);
 
 /* ---------- globals */
+
+extern bool superforge;
 
 /* ---------- public code */
 

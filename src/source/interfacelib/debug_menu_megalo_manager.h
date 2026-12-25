@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void debug_menu_megalo_manager_notify_changed_variant(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

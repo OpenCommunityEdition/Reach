@@ -17,6 +17,10 @@ extern void debug_menu_set_active_menu(c_debug_menu * menu, bool reset_selection
 extern long debug_menu_get_time(void);
 extern void * debug_menu_malloc(long size);
 extern bool is_debug_menu_address(void * address);
+extern void debug_menu_close(void);
+extern void debug_menu_draw_rect(short x0, short y0, short x1, short y1, float alpha, union argb_color const * color);
+extern float debug_menu_get_item_indent_y(void);
+extern float debug_menu_get_item_width(void);
 
 /* ---------- globals */
 

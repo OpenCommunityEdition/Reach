@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+template<typename t_type, long k_element_count> class s_static_array;
+
 /* ---------- prototypes */
+
+extern s_static_array<bool, 16> & error_geometry_structure_enabled_get(void);
 
 /* ---------- globals */
 

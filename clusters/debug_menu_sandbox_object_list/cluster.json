@@ -1,0 +1,72 @@
+{
+  "cluster": "debug_menu_sandbox_object_list",
+  "description": "Forge debug menu for spawning map-variant palette objects: object list, per-palette menu and per-entry variant list (8 functions, 2188 B .text)",
+  "tus": [
+    "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_sandbox_object_list.h",
+    "src/source/omaha/game/game_engine_sandbox.h",
+    "src/source/omaha/interface/debug_menu/debug_menu.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/scenario/scenario_map_variant_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_sandbox_object_list_ctor",
+      "symbol": "??0c_debug_menu_sandbox_object_list@@QAA@XZ",
+      "rva": "0x84BB73B0",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_object_list::initialize",
+      "symbol": "?initialize@c_debug_menu_sandbox_object_list@@QAAXJ@Z",
+      "rva": "0x84BB7518",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_object_palette_ctor",
+      "symbol": "??0c_debug_menu_sandbox_object_palette@@QAA@PAVc_debug_menu@@JPBD@Z",
+      "rva": "0x84BB7598",
+      "size_bytes": 604,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_object_palette::initialize",
+      "symbol": "?initialize@c_debug_menu_sandbox_object_palette@@QAAXJ@Z",
+      "rva": "0x84BB77F8",
+      "size_bytes": 204,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_object_palette::notify_selected",
+      "symbol": "?notify_selected@c_debug_menu_sandbox_object_palette@@UAAXF@Z",
+      "rva": "0x84BB78C8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_variant_list_ctor",
+      "symbol": "??0c_debug_menu_sandbox_variant_list@@QAA@PAVc_debug_menu@@JJPBD@Z",
+      "rva": "0x84BB79A8",
+      "size_bytes": 440,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_variant_list::initialize",
+      "symbol": "?initialize@c_debug_menu_sandbox_variant_list@@QAAXJJ@Z",
+      "rva": "0x84BB7B60",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    },
+    {
+      "name": "c_debug_menu_sandbox_variant_list::notify_selected",
+      "symbol": "?notify_selected@c_debug_menu_sandbox_variant_list@@UAAXF@Z",
+      "rva": "0x84BB7B88",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp"
+    }
+  ]
+}

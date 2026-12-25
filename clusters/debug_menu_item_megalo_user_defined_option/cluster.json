@@ -1,0 +1,194 @@
+{
+  "cluster": "debug_menu_item_megalo_user_defined_option",
+  "description": "Megalo debug-menu items: user-defined option, score-to-win, fire-teams toggles (16 class functions 2156 B .text) plus 9 network_session_parameter mask dynamic initializers",
+  "tus": [
+    "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_user_defined_options.h",
+    "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.h",
+    "src/source/interfacelib/debug_menu_megalo_manager.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/game/megalogamengine/megalogamengine_traits.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_type.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_value_hs_global_external.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_item_megalo_user_defined_option_ctor",
+      "symbol": "??0c_debug_menu_item_megalo_user_defined_option@@QAA@PAVc_debug_menu@@PAVc_game_engine_custom_variant@@J@Z",
+      "rva": "0x84BBB198",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_user_defined_option::notify_left",
+      "symbol": "?notify_left@c_debug_menu_item_megalo_user_defined_option@@UAAXXZ",
+      "rva": "0x84BBB220",
+      "size_bytes": 256,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_game_engine_custom_variant::get_user_defined_option_value_index",
+      "symbol": "?get_user_defined_option_value_index@c_game_engine_custom_variant@@QBAJJ@Z",
+      "rva": "0x84BBB320",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_user_defined_option::notify_right",
+      "symbol": "?notify_right@c_debug_menu_item_megalo_user_defined_option@@UAAXXZ",
+      "rva": "0x84BBB3B8",
+      "size_bytes": 260,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_user_defined_option::change_value_index",
+      "symbol": "?change_value_index@c_debug_menu_item_megalo_user_defined_option@@AAAXJ@Z",
+      "rva": "0x84BBB4C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_user_defined_option::change_value",
+      "symbol": "?change_value@c_debug_menu_item_megalo_user_defined_option@@AAAXJ@Z",
+      "rva": "0x84BBB500",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_user_defined_option::to_string",
+      "symbol": "?to_string@c_debug_menu_item_megalo_user_defined_option@@MAAXPADJ@Z",
+      "rva": "0x84BBB540",
+      "size_bytes": 268,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_score_to_win_ctor",
+      "symbol": "??0c_debug_menu_item_megalo_score_to_win@@QAA@PAVc_debug_menu@@PAVc_game_engine_custom_variant@@@Z",
+      "rva": "0x84BBB650",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_score_to_win::notify_left",
+      "symbol": "?notify_left@c_debug_menu_item_megalo_score_to_win@@UAAXXZ",
+      "rva": "0x84BBB6B8",
+      "size_bytes": 116,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_score_to_win::notify_right",
+      "symbol": "?notify_right@c_debug_menu_item_megalo_score_to_win@@UAAXXZ",
+      "rva": "0x84BBB730",
+      "size_bytes": 116,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_score_to_win::to_string",
+      "symbol": "?to_string@c_debug_menu_item_megalo_score_to_win@@MAAXPADJ@Z",
+      "rva": "0x84BBB7A8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_fire_teams_enabled_ctor",
+      "symbol": "??0c_debug_menu_item_megalo_fire_teams_enabled@@QAA@PAVc_debug_menu@@PAVc_game_engine_custom_variant@@@Z",
+      "rva": "0x84BBB808",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_fire_teams_enabled::notify_left",
+      "symbol": "?notify_left@c_debug_menu_item_megalo_fire_teams_enabled@@UAAXXZ",
+      "rva": "0x84BBB870",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_game_engine_custom_variant::set_fire_teams_enabled",
+      "symbol": "?set_fire_teams_enabled@c_game_engine_custom_variant@@QAAX_N@Z",
+      "rva": "0x84BBB8D0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_fire_teams_enabled::notify_right",
+      "symbol": "?notify_right@c_debug_menu_item_megalo_fire_teams_enabled@@UAAXXZ",
+      "rva": "0x84BBB8F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_megalo_fire_teams_enabled::to_string",
+      "symbol": "?to_string@c_debug_menu_item_megalo_fire_teams_enabled@@MAAXPADJ@Z",
+      "rva": "0x84BBB928",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850F6D28",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850F6DC8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850F6DF8",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850F6FD8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850F6FF0",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850F7370",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850F74A0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850F74B8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850F7528",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp"
+    }
+  ]
+}

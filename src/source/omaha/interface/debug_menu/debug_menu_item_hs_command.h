@@ -4,9 +4,21 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\debug_menu\debug_menu_item_numbered.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_debug_menu_item_hs_command :
+    public c_debug_menu_item_numbered
+{
+public:
+    c_debug_menu_item_hs_command(c_debug_menu * menu, char const * name, char const * command);
+
+private:
+    char * m_command;
+};
 
 /* ---------- prototypes */
 

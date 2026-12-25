@@ -10,6 +10,11 @@
 
 /* ---------- prototypes */
 
+extern void sandbox_menu_initialize_for_new_map(void);
+extern void sandbox_menu_show_object_properties(long player_index, long object_index);
+extern void sandbox_menu_show_tool_menu(long player_index, long object_index);
+extern void sandbox_menu_show_create_object(long player_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

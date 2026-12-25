@@ -4,9 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
+
+enum
+{
+    MAXIMUM_STRUCTURE_BSPS_PER_SCENARIO = 16,
+};
 
 /* ---------- definitions */
 
@@ -27,14 +33,19 @@ struct s_scenario_objective_datum
 
 struct scenario
 {
-    unsigned char pad_000[0x4C];
+    unsigned char pad_000[0x28];
+    vector3d world_offset;
+    unsigned char pad_034[0x4C - 0x34];
     s_tag_block structure_bsp_references;
-    unsigned char pad_058[0x84 - 0x58];
+    s_tag_block structure_design_references;
+    unsigned char pad_064[0x84 - 0x64];
     s_tag_block sky_references;
     unsigned char pad_090[0x9C - 0x90];
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
-    unsigned char pad_0B4[0x2AC - 0xB4];
+    unsigned char pad_0B4[0x23C - 0xB4];
+    s_tag_block map_variant_palettes;
+    unsigned char pad_248[0x2AC - 0x248];
     s_tag_block atmosphere_dumplings;
     s_tag_block weather_dumplings;
     s_tag_block recorded_animations;
@@ -165,6 +176,7 @@ extern void global_scenario_handle_tag_reloads(void);
 // char const * scenario_tag_get_structure_bsp_name(long, long);
 // char const * scenario_get_structure_bsp_name(long);
 // char const * scenario_get_structure_bsp_string_from_mask(unsigned long, char *, unsigned int);
+extern char const * scenario_get_structure_bsp_string_from_mask(unsigned long structure_bsp_mask, char * string, unsigned int string_size);
 // char const * scenario_get_designer_zone_string_from_mask(unsigned long, char *, unsigned int);
 // char const * scenario_get_cinematic_zone_string_from_mask(unsigned long, char *, unsigned int);
 // char const * scenario_zone_set_get_name(long);
@@ -190,6 +202,7 @@ extern bool global_structure_bsp_is_active(long structure_bsp_index);
 // bool global_structure_tag_manifest_matches(struct scenario const *, char const *, enum e_scenario_content_source);
 // struct s_tag_reference const * global_structure_bsp_tag_reference_get_explicit_source(struct scenario const *, long, enum e_scenario_content_source);
 // struct s_tag_reference const * global_structure_bsp_tag_reference_get(struct scenario const *, long);
+extern s_tag_reference const * global_structure_bsp_tag_reference_get(scenario const * scenario, long structure_bsp_index);
 // struct s_tag_reference * global_structure_bsp_tag_reference_get_writable(struct scenario *, long);
 // long global_structure_bsp_tag_index_get(struct scenario const *, long);
 struct structure_bsp const * global_structure_bsp_get(long);
@@ -198,6 +211,7 @@ struct structure_bsp const * global_structure_bsp_get(long);
 // struct structure_bsp const * global_structure_bsp_try_and_get(struct scenario const *, long);
 // enum e_scenario_content_source global_structure_design_tag_source_get(struct scenario const *, long);
 // struct s_tag_reference const * global_structure_design_tag_reference_get(struct scenario const *, long);
+extern s_tag_reference const * global_structure_design_tag_reference_get(scenario const * scenario, long structure_design_index);
 // struct s_tag_reference * global_structure_design_tag_reference_get_writable(struct scenario *, long);
 // long global_structure_design_tag_index_get(struct scenario const *, long);
 // struct s_structure_design const * global_structure_design_get(struct scenario const *, long);

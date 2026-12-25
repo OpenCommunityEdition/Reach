@@ -1,0 +1,115 @@
+{
+  "cluster": "debug_menu_sandbox",
+  "description": "Forge debug-menu entry points: creates the object-properties/tools/object-list sandbox menus per map and activates them (4 functions + 9 header network_session_parameter mask initializers, 2744 B .text)",
+  "tus": [
+    "src/source/interfacelib/debug_menu_sandbox.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_sandbox.h",
+    "src/source/interfacelib/debug_menu_sandbox_confirmation.h",
+    "src/source/interfacelib/debug_menu_sandbox_object_list.h",
+    "src/source/interfacelib/debug_menu_sandbox_tools.h",
+    "src/source/omaha/game/game_engine_sandbox.h",
+    "src/source/omaha/interface/debug_menu/debug_menu.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_type.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_main.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_value_hs_global_external.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/scenario/scenario_map_variant.h"
+  ],
+  "functions": [
+    {
+      "name": "sandbox_menu_initialize_for_new_map",
+      "symbol": "?sandbox_menu_initialize_for_new_map@@YAXXZ",
+      "rva": "0x84A063E8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "sandbox_menu_show_object_properties",
+      "symbol": "?sandbox_menu_show_object_properties@@YAXJJ@Z",
+      "rva": "0x84A064C8",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "sandbox_menu_show_tool_menu",
+      "symbol": "?sandbox_menu_show_tool_menu@@YAXJJ@Z",
+      "rva": "0x84A06570",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "sandbox_menu_show_create_object",
+      "symbol": "?sandbox_menu_show_create_object@@YAXJ@Z",
+      "rva": "0x84A065B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8504E458",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8504E4F8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8504E528",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8504E708",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8504E720",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8504EAA0",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8504EBD0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8504EBE8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8504EC58",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp"
+    }
+  ]
+}

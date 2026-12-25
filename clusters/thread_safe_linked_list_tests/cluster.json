@@ -1,0 +1,264 @@
+{
+  "cluster": "thread_safe_linked_list_tests",
+  "description": "Unit tests for the thread-safe linked list (36 functions, 7556B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.h"
+  ],
+  "functions": [
+    {
+      "name": "thread_safe_linked_list_run_unit_test",
+      "symbol": "?thread_safe_linked_list_run_unit_test@@YAXXZ",
+      "rva": "0x84bf4518",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "test_head_removal",
+      "symbol": "?test_head_removal@@YAXXZ",
+      "rva": "0x84bf4548",
+      "size_bytes": 1016,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "test_default_ordering",
+      "symbol": "?test_default_ordering@@YAXXZ",
+      "rva": "0x84bf4940",
+      "size_bytes": 320,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "test_custom_ordering",
+      "symbol": "?test_custom_ordering@@YAXXZ",
+      "rva": "0x84bf4a80",
+      "size_bytes": 340,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "test_basic_thread_safety",
+      "symbol": "?test_basic_thread_safety@@YAXXZ",
+      "rva": "0x84bf4bd8",
+      "size_bytes": 1108,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "thread_safe_list_test_worker_function",
+      "symbol": "?thread_safe_list_test_worker_function@@YAKPAX@Z",
+      "rva": "0x84bf5030",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "c_thread_crew_dtor",
+      "symbol": "??1c_thread_crew@@QAA@XZ",
+      "rva": "0x84bf50a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "s_static_array_dtor",
+      "symbol": "??1?$s_static_array@Vc_thread_wrapper@@$0BA@@@QAA@XZ",
+      "rva": "0x84bf50d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "c_thread_wrapper_dtor",
+      "symbol": "??1c_thread_wrapper@@UAA@XZ",
+      "rva": "0x84bf5108",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "test_manual_locking",
+      "symbol": "?test_manual_locking@@YAXXZ",
+      "rva": "0x84bf5130",
+      "size_bytes": 1416,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "thread_safe_list_pop_test_worker_function",
+      "symbol": "?thread_safe_list_pop_test_worker_function@@YAKPAX@Z",
+      "rva": "0x84bf56b8",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$02@@QAAPAU?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@XZ",
+      "rva": "0x84bf5720",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "get_element_size@s_static_array",
+      "symbol": "?get_element_size@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$02@@SAIXZ",
+      "rva": "0x84bf5730",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$01@@QAAPAU?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@XZ",
+      "rva": "0x84bf5738",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "get_element_size@s_static_array",
+      "symbol": "?get_element_size@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$01@@SAIXZ",
+      "rva": "0x84bf5748",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "t_thread_safe_list_ctor",
+      "symbol": "??0?$t_thread_safe_list@J@@QAA@XZ",
+      "rva": "0x84bf5750",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "t_thread_safe_list_dtor",
+      "symbol": "??1?$t_thread_safe_list@J@@QAA@XZ",
+      "rva": "0x84bf5778",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "add_element_to_front@t_thread_safe_list",
+      "symbol": "?add_element_to_front@?$t_thread_safe_list@J@@QAAXPAUs_list_element@1@@Z",
+      "rva": "0x84bf5780",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "is_empty@t_thread_safe_list",
+      "symbol": "?is_empty@?$t_thread_safe_list@J@@QAA_NXZ",
+      "rva": "0x84bf57d0",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "get_and_remove_head_element@t_thread_safe_list",
+      "symbol": "?get_and_remove_head_element@?$t_thread_safe_list@J@@QAAPAUs_list_element@1@XZ",
+      "rva": "0x84bf5828",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "lock@t_thread_safe_list",
+      "symbol": "?lock@?$t_thread_safe_list@J@@QAAXXZ",
+      "rva": "0x84bf5888",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "unlock@t_thread_safe_list",
+      "symbol": "?unlock@?$t_thread_safe_list@J@@QAAXXZ",
+      "rva": "0x84bf58b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "remove_element_assumes_locked@t_thread_safe_list",
+      "symbol": "?remove_element_assumes_locked@?$t_thread_safe_list@J@@QAA_NPAUs_list_element@1@@Z",
+      "rva": "0x84bf58e8",
+      "size_bytes": 444,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "add_element_ordered@V",
+      "symbol": "??$add_element_ordered@V?$c_list_comparer_ordered@J@@@?$t_thread_safe_list@J@@QAAXPAUs_list_element@0@AAV?$c_list_comparer_ordered@J@@@Z",
+      "rva": "0x84bf5aa8",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "c_test_scoped_setup_ctor",
+      "symbol": "??0?$c_test_scoped_setup@V?$t_thread_safe_list@J@@@@QAA@JPAV?$t_thread_safe_list@J@@@Z",
+      "rva": "0x84bf5af0",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "c_test_scoped_setup_dtor",
+      "symbol": "??1?$c_test_scoped_setup@V?$t_thread_safe_list@J@@@@QAA@XZ",
+      "rva": "0x84bf5b88",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "visit_list@V",
+      "symbol": "??$visit_list@V?$c_validator@J@@@?$t_thread_safe_list@J@@QAAXPAV?$c_validator@J@@@Z",
+      "rva": "0x84bf5bb8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$02@@QAAAAU?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$02@@QAAAAU?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@J@Z",
+      "rva": "0x84bf5c48",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$01@@QAAAAU?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$01@@QAAAAU?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@J@Z",
+      "rva": "0x84bf5cd0",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "add_element_ordered_assumes_locked@V",
+      "symbol": "??$add_element_ordered_assumes_locked@V?$c_list_comparer_ordered@J@@@?$t_thread_safe_list@J@@QAAXPAUs_list_element@0@AAV?$c_list_comparer_ordered@J@@@Z",
+      "rva": "0x84bf5d58",
+      "size_bytes": 700,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "??R?$c_list_comparer_ordered@J@@QAA_NABJ0@Z",
+      "symbol": "??R?$c_list_comparer_ordered@J@@QAA_NABJ0@Z",
+      "rva": "0x84bf6018",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "initialize@t_thread_safe_list",
+      "symbol": "?initialize@?$t_thread_safe_list@J@@QAAXUs_critical_section@@@Z",
+      "rva": "0x84bf6060",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "dispose@t_thread_safe_list",
+      "symbol": "?dispose@?$t_thread_safe_list@J@@QAAXXZ",
+      "rva": "0x84bf60e8",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "visit@c_validator",
+      "symbol": "?visit@?$c_validator@J@@QAAXPAUs_list_element@?$t_thread_safe_list@J@@@Z",
+      "rva": "0x84bf6100",
+      "size_bytes": 332,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$02@@SA_NJ@Z",
+      "rva": "0x84bf6250",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@U?$s_thread_work_parameters@V?$t_thread_safe_list@J@@@@$01@@SA_NJ@Z",
+      "rva": "0x84bf6290",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_safe_linked_list_tests.cpp"
+    }
+  ]
+}

@@ -48,6 +48,9 @@ extern c_synchronization_object * synchronization_get_virtual_guard_block(unsign
 extern s_synchronization_event_definition const * synchronization_get_synchronization_event_definition(unsigned long object_id);
 extern s_semaphore_definition const * synchronization_get_semaphore_definition(unsigned long object_id);
 extern bool wait_for_single_object_internal(void * handle, long timeout_milliseconds);
+extern long synchronization_declare_object_group(void);
+extern void synchronization_create_object_group(long group_index);
+extern void synchronization_destroy_object_group(long group_index);
 
 /* ---------- globals */
 

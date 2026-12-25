@@ -18,14 +18,21 @@ enum e_critical_section_recursive
 
 struct s_critical_section
 {
-    s_synchronization_handle handle;
+    union
+    {
+        s_synchronization_handle handle;
+        unsigned long object_id;
+    };
 };
 
 struct s_critical_section_definition
 {
     char const * name;
     long _unk4;
-    long _unk8;
+    bool _unk8;
+    bool _unk9;
+    bool _unkA;
+    bool _unkB;
 };
 
 class c_critical_section_scope
@@ -46,6 +53,8 @@ extern void critical_section_enter_internal(s_critical_section cs, e_critical_se
 extern bool critical_section_inside(s_critical_section cs);
 
 /* ---------- globals */
+
+extern s_critical_section const k_critical_section_invalid;
 
 /* ---------- public code */
 

@@ -3,15 +3,73 @@
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\foundation\\threadlib/multithreading/datatypes/thread_safe_linked_list.inl"
 
 template<typename t_type>
-struct t_thread_safe_list
+struct s_thread_safe_list_data : t_type
 {
-    struct s_list_element : t_type
+};
+
+template<>
+struct s_thread_safe_list_data<long>
+{
+    long data;
+};
+
+template<typename t_type>
+class t_thread_safe_list
+{
+public:
+    struct s_list_element : s_thread_safe_list_data<t_type>
     {
         s_list_element * next;
     };
 
     s_list_element * m_head;
     s_critical_section m_critical_section;
+
+    t_thread_safe_list(void) :
+        m_head(NULL),
+        m_critical_section(k_critical_section_invalid)
+    {
+    }
+
+    ~t_thread_safe_list(void)
+    {
+    }
+
+    void initialize(s_critical_section critical_section)
+    {
+        assert_tag_debug_untracked_jul_11_2011(31, m_critical_section.object_id==k_critical_section_invalid.object_id);
+        m_critical_section = critical_section;
+    }
+
+    void dispose(void)
+    {
+        m_critical_section = k_critical_section_invalid;
+    }
+
+    bool is_empty(void)
+    {
+        bool empty = false;
+        lock();
+        empty = m_head == NULL;
+        unlock();
+        return empty;
+    }
+
+    void add_element_to_front(s_list_element * element)
+    {
+        lock();
+        element->next = m_head;
+        m_head = element;
+        unlock();
+    }
+
+    template<typename t_comparer>
+    void add_element_ordered(s_list_element * element, t_comparer & comparer)
+    {
+        lock();
+        add_element_ordered_assumes_locked(element, comparer);
+        unlock();
+    }
 
     long size(void)
     {
@@ -98,7 +156,7 @@ struct t_thread_safe_list
             m_head = element;
             element->next = NULL;
         }
-        else if (comparer(*element, *m_head))
+        else if (comparer(reinterpret_cast<t_type const &>(*element), reinterpret_cast<t_type const &>(*m_head)))
         {
             element->next = m_head;
             m_head = element;
@@ -114,7 +172,7 @@ struct t_thread_safe_list
                     element->next = NULL;
                     break;
                 }
-                else if (comparer(*element, *current->next))
+                else if (comparer(reinterpret_cast<t_type const &>(*element), reinterpret_cast<t_type const &>(*current->next)))
                 {
                     element->next = current->next;
                     current->next = element;
@@ -125,14 +183,6 @@ struct t_thread_safe_list
             }
         }
         assert_tag_debug_untracked_jul_11_2011(212, element->next != element);
-    }
-
-    void add_element_to_front(s_list_element * element)
-    {
-        lock();
-        element->next = m_head;
-        m_head = element;
-        unlock();
     }
 };
 

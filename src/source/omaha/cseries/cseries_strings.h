@@ -10,6 +10,8 @@
 
 /* ---------- definitions */
 
+#ifndef __STATIC_STRING_H__
+
 template<long k_maximum_count>
 struct s_static_string
 {
@@ -52,6 +54,8 @@ public:
     c_string_builder(char const * format, ...);
     ~c_string_builder(void);
 };
+
+#endif // __STATIC_STRING_H__
 
 /* ---------- prototypes */
 

@@ -3027,5 +3027,71 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu10-swarm-batch-06",
+    "timestamp_utc": "2026-12-25T05:41:14.225875+00:00",
+    "worker": "agy",
+    "cluster": "swarm_batch_03",
+    "clusters": [
+      "antenna",
+      "model_resources",
+      "game_engine_scripting",
+      "network_arbitration",
+      "network_statistics",
+      "data_encoding",
+      "rasterizer_profile",
+      "network_session_parameters_game_variant",
+      "sound_playback_controller",
+      "replication_event",
+      "network_messages_simulation_distributed"
+    ],
+    "allowed_files": [
+      "src/source/omaha/objects/widgets/antenna.cpp",
+      "src/source/omaha/models/model_resources.cpp",
+      "src/source/omaha/game/game_engine_scripting.cpp",
+      "src/source/omaha/networking/logic/network_arbitration.cpp",
+      "src/source/omaha/networking/network_statistics.cpp",
+      "src/source/omaha/memory/data_encoding.cpp",
+      "src/source/omaha/rasterizer/rasterizer_profile.cpp",
+      "src/source/omaha/networking/session/network_session_parameters_game_variant.cpp",
+      "src/source/omaha/sound/sound_playback_controller.cpp",
+      "src/source/omaha/networking/replication/replication_event.cpp",
+      "src/source/omaha/networking/messages/network_messages_simulation_distributed.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (5417/5417 BYTE_MATCH, 3539 unique bodies, 1,367,972 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/game/game_engine_scripting.cpp",
+      "src/source/omaha/memory/data_encoding.cpp",
+      "src/source/omaha/models/model_resources.cpp",
+      "src/source/omaha/networking/logic/network_arbitration.cpp",
+      "src/source/omaha/networking/messages/network_messages_simulation_distributed.cpp",
+      "src/source/omaha/networking/network_statistics.cpp",
+      "src/source/omaha/networking/replication/replication_event.cpp",
+      "src/source/omaha/networking/session/network_session_parameters_game_variant.cpp",
+      "src/source/omaha/objects/widgets/antenna.cpp",
+      "src/source/omaha/rasterizer/rasterizer_profile.cpp",
+      "src/source/omaha/sound/sound_playback_controller.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 222308,
+    "usage": {
+      "input_tokens": 134900,
+      "output_tokens": 41355,
+      "thinking_tokens": 1764,
+      "cache_read_tokens": 196074,
+      "total_tokens": 176255
+    },
+    "conversation_id": "cb6828e8-959e-4eb9-91d6-be2e338b67c6",
+    "baseline_verified_text_bytes": 1306840,
+    "after_verified_text_bytes": 1367972,
+    "net_new_verified_text_bytes": 61132,
+    "unique_bodies": 3539,
+    "commit_sha": "431955fa4ad57af414d733d6ef0f60c6b4fc5c2c",
+    "worktree_cleaned": true
   }
 ]

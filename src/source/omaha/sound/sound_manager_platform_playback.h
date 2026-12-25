@@ -4,9 +4,21 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct s_platform_sound_voice_update_definition
+{
+    long listener_index;
+    unsigned long flags;
+    real_point3d position;
+    vector3d velocity;
+    vector3d forward;
+    vector3d up;
+};
 
 /* ---------- prototypes */
 

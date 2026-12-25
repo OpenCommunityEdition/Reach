@@ -9,6 +9,7 @@
 /* ---------- constants */
 
 static float const k_speed_of_sound = 111.548553f;
+static float const k_ln2_gain = 0.6931472f;
 
 /* ---------- definitions */
 
@@ -20,7 +21,14 @@ struct s_sound_location
     long game_location;
 };
 
+struct real_decibel
+{
+    float db;
+};
+
 /* ---------- prototypes */
+
+extern float real_decibels_to_gain(real_decibel gain_db);
 
 /* ---------- globals */
 

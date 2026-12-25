@@ -1,0 +1,75 @@
+{
+  "cluster": "sound_xaudio_xenon_3d_voice",
+  "description": "Xenon X3DAudio per-voice speaker positioning and platform output (9 functions, 2424B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.h"
+  ],
+  "functions": [
+    {
+      "name": "copy_to_xaudio_vector",
+      "symbol": "?copy_to_xaudio_vector@@YAXAAU_D3DVECTOR@@ABTvector3d@@@Z",
+      "rva": "0x836d3278",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "copy_to_xaudio_position",
+      "symbol": "?copy_to_xaudio_position@@YAXAAU_D3DVECTOR@@ABTreal_point3d@@@Z",
+      "rva": "0x836d32b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "calculate@c_xaudio_voice_speaker_datum",
+      "symbol": "?calculate@c_xaudio_voice_speaker_datum@@QAAXAAY0BE@$$CBEPBUX3DAUDIO_LISTENER@@PBUs_platform_sound_voice_update_definition@@M@Z",
+      "rva": "0x836d32f8",
+      "size_bytes": 992,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "bend_to_octaves",
+      "symbol": "?bend_to_octaves@@YANN@Z",
+      "rva": "0x836d36d8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "apply_crossbleed_with_equal_power",
+      "symbol": "?apply_crossbleed_with_equal_power@@YAXPAM0MM@Z",
+      "rva": "0x836d3710",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "get_platform_output@c_xaudio_voice_speaker_datum",
+      "symbol": "?get_platform_output@c_xaudio_voice_speaker_datum@@QAAXPBUs_xaudio_voice_mix_state@@PBUs_xaudio_voice_setup@@PAUs_xaudio_platform_output@@PAM@Z",
+      "rva": "0x836d3838",
+      "size_bytes": 840,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@M$05@@QAAPAMXZ",
+      "rva": "0x836d3b80",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "xchg@M",
+      "symbol": "??$xchg@M@@YAXAAM0@Z",
+      "rva": "0x836d3b90",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ff76c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp"
+    }
+  ]
+}

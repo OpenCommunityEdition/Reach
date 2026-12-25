@@ -1,0 +1,292 @@
+{
+  "cluster": "network_session_parameters_quality",
+  "description": "Live network quality and scoreboard quality session parameters, their payload codecs and the generic session parameter templates (40 functions, 6156B .text)",
+  "tus": [
+    "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/session/network_session_parameters_quality.h"
+  ],
+  "functions": [
+    {
+      "name": "c_network_session_parameter_live_quality_ctor",
+      "symbol": "??0c_network_session_parameter_live_quality@@QAA@XZ",
+      "rva": "0x82a745e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "c_generic_network_session_parameter_ctor",
+      "symbol": "??0?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@QAA@XZ",
+      "rva": "0x82a74630",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "notify_clear@c_network_session_parameter_live_quality",
+      "symbol": "?notify_clear@c_network_session_parameter_live_quality@@UAAXXZ",
+      "rva": "0x82a74670",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get_change_request_payload@c_network_session_parameter_live_quality",
+      "symbol": "?get_change_request_payload@c_network_session_parameter_live_quality@@EBAXJJPAX@Z",
+      "rva": "0x82a74698",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get_change_request_payload_size@c_network_session_parameter_live_quality",
+      "symbol": "?get_change_request_payload_size@c_network_session_parameter_live_quality@@EBAJXZ",
+      "rva": "0x82a74738",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "handle_change_request_payload@c_network_session_parameter_live_quality",
+      "symbol": "?handle_change_request_payload@c_network_session_parameter_live_quality@@EAA_NPBX@Z",
+      "rva": "0x82a74748",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "validate_buffer@c_network_session_parameter_live_quality",
+      "symbol": "?validate_buffer@c_network_session_parameter_live_quality@@EAAXJPBXPAX1@Z",
+      "rva": "0x82a747e8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "clear_internal@c_network_session_parameter_live_quality",
+      "symbol": "?clear_internal@c_network_session_parameter_live_quality@@AAAXXZ",
+      "rva": "0x82a74800",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "network_quality_encode_update_function",
+      "symbol": "?network_quality_encode_update_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x82a74838",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "network_quality_decode_update_function",
+      "symbol": "?network_quality_decode_update_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x82a74900",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "network_quality_compare_update_function",
+      "symbol": "?network_quality_compare_update_function@@YA_NPAX0J@Z",
+      "rva": "0x82a74a10",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "network_quality_encode_change_request_function",
+      "symbol": "?network_quality_encode_change_request_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x82a74b30",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "network_quality_decode_change_request_function",
+      "symbol": "?network_quality_decode_change_request_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x82a74bd8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "network_quality_compare_change_request_function",
+      "symbol": "?network_quality_compare_change_request_function@@YA_NPAX0J@Z",
+      "rva": "0x82a74cc8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "session_parameter_network_quality_request_change",
+      "symbol": "?session_parameter_network_quality_request_change@@YAXPAVc_network_session_parameter_live_quality@@PBUs_network_quality_live@@J@Z",
+      "rva": "0x82a74da8",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "clear@s_network_quality_live_for_all_peers",
+      "symbol": "?clear@s_network_quality_live_for_all_peers@@QAAXXZ",
+      "rva": "0x82a74f10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "scoreboard_quality_encode_function",
+      "symbol": "?scoreboard_quality_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x82a74f40",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "scoreboard_quality_decode_function",
+      "symbol": "?scoreboard_quality_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x82a75040",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "scoreboard_quality_compare_function",
+      "symbol": "?scoreboard_quality_compare_function@@YA_NPAX0J@Z",
+      "rva": "0x82a75138",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "initialize@s_network_session_parameter_scoreboard_quality",
+      "symbol": "?initialize@s_network_session_parameter_scoreboard_quality@@QAAXXZ",
+      "rva": "0x82a752d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "c_generic_network_session_parameter_data_ctor",
+      "symbol": "??0?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@QAA@XZ",
+      "rva": "0x82a75308",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "notify_reset_peer_state@c_generic_network_session_parameter_data",
+      "symbol": "?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@MAAXJ@Z",
+      "rva": "0x82a75350",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "notify_clear@c_generic_network_session_parameter_data",
+      "symbol": "?notify_clear@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@MAAXXZ",
+      "rva": "0x82a75360",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "notify_transition_state_to_become_host@c_generic_network_session_parameter_data",
+      "symbol": "?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@MAAXXZ",
+      "rva": "0x82a75388",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get_update_payload@c_generic_network_session_parameter_data",
+      "symbol": "?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAXJPAX@Z",
+      "rva": "0x82a753c0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get_update_payload_size@c_generic_network_session_parameter_data",
+      "symbol": "?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAJXZ",
+      "rva": "0x82a75450",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "handle_update_payload@c_generic_network_session_parameter_data",
+      "symbol": "?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EAA_NPBX@Z",
+      "rva": "0x82a75460",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get_change_request_payload@c_generic_network_session_parameter_data",
+      "symbol": "?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAXJJPAX@Z",
+      "rva": "0x82a754f0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get_change_request_payload_size@c_generic_network_session_parameter_data",
+      "symbol": "?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAJXZ",
+      "rva": "0x82a75588",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "handle_change_request_payload@c_generic_network_session_parameter_data",
+      "symbol": "?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EAA_NPBX@Z",
+      "rva": "0x82a75598",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get@c_generic_network_session_parameter",
+      "symbol": "?get@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UBAPBUs_network_quality_live_for_all_peers@@XZ",
+      "rva": "0x82a75668",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "get_request@c_generic_network_session_parameter",
+      "symbol": "?get_request@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UBAPBUs_network_quality_live_for_all_peers@@XZ",
+      "rva": "0x82a75758",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "set@c_generic_network_session_parameter",
+      "symbol": "?set@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z",
+      "rva": "0x82a757a8",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "request_change@c_generic_network_session_parameter",
+      "symbol": "?request_change@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z",
+      "rva": "0x82a759c0",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_quality_live@@$0BA@@@QBAABUs_network_quality_live@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_quality_live@@$0BA@@@QBAABUs_network_quality_live@@J@Z",
+      "rva": "0x82a75c18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_quality_live@@$0BA@@@QAAAAUs_network_quality_live@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_quality_live@@$0BA@@@QAAAAUs_network_quality_live@@J@Z",
+      "rva": "0x82a75ca0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "validate@c_generic_network_session_parameter_data",
+      "symbol": "?validate@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@IAAXXZ",
+      "rva": "0x82a75d28",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "validate_request@c_generic_network_session_parameter_data",
+      "symbol": "?validate_request@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@IAAXXZ",
+      "rva": "0x82a75d78",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "clear_internal@c_generic_network_session_parameter_data",
+      "symbol": "?clear_internal@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@AAAXXZ",
+      "rva": "0x82a75dc8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_quality_live@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82a75e10",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp"
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "cluster": "life_cycle_handler_pre_game",
+  "description": "Life cycle state handler for the pre-game state (68 functions, 20860B .text) (68 functions, 20860B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_life_cycle_state_handler_pre_game",
+      "symbol": "?initialize@c_life_cycle_state_handler_pre_game@@QAAXPAVc_life_cycle_state_manager@@@Z",
+      "rva": "0x829d9fb8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "dispose@c_life_cycle_state_handler_pre_game",
+      "symbol": "?dispose@c_life_cycle_state_handler_pre_game@@QAAXXZ",
+      "rva": "0x829da048",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "update@c_life_cycle_state_handler_pre_game",
+      "symbol": "?update@c_life_cycle_state_handler_pre_game@@UAAXXZ",
+      "rva": "0x829da070",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "update_for_state_transition@c_life_cycle_state_handler_pre_game",
+      "symbol": "?update_for_state_transition@c_life_cycle_state_handler_pre_game@@UAA?AW4e_life_cycle_state_transition_type@@J@Z",
+      "rva": "0x829da1f8",
+      "size_bytes": 1268,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "enter@c_life_cycle_state_handler_pre_game",
+      "symbol": "?enter@c_life_cycle_state_handler_pre_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z",
+      "rva": "0x829da6f0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "cache_file_map_clear_all_failures",
+      "symbol": "?cache_file_map_clear_all_failures@@YAXXZ",
+      "rva": "0x829da8d0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "exit@c_life_cycle_state_handler_pre_game",
+      "symbol": "?exit@c_life_cycle_state_handler_pre_game@@UAAXPAVc_life_cycle_state_handler@@@Z",
+      "rva": "0x829da8d8",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "leader_update_countdown@c_life_cycle_state_handler_pre_game",
+      "symbol": "?leader_update_countdown@c_life_cycle_state_handler_pre_game@@AAAXXZ",
+      "rva": "0x829da9d0",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x829dab20",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x829dab70",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x829dab90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x829dabc0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "host_update_countdown@c_life_cycle_state_handler_pre_game",
+      "symbol": "?host_update_countdown@c_life_cycle_state_handler_pre_game@@AAAXXZ",
+      "rva": "0x829dabd8",
+      "size_bytes": 2288,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "saved_film_manager_film_valid",
+      "symbol": "?saved_film_manager_film_valid@@YA_NPBUs_saved_film_reference@@@Z",
+      "rva": "0x829db4c8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "matchmaking_host_update@c_life_cycle_state_handler_pre_game",
+      "symbol": "?matchmaking_host_update@c_life_cycle_state_handler_pre_game@@AAAXXZ",
+      "rva": "0x829db4d8",
+      "size_bytes": 2484,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_hopper_category_identifier@c_hopper_configuration",
+      "symbol": "?get_hopper_category_identifier@c_hopper_configuration@@QBAFXZ",
+      "rva": "0x829dbe90",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_image_index@c_hopper_configuration",
+      "symbol": "?get_image_index@c_hopper_configuration@@QBAJXZ",
+      "rva": "0x829dbea0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_post_match_countdown_time_seconds@c_hopper_configuration",
+      "symbol": "?get_post_match_countdown_time_seconds@c_hopper_configuration@@QBAJXZ",
+      "rva": "0x829dbeb0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_posse_formation@c_hopper_configuration",
+      "symbol": "?get_posse_formation@c_hopper_configuration@@QBA?AW4e_posse_formation@@XZ",
+      "rva": "0x829dbec0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_repeated_opponents_to_consider_for_penalty@c_hopper_configuration",
+      "symbol": "?get_repeated_opponents_to_consider_for_penalty@c_hopper_configuration@@QBAJXZ",
+      "rva": "0x829dbef0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_repeated_opponents_skill_throttle_start@c_hopper_configuration",
+      "symbol": "?get_repeated_opponents_skill_throttle_start@c_hopper_configuration@@QBAJXZ",
+      "rva": "0x829dbf00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_repeated_opponents_skill_throttle_stop@c_hopper_configuration",
+      "symbol": "?get_repeated_opponents_skill_throttle_stop@c_hopper_configuration@@QBAJXZ",
+      "rva": "0x829dbf10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_trueskill_tau_dynamics_factor@c_hopper_configuration",
+      "symbol": "?get_trueskill_tau_dynamics_factor@c_hopper_configuration@@QBAMXZ",
+      "rva": "0x829dbf20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_trueskill_draw_probability@c_hopper_configuration",
+      "symbol": "?get_trueskill_draw_probability@c_hopper_configuration@@QBAJXZ",
+      "rva": "0x829dbf30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_pre_match_voice_configuration@c_hopper_configuration",
+      "symbol": "?get_pre_match_voice_configuration@c_hopper_configuration@@QBA?AW4e_hopper_voice_configuration@@XZ",
+      "rva": "0x829dbf40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_in_match_voice_configuration@c_hopper_configuration",
+      "symbol": "?get_in_match_voice_configuration@c_hopper_configuration@@QBA?AW4e_hopper_voice_configuration@@XZ",
+      "rva": "0x829dbf50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_post_match_voice_configuration@c_hopper_configuration",
+      "symbol": "?get_post_match_voice_configuration@c_hopper_configuration@@QBA?AW4e_hopper_voice_configuration@@XZ",
+      "rva": "0x829dbf60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_restrict_open_channel@c_hopper_configuration",
+      "symbol": "?get_restrict_open_channel@c_hopper_configuration@@QBA_NXZ",
+      "rva": "0x829dbf70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_player_investment_category@c_hopper_configuration",
+      "symbol": "?get_player_investment_category@c_hopper_configuration@@QBA?AV?$c_enum@W4e_hopper_player_investment_category@@E$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x829dbf80",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "is_ranked@c_hopper_configuration",
+      "symbol": "?is_ranked@c_hopper_configuration@@QBA_NXZ",
+      "rva": "0x829dbfa0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "are_opponents_visible@c_hopper_configuration",
+      "symbol": "?are_opponents_visible@c_hopper_configuration@@QBA_NXZ",
+      "rva": "0x829dbfb0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "uses_high_score_leaderboard@c_hopper_configuration",
+      "symbol": "?uses_high_score_leaderboard@c_hopper_configuration@@QBA_NXZ",
+      "rva": "0x829dbfc0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_team_model_override@c_hopper_configuration",
+      "symbol": "?get_team_model_override@c_hopper_configuration@@QBA?AW4e_game_engine_team_options_model_override_type@@W4e_multiplayer_team@@@Z",
+      "rva": "0x829dbfd0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_team_allegiance@c_hopper_configuration",
+      "symbol": "?get_team_allegiance@c_hopper_configuration@@QBA?AW4e_hopper_team_allegiance@@W4e_multiplayer_team@@@Z",
+      "rva": "0x829dc0b8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_ffa_model_override@c_hopper_configuration",
+      "symbol": "?get_ffa_model_override@c_hopper_configuration@@QBA?AW4e_game_engine_team_options_model_override_type@@XZ",
+      "rva": "0x829dc1a0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "uses_ffa_scoring_for_leaderboard_writes@c_hopper_configuration",
+      "symbol": "?uses_ffa_scoring_for_leaderboard_writes@c_hopper_configuration@@QBA_NXZ",
+      "rva": "0x829dc220",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "squad_game_start_status_update@c_life_cycle_state_handler_pre_game",
+      "symbol": "?squad_game_start_status_update@c_life_cycle_state_handler_pre_game@@AAAXXZ",
+      "rva": "0x829dc230",
+      "size_bytes": 7420,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "squad_game_start_warning_update@c_life_cycle_state_handler_pre_game",
+      "symbol": "?squad_game_start_warning_update@c_life_cycle_state_handler_pre_game@@AAAXPBVc_network_session@@PAUs_network_session_parameter_game_start_status@@@Z",
+      "rva": "0x829ddf30",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "clean_disallowed_parameters@c_life_cycle_state_handler_pre_game",
+      "symbol": "?clean_disallowed_parameters@c_life_cycle_state_handler_pre_game@@AAAXXZ",
+      "rva": "0x829de088",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@QAAAAV0@W4e_posse_formation@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@QAAAAV0@W4e_posse_formation@@@Z",
+      "rva": "0x829de260",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_game_engine_team_options_model_override_type@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_game_engine_team_options_model_override_type@@@Z",
+      "rva": "0x829de280",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_hopper_team_allegiance@@E$0A@$07Us_default_enum_string_resolver@@@@QAAAAV0@W4e_hopper_team_allegiance@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_hopper_team_allegiance@@E$0A@$07Us_default_enum_string_resolver@@@@QAAAAV0@W4e_hopper_team_allegiance@@@Z",
+      "rva": "0x829de2a0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_session_game_start_warning@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_session_game_start_warning@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_session_game_start_warning@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_session_game_start_warning@@@Z",
+      "rva": "0x829de2c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_session_game_start_status@@D$0A@$08Us_default_enum_string_resolver@@@@QBA_NW4e_session_game_start_status@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_session_game_start_status@@D$0A@$08Us_default_enum_string_resolver@@@@QBA_NW4e_session_game_start_status@@@Z",
+      "rva": "0x829de2f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_last_change_request_chunk_receive_time@c_network_session_parameter_chunked",
+      "symbol": "?get_last_change_request_chunk_receive_time@?$c_network_session_parameter_chunked@Us_network_session_parameter_game_variant@@$0FAAA@@@QBAKXZ",
+      "rva": "0x829de320",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "get_last_change_request_chunk_receive_time@c_network_session_parameter_chunked",
+      "symbol": "?get_last_change_request_chunk_receive_time@?$c_network_session_parameter_chunked@Us_network_session_parameter_map_variant@@$0HAAA@@@QBAKXZ",
+      "rva": "0x829de338",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@EG$0BA@Us_default_enum_string_resolver@@@@QAAXE_N@Z",
+      "rva": "0x829de350",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_session_matchmaking_hopper_flags@@G$08Us_default_enum_string_resolver@@@@QAAXW4e_network_session_matchmaking_hopper_flags@@_N@Z",
+      "rva": "0x829de428",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_level_flags@@G$0M@Us_default_enum_string_resolver@@@@QBA_NW4e_level_flags@@@Z",
+      "rva": "0x829de500",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "??$?AW4e_multiplayer_team@@@?$s_static_array@Us_network_session_matchmaking_hopper_team_data@@$07@@QAAAAUs_network_session_matchmaking_hopper_team_data@@W4e_multiplayer_team@@@Z",
+      "symbol": "??$?AW4e_multiplayer_team@@@?$s_static_array@Us_network_session_matchmaking_hopper_team_data@@$07@@QAAAAUs_network_session_matchmaking_hopper_team_data@@W4e_multiplayer_team@@@Z",
+      "rva": "0x829de5b8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@EG$0BA@Us_default_enum_string_resolver@@@@SA_NE@Z",
+      "rva": "0x829de640",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@EG$0BA@Us_default_enum_string_resolver@@@@CAGE@Z",
+      "rva": "0x829de688",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_level_flags@@G$0M@Us_default_enum_string_resolver@@@@SA_NW4e_level_flags@@@Z",
+      "rva": "0x829de6a8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_level_flags@@G$0M@Us_default_enum_string_resolver@@@@CAGW4e_level_flags@@@Z",
+      "rva": "0x829de6f0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eea350",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eea3f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eea420",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eea600",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eea618",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eea998",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eeaac8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eeaae0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eeab50",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eeac18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eeac48",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eeacc0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eeacd8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84eeadb0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_pre_game.cpp"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "cluster": "simulation_game_action_megalo",
+  "description": "Megalo variable and team simulation update actions (32 functions, 5836B .text)",
+  "tus": [
+    "src/source/networkinglib/simulation_game_action_megalo.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/simulation_game_action_megalo.h"
+  ],
+  "functions": [
+    {
+      "name": "simulation_update_global_megalo_variable",
+      "symbol": "?simulation_update_global_megalo_variable@@YAXW4e_variable_type@@J@Z",
+      "rva": "0x84c14870",
+      "size_bytes": 208,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "simulation_update_game_engine_player_megalo_variable",
+      "symbol": "?simulation_update_game_engine_player_megalo_variable@@YAXJW4e_variable_type@@J@Z",
+      "rva": "0x84c14940",
+      "size_bytes": 244,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "simulation_update_object_megalo_variable",
+      "symbol": "?simulation_update_object_megalo_variable@@YAXJPAUs_megalo_object_datum@@W4e_variable_type@@J@Z",
+      "rva": "0x84c14a38",
+      "size_bytes": 172,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "simulation_update_megalo_team",
+      "symbol": "?simulation_update_megalo_team@@YAXW4e_multiplayer_team_designator@@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84c14ae8",
+      "size_bytes": 356,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "simulation_force_update_megalo_team",
+      "symbol": "?simulation_force_update_megalo_team@@YAXW4e_multiplayer_team_designator@@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84c14c50",
+      "size_bytes": 384,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "simulation_update_team_megalo_variable",
+      "symbol": "?simulation_update_team_megalo_variable@@YAXW4e_multiplayer_team_designator@@W4e_variable_type@@J@Z",
+      "rva": "0x84c14dd0",
+      "size_bytes": 196,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "simulation_update_megalo_team_respawn_data",
+      "symbol": "?simulation_update_megalo_team_respawn_data@@YAXW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x84c14e98",
+      "size_bytes": 76,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "simulation_reset_megalo_team",
+      "symbol": "?simulation_reset_megalo_team@@YAXW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x84c14ee8",
+      "size_bytes": 72,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "variable_updated@s_variable_values",
+      "symbol": "?variable_updated@?$s_variable_values@Us_player_variable_traits@@@@QAAXW4e_variable_type@@JPBU?$s_variable_metadata@Us_player_variable_traits@@@@PA_N2@Z",
+      "rva": "0x84c14f30",
+      "size_bytes": 268,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "variable_updated@s_variable_values",
+      "symbol": "?variable_updated@?$s_variable_values@Us_team_variable_traits@@@@QAAXW4e_variable_type@@JPBU?$s_variable_metadata@Us_team_variable_traits@@@@PA_N2@Z",
+      "rva": "0x84c15040",
+      "size_bytes": 268,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "variable_updated@s_variable_values",
+      "symbol": "?variable_updated@?$s_variable_values@Us_global_variable_traits@@@@QAAXW4e_variable_type@@JPBU?$s_variable_metadata@Us_global_variable_traits@@@@PA_N2@Z",
+      "rva": "0x84c15150",
+      "size_bytes": 268,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "variable_updated@s_variable_values",
+      "symbol": "?variable_updated@?$s_variable_values@Us_object_variable_traits@@@@QAAXW4e_variable_type@@JPBU?$s_variable_metadata@Us_object_variable_traits@@@@PA_N2@Z",
+      "rva": "0x84c15260",
+      "size_bytes": 268,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "notify_update_desired@c_entity_update_throttler",
+      "symbol": "?notify_update_desired@?$c_entity_update_throttler@$0P@@@QAA_NXZ",
+      "rva": "0x84c15370",
+      "size_bytes": 72,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85107470",
+      "size_bytes": 48,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x851074a0",
+      "size_bytes": 48,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x851074d0",
+      "size_bytes": 360,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x85107638",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x85107668",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x85107698",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x851076c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x851076f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x85107728",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x85107758",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85107788",
+      "size_bytes": 156,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85107828",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85107858",
+      "size_bytes": 476,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85107a38",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85107a50",
+      "size_bytes": 892,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85107dd0",
+      "size_bytes": 300,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85107f00",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85107f18",
+      "size_bytes": 108,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85107f88",
+      "size_bytes": 200,
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp"
+    }
+  ]
+}

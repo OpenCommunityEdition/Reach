@@ -6,6 +6,14 @@
 
 /* ---------- constants */
 
+enum e_simulation_megalo_team_update_flag
+{
+    _simulation_megalo_team_update_low_priority_variables_bit = 0,
+    _simulation_megalo_team_update_high_priority_variables_bit = 1,
+    _simulation_megalo_team_update_respawn_data_bit = 2,
+    k_simulation_megalo_team_update_flag_count = 3
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

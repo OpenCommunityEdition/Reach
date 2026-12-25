@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_game_engine_timer
+{
+private:
+    unsigned long m_ticks_left_and_rate; // ticks left in the high 24 bits, e_game_engine_timer_rate in the low byte
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

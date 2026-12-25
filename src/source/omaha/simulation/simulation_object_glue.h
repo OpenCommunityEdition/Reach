@@ -11,6 +11,7 @@
 /* ---------- definitions */
 
 class c_bitstream;
+struct s_data_array;
 
 struct s_simulation_queue_object_glue_clear_data
 {
@@ -31,6 +32,8 @@ extern void simulation_object_glue_index_encode(c_bitstream * bitstream, long si
 extern bool simulation_object_glue_index_valid(long simulation_object_glue_index);
 
 /* ---------- globals */
+
+extern __declspec(thread) s_data_array * simulation_object_glue_data;
 
 /* ---------- public code */
 

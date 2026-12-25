@@ -20,7 +20,7 @@ enum e_game_mode
 {
     _game_mode_none = 0,
     _game_mode_campaign = 1,
-    _game_mode_multiplayer = 2,
+    _game_mode_multiplayer = 3,
     _game_mode_survival = 2,
     _game_mode_competitive = 3,
     _game_mode_mainmenu = 3,
@@ -44,6 +44,8 @@ enum e_gui_game_mode
     _gui_game_mode_map_editor_lobby = 4,
     _gui_game_mode_theater_lobby = 5,
     _gui_game_mode_survival_lobby = 6,
+    _gui_game_setup_mode_matchmaking = 2,
+    _gui_game_setup_mode_mapeditor = 4,
     k_gui_game_mode_count = 7
 };
 

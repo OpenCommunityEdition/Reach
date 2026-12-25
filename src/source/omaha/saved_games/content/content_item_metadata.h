@@ -28,6 +28,7 @@ enum e_content_item_category
     k_content_item_category_none = -1,
     _content_item_category_screenshot = 0,
     _content_item_category_film = 1,
+    _content_item_category_films = 1,
     _content_item_category_map_variant = 2,
     _content_item_category_game_variant = 3,
     _content_item_category_playlist = 4,

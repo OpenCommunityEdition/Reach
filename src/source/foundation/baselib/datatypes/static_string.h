@@ -100,6 +100,11 @@ public:
         bool equal = (strncmp_debug(m_string, string, k_maximum_count) == 0) ? true : false;
         return equal;
     }
+    bool is_equal_case_insensitive(char const * string) const
+    {
+        bool equal = (csstrnicmp(m_string, string, k_maximum_count) == 0) ? true : false;
+        return equal;
+    }
     long length(void) const
     {
         return csstrnlen(m_string, k_maximum_count);

@@ -31,6 +31,9 @@ struct s_file_last_modification_date
 /* ---------- prototypes */
 
 extern s_file_reference * file_reference_create_from_path(s_file_reference * reference, char const * path, bool is_directory);
+extern s_file_reference * file_reference_add_directory(s_file_reference * reference, char const * directory);
+extern s_file_reference * file_reference_set_name(s_file_reference * reference, char const * name);
+extern char * file_reference_get_filename(s_file_reference const * reference, char * filename, long maximum_length);
 extern bool file_create(s_file_reference * reference);
 extern bool file_open(s_file_reference * reference, unsigned long open_flags, unsigned long * error_code);
 extern bool file_close(s_file_reference * reference);

@@ -39,13 +39,12 @@ struct s_content_item_mini_metadata_input
     char game_engine_icon_index; // 0x9
     bool bound_to_profile; // 0xA
     bool author_gamertag_truncated; // 0xB
-    s_static_string<16> author_gamertag; // 0xC
+    c_static_string<16> author_gamertag; // 0xC
 };
 
 struct s_content_item_mini_metadata :
     public s_content_item_mini_metadata_input
 {
-    s_content_item_mini_metadata(void);
     void initialize_to_defaults(void);
 
     unsigned __int64 timestamp; // 0x20

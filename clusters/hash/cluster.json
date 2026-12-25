@@ -1,0 +1,26 @@
+{
+  "cluster": "hash",
+  "description": "foundation baselib hash (2 functions, 360B .text)",
+  "tus": [
+    "src/source/foundation/baselib/datatypes/hash.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/hash.h"
+  ],
+  "functions": [
+    {
+      "name": "add_byte@c_hash",
+      "symbol": "?add_byte@c_hash@@QAAKE@Z",
+      "rva": "0x8373ec98",
+      "size_bytes": 240,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash.cpp"
+    },
+    {
+      "name": "add_data_range@c_hash",
+      "symbol": "?add_data_range@c_hash@@QAAKPBXI@Z",
+      "rva": "0x8373ed88",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/datatypes/hash.cpp"
+    }
+  ]
+}

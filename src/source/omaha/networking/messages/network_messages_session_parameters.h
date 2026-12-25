@@ -20,6 +20,9 @@ enum e_network_message_security_type
 
 /* ---------- definitions */
 
+class c_bitstream;
+class c_network_message_type_collection;
+
 struct s_network_message_parameters_update
 {
     s_transport_secure_identifier session_id;
@@ -50,7 +53,34 @@ struct s_network_message_security
     };
 };
 
+class c_network_message_parameters_update
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+    static bool compare(long message_storage_size, void * message_storage_a, void * message_storage_b);
+    static void dispose(long message_storage_size, void * message_storage);
+};
+
+class c_network_message_parameters_request
+{
+public:
+    static void encode(c_bitstream * packet, long message_storage_size, void const * message_storage);
+    static bool decode(c_bitstream * packet, long message_storage_size, void * message_storage);
+    static bool compare(long message_storage_size, void * message_storage_a, void * message_storage_b);
+    static void dispose(long message_storage_size, void * message_storage);
+};
+
 /* ---------- prototypes */
+
+extern void network_session_parameters_encode_update_message(c_bitstream * packet, s_network_message_parameters_update const * message);
+extern bool network_session_parameters_decode_update_message(c_bitstream * packet, s_network_message_parameters_update * message);
+extern bool network_session_parameters_compare_update_messages(s_network_message_parameters_update * message_a, s_network_message_parameters_update * message_b);
+extern void network_session_parameters_encode_change_request_message(c_bitstream * packet, s_network_message_parameters_request const * message);
+extern bool network_session_parameters_decode_change_request_message(c_bitstream * packet, s_network_message_parameters_request * message);
+extern bool network_session_parameters_compare_change_request_messages(s_network_message_parameters_request * message_a, s_network_message_parameters_request * message_b);
+
+extern void network_message_types_register_session_parameters(c_network_message_type_collection * message_collection);
 
 /* ---------- globals */
 

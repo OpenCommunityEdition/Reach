@@ -40,6 +40,8 @@ enum e_simulation_entity_type
 
 /* ---------- prototypes */
 
+extern bool simulation_entity_type_is_object(e_simulation_entity_type entity_type);
+
 /* ---------- globals */
 
 /* ---------- public code */

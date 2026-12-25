@@ -15,6 +15,12 @@ public:
     c_interlocked_int32(long initial_value);
     ~c_interlocked_int32(void);
 
+    c_interlocked_int32 & operator=(c_interlocked_int32 const & other)
+    {
+        set(other.peek());
+        return *this;
+    }
+
     operator long(void) const;
     long peek(void) const volatile;
     long set(long value);
@@ -84,4 +90,3 @@ public:
 /* ---------- public code */
 
 #endif // __SYNCHRONIZED_VALUE_WINDOWS_H__
-

@@ -1,0 +1,243 @@
+{
+  "cluster": "network_messages_test",
+  "description": "Swarm Batch 2: source/omaha/networking/messages/network_messages_test.cpp (33 funcs, 4884B .text)",
+  "tus": [
+    "src/source/omaha/networking/messages/network_messages_test.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/messages/network_messages_test.h"
+  ],
+  "functions": [
+    {
+      "name": "encode@c_network_message_test",
+      "symbol": "?encode@c_network_message_test@@SAXPAVc_bitstream@@JPBX@Z",
+      "rva": "0x829392B0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "decode@c_network_message_test",
+      "symbol": "?decode@c_network_message_test@@SA_NPAVc_bitstream@@JPAX@Z",
+      "rva": "0x82939390",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "encode@c_network_message_test_force_host_machine_name",
+      "symbol": "?encode@c_network_message_test_force_host_machine_name@@SAXPAVc_bitstream@@JPBX@Z",
+      "rva": "0x82939490",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "decode@c_network_message_test_force_host_machine_name",
+      "symbol": "?decode@c_network_message_test_force_host_machine_name@@SA_NPAVc_bitstream@@JPAX@Z",
+      "rva": "0x82939558",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "network_message_types_register_test",
+      "symbol": "?network_message_types_register_test@@YAXPAVc_network_message_type_collection@@@Z",
+      "rva": "0x82939640",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "$write_flags@V?$c_flags@W4e_life_cycle_session_type",
+      "symbol": "??$write_flags@V?$c_flags@W4e_life_cycle_session_type@@E$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_life_cycle_session_type@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82939730",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "max_length@?$s_static_string@$0EA",
+      "symbol": "?max_length@?$s_static_string@$0EA@@@SAJXZ",
+      "rva": "0x82939778",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "get_buffer@?$s_static_string@$0EA",
+      "symbol": "?get_buffer@?$s_static_string@$0EA@@@QAAAAY0EA@DXZ",
+      "rva": "0x82939780",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "$read_flags@V?$c_flags@W4e_life_cycle_session_type",
+      "symbol": "??$read_flags@V?$c_flags@W4e_life_cycle_session_type@@E$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_life_cycle_session_type@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82939790",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84EC7098",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84EC7138",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84EC7168",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84EC7348",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84EC7360",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84EC76E0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84EC7810",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84EC7828",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84EC7898",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84EC7960",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EC7990",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EC7A08",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EC7A20",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84EC7AF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84EC7B28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84EC7B58",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84EC7CC0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84EC7CF0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84EC7D20",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84EC7D50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84EC7D80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84EC7DB0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84EC7DE0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84EC7E20",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp"
+    }
+  ]
+}

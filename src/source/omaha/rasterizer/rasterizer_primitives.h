@@ -54,6 +54,8 @@ public:
     };
 
     static D3DDevice * get_device(void);
+    static unsigned long get_managed_pool_type(void);
+    static unsigned long get_managed_usage(void);
     static void draw_primitive(e_primitive_type type, long start_vertex, long primitive_count);
     static void draw_primitive_up(e_primitive_type type, unsigned long primitive_count, void const * vertex_data, unsigned long vertex_stride);
     static void draw_vertices(e_primitive_type type, long start_vertex, long vertex_count);

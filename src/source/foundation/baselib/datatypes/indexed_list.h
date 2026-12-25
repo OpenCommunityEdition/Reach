@@ -236,6 +236,21 @@ public:
         return iterator(this, tail_index, cur_node, next_node);
     }
 
+    long count(void) const
+    {
+        return m_num_nodes;
+    }
+
+    long max_count(void) const
+    {
+        return m_capacity;
+    }
+
+    bool empty(void) const
+    {
+        return m_num_nodes == 0;
+    }
+
 private:
     unsigned short pop(void)
     {

@@ -14,7 +14,7 @@ enum e_none_sentinel
 template<typename t_type>
 bool operator==(t_type const & lhs, e_none_sentinel const & rhs)
 {
-    return static_cast<unsigned int>(NONE) == static_cast<unsigned int>(lhs);
+    return static_cast<t_type>(NONE) == lhs;
 }
 template<typename t_type>
 bool operator!=(t_type const & lhs, e_none_sentinel const & rhs)

@@ -1,0 +1,129 @@
+{
+  "cluster": "data_compress",
+  "description": "Swarm Batch 2: source/omaha/memory/data_compress.cpp (16 funcs, 4428B .text)",
+  "tus": [
+    "src/source/omaha/memory/data_compress.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/data_compress.h",
+    "src/source/omaha/tag_files/files_windows.h",
+    "src/source/omaha/zlib/blam_zlib_compress.h",
+    "src/source/omaha/zlib/blam_zlib_memory.h",
+    "src/source/omaha/zlib/zip.h",
+    "src/source/omaha/zlib/zlib.h"
+  ],
+  "functions": [
+    {
+      "name": "data_compress",
+      "symbol": "?data_compress@@YA_NPBXKPAXPAKK@Z",
+      "rva": "0x83129128",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "data_decompress",
+      "symbol": "?data_decompress@@YA_NPBXKPAXPAKK@Z",
+      "rva": "0x831291D8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "data_decompressed_size",
+      "symbol": "?data_decompressed_size@@YAKPBXK@Z",
+      "rva": "0x83129250",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_compress",
+      "symbol": "?runtime_data_compress@@YA_NPBXKPAXPAKKW4e_zlib_compression_level@@K1@Z",
+      "rva": "0x83129288",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_decompress",
+      "symbol": "?runtime_data_decompress@@YA_NPBXKPAXPAKKK1@Z",
+      "rva": "0x83129440",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_compress_file_to_file",
+      "symbol": "?runtime_data_compress_file_to_file@@YA_NPAUs_file_reference@@0W4e_zlib_compression_level@@@Z",
+      "rva": "0x831296A8",
+      "size_bytes": 1500,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_compress_stream_start",
+      "symbol": "?runtime_data_compress_stream_start@@YA_NPAUs_blam_zlib_memory@@PADJPAUz_stream_s@@W4e_zlib_compression_level@@@Z",
+      "rva": "0x83129C88",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_compress_stream_write",
+      "symbol": "?runtime_data_compress_stream_write@@YA_NPAUs_blam_zlib_memory@@PAUz_stream_s@@PADJPAJ2J3_NPA_N@Z",
+      "rva": "0x83129CD8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_compress_stream_end",
+      "symbol": "?runtime_data_compress_stream_end@@YAXPAUz_stream_s@@PAUs_blam_zlib_memory@@@Z",
+      "rva": "0x83129D50",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_decompress_stream_start",
+      "symbol": "?runtime_data_decompress_stream_start@@YA_NPAUs_blam_zlib_memory@@PADJPAUz_stream_s@@@Z",
+      "rva": "0x83129D88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_decompress_stream_write",
+      "symbol": "?runtime_data_decompress_stream_write@@YA_NPAUs_blam_zlib_memory@@PAUz_stream_s@@PADJPAJ2J3_NPA_N@Z",
+      "rva": "0x83129DD0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "runtime_data_decompress_stream_end",
+      "symbol": "?runtime_data_decompress_stream_end@@YAXPAUz_stream_s@@PAUs_blam_zlib_memory@@@Z",
+      "rva": "0x83129E48",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "agnostic_stream_start",
+      "symbol": "?agnostic_stream_start@@YA_N_NPAUs_blam_zlib_memory@@PADJPAUz_stream_s@@W4e_zlib_compression_level@@@Z",
+      "rva": "0x83129E80",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "agnostic_stream_write",
+      "symbol": "?agnostic_stream_write@@YA_N_NPAUs_blam_zlib_memory@@PAUz_stream_s@@PADJPAJ3J40PA_N@Z",
+      "rva": "0x8312A0A8",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "agnostic_stream_end",
+      "symbol": "?agnostic_stream_end@@YAX_NPAUz_stream_s@@PAUs_blam_zlib_memory@@@Z",
+      "rva": "0x8312A1F0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    },
+    {
+      "name": "$file_reference_get_fullpath@$0BAE",
+      "symbol": "??$file_reference_get_fullpath@$0BAE@@@YAPADPBUs_file_reference@@AAY0BAE@D@Z",
+      "rva": "0x8312A260",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/data_compress.cpp"
+    }
+  ]
+}

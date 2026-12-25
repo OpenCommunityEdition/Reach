@@ -1,0 +1,33 @@
+{
+  "cluster": "targa_file",
+  "description": "Swarm Batch 2: source/omaha/bitmaps/targa_file.cpp (3 funcs, 4804B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/targa_file.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/targa_file.h"
+  ],
+  "functions": [
+    {
+      "name": "targa_export",
+      "symbol": "?targa_export@@YA_NPAUs_file_reference@@PBUbitmap_data@@_N2@Z",
+      "rva": "0x8338F8E8",
+      "size_bytes": 1752,
+      "tu_file": "src/source/omaha/bitmaps/targa_file.cpp"
+    },
+    {
+      "name": "byte_swap_tga_header",
+      "symbol": "?byte_swap_tga_header@@YAXPAUtga_header@@@Z",
+      "rva": "0x8338FFC0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/bitmaps/targa_file.cpp"
+    },
+    {
+      "name": "targa_import",
+      "symbol": "?targa_import@@YAPAUbitmap_data@@PAUs_file_reference@@@Z",
+      "rva": "0x833900B8",
+      "size_bytes": 2804,
+      "tu_file": "src/source/omaha/bitmaps/targa_file.cpp"
+    }
+  ]
+}

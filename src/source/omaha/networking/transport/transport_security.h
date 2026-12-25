@@ -57,6 +57,7 @@ extern char const * transport_secure_identifier_get_string(s_transport_secure_id
 extern s_transport_secure_address const * transport_secure_address_get_safe(void);
 extern bool transport_secure_address_compare(s_transport_secure_address const * a, s_transport_secure_address const * b);
 extern char * transport_secure_address_get_string(s_transport_secure_address const * address);
+extern char * transport_secure_address_to_string(s_transport_secure_address const * address, char * string, long maximum_count, bool include_online_id, bool include_port);
 extern bool transport_secure_address_decode(
     s_transport_session_description const * session_description,
     s_transport_secure_address const * secure_address,

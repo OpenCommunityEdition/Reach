@@ -41,7 +41,12 @@ private:
 extern bool file_handle_is_valid(s_file_handle file_handle);
 extern void invalidate_file_handle(s_file_handle * file_handle);
 extern bool file_reference_get_file_handle(s_file_reference const * reference, s_file_handle * handle);
-template<long k_maximum_length> extern char * file_reference_get_fullpath(s_file_reference const * reference, char (&path)[k_maximum_length]);
+extern char * file_reference_get_fullpath(s_file_reference const * reference, char * path, long maximum_length);
+template<long k_maximum_length>
+char * file_reference_get_fullpath(s_file_reference const * reference, char (&path)[k_maximum_length])
+{
+    return file_reference_get_fullpath(reference, path, k_maximum_length);
+}
 extern unsigned long file_get_position(s_file_reference const * reference);
 extern bool file_set_position(s_file_reference * reference, unsigned long position, bool suppress_errors);
 extern unsigned long file_get_eof(s_file_reference const * reference);

@@ -1,0 +1,131 @@
+{
+  "cluster": "bsp3d",
+  "description": "Swarm Batch 2: source/omaha/physics/bsp3d.cpp (17 funcs, 5204B .text)",
+  "tus": [
+    "src/source/omaha/physics/bsp3d.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/bsp3d.h"
+  ],
+  "functions": [
+    {
+      "name": "bsp3d_test_point",
+      "symbol": "?bsp3d_test_point@@YAJVc_bsp3d_reference@@PBTreal_point3d@@@Z",
+      "rva": "0x83080A88",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "bsp3d_clip_line_to_leaves",
+      "symbol": "?bsp3d_clip_line_to_leaves@@YAJVc_bsp3d_reference@@JPBTreal_point3d@@1P6AX11JPAX@Z2@Z",
+      "rva": "0x83080AF8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "bsp3d_get_plane_from_designator",
+      "symbol": "?bsp3d_get_plane_from_designator@@YAPAUplane3d@@PBUbsp3d@@J_NPAU1@@Z",
+      "rva": "0x83080BA8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "bsp3d_get_plane_from_designator",
+      "symbol": "?bsp3d_get_plane_from_designator@@YAPAUplane3d@@PBUlarge_bsp3d@@J_NPAU1@@Z",
+      "rva": "0x83080BE8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "bsp3d_kd_plane_dimension_index_get",
+      "symbol": "?bsp3d_kd_plane_dimension_index_get@@YAJPBUplane3d@@@Z",
+      "rva": "0x83080C28",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_test_point_internal@Us_small_bsp3d_types",
+      "symbol": "??$bsp3d_test_point_internal@Us_small_bsp3d_types@@@@YAJPBUbsp3d@@PBTreal_point3d@@@Z",
+      "rva": "0x83080D28",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_test_point_internal@Us_large_bsp3d_types",
+      "symbol": "??$bsp3d_test_point_internal@Us_large_bsp3d_types@@@@YAJPBUlarge_bsp3d@@PBTreal_point3d@@@Z",
+      "rva": "0x83080D88",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_clip_line_to_leaves_internal@Us_small_bsp3d_types",
+      "symbol": "??$bsp3d_clip_line_to_leaves_internal@Us_small_bsp3d_types@@@@YAJPBUbsp3d@@JPBTreal_point3d@@1P6AX11JPAX@Z2@Z",
+      "rva": "0x83080DE8",
+      "size_bytes": 1064,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_clip_line_to_leaves_internal@Us_large_bsp3d_types",
+      "symbol": "??$bsp3d_clip_line_to_leaves_internal@Us_large_bsp3d_types@@@@YAJPBUlarge_bsp3d@@JPBTreal_point3d@@1P6AX11JPAX@Z2@Z",
+      "rva": "0x83081210",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "bsp3d_child_index_is_leaf@s_large_bsp3d_types",
+      "symbol": "?bsp3d_child_index_is_leaf@s_large_bsp3d_types@@SA_NJ@Z",
+      "rva": "0x83081630",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_get_plane_from_designator_internal@Us_small_bsp3d_types",
+      "symbol": "??$bsp3d_get_plane_from_designator_internal@Us_small_bsp3d_types@@@@YAPAUplane3d@@PBUbsp3d@@J_NPAU0@@Z",
+      "rva": "0x83081650",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_get_plane_from_designator_internal@Us_large_bsp3d_types",
+      "symbol": "??$bsp3d_get_plane_from_designator_internal@Us_large_bsp3d_types@@@@YAPAUplane3d@@PBUlarge_bsp3d@@J_NPAU0@@Z",
+      "rva": "0x83081700",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_nodes_test_point_internal@Us_small_bsp3d_types",
+      "symbol": "??$bsp3d_nodes_test_point_internal@Us_small_bsp3d_types@@@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z",
+      "rva": "0x830817B0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_super_nodes_test_point_internal@Us_small_bsp3d_types",
+      "symbol": "??$bsp3d_super_nodes_test_point_internal@Us_small_bsp3d_types@@@@YAJPBUbsp3d@@JPBTreal_point3d@@@Z",
+      "rva": "0x830818E0",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_nodes_test_point_internal@Us_large_bsp3d_types",
+      "symbol": "??$bsp3d_nodes_test_point_internal@Us_large_bsp3d_types@@@@YAJPBUlarge_bsp3d@@JPBTreal_point3d@@@Z",
+      "rva": "0x83081B20",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "$bsp3d_super_nodes_test_point_internal@Us_large_bsp3d_types",
+      "symbol": "??$bsp3d_super_nodes_test_point_internal@Us_large_bsp3d_types@@@@YAJPBUlarge_bsp3d@@JPBTreal_point3d@@@Z",
+      "rva": "0x83081C48",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    },
+    {
+      "name": "plane3d_distance_to_point_safe",
+      "symbol": "?plane3d_distance_to_point_safe@@YAMPBUplane3d@@PBTreal_point3d@@@Z",
+      "rva": "0x83081E88",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp"
+    }
+  ]
+}

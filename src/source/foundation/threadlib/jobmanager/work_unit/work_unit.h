@@ -4,7 +4,17 @@
 
 /* ---------- headers */
 
+#include "baselib\synchronized_value_windows.h"
+#include "foundation\baselib\datatypes\indexed_list.h"
+
 /* ---------- constants */
+
+enum ejob_state
+{
+    _e_job_inactive = 0,
+    _e_job_active = 1,
+    _e_job_running = 2,
+};
 
 /* ---------- definitions */
 
@@ -14,15 +24,116 @@ public:
     unsigned long m_data[3];
 };
 
-class c_job_handle
+class c_job_handle_internal
+{
+public:
+    long get_usage(void) const
+    {
+        return m_usage;
+    }
+
+    unsigned short const & get_index(void) const
+    {
+        return m_index;
+    }
+
+    void set_state(ejob_state state)
+    {
+        m_state = static_cast<unsigned char>(state);
+    }
+
+    ejob_state get_state(void) const
+    {
+        return static_cast<ejob_state>(m_state);
+    }
+
+    void increment_usage(void)
+    {
+        m_usage.increment();
+    }
+
+    c_synchronized_int32 m_usage;
+    unsigned short m_index;
+    unsigned char m_state;
+    unsigned char m_unused;
+};
+
+class c_job_handle_unsafe
+{
+    friend class c_job_list;
+
+public:
+    long m_usage;
+    unsigned short m_index;
+    unsigned short m_unused;
+
+protected:
+    unsigned short get_index(void) const
+    {
+        return m_index;
+    }
+
+    long get_usage(void) const
+    {
+        return m_usage;
+    }
+};
+
+class c_job_handle : public c_job_handle_unsafe
 {
 public:
     c_job_handle(void);
+    c_job_handle(c_job_handle_internal & internal_handle);
+};
 
-    unsigned __int64 m_handle;
+class c_job_deps
+{
+public:
+    void clear(void)
+    {
+        m_dep_count.set(0);
+        m_dep_list = k_il_index_null;
+        m_flags = 0;
+    }
+
+    void increment_depcount(void)
+    {
+        m_dep_count.increment();
+    }
+
+    void decrement_depcount(void)
+    {
+        m_dep_count.decrement();
+    }
+
+    long depcount(void) const
+    {
+        return m_dep_count;
+    }
+
+    unsigned short get_deplist(void)
+    {
+        return m_dep_list;
+    }
+
+    unsigned short set_dependant(unsigned short new_dep)
+    {
+        unsigned short old = m_dep_list;
+        m_dep_list = new_dep;
+        return old;
+    }
+
+    c_interlocked_int32 m_dep_count;
+    unsigned short m_dep_list;
+    unsigned short m_flags;
 };
 
 class c_jm_work_unit_handle;
+
+struct s_job_parameters
+{
+    unsigned long values[4];
+};
 
 class c_job
 {
@@ -34,7 +145,26 @@ public:
     void setup(c_job_signature & signature, unsigned long p0, unsigned long p1, unsigned long p2, unsigned long p3);
     void execute(unsigned long flags, c_job_handle handle, c_jm_work_unit_handle & work_unit);
 
-    unsigned char m_data[56];
+    void clear(void)
+    {
+        m_entry_point = 0;
+        m_dependencies.clear();
+    }
+
+    c_job_deps & dependencies(void)
+    {
+        return m_dependencies;
+    }
+
+    unsigned long m_entry_point;
+    unsigned long m_unknown4;
+    unsigned long m_unknown8;
+    unsigned long m_unknownC;
+    unsigned long m_unknown10;
+    c_job_deps m_dependencies;
+    s_job_parameters m_parameters;
+    unsigned long m_unknown2C;
+    __int64 m_unknown30;
 };
 
 class c_jm_work_unit_handle

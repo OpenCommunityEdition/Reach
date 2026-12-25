@@ -1,0 +1,161 @@
+{
+  "cluster": "replication_entity",
+  "description": "Swarm Batch 2: source/omaha/networking/replication/replication_entity.cpp (21 funcs, 5200B .text)",
+  "tus": [
+    "src/source/omaha/networking/replication/replication_entity.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/replication/replication_entity.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_entities.h",
+    "src/source/omaha/simulation/simulation_entity_database.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_replication_entity_bucket_encoding_scope_controller",
+      "symbol": "??0c_replication_entity_bucket_encoding_scope_controller@@QAA@_N@Z",
+      "rva": "0x82A7E440",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "1c_replication_entity_bucket_encoding_scope_controller",
+      "symbol": "??1c_replication_entity_bucket_encoding_scope_controller@@QAA@XZ",
+      "rva": "0x82A7E4E8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_get_allocation_range_for_type",
+      "symbol": "?replication_entity_get_allocation_range_for_type@@YAXW4e_simulation_entity_type@@PAJ11@Z",
+      "rva": "0x82A7E580",
+      "size_bytes": 732,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_set_bucket_encoding_enabled",
+      "symbol": "?replication_entity_set_bucket_encoding_enabled@@YAX_N@Z",
+      "rva": "0x82A7E860",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_get_bucket_encoding_enabled",
+      "symbol": "?replication_entity_get_bucket_encoding_enabled@@YA_NXZ",
+      "rva": "0x82A7E918",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_bucket_encoding_setting_is_overridden",
+      "symbol": "?replication_entity_bucket_encoding_setting_is_overridden@@YA_NXZ",
+      "rva": "0x82A7E928",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_reset_on_entity_manager_reset",
+      "symbol": "?replication_entity_reset_on_entity_manager_reset@@YAXXZ",
+      "rva": "0x82A7E958",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "E@YA?AW4e_replication_entity_encoding_type",
+      "symbol": "??E@YA?AW4e_replication_entity_encoding_type@@AAW40@H@Z",
+      "rva": "0x82A7EC38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_index_can_be_encoded",
+      "symbol": "?replication_entity_index_can_be_encoded@@YA_NW4e_replication_entity_encoding_type@@J@Z",
+      "rva": "0x82A7EC68",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_get_encoding_range_for_encoding_type",
+      "symbol": "?replication_entity_get_encoding_range_for_encoding_type@@YAXPBDW4e_replication_entity_encoding_type@@PAJ2@Z",
+      "rva": "0x82A7ED08",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_index_encode",
+      "symbol": "?replication_entity_index_encode@@YAXPBDPAVc_bitstream@@W4e_replication_entity_encoding_type@@J@Z",
+      "rva": "0x82A7EE68",
+      "size_bytes": 956,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_index_decode",
+      "symbol": "?replication_entity_index_decode@@YAXPBDPAVc_bitstream@@W4e_replication_entity_encoding_type@@PAJ@Z",
+      "rva": "0x82A7F228",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "replication_entity_first_creation_nonce_is_newer",
+      "symbol": "?replication_entity_first_creation_nonce_is_newer@@YA_NKK@Z",
+      "rva": "0x82A7F408",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "$?AW4e_replication_entity_encoding_type",
+      "symbol": "??$?AW4e_replication_entity_encoding_type@@@?$s_static_array@Us_allocation_bucket_configuration@@$08@@QAAAAUs_allocation_bucket_configuration@@W4e_replication_entity_encoding_type@@@Z",
+      "rva": "0x82A7F640",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "$valid@W4e_replication_entity_encoding_type",
+      "symbol": "??$valid@W4e_replication_entity_encoding_type@@@?$s_static_array@Us_allocation_bucket_configuration@@$08@@SA_NW4e_replication_entity_encoding_type@@@Z",
+      "rva": "0x82A7F6C8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "__Ek_biped_bucket_config",
+      "symbol": "??__Ek_biped_bucket_config@@YAXXZ",
+      "rva": "0x84F0B0E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_bucket_config",
+      "symbol": "??__Ek_vehicle_bucket_config@@YAXXZ",
+      "rva": "0x84F0B118",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "__Ek_projectile_bucket_config",
+      "symbol": "??__Ek_projectile_bucket_config@@YAXXZ",
+      "rva": "0x84F0B150",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "__Ek_misc_object_bucket_config",
+      "symbol": "??__Ek_misc_object_bucket_config@@YAXXZ",
+      "rva": "0x84F0B188",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "__Ebucket_configurations",
+      "symbol": "??__Ebucket_configurations@@YAXXZ",
+      "rva": "0x84F0B1C0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    },
+    {
+      "name": "__Ek_total_size_of_all_buckets",
+      "symbol": "??__Ek_total_size_of_all_buckets@@YAXXZ",
+      "rva": "0x84F0B278",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp"
+    }
+  ]
+}

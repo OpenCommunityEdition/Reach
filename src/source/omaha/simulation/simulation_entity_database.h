@@ -20,6 +20,8 @@ struct s_simulation_entity
 
 /* ---------- prototypes */
 
+extern e_simulation_entity_type simulation_entity_get_type(long entity_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

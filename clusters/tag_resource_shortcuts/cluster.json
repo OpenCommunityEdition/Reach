@@ -1,0 +1,26 @@
+{
+  "cluster": "tag_resource_shortcuts",
+  "description": "Tag resource shortcut lock forwarding (2 functions, 264B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_resource_shortcuts.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_resource_shortcuts.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_resource_shortcuts_handle_lock",
+      "symbol": "?tag_resource_shortcuts_handle_lock@@YAXXZ",
+      "rva": "0x83454f30",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_shortcuts.cpp"
+    },
+    {
+      "name": "tag_resource_shortcuts_handle_unlock",
+      "symbol": "?tag_resource_shortcuts_handle_unlock@@YAXXZ",
+      "rva": "0x83454fb8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_shortcuts.cpp"
+    }
+  ]
+}

@@ -284,7 +284,7 @@ struct s_hopper_universal_configuration
     long post_match_voice_configuration; // 0x128
     bool restrict_open_channel; // 0x12C
     unsigned char padding12D[3];
-    unsigned long unknown130;
+    long unknown130;
     s_static_array<s_hopper_query_configuration, 4> queries; // 0x134 (592B -> 0x384)
     unsigned char padding384[4];
     unsigned long unknown388;

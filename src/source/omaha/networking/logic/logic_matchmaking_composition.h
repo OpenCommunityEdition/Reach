@@ -20,6 +20,7 @@ enum e_network_session_matchmaking_composition_flags
     _network_session_matchmaking_composition_has_guests_bit = 0,
     _network_session_matchmaking_composition_big_party_bit = 2,
     _network_session_matchmaking_composition_team_matching_bit = 3,
+    _network_session_matchmaking_composition_valid_bit = 5,
     k_network_session_matchmaking_composition_flags_count = 6,
 };
 
@@ -56,19 +57,22 @@ typedef c_flags_no_init<e_dlc_map_pack, unsigned char, k_dlc_map_pack_count> t_d
 struct s_matchmaking_session_properties
 {
     unsigned short hopper_identifier; // 0x0
-    unsigned char unknown2[0x10A]; // 0x2
+    unsigned char unknown2[0x2]; // 0x2
+    long player_count; // 0x4
+    unsigned char unknown8[0x104]; // 0x8
     long average_skill_level; // 0x10C
     long max_skill_level; // 0x110
     long min_skill_level; // 0x114
     float average_mu; // 0x118
     long average_grade; // 0x11C
     s_static_array<long, 16> party_sizes; // 0x120
-    unsigned char unknown160[0x44]; // 0x160
+    s_static_array<long, 16> party_player_counts_can_join; // 0x160
+    unsigned char unknown1A0[0x4]; // 0x1A0
     e_online_nat_type most_restrictive_nat_type; // 0x1A4
     t_dlc_map_pack_flags dlc_map_packs; // 0x1A8
     s_static_array<float, 4> social_axes; // 0x1AC
     e_language language; // 0x1BC
-    unsigned char unknown1C0[4]; // 0x1C0
+    e_online_nat_type nat_type; // 0x1C0
     s_machine_locality locality; // 0x1C4
     t_matchmaking_preference_flags search_preference; // 0x1D0
     t_network_session_matchmaking_composition_flags flags; // 0x1D1

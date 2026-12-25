@@ -135,6 +135,12 @@ enum e_matchmaking_search_query_state
 
 enum e_replicated_life_cycle_matchmaking_query_result_state
 {
+    _replicated_life_cycle_matchmaking_query_result_state_none = 0,
+    _replicated_life_cycle_matchmaking_query_result_state_qos_needed = 1,
+    _replicated_life_cycle_matchmaking_query_result_state_probe_completed = 2,
+    _replicated_life_cycle_matchmaking_query_result_state_full_qos_completed = 3,
+    _replicated_life_cycle_matchmaking_query_result_state_joining = 4,
+    _replicated_life_cycle_matchmaking_query_result_state_unsuitable = 5,
     k_replicated_life_cycle_matchmaking_query_result_state_count = 6
 };
 

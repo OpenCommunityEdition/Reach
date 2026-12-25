@@ -18,8 +18,13 @@
 enum e_matchmaking_seeker_flags
 {
     _matchmaking_seeker_search_in_progress_bit = 0,
+    _matchmaking_seeker_expect_local_machine_in_search_results_bit = 1,
+    _matchmaking_seeker_online_search_in_progress_bit = 2,
+    _matchmaking_seeker_online_search_failed_bit = 3,
+    _matchmaking_seeker_online_search_results_being_tracked_bit = 4,
+    _matchmaking_seeker_online_search_blocked_bit = 5,
     _matchmaking_seeker_search_failed_bit = 6,
-    _matchmaking_seeker_search_in_desperation_bit = 7,
+    _matchmaking_seeker_no_more_queries_available_for_current_stage_bit = 7,
     k_matchmaking_seeker_flags_count = 8
 };
 
@@ -49,9 +54,18 @@ struct s_matchmaking_session_search_status
 {
     long session_count; // 0x0
     unsigned long start_timestamp; // 0x4
-    unsigned char m_pad_08[0x1C - 0x08];
+    unsigned long completed_timestamp; // 0x8
+    long failure_count; // 0xC
+    long retry_count; // 0x10
+    unsigned long last_failure_time; // 0x14
+    e_matchmaking_search_stage stage; // 0x18
     long tracked_session_count; // 0x1C
-    unsigned char m_pad_20[0xBC - 0x20];
+    long qos_desired_count; // 0x20
+    long probe_only_qos_completed_count; // 0x24
+    long full_qos_completed_count; // 0x28
+    long unsuitable_session_count; // 0x2C
+    s_static_array<long, k_network_session_tracker_session_unsuitable_reason_count> unsuitable_reasons_count; // 0x30
+    s_static_array<long, k_life_cycle_join_result_count> join_results; // 0x68
 }; // 0xBC
 
 typedef c_flags<e_matchmaking_session_search_query_flags, unsigned short, k_matchmaking_session_search_query_flags_count> t_matchmaking_session_search_query_flags;
@@ -101,34 +115,60 @@ public:
     bool search_in_progress(void) const;
     unsigned long get_initial_search_start_time(void) const;
     unsigned long get_current_search_start_time(void) const;
+    long get_total_session_search_count(void) const;
     e_matchmaking_search_stage get_session_search_stage(void) const;
     long get_session_search_query_index(void) const;
     bool is_session_search_in_desperation(void) const;
+    long get_total_sessions_contacted_count(void) const;
+    void get_current_skill_range(long * skill_min_out, long * skill_max_out) const;
     long get_current_sessions_joinable_count(void) const;
     long current_search_get_tracked_session_count(void) const;
     bool current_search_has_pending_or_outstanding_qoses(void) const;
     s_matchmaking_session_properties const * get_current_session_properties(void) const;
-    void get_search_query_progress(e_matchmaking_search_query_state * query_states_out, s_replicated_life_cycle_matchmaking_query_result * query_results_out, long maximum_query_count, long joining_query_index) const;
+    void get_search_query_progress(e_matchmaking_search_query_state * query_states_out, s_replicated_life_cycle_matchmaking_query_result * query_results_out, long result_count, long joining_query_index) const;
     void dump_active_sessions_to_log(void) const;
 
 private:
+    void initialize(void);
+    void set_search_properties(s_matchmaking_session_properties const * session_properties);
+    void update_session_search(void);
+    void update_online_session_search(void);
+    void update_tracked_sessions(void);
+    void update_tracked_session_statistics(void);
+    void update_online_session_search_initiate(void);
+    void cleanup_online_session_search(void);
+    void mark_current_session_search_query_failed(void);
+    void build_new_session_search_query(void);
+    void update_session_search_stage_for_query(bool * initiate_search_out, bool * repeat_current_search_out);
+    void set_search_stage(e_matchmaking_search_stage search_stage);
+    bool session_joinable_for_current_search_latency(s_suitable_matchmaking_session const * session);
+    long current_search_get_latency_threshold(void);
+
     c_flags<e_matchmaking_seeker_flags, unsigned short, k_matchmaking_seeker_flags_count> m_flags; // 0x0
-    unsigned char m_pad_0002[0x08 - 0x02];
-    long m_current_session_search_index; // 0x8
-    long m_session_search_query_index; // 0xC
+    unsigned long m_local_machine_expected_time; // 0x4
+    long m_current_query_index; // 0x8
+    long m_current_search_stage_query_index; // 0xC
     e_matchmaking_search_stage m_search_stage; // 0x10
-    unsigned char m_pad_0014[0x2C - 0x14];
+    unsigned long m_search_stage_start_time; // 0x14
+    long m_total_sessions_found; // 0x18
+    long m_total_session_search_failures; // 0x1C
+    long m_total_session_searches; // 0x20
+    long m_current_sessions_contacted_count; // 0x24
+    long m_total_sessions_contacted_count; // 0x28
     unsigned long m_search_start_time; // 0x2C
-    unsigned char m_pad_0030[0x38 - 0x30];
+    unsigned long m_current_search_completed_time; // 0x30
     s_static_array<s_matchmaking_session_search, 16> m_session_searches; // 0x38
-    unsigned char m_pad_6DB8[0x6E1C - 0x6DB8];
+    s_static_array<long, 25> m_query_results_progress_map; // 0x6DB8
     s_matchmaking_session_properties m_session_properties; // 0x6E1C
-    unsigned char m_pad_6FF0[8];
+    e_online_context_value m_game_mode; // 0x6FF0
+    e_online_context_value m_game_type; // 0x6FF4
 }; // 0x6FF8
 
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern char const * k_search_stage_descriptions[k_matchmaking_search_stage_count];
 
 /* ---------- public code */
 

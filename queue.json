@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T12:42:06Z",
+  "updated_at": "2026-12-25T13:06:32Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4588,6 +4588,87 @@
       "text_bytes": 9172,
       "commit": "5f5bf97",
       "batch": "claude-remote-batch-14"
+    },
+    {
+      "cluster": "debug_menu_sandbox_confirmation",
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_confirmation.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 464,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_error_geometry_settings",
+      "tu_file": "src/source/interfacelib/debug_menu_error_geometry_settings.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1680,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_create_zone_set",
+      "tu_file": "src/source/interfacelib/debug_menu_create_zone_set.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 2084,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_sandbox_object_list",
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_object_list.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 2188,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_saved_film_marker_goto",
+      "tu_file": "src/source/interfacelib/debug_menu_saved_film_marker_goto.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 2596,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_sandbox",
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 2744,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_sandbox_coordinate_manipulation",
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_coordinate_manipulation.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "text_bytes": 2944,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_item_megalo_user_defined_option",
+      "tu_file": "src/source/interfacelib/debug_menu_item_megalo_user_defined_option.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "text_bytes": 4256,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
+    },
+    {
+      "cluster": "debug_menu_sandbox_tools",
+      "tu_file": "src/source/interfacelib/debug_menu_sandbox_tools.cpp",
+      "matched_functions": 43,
+      "total_functions": 43,
+      "text_bytes": 6704,
+      "commit": "aa7833e",
+      "batch": "claude-remote-batch-15"
     }
   ],
   "purviews": {

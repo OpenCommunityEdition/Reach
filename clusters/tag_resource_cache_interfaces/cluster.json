@@ -1,0 +1,22 @@
+{
+  "cluster": "tag_resource_cache_interfaces",
+  "description": "Tag resource cache datum handler permanent root address lookup (1 functions, 232B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_resource_cache_interfaces.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_resource_cache_interfaces.h"
+  ],
+  "functions": [
+    {
+      "name": "get_permanent_resource_root_address@c_tag_resource_cache_file_datum_handler",
+      "symbol": "?get_permanent_resource_root_address@c_tag_resource_cache_file_datum_handler@@UAAPAXJ_N@Z",
+      "rva": "0x8361c630",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_interfaces.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/tag_files/tag_resource_cache_interfaces.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

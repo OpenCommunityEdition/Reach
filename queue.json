@@ -1231,11 +1231,6 @@
       "reason": "71/71 (11,108B), but the target symbols require class c_monolithic_tag_file_datum_v1_restorer local to load_tag_file_blocks_v1, which anti_cheat.py rejects in .cpp files; also uses a constant-false if. Source on claude/a078 @ 07f24451"
     },
     {
-      "tu_file": "src/source/omaha/saved_games/content/content_item_metadata.cpp",
-      "category": "needs_protected_header_edit",
-      "reason": "93/93 (15,976B) on local branch claude/r7-orig, but needs two existing lines of append-only bitstream.h changed: write_enum must write enum_value - t_enum::k_minimum_value, and this TU sees the assert path spelled omaha\\\\memory/bitstream.h"
-    },
-    {
       "tu_file": "src/source/omaha/physics/collisions.cpp",
       "category": "time_boxed_partial_probe",
       "reason": "106/109 (42,448B); collision_test_line_attached @ 0x82f86dc8 (1532B) folds two addi the target keeps, its helper ctor @ 0x82f873c8 depends on it, collision_move_point @ 0x82f89290 (8804B) is 98.4% with a register rotation from +0x3a4. Source on local branch claude/a119 @ f0f1bce6"

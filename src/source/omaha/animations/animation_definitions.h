@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\animations\animation.h"
 #include "omaha\math\real_math.h"
 
 /* ---------- constants */

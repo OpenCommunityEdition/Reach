@@ -177,6 +177,7 @@ public:
     long get_name(void) const;
     char const * get_name_string(void) const;
     c_animation_type get_animation_type(void) const;
+    c_animation_frame_info_type get_frame_info_type(void) const;
     char get_blend_screen_index(void) const;
     short get_frame_count(void) const;
     real get_total_angular_offset(void) const;

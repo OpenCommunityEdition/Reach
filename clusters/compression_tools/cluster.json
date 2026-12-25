@@ -1,0 +1,166 @@
+{
+  "cluster": "compression_tools",
+  "description": "Animation compression workspace, error metrics and IK retargeting helpers (22 functions, 13200B .text)",
+  "tus": [
+    "src/source/omaha/animations/codecs/compression_tools.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/codecs/compression_tools.h"
+  ],
+  "functions": [
+    {
+      "name": "compute_tolerance_scale_for_animation",
+      "symbol": "?compute_tolerance_scale_for_animation@@YAMPBVc_model_animation@@@Z",
+      "rva": "0x835d0a08",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "resursive_compute_world_orientations",
+      "symbol": "?resursive_compute_world_orientations@@YAXPBVc_model_animation_graph@@JPBUreal_orientation@@PAU2@@Z",
+      "rva": "0x835d0ac8",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "compute_world_orientation",
+      "symbol": "?compute_world_orientation@@YAXPBVc_model_animation_graph@@JPBUreal_orientation@@PAU2@@Z",
+      "rva": "0x835d0c68",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "enforce_shortest_arc_quaternions_in_workspace",
+      "symbol": "?enforce_shortest_arc_quaternions_in_workspace@@YAXPBVc_model_animation_graph@@PBVc_model_animation@@JPAUs_compression_frame_set@@@Z",
+      "rva": "0x835d0d90",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "allocate_compression_workspace",
+      "symbol": "?allocate_compression_workspace@@YAPAUs_compression_workspace@@PBVc_model_animation_graph@@PBVc_model_animation@@@Z",
+      "rva": "0x835d0f08",
+      "size_bytes": 2168,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "free_compression_workspace",
+      "symbol": "?free_compression_workspace@@YAXPBVc_model_animation_graph@@PBVc_model_animation@@PAUs_compression_workspace@@@Z",
+      "rva": "0x835d1780",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "compute_max_error_between_orientations",
+      "symbol": "?compute_max_error_between_orientations@@YAMPBVc_model_animation_graph@@JPBUreal_orientation@@1@Z",
+      "rva": "0x835d19c0",
+      "size_bytes": 884,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "validate_key_range_in_compression_workspace",
+      "symbol": "?validate_key_range_in_compression_workspace@@YA_NPBVc_model_animation_graph@@PBVc_model_animation@@PAUs_compression_workspace@@JJJ@Z",
+      "rva": "0x835d1d38",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "resursive_compute_max_error_between_orientations",
+      "symbol": "?resursive_compute_max_error_between_orientations@@YAMPBVc_model_animation_graph@@JPBUreal_orientation@@1@Z",
+      "rva": "0x835d1f98",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "find_average_motion_of_point_over_time",
+      "symbol": "?find_average_motion_of_point_over_time@@YAMPBVc_model_animation_graph@@PBVc_model_animation@@PAUs_compression_workspace@@JPBTreal_point3d@@@Z",
+      "rva": "0x835d21b8",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "find_average_node_displacement",
+      "symbol": "?find_average_node_displacement@@YAMPBVc_model_animation_graph@@PBVc_model_animation@@PAUs_compression_workspace@@J@Z",
+      "rva": "0x835d2380",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "prepare_compression_workspace",
+      "symbol": "?prepare_compression_workspace@@YAXPBVc_model_animation_graph@@PBVc_model_animation@@PAUs_compression_workspace@@JMJ@Z",
+      "rva": "0x835d25a8",
+      "size_bytes": 1268,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "resursive_retarget_node_rotation",
+      "symbol": "?resursive_retarget_node_rotation@@YAXPBVc_model_animation_graph@@PBVc_animation_data@@PAUs_compression_workspace@@JJJ@Z",
+      "rva": "0x835d2aa0",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "count_immediate_children_of_node",
+      "symbol": "?count_immediate_children_of_node@@YAJPBVc_model_animation_graph@@J@Z",
+      "rva": "0x835d2c90",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "retarget_node_using_ik",
+      "symbol": "?retarget_node_using_ik@@YA_NPBVc_model_animation_graph@@PBVc_animation_data@@PAUs_compression_workspace@@JJJ@Z",
+      "rva": "0x835d2d30",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "ik_retarget_chain_of_nodes",
+      "symbol": "?ik_retarget_chain_of_nodes@@YA_NPBVc_model_animation_graph@@PBVc_animation_data@@JJPATreal_point3d@@PAUreal_orientation@@3@Z",
+      "rva": "0x835d2ee0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "ik_retarget_pivot_node_to_effector",
+      "symbol": "?ik_retarget_pivot_node_to_effector@@YA_NPBVc_model_animation_graph@@PBVc_animation_data@@JJPATreal_point3d@@PAUreal_orientation@@3@Z",
+      "rva": "0x835d2fe8",
+      "size_bytes": 660,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "find_next_parent_ik_point",
+      "symbol": "?find_next_parent_ik_point@@YAJPBVc_model_animation_graph@@PBVc_animation_data@@J@Z",
+      "rva": "0x835d3280",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "resursive_retarget_node_translation",
+      "symbol": "?resursive_retarget_node_translation@@YAXPBVc_model_animation_graph@@PBVc_animation_data@@PAUs_compression_workspace@@JJJ@Z",
+      "rva": "0x835d3358",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "resursive_retarget_node_scale",
+      "symbol": "?resursive_retarget_node_scale@@YA_NPBVc_model_animation_graph@@PBVc_animation_data@@PAUs_compression_workspace@@JJJ@Z",
+      "rva": "0x835d3648",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "recursive_build_list_of_node_displacements",
+      "symbol": "?recursive_build_list_of_node_displacements@@YAXPBVc_model_animation_graph@@PBVc_model_animation@@PAUs_compression_workspace@@JJ@Z",
+      "rva": "0x835d3870",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    },
+    {
+      "name": "build_list_of_node_displacements",
+      "symbol": "?build_list_of_node_displacements@@YAXPBVc_model_animation_graph@@PBVc_model_animation@@PAUs_compression_workspace@@JJ@Z",
+      "rva": "0x835d3a40",
+      "size_bytes": 908,
+      "tu_file": "src/source/omaha/animations/codecs/compression_tools.cpp"
+    }
+  ]
+}

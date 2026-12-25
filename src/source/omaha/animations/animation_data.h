@@ -166,10 +166,15 @@ private:
 class c_animation_data
 {
 public:
+    c_animation_data(void);
+    ~c_animation_data(void);
     void setup(unsigned char const * data_address, long node_count, long movement_data_type, long frame_count, c_animation_data_sizes const * data_sizes);
     bool valid(void) const;
     unsigned char const * get_data(e_internal_data_type data_type) const;
+    c_animation_data_sizes const * get_data_sizes(void) const;
+    bool node_contains_animated_rotation_data(short node_index) const;
     bool node_contains_animated_translation_data(short node_index) const;
+    bool node_contains_animated_scale_data(short node_index) const;
     void * get_frame_info(short frame_index, short type_size) const;
     animation_frame_info_xy_translation const * get_frame_xy_translation(short frame_index) const;
     animation_frame_info_xy_translation_yaw_rotation const * get_frame_xy_translation_yaw_rotation(short frame_index) const;

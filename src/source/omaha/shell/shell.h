@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void * operator new[](unsigned int size);
+extern void operator delete[](void * pointer);
+
 /* ---------- globals */
 
 /* ---------- public code */

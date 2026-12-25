@@ -565,5 +565,10 @@ extern vector3d * rotate_vector_about_axis(vector3d * vector, vector3d const * a
 extern float normalize3d_with_default(vector3d * v, vector3d const * default_vector);
 extern matrix3x3 * matrix3x3_multiply(matrix3x3 const * left, matrix3x3 const * right, matrix3x3 * output);
 extern real_point3d * matrix4x3_transform_point(real_matrix4x3 const * m, real_point3d const * p, real_point3d * result);
+extern real sqrt(real x);
+extern real quaternions_dot(real32_quaternion const * a, real32_quaternion const * b);
+extern void quaternion_from_angle_and_vector(real32_quaternion * q, real angle, vector3d const * axis);
+extern void quaternions_multiply(real32_quaternion const * a, real32_quaternion const * b, real32_quaternion * result);
+extern void orientations_multiply(real_orientation const * a, real_orientation const * b, real_orientation * result);
 
 #endif // __REAL_MATH_H__

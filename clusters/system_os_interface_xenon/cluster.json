@@ -1,0 +1,61 @@
+{
+  "cluster": "system_os_interface_xenon",
+  "description": "Xenon exit, OS/XTL version query and version string parsing (7 functions, 824B .text)",
+  "tus": [
+    "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/system/system_os_interface_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "system_register_exit_function",
+      "symbol": "?system_register_exit_function@@YAXQ6AXXZ@Z",
+      "rva": "0x8371c0c0",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+    },
+    {
+      "name": "system_exit_application",
+      "symbol": "?system_exit_application@@YAXW4e_application_exit_code@@@Z",
+      "rva": "0x8371c0c8",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+    },
+    {
+      "name": "system_get_operating_system_version",
+      "symbol": "?system_get_operating_system_version@@YA_NPAUs_operating_system_version@@@Z",
+      "rva": "0x8371c128",
+      "size_bytes": 360,
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+    },
+    {
+      "name": "system_execute_command",
+      "symbol": "?system_execute_command@@YAJPBD@Z",
+      "rva": "0x8371c290",
+      "size_bytes": 100,
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+    },
+    {
+      "name": "parse_version_string",
+      "symbol": "?parse_version_string@@YAJPBD@Z",
+      "rva": "0x8371c2f8",
+      "size_bytes": 240,
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+    },
+    {
+      "name": "max_length@s_static_string",
+      "symbol": "?max_length@?$s_static_string@$0CA@@@SAJXZ",
+      "rva": "0x8371c3e8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+    },
+    {
+      "name": "get_buffer@s_static_string",
+      "symbol": "?get_buffer@?$s_static_string@$0CA@@@QAAAAY0CA@DXZ",
+      "rva": "0x8371c3f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp"
+    }
+  ]
+}

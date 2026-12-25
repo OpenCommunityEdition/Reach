@@ -42,6 +42,7 @@ public:
         csstrnzcpy(m_string, string, k_maximum_count);
     }
     void set_bounded(char const * string, long length);
+    void set_length(long length);
     void set_character(long index, char character)
     {
         long initial_length = length();

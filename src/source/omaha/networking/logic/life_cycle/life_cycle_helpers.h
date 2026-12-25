@@ -112,6 +112,11 @@ public:
     static bool target_session_state_valid_for_search_component(c_network_session const * target_session, c_life_cycle_component_search const * component_search);
     static bool pick_teams(c_network_session * session, e_life_cycle_session_type session_type, bool a3);
     static bool can_pick_teams_with_party_exclude_mask(c_network_session * session, e_life_cycle_session_type session_type, unsigned long party_exclude_mask);
+    static void update_main_menu_precaching(void);
+    static bool update_simulation_aborted(c_network_session * session, bool * handled_simulation_abort, unsigned long * simulation_aborted_timestamp);
+    static void update_game_termination(c_network_session * session, unsigned __int64 game_instance, unsigned long * game_termination_timestamp, bool * game_terminated);
+    static void update_sign_out_detection(bool * handled_sign_out, bool * sign_out_detected);
+    static void handle_in_game_or_match_exit_for_game_results(void);
     static bool is_map_precached(c_network_session const * session, unsigned long * out_player_mask);
     static bool session_composition_valid_for_current_hopper_allow_player_drop(c_network_session const * session, e_life_cycle_session_type session_type, s_network_session_matchmaking_composition * composition);
 };

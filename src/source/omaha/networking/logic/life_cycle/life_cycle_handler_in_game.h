@@ -16,9 +16,13 @@ enum e_life_cycle_state_handler_in_game_flags
 
 /* ---------- definitions */
 
+class c_network_session;
+
 class c_life_cycle_state_handler_in_game :
     public c_life_cycle_state_handler
 {
+    friend class c_life_cycle_state_handler_in_match;
+
 public:
     void initialize(c_life_cycle_state_manager * manager);
     void dispose(void);
@@ -38,6 +42,9 @@ public:
     }
 
 private:
+    static bool begin_load_map(c_network_session * session, bool is_matchmaking);
+    static unsigned __int64 end_load_map(c_network_session * session);
+
     c_flags<e_life_cycle_state_handler_in_game_flags, unsigned char, k_life_cycle_state_handler_in_game_flags_count> m_flags;
     unsigned char m_pad_51[0x68 - 0x51];
 };

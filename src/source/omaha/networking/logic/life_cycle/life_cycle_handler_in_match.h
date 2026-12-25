@@ -37,8 +37,14 @@ public:
     }
 
 private:
-    c_flags<e_life_cycle_state_handler_in_match_flags, unsigned char, k_life_cycle_state_handler_in_match_flags_count> m_flags;
-    unsigned char m_pad_51[0x70 - 0x51];
+    bool group_has_required_session_parameters(void);
+
+    c_flags<e_life_cycle_state_handler_in_match_flags, unsigned char, k_life_cycle_state_handler_in_match_flags_count> m_flags; // 0x50
+    unsigned __int64 m_match_game_instance; // 0x58
+    bool m_handled_simulation_abort; // 0x60
+    bool m_handled_sign_out; // 0x61
+    unsigned long m_game_termination_timestamp; // 0x64
+    unsigned long m_simulation_aborted_timestamp; // 0x68
 };
 
 /* ---------- prototypes */

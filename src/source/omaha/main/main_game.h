@@ -11,6 +11,7 @@
 enum e_simulation_abort_reason
 {
     _simulation_abort_reason_0 = 0,
+    _simulation_abort_reason_exiting_in_match = 1,
     _simulation_abort_reason_2 = 2,
     k_simulation_abort_reason_count
 };

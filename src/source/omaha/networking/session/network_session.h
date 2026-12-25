@@ -565,7 +565,8 @@ private:
     unsigned char m_pad_67B7D[0x67B88 - 0x67B7D];
     long m_managed_session_index;
     long m_disconnection_reason;
-    unsigned char m_pad_67B90[0x67B9D - 0x67B90];
+    unsigned char m_pad_67B90[0x67B9C - 0x67B90];
+    bool m_speculative_host_migration_enabled; // 0x67B9C
     bool m_speculative_migration_state_reset; // 0x67B9D
     unsigned char m_pad_67B9E[0x67BA0 - 0x67B9E];
     unsigned long m_host_migration_timestamp;
@@ -585,6 +586,11 @@ inline e_network_session_class c_network_session::session_class(void) const
 inline bool c_network_session::is_leader(void) const
 {
     return m_session_membership.is_leader();
+}
+
+inline void c_network_session::set_speculative_host_migration_enabled(bool enabled)
+{
+    m_speculative_host_migration_enabled = enabled;
 }
 
 inline bool c_network_session::set_closed_by_user(bool closed_by_user)

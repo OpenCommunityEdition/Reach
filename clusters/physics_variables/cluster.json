@@ -1,0 +1,61 @@
+{
+  "cluster": "physics_variables",
+  "description": "Physics variable position and speed integration and seeking (7 functions, 1876B .text)",
+  "tus": [
+    "src/source/omaha/physics/physics_variables.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/physics_variables.h"
+  ],
+  "functions": [
+    {
+      "name": "physics_variable_position_update",
+      "symbol": "?physics_variable_position_update@@YAXPAMPBUphysics_variable_position@@_NMM@Z",
+      "rva": "0x832bee98",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp"
+    },
+    {
+      "name": "physics_variable_position_update_seek",
+      "symbol": "?physics_variable_position_update_seek@@YA_NPAMPBUphysics_variable_position@@_NMMM@Z",
+      "rva": "0x832bef98",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp"
+    },
+    {
+      "name": "physics_variable_speed_update",
+      "symbol": "?physics_variable_speed_update@@YAXPAMPBUphysics_variable_speed@@MM@Z",
+      "rva": "0x832bf068",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp"
+    },
+    {
+      "name": "physics_variable_speed_update_seek",
+      "symbol": "?physics_variable_speed_update_seek@@YA_NPAMPBUphysics_variable_speed@@MMM@Z",
+      "rva": "0x832bf2b0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp"
+    },
+    {
+      "name": "physics_variable_update",
+      "symbol": "?physics_variable_update@@YAXPAM0PBUphysics_variable@@_NMM@Z",
+      "rva": "0x832bf3a0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp"
+    },
+    {
+      "name": "physics_variable_update_seek",
+      "symbol": "?physics_variable_update_seek@@YA_NPAM0PBUphysics_variable@@_NMMM@Z",
+      "rva": "0x832bf418",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp"
+    },
+    {
+      "name": "physics_variable_position_get_seek_direction",
+      "symbol": "?physics_variable_position_get_seek_direction@@YAMMPBUphysics_variable_position@@_NM@Z",
+      "rva": "0x832bf528",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp"
+    }
+  ]
+}

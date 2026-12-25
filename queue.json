@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T13:42:19Z",
+  "updated_at": "2026-12-25T20:07:01Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4705,6 +4705,24 @@
       "text_bytes": 3796,
       "commit": "66052a7",
       "batch": "claude-remote-batch-19"
+    },
+    {
+      "cluster": "content_item_metadata",
+      "tu_file": "src/source/omaha/saved_games/content/content_item_metadata.cpp",
+      "matched_functions": 93,
+      "total_functions": 93,
+      "text_bytes": 15976,
+      "commit": "264e3402",
+      "batch": "claude-batch-12"
+    },
+    {
+      "cluster": "network_session_parameters_film",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_film.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 4872,
+      "commit": "264e3402",
+      "batch": "claude-batch-12"
     }
   ],
   "purviews": {

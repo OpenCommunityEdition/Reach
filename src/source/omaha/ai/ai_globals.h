@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+struct s_ai_global_state
+{
+    unsigned char pad_00[0x7D8];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

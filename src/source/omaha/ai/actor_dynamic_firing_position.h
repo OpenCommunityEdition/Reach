@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+struct dynamic_firing_set_datum
+{
+    unsigned short identifier;
+    unsigned char pad_02[0x584 - 0x02];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

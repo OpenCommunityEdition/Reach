@@ -23,6 +23,12 @@ extern unsigned long address_from_pointer(void const * pointer);
 extern void * pointer_from_address(unsigned long address);
 extern bool pointer_is_aligned(void const * pointer, long alignment_bits);
 
+template<typename t_type>
+void prefetch(t_type const * data)
+{
+    prefetch_block(data, sizeof(t_type));
+}
+
 inline void prefetch_for_write(void const * pointer, long size)
 {
     prefetch_memory(pointer, 0);

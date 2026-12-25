@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+struct clump_datum
+{
+    unsigned short identifier;
+    unsigned char pad_02[0x10C - 0x02];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

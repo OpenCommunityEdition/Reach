@@ -55,6 +55,7 @@ struct actor_datum
     };
     s_actor_activity_data activity;
     long m_unknown_578;
+    unsigned char pad_57C[0xCE0 - 0x57C];
 };
 
 /* ---------- globals */

@@ -1,6 +1,7 @@
 /* ---------- headers */
 
 #include "omaha\saved_games\determinism_debug\determinism_debug_log.h"
+#include "omaha\saved_games\determinism_debug\determinism_debug_consumers.h"
 
 #include <stdarg.h>
 #include <string.h>
@@ -695,7 +696,7 @@ bool determinism_log_read_checkpoint(char const * file_path_1, char const * file
                                             determinism_log_status(_determinism_log_status_level_error, "Unable to determine cause of item mismatch. Please include ALL DDM's in bug report, so we can debug this further.");
                                             goto done;
                                         }
-                                        consumer->compare_items(item_1.item_index, item_1.size, item_1.data, get_determinism_debug_manager()->mismatched_item_index, get_determinism_debug_manager()->mismatched_item_size, get_determinism_debug_manager()->mismatched_item_data);
+                                        consumer->compare_deterministic_item_data(item_1.item_index, item_1.size, item_1.data, get_determinism_debug_manager()->mismatched_item_index, get_determinism_debug_manager()->mismatched_item_size, get_determinism_debug_manager()->mismatched_item_data);
                                         break;
                                     }
                                     else if (item_2.item_index == get_determinism_debug_manager()->mismatched_item_index)
@@ -712,7 +713,7 @@ bool determinism_log_read_checkpoint(char const * file_path_1, char const * file
                                             determinism_log_status(_determinism_log_status_level_error, "Unable to determine cause of item mismatch. Please include ALL DDM's in bug report, so we can debug this further.");
                                             goto done;
                                         }
-                                        consumer->compare_items(item_2.item_index, item_2.size, item_2.data, get_determinism_debug_manager()->mismatched_item_index, get_determinism_debug_manager()->mismatched_item_size, get_determinism_debug_manager()->mismatched_item_data);
+                                        consumer->compare_deterministic_item_data(item_2.item_index, item_2.size, item_2.data, get_determinism_debug_manager()->mismatched_item_index, get_determinism_debug_manager()->mismatched_item_size, get_determinism_debug_manager()->mismatched_item_data);
                                         break;
                                     }
                                     else
@@ -1204,7 +1205,7 @@ bool determinism_log_compare_checkpoint_consumer_items(s_determinism_consumer_he
             determinism_log_status(_determinism_log_status_level_error, "failed to get consumer interface for consumer index %d", consumer_header_1->consumer_index);
             goto done;
         }
-        match = consumer->compare_items(item_1->item_index, item_1->size, item_1->data, item_2->item_index, item_2->size, item_2->data);
+        match = consumer->compare_deterministic_item_data(item_1->item_index, item_1->size, item_1->data, item_2->item_index, item_2->size, item_2->data);
         if (!match)
         {
             determinism_log_status(_determinism_log_status_level_error, "item comparison failed");

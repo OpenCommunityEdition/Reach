@@ -15,6 +15,7 @@
 #include "omaha\tag_files\files_windows.h"
 #include "omaha\shell\shell_xenon.h"
 
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cseries\\async_buffer.h"
 
@@ -141,5 +142,7 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __ASYNC_BUFFER_H__

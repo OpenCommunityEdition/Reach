@@ -8,6 +8,29 @@
 
 /* ---------- definitions */
 
+struct effect_datum
+{
+    unsigned short identifier;
+    unsigned char pad_02[0xB0 - 0x02];
+};
+
+struct event_datum
+{
+    unsigned short identifier;
+    unsigned char flags;
+    unsigned char block_index;
+    unsigned short counter;
+    long next_datum_index;
+    float time;
+    float duration;
+};
+
+struct effect_location_datum
+{
+    unsigned short identifier;
+    unsigned char pad_02[0x4C - 0x02];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

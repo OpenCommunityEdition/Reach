@@ -8,18 +8,7 @@
 
 /* ---------- definitions */
 
-class c_game_state_consumer_interface
-{
-public:
-    virtual void vslot0(void) = 0;
-    virtual void vslot1(void) = 0;
-    virtual void vslot2(void) = 0;
-    virtual void vslot3(void) = 0;
-    virtual void vslot4(void) = 0;
-    virtual void vslot5(void) = 0;
-    virtual void vslot6(void) = 0;
-    virtual bool compare_items(long item_index_1, long item_size_1, void const * item_data_1, long item_index_2, long item_size_2, void const * item_data_2) = 0;
-};
+class c_game_state_consumer_interface;
 
 struct s_determinism_debug_manager
 {

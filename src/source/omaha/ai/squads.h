@@ -14,6 +14,25 @@ struct squad_datum
     unsigned char pad_96[0xB0 - 0x96];
     long fire_team_index;
     long next_fire_team_squad_index;
+    unsigned char pad_B8[0xEC - 0xB8];
+};
+
+struct squad_group_datum
+{
+    unsigned short identifier;
+    short highest_combat_status;
+    long first_group_child_index;
+    long first_leaf_child_index;
+    long next_sibling_index;
+    long parent_index;
+    bool active;
+    bool placed;
+    bool enemy_visible;
+    short current_count;
+    short original_vitality;
+    short prebattle_living_count;
+    short current_in_combat_count;
+    float current_strength_fraction;
 };
 
 struct squad_actor_iterator

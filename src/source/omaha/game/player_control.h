@@ -59,6 +59,11 @@ struct s_player_prediction
     unsigned long m_data[116 / 4];
 };
 
+struct s_player_control_globals_deterministic
+{
+    unsigned char pad_00[0x40];
+};
+
 /* ---------- prototypes */
 
 extern void player_action_clear(s_player_action * action);

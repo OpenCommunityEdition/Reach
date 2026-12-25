@@ -52,6 +52,7 @@ struct hs_thread
     unsigned char pad16[0xA]; // 0x16
     unsigned char type; // 0x20
     unsigned char flags; // 0x21
+    unsigned char pad22[0x52C - 0x22]; // 0x22
 };
 
 /* ---------- prototypes */

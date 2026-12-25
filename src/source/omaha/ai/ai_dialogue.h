@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+struct s_vocalization_record
+{
+    unsigned short identifier;
+    unsigned char pad_02[0x60 - 0x02];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

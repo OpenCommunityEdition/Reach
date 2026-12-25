@@ -36,6 +36,26 @@ enum e_event_level
         } \
     } while (0)
 
+#define dwarn(message) \
+    do { \
+        do { \
+            static volatile long x_event_category_index = -1; \
+            s_event_properties properties = { _event_critical, 0, x_event_category_index }; \
+            if (event_query(&properties)) \
+            { \
+                long event_id = event_process(&properties, "vwarn: '%s'", (message)); \
+                if (properties.category_index == -1) \
+                { \
+                    event_store_category(event_id, &x_event_category_index); \
+                } \
+            } \
+        } while (0); \
+        if (assert_is_debugger_present()) \
+        { \
+            __debugbreak(); \
+        } \
+    } while (0)
+
 /* ---------- definitions */
 
 struct s_event_properties

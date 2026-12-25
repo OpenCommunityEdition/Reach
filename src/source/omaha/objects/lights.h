@@ -10,6 +10,14 @@
 
 enum e_output_user_index;
 
+/* ---------- definitions */
+
+struct light_datum
+{
+    unsigned short identifier;
+    unsigned char pad_02[0xC0 - 0x02];
+};
+
 /* ---------- prototypes */
 
 extern long light_marker_begin(void);

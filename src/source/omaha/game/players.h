@@ -82,6 +82,7 @@ struct player_datum
     unsigned char pad_4EC[0x4F4 - 0x4EC];
     long respawn_target_player_index;
     bool has_desired_respawn_transform;
+    unsigned char pad_4F9[0x578 - 0x4F9];
 };
 
 class c_player_in_game_iterator

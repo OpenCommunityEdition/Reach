@@ -1,0 +1,467 @@
+{
+  "cluster": "network_http_request_queue",
+  "description": "HTTP request queue: queued downloads and posts over LSP servers (65 functions, 13632B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/storage/network_http_request_queue.h"
+  ],
+  "functions": [
+    {
+      "name": "network_http_request_queue_initialize",
+      "symbol": "?network_http_request_queue_initialize@@YAXXZ",
+      "rva": "0x82920520",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "network_http_request_queue_dispose",
+      "symbol": "?network_http_request_queue_dispose@@YAXXZ",
+      "rva": "0x829205a8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "network_http_request_queue_update",
+      "symbol": "?network_http_request_queue_update@@YAXXZ",
+      "rva": "0x829205b0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "network_http_request_queue_describe",
+      "symbol": "?network_http_request_queue_describe@@YAXW4e_network_http_request_queue_type@@PAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x829205f8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "network_storage_set_storage_subdirectory",
+      "symbol": "?network_storage_set_storage_subdirectory@@YAXPBD@Z",
+      "rva": "0x82920640",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "network_storage_set_storage_user",
+      "symbol": "?network_storage_set_storage_user@@YAXPBD@Z",
+      "rva": "0x82920670",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "network_storage_run_locally",
+      "symbol": "?network_storage_run_locally@@YAX_N@Z",
+      "rva": "0x829206b8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "c_network_http_request_description_ctor",
+      "symbol": "??0c_network_http_request_description@@QAA@XZ",
+      "rva": "0x82920780",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "c_network_http_request_description_ctor",
+      "symbol": "??0c_network_http_request_description@@QAA@PBDW4e_http_request_type@@@Z",
+      "rva": "0x829207e0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "c_network_http_request_description_ctor",
+      "symbol": "??0c_network_http_request_description@@QAA@PBDW4e_http_request_type@@PBUs_network_http_request_hash@@@Z",
+      "rva": "0x82920848",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "c_network_http_request_queue_ctor",
+      "symbol": "??0c_network_http_request_queue@@QAA@W4e_network_http_request_queue_type@@@Z",
+      "rva": "0x829208c8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "c_network_http_request_item_ctor",
+      "symbol": "??0c_network_http_request_item@@QAA@XZ",
+      "rva": "0x82920978",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get@c_network_http_request_queue",
+      "symbol": "?get@c_network_http_request_queue@@SAPAV1@W4e_network_http_request_queue_type@@@Z",
+      "rva": "0x829209e8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "update@c_network_http_request_queue",
+      "symbol": "?update@c_network_http_request_queue@@SAXXZ",
+      "rva": "0x82920a80",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "start_request@c_network_http_request_queue",
+      "symbol": "?start_request@c_network_http_request_queue@@QAAJW4e_online_lsp_service_type@@PBVc_network_http_request_description@@@Z",
+      "rva": "0x82920a88",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_url@c_network_http_request_description",
+      "symbol": "?get_url@c_network_http_request_description@@QBAPBV?$c_static_string@$0BAA@@@XZ",
+      "rva": "0x82920cc0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "c_network_http_request_item_ctor",
+      "symbol": "??0c_network_http_request_item@@QAA@JPAVc_network_http_request_queue@@W4e_online_lsp_service_type@@PBVc_network_http_request_description@@@Z",
+      "rva": "0x82920cd0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "set_client_usage_type@c_network_http_request_item",
+      "symbol": "?set_client_usage_type@c_network_http_request_item@@QAAXW4e_client_usage_type@@@Z",
+      "rva": "0x82920d70",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "start_request_into_buffer@c_network_http_request_queue",
+      "symbol": "?start_request_into_buffer@c_network_http_request_queue@@QAAJW4e_online_lsp_service_type@@PBVc_network_http_request_description@@PADJ@Z",
+      "rva": "0x82920d88",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_client_usage_type@c_network_http_request_item",
+      "symbol": "?get_client_usage_type@c_network_http_request_item@@QBA?AW4e_client_usage_type@@XZ",
+      "rva": "0x82920f10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_fill_buffer@c_network_http_request_item",
+      "symbol": "?get_fill_buffer@c_network_http_request_item@@QBAPADXZ",
+      "rva": "0x82920f20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "set_fill_buffer@c_network_http_request_item",
+      "symbol": "?set_fill_buffer@c_network_http_request_item@@QAAXPAD@Z",
+      "rva": "0x82920f30",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "set_fill_buffer_length@c_network_http_request_item",
+      "symbol": "?set_fill_buffer_length@c_network_http_request_item@@QAAXJ@Z",
+      "rva": "0x82920f48",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "set_fill_buffer_progress@c_network_http_request_item",
+      "symbol": "?set_fill_buffer_progress@c_network_http_request_item@@QAAXJ@Z",
+      "rva": "0x82920f60",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "cancel_request@c_network_http_request_queue",
+      "symbol": "?cancel_request@c_network_http_request_queue@@QAAXJ@Z",
+      "rva": "0x82920fe8",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_request_cookie@c_network_http_request_item",
+      "symbol": "?get_request_cookie@c_network_http_request_item@@QBAJXZ",
+      "rva": "0x82921128",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_request_state@c_network_http_request_item",
+      "symbol": "?get_request_state@c_network_http_request_item@@QBA?AW4e_network_http_request_state@@XZ",
+      "rva": "0x82921138",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "remove_first_item_from_queue@c_network_http_request_queue",
+      "symbol": "?remove_first_item_from_queue@c_network_http_request_queue@@AAAXXZ",
+      "rva": "0x82921148",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "is_fill_buffer_complete@c_network_http_request_queue",
+      "symbol": "?is_fill_buffer_complete@c_network_http_request_queue@@QAA?AW4e_network_http_request_result@@JPAJPAW4e_network_http_request_queue_failure_reason@@0@Z",
+      "rva": "0x829211f0",
+      "size_bytes": 1396,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_description@c_network_http_request_item",
+      "symbol": "?get_description@c_network_http_request_item@@QBAPBVc_network_http_request_description@@XZ",
+      "rva": "0x82921768",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_fill_buffer_length@c_network_http_request_item",
+      "symbol": "?get_fill_buffer_length@c_network_http_request_item@@QBAJXZ",
+      "rva": "0x82921778",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_fill_buffer_progress@c_network_http_request_item",
+      "symbol": "?get_fill_buffer_progress@c_network_http_request_item@@QBAJXZ",
+      "rva": "0x82921788",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "read_bytes@c_network_http_request_queue",
+      "symbol": "?read_bytes@c_network_http_request_queue@@QAA?AW4e_network_http_request_result@@JPADJPAJPAW4e_network_http_request_queue_failure_reason@@1@Z",
+      "rva": "0x82921798",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "describe@c_network_http_request_queue",
+      "symbol": "?describe@c_network_http_request_queue@@QBAXPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x82921920",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "acquire_server@c_network_http_request_queue",
+      "symbol": "?acquire_server@c_network_http_request_queue@@AAA?AW4e_network_http_request_result@@PAVc_network_http_request_item@@@Z",
+      "rva": "0x829219b0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_request_type@c_network_http_request_description",
+      "symbol": "?get_request_type@c_network_http_request_description@@QBA?AW4e_http_request_type@@XZ",
+      "rva": "0x82921d30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_post_source@c_network_http_request_description",
+      "symbol": "?get_post_source@c_network_http_request_description@@QBAPBVc_http_post_source@@XZ",
+      "rva": "0x82921d40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_headers@c_network_http_request_description",
+      "symbol": "?get_headers@c_network_http_request_description@@QBAPBDXZ",
+      "rva": "0x82921d50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "set_request_state@c_network_http_request_item",
+      "symbol": "?set_request_state@c_network_http_request_item@@QAAXW4e_network_http_request_state@@@Z",
+      "rva": "0x82921d80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_service_type@c_network_http_request_item",
+      "symbol": "?get_service_type@c_network_http_request_item@@QBA?AW4e_online_lsp_service_type@@XZ",
+      "rva": "0x82921d98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "run_request@c_network_http_request_queue",
+      "symbol": "?run_request@c_network_http_request_queue@@AAA_NPAVc_network_http_request_item@@PADJPAJPA_N2PAW4e_run_request_failure_reason@1@@Z",
+      "rva": "0x82921da8",
+      "size_bytes": 940,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "read_bytes_internal@c_network_http_request_queue",
+      "symbol": "?read_bytes_internal@c_network_http_request_queue@@AAA?AW4e_network_http_request_result@@PAVc_network_http_request_item@@PADJPAJPA_NPAW4e_network_http_request_queue_failure_reason@@2@Z",
+      "rva": "0x82922158",
+      "size_bytes": 1604,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "get_retries_remaining@c_network_http_request_item",
+      "symbol": "?get_retries_remaining@c_network_http_request_item@@QBAJXZ",
+      "rva": "0x829227a0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "request_succeeded@c_network_http_request_queue",
+      "symbol": "?request_succeeded@c_network_http_request_queue@@AAAXPAVc_network_http_request_item@@@Z",
+      "rva": "0x829227b0",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "request_failed@c_network_http_request_queue",
+      "symbol": "?request_failed@c_network_http_request_queue@@AAAXPAVc_network_http_request_item@@W4e_network_http_request_queue_failure_reason@@_N@Z",
+      "rva": "0x82922928",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "failed@c_network_http_request_item",
+      "symbol": "?failed@c_network_http_request_item@@QAAX_N@Z",
+      "rva": "0x82922c48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "find_http_request_item_from_cookie@c_network_http_request_queue",
+      "symbol": "?find_http_request_item_from_cookie@c_network_http_request_queue@@AAAPAVc_network_http_request_item@@J@Z",
+      "rva": "0x82922c88",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "find_http_request_item_index@c_network_http_request_queue",
+      "symbol": "?find_http_request_item_index@c_network_http_request_queue@@ABAJPBVc_network_http_request_item@@@Z",
+      "rva": "0x82922d28",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "make_url",
+      "symbol": "?make_url@@YAXPBV?$c_static_string@$0BAA@@@PAV1@@Z",
+      "rva": "0x82922df8",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "substring@s_static_string",
+      "symbol": "?substring@?$s_static_string@$0BAA@@@QBA_NJJPAV1@@Z",
+      "rva": "0x82922f58",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "replace@s_static_string",
+      "symbol": "?replace@?$s_static_string@$0BAE@@@QAAXDD@Z",
+      "rva": "0x82923010",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "substring@s_static_string",
+      "symbol": "?substring@?$s_static_string@$0BAE@@@QBA_NJJPAV1@@Z",
+      "rva": "0x82923070",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "length@s_static_string",
+      "symbol": "?length@?$s_static_string@$0BAE@@@QBAJXZ",
+      "rva": "0x82923128",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ec1440",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ec14e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ec1510",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ec16f0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ec1708",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ec1a88",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ec1bb8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ec1bd0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ec1c40",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ec1d08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Eg_storage_url_subdirectory",
+      "symbol": "??__Eg_storage_url_subdirectory@@YAXXZ",
+      "rva": "0x84ec1d38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    },
+    {
+      "name": "__Eg_network_http_request_queue",
+      "symbol": "??__Eg_network_http_request_queue@@YAXXZ",
+      "rva": "0x84ec1d68",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_http_request_queue.cpp"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ enum e_critical_sections
 {
     _critical_section_terminal = 3,
     _critical_section_game_engine = 29,
+    _critical_section_http_request_queue = 30,
     _critical_section_telnet_console = 33,
     _critical_section_tag_resource_thread_access = 54,
     _critical_section_tag_resource_cache_thread_lock_rw = 55,

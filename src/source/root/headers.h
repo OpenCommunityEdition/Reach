@@ -12,6 +12,8 @@
 
 /* ---------- globals */
 
+extern char const * k_username_string;
+
 /* ---------- public code */
 
 #endif // __HEADERS_H__

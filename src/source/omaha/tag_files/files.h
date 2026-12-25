@@ -39,6 +39,7 @@ extern bool file_open(s_file_reference * reference, unsigned long open_flags, un
 extern bool file_close(s_file_reference * reference);
 extern bool file_exists(s_file_reference const * reference);
 extern bool file_read(s_file_reference * reference, unsigned long size, bool print_error, void * buffer);
+extern bool file_read_into_buffer(s_file_reference * reference, void * buffer, unsigned long buffer_size);
 extern bool file_write(s_file_reference * reference, unsigned long size, void const * buffer);
 extern void * file_read_into_memory(s_file_reference * reference, unsigned long * out_size);
 extern bool file_get_last_modification_date(s_file_reference const * reference, s_file_last_modification_date * out_date);

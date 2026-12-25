@@ -1,0 +1,96 @@
+{
+  "cluster": "file_synchronous_io_windows",
+  "description": "windows synchronous file io (12 functions, 4348B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_synchronous_io_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "file_open",
+      "symbol": "?file_open@@YA?AW4e_file_open_result@@PBVc_file_path@@V?$c_flags_zero_init@W4e_file_open_flags@@K$07@@W4e_file_error_mode@@PAUs_file_accessor@@@Z",
+      "rva": "0x83753d00",
+      "size_bytes": 1812,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_close",
+      "symbol": "?file_close@@YA_NPAUs_file_accessor@@@Z",
+      "rva": "0x83754418",
+      "size_bytes": 188,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_get_read_only",
+      "symbol": "?file_get_read_only@@YA_NPAUs_file_accessor@@@Z",
+      "rva": "0x837544d8",
+      "size_bytes": 216,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_set_position",
+      "symbol": "?file_set_position@@YA_NPAUs_file_accessor@@IW4e_file_error_mode@@@Z",
+      "rva": "0x837545b0",
+      "size_bytes": 272,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_set_position_eof",
+      "symbol": "?file_set_position_eof@@YA_NPAUs_file_accessor@@@Z",
+      "rva": "0x837546c0",
+      "size_bytes": 208,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_get_eof",
+      "symbol": "?file_get_eof@@YAIPAUs_file_accessor@@@Z",
+      "rva": "0x83754790",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_set_eof",
+      "symbol": "?file_set_eof@@YA_NPAUs_file_accessor@@I@Z",
+      "rva": "0x83754848",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_at_eof",
+      "symbol": "?file_at_eof@@YA_NPAUs_file_accessor@@@Z",
+      "rva": "0x837548d0",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_flush",
+      "symbol": "?file_flush@@YA_NPAUs_file_accessor@@@Z",
+      "rva": "0x83754930",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_read",
+      "symbol": "?file_read@@YA_NPAUs_file_accessor@@IW4e_file_error_mode@@PAX@Z",
+      "rva": "0x837549e8",
+      "size_bytes": 460,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "file_write",
+      "symbol": "?file_write@@YA_NPAUs_file_accessor@@IW4e_file_error_mode@@PBX@Z",
+      "rva": "0x83754bb8",
+      "size_bytes": 440,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    },
+    {
+      "name": "test@s_flags",
+      "symbol": "?test@?$s_flags@W4e_file_open_flags@@K$07@@QBA_NW4e_file_open_flags@@@Z",
+      "rva": "0x83754d70",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp"
+    }
+  ]
+}

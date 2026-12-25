@@ -14,6 +14,12 @@ enum e_file_open_flags
 {
     _file_open_read_bit = 0,
     _file_open_write_bit = 1,
+    _file_open_write_append_bit = 2,
+    _file_open_write_allow_read_bit = 3,
+    _file_open_temporary_bit = 4,
+    _file_open_delete_on_close_bit = 5,
+    _file_open_random_access_bit = 6,
+    _file_open_sequential_scan_bit = 7,
     k_num_file_open_flags = 8
 };
 
@@ -28,6 +34,14 @@ enum e_find_files_flags
 enum e_file_open_result
 {
     _file_open_succeeded = 0,
+    _file_open_file_not_found = 1,
+    _file_open_access_denied = 2,
+    _file_open_invalid_name = 3,
+    _file_open_path_not_found = 4,
+    _file_open_invalid_drive = 5,
+    _file_open_sharing_violation = 6,
+    _file_open_append_failed = 7,
+    _file_open_unknown_error = 8,
 };
 
 enum e_file_overwrite_mode;
@@ -61,6 +75,11 @@ extern unsigned int file_get_eof(s_file_accessor * file);
 extern bool file_set_eof(s_file_accessor * file, unsigned int size);
 extern unsigned int file_get_position(s_file_accessor * file);
 extern bool file_set_position(s_file_accessor * file, unsigned int position, e_file_error_mode error_mode);
+extern bool file_get_read_only(s_file_accessor * file);
+extern bool file_set_position_eof(s_file_accessor * file);
+extern bool file_at_eof(s_file_accessor * file);
+extern bool file_flush(s_file_accessor * file);
+extern void file_invalidate(s_file_accessor * file);
 extern bool file_valid(s_file_accessor const * file);
 extern bool file_write(s_file_accessor * file, unsigned int size, e_file_error_mode error_mode, void const * buffer);
 extern void file_print(s_file_accessor * file, char const * string);

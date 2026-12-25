@@ -14,10 +14,14 @@ enum e_file_error_mode
 {
     _file_error_normal = 0,
     _file_error_silent = 1,
+    k_file_error_mode_count = 2,
 };
 
 /* ---------- prototypes */
 
+struct s_file_accessor;
+
+void file_error(char const * function_name, e_file_error_mode error_mode, s_file_accessor const * file);
 void file_utility_error(char const * function_name, e_file_error_mode error_mode, c_file_path const * path1, c_file_path const * path2);
 
 /* ---------- globals */

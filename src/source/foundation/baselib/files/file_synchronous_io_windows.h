@@ -6,6 +6,8 @@
 
 /* ---------- constants */
 
+unsigned long const k_uint32_max = 0xFFFFFFFF;
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

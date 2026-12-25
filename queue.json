@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T05:41:31Z",
+  "updated_at": "2026-12-25T06:18:00Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -779,6 +779,96 @@
       "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen.cpp",
       "category": "frozen_oracle_limitation",
       "reason": "pre-screen leaf extent error on D3DTag_SubsetMask @ 0x82660698"
+    },
+    {
+      "tu_file": "src/source/omaha/ai/ai_scenario_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "17/18 (4660/6332B); SET_FLAG/BIT_VECTOR_SET_FLAG ternary temp-spill in [2]"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "34/46 (7004/7980B); 46/46 instruction+reloc matched; 4 merged_* deleting dtors"
+    },
+    {
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "13/33 (6300/7700B); 33/33 byte-identical in COFF; 10 merged_* deleting dtors"
+    },
+    {
+      "tu_file": "src/source/omaha/effects/contrail_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "26/43 (1660/9128B); SET_FLAG_MASK 15.00.8153 temp-spill + splits.txt .data"
+    },
+    {
+      "tu_file": "src/source/omaha/render/views/render_view.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "39/40 (6116/7132B); 40/40 instruction-exact; missing __savefpr_27/__restfpr_27 in symbols.txt"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_multiplayer_sounds.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "23/43 (4492/7684B); 43/43 instruction-exact; splits.txt .bss + TLS reloc 0xf"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_save.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "41/43 (6556/6808B); 43/43 instruction-exact; TLS reloc 0xf + dup __real@3d088889"
+    },
+    {
+      "tu_file": "src/source/omaha/units/unit_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "23/47 (3708/8396B); splits.txt .bss + POD/non-POD init + slot order"
+    },
+    {
+      "tu_file": "src/source/omaha/units/vehicle_type_human_plane.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "16/17 (3544/7304B); proven 15.00.8153 c2.dll fsel mismatch (58/58 PE sites)"
+    },
+    {
+      "tu_file": "src/source/omaha/data_mining/data_mine_management.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "37/50 (5400/7940B); 50/50 exact non-reloc; missing TLS anchor + splits.txt .bss"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/game_sound_deterministic.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "42/44 (7036/7624B); TLS reloc 0xf + c_big_flags_typed_no_init::set temp-spill"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/collision_model_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "17/24 (5264/6880B); POD/non-POD init + SET_FLAG temp-spill + splits.txt .bss"
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "21/24 (5444/7560B); 24/24 instruction-exact; 4B splits.txt gap + TLS reloc 0xf"
+    },
+    {
+      "tu_file": "src/source/omaha/cutscene/recorded_animations.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "38/41 (4336/7632B); SET_FLAG temp-spill (1,061 PE sites)"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_effect_manager.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "56/60 (7424/8544B); SET_BIT temp-spill + 8B splits.txt .data gap"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "pre-screen leaf extent error on ??_Ec_group_filter @ 0x83474968"
+    },
+    {
+      "tu_file": "src/source/omaha/profiler/profiler_export_io.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "pre-screen leaf extent error on dbgtolower @ 0x82DDD2C8"
+    },
+    {
+      "tu_file": "src/source/omaha/ai/zone.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "pre-screen leaf extent error on fp_qsort @ 0x838F5E40"
     }
   ],
   "sprint_clusters": [
@@ -1389,6 +1479,102 @@
       "text_bytes": 4572,
       "status": "ACCEPTED",
       "commit": "431955f"
+    },
+    {
+      "cluster": "visibility_collection_objects",
+      "tu_file": "src/source/omaha/visibility/visibility_collection_objects.cpp",
+      "functions": 22,
+      "text_bytes": 6828,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "recorded_animation_playback",
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback.cpp",
+      "functions": 19,
+      "text_bytes": 6736,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "terminal",
+      "tu_file": "src/source/omaha/interface/terminal.cpp",
+      "functions": 26,
+      "text_bytes": 6724,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "simulation_type_collection",
+      "tu_file": "src/source/omaha/simulation/simulation_type_collection.cpp",
+      "functions": 30,
+      "text_bytes": 6628,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "game_engine_traits",
+      "tu_file": "src/source/omaha/game/game_engine_traits.cpp",
+      "functions": 33,
+      "text_bytes": 6512,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "game_engine_sandbox_traits",
+      "tu_file": "src/source/omaha/game/game_engine_sandbox_traits.cpp",
+      "functions": 43,
+      "text_bytes": 6400,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "network_messages_out_of_band",
+      "tu_file": "src/source/omaha/networking/messages/network_messages_out_of_band.cpp",
+      "functions": 33,
+      "text_bytes": 6396,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "network_storage_manifest",
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp",
+      "functions": 29,
+      "text_bytes": 6212,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "rasterizer_geometry",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp",
+      "functions": 41,
+      "text_bytes": 6112,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "string_ids",
+      "tu_file": "src/source/omaha/tag_files/string_ids.cpp",
+      "functions": 43,
+      "text_bytes": 6104,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "network_messages_connect",
+      "tu_file": "src/source/omaha/networking/messages/network_messages_connect.cpp",
+      "functions": 34,
+      "text_bytes": 6080,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
+    },
+    {
+      "cluster": "minidump_secure_writer_helper",
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp",
+      "functions": 14,
+      "text_bytes": 5748,
+      "status": "ACCEPTED",
+      "commit": "e0894c7"
     }
   ]
 }

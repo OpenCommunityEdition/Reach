@@ -1,0 +1,22 @@
+{
+  "cluster": "scenario_zone_debugger_definitions",
+  "description": "dynamic initializer of the global c_tag_struct_vtable<c_null_tag_vtable> scenario_zone_debugger_block_definition_struct_struct_vtable (1 function, 40 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_zone_debugger_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_zone_debugger_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "__Escenario_zone_debugger_block_definition_struct_struct_vtable",
+      "symbol": "??__Escenario_zone_debugger_block_definition_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84FD2B80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_zone_debugger_definitions.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/scenario/scenario_zone_debugger_definitions.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

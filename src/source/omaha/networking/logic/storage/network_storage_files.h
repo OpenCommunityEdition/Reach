@@ -49,8 +49,15 @@ struct s_online_file_manifest_runtime
 class c_network_storage_file_base
 {
 public:
-    bool failed(void) const;
-    bool ready_with_data(void) const;
+    bool failed(void) const
+    {
+        return m_state == _network_storage_file_state_failed;
+    }
+
+    bool ready_with_data(void) const
+    {
+        return m_state == _network_storage_file_state_ready_with_data;
+    }
 
 protected:
     unsigned char m_pad_00[0x34];

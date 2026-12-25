@@ -1,0 +1,110 @@
+{
+  "cluster": "network_session_parameter_types",
+  "description": "network session parameter type registration table (14 functions, 6976B .text)",
+  "tus": [
+    "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/session/network_session_parameter_types.h"
+  ],
+  "functions": [
+    {
+      "name": "network_session_parameter_types_register",
+      "symbol": "?network_session_parameter_types_register@@YAXPAVc_network_session_parameter_type_collection@@@Z",
+      "rva": "0x8291f410",
+      "size_bytes": 4364,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ec09e0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ec0a80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ec0ab0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ec0ae0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ec0cc0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ec0cd8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ec1058",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ec1188",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ec11a0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ec1210",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ec12d8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ec1350",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ec1368",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameter_types.cpp"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "cluster": "thread_local_storage",
+  "description": "thread local storage allocation (4 functions, 172B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/primitives/thread_local_storage.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/primitives/thread_local_storage.h"
+  ],
+  "functions": [
+    {
+      "name": "thread_local_storage_initialize",
+      "symbol": "?thread_local_storage_initialize@@YAXXZ",
+      "rva": "0x8373ee00",
+      "size_bytes": 4,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/thread_local_storage.cpp"
+    },
+    {
+      "name": "thread_local_storage_dispose",
+      "symbol": "?thread_local_storage_dispose@@YAXXZ",
+      "rva": "0x8373ee08",
+      "size_bytes": 4,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/thread_local_storage.cpp"
+    },
+    {
+      "name": "thread_local_storage_allocate",
+      "symbol": "?thread_local_storage_allocate@@YAPAXI@Z",
+      "rva": "0x8373ee10",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/thread_local_storage.cpp"
+    },
+    {
+      "name": "thread_local_storage_free",
+      "symbol": "?thread_local_storage_free@@YAXPAX@Z",
+      "rva": "0x8373ee90",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/primitives/thread_local_storage.cpp"
+    }
+  ]
+}

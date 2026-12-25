@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T08:33:24Z",
+  "updated_at": "2026-12-25T08:40:25Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1184,6 +1184,61 @@
       "tu_file": "src/source/omaha/tag_files/single_tag_file_layout.cpp",
       "category": "xdk_stl_or_compiler_version",
       "reason": "385/386 (49,564B); only std::_Tree::find @ 0x833D6020 (384B) differs (target copies _Where). Full source on local branch claude/a117 @ 044fe980"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_struct_editor.cpp",
+      "category": "needs_non_natural_source",
+      "reason": "8/8 only with an empty `if (success) {}` in c_tag_struct_editor::read @ 0x8364B580; not accepted. Source on local branch claude/a085 @ 353124d1"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_block_editor.cpp",
+      "category": "needs_non_natural_source",
+      "reason": "28/28 (5,104B) only with an empty `if (!result) {}` in c_tag_block_editor::read, 27/28 without; not accepted. Source on claude/a084 @ 1217c07f"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon.cpp",
+      "category": "needs_non_natural_source",
+      "reason": "112/113 (9,924B) with natural source; platform_sound_valid_sound_definition_xenon @ 0x83314288 (104B) needs a trailing `|| false`; not accepted. Source on claude/a068 @ e11c43d8"
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/memory/platform/platform_allocators_xenon.cpp",
+      "category": "needs_non_natural_source",
+      "reason": "14/14 (4,088B) only with `failure_chance > 0.0f && false` in XMemAlloc_baselib @ 0x8371d998; not accepted. Source on claude/a007 @ 20481de6"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_manager_events.cpp",
+      "category": "needs_non_natural_source",
+      "reason": "sound_manager_event_fire matches only with an unreferenced 7-pointer marker table (target 0x852d0960) whose name and owner are unknown; alternatively move .data start 0x852d097c -> 0x852d0960. Source on claude/a064 @ bda638a5"
+    },
+    {
+      "tu_file": "src/source/omaha/animations/mixing_board/base_mixing_board_definition.cpp",
+      "category": "needs_non_natural_source",
+      "reason": "14/14 (9,676B) only with pointer-to-member access to playback_flags at 8 call sites in base_mixing_board_locate_function_overlays; not accepted. Source on claude/a024 @ 3ff25f58"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/xenon/dsp/remote_voice_ring_buffer_effect.cpp",
+      "category": "decrement_temp_spill",
+      "reason": "AddRef/Release match only with comma-expression source; not accepted. Source on claude/a076 @ 5086fbfe"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/xenon/dsp/peak_meter_effect.cpp",
+      "category": "decrement_temp_spill",
+      "reason": "AddRef/Release match only with comma-expression source, and GetParam +0x30c needs an assert whose text does not survive in the target; not accepted. Source on claude/a076 @ 85278f33"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_index.cpp",
+      "category": "function_local_class_banned",
+      "reason": "71/71 (11,108B), but the target symbols require class c_monolithic_tag_file_datum_v1_restorer local to load_tag_file_blocks_v1, which anti_cheat.py rejects in .cpp files; also uses a constant-false if. Source on claude/a078 @ 07f24451"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/content/content_item_metadata.cpp",
+      "category": "needs_protected_header_edit",
+      "reason": "93/93 (15,976B) on local branch claude/r7-orig, but needs two existing lines of append-only bitstream.h changed: write_enum must write enum_value - t_enum::k_minimum_value, and this TU sees the assert path spelled omaha\\\\memory/bitstream.h"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/collisions.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "106/109 (42,448B); collision_test_line_attached @ 0x82f86dc8 (1532B) folds two addi the target keeps, its helper ctor @ 0x82f873c8 depends on it, collision_move_point @ 0x82f89290 (8804B) is 98.4% with a register rotation from +0x3a4. Source on local branch claude/a119 @ f0f1bce6"
     }
   ],
   "sprint_clusters": [
@@ -2880,6 +2935,51 @@
       "text_bytes": 1244,
       "commit": "d880286",
       "batch": "claude-batch-02"
+    },
+    {
+      "cluster": "autosave_queue",
+      "tu_file": "src/source/omaha/saved_games/autosave_queue.cpp",
+      "matched_functions": 63,
+      "total_functions": 63,
+      "text_bytes": 9972,
+      "commit": "e0e3a18",
+      "batch": "claude-batch-03"
+    },
+    {
+      "cluster": "content_extensions",
+      "tu_file": "src/source/omaha/saved_games/content/content_extensions.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "text_bytes": 6880,
+      "commit": "e0e3a18",
+      "batch": "claude-batch-03"
+    },
+    {
+      "cluster": "content_item_mini_metadata",
+      "tu_file": "src/source/omaha/saved_games/content/content_item_mini_metadata.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 6520,
+      "commit": "e0e3a18",
+      "batch": "claude-batch-03"
+    },
+    {
+      "cluster": "determinism_debug_consumers",
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumers.cpp",
+      "matched_functions": 650,
+      "total_functions": 650,
+      "text_bytes": 187664,
+      "commit": "e0e3a18",
+      "batch": "claude-batch-03"
+    },
+    {
+      "cluster": "game_state_procs",
+      "tu_file": "src/source/omaha/saved_games/game_state_procs.cpp",
+      "matched_functions": 38,
+      "total_functions": 38,
+      "text_bytes": 5152,
+      "commit": "e0e3a18",
+      "batch": "claude-batch-03"
     }
   ]
 }

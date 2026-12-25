@@ -1,0 +1,495 @@
+{
+  "cluster": "logic_qos_reply_manager",
+  "description": "logic_qos_reply_manager session networking code (69 functions, 12776B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/logic_qos_reply_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "logic_qos_reply_manager_initialize",
+      "symbol": "?logic_qos_reply_manager_initialize@@YAXXZ",
+      "rva": "0x82962438",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "logic_qos_reply_manager_dispose",
+      "symbol": "?logic_qos_reply_manager_dispose@@YAXXZ",
+      "rva": "0x829624f0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "logic_qos_reply_manager_update",
+      "symbol": "?logic_qos_reply_manager_update@@YAXXZ",
+      "rva": "0x829625a8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "logic_qos_reply_manager_session_data_set_for_group",
+      "symbol": "?logic_qos_reply_manager_session_data_set_for_group@@YA_NPBUs_transport_secure_identifier@@@Z",
+      "rva": "0x82962658",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "logic_qos_reply_manager_get_status",
+      "symbol": "?logic_qos_reply_manager_get_status@@YAXPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x829626f0",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "initialize@c_live_service_qos_manager",
+      "symbol": "?initialize@c_live_service_qos_manager@@QAAXXZ",
+      "rva": "0x829627c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "dispose@c_live_service_qos_manager",
+      "symbol": "?dispose@c_live_service_qos_manager@@QAAXXZ",
+      "rva": "0x82962808",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "update@c_live_service_qos_manager",
+      "symbol": "?update@c_live_service_qos_manager@@QAAXXZ",
+      "rva": "0x82962870",
+      "size_bytes": 1340,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x82962db0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x82962e00",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x82962e20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x82962e50",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "connected_to_live@c_live_service_qos_manager",
+      "symbol": "?connected_to_live@c_live_service_qos_manager@@CA_NXZ",
+      "rva": "0x82962e68",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "network_qos_original_qos_complete",
+      "symbol": "?network_qos_original_qos_complete@@YA_NXZ",
+      "rva": "0x82962e88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "original_qos_complete@c_live_service_qos_manager",
+      "symbol": "?original_qos_complete@c_live_service_qos_manager@@QBA_NXZ",
+      "rva": "0x82962eb8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "network_qos_get_live_service_qos",
+      "symbol": "?network_qos_get_live_service_qos@@YA_NPAUs_transport_qos_result@@@Z",
+      "rva": "0x82962f30",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_live_service_qos@c_live_service_qos_manager",
+      "symbol": "?get_live_service_qos@c_live_service_qos_manager@@QBA_NPAUs_transport_qos_result@@@Z",
+      "rva": "0x82962f68",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "initialize@c_session_qos_reply_manager",
+      "symbol": "?initialize@c_session_qos_reply_manager@@QAAXXZ",
+      "rva": "0x82963010",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "dispose@c_session_qos_reply_manager",
+      "symbol": "?dispose@c_session_qos_reply_manager@@QAAXXZ",
+      "rva": "0x82963090",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "update@c_session_qos_reply_manager",
+      "symbol": "?update@c_session_qos_reply_manager@@QAAXXZ",
+      "rva": "0x82963110",
+      "size_bytes": 1436,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_status@c_session_qos_reply_manager",
+      "symbol": "?get_status@c_session_qos_reply_manager@@QAAXPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x829636b0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_reply_block@c_session_qos_reply_manager",
+      "symbol": "?get_qos_reply_block@c_session_qos_reply_manager@@CAJPBUs_network_session_status_data@@JPAE@Z",
+      "rva": "0x82963760",
+      "size_bytes": 1336,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_potential_space_used_in_bits@c_bitstream",
+      "symbol": "?get_potential_space_used_in_bits@c_bitstream@@QBAJXZ",
+      "rva": "0x82963c98",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "potentially_overflowed@c_bitstream",
+      "symbol": "?potentially_overflowed@c_bitstream@@QBA_NXZ",
+      "rva": "0x82963d18",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_session_id@c_squad_session_qos_reply_manager",
+      "symbol": "?get_session_id@c_squad_session_qos_reply_manager@@MAA_NPAUs_transport_secure_identifier@@@Z",
+      "rva": "0x82963dc8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_reply_mode@c_squad_session_qos_reply_manager",
+      "symbol": "?get_qos_reply_mode@c_squad_session_qos_reply_manager@@MAA?AW4e_qos_reply_mode@@XZ",
+      "rva": "0x82963e68",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "qos_data_available@c_squad_session_qos_reply_manager",
+      "symbol": "?qos_data_available@c_squad_session_qos_reply_manager@@MAA_NXZ",
+      "rva": "0x82963ef0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_reply_bandwidth_limit@c_squad_session_qos_reply_manager",
+      "symbol": "?get_qos_reply_bandwidth_limit@c_squad_session_qos_reply_manager@@MAAJXZ",
+      "rva": "0x82963fe0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_data@c_squad_session_qos_reply_manager",
+      "symbol": "?get_qos_data@c_squad_session_qos_reply_manager@@MAA_NPAUs_network_session_status_data@@@Z",
+      "rva": "0x82964040",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_session_id@c_posse_session_qos_reply_manager",
+      "symbol": "?get_session_id@c_posse_session_qos_reply_manager@@MAA_NPAUs_transport_secure_identifier@@@Z",
+      "rva": "0x82964088",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_reply_mode@c_posse_session_qos_reply_manager",
+      "symbol": "?get_qos_reply_mode@c_posse_session_qos_reply_manager@@MAA?AW4e_qos_reply_mode@@XZ",
+      "rva": "0x82964128",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "qos_data_available@c_posse_session_qos_reply_manager",
+      "symbol": "?qos_data_available@c_posse_session_qos_reply_manager@@MAA_NXZ",
+      "rva": "0x82964190",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_reply_bandwidth_limit@c_posse_session_qos_reply_manager",
+      "symbol": "?get_qos_reply_bandwidth_limit@c_posse_session_qos_reply_manager@@MAAJXZ",
+      "rva": "0x829641f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_data@c_posse_session_qos_reply_manager",
+      "symbol": "?get_qos_data@c_posse_session_qos_reply_manager@@MAA_NPAUs_network_session_status_data@@@Z",
+      "rva": "0x82964230",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "qos_data_set_for_session@c_group_session_qos_reply_manager",
+      "symbol": "?qos_data_set_for_session@c_group_session_qos_reply_manager@@QAA_NPBUs_transport_secure_identifier@@@Z",
+      "rva": "0x82964298",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_session_id@c_group_session_qos_reply_manager",
+      "symbol": "?get_session_id@c_group_session_qos_reply_manager@@MAA_NPAUs_transport_secure_identifier@@@Z",
+      "rva": "0x829643b8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_reply_mode@c_group_session_qos_reply_manager",
+      "symbol": "?get_qos_reply_mode@c_group_session_qos_reply_manager@@MAA?AW4e_qos_reply_mode@@XZ",
+      "rva": "0x82964458",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "qos_data_available@c_group_session_qos_reply_manager",
+      "symbol": "?qos_data_available@c_group_session_qos_reply_manager@@MAA_NXZ",
+      "rva": "0x829644f8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_reply_bandwidth_limit@c_group_session_qos_reply_manager",
+      "symbol": "?get_qos_reply_bandwidth_limit@c_group_session_qos_reply_manager@@MAAJXZ",
+      "rva": "0x829645e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "get_qos_data@c_group_session_qos_reply_manager",
+      "symbol": "?get_qos_data@c_group_session_qos_reply_manager@@MAA_NPAUs_network_session_status_data@@@Z",
+      "rva": "0x82964610",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82964770",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NW4e_live_service_qos_manager_flags@@@Z",
+      "rva": "0x82964788",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@QAAXW4e_live_service_qos_manager_flags@@_N@Z",
+      "rva": "0x82964840",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@SA_NW4e_live_service_qos_manager_flags@@@Z",
+      "rva": "0x82964918",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_live_service_qos_manager_flags@@@Z",
+      "rva": "0x82964960",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "s_logic_qos_reply_manager_globals_ctor",
+      "symbol": "??0s_logic_qos_reply_manager_globals@@QAA@XZ",
+      "rva": "0x82964980",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "c_live_service_qos_manager_ctor",
+      "symbol": "??0c_live_service_qos_manager@@QAA@XZ",
+      "rva": "0x829649d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "c_squad_session_qos_reply_manager_ctor",
+      "symbol": "??0c_squad_session_qos_reply_manager@@QAA@XZ",
+      "rva": "0x82964a08",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "c_posse_session_qos_reply_manager_ctor",
+      "symbol": "??0c_posse_session_qos_reply_manager@@QAA@XZ",
+      "rva": "0x82964a48",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "c_group_session_qos_reply_manager_ctor",
+      "symbol": "??0c_group_session_qos_reply_manager@@QAA@XZ",
+      "rva": "0x82964a88",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "c_session_qos_reply_manager_ctor",
+      "symbol": "??0c_session_qos_reply_manager@@QAA@XZ",
+      "rva": "0x82964ac8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82964b08",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82964b88",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x82964bd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_live_service_qos_manager_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_live_service_qos_manager_flags@@@Z",
+      "rva": "0x82964c08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ed2fe0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ed3080",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ed30b0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ed3290",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ed32a8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ed3628",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ed3758",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ed3770",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ed37e0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ed38a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ed38d8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ed3950",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ed3968",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    },
+    {
+      "name": "__Eg_logic_qos_reply_manager_globals",
+      "symbol": "??__Eg_logic_qos_reply_manager_globals@@YAXXZ",
+      "rva": "0x84ed3a40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp"
+    }
+  ]
+}

@@ -20,8 +20,7 @@
 
 /* ---------- constants */
 
-// _unk8 is declared long but the target stores a leading byte of 1 there (0x01000000 big-endian)
-static s_critical_section_definition const k_event_logs_critical_section_definition = { "CS:SpasmEventLogs", 0, 0x01000000 };
+static s_critical_section_definition const k_event_logs_critical_section_definition = { "CS:SpasmEventLogs", 0, true, false };
 static s_synchronization_event_definition const k_event_logs_flush_event_definition = { "EV:SpasmEventLogs", true, false };
 
 /* ---------- definitions */

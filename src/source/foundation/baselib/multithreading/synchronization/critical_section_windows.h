@@ -28,9 +28,9 @@ struct s_critical_section
 struct s_critical_section_definition
 {
     char const * name;
-    long _unk4;
+    long spin_count;
     bool _unk8;
-    bool _unk9;
+    bool non_stack_ordering;
     bool _unkA;
     bool _unkB;
 };

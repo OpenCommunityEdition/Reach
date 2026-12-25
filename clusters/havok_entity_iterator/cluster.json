@@ -1,0 +1,68 @@
+{
+  "cluster": "havok_entity_iterator",
+  "description": "Havok world entity iterator over active and inactive simulation islands (8 functions, 2324B .text)",
+  "tus": [
+    "src/source/omaha/physics/havok_entity_iterator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_entity_iterator.h"
+  ],
+  "functions": [
+    {
+      "name": "c_havok_entity_iterator_ctor",
+      "symbol": "??0c_havok_entity_iterator@@QAA@PAVhkpWorld@@W4e_iteration_type@0@@Z",
+      "rva": "0x83474db8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    },
+    {
+      "name": "c_havok_entity_iterator_dtor",
+      "symbol": "??1c_havok_entity_iterator@@QAA@XZ",
+      "rva": "0x83474eb0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    },
+    {
+      "name": "notify_entity_activation_change@c_havok_entity_iterator",
+      "symbol": "?notify_entity_activation_change@c_havok_entity_iterator@@SAXXZ",
+      "rva": "0x83474f20",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    },
+    {
+      "name": "begin@c_havok_entity_iterator",
+      "symbol": "?begin@c_havok_entity_iterator@@QAAXXZ",
+      "rva": "0x83474f90",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    },
+    {
+      "name": "end@c_havok_entity_iterator",
+      "symbol": "?end@c_havok_entity_iterator@@QAAXXZ",
+      "rva": "0x83475098",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    },
+    {
+      "name": "get_entity@c_havok_entity_iterator",
+      "symbol": "?get_entity@c_havok_entity_iterator@@QAAPAVhkpEntity@@XZ",
+      "rva": "0x83475128",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    },
+    {
+      "name": "get_object_index@c_havok_entity_iterator",
+      "symbol": "?get_object_index@c_havok_entity_iterator@@QAAJXZ",
+      "rva": "0x83475318",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    },
+    {
+      "name": "next@c_havok_entity_iterator",
+      "symbol": "?next@c_havok_entity_iterator@@QAA_NXZ",
+      "rva": "0x834753b8",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp"
+    }
+  ]
+}

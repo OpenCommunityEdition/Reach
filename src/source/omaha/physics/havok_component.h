@@ -15,6 +15,8 @@ enum e_rigid_body_size
 
 /* ---------- definitions */
 
+class hkpWorldObject;
+
 struct s_physics_model_constraint_reference
 {
     short type;
@@ -145,5 +147,6 @@ private:
 /* ---------- prototypes */
 
 extern c_havok_component * get_havok_component(long havok_component_index);
+extern long havok_entity_get_havok_component_index(hkpWorldObject const * world_object);
 
 #endif // __HAVOK_COMPONENT_H__

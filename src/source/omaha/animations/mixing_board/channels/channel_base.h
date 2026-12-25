@@ -8,6 +8,10 @@
 
 /* ---------- definitions */
 
+class c_channel_base
+{
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,0 +1,26 @@
+{
+  "cluster": "mixing_board",
+  "description": "animation mixing board reset and component lookup (2 functions, 1072B .text)",
+  "tus": [
+    "src/source/omaha/animations/mixing_board/mixing_board.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/mixing_board/mixing_board.h"
+  ],
+  "functions": [
+    {
+      "name": "reset_mixing_board",
+      "symbol": "?reset_mixing_board@@YAXPAVc_animation_manager@@JPBVc_mixing_board_definition@@@Z",
+      "rva": "0x833f97f0",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board.cpp"
+    },
+    {
+      "name": "mixing_board_get_component",
+      "symbol": "?mixing_board_get_component@@YAJJPBVc_mixing_board_definition@@JJ@Z",
+      "rva": "0x833f9ae0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board.cpp"
+    }
+  ]
+}

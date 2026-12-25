@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T06:18:00Z",
+  "updated_at": "2026-12-25T08:16:30Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -994,6 +994,196 @@
       "tu_file": "src/source/omaha/motor/biped_airborne_motor_program.cpp",
       "category": "time_boxed_partial_probe",
       "reason": "12/33 BYTE_MATCH (2,848/9,692B); 33/33 insn-exact, splits.txt .data + 3 stack slots"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/character_physics_mode_ground.cpp",
+      "category": "set_flag_temp_spill",
+      "reason": "move @ 0x8327c610 (2760B): pre-store temp SET_FLAG at +0xe8; TU not attempted"
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/memory/debug_memory/debug_memory_globals.cpp",
+      "category": "tls_anchor_and_split",
+      "reason": "TLS bool at .tls 0x86dc54a0 has no symbol (0x83717f50, 0x83715f00); splits.txt .data start 0x86ad8620 should be 0x86ab0608 (wide_data_array.cpp end)"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_types_internal.cpp",
+      "category": "set_flag_temp_spill",
+      "reason": "c_big_flags_typed_no_init<ulong,8192>::set @ 0x83051b48; TU not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/animation_channel.cpp",
+      "category": "fsel_false_before_mfcr",
+      "reason": "update_to_frame_position @ 0x831f4d88 at 0x831f4f80; also .data start 0x86390590 likely 0x86390588 (cheats.cpp end)"
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/errors/events/event_globals.cpp",
+      "category": "tls_anchor",
+      "reason": "11 funcs use g_event_thread_globals at .tls:0x86DC5310, absent from symbols.txt (e.g. 0x837121C8); codegen otherwise exact in a 3-function probe"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/saved_film_scratch_memory.cpp",
+      "category": "split_boundary",
+      "reason": "16/28 official; 28/28 (4,484B) with proposed .bss start 0x86DC482C -> 0x86DC47D8 (collision_damage_definitions.cpp end)"
+    },
+    {
+      "tu_file": "src/source/omaha/bitmaps/bitmap_group_tag_definition.cpp",
+      "category": "set_flag_temp_spill",
+      "reason": "build_bitmap_group_interop_resources @ 0x833b6df8, 6 sites; TU not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_dsp_settings_definitions.cpp",
+      "category": "split_boundary",
+      "reason": "??__ETWO_PI @ 0x84fa6ab0 writes 0x8642ecf8; proposed .data start 0x8642ecfc -> 0x8642ecf8 (font_fallback.cpp end). 8/10 funcs not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/ragdolls.cpp",
+      "category": "split_boundary_and_codegen",
+      "reason": "23/32 (2,828B); proposed .bss start 0x863DCEE8 -> 0x863DCEC0 (location_name_definitions.cpp end); also 2 initializers (0x84fa2668, 0x84fa2698) that cl constant-folds, and ragdoll_new @ 0x832aa8b0 unfinished"
+    },
+    {
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_definition.cpp",
+      "category": "split_boundary",
+      "reason": "4/8 (4,612B); all 4 misses are the split; proposed .data start 0x863905b8 -> 0x86390598 (animation_channel.cpp end)"
+    },
+    {
+      "tu_file": "src/source/omaha/bitmaps/bitmap_group_xenon_interop.cpp",
+      "category": "split_boundary",
+      "reason": "initializers 0x84fc69e8, 0x84fc6a10; proposed .data start 0x8647f878 -> 0x8647f870 (debug_director.cpp end); 148/153 funcs not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/game_state_xenon.cpp",
+      "category": "split_boundary",
+      "reason": "53/125 funcs use statics outside the split; proposed .bss start 0x864510b0 -> 0x86450f48 (sound_classes.cpp end) plus .data 0x852d0ce0-0x852d0ec8 (from sound_manager_events.cpp). TU not written"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/storage_device_manager.cpp",
+      "category": "split_boundary",
+      "reason": "11 header initializers; proposed .data 0x86360928-0x86360ae8 -> 0x863608d0-0x86360a80, game_allegiance end 0x863608d0, storage_device.cpp gets 0x86360a80-0x86360ae8. 45 funcs not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp",
+      "category": "split_boundary",
+      "reason": "14/15 (4,032B); apply_node_orientations @ 0x83293120 has an empty diff, only its static fails; proposed .bss start 0x863BE8E8 -> 0x863BE8E0 (animation_definitions.cpp end)"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_manager_channel_debugger.cpp",
+      "category": "set_flag_temp_spill",
+      "reason": "c_big_flags_typed_no_init<long,384>::set @ 0x83312a88; TU not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp",
+      "category": "needs_shared_header_edit",
+      "reason": "15/20 (2,872B); 20/20 (3,620B) in a scratch test if real_math.h k_eighth_circle is initialised from k_quarter_pi instead of a literal"
+    },
+    {
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/channel_base.cpp",
+      "category": "split_boundary",
+      "reason": "internal_apply_weighted_node_orientations @ 0x83190e18; proposed .bss start 0x86383D88 -> 0x86383D80 (havok_component.cpp end). Most funcs not attempted"
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp",
+      "category": "tls_anchor",
+      "reason": "handle_assert @ 0x83732ad0 uses unnamed TLS slot .tls+0x4b4; TU not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/looping_sound_manager.cpp",
+      "category": "split_boundary",
+      "reason": "7 initializers exact except split (0x84fa78d8 ... 0x84fa7a00); proposed .bss start 0x86446190 -> 0x86446174 (sound_effect_manager.cpp end). 148 funcs not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_lights.cpp",
+      "category": "target_not_od",
+      "reason": "target code is optimised, not /Od (savegpr helpers, no home slots: 0x8366d040, 0x8366d138, 0x8366d100, 0x8366d208); locked flags cannot reproduce it"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_internal.cpp",
+      "category": "fsel_false_before_mfcr",
+      "reason": "0x83022E40 (1140B) and 0x830261C0 (932B), 6 sites each; ~30 source forms and 15 flags tried"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/game_state.cpp",
+      "category": "split_boundary",
+      "reason": "0x82d4d738 exact except split, 0x82d445e8 and 0x82d44f50 use the same statics; proposed .data start 0x859F9011 -> 0x859F8F00 (input_xenon.cpp end). 156 funcs not attempted"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_field_format.cpp",
+      "category": "compiler_front_end",
+      "reason": "113/114 (18,844B); only std::_Tree::find @ 0x83633838 (384B) differs: target copies _Where into a temp, locked cl elides it. Affects all 11 std::map::find instantiations"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_data_editor.cpp",
+      "category": "set_flag_temp_spill",
+      "reason": "c_tag_data_editor::read @ 0x836496F8, sites +0x3A4 and +0x4BC; TU not attempted"
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/files/file_errors.cpp",
+      "category": "tls_anchor",
+      "reason": "g_file_error_state at .tls+0x554 unnamed: 0x83753378, 0x83753398, 0x83753428; TU not attempted"
+    },
+    {
+      "tu_file": "src/source/foundation/threadlib/jobmanager/job_manager.cpp",
+      "category": "split_boundary",
+      "reason": "g_job_manager @ 0x86d4fb10; proposed .data start 0x86d4fb28 -> 0x86d4fb10 (mt_profiler_context.cpp end); 37 funcs not attempted"
+    },
+    {
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_xenon.cpp",
+      "category": "original_uses_inline_asm",
+      "reason": "2/5; 0x8371c5f0, 0x8371c650, 0x8371c6a0 read r13/r1 in a way only __asm (banned) reproduced in tests"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_inverse_page_table.cpp",
+      "category": "wrapped_array_by_value_copy",
+      "reason": "29/31 (3,820B); remove_page_resource_reference @ 0x836ff9c8 needs a by-value c_wrapped_array<long> argument built through the template ctor (0x836fff88), which locked cl never selects; ~85 similar call sites in other TUs"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_datum_persist.cpp",
+      "category": "wrapped_array_by_value_copy",
+      "reason": "40/43 (5,440B); persist_control_fixups @ 0x83702b98 and restore_control_fixups @ 0x83702c10 need the template-ctor by-value copy that locked cl does not select; 0x83702910 only depends on those two"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/game_sound_player_effects.cpp",
+      "category": "split_boundary_and_tls_local_text",
+      "reason": "19/22 (1,844B); proposed .data start 0x86496744 -> 0x8649673c (game_engine_util.cpp end); reserve_memory @ 0x83432158 also hits TLS reloc 0xf in a local .text target"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_resource_manager_simple_cache_datum_handler.cpp",
+      "category": "oracle_local_text_rel24_and_wrapped_array",
+      "reason": "149/153 (15,976B); save_or_restore @ 0x8368cfa8 has an empty diff but the oracle rejects a REL24 in the first 64B of its local member-function target; 0x8368bde0, 0x8368c160, 0x8368e660 need the c_wrapped_array template-ctor by-value copy"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_prefetcher.cpp",
+      "category": "wrapped_array_by_value_copy",
+      "reason": "16/18 (1,732B); predict_tag_load_list_old @ 0x836b8e48 and predict_tag_load_list_new @ 0x836b8f78 need the c_wrapped_array template-ctor by-value copy; likely a compiler-version difference (exe Rich header: 2081 C++ objects from build 11886, pinned cl is 8153)"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/patched_tag_file_runtime_resource_manager.cpp",
+      "category": "wrapped_array_by_value_copy",
+      "reason": "104/109 (15,856B); get_control_fixups @ 0x836CD810, get_interop_locations @ 0x836CDCC8, describe_resource @ 0x836CDDB0 need the c_wrapped_array template-ctor by-value copy; ~880 declaration combinations tried, likely a compiler-version difference"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_group_dependencies.cpp",
+      "category": "xdk_stl_or_compiler_version",
+      "reason": "174/175 (25,720B); only std::_Tree::find @ 0x8329c518 (384B) differs (target copies _Where; stock 9328 xtree/cl does not). Also needs formatted_output.h virtuals reordered to print_line, print_line_va, printf per vtable 0x820ec430"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_resource_runtime.cpp",
+      "category": "wrapped_array_by_value_copy",
+      "reason": "111/113 (14,168B); report_brief @ 0x82f64a18 (and ctor 0x82f67780) need the c_wrapped_array template-ctor by-value copy; also needs vtable-order fixes in formatted_output.h (0x821a84b0) and debug_memory_reporting.h (0x821a86ec)"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_resource_manager.cpp",
+      "category": "wrapped_array_by_value_copy",
+      "reason": "160/162 (18,372B); save_monolithic_xsync_interop_usage @ 0x836c83f8 and save_xsync_state @ 0x836c88d0 need the c_wrapped_array template-ctor by-value copy; likely a compiler-version difference"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_acoustics_definitions.cpp",
+      "category": "chained_assignment_temp_spill",
+      "reason": "169/170 (14,656B); game_sound_calculate_transition_acoustic_state @ 0x82f9d030 (456B) spills chained-assignment values to compiler temps, locked cl re-reads the member; likely a compiler-version difference"
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/single_tag_file_layout.cpp",
+      "category": "xdk_stl_or_compiler_version",
+      "reason": "385/386 (49,564B); only std::_Tree::find @ 0x833D6020 (384B) differs (target copies _Where). Full source on local branch claude/a117 @ 044fe980"
     }
   ],
   "sprint_clusters": [
@@ -1772,6 +1962,708 @@
       "text_bytes": 4752,
       "commit": "499ecc3",
       "batch": "tu10-swarm-batch-09"
+    },
+    {
+      "cluster": "allocation_interface",
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 712,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "animation",
+      "tu_file": "src/source/omaha/animations/animation.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 8568,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "async_profile",
+      "tu_file": "src/source/foundation/threadlib/async/async_profile.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1140,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "async_thread",
+      "tu_file": "src/source/foundation/threadlib/async/async_thread.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 2268,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "autosave_queue_tasks",
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 5440,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "base_memory_windows",
+      "tu_file": "src/source/foundation/baselib/memory/base/base_memory_windows.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "text_bytes": 3752,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "binary_search",
+      "tu_file": "src/source/foundation/baselib/algorithms/binary_search.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 704,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "bitmap_group_old_tag_definition",
+      "tu_file": "src/source/omaha/bitmaps/bitmap_group_old_tag_definition.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 112,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "bitmap_tight_bounds_definitions",
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tight_bounds_definitions.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 56,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "bitmap_usage",
+      "tu_file": "src/source/omaha/bitmaps/bitmap_usage.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 600,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "boat_effects",
+      "tu_file": "src/source/omaha/physics/boat_effects.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "text_bytes": 6308,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "boat_engine_definitions",
+      "tu_file": "src/source/omaha/physics/boat_engine_definitions.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 56,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "boat_physics_definitions",
+      "tu_file": "src/source/omaha/physics/boat_physics_definitions.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 56,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "breakable_surface_set_definitions",
+      "tu_file": "src/source/omaha/physics/breakable_surface_set_definitions.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 112,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "bsp2d",
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 1376,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "catmull_spline",
+      "tu_file": "src/source/omaha/animations/curve_codec/catmull_spline.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 2056,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "content_container_names",
+      "tu_file": "src/source/omaha/saved_games/content/content_container_names.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 996,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "content_item_metadata_internal",
+      "tu_file": "src/source/omaha/saved_games/content/content_item_metadata_internal.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "text_bytes": 3792,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "determinism_debug_consumer_sound",
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_sound.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 480,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "event_context",
+      "tu_file": "src/source/foundation/baselib/errors/events/event_context.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1480,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "event_listener",
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 740,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "event_log_folder_manager",
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 544,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "facial_curve_packer",
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 3824,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "file_output_buffer",
+      "tu_file": "src/source/foundation/baselib/errors/events/file_output_buffer.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1120,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "file_platform_errors_windows",
+      "tu_file": "src/source/foundation/baselib/files/file_platform_errors_windows.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 240,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "file_synchronous_io",
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 724,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "file_synchronous_io_windows",
+      "tu_file": "src/source/foundation/baselib/files/file_synchronous_io_windows.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 4348,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "game_audibility_shim",
+      "tu_file": "src/source/omaha/sound/game_audibility_shim.cpp",
+      "matched_functions": 28,
+      "total_functions": 28,
+      "text_bytes": 2604,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "hash",
+      "tu_file": "src/source/foundation/baselib/datatypes/hash.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 360,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "havok_dump",
+      "tu_file": "src/source/omaha/physics/havok_dump.cpp",
+      "matched_functions": 26,
+      "total_functions": 26,
+      "text_bytes": 5572,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "havok_entity_iterator",
+      "tu_file": "src/source/omaha/physics/havok_entity_iterator.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 2324,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "hs_looper",
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "text_bytes": 1484,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "hs_remote",
+      "tu_file": "src/source/omaha/hs/remote/hs_remote.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 128,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "hs_unit_seats",
+      "tu_file": "src/source/omaha/hs/hs_unit_seats.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 2596,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "job_groups",
+      "tu_file": "src/source/foundation/threadlib/jobmanager/job/job_groups.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 1284,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "lockfree_event_fifo_tests",
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 5008,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "lockfree_event_queue_tests",
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp",
+      "matched_functions": 26,
+      "total_functions": 26,
+      "text_bytes": 6812,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "mixing_board",
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 1072,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "mixing_board_slider",
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 3536,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "monolithic_tag_file_runtime_resource_manager",
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_runtime_resource_manager.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 952,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "mt_profiler_store",
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_store.cpp",
+      "matched_functions": 47,
+      "total_functions": 47,
+      "text_bytes": 5284,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "object_lists",
+      "tu_file": "src/source/omaha/hs/object_lists.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 3960,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "output_globals",
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp",
+      "matched_functions": 21,
+      "total_functions": 21,
+      "text_bytes": 2932,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "physics_variables",
+      "tu_file": "src/source/omaha/physics/physics_variables.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1876,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "saved_film",
+      "tu_file": "src/source/omaha/saved_games/saved_film.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2288,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "saved_film_history",
+      "tu_file": "src/source/omaha/saved_games/saved_film_history.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 2216,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "saved_film_manager",
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "text_bytes": 3880,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_dsound_pc",
+      "tu_file": "src/source/omaha/sound/sound_dsound_pc.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 168,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_identifier_generator",
+      "tu_file": "src/source/omaha/sound/sound_identifier_generator.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 492,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_language_definitions",
+      "tu_file": "src/source/omaha/sound/sound_language_definitions.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 232,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_preferences",
+      "tu_file": "src/source/omaha/sound/sound_preferences.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 180,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_voice_manager_xenon",
+      "tu_file": "src/source/omaha/sound/sound_voice_manager_xenon.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 552,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_xaudio_xenon_3d_voice",
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_3d_voice.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 2424,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_xaudio_xenon_engine",
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp",
+      "matched_functions": 21,
+      "total_functions": 21,
+      "text_bytes": 6908,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_xaudio_xenon_source",
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_source.cpp",
+      "matched_functions": 45,
+      "total_functions": 45,
+      "text_bytes": 12536,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "sound_xenon_shell",
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1168,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "static_string",
+      "tu_file": "src/source/foundation/baselib/datatypes/static_string.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 880,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "synchronization_object",
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 800,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "system_identity_xenon",
+      "tu_file": "src/source/foundation/baselib/system/system_identity_xenon.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 920,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "system_os_interface_xenon",
+      "tu_file": "src/source/foundation/baselib/system/system_os_interface_xenon.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 824,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "system_time",
+      "tu_file": "src/source/foundation/baselib/system/system_time.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 392,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_file_interface",
+      "tu_file": "src/source/omaha/tag_files/tag_file_interface.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 652,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_file_layout_persist",
+      "tu_file": "src/source/omaha/tag_files/tag_file_layout_persist.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "text_bytes": 3212,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_group_loading_interceptor_default",
+      "tu_file": "src/source/omaha/tag_files/tag_group_loading_interceptor_default.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 260,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_group_locations",
+      "tu_file": "src/source/omaha/tag_files/tag_group_locations.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 324,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_group_resource_visitor",
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 2468,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_group_stream_runtime",
+      "tu_file": "src/source/omaha/tag_files/tag_group_stream_runtime.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 4964,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_resource_cache_dpc",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 412,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_resource_cache_interfaces",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_interfaces.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 232,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_resource_handle_persist",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_handle_persist.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 832,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_resource_manager_simple",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_manager_simple.cpp",
+      "matched_functions": 110,
+      "total_functions": 110,
+      "text_bytes": 7464,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "tag_resource_shortcuts",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_shortcuts.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 264,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "thread_wrapper_tests",
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "text_bytes": 3628,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "uncompressed_static_data_codec",
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_static_data_codec.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 240,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "voice_ring_buffer_effect",
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 4056,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "walker_physics",
+      "tu_file": "src/source/omaha/physics/walker_physics.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 5948,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "work_unit",
+      "tu_file": "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 708,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
+    },
+    {
+      "cluster": "xaudio_output_ring_buffer",
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp",
+      "matched_functions": 28,
+      "total_functions": 28,
+      "text_bytes": 2132,
+      "commit": "1772d25",
+      "batch": "claude-batch-01"
     }
   ]
 }

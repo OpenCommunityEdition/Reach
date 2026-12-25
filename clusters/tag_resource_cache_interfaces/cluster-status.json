@@ -1,0 +1,45 @@
+{
+  "cluster": "tag_resource_cache_interfaces",
+  "target_pe_sha256": "dd9b94d5ce2dd9e1dc47c1520d363c444efdad538771c01b0854aa38d8148c93",
+  "compiler_version": "15.00.8153",
+  "total_functions": 1,
+  "byte_match_functions": 1,
+  "unique_bodies": 1,
+  "byte_match_text_bytes": 232,
+  "near_match_functions": 0,
+  "unmatched_functions": 0,
+  "padding_bytes_counted": 0,
+  "compile_errors": [],
+  "functions": [
+    {
+      "name": "get_permanent_resource_root_address@c_tag_resource_cache_file_datum_handler",
+      "symbol": "?get_permanent_resource_root_address@c_tag_resource_cache_file_datum_handler@@UAAPAXJ_N@Z",
+      "rva": "0x8361C630",
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_interfaces.cpp",
+      "match_status": "BYTE_MATCH",
+      "byte_match": true,
+      "size_bytes": 232,
+      "compiled_bytes": 232,
+      "match_pct": 100.0,
+      "relocations_verified": 10,
+      "body_hash": "8bdca37ec4f454b6",
+      "reason": "Exact 232B match (10 reloc sites verified)",
+      "flags_used": [
+        "/Isrc",
+        "/Isrc\\source",
+        "/D_XBOX",
+        "/nologo",
+        "/c",
+        "/Od",
+        "/DWIN32",
+        "/D_DEBUG",
+        "/D_CONSOLE",
+        "/D_MBCS",
+        "/DNULL=0",
+        "/DNOT_IMPLEMENTED=__assume(0)",
+        "/Dmangled_ppc=(void)",
+        "/GF"
+      ]
+    }
+  ]
+}

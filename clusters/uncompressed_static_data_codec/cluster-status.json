@@ -1,0 +1,45 @@
+{
+  "cluster": "uncompressed_static_data_codec",
+  "target_pe_sha256": "dd9b94d5ce2dd9e1dc47c1520d363c444efdad538771c01b0854aa38d8148c93",
+  "compiler_version": "15.00.8153",
+  "total_functions": 1,
+  "byte_match_functions": 1,
+  "unique_bodies": 1,
+  "byte_match_text_bytes": 240,
+  "near_match_functions": 0,
+  "unmatched_functions": 0,
+  "padding_bytes_counted": 0,
+  "compile_errors": [],
+  "functions": [
+    {
+      "name": "byteswap_animation@c_uncompressed_static_data_codec",
+      "symbol": "?byteswap_animation@c_uncompressed_static_data_codec@@SAXPAUs_animation_codec_header@@J_N@Z",
+      "rva": "0x83687900",
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_static_data_codec.cpp",
+      "match_status": "BYTE_MATCH",
+      "byte_match": true,
+      "size_bytes": 240,
+      "compiled_bytes": 240,
+      "match_pct": 100.0,
+      "relocations_verified": 8,
+      "body_hash": "32456f161500e23e",
+      "reason": "Exact 240B match (8 reloc sites verified)",
+      "flags_used": [
+        "/Isrc",
+        "/Isrc\\source",
+        "/D_XBOX",
+        "/nologo",
+        "/c",
+        "/Od",
+        "/DWIN32",
+        "/D_DEBUG",
+        "/D_CONSOLE",
+        "/D_MBCS",
+        "/DNULL=0",
+        "/DNOT_IMPLEMENTED=__assume(0)",
+        "/Dmangled_ppc=(void)",
+        "/GF"
+      ]
+    }
+  ]
+}

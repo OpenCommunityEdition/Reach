@@ -1,0 +1,45 @@
+{
+  "cluster": "bitmap_tight_bounds_definitions",
+  "target_pe_sha256": "dd9b94d5ce2dd9e1dc47c1520d363c444efdad538771c01b0854aa38d8148c93",
+  "compiler_version": "15.00.8153",
+  "total_functions": 1,
+  "byte_match_functions": 1,
+  "unique_bodies": 1,
+  "byte_match_text_bytes": 56,
+  "near_match_functions": 0,
+  "unmatched_functions": 0,
+  "padding_bytes_counted": 0,
+  "compile_errors": [],
+  "functions": [
+    {
+      "name": "__Ebitmap_tight_bounds_block_def_struct_definition_vtable_shim",
+      "symbol": "??__Ebitmap_tight_bounds_block_def_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FF1490",
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tight_bounds_definitions.cpp",
+      "match_status": "BYTE_MATCH",
+      "byte_match": true,
+      "size_bytes": 56,
+      "compiled_bytes": 56,
+      "match_pct": 100.0,
+      "relocations_verified": 7,
+      "body_hash": "62be76889fa0f386",
+      "reason": "Exact 56B match (7 reloc sites verified)",
+      "flags_used": [
+        "/Isrc",
+        "/Isrc\\source",
+        "/D_XBOX",
+        "/nologo",
+        "/c",
+        "/Od",
+        "/DWIN32",
+        "/D_DEBUG",
+        "/D_CONSOLE",
+        "/D_MBCS",
+        "/DNULL=0",
+        "/DNOT_IMPLEMENTED=__assume(0)",
+        "/Dmangled_ppc=(void)",
+        "/GF"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "cluster": "system_time",
+  "description": "System date and time printing (1 functions, 392B .text)",
+  "tus": [
+    "src/source/foundation/baselib/system/system_time.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/system/system_time.h"
+  ],
+  "functions": [
+    {
+      "name": "system_print_date_and_time",
+      "symbol": "?system_print_date_and_time@@YAXW4e_date_and_time_print_format@@PADJ@Z",
+      "rva": "0x8373b1d8",
+      "size_bytes": 392,
+      "tu_file": "src/source/foundation/baselib/system/system_time.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/foundation/baselib/system/system_time.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

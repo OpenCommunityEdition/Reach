@@ -10,6 +10,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_network_message_maximum_size = 131072
+};
+
 enum e_network_message_type
 {
     _network_message_type_ping = 0,

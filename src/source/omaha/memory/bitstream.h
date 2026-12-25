@@ -104,6 +104,8 @@ private:
 public:
     void writing_potential_bytes(long potential_bytes);
     void append(c_bitstream const * other);
+    void write_identifier(char const * identifier);
+    void read_identifier(char const * identifier);
 
     void write_bool(char const * name, bool value);
     bool read_bool(char const * name);

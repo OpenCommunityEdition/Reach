@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T08:40:25Z",
+  "updated_at": "2026-12-25T08:41:21Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1239,6 +1239,11 @@
       "tu_file": "src/source/omaha/physics/collisions.cpp",
       "category": "time_boxed_partial_probe",
       "reason": "106/109 (42,448B); collision_test_line_attached @ 0x82f86dc8 (1532B) folds two addi the target keeps, its helper ctor @ 0x82f873c8 depends on it, collision_move_point @ 0x82f89290 (8804B) is 98.4% with a register rotation from +0x3a4. Source on local branch claude/a119 @ f0f1bce6"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp",
+      "category": "decrement_temp_spill",
+      "reason": "AddRef/Release (known blocker 3) match only with rearranged source (`operator delete` on a named copy of this); not accepted. Landed by mistake in batch 1 and withdrawn. Source on local branch claude/a077 @ 33d9ac59"
     }
   ],
   "sprint_clusters": [
@@ -2681,15 +2686,6 @@
       "matched_functions": 1,
       "total_functions": 1,
       "text_bytes": 240,
-      "commit": "1772d25",
-      "batch": "claude-batch-01"
-    },
-    {
-      "cluster": "voice_ring_buffer_effect",
-      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp",
-      "matched_functions": 35,
-      "total_functions": 35,
-      "text_bytes": 4056,
       "commit": "1772d25",
       "batch": "claude-batch-01"
     },

@@ -1,13 +1,6 @@
-#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\sound\\xenon\\dsp\\voice_ring_buffer_effect.cpp"
-
 /* ---------- headers */
 
 #include "omaha\sound\xenon\dsp\voice_ring_buffer_effect.h"
-
-#include "core\corelib\cseries\cseries_asserts.h"
-#include "omaha\math\real_math.h"
-
-#include <math.h>
 
 /* ---------- constants */
 
@@ -17,214 +10,216 @@
 
 /* ---------- globals */
 
-float c_voice_headset_ring_buffer_effect::x_remote_voice_boost = 0.0f;
-
 /* ---------- public code */
 
-c_voice_headset_ring_buffer_effect::c_voice_headset_ring_buffer_effect(e_voice_headset_ring_buffer_mode mode, void * context)
-{
-	m_mode = mode;
-	m_context = context;
-	m_reference_count = 1;
-	m_output_ring_buffer = static_cast<c_xaudio_output_ring_buffer *>(context);
-}
-
-long c_voice_headset_ring_buffer_effect::Initialize(XAUDIOFXINIT const * pInit, IXAudioBatchAllocator * pAllocator)
-{
-	long result = 0;
-	return result;
-}
-
-long c_voice_headset_ring_buffer_effect::Process(IXAudioFrameBuffer * pInputBuffer, IXAudioFrameBuffer * pOutputBuffer)
-{
-	assert_tag_debug_untracked_jul_11_2011(70, pInputBuffer);
-
-	unsigned short samples_per_frame = XAUDIOFRAMESIZE_NATIVE;
-	long result = 0;
-	XAUDIOFRAMEBUFDATA FrameBufferData;
-	pInputBuffer->GetProcessingData(&FrameBufferData);
-	assert_tag_debug_untracked_jul_11_2011(77, XAUDIOSAMPLETYPE_NATIVE == FrameBufferData.Format.SampleType);
-
-	if (m_output_ring_buffer)
-	{
-		if (m_mode == _voice_headset_ring_buffer_mode_mixbin)
-		{
-			for (long channel_index = 0; channel_index < FrameBufferData.Format.ChannelCount; channel_index++)
-			{
-				m_output_ring_buffer->accumulate_current_frame_output(channel_index, make_wrapped_array(FrameBufferData.pSampleBuffer + channel_index * samples_per_frame, samples_per_frame));
-			}
-
-			pInputBuffer->Unprepare();
-		}
-		else if (m_mode == _voice_headset_ring_buffer_mode_output)
-		{
-			for (long channel_index = 0; channel_index < FrameBufferData.Format.ChannelCount; channel_index++)
-			{
-				float const * last_frame_output = m_output_ring_buffer->get_last_frame_output(channel_index);
-				c_wrapped_array<float> samples(FrameBufferData.pSampleBuffer + channel_index * samples_per_frame, samples_per_frame);
-
-				if (last_frame_output)
-				{
-					for (long sample_index = 0; sample_index < samples_per_frame; sample_index++)
-					{
-						samples[sample_index] += last_frame_output[sample_index] + samples[sample_index] * x_remote_voice_boost;
-					}
-				}
-				else
-				{
-					for (long sample_index = 0; sample_index < samples_per_frame; sample_index++)
-					{
-						samples[sample_index] += 1.0f + x_remote_voice_boost;
-					}
-				}
-			}
-		}
-	}
-
-	return result;
-}
-
-long c_voice_headset_ring_buffer_effect::GetInfo(XAUDIOFXINFO * pInfo)
-{
-	assert_tag_debug_untracked_jul_11_2011(128, pInfo);
-
-	pInfo->ProcessMode = m_mode == _voice_headset_ring_buffer_mode_mixbin ? 2 : (m_mode == _voice_headset_ring_buffer_mode_output ? 1 : 2);
-	pInfo->ParameterCount = 0;
-
-	return 0;
-}
-
-long c_voice_headset_ring_buffer_effect::GetParam(unsigned char ParamID, unsigned char ParamType, XAUDIOFXPARAM * pParam)
-{
-	assert_tag_debug_untracked_jul_11_2011(141, pParam);
-
-	XAUDIOFXPARAM parameter = { 0.0f };
-	long result = 0;
-
-	XAudioLock(XAUDIOLOCKTYPE_LOCK);
-	switch (ParamID)
-	{
-	default:
-		result = 0x80004005;
-		break;
-	}
-	*pParam = parameter;
-	XAudioLock(XAUDIOLOCKTYPE_UNLOCK);
-
-	return result;
-}
-
-long c_voice_headset_ring_buffer_effect::SetParam(unsigned char ParamID, unsigned char ParamType, XAUDIOFXPARAM const * pParam)
-{
-	long result = 0;
-
-	assert_tag_debug_untracked_jul_11_2011(168, pParam);
-
-	XAudioLock(XAUDIOLOCKTYPE_LOCK);
-	switch (ParamID)
-	{
-	default:
-		result = 0x80004005;
-		break;
-	}
-	XAudioLock(XAUDIOLOCKTYPE_UNLOCK);
-
-	return result;
-}
-
-long c_voice_headset_ring_buffer_effect::GetContext(void ** ppvContext)
-{
-	assert_tag_debug_untracked_jul_11_2011(190, ppvContext);
-
-	*ppvContext = m_context;
-
-	return 0;
-}
-
-long c_voice_headset_ring_buffer_effect::xaudio_fx_query_size(XAUDIOFXINIT const * pInit, unsigned long * pEffectSize)
-{
-	assert_tag_debug_untracked_jul_11_2011(204, pInit);
-	assert_tag_debug_untracked_jul_11_2011(205, pEffectSize);
-
-	*pEffectSize = sizeof(c_voice_headset_ring_buffer_effect);
-
-	return 0;
-}
-
-long c_voice_headset_ring_buffer_effect::xaudio_fx_create_mixbin_effect(XAUDIOFXINIT const * pInit, IXAudioBatchAllocator * pAllocator, IXAudioEffect ** ppEffect)
-{
-	assert_tag_debug_untracked_jul_11_2011(221, pInit);
-	assert_tag_debug_untracked_jul_11_2011(222, ppEffect);
-	assert_tag_debug_untracked_jul_11_2011(223, pAllocator);
-
-	long result = 0;
-	c_voice_headset_ring_buffer_effect * voice_effect = NULL;
-
-	voice_effect = new(pAllocator) c_voice_headset_ring_buffer_effect(_voice_headset_ring_buffer_mode_mixbin, pInit->pContext);
-	voice_effect->Initialize(pInit, pAllocator);
-	*ppEffect = voice_effect;
-
-	return result;
-}
-
-long c_voice_headset_ring_buffer_effect::xaudio_fx_create_output_effect(XAUDIOFXINIT const * pInit, IXAudioBatchAllocator * pAllocator, IXAudioEffect ** ppEffect)
-{
-	assert_tag_debug_untracked_jul_11_2011(241, pInit);
-	assert_tag_debug_untracked_jul_11_2011(242, ppEffect);
-	assert_tag_debug_untracked_jul_11_2011(243, pAllocator);
-
-	long result = 0;
-	c_voice_headset_ring_buffer_effect * voice_effect = NULL;
-
-	voice_effect = new(pAllocator) c_voice_headset_ring_buffer_effect(_voice_headset_ring_buffer_mode_output, pInit->pContext);
-	voice_effect->Initialize(pInit, pAllocator);
-	*ppEffect = voice_effect;
-
-	return result;
-}
-
-void * c_voice_headset_ring_buffer_effect::operator new(unsigned int size, IXAudioBatchAllocator * allocator)
-{
-	return allocator->Allocate(size);
-}
-
-unsigned long c_voice_headset_ring_buffer_effect::AddRef(void)
-{
-	unsigned long reference_count = m_reference_count + 1;
-	m_reference_count = reference_count;
-	return reference_count;
-}
-
-unsigned long c_voice_headset_ring_buffer_effect::Release(void)
-{
-	void * allocation;
-	unsigned long remaining_reference_count = m_reference_count - 1;
-	m_reference_count = remaining_reference_count;
-
-	if (remaining_reference_count == 0)
-	{
-		allocation = this;
-		operator delete(allocation);
-		return 0;
-	}
-	else
-	{
-		return m_reference_count;
-	}
-}
-
-void c_voice_headset_ring_buffer_effect::operator delete(void * pointer)
-{
-}
-
-void c_voice_headset_ring_buffer_effect::set_remote_voice_boost(float remote_voice_boost)
-{
-	if (!realcmp(x_remote_voice_boost, remote_voice_boost))
-	{
-		XAudioLock(XAUDIOLOCKTYPE_LOCK);
-		x_remote_voice_boost = remote_voice_boost;
-		XAudioLock(XAUDIOLOCKTYPE_UNLOCK);
-	}
-}
-
 /* ---------- private code */
+
+/* ---------- reverse engineering */
+
+// private: static float c_voice_headset_ring_buffer_effect::x_remote_voice_boost; // "?x_remote_voice_boost@c_voice_headset_ring_buffer_effect@@0MA"
+
+// public: c_voice_headset_ring_buffer_effect::c_voice_headset_ring_buffer_effect(enum e_voice_headset_ring_buffer_mode, void *);
+// public: IXAudioEffect::IXAudioEffect(void);
+// public: IXAudioRefCount::IXAudioRefCount(void);
+// public: virtual long c_voice_headset_ring_buffer_effect::Initialize(struct XAUDIOFXINIT const *, struct IXAudioBatchAllocator *);
+// public: virtual long c_voice_headset_ring_buffer_effect::Process(struct IXAudioFrameBuffer *, struct IXAudioFrameBuffer *);
+// public: virtual long c_voice_headset_ring_buffer_effect::GetInfo(struct XAUDIOFXINFO *);
+// public: virtual long c_voice_headset_ring_buffer_effect::GetParam(unsigned char, unsigned char, union XAUDIOFXPARAM *);
+// public: virtual long c_voice_headset_ring_buffer_effect::SetParam(unsigned char, unsigned char, union XAUDIOFXPARAM const *);
+// public: virtual long c_voice_headset_ring_buffer_effect::GetContext(void **);
+// public: static long c_voice_headset_ring_buffer_effect::xaudio_fx_query_size(struct XAUDIOFXINIT const *, unsigned long *);
+// public: static long c_voice_headset_ring_buffer_effect::xaudio_fx_create_mixbin_effect(struct XAUDIOFXINIT const *, struct IXAudioBatchAllocator *, struct IXAudioEffect **);
+// public: static void * c_voice_headset_ring_buffer_effect::operator new(unsigned int, struct IXAudioBatchAllocator *);
+// public: static long c_voice_headset_ring_buffer_effect::xaudio_fx_create_output_effect(struct XAUDIOFXINIT const *, struct IXAudioBatchAllocator *, struct IXAudioEffect **);
+// public: virtual unsigned long c_voice_headset_ring_buffer_effect::AddRef(void);
+// public: virtual unsigned long c_voice_headset_ring_buffer_effect::Release(void);
+// public: static void c_voice_headset_ring_buffer_effect::operator delete(void *);
+// public: static void c_voice_headset_ring_buffer_effect::set_remote_voice_boost(float);
+// public: c_wrapped_array<float>::c_wrapped_array<float>(float *, long);
+// public: float & c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::operator[](long);
+// public: void c_wrapped_array_no_init<float>::set_elements(float *, long);
+// public: float * c_wrapped_array_no_init<float>::begin(void);
+// public: bool c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::valid_index(long) const;
+// public: class c_wrapped_array_no_init<float> * c_recursive_template_pattern<class c_wrapped_array_no_init<float> >::get_super_class(void);
+// public: long c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::count(void) const;
+// public: long c_wrapped_array_no_init<float>::count(void) const;
+// public: class c_wrapped_array_no_init<float> const * c_recursive_template_pattern<class c_wrapped_array_no_init<float> >::get_super_class(void) const;
+// class c_wrapped_array<float> make_wrapped_array<float>(float *, long);
+// public: c_wrapped_array<float const>::ctor<float>(class c_wrapped_array<float> const &);
+// public: float const * c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::get_elements(void) const;
+// public: void c_wrapped_array_no_init<float const>::set_elements(float const *, long);
+// public: float const * c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::begin(void) const;
+// public: float const * c_wrapped_array_no_init<float>::begin(void) const;
+// public: long IXAudioFrameBuffer::GetProcessingData(struct XAUDIOFRAMEBUFDATA *);
+// public: long IXAudioFrameBuffer::Unprepare(void);
+
+//public: c_voice_headset_ring_buffer_effect::c_voice_headset_ring_buffer_effect(enum e_voice_headset_ring_buffer_mode, void *)
+//{
+//    mangled_ppc("??0c_voice_headset_ring_buffer_effect@@QAA@W4e_voice_headset_ring_buffer_mode@@PAX@Z");
+//};
+
+//public: IXAudioEffect::IXAudioEffect(void)
+//{
+//    mangled_ppc("??0IXAudioEffect@@QAA@XZ");
+//};
+
+//public: IXAudioRefCount::IXAudioRefCount(void)
+//{
+//    mangled_ppc("??0IXAudioRefCount@@QAA@XZ");
+//};
+
+//public: virtual long c_voice_headset_ring_buffer_effect::Initialize(struct XAUDIOFXINIT const *, struct IXAudioBatchAllocator *)
+//{
+//    mangled_ppc("?Initialize@c_voice_headset_ring_buffer_effect@@UAAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@@Z");
+//};
+
+//public: virtual long c_voice_headset_ring_buffer_effect::Process(struct IXAudioFrameBuffer *, struct IXAudioFrameBuffer *)
+//{
+//    mangled_ppc("?Process@c_voice_headset_ring_buffer_effect@@UAAJPAUIXAudioFrameBuffer@@0@Z");
+//};
+
+//public: virtual long c_voice_headset_ring_buffer_effect::GetInfo(struct XAUDIOFXINFO *)
+//{
+//    mangled_ppc("?GetInfo@c_voice_headset_ring_buffer_effect@@UAAJPAUXAUDIOFXINFO@@@Z");
+//};
+
+//public: virtual long c_voice_headset_ring_buffer_effect::GetParam(unsigned char, unsigned char, union XAUDIOFXPARAM *)
+//{
+//    mangled_ppc("?GetParam@c_voice_headset_ring_buffer_effect@@UAAJEEPATXAUDIOFXPARAM@@@Z");
+//};
+
+//public: virtual long c_voice_headset_ring_buffer_effect::SetParam(unsigned char, unsigned char, union XAUDIOFXPARAM const *)
+//{
+//    mangled_ppc("?SetParam@c_voice_headset_ring_buffer_effect@@UAAJEEPBTXAUDIOFXPARAM@@@Z");
+//};
+
+//public: virtual long c_voice_headset_ring_buffer_effect::GetContext(void **)
+//{
+//    mangled_ppc("?GetContext@c_voice_headset_ring_buffer_effect@@UAAJPAPAX@Z");
+//};
+
+//public: static long c_voice_headset_ring_buffer_effect::xaudio_fx_query_size(struct XAUDIOFXINIT const *, unsigned long *)
+//{
+//    mangled_ppc("?xaudio_fx_query_size@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAK@Z");
+//};
+
+//public: static long c_voice_headset_ring_buffer_effect::xaudio_fx_create_mixbin_effect(struct XAUDIOFXINIT const *, struct IXAudioBatchAllocator *, struct IXAudioEffect **)
+//{
+//    mangled_ppc("?xaudio_fx_create_mixbin_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z");
+//};
+
+//public: static void * c_voice_headset_ring_buffer_effect::operator new(unsigned int, struct IXAudioBatchAllocator *)
+//{
+//    mangled_ppc("??2c_voice_headset_ring_buffer_effect@@SAPAXIPAUIXAudioBatchAllocator@@@Z");
+//};
+
+//public: static long c_voice_headset_ring_buffer_effect::xaudio_fx_create_output_effect(struct XAUDIOFXINIT const *, struct IXAudioBatchAllocator *, struct IXAudioEffect **)
+//{
+//    mangled_ppc("?xaudio_fx_create_output_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z");
+//};
+
+//public: virtual unsigned long c_voice_headset_ring_buffer_effect::AddRef(void)
+//{
+//    mangled_ppc("?AddRef@c_voice_headset_ring_buffer_effect@@UAAKXZ");
+//};
+
+//public: virtual unsigned long c_voice_headset_ring_buffer_effect::Release(void)
+//{
+//    mangled_ppc("?Release@c_voice_headset_ring_buffer_effect@@UAAKXZ");
+//};
+
+//public: static void c_voice_headset_ring_buffer_effect::operator delete(void *)
+//{
+//    mangled_ppc("??3c_voice_headset_ring_buffer_effect@@SAXPAX@Z");
+//};
+
+//public: static void c_voice_headset_ring_buffer_effect::set_remote_voice_boost(float)
+//{
+//    mangled_ppc("?set_remote_voice_boost@c_voice_headset_ring_buffer_effect@@SAXM@Z");
+//};
+
+//public: c_wrapped_array<float>::c_wrapped_array<float>(float *, long)
+//{
+//    mangled_ppc("??0?$c_wrapped_array@M@@QAA@PAMJ@Z");
+//};
+
+//public: float & c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::operator[](long)
+//{
+//    mangled_ppc("??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QAAAAMJ@Z");
+//};
+
+//public: void c_wrapped_array_no_init<float>::set_elements(float *, long)
+//{
+//    mangled_ppc("?set_elements@?$c_wrapped_array_no_init@M@@QAAXPAMJ@Z");
+//};
+
+//public: float * c_wrapped_array_no_init<float>::begin(void)
+//{
+//    mangled_ppc("?begin@?$c_wrapped_array_no_init@M@@QAAPAMXZ");
+//};
+
+//public: bool c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::valid_index(long) const
+//{
+//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBA_NJ@Z");
+//};
+
+//public: class c_wrapped_array_no_init<float> * c_recursive_template_pattern<class c_wrapped_array_no_init<float> >::get_super_class(void)
+//{
+//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@M@@@@QAAPAV?$c_wrapped_array_no_init@M@@XZ");
+//};
+
+//public: long c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::count(void) const
+//{
+//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBAJXZ");
+//};
+
+//public: long c_wrapped_array_no_init<float>::count(void) const
+//{
+//    mangled_ppc("?count@?$c_wrapped_array_no_init@M@@QBAJXZ");
+//};
+
+//public: class c_wrapped_array_no_init<float> const * c_recursive_template_pattern<class c_wrapped_array_no_init<float> >::get_super_class(void) const
+//{
+//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@M@@@@QBAPBV?$c_wrapped_array_no_init@M@@XZ");
+//};
+
+//class c_wrapped_array<float> make_wrapped_array<float>(float *, long)
+//{
+//    mangled_ppc("??$make_wrapped_array@M@@YA?AV?$c_wrapped_array@M@@PAMJ@Z");
+//};
+
+//public: c_wrapped_array<float const>::ctor<float>(class c_wrapped_array<float> const &)
+//{
+//    mangled_ppc("??$?0M@?$c_wrapped_array@$$CBM@@QAA@ABV?$c_wrapped_array@M@@@Z");
+//};
+
+//public: float const * c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::get_elements(void) const
+//{
+//    mangled_ppc("?get_elements@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBAPBMXZ");
+//};
+
+//public: void c_wrapped_array_no_init<float const>::set_elements(float const *, long)
+//{
+//    mangled_ppc("?set_elements@?$c_wrapped_array_no_init@$$CBM@@QAAXPBMJ@Z");
+//};
+
+//public: float const * c_array_operator_interface<class c_wrapped_array_no_init<float>, float>::begin(void) const
+//{
+//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBAPBMXZ");
+//};
+
+//public: float const * c_wrapped_array_no_init<float>::begin(void) const
+//{
+//    mangled_ppc("?begin@?$c_wrapped_array_no_init@M@@QBAPBMXZ");
+//};
+
+//public: long IXAudioFrameBuffer::GetProcessingData(struct XAUDIOFRAMEBUFDATA *)
+//{
+//    mangled_ppc("?GetProcessingData@IXAudioFrameBuffer@@QAAJPAUXAUDIOFRAMEBUFDATA@@@Z");
+//};
+
+//public: long IXAudioFrameBuffer::Unprepare(void)
+//{
+//    mangled_ppc("?Unprepare@IXAudioFrameBuffer@@QAAJXZ");
+//};
+

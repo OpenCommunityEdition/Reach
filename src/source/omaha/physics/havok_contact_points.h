@@ -2,6 +2,10 @@
 #ifndef __HAVOK_CONTACT_POINTS_H__
 #define __HAVOK_CONTACT_POINTS_H__
 
+/* ---------- headers */
+
+#include "omaha\math\real_math.h"
+
 /* ---------- definitions */
 
 class c_havok_contact_point
@@ -9,6 +13,7 @@ class c_havok_contact_point
 public:
     void set_impact_datum_index(long index);
     long get_rigid_body_index_a(void) const;
+    vector3d const * get_normal(void) const;
 
 private:
     unsigned char m_data[80];

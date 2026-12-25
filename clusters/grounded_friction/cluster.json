@@ -1,0 +1,75 @@
+{
+  "cluster": "grounded_friction",
+  "description": "Grounded item friction component: contact slope tracking and velocity damping (9 functions, 2660B .text)",
+  "tus": [
+    "src/source/omaha/physics/grounded_friction.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/grounded_friction.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_grounded_friction_component",
+      "symbol": "?initialize@c_grounded_friction_component@@QAAXJ@Z",
+      "rva": "0x8322eab0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "update@c_grounded_friction_component",
+      "symbol": "?update@c_grounded_friction_component@@QAAXPAUs_grounded_friction_update_input@@@Z",
+      "rva": "0x8322eb50",
+      "size_bytes": 1332,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "notify_of_acceleration@c_grounded_friction_component",
+      "symbol": "?notify_of_acceleration@c_grounded_friction_component@@QAAXPBTvector3d@@PAUs_grounded_friction_definition@@@Z",
+      "rva": "0x8322f088",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "find_flattest_contact_surface@c_grounded_friction_component",
+      "symbol": "?find_flattest_contact_surface@c_grounded_friction_component@@AAA_NPAM@Z",
+      "rva": "0x8322f0e0",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@M$02@@SAJXZ",
+      "rva": "0x8322f280",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@M$02@@QAAAAMJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@M$02@@QAAAAMJ@Z",
+      "rva": "0x8322f288",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "array_index_min_and_max@V",
+      "symbol": "??$array_index_min_and_max@V?$s_static_array@M$02@@@@YAXABV?$s_static_array@M$02@@JPAJ1@Z",
+      "rva": "0x8322f310",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@M$02@@SA_NJ@Z",
+      "rva": "0x8322f458",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@M$02@@QBAABMJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@M$02@@QBAABMJ@Z",
+      "rva": "0x8322f498",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp"
+    }
+  ]
+}

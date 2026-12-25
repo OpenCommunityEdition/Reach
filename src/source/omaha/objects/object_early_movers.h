@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern bool object_get_early_mover_local_space_velocity(long object_index, vector3d * linear_velocity, vector3d * angular_velocity, bool localized_physics_early_movers_only, bool current);
 
 /* ---------- globals */
 

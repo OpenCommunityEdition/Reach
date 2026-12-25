@@ -549,6 +549,8 @@ extern vector2d * project_vector3d(vector3d const * v3d, short projection, bool 
 extern float triple_product3d(vector3d const * v0, vector3d const * v1, vector3d const * v2);
 extern vector3d * vector3d_from_euler_angles2d(vector3d * vector, euler_angles2d const * angles);
 extern real log10(real x);
+extern float arccosine(float cosine);
+extern float real_map_linear_intervals(float input_minimum, float input_maximum, float output_minimum, float output_maximum, float input);
 
 extern void matrix4x3_from_point_and_quaternion(real_matrix4x3 * matrix, real_point3d const * point, real32_quaternion const * quaternion);
 extern void matrix4x3_multiply(real_matrix4x3 const * __restrict left, real_matrix4x3 const * __restrict right, real_matrix4x3 * __restrict output);

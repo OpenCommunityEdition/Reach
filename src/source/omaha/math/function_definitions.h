@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+class c_function_definition
+{
+public:
+    float evaluate_scalar(float input, float range) const;
+
+private:
+    unsigned char m_data[20];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

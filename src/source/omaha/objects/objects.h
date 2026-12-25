@@ -218,6 +218,8 @@ extern char const * object_describe(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
+extern void object_get_velocities(long object_index, vector3d * linear_velocity, vector3d * angular_velocity);
+extern void object_set_velocities(long object_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
 extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
 extern long unit_get_current_or_last_weak_player_index(long unit_index);
 

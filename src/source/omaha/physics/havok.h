@@ -312,6 +312,7 @@ extern void havok_load_from_game_state(long game_state_proc_flags);
 extern bool havok_must_rebuild_environment_when_tag_of_this_group_changes(long tag_index);
 extern void havok_prepare_for_tag_reload(void);
 extern void havok_recover_from_tag_reload(bool rebuild_environment);
+extern long havok_last_state_reset_time_get(void);
 
 /* ---------- globals */
 

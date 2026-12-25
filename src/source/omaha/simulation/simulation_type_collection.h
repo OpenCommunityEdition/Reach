@@ -5,13 +5,24 @@
 /* ---------- headers */
 
 #include "omaha\simulation\game_interface\simulation_game_entities.h"
+#include "omaha\simulation\game_interface\simulation_game_events.h"
 #include "omaha\simulation\simulation_entity_encoding.h"
 
 /* ---------- constants */
 
+enum
+{
+    k_simulation_entity_type_maximum_count = 32,
+    k_simulation_event_type_maximum_count = 64,
+    k_simulation_entity_maximum_state_data_size = 4096,
+    k_simulation_entity_maximum_creation_data_size = 128,
+    k_simulation_entity_maximum_update_flag_count = 64,
+};
+
 /* ---------- definitions */
 
 class c_bitstream;
+class c_simulation_event_definition;
 struct s_simulation_entity;
 struct s_simulation_view_telemetry_data;
 struct s_entity_evaluate_update_inputs;
@@ -56,7 +67,20 @@ public:
 class c_simulation_type_collection
 {
 public:
+    void clear_types(void);
+    void finish_types(long entity_type_count, long event_type_count);
+    void register_entity_definition(e_simulation_entity_type entity_type, c_simulation_entity_definition * entity_definition);
     c_simulation_entity_definition * get_entity_definition(e_simulation_entity_type entity_type) const;
+    char const * get_entity_type_name(e_simulation_entity_type entity_type) const;
+    void register_event_definition(e_simulation_event_type event_type, c_simulation_event_definition * event_definition);
+    c_simulation_event_definition * get_event_definition(e_simulation_event_type event_type) const;
+    char const * get_event_type_name(e_simulation_event_type event_type) const;
+
+private:
+    long m_entity_type_count;
+    c_simulation_entity_definition * m_entity_definitions[k_simulation_entity_type_maximum_count];
+    long m_event_type_count;
+    c_simulation_event_definition * m_event_definitions[k_simulation_event_type_maximum_count];
 };
 
 /* ---------- prototypes */

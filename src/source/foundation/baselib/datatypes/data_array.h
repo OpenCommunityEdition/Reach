@@ -97,6 +97,7 @@ extern long data_previous_index(s_data_array const * data, long datum_index);
 extern long data_next_index(s_data_array const * data, long datum_index);
 extern long data_get_count(s_data_array const * data);
 extern bool data_is_empty(s_data_array const * data);
+extern bool data_is_full(s_data_array const * data);
 extern long data_get_watermark(s_data_array const * data);
 extern void data_set_new_base_address(s_data_array ** address, s_data_array * data);
 

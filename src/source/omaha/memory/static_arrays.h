@@ -140,6 +140,7 @@ public:
     static c_flags_no_init make_mask_from_range(t_enum first_bit, t_enum last_bit);
     bool test(t_enum bit) const;
     bool test_range(t_enum first_bit, t_enum last_bit) const;
+    bool any_flagged_outside_range(t_enum first_bit, t_enum last_bit) const;
     void set(t_enum bit, bool enable);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
     long count_set(void) const;

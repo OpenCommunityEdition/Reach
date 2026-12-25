@@ -5,6 +5,8 @@
 /* ---------- headers */
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cache\security_functions.h"
+#include "omaha\networking\logic\storage\network_storage_cache.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
@@ -20,22 +22,35 @@ enum e_network_storage_file_state
     _network_storage_file_state_failed = 3,
 };
 
+enum e_network_file_load_status
+{
+    _network_file_load_none = 0,
+    _network_file_load_in_progress = 1,
+    _network_files_load_complete = 2,
+    _network_files_load_error = 3,
+};
+
 /* ---------- definitions */
 
 struct s_network_configuration;
 
+struct s_online_file_manifest_entry
+{
+    s_network_storage_cache_key cache_key; // 0x00
+    s_network_http_request_hash hash; // 0x54
+};
+
+struct s_online_file_manifest_runtime
+{
+    long entry_count; // 0x00
+    s_online_file_manifest_entry entries[128]; // 0x04
+};
+
 class c_network_storage_file_base
 {
 public:
-    bool failed(void) const
-    {
-        return m_state == _network_storage_file_state_failed;
-    }
-
-    bool ready_with_data(void) const
-    {
-        return m_state == _network_storage_file_state_ready_with_data;
-    }
+    bool failed(void) const;
+    bool ready_with_data(void) const;
 
 protected:
     unsigned char m_pad_00[0x34];
@@ -54,10 +69,19 @@ public:
     }
 };
 
+class c_network_storage_file_online_file_manifest :
+    public c_network_storage_file_base
+{
+public:
+    s_online_file_manifest_runtime const * get(void) const;
+};
+
 struct s_network_storage_title_files
 {
     unsigned char m_pad_00[0x10F84];
-    c_blf_simple_network_storage_file<s_network_configuration> network_configuration;
+    c_blf_simple_network_storage_file<s_network_configuration> network_configuration; // 0x10F84
+    unsigned char m_pad_10FBC[0x53EC];
+    c_network_storage_file_online_file_manifest online_file_manifest; // 0x163A8
 };
 
 /* ---------- prototypes */
@@ -72,4 +96,3 @@ extern bool create_configuration_file(char const * filename, void const * buffer
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __NETWORK_STORAGE_FILES_H__
-

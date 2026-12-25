@@ -1,0 +1,302 @@
+{
+  "cluster": "rasterizer_geometry",
+  "description": "Swarm Batch 4: source/omaha/rasterizer/rasterizer_geometry.cpp (41 funcs, 6112B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_geometry.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/rasterizer/rasterizer_shaders.h",
+    "src/source/omaha/rasterizer/rasterizer_vertex_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "set@c_rasterizer_vertex_buffer",
+      "symbol": "?set@c_rasterizer_vertex_buffer@@QAAXW4e_vertex_buffer_declaration@@JJ@Z",
+      "rva": "0x826D4578",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "create@c_rasterizer_vertex_buffer_factory_interface",
+      "symbol": "?create@c_rasterizer_vertex_buffer_factory_interface@@SA_NPAVc_rasterizer_vertex_buffer@@W4e_vertex_buffer_declaration@@JPBXJ@Z",
+      "rva": "0x826D4620",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "set_d3d_buffer@c_rasterizer_vertex_buffer",
+      "symbol": "?set_d3d_buffer@c_rasterizer_vertex_buffer@@QAAXPAUD3DVertexBuffer@@@Z",
+      "rva": "0x826D4808",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "read_lock@c_rasterizer_vertex_buffer_factory_interface",
+      "symbol": "?read_lock@c_rasterizer_vertex_buffer_factory_interface@@SAPBXPAVc_rasterizer_vertex_buffer@@_N@Z",
+      "rva": "0x826D4820",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "get_vertex_stride@c_rasterizer_vertex_buffer",
+      "symbol": "?get_vertex_stride@c_rasterizer_vertex_buffer@@QBAEXZ",
+      "rva": "0x826D4A50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "GPU_CONVERT_CPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "symbol": "GPU_CONVERT_CPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "rva": "0x826D4A60",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "GPU_CONVERT_CPU_TO_GPU_ADDRESS",
+      "symbol": "GPU_CONVERT_CPU_TO_GPU_ADDRESS",
+      "rva": "0x826D4A90",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "GPU_CONVERT_GPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "symbol": "GPU_CONVERT_GPU_TO_CPU_CACHED_READONLY_ADDRESS",
+      "rva": "0x826D4AB8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "write_lock@c_rasterizer_vertex_buffer_factory_interface",
+      "symbol": "?write_lock@c_rasterizer_vertex_buffer_factory_interface@@SAPAXPAVc_rasterizer_vertex_buffer@@@Z",
+      "rva": "0x826D4AD0",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "unlock@c_rasterizer_vertex_buffer_factory_interface",
+      "symbol": "?unlock@c_rasterizer_vertex_buffer_factory_interface@@SA_NPAVc_rasterizer_vertex_buffer@@@Z",
+      "rva": "0x826D4CE8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "release@c_rasterizer_vertex_buffer_factory_interface",
+      "symbol": "?release@c_rasterizer_vertex_buffer_factory_interface@@SAXPAVc_rasterizer_vertex_buffer@@@Z",
+      "rva": "0x826D4E18",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "delete_proc@c_rasterizer_vertex_buffer",
+      "symbol": "?delete_proc@c_rasterizer_vertex_buffer@@SAXPAX@Z",
+      "rva": "0x826D4F28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "create@c_rasterizer_index_buffer_factory_interface",
+      "symbol": "?create@c_rasterizer_index_buffer_factory_interface@@SA_NPAVc_rasterizer_index_buffer@@W4e_primitive_type@@J_N@Z",
+      "rva": "0x826D4F68",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "setup@c_rasterizer_index_buffer",
+      "symbol": "?setup@c_rasterizer_index_buffer@@QAAXEJ_N@Z",
+      "rva": "0x826D50C8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "read_lock@c_rasterizer_index_buffer_factory_interface",
+      "symbol": "?read_lock@c_rasterizer_index_buffer_factory_interface@@SAPBGPAVc_rasterizer_index_buffer@@_N@Z",
+      "rva": "0x826D5118",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "get_d3d_buffer@c_rasterizer_index_buffer",
+      "symbol": "?get_d3d_buffer@c_rasterizer_index_buffer@@QBAPAUD3DIndexBuffer@@XZ",
+      "rva": "0x826D5230",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "write_lock@c_rasterizer_index_buffer_factory_interface",
+      "symbol": "?write_lock@c_rasterizer_index_buffer_factory_interface@@SAPAGPAVc_rasterizer_index_buffer@@@Z",
+      "rva": "0x826D5240",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "unlock@c_rasterizer_index_buffer_factory_interface",
+      "symbol": "?unlock@c_rasterizer_index_buffer_factory_interface@@SA_NPAVc_rasterizer_index_buffer@@@Z",
+      "rva": "0x826D5328",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "release@c_rasterizer_index_buffer_factory_interface",
+      "symbol": "?release@c_rasterizer_index_buffer_factory_interface@@SAXPAVc_rasterizer_index_buffer@@@Z",
+      "rva": "0x826D5408",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "delete_proc@c_rasterizer_index_buffer",
+      "symbol": "?delete_proc@c_rasterizer_index_buffer@@SAXPAX@Z",
+      "rva": "0x826D5518",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "get_usage_from_declaration@c_rasterizer_vertex_buffer",
+      "symbol": "?get_usage_from_declaration@c_rasterizer_vertex_buffer@@SA?AW4e_vertex_buffer_usage@@W4e_vertex_buffer_declaration@@@Z",
+      "rva": "0x826D5558",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "get_stream_from_declaration@c_rasterizer_shaders",
+      "symbol": "?get_stream_from_declaration@c_rasterizer_shaders@@SAKW4e_vertex_buffer_declaration@@@Z",
+      "rva": "0x826D55E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "get_stream_from_usage@c_rasterizer_shaders",
+      "symbol": "?get_stream_from_usage@c_rasterizer_shaders@@SAKW4e_vertex_buffer_usage@@@Z",
+      "rva": "0x826D5618",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "set_vertex_stream@c_rasterizer_shaders",
+      "symbol": "?set_vertex_stream@c_rasterizer_shaders@@SA_NPBVc_rasterizer_vertex_buffer@@@Z",
+      "rva": "0x826D5638",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "get_declaration@c_rasterizer_vertex_buffer",
+      "symbol": "?get_declaration@c_rasterizer_vertex_buffer@@QBA?AW4e_vertex_buffer_declaration@@XZ",
+      "rva": "0x826D5740",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "clear_vertex_stream@c_rasterizer_shaders",
+      "symbol": "?clear_vertex_stream@c_rasterizer_shaders@@SA_NPBVc_rasterizer_vertex_buffer@@@Z",
+      "rva": "0x826D5750",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "set_vertex_stream_with_offset@c_rasterizer_shaders",
+      "symbol": "?set_vertex_stream_with_offset@c_rasterizer_shaders@@SA_NPBVc_rasterizer_vertex_buffer@@K@Z",
+      "rva": "0x826D5850",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "create@c_rasterizer_vertex_buffer",
+      "symbol": "?create@c_rasterizer_vertex_buffer@@QAA_NW4e_vertex_buffer_declaration@@J@Z",
+      "rva": "0x826D5960",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "create_in_place@c_rasterizer_vertex_buffer",
+      "symbol": "?create_in_place@c_rasterizer_vertex_buffer@@QAA_NW4e_vertex_buffer_declaration@@JPAUD3DVertexBuffer@@PAX@Z",
+      "rva": "0x826D59A8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "release@c_rasterizer_vertex_buffer",
+      "symbol": "?release@c_rasterizer_vertex_buffer@@QAAXXZ",
+      "rva": "0x826D5AB8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "read_lock@c_rasterizer_vertex_buffer",
+      "symbol": "?read_lock@c_rasterizer_vertex_buffer@@QAAPBX_N@Z",
+      "rva": "0x826D5AE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "write_lock@c_rasterizer_vertex_buffer",
+      "symbol": "?write_lock@c_rasterizer_vertex_buffer@@QAAPAXXZ",
+      "rva": "0x826D5B18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "unlock@c_rasterizer_vertex_buffer",
+      "symbol": "?unlock@c_rasterizer_vertex_buffer@@QAA_NXZ",
+      "rva": "0x826D5B48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "create@c_rasterizer_index_buffer",
+      "symbol": "?create@c_rasterizer_index_buffer@@QAA_NW4e_primitive_type@@J_N@Z",
+      "rva": "0x826D5B78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "release@c_rasterizer_index_buffer",
+      "symbol": "?release@c_rasterizer_index_buffer@@QAAXXZ",
+      "rva": "0x826D5BC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "read_lock@c_rasterizer_index_buffer",
+      "symbol": "?read_lock@c_rasterizer_index_buffer@@QAAPBG_N@Z",
+      "rva": "0x826D5BE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "write_lock@c_rasterizer_index_buffer",
+      "symbol": "?write_lock@c_rasterizer_index_buffer@@QAAPAGXZ",
+      "rva": "0x826D5C20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "unlock@c_rasterizer_index_buffer",
+      "symbol": "?unlock@c_rasterizer_index_buffer@@QAA_NXZ",
+      "rva": "0x826D5C50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "D3DDevice_SetStreamSource_Inline",
+      "symbol": "D3DDevice_SetStreamSource_Inline",
+      "rva": "0x826D5C80",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "Lock@D3DIndexBuffer",
+      "symbol": "?Lock@D3DIndexBuffer@@QAAJIIPAPAXK@Z",
+      "rva": "0x826D5D20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    },
+    {
+      "name": "Unlock@D3DIndexBuffer",
+      "symbol": "?Unlock@D3DIndexBuffer@@QAAJXZ",
+      "rva": "0x826D5D70",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_geometry.cpp"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "cluster": "network_storage_manifest",
+  "description": "Swarm Batch 4: source/omaha/networking/logic/storage/network_storage_manifest.cpp (29 funcs, 6212B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/security_functions.h",
+    "src/source/omaha/cseries/async_xoverlapped_memory.h",
+    "src/source/omaha/networking/logic/storage/network_storage_cache.h",
+    "src/source/omaha/networking/logic/storage/network_storage_files.h",
+    "src/source/omaha/networking/logic/storage/network_storage_manifest.h"
+  ],
+  "functions": [
+    {
+      "name": "network_storage_manifest_initialize",
+      "symbol": "?network_storage_manifest_initialize@@YAXXZ",
+      "rva": "0x82929378",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "2@YAPAXIPAXW4e_overlapped_allocation_marker",
+      "symbol": "??2@YAPAXIPAXW4e_overlapped_allocation_marker@@@Z",
+      "rva": "0x829293F8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "network_storage_manifest_dispose",
+      "symbol": "?network_storage_manifest_dispose@@YAXXZ",
+      "rva": "0x82929410",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "network_storage_manifest_update",
+      "symbol": "?network_storage_manifest_update@@YAXXZ",
+      "rva": "0x82929418",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "network_storage_manifest_get_load_status",
+      "symbol": "?network_storage_manifest_get_load_status@@YA?AW4e_network_file_load_status@@XZ",
+      "rva": "0x82929450",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "network_storage_manifest_initialized",
+      "symbol": "?network_storage_manifest_initialized@@YA_NXZ",
+      "rva": "0x82929498",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "0c_network_storage_manifest",
+      "symbol": "??0c_network_storage_manifest@@QAA@XZ",
+      "rva": "0x829294A8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "get@c_network_storage_manifest",
+      "symbol": "?get@c_network_storage_manifest@@SAPAV1@XZ",
+      "rva": "0x829294B8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "initialize@c_network_storage_manifest",
+      "symbol": "?initialize@c_network_storage_manifest@@QAAXXZ",
+      "rva": "0x82929590",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "update@c_network_storage_manifest",
+      "symbol": "?update@c_network_storage_manifest@@QAAXXZ",
+      "rva": "0x829295B8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "clear_untracked_entries@c_network_storage_manifest",
+      "symbol": "?clear_untracked_entries@c_network_storage_manifest@@QAAXXZ",
+      "rva": "0x829296C8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "get_cache_entry_index@c_network_storage_manifest",
+      "symbol": "?get_cache_entry_index@c_network_storage_manifest@@QAAJPBUs_network_storage_cache_key@@@Z",
+      "rva": "0x82929700",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "get_entry_state@c_network_storage_manifest",
+      "symbol": "?get_entry_state@c_network_storage_manifest@@QAA?AW4e_entry_state@1@JPBUs_network_storage_cache_key@@@Z",
+      "rva": "0x82929890",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "get_load_status@c_network_storage_manifest",
+      "symbol": "?get_load_status@c_network_storage_manifest@@QAA?AW4e_network_file_load_status@@XZ",
+      "rva": "0x82929A60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "get_last_downloaded_time@c_network_storage_manifest",
+      "symbol": "?get_last_downloaded_time@c_network_storage_manifest@@QAAJJPBUs_network_storage_cache_key@@@Z",
+      "rva": "0x82929AE8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "get_hash@c_network_storage_manifest",
+      "symbol": "?get_hash@c_network_storage_manifest@@QAA_NJPBUs_network_storage_cache_key@@PAUs_network_http_request_hash@@@Z",
+      "rva": "0x82929BF8",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "untracked_slot_valid@c_network_storage_manifest",
+      "symbol": "?untracked_slot_valid@c_network_storage_manifest@@ABA_NJ@Z",
+      "rva": "0x82929EE8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "add_untracked_entry@c_network_storage_manifest",
+      "symbol": "?add_untracked_entry@c_network_storage_manifest@@QAAXPBUs_network_storage_cache_key@@PBUs_network_http_request_hash@@J@Z",
+      "rva": "0x82929FB8",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "tracked_entry_was_downloaded@c_network_storage_manifest",
+      "symbol": "?tracked_entry_was_downloaded@c_network_storage_manifest@@QAAXPBUs_network_storage_cache_key@@@Z",
+      "rva": "0x8292A238",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84EC3C38",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84EC3CD8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84EC3D08",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84EC3EE8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84EC3F00",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84EC4280",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84EC43B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84EC43C8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84EC4438",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84EC4500",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_manifest.cpp"
+    }
+  ]
+}

@@ -12,6 +12,7 @@
 
 enum e_critical_sections
 {
+    _critical_section_terminal = 3,
     _critical_section_tag_resource_thread_access = 54,
     _critical_section_tag_resource_cache_thread_lock_rw = 55,
     _critical_section_tag_resource_cache_thread_lock_publish = 56,
@@ -38,4 +39,3 @@ extern class s_static_array<struct s_semaphore, 11> g_omaha_semaphores;
 /* ---------- public code */
 
 #endif // __SYNCHRONIZATION_SPASM_H__
-

@@ -1,0 +1,203 @@
+{
+  "cluster": "terminal",
+  "description": "Swarm Batch 4: source/omaha/interface/terminal.cpp (26 funcs, 6724B .text)",
+  "tus": [
+    "src/source/omaha/interface/terminal.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/foundation/baselib/memory/allocation_interface.h",
+    "src/source/omaha/input/input.h",
+    "src/source/omaha/interface/interface_constants.h",
+    "src/source/omaha/interface/terminal.h",
+    "src/source/omaha/main/console.h",
+    "src/source/omaha/multithreading/synchronization_spasm.h",
+    "src/source/omaha/networking/tools/telnet_console.h",
+    "src/source/omaha/text/draw_string.h"
+  ],
+  "functions": [
+    {
+      "name": "terminal_initialize",
+      "symbol": "?terminal_initialize@@YAXXZ",
+      "rva": "0x84901490",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_dispose",
+      "symbol": "?terminal_dispose@@YAXXZ",
+      "rva": "0x84901540",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_clear",
+      "symbol": "?terminal_clear@@YAXXZ",
+      "rva": "0x849015E0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_gets_active",
+      "symbol": "?terminal_gets_active@@YA_NXZ",
+      "rva": "0x84901680",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_gets_begin",
+      "symbol": "?terminal_gets_begin@@YA_NPAUterminal_gets_state@@@Z",
+      "rva": "0x849016A0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_gets_end",
+      "symbol": "?terminal_gets_end@@YAXPBUterminal_gets_state@@@Z",
+      "rva": "0x849017F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_update",
+      "symbol": "?terminal_update@@YA_NM@Z",
+      "rva": "0x84901878",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_suppress_output",
+      "symbol": "?terminal_suppress_output@@YAX_N@Z",
+      "rva": "0x849019A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_printf",
+      "symbol": "?terminal_printf@@YAXPBTargb_color@@PBDZZ",
+      "rva": "0x849019B8",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_draw",
+      "symbol": "?terminal_draw@@YAXPATshort_rectangle2d@@0@Z",
+      "rva": "0x84901B70",
+      "size_bytes": 1676,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_update_input",
+      "symbol": "?terminal_update_input@@YA_NM@Z",
+      "rva": "0x84902200",
+      "size_bytes": 692,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_handle_key",
+      "symbol": "?terminal_handle_key@@YAXPBUkey_stroke@@@Z",
+      "rva": "0x849024B8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "valid@s_gamepad_to_keystroke@?5??terminal_update_input",
+      "symbol": "?valid@s_gamepad_to_keystroke@?5??terminal_update_input@@YA_NM@Z@QBA_NXZ",
+      "rva": "0x84902628",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_update_output",
+      "symbol": "?terminal_update_output@@YAXM@Z",
+      "rva": "0x84902660",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_new_line",
+      "symbol": "?terminal_new_line@@YAJPBDPBTargb_color@@_N@Z",
+      "rva": "0x849027A0",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "terminal_remove_line",
+      "symbol": "?terminal_remove_line@@YAXJ@Z",
+      "rva": "0x84902A00",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Uoutput_line_datum",
+      "symbol": "?get_count@?$s_static_array@Uoutput_line_datum@@$0CA@@@SAJXZ",
+      "rva": "0x84902B90",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "set@?$s_static_string@$0BCA",
+      "symbol": "?set@?$s_static_string@$0BCA@@@QAAXPBD@Z",
+      "rva": "0x84902B98",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "append@?$s_static_string@$0BCA",
+      "symbol": "?append@?$s_static_string@$0BCA@@@QAAPBDPBD@Z",
+      "rva": "0x84902BD0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "set_character@?$s_static_string@$0BCA",
+      "symbol": "?set_character@?$s_static_string@$0BCA@@@QAAXJD@Z",
+      "rva": "0x84902C08",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "is_empty@?$s_static_string@$0BCA",
+      "symbol": "?is_empty@?$s_static_string@$0BCA@@@QBA_NXZ",
+      "rva": "0x84902D58",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "get_offset@?$s_static_string@$0BCA",
+      "symbol": "?get_offset@?$s_static_string@$0BCA@@@QBAPBDJ@Z",
+      "rva": "0x84902D80",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "length@?$s_static_string@$0BCA",
+      "symbol": "?length@?$s_static_string@$0BCA@@@QBAJXZ",
+      "rva": "0x84902DE8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Uoutput_line_datum",
+      "symbol": "??$?AJ@?$s_static_array@Uoutput_line_datum@@$0CA@@@QAAAAUoutput_line_datum@@J@Z",
+      "rva": "0x84902E18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Uoutput_line_datum",
+      "symbol": "??$valid@J@?$s_static_array@Uoutput_line_datum@@$0CA@@@SA_NJ@Z",
+      "rva": "0x84902EA0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    },
+    {
+      "name": "__Ek_output_total_seconds",
+      "symbol": "??__Ek_output_total_seconds@@YAXXZ",
+      "rva": "0x8502D698",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/terminal.cpp"
+    }
+  ]
+}

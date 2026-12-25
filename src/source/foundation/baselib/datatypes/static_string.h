@@ -42,6 +42,22 @@ public:
         csstrnzcpy(m_string, string, k_maximum_count);
     }
     void set_bounded(char const * string, long length);
+    void set_character(long index, char character)
+    {
+        long initial_length = length();
+#line 252
+        assert_tag_debug_untracked_jul_11_2011(252, VALID_INDEX(index, k_maximum_count-1));
+        assert_tag_debug_untracked_jul_11_2011(253, VALID_COUNT(index, initial_length));
+        if (index < initial_length)
+        {
+            m_string[index] = character;
+        }
+        else if (index == initial_length && index < k_maximum_count - 1)
+        {
+            m_string[index] = character;
+            m_string[index + 1] = '\0';
+        }
+    }
     char const * append(char const * string)
     {
         csstrnzcat(m_string, string, k_maximum_count);
@@ -54,6 +70,15 @@ public:
     char const * get_string(void) const
     {
         return m_string;
+    }
+    char const * get_offset(long offset) const
+    {
+        char const * result = "";
+        if (offset >= 0 && offset < length())
+        {
+            result = &m_string[offset];
+        }
+        return result;
     }
     operator char const *(void) const
     {
@@ -76,7 +101,11 @@ public:
     {
         return csstrnlen(m_string, k_maximum_count);
     }
-    bool is_empty(void) const;
+    bool is_empty(void) const
+    {
+        bool empty = (m_string[0] == '\0') ? true : false;
+        return empty;
+    }
     void replace(char find, char replace_char);
     void strip_leading(char c);
     void strip_trailing(char c);

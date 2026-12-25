@@ -4,16 +4,77 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\hash_table.h"
+#include "foundation\baselib\datatypes\static_string.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_string_id_invalid = -1,
+    k_tag_string_id_length = 128,
+    k_maximum_string_ids = 0x14000,
+    k_maximum_string_id_storage_size = 0x340000,
+    k_string_id_hash_table_bucket_count = 0x28000,
+    k_constant_string_id_count = 5802,
+    k_first_dynamic_string_id = 1198,
+    k_string_id_namespace_mask = 0x1FFFF,
+};
 
 /* ---------- definitions */
 
+class c_allocation_interface;
+
+struct s_constant_string_id_entry
+{
+    long id;
+    char const * string;
+};
+
+struct s_string_id_globals
+{
+    char * ascii_storage;
+    long next_ascii_storage_index;
+    char const ** ascii_strings;
+    long ascii_string_count;
+    c_hash_table<long, char> string_to_id_hash_table;
+    c_hash_table<long, long> id_to_storage_index_hash_table;
+    long next_global_string_id;
+};
+
+class c_old_string_id
+{
+public:
+    void set_string(char const * string);
+    bool is_string(char const * string) const;
+    char const * get_string(void) const;
+
+private:
+    long m_id;
+};
+
 /* ---------- prototypes */
 
+extern void string_id_initialize(c_allocation_interface * allocation);
+extern void string_id_dispose(void);
+extern void string_id_reset(void);
+extern char * string_id_get_string(long id, char * output_buffer, long buffer_length);
+extern char * string_id_get_string(long id, char (&buffer)[k_tag_string_id_length]);
+extern char const * string_id_get_string_const(long id);
 extern char const * string_id_get(long id);
+extern long string_id_new(char const * string);
+extern long string_id_add_to_string_id_table(char const * string);
+extern bool string_id_is_string(long id, char const * string);
 extern unsigned int string_id_length(long id);
+extern long string_id_retrieve(char const * string);
+extern void string_id_convert_string(char * string, unsigned int length);
+extern void string_id_convert_static_string(c_static_string<k_tag_string_id_length> * string);
+extern void string_id_print_name(long id);
 
 /* ---------- globals */
+
+extern long g_maximum_string_id_count;
+extern s_string_id_globals g_string_id_globals;
 
 /* ---------- public code */
 

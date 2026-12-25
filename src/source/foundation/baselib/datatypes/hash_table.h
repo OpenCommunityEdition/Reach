@@ -21,6 +21,19 @@ template<typename t_user_data, typename t_key = void>
 class c_hash_table
 {
 public:
+    c_hash_table(void) :
+        m_hash_table(NULL)
+    {
+    }
+
+    ~c_hash_table(void)
+    {
+        if (is_created())
+        {
+            dispose(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 111);
+        }
+    }
+
     bool is_created(void) const
     {
         return m_hash_table != NULL;
@@ -91,6 +104,8 @@ extern void hash_table_dispose(s_hash_table_internals * table, char const * file
 extern void hash_table_reset(s_hash_table_internals * table);
 extern bool hash_table_add(s_hash_table_internals * table, void const * key, void const * user_data);
 extern void const * hash_table_find(s_hash_table_internals const * table, void const * key, void * user_data);
+extern unsigned long string_hash_table_hash_function(void const * key);
+extern bool string_hash_table_compare_function(void const * key1, void const * key2);
 
 /* ---------- globals */
 

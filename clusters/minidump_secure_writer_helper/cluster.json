@@ -1,0 +1,111 @@
+{
+  "cluster": "minidump_secure_writer_helper",
+  "description": "Swarm Batch 4: source/omaha/cseries/minidump_secure_writer_helper.cpp (14 funcs, 5748B .text)",
+  "tus": [
+    "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/minidump_secure_writer_helper.h",
+    "src/source/omaha/tag_files/files_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_minidump_secure_writer_helper",
+      "symbol": "??0c_minidump_secure_writer_helper@@QAA@XZ",
+      "rva": "0x82D41538",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "initialize@c_minidump_secure_writer_helper",
+      "symbol": "?initialize@c_minidump_secure_writer_helper@@QAAXPAV?$c_aligned_stored_buffered_file_writer@$0BAAA@@@@Z",
+      "rva": "0x82D41578",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "clear@c_minidump_secure_writer_helper",
+      "symbol": "?clear@c_minidump_secure_writer_helper@@QAAXXZ",
+      "rva": "0x82D41608",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "RtlSecureZeroMemory",
+      "symbol": "RtlSecureZeroMemory",
+      "rva": "0x82D41668",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "begin_stream@c_minidump_secure_writer_helper",
+      "symbol": "?begin_stream@c_minidump_secure_writer_helper@@QAA_NXZ",
+      "rva": "0x82D416B8",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "write_to_stream_internal@c_minidump_secure_writer_helper",
+      "symbol": "?write_to_stream_internal@c_minidump_secure_writer_helper@@AAA_NPBXK_N@Z",
+      "rva": "0x82D41830",
+      "size_bytes": 1532,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "end_stream@c_minidump_secure_writer_helper",
+      "symbol": "?end_stream@c_minidump_secure_writer_helper@@QAA_NPAK00@Z",
+      "rva": "0x82D41E30",
+      "size_bytes": 620,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "get_encrypted_session_key@c_minidump_secure_writer_helper",
+      "symbol": "?get_encrypted_session_key@c_minidump_secure_writer_helper@@QAAXQAD@Z",
+      "rva": "0x82D420A0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "minidump_compression_initialize",
+      "symbol": "?minidump_compression_initialize@@YA_NXZ",
+      "rva": "0x82D421A0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "minidump_compression_dispose",
+      "symbol": "?minidump_compression_dispose@@YAXXZ",
+      "rva": "0x82D42260",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "generate_rsa_2048_key_pair",
+      "symbol": "?generate_rsa_2048_key_pair@@YAXXZ",
+      "rva": "0x82D422A8",
+      "size_bytes": 1180,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "create_secure_test_file",
+      "symbol": "?create_secure_test_file@@YAXXZ",
+      "rva": "0x82D42748",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "1c_minidump_secure_writer_helper",
+      "symbol": "??1c_minidump_secure_writer_helper@@QAA@XZ",
+      "rva": "0x82D42B68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    },
+    {
+      "name": "write_to_stream@c_minidump_secure_writer_helper",
+      "symbol": "?write_to_stream@c_minidump_secure_writer_helper@@QAA_NPBXK@Z",
+      "rva": "0x82D42B90",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/minidump_secure_writer_helper.cpp"
+    }
+  ]
+}

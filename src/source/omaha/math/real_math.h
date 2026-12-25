@@ -31,7 +31,7 @@ const float k_cosine45 = 0.7071068f;
 const float k_sine45 = 0.7071068f;
 const float k_cosine60 = 0.5f;
 const float k_sine60 = 0.8660254f;
-const float k_full_circle = 6.2831855f;
+const float k_full_circle = k_2pi;
 const float k_half_circle = k_pi;
 const float k_quarter_circle = 1.5707964f;
 const float k_eighth_circle = 0.7853982f;
@@ -539,6 +539,7 @@ extern real real_max(real a, real b);
 extern vector2d * perpendicular2d(vector2d const * v, vector2d * result);
 extern vector2d * project_vector3d(vector3d const * v3d, short projection, bool sign, vector2d * v2d);
 extern float triple_product3d(vector3d const * v0, vector3d const * v1, vector3d const * v2);
+extern vector3d * vector3d_from_euler_angles2d(vector3d * vector, euler_angles2d const * angles);
 extern real log10(real x);
 
 #endif // __REAL_MATH_H__

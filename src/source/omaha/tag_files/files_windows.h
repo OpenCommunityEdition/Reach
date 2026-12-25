@@ -33,7 +33,7 @@ public:
     bool set_position(unsigned long position);
 
 private:
-    unsigned char m_data[k_buffer_size_val + 32];
+    unsigned char m_data[k_buffer_size_val + 16];
 };
 
 /* ---------- prototypes */

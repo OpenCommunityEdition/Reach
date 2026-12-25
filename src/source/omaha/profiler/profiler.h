@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum e_mt_color
+{
+    _mt_color_visibility = 4,
+};
+
 /* ---------- definitions */
 
 class c_profile_instance
@@ -20,9 +25,20 @@ private:
     unsigned char m_storage[120];
 };
 
+class c_mtp_profiler_context
+{
+public:
+    c_mtp_profiler_context(unsigned short index);
+    ~c_mtp_profiler_context(void);
+
+private:
+    unsigned short m_index;
+};
+
 /* ---------- prototypes */
 
 extern long profiler_add_new_definition(char const * name, long flags, char const * file, long line);
+extern unsigned short profiler_get_index(char const * group, char const * name, e_mt_color color);
 extern void profiler_notify_gpu_stall_time(long stall_type, float stall_time_ms);
 
 /* ---------- globals */

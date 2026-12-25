@@ -30,6 +30,8 @@ enum e_text_drop_shadow_style
 /* ---------- definitions */
 
 union argb_color;
+union short_rectangle2d;
+class c_font_cache_base;
 
 class c_draw_string
 {
@@ -40,10 +42,23 @@ public:
     void set_font(e_font_id font);
     void set_color(argb_color const * color);
     void set_shadow_color(argb_color const * color);
+    void set_bounds(short_rectangle2d const * bounds);
+    void set_tab_stops(short const * tab_stops, short tab_stop_count);
     short get_line_height(void) const;
 
 protected:
     unsigned char m_draw_string_data[252];
+};
+
+class c_simple_font_draw_string : public c_draw_string
+{
+public:
+    c_simple_font_draw_string(void);
+    virtual ~c_simple_font_draw_string(void);
+    virtual bool draw(c_font_cache_base * font_cache, char const * string);
+
+protected:
+    unsigned char m_simple_font_data[272];
 };
 
 /* ---------- prototypes */

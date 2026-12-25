@@ -65,10 +65,6 @@ enum e_consumer_header_comparison_result
 
 /* ---------- definitions */
 
-class c_heap_allocation : public c_allocation_interface
-{
-};
-
 struct s_determinism_log_sample_header
 {
     long game_time;

@@ -8,6 +8,20 @@
 
 /* ---------- definitions */
 
+struct s_network_storage_cache_key
+{
+    char value[84];
+
+    bool equals(s_network_storage_cache_key const * other) const;
+};
+
+class c_network_storage_cache
+{
+public:
+    static c_network_storage_cache * get(void);
+    bool remove(s_network_storage_cache_key const * key);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -15,4 +29,3 @@
 /* ---------- public code */
 
 #endif // __NETWORK_STORAGE_CACHE_H__
-

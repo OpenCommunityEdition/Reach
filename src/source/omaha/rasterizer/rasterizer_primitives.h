@@ -32,11 +32,24 @@ enum e_tessellation_primitive_type
 class c_rasterizer_index_buffer
 {
 public:
+    bool create(e_primitive_type primitive_type, long index_count, bool is_32bit);
+    void setup(unsigned char primitive_type, long index_count, bool is_32bit);
+    void release(void);
+    unsigned short const * read_lock(bool manually_flush);
+    unsigned short * write_lock(void);
+    bool unlock(void);
     e_primitive_type get_primitive_type(void) const;
     D3DIndexBuffer * get_d3d_buffer(void) const;
 
+    static void delete_proc(void * element);
+
 private:
+    friend class c_rasterizer_index_buffer_factory_interface;
+
     unsigned char m_primitive_type;
+    unsigned char m_index_size;
+    long m_index_count;
+    D3DIndexBuffer * m_d3d_buffer;
 };
 
 class c_rasterizer

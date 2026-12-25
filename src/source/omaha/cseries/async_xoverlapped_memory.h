@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum e_overlapped_allocation_marker
+{
+    _overlapped_allocation_marker = 0,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
@@ -14,5 +19,9 @@
 
 /* ---------- public code */
 
-#endif // __ASYNC_XOVERLAPPED_MEMORY_H__
+inline void * operator new(unsigned int size, void * placement_buffer, e_overlapped_allocation_marker unused)
+{
+    return placement_buffer;
+}
 
+#endif // __ASYNC_XOVERLAPPED_MEMORY_H__

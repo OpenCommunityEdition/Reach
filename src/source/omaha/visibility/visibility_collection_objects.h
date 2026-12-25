@@ -12,7 +12,10 @@
 
 /* ---------- globals */
 
+extern bool render_objects_enabled;
+extern float g_visibility_bounding_sphere_scale;
+extern bool render_invisible_models;
+
 /* ---------- public code */
 
 #endif // __VISIBILITY_COLLECTION_OBJECTS_H__
-

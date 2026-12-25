@@ -8,12 +8,18 @@
 
 enum e_input_key_code
 {
+    _key_none = -1,
     _key_backspace = 29,
     _key_left_arrow = 79,
     _key_right_arrow = 80,
     _key_home = 82,
     _key_delete = 84,
     _key_end = 85,
+};
+
+enum e_gamepad_button
+{
+    k_gamepad_button_count = 16,
 };
 
 enum
@@ -35,6 +41,10 @@ struct key_stroke
 };
 
 /* ---------- prototypes */
+
+extern bool input_any_controller_button_down_this_frame(e_gamepad_button button);
+extern bool input_get_key(key_stroke * key);
+extern void input_suppress(void);
 
 /* ---------- globals */
 

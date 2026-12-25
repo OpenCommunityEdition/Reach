@@ -24,6 +24,31 @@ enum e_game_engine_type
 class c_bitstream;
 class c_game_engine_map_override_options;
 
+struct s_game_engine_base_variant_definition
+{
+    unsigned char m_base_data[0x50];
+};
+
+class c_game_engine_miscellaneous_options
+{
+public:
+    void set_round_limit(unsigned char round_limit);
+    void set_round_time_limit_minutes(unsigned char minutes);
+    void set_teams_enabled(bool enabled);
+
+private:
+    unsigned char m_data[0x08];
+};
+
+class c_game_engine_respawn_options
+{
+public:
+    void set_initial_loadout_selection_time_seconds(unsigned char seconds);
+
+private:
+    unsigned char m_data[0x38];
+};
+
 class c_game_engine_social_options
 {
 public:
@@ -35,9 +60,11 @@ public:
     };
 
     bool get_betrayal_booting_enabled(void) const;
+    void set_observers_enabled(bool enabled);
 
 private:
     c_flags_no_init<e_game_engine_social_options_flags, short, k_game_engine_social_options_flag_count, s_default_enum_string_resolver> m_flags;
+    unsigned short m_reserved;
 };
 
 class c_game_engine_base_variant
@@ -45,6 +72,37 @@ class c_game_engine_base_variant
 public:
     c_game_engine_social_options const * get_social_options(void) const;
     c_game_engine_map_override_options const * get_map_override_options(void) const;
+    void set(c_game_engine_base_variant const * variant);
+    void set(s_game_engine_base_variant_definition const * variant_definition, e_game_engine_type engine_type);
+
+protected:
+    virtual long get_game_engine_name_string_id(void) const;
+    virtual long get_game_engine_default_description_string_id(void) const;
+
+public:
+    virtual void initialize(void);
+    virtual void validate(void);
+    virtual void encode(c_bitstream * packet) const;
+    virtual void decode(c_bitstream * packet);
+
+protected:
+    unsigned char m_metadata[0x2B0];
+    c_game_engine_miscellaneous_options m_miscellaneous_options; // 0x2B4
+    c_game_engine_respawn_options m_respawn_options; // 0x2BC
+    c_game_engine_social_options m_social_options; // 0x2F4
+};
+
+class c_game_engine_custom_variant :
+    public c_game_engine_base_variant
+{
+public:
+    virtual void initialize(void);
+    virtual void encode(c_bitstream * packet) const;
+    virtual void decode(c_bitstream * packet);
+    bool is_valid(void) const;
+
+protected:
+    unsigned char m_custom_data[0xF7A8 - 0x2F8];
 };
 
 class c_game_variant

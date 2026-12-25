@@ -24,6 +24,7 @@ enum e_life_cycle_state
 
 /* ---------- definitions */
 
+class c_bitstream;
 class c_network_session;
 class c_network_channel_manager;
 
@@ -46,6 +47,8 @@ extern e_life_cycle_session_type network_life_cycle_get_session_type(c_network_s
 extern bool network_life_cycle_session_issues_security_challenges(c_network_session const * session);
 extern bool network_life_cycle_in_system_link_advertisable_session(c_network_session ** out_session);
 extern bool squad_status_build(s_network_session_status_data * out_status, bool a2);
+extern void squad_status_encode(c_bitstream * packet, s_network_session_status_data const * status_data);
+extern bool squad_status_decode(c_bitstream * packet, s_network_session_status_data * status_data);
 extern void network_force_host_by_machine_name_local_only(char const * machine_name);
 extern void network_force_squad_host_by_machine_name_local_only(char const * machine_name);
 extern void network_force_posse_host_by_machine_name_local_only(char const * machine_name);

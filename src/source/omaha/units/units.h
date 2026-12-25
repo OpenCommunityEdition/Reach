@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -25,6 +26,13 @@ enum e_unit_control_flags
     _unit_control_bit_42 = 42,
     _unit_control_bit_46 = 46,
     k_unit_control_flag_count = 47
+};
+
+enum
+{
+    _unit_weapon_set_primary = 0,
+    _unit_weapon_set_secondary,
+    k_unit_weapon_set_count
 };
 
 /* ---------- definitions */
@@ -55,6 +63,27 @@ struct s_unit_speech
 };
 
 typedef c_flags_no_init<e_unit_control_flags, unsigned __int64, k_unit_control_flag_count> t_unit_control_flags_no_init;
+
+struct s_unit_weapon_set
+{
+    char weapon_indices[k_unit_weapon_set_count];
+};
+
+struct unit_control_data
+{
+    long animation_seat;
+    short aiming_speed;
+    unsigned char pad6[2];
+    s_unit_weapon_set weapon_set;
+    unsigned char padA[6];
+    t_unit_control_flags_no_init control_flags;
+    vector3d throttle;
+    unsigned char pad24[12];
+    vector3d facing_vector;
+    vector3d aiming_vector;
+    vector3d looking_vector;
+    unsigned char pad54[0x3C];
+};
 
 static t_unit_control_flags_no_init const k_unit_control_motion_mask =
     t_unit_control_flags_no_init::make_mask_from_range(_unit_control_bit_0, _unit_control_bit_24);

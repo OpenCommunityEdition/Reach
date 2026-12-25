@@ -42,6 +42,7 @@ enum e_network_session_matchmaking_composition_build_result
 enum e_network_session_matchmaking_composition_build_flags
 {
     _network_session_matchmaking_composition_build_team_matchmaking_bit = 0,
+    _network_session_matchmaking_composition_build_player_team_indices_bit = 1,
     k_network_session_matchmaking_composition_build_flags_count = 3
 };
 
@@ -54,12 +55,20 @@ typedef c_flags_no_init<e_network_session_matchmaking_composition_build_flags, u
 typedef c_flags_no_init<e_network_session_matchmaking_composition_flags, unsigned char, k_network_session_matchmaking_composition_flags_count> t_network_session_matchmaking_composition_flags;
 typedef c_flags_no_init<e_dlc_map_pack, unsigned char, k_dlc_map_pack_count> t_dlc_map_pack_flags;
 
+struct s_matchmaking_session_player_properties
+{
+    long peer_index; // 0x0
+    s_static_array<long, 2> party_indices; // 0x4
+    long team_index; // 0xC
+}; // 0x10
+
 struct s_matchmaking_session_properties
 {
     unsigned short hopper_identifier; // 0x0
-    unsigned char unknown2[0x2]; // 0x2
+    unsigned char unknown2[2]; // 0x2
     long player_count; // 0x4
-    unsigned char unknown8[0x104]; // 0x8
+    c_flags_no_init<long, unsigned long, 16> player_valid_flags; // 0x8
+    s_static_array<s_matchmaking_session_player_properties, 16> players; // 0xC
     long average_skill_level; // 0x10C
     long max_skill_level; // 0x110
     long min_skill_level; // 0x114
@@ -97,7 +106,8 @@ struct s_network_session_player_matchmaking_composition
 
 struct s_network_session_party_matchmaking_composition
 {
-    long m_unknown_00[11]; // 0x0
+    long player_count; // 0x0
+    long m_unknown_04[10]; // 0x4
 }; // 0x2C
 
 struct s_network_session_matchmaking_composition_parties

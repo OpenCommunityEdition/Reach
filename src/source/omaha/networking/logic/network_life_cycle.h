@@ -73,6 +73,7 @@ enum e_life_cycle_disbanding_reason
     _life_cycle_disbanding_reason_recycle_group_became_unestablished = 11,
     _life_cycle_disbanding_reason_recycle_peers_failed_to_join_group = 12,
     _life_cycle_disbanding_reason_recycle_waiting_for_sync = 13,
+    _life_cycle_disbanding_reason_assemble_posse_member_evicted = 14,
     _life_cycle_disbanding_reason_select_host_no_potential_hosts = 29,
     _life_cycle_disbanding_reason_failed_to_pick_voting_round = 30,
     _life_cycle_disbanding_reason_out_of_load_failures = 31,

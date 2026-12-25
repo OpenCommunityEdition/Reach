@@ -238,7 +238,19 @@ public:
         return m_player_sequence_number;
     }
     long get_established_peer_count(void) const;
-    long get_established_player_count(void) const;
+    long get_established_player_count(void) const
+    {
+        long established_player_count = 0;
+        for (long player_index = get_first_player(); player_index != NONE; player_index = get_next_player(player_index))
+        {
+            s_network_session_player const * player = get_player(player_index);
+            if (is_peer_established(player->peer_index))
+            {
+                established_player_count++;
+            }
+        }
+        return established_player_count;
+    }
     bool all_peers_established(void) const;
     unsigned __int64 get_party_nonce(void) const
     {

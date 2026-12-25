@@ -6,6 +6,7 @@
 
 #include "omaha\networking\logic\life_cycle\life_cycle_component_gather.h"
 #include "omaha\networking\logic\life_cycle\life_cycle_component_search.h"
+#include "omaha\networking\logic\life_cycle\life_cycle_helpers.h"
 #include "omaha\networking\logic\life_cycle\life_cycle_state_handler.h"
 #include "omaha\networking\logic\logic_matchmaking_composition.h"
 
@@ -13,6 +14,10 @@
 
 enum e_matchmaking_assemble_match_flags
 {
+    _matchmaking_assemble_match_ready_to_start_bit = 0,
+    _matchmaking_assemble_match_attempted_peer_eviction_bit = 1,
+    _matchmaking_assemble_match_evicting_peers_bit = 2,
+    _matchmaking_assemble_match_gather_give_up_time_reached_bit = 3,
     k_matchmaking_assemble_match_flags_count = 4
 };
 
@@ -44,13 +49,29 @@ public:
     virtual void handle_missing_required_session_parameter(e_life_cycle_session_type session_type);
 
 private:
-    c_flags<e_matchmaking_assemble_match_flags, unsigned char, k_matchmaking_assemble_match_flags_count> m_flags;
-    unsigned char m_pad_51[0x70 - 0x51];
-    c_life_cycle_component_gather m_gather;
-    unsigned char m_pad_274[0x278 - 0x274];
-    c_life_cycle_component_search m_search;
-    unsigned char m_pad_8570[0x8578 - 0x8570];
-};
+    void update_progress(void);
+    void update_group(void);
+    void update_posse(void);
+    void update_role(void);
+    void update_searching(void);
+    void update_gathering(void);
+    bool continue_updating_posse(void);
+    bool continue_updating_group(void);
+    bool ready_to_start(void);
+    bool ready_to_lockdown(void);
+    unsigned long get_peer_mask_to_evict_for_team_balance(void);
+    c_flags<e_life_cycle_component_gather_start_flags, unsigned char, k_life_cycle_component_gather_start_flags_count> build_gather_start_flags(void);
+
+    c_flags<e_matchmaking_assemble_match_flags, unsigned char, k_matchmaking_assemble_match_flags_count> m_flags; // 0x50
+    unsigned long m_ready_to_start_time; // 0x54
+    s_life_cycle_qos_listener_data m_qos_listener_data; // 0x58
+    unsigned long m_established_player_count_time; // 0x68
+    long m_established_player_count; // 0x6C
+    c_life_cycle_component_gather m_gather; // 0x70
+    c_life_cycle_component_search m_search; // 0x278
+    e_life_cycle_matchmaking_role m_role; // 0x8570
+    unsigned long m_role_start_time; // 0x8574
+}; // 0x8578
 
 /* ---------- prototypes */
 

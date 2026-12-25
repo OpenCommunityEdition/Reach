@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\player_configuration.h"
 #include "omaha\memory\static_arrays.h"
 
 #include <string.h>
@@ -198,13 +200,17 @@ struct s_hopper_jackpot_configuration
 };
 
 struct s_hopper_voting_configuration;
-enum e_multiplayer_team;
+extern e_multiplayer_team operator++(e_multiplayer_team & value, int);
 
 struct s_hopper_universal_configuration
 {
     struct s_per_team_data
     {
-        unsigned long unknown0;
+        union
+        {
+            unsigned long unknown0;
+            long minimum_team_size; // 0x0
+        };
         unsigned long unknown4;
         unsigned long unknown8;
         unsigned long unknownC;
@@ -264,8 +270,16 @@ struct s_hopper_universal_configuration
     unsigned long unknownDC;
     unsigned char paddingE0[4];
     unsigned long unknownE4;
-    unsigned long unknownE8;
-    unsigned long unknownEC;
+    union
+    {
+        unsigned long unknownE8;
+        long gather_start_game_early_seconds; // 0xE8
+    };
+    union
+    {
+        unsigned long unknownEC;
+        long gather_give_up_seconds; // 0xEC
+    };
     unsigned char paddingF0[0x14];
     unsigned long unknown104;
     unsigned long unknown108;
@@ -287,10 +301,18 @@ struct s_hopper_universal_configuration
     long unknown130;
     s_static_array<s_hopper_query_configuration, 4> queries; // 0x134 (592B -> 0x384)
     unsigned char padding384[4];
-    unsigned long unknown388;
+    union
+    {
+        unsigned long unknown388;
+        long minimum_player_count; // 0x388
+    };
     unsigned long unknown38C;
     unsigned long unknown390;
-    unsigned long unknown394;
+    union
+    {
+        unsigned long unknown394;
+        long minimum_team_count; // 0x394
+    };
     unsigned long unknown398;
     s_static_array<s_per_team_data, 8> per_team_data; // 0x39C (128B -> 0x41C)
     unsigned long unknown41C;
@@ -318,8 +340,116 @@ public:
     long roll_jackpot(void) const;
     bool is_team_matching_enabled(void) const;
     long get_maximum_player_count(void) const;
-    long get_team_matchmaking_team_size(void) const;
-    long get_gather_give_up_seconds(void) const;
+    long get_maximum_team_size(e_multiplayer_team team) const;
+    long get_team_matchmaking_team_size(void) const
+    {
+        long team_size = 0;
+        if (is_team_matching_enabled())
+        {
+            team_size = get_maximum_team_size(get_first_valid_team());
+        }
+        return team_size;
+    }
+    e_multiplayer_team get_first_valid_team(void) const
+    {
+        e_multiplayer_team first_valid_team = _multiplayer_team_none;
+        c_flags<e_multiplayer_team, unsigned long, 16> valid_team_mask = get_valid_team_mask();
+        if (is_team_based())
+        {
+            for (e_multiplayer_team team_index = _multiplayer_team_first; team_index <= _multiplayer_team_last; team_index++)
+            {
+                if (valid_team_mask.test(team_index))
+                {
+                    first_valid_team = team_index;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            for (e_multiplayer_team team_index = _multiplayer_team_first; team_index <= k_network_multiplayer_team_maximum - 1; team_index++)
+            {
+                if (valid_team_mask.test(team_index))
+                {
+                    first_valid_team = team_index;
+                    break;
+                }
+            }
+        }
+        return first_valid_team;
+    }
+    long get_gather_give_up_seconds(void) const
+    {
+        return gather_give_up_seconds;
+    }
+    long get_gather_start_game_early_seconds(void) const
+    {
+        return gather_start_game_early_seconds;
+    }
+    long get_minimum_player_count(void) const
+    {
+        long player_count = 0;
+        if (is_team_based())
+        {
+            c_flags<e_multiplayer_team, unsigned long, 16> valid_team_mask = get_valid_team_mask();
+            c_flags<e_multiplayer_team, unsigned long, 16> used_team_mask;
+            long counted_team_count = 0;
+            long hopper_team_count = get_minimum_team_count();
+            while (counted_team_count < hopper_team_count)
+            {
+                long smallest_team_index = NONE;
+                long smallest_team_size = 0;
+                for (e_multiplayer_team team_index = _multiplayer_team_first; team_index <= _multiplayer_team_last; team_index++)
+                {
+                    if (valid_team_mask.test(team_index) && !used_team_mask.test(team_index))
+                    {
+                        long team_size = get_minimum_team_size(team_index);
+                        if (smallest_team_index == NONE || team_size < smallest_team_size)
+                        {
+                            smallest_team_index = team_index;
+                            smallest_team_size = team_size;
+                        }
+                    }
+                }
+                assert_tag_debug_untracked_jul_11_2011(983, smallest_team_index != NONE);
+                player_count += smallest_team_size;
+                used_team_mask.set(static_cast<e_multiplayer_team>(smallest_team_index), true);
+                counted_team_count++;
+            }
+        }
+        else
+        {
+            player_count = minimum_player_count;
+        }
+        return player_count;
+    }
+    long get_minimum_team_count(void) const
+    {
+        long team_count = 0;
+        if (is_team_based())
+        {
+            team_count = minimum_team_count;
+        }
+        else
+        {
+            team_count = get_minimum_player_count();
+        }
+        return team_count;
+    }
+    long get_minimum_team_size(e_multiplayer_team hopper_team_index) const
+    {
+        long team_size = 0;
+        if (is_team_based())
+        {
+            assert_tag_debug_untracked_jul_11_2011(1156, get_team_valid(hopper_team_index));
+            team_size = per_team_data[hopper_team_index].minimum_team_size;
+        }
+        else
+        {
+            team_size = 1;
+        }
+        return team_size;
+    }
     long get_jackpot_minimum_time_seconds(void) const
     {
         return unknown430;

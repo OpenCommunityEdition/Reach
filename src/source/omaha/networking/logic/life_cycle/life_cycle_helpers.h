@@ -110,6 +110,8 @@ public:
     static bool get_gather_party_properties(c_network_session const * session, c_life_cycle_component_search const * component_search, c_life_cycle_component_gather const * component_gather, s_matchmaking_gather_party_properties * gather_party_properties);
     static bool is_gathering(c_life_cycle_component_gather const * component_gather);
     static bool target_session_state_valid_for_search_component(c_network_session const * target_session, c_life_cycle_component_search const * component_search);
+    static bool pick_teams(c_network_session * session, e_life_cycle_session_type session_type, bool a3);
+    static bool can_pick_teams_with_party_exclude_mask(c_network_session * session, e_life_cycle_session_type session_type, unsigned long party_exclude_mask);
     static bool is_map_precached(c_network_session const * session, unsigned long * out_player_mask);
     static bool session_composition_valid_for_current_hopper_allow_player_drop(c_network_session const * session, e_life_cycle_session_type session_type, s_network_session_matchmaking_composition * composition);
 };

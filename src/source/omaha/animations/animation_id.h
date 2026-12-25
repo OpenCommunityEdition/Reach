@@ -21,6 +21,9 @@ public:
     void set_index(short index);
     bool operator==(c_animation_id const & rsa) const;
     bool operator!=(c_animation_id const & rsa) const;
+    c_animation_id(void);
+    ~c_animation_id(void);
+    bool valid(void) const;
 
 private:
     short m_subgraph; // 0x0

@@ -6,6 +6,7 @@
 
 #include "omaha\animations\animation.h"
 #include "omaha\math\real_math.h"
+#include "omaha\animations\animation_id.h"
 
 /* ---------- constants */
 
@@ -22,6 +23,29 @@ struct s_animation_graph_node
     vector3d base_vector;
     real vector_range;
     real z_pos;
+};
+
+class suspension_animation_iterator
+{
+public:
+    suspension_animation_iterator(void);
+    ~suspension_animation_iterator(void);
+    void clear(void);
+
+    long marker_name;                       // 0x00
+    long region_name;                       // 0x04
+    long destroyed_marker_name;             // 0x08
+    long destroyed_region_name;             // 0x0C
+    float offset;                           // 0x10
+    float extension_distance;               // 0x14
+    float compression_distance;             // 0x18
+    float destroyed_offset;                 // 0x1C
+    float destroyed_extension_distance;     // 0x20
+    float destroyed_compression_distance;   // 0x24
+    long suspension_index;                  // 0x28
+    c_animation_id animation_id;            // 0x2C
+    short subgraph;                         // 0x30
+    short index;                            // 0x32
 };
 
 /* ---------- prototypes */

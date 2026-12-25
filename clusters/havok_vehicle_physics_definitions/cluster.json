@@ -1,0 +1,75 @@
+{
+  "cluster": "havok_vehicle_physics_definitions",
+  "description": "Havok vehicle physics tag postprocessing, suspension query and vtable shims (9 functions, 2740B .text)",
+  "tus": [
+    "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_vehicle_physics_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "havok_vehicle_physics_postprocess",
+      "symbol": "?havok_vehicle_physics_postprocess@@YAXJ@Z",
+      "rva": "0x832b4eb8",
+      "size_bytes": 1780,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "havok_vehicle_shape_phantom_postprocess",
+      "symbol": "?havok_vehicle_shape_phantom_postprocess@@YAXJ@Z",
+      "rva": "0x832b55b0",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "model_postprocess_vehicle_anti_gravity_points",
+      "symbol": "?model_postprocess_vehicle_anti_gravity_points@@YAXPAUs_havok_vehicle_physics_definition@@J@Z",
+      "rva": "0x832b5748",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "havok_vehicle_physics_has_suspension",
+      "symbol": "?havok_vehicle_physics_has_suspension@@YA_NPBUs_havok_vehicle_physics_definition@@@Z",
+      "rva": "0x832b5898",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "havok_vehicle_physics_definition_fixup",
+      "symbol": "?havok_vehicle_physics_definition_fixup@@YAXPAUs_havok_vehicle_physics_definition@@@Z",
+      "rva": "0x832b58c0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "havok_vehicle_physics_definition_teardown",
+      "symbol": "?havok_vehicle_physics_definition_teardown@@YAXPAUs_havok_vehicle_physics_definition@@@Z",
+      "rva": "0x832b58c8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "__Eanti_gravity_point_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Eanti_gravity_point_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa4130",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "__Efriction_point_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Efriction_point_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa4168",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    },
+    {
+      "name": "__Ehavok_vehicle_physics_struct_vtable_shim",
+      "symbol": "??__Ehavok_vehicle_physics_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fa41a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp"
+    }
+  ]
+}

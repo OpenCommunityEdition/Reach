@@ -16,7 +16,7 @@ struct s_model_definition
 {
     s_tag_reference render_model;       // index at 0x0C
     s_tag_reference collision_model;    // index at 0x1C
-    unsigned char pad20[0x10];
+    s_tag_reference animation;          // index at 0x2C
     s_tag_reference physics_model;      // index at 0x3C
     unsigned char pad40[0x44];
     s_tag_block variants;               // 0x84 (132)

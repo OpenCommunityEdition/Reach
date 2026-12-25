@@ -15,6 +15,7 @@
 #define FLAG_RANGE(first_bit, last_bit) (((1 << ((last_bit) - (first_bit) + 1)) - 1) << (first_bit))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define CEILING(value, ceiling) ((value) > (ceiling) ? (ceiling) : (value))
 #define PIN(value, min_value, max_value) MIN(MAX((value), (min_value)), (max_value))
 #ifndef BYTE_MAX
 #define BYTE_MAX 255

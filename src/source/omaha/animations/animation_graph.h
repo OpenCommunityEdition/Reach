@@ -42,6 +42,7 @@ class c_animation_mode
 public:
     c_weapon_class const * find_class(long class_name) const;
 };
+class suspension_animation_iterator;
 
 class c_model_animation_graph
 {
@@ -54,6 +55,8 @@ public:
     bool get_animation_data(c_animation_id animation_id, c_animation_data * animation_data) const;
     bool get_local_animation_data(c_model_animation const * animation, c_animation_data * animation_data) const;
     c_animation_mode const * find_mode(long mode_name, c_animation_graph_search_cache * search_cache) const;
+    static c_model_animation_graph const * get(long graph_index);
+    bool find_next_vehicle_suspension(suspension_animation_iterator * iterator) const;
 };
 
 /* ---------- prototypes */

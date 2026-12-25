@@ -1,0 +1,61 @@
+{
+  "cluster": "tag_resource_cache_dpc",
+  "description": "Tag resource cache DPC event fencing (7 functions, 412B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_resource_cache_dpc.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_resource_cache_allocate_dpc_event",
+      "symbol": "?tag_resource_cache_allocate_dpc_event@@YAJXZ",
+      "rva": "0x8370f7e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+    },
+    {
+      "name": "tag_resource_cache_block_on_dpc_event",
+      "symbol": "?tag_resource_cache_block_on_dpc_event@@YAXJ@Z",
+      "rva": "0x8370f808",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+    },
+    {
+      "name": "tag_resource_cache_dpc_event_set",
+      "symbol": "?tag_resource_cache_dpc_event_set@@YA_NJ@Z",
+      "rva": "0x8370f830",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+    },
+    {
+      "name": "allocate_dpc_event@c_tag_resource_cache_dpc_event",
+      "symbol": "?allocate_dpc_event@c_tag_resource_cache_dpc_event@@QCAXXZ",
+      "rva": "0x8370f868",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+    },
+    {
+      "name": "wait_on_dpc_event@c_tag_resource_cache_dpc_event",
+      "symbol": "?wait_on_dpc_event@c_tag_resource_cache_dpc_event@@QAA_N_N@Z",
+      "rva": "0x8370f8b0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+    },
+    {
+      "name": "peek@c_interlocked_int64",
+      "symbol": "?peek@c_interlocked_int64@@QDA_JXZ",
+      "rva": "0x8370f948",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+    },
+    {
+      "name": "clear_dpc_event@c_tag_resource_cache_dpc_event",
+      "symbol": "?clear_dpc_event@c_tag_resource_cache_dpc_event@@QAAXXZ",
+      "rva": "0x8370f958",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/tag_resource_cache_dpc.cpp"
+    }
+  ]
+}

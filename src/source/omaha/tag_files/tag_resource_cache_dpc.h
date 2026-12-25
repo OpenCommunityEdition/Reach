@@ -23,6 +23,10 @@ private:
 
 /* ---------- prototypes */
 
+extern long tag_resource_cache_allocate_dpc_event(void);
+extern void tag_resource_cache_block_on_dpc_event(long dpc_event);
+extern bool tag_resource_cache_dpc_event_set(long dpc_event);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -89,4 +89,9 @@ public:
 
 /* ---------- public code */
 
+inline __int64 c_interlocked_int64::peek(void) const volatile
+{
+    return m_value;
+}
+
 #endif // __SYNCHRONIZED_VALUE_WINDOWS_H__

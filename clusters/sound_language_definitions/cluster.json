@@ -1,0 +1,40 @@
+{
+  "cluster": "sound_language_definitions",
+  "description": "Sound language info tag struct vtable shims (4 functions, 232B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_language_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_language_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ff04b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_language_definitions.cpp"
+    },
+    {
+      "name": "__Esound_permutation_language_info_struct_definition_vtable_shim",
+      "symbol": "??__Esound_permutation_language_info_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84ff04f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_language_definitions.cpp"
+    },
+    {
+      "name": "__Esound_pitch_range_language_info_struct_definition_vtable_shim",
+      "symbol": "??__Esound_pitch_range_language_info_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84ff0530",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_language_definitions.cpp"
+    },
+    {
+      "name": "__Esound_language_info_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_language_info_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84ff0568",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_language_definitions.cpp"
+    }
+  ]
+}

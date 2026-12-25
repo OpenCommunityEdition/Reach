@@ -13,6 +13,7 @@ struct s_animation_state_change_settings
     long weapon_class;
     unsigned char m_unknown_08[0xB4];
 };
+class c_model_animation;
 
 class c_animation_manager
 {
@@ -20,6 +21,7 @@ public:
     void clear_search_cache_function(void);
     long get_mixing_board_address(void) const;
     void get_current_settings(s_animation_state_change_settings * settings) const;
+    c_model_animation const * get_active_animation(void) const;
 
 private:
     unsigned char m_data[548];

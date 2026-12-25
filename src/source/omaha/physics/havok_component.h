@@ -157,6 +157,8 @@ public:
     s_powered_chain_link_reference find_powered_chain_reference_connecting_nodes(long parent_node_index, long child_node_index) const;
     void keyframe_powered_chain_link(s_powered_chain_link_reference link_reference, matrix3x3 const * rotation);
     bool calculate_local_space_physics_bounding_box(long rigid_body_index, real_rectangle3d * bounding_box) const;
+    void calculate_object_transform(real_matrix4x3 * transform) const;
+    void set_rigid_body_linear_velocity(long rigid_body_index, vector3d const * linear_velocity);
 
 private:
     unsigned char m_data[144];

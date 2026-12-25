@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+class c_render_debug_duration_scoper
+{
+public:
+    c_render_debug_duration_scoper(float duration);
+    ~c_render_debug_duration_scoper(void);
+
+private:
+    float m_previous_duration;
+};
+
 /* ---------- prototypes */
 
 extern void render_debug_string(char const * string);

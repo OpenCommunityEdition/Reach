@@ -1,0 +1,89 @@
+{
+  "cluster": "character_physics_mode_sentinel",
+  "description": "sentinel character physics mode (11 functions, 3528B .text)",
+  "tus": [
+    "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/character_physics_mode_sentinel.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_character_physics_mode_sentinel_datum",
+      "symbol": "?initialize@c_character_physics_mode_sentinel_datum@@QAAX_NPBTreal_point3d@@@Z",
+      "rva": "0x8327ebb0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "set_sentinel_physics_position@c_character_physics_mode_sentinel_datum",
+      "symbol": "?set_sentinel_physics_position@c_character_physics_mode_sentinel_datum@@QAAXPBTreal_point3d@@@Z",
+      "rva": "0x8327ece8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "dispose@c_character_physics_mode_sentinel_datum",
+      "symbol": "?dispose@c_character_physics_mode_sentinel_datum@@QAAXJ@Z",
+      "rva": "0x8327edc8",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "update@c_character_physics_mode_sentinel_datum",
+      "symbol": "?update@c_character_physics_mode_sentinel_datum@@QAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z",
+      "rva": "0x8327f008",
+      "size_bytes": 872,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "move@c_character_physics_mode_sentinel_datum",
+      "symbol": "?move@c_character_physics_mode_sentinel_datum@@QAAXPAUs_character_physics_move_output_datum@@PBUs_character_physics_move_input_datum@@@Z",
+      "rva": "0x8327f370",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "update_animation@c_character_physics_mode_sentinel_datum",
+      "symbol": "?update_animation@c_character_physics_mode_sentinel_datum@@QBAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z",
+      "rva": "0x8327f3a8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "is_climbing@c_character_physics_mode_sentinel_datum",
+      "symbol": "?is_climbing@c_character_physics_mode_sentinel_datum@@ABA_NXZ",
+      "rva": "0x8327f440",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "update_origin@c_character_physics_mode_sentinel_datum",
+      "symbol": "?update_origin@c_character_physics_mode_sentinel_datum@@AAAXPAUs_character_physics_update_output_datum@@PBUs_character_physics_update_input_datum@@@Z",
+      "rva": "0x8327f450",
+      "size_bytes": 1136,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "snap_facing@c_character_physics_mode_sentinel_datum",
+      "symbol": "?snap_facing@c_character_physics_mode_sentinel_datum@@SAXPATvector3d@@0PBUs_character_physics_update_input_datum@@@Z",
+      "rva": "0x8327f8c0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "set_accumulated_sentinel_physics_translation@c_character_physics_mode_sentinel_datum",
+      "symbol": "?set_accumulated_sentinel_physics_translation@c_character_physics_mode_sentinel_datum@@QAAXPBTvector3d@@@Z",
+      "rva": "0x8327f8d0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    },
+    {
+      "name": "get_sentinel_physics_position@c_character_physics_mode_sentinel_datum",
+      "symbol": "?get_sentinel_physics_position@c_character_physics_mode_sentinel_datum@@QBAPBTreal_point3d@@XZ",
+      "rva": "0x8327f970",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp"
+    }
+  ]
+}

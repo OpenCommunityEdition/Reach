@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\animations\animation_id.h"
 #include "omaha\math\real_math.h"
 
 /* ---------- constants */
@@ -13,6 +14,43 @@
 struct s_character_physics_definition;
 class c_animation_manager;
 class hkpShape;
+
+struct s_character_physics_move_input_datum
+{
+    struct s_ground
+    {
+        long last_support_havok_component_index;
+        long last_support_rigid_body_index;
+        bool simple_ground_plane_calculation;
+    };
+
+    struct s_dead
+    {
+        bool in_relaxation_state;
+    };
+
+    struct s_sentinel
+    {
+        real_point3d sentinel_physics_position;
+    };
+
+    s_character_physics_definition const * character_physics_definition;
+    long early_mover_object_index;
+    long accepted_early_mover_object_index;
+    long mode;
+    bool sub_initialized;
+    unsigned long flags;
+    real_point3d position;
+    vector3d up;
+    vector3d aiming;
+    vector3d throttle;
+    vector3d early_mover_localized_velocity;
+    long object_index;
+    long havok_component_index;
+    s_ground ground;
+    s_dead dead;
+    s_sentinel sentinel;
+};
 
 struct s_character_physics_update_input_datum
 {
@@ -25,7 +63,7 @@ struct s_character_physics_update_input_datum
         real_point3d position; // 0x0
         real_point3d animation_position; // 0xC
         vector3d desired_velocity; // 0x18
-        long animation_id; // 0x24
+        c_animation_id animation_id; // 0x24
     };
     struct s_ground
     {
@@ -94,6 +132,21 @@ struct s_character_physics_update_output_datum
         _state_move_back,
         _state_move_left,
         _state_move_right,
+        _state_climb_up = 7,
+        _state_climb_down = 8,
+    };
+
+    enum e_flag
+    {
+        _slipping_bit = 0,
+        _can_swap_shape,
+        _mode_failed_bit,
+    };
+
+    struct s_sentinel
+    {
+        bool is_origin_translated_flag; // 0x0
+        real_point3d translated_origin; // 0x4
     };
 
     unsigned long flags; // 0x0
@@ -102,6 +155,8 @@ struct s_character_physics_update_output_datum
     vector3d new_velocity; // 0xC
     vector3d forward; // 0x18
     vector3d up; // 0x24
+    matrix3x3 local_space_rotation; // 0x30
+    s_sentinel sentinel; // 0x54
 };
 
 /* ---------- prototypes */

@@ -17,6 +17,7 @@ extern bool game_time_initialized(void);
 extern bool game_time_get_paused(void);
 extern float game_time_get_speed(void);
 extern float game_tick_length(void);
+extern long game_tick_rate(void);
 
 /* ---------- globals */
 

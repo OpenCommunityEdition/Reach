@@ -86,7 +86,9 @@ struct s_object_data
     long m_unknown_108;
     unsigned char pad10C[0x30];
     c_flags_no_init<e_object_damage_flags, unsigned long, k_object_damage_flag_count> damage_flags;
-    unsigned char pad140[0x34];
+    unsigned char pad140[0x24];
+    long sync_action_name; // 0x164
+    unsigned char pad168[0x0C];
     object_header_block_reference node_orientations;
     object_header_block_reference original_node_orientations;
     object_header_block_reference node_matrices;
@@ -205,6 +207,7 @@ struct s_object_definition
 /* ---------- globals */
 
 extern __declspec(thread) s_data_array * object_header_data;
+extern bool debug_objects_sentinel_physics_ignore_lag;
 
 /* ---------- prototypes */
 
@@ -235,6 +238,8 @@ extern void unit_get_head_position(long unit_index, real_point3d * position);
 extern bool unit_get_body_position(long unit_index, real_point3d * position);
 extern void objects_initialize_for_saved_game(long game_state_proc_flags);
 extern void game_state_after_load_objects_setup_structure_bsp_fake_lightprobes(long game_state_proc_flags);
+extern void object_set_position(long object_index, real_point3d const * position, vector3d const * forward, vector3d const * up, s_location const * location);
+extern bool object_is_running_sync_action(long object_index);
 
 extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);

@@ -56,6 +56,7 @@ struct hs_thread
 
 /* ---------- prototypes */
 
+extern void hs_runtime_require_object_list_gc(void);
 extern bool hs_runtime_safe_to_gc(void);
 extern long hs_thread_new(enum e_hs_thread_type type, long script_index, bool deterministic);
 extern hs_thread * hs_thread_get(long thread_index);

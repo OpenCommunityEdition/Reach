@@ -21,6 +21,14 @@ enum e_object_data_flags
     k_object_data_flag_count = 32,
 };
 
+enum e_object_damage_flags
+{
+    _object_passed_body_damage_threshold_bit = 0,
+    _object_passed_shield_damage_threshold_bit,
+    _object_dead_bit,
+    k_object_damage_flag_count = 25,
+};
+
 struct s_object_data_flags_string_resolver;
 
 /* ---------- definitions */
@@ -76,7 +84,9 @@ struct s_object_data
     long havok_component_index;
     unsigned char padD0[0x38];
     long m_unknown_108;
-    unsigned char pad10C[0x68];
+    unsigned char pad10C[0x30];
+    c_flags_no_init<e_object_damage_flags, unsigned long, k_object_damage_flag_count> damage_flags;
+    unsigned char pad140[0x34];
     object_header_block_reference node_orientations;
     object_header_block_reference original_node_orientations;
     object_header_block_reference node_matrices;

@@ -1,0 +1,257 @@
+{
+  "cluster": "object_lists",
+  "description": "Halo script object list management (35 functions, 3960B .text)",
+  "tus": [
+    "src/source/omaha/hs/object_lists.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/hs/object_lists.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_object_list_header_data_allocator",
+      "symbol": "?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z",
+      "rva": "0x8322c768",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "__tls_set_g_object_list_data_allocator",
+      "symbol": "?__tls_set_g_object_list_data_allocator@@YAXPAX@Z",
+      "rva": "0x8322c7a0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_lists_initialize",
+      "symbol": "?object_lists_initialize@@YAXXZ",
+      "rva": "0x8322c7d8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_lists_dispose",
+      "symbol": "?object_lists_dispose@@YAXXZ",
+      "rva": "0x8322c858",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_lists_initialize_for_new_map",
+      "symbol": "?object_lists_initialize_for_new_map@@YAXXZ",
+      "rva": "0x8322c860",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_lists_dispose_from_old_map",
+      "symbol": "?object_lists_dispose_from_old_map@@YAXXZ",
+      "rva": "0x8322c8a0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_new",
+      "symbol": "?object_list_new@@YAJXZ",
+      "rva": "0x8322c8e0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_delete",
+      "symbol": "?object_list_delete@@YAXJ@Z",
+      "rva": "0x8322c9d8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_add",
+      "symbol": "?object_list_add@@YAXJJ@Z",
+      "rva": "0x8322cab0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_remove",
+      "symbol": "?object_list_remove@@YA_NJJ@Z",
+      "rva": "0x8322cb28",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_get_first",
+      "symbol": "?object_list_get_first@@YAJJPAJ@Z",
+      "rva": "0x8322cc28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_get_next",
+      "symbol": "?object_list_get_next@@YAJJPAJ@Z",
+      "rva": "0x8322ccb0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_add_reference",
+      "symbol": "?object_list_add_reference@@YAXJ@Z",
+      "rva": "0x8322cce8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_remove_reference",
+      "symbol": "?object_list_remove_reference@@YAXJ@Z",
+      "rva": "0x8322cd58",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_gc",
+      "symbol": "?object_list_gc@@YAXXZ",
+      "rva": "0x8322ce18",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_count",
+      "symbol": "?object_list_count@@YAFJ@Z",
+      "rva": "0x8322cec0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "object_list_count_not_dead",
+      "symbol": "?object_list_count_not_dead@@YAFJ@Z",
+      "rva": "0x8322cf30",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_ctor",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8322d000",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "allocate@t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x8322d058",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "deallocate@t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x8322d0a8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "reserve_memory@t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x8322d0e0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "free_memory@t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x8322d1b0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "valid@t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x8322d298",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_ctor",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8322d320",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "allocate@t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x8322d378",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "deallocate@t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x8322d3c8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "reserve_memory@t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x8322d400",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "free_memory@t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x8322d4d0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "valid@t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x8322d5b8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_dtor",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_header_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8322d640",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_dtor",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_list_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8322d658",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "__Eg_object_list_header_data_allocator",
+      "symbol": "??__Eg_object_list_header_data_allocator@@YAXXZ",
+      "rva": "0x84f96fc0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "__Eg_object_list_data_allocator",
+      "symbol": "??__Eg_object_list_data_allocator@@YAXXZ",
+      "rva": "0x84f96ff8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "__Fg_object_list_header_data_allocator",
+      "symbol": "??__Fg_object_list_header_data_allocator@@YAXXZ",
+      "rva": "0x85180190",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    },
+    {
+      "name": "__Fg_object_list_data_allocator",
+      "symbol": "??__Fg_object_list_data_allocator@@YAXXZ",
+      "rva": "0x851801b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/object_lists.cpp"
+    }
+  ]
+}

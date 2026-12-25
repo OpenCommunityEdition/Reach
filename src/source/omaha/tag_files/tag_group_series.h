@@ -107,6 +107,24 @@ struct s_tag_interop_definition
     char const *get_interop_name(void) const;
 };
 
+enum e_tag_reference_definition_flag
+{
+    _tag_reference_definition_not_a_dependency_bit = 0,
+    _tag_reference_definition_dont_resolve_in_editor_bit = 1,
+    _tag_reference_definition_resolved_manually_bit = 2,
+    _tag_reference_definition_resolved_by_game_bit = 3,
+    _tag_reference_definition_not_a_resource_dependency_bit = 4,
+    _tag_reference_definition_dependency_for_cache_file_sharing_bit = 5,
+    k_tag_reference_definition_flag_count,
+};
+
+struct s_tag_reference_definition
+{
+    unsigned long flags;
+    unsigned long group_tag;
+    unsigned long const *group_tags;
+};
+
 struct s_tag_field
 {
     e_tag_field type;
@@ -118,6 +136,7 @@ struct s_tag_field
 template<e_tag_field k_field_type>
 struct s_tag_field_type_traits;
 
+template<> struct s_tag_field_type_traits<_field_tag_reference> { typedef s_tag_reference_definition t_definition; };
 template<> struct s_tag_field_type_traits<_field_block> { typedef s_tag_block_definition t_definition; };
 template<> struct s_tag_field_type_traits<_field_struct> { typedef s_tag_struct_definition t_definition; };
 template<> struct s_tag_field_type_traits<_field_array> { typedef s_tag_array_definition t_definition; };

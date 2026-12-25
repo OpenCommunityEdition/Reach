@@ -1,0 +1,110 @@
+{
+  "cluster": "tag_group_resource_visitor",
+  "description": "recursive tag resource visitation with redirection (14 functions, 2468B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_group_resource_visitor.h"
+  ],
+  "functions": [
+    {
+      "name": "get_redirector",
+      "symbol": "?get_redirector@@YAPAVc_tag_resource_visit_redirector@@JPBUs_tag_resource_visit_context@@PAV1@@Z",
+      "rva": "0x83454568",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "tag_visit_resources_recursive",
+      "symbol": "?tag_visit_resources_recursive@@YAXJPBVc_tag_marker@@PAVc_tag_resource_visitor@@PAVc_tag_resource_visit_itinerary@@@Z",
+      "rva": "0x834545f8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "tag_visit_resources_recursive_internal",
+      "symbol": "?tag_visit_resources_recursive_internal@@YAXJPBUs_tag_resource_visit_context@@@Z",
+      "rva": "0x834546a8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "c_tag_recursive_resource_visitor_ctor",
+      "symbol": "??0c_tag_recursive_resource_visitor@@QAA@JPBUs_tag_resource_visit_context@@PBUs_tag_resource_traversal_location@@PAVc_tag_resource_visit_redirector@@@Z",
+      "rva": "0x83454728",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "initialize_tag_scanner@c_tag_recursive_resource_visitor",
+      "symbol": "?initialize_tag_scanner@c_tag_recursive_resource_visitor@@EAAXPAVc_tag_field_scanner@@@Z",
+      "rva": "0x834547e8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "visit_field@c_tag_recursive_resource_visitor",
+      "symbol": "?visit_field@c_tag_recursive_resource_visitor@@EAA_NPBUs_tag_field@@AAV?$c_basic_buffer@X@@@Z",
+      "rva": "0x83454840",
+      "size_bytes": 1028,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "is_tag_reference_resource_dependency",
+      "symbol": "?is_tag_reference_resource_dependency@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x83454c48",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "c_tag_resource_visitor_recursive_visit_ctor",
+      "symbol": "??0c_tag_resource_visitor_recursive_visit@@QAA@PBUs_tag_resource_visit_context@@@Z",
+      "rva": "0x83454cb0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "visit_tag_resource_owner@c_tag_resource_visitor_recursive_visit",
+      "symbol": "?visit_tag_resource_owner@c_tag_resource_visitor_recursive_visit@@UAAXJ@Z",
+      "rva": "0x83454d00",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "visit_tag_resource@c_tag_resource_visitor_recursive_visit",
+      "symbol": "?visit_tag_resource@c_tag_resource_visitor_recursive_visit@@UAAXJPBUs_tag_resource@@PBD@Z",
+      "rva": "0x83454d38",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "tag_visit_resources_with_redirect",
+      "symbol": "?tag_visit_resources_with_redirect@@YAXJPBVc_tag_marker@@PAVc_tag_resource_visitor@@PAVc_tag_resource_visit_itinerary@@PAVc_tag_resource_redirect_directory@@@Z",
+      "rva": "0x83454d98",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "??$?B$$CBUs_tag_resource@@@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPBUs_tag_resource@@XZ",
+      "symbol": "??$?B$$CBUs_tag_resource@@@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPBUs_tag_resource@@XZ",
+      "rva": "0x83454e48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "get_as_type",
+      "symbol": "??$get_as_type@$$CBUs_tag_resource@@@?$c_basic_buffer@X@@QAAPBUs_tag_resource@@XZ",
+      "rva": "0x83454e78",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    },
+    {
+      "name": "get_as_type_from_offset",
+      "symbol": "??$get_as_type_from_offset@$$CBUs_tag_resource@@@?$c_basic_buffer@X@@QAAPBUs_tag_resource@@K@Z",
+      "rva": "0x83454ef8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_resource_visitor.cpp"
+    }
+  ]
+}

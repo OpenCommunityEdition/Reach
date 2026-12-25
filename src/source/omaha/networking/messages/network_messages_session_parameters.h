@@ -11,8 +11,10 @@
 
 enum e_network_message_security_type
 {
-    _network_message_security_type_0 = 0,
-    _network_message_security_type_1 = 1,
+    _network_message_security_challenge = 0,
+    _network_message_security_type_0 = _network_message_security_challenge,
+    _network_message_security_response = 1,
+    _network_message_security_type_1 = _network_message_security_response,
     k_network_message_security_type_count = 2
 };
 

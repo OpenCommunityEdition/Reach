@@ -167,6 +167,7 @@ public:
     void set_peer_needs_reestablishment(long peer_index, bool needs_reestablishment);
     bool all_peers_have_connectivity_information(void) const;
     bool any_peer_has_full_connectivity(void) const;
+    void get_peer_unique_identifier(long peer_index, s_transport_unique_identifier * out_unique_identifier) const;
 
     c_flags<long, unsigned long, 16> get_player_valid_flags(void) const
     {

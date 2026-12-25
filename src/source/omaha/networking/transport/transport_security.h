@@ -72,6 +72,9 @@ extern bool managed_session_compare_id(long managed_session_index, s_transport_s
 extern bool managed_session_get_id(long managed_session_index, s_transport_secure_identifier * out_id);
 extern bool managed_session_get_security_information(long managed_session_index, bool a2, s_transport_session_description * out_description, e_transport_platform * out_platform);
 extern void managed_session_connect_client_to_new_host(long managed_session_index, s_transport_session_description const * security_description, e_transport_platform platform);
+extern void transport_secure_random(long length, unsigned char * data);
+extern char const * transport_unique_identifier_get_string(s_transport_unique_identifier const * identifier);
+extern bool transport_unique_identifier_compare(s_transport_unique_identifier const * a, s_transport_unique_identifier const * b);
 
 /* ---------- globals */
 

@@ -224,6 +224,23 @@ struct s_simulation_entity_configuration
     s_simulation_entity_update_configuration update_configuration; // 0x10
 }; // 0x58
 
+enum e_security_challenge_failure_response_type
+{
+    _security_challenge_failure_response_type_report = 0,
+    _security_challenge_failure_response_type_disconnect = 1,
+    _security_challenge_failure_response_type_dirty_disk = 2,
+    _security_challenge_failure_response_type_machine_file = 3,
+    _security_challenge_failure_response_type_assert = 4,
+    k_security_challenge_failure_response_type_count = 5
+};
+
+struct s_security_challenge_failure_response_configuration
+{
+    bool enabled; // 0x0
+    unsigned char pad[3]; // 0x1
+    long max_failures; // 0x4
+}; // 0x8
+
 struct s_banhammer_upload_failure_configuration
 {
     bool enabled; // 0x0
@@ -239,31 +256,55 @@ struct s_banhammer_configuration
     short m_u16_05DE; // 0x05DE (rel +0x000A)
     long m_u32_05E0; // 0x05E0 (rel +0x000C)
     s_static_array<s_banhammer_upload_failure_configuration, k_network_banhammer_upload_failure_type_count> upload_failures;
-    long m_u32_0604; // 0x0604 (rel +0x0000)
-    bool m_u8_0608; // 0x0608 (rel +0x0004)
+    union
+    {
+        long m_u32_0604; // 0x0604 (rel +0x0000)
+        long m_security_challenge_timeout_msec;
+    };
+    union
+    {
+        bool m_u8_0608; // 0x0608 (rel +0x0004)
+        bool m_security_challenge_failure_on_timeout;
+    };
     bool m_u8_0609; // 0x0609 (rel +0x0005)
     unsigned char m_pad_060A[0x2];
-    long m_u32_060C; // 0x060C (rel +0x0008)
-    long m_u32_0610; // 0x0610 (rel +0x000C)
-    long m_u32_0614; // 0x0614 (rel +0x0010)
-    long m_u32_0618; // 0x0618 (rel +0x0014)
-    long m_u32_061C; // 0x061C (rel +0x0018)
-    long m_u32_0620; // 0x0620 (rel +0x001C)
-    bool m_u8_0624; // 0x0624 (rel +0x0020)
-    unsigned char m_pad_0625[0x3];
-    long m_u32_0628; // 0x0628 (rel +0x0024)
-    bool m_u8_062C; // 0x062C (rel +0x0028)
-    unsigned char m_pad_062D[0x3];
-    long m_u32_0630; // 0x0630 (rel +0x002C)
-    bool m_u8_0634; // 0x0634 (rel +0x0030)
-    unsigned char m_pad_0635[0x3];
-    long m_u32_0638; // 0x0638 (rel +0x0034)
-    bool m_u8_063C; // 0x063C (rel +0x0038)
-    unsigned char m_pad_063D[0x3];
-    long m_u32_0640; // 0x0640 (rel +0x003C)
-    bool m_u8_0644; // 0x0644 (rel +0x0040)
-    unsigned char m_pad_0645[0x3];
-    long m_u32_0648; // 0x0648 (rel +0x0044)
+    union
+    {
+        struct
+        {
+            long m_u32_060C; // 0x060C (rel +0x0008)
+            long m_u32_0610; // 0x0610 (rel +0x000C)
+            long m_u32_0614; // 0x0614 (rel +0x0010)
+            long m_u32_0618; // 0x0618 (rel +0x0014)
+            long m_u32_061C; // 0x061C (rel +0x0018)
+            long m_u32_0620; // 0x0620 (rel +0x001C)
+            bool m_u8_0624; // 0x0624 (rel +0x0020)
+            unsigned char m_pad_0625[0x3];
+            long m_u32_0628; // 0x0628 (rel +0x0024)
+            bool m_u8_062C; // 0x062C (rel +0x0028)
+            unsigned char m_pad_062D[0x3];
+            long m_u32_0630; // 0x0630 (rel +0x002C)
+            bool m_u8_0634; // 0x0634 (rel +0x0030)
+            unsigned char m_pad_0635[0x3];
+            long m_u32_0638; // 0x0638 (rel +0x0034)
+            bool m_u8_063C; // 0x063C (rel +0x0038)
+            unsigned char m_pad_063D[0x3];
+            long m_u32_0640; // 0x0640 (rel +0x003C)
+            bool m_u8_0644; // 0x0644 (rel +0x0040)
+            unsigned char m_pad_0645[0x3];
+            long m_u32_0648; // 0x0648 (rel +0x0044)
+        };
+        struct
+        {
+            long m_security_challenge_peer_rechallenge_msec;
+            long m_security_challenge_peer_backoff_msec;
+            long m_security_challenge_client_backoff_per_peer_msec;
+            long m_security_challenge_base_delay_msec;
+            long m_security_challenge_election_delay_msec;
+            long m_security_challenge_session_type_delay_msec;
+            s_security_challenge_failure_response_configuration m_security_challenge_failure_responses[k_security_challenge_failure_response_type_count];
+        };
+    };
 }; // 0x78
 
 struct s_sim_sub_064C

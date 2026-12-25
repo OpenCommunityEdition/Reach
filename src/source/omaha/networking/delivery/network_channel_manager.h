@@ -93,6 +93,7 @@ public:
     bool get_host_bandwidth_results(s_bandwidth_host_measurement * measurement, e_network_quality_context * context) const;
     bool get_client_bandwidth_results(s_bandwidth_client_measurement * measurement, e_network_quality_context * context) const;
 
+    bool channel_backlogged(e_network_channel_manager_owner owner, long channel_index, e_network_message_type message_type, bool a4) const;
     static long get_packet_minimum_game_data_bytes(void);
 };
 

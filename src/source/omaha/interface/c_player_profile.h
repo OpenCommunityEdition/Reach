@@ -23,6 +23,12 @@ enum e_remappable_button
     k_remappable_button_count = 10
 };
 
+enum e_waypoint_integration_flags
+{
+    _waypoint_integration_flag_0 = 0,
+    k_waypoint_integration_flags_count = 1
+};
+
 // indexed by button action: jump, switch grenade, switch weapon, context primary, melee attack,
 // equipment, throw grenade, fire primary, crouch, scope zoom
 static c_enum<e_remappable_button, char, 0, k_remappable_button_count> const k_remappable_action_defaults[] =
@@ -40,6 +46,20 @@ static c_enum<e_remappable_button, char, 0, k_remappable_button_count> const k_r
 };
 
 /* ---------- definitions */
+
+class c_player_profile_interface
+{
+public:
+    c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> get_waypoint_integration_flags(void) const
+    {
+        return m_waypoint_integration_flags;
+    }
+    void set_waypoint_integration_flags(c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> flags);
+
+private:
+    unsigned char m_pad_000[0xAF4];
+    c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> m_waypoint_integration_flags; // 0xAF4
+};
 
 /* ---------- prototypes */
 

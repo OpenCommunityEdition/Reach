@@ -27,8 +27,11 @@ public:
     bool in_use(void) const;
     e_output_user_index get_output_user_index(void) const;
     bool is_signed_in_to_live(void) const;
+    bool is_gold_live(void) const;
+    bool is_guest(void) const;
     unsigned __int64 const get_player_xuid(void) const;
     wchar_t const * get_display_name(void) const;
+    c_player_profile_interface * get_player_profile_interface_writable(void);
 };
 
 class c_controller_monitor

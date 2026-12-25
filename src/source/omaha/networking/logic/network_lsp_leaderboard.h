@@ -2,7 +2,11 @@
 #define __NETWORK_LSP_LEADERBOARD_H__
 #pragma once
 
+class c_game_results;
+
 extern bool network_lsp_leaderboard_ready(void);
 extern long network_lsp_leaderboard_get_current_season(void);
+extern void network_lsp_leaderboard_submit_results(c_game_results const * game_results);
+extern bool network_lsp_leaderboard_submission_in_progress(void);
 
 #endif // __NETWORK_LSP_LEADERBOARD_H__

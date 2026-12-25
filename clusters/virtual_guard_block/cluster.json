@@ -1,0 +1,75 @@
+{
+  "cluster": "virtual_guard_block",
+  "description": "Virtual guard block declare, enter, leave, create and destroy (9 functions, 1244B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.h"
+  ],
+  "functions": [
+    {
+      "name": "virtual_guard_block_declare",
+      "symbol": "?virtual_guard_block_declare@@YA?AUs_virtual_guard_block@@JPBUs_virtual_guard_block_definition@@@Z",
+      "rva": "0x8371e178",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "virtual_guard_block_enter",
+      "symbol": "?virtual_guard_block_enter@@YAXUs_virtual_guard_block@@@Z",
+      "rva": "0x8371e2b0",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "virtual_guard_block_leave",
+      "symbol": "?virtual_guard_block_leave@@YAXUs_virtual_guard_block@@@Z",
+      "rva": "0x8371e308",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "virtual_guard_block_create",
+      "symbol": "?virtual_guard_block_create@@YAXPAVc_synchronization_object@@KJPBUs_virtual_guard_block_definition@@@Z",
+      "rva": "0x8371e348",
+      "size_bytes": 492,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "initialize@c_synchronization_object",
+      "symbol": "?initialize@c_synchronization_object@@QAAXK@Z",
+      "rva": "0x8371e538",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "set_lock_node_index@c_synchronization_object",
+      "symbol": "?set_lock_node_index@c_synchronization_object@@QAAXJ@Z",
+      "rva": "0x8371e588",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "reset@c_synchronization_object",
+      "symbol": "?reset@c_synchronization_object@@QAAXXZ",
+      "rva": "0x8371e5a0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "virtual_guard_block_destroy",
+      "symbol": "?virtual_guard_block_destroy@@YAXPAVc_synchronization_object@@@Z",
+      "rva": "0x8371e5e0",
+      "size_bytes": 108,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    },
+    {
+      "name": "clear@s_flags",
+      "symbol": "?clear@?$s_flags@W4e_synchronization_object_flags@@K$00@@QAAXXZ",
+      "rva": "0x8371e650",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/virtual_guard_block.cpp"
+    }
+  ]
+}

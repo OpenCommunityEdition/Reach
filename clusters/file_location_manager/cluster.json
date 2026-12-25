@@ -1,0 +1,187 @@
+{
+  "cluster": "file_location_manager",
+  "description": "file location table setup and queries (25 functions, 2740B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_location_manager.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/file_location_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "file_locations_initialize",
+      "symbol": "?file_locations_initialize@@YAXXZ",
+      "rva": "0x8371c6f0",
+      "size_bytes": 36,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "file_location_globals_get",
+      "symbol": "?file_location_globals_get@@YAPBUs_file_location_globals@@XZ",
+      "rva": "0x8371c718",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "file_location_available",
+      "symbol": "?file_location_available@@YA_NW4e_file_location@@W4e_file_location_usage_mode@@@Z",
+      "rva": "0x8371c748",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "file_location_get_device_type",
+      "symbol": "?file_location_get_device_type@@YA?AW4e_file_location_device@@W4e_file_location@@@Z",
+      "rva": "0x8371c798",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "file_location_get_root_absolute_path",
+      "symbol": "?file_location_get_root_absolute_path@@YAPBDW4e_file_location@@@Z",
+      "rva": "0x8371c7d8",
+      "size_bytes": 164,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "file_locations_configure",
+      "symbol": "?file_locations_configure@@YAXPAUs_file_location_globals@@@Z",
+      "rva": "0x8371c880",
+      "size_bytes": 420,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "file_location_set_read_only",
+      "symbol": "?file_location_set_read_only@@YAXPAUs_file_location@@PBUs_file_available_location@@@Z",
+      "rva": "0x8371ca28",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "file_location_set_read_write",
+      "symbol": "?file_location_set_read_write@@YAXPAUs_file_location@@PBUs_file_available_location@@@Z",
+      "rva": "0x8371ca90",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "clear@s_flags",
+      "symbol": "?clear@?$s_flags@W4e_file_location_usage_mode@@K$01@@QAAXXZ",
+      "rva": "0x8371cb08",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "test@s_flags",
+      "symbol": "?test@?$s_flags@W4e_file_location_usage_mode@@K$01@@QBA_NW4e_file_location_usage_mode@@@Z",
+      "rva": "0x8371cb20",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "set@s_flags",
+      "symbol": "?set@?$s_flags@W4e_file_location_usage_mode@@K$01@@QAAXW4e_file_location_usage_mode@@_N@Z",
+      "rva": "0x8371cbc0",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "get@t_initialization_container",
+      "symbol": "?get@?$t_initialization_container@Us_file_location_globals@@@@QAAPBUs_file_location_globals@@Q6AXPAU2@@Z@Z",
+      "rva": "0x8371cce0",
+      "size_bytes": 376,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "??$?AW4e_file_location@@@?$s_static_array@Us_file_location@@$04@@QBAABUs_file_location@@W4e_file_location@@@Z",
+      "symbol": "??$?AW4e_file_location@@@?$s_static_array@Us_file_location@@$04@@QBAABUs_file_location@@W4e_file_location@@@Z",
+      "rva": "0x8371ce58",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_file_location@@$04@@QAAAAUs_file_location@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_file_location@@$04@@QAAAAUs_file_location@@J@Z",
+      "rva": "0x8371cee0",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "valid_bit@s_flags",
+      "symbol": "?valid_bit@?$s_flags@W4e_file_location_usage_mode@@K$01@@SA_NW4e_file_location_usage_mode@@@Z",
+      "rva": "0x8371cf68",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "valid@s_flags",
+      "symbol": "?valid@?$s_flags@W4e_file_location_usage_mode@@K$01@@QBA_NXZ",
+      "rva": "0x8371cfa8",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "flag_size_type@s_flags",
+      "symbol": "?flag_size_type@?$s_flags@W4e_file_location_usage_mode@@K$01@@CAKW4e_file_location_usage_mode@@@Z",
+      "rva": "0x8371d008",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "valid@W4e_file_location",
+      "symbol": "??$valid@W4e_file_location@@@?$s_static_array@Us_file_location@@$04@@SA_NW4e_file_location@@@Z",
+      "rva": "0x8371d028",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_file_location@@$04@@SA_NJ@Z",
+      "rva": "0x8371d068",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@s_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_file_location_usage_mode@@K$01@@CAKXZ",
+      "rva": "0x8371d0a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@s_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_file_location_usage_mode@@K$01@@CAKW4e_file_location_usage_mode@@@Z",
+      "rva": "0x8371d0d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "t_initialization_container_ctor",
+      "symbol": "??0?$t_initialization_container@Us_file_location_globals@@@@QAA@XZ",
+      "rva": "0x8371d100",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "t_initialization_container_dtor",
+      "symbol": "??1?$t_initialization_container@Us_file_location_globals@@@@QAA@XZ",
+      "rva": "0x8371d138",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "__Eg_file_location_globals",
+      "symbol": "??__Eg_file_location_globals@@YAXXZ",
+      "rva": "0x84ff8390",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    },
+    {
+      "name": "__Fg_file_location_globals",
+      "symbol": "??__Fg_file_location_globals@@YAXXZ",
+      "rva": "0x851809e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/files/file_location_manager.cpp"
+    }
+  ]
+}

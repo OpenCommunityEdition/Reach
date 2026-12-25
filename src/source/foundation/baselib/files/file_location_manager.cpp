@@ -1,6 +1,13 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\foundation\\baselib\\files\\file_location_manager.cpp"
+
 /* ---------- headers */
 
 #include "foundation\baselib\files\file_location_manager.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\files\file_location_manager_xenon.h"
+#include "foundation\baselib\multithreading\datatypes\initialization_container.h"
 
 /* ---------- constants */
 
@@ -10,157 +17,114 @@
 
 /* ---------- globals */
 
+t_initialization_container<s_file_location_globals> g_file_location_globals;
+
 /* ---------- public code */
+
+void file_locations_initialize(void)
+{
+    s_file_location_globals const * globals = file_location_globals_get();
+}
+
+s_file_location_globals const * file_location_globals_get(void)
+{
+    return g_file_location_globals.get(file_locations_configure);
+}
+
+bool file_location_available(e_file_location location, e_file_location_usage_mode usage_mode)
+{
+    s_file_location_globals const * globals = file_location_globals_get();
+    s_file_location const * file_location = &globals->locations[location];
+    bool result = file_location->usage_flags.test(usage_mode);
+    return result;
+}
+
+e_file_location_device file_location_get_device_type(e_file_location location)
+{
+    s_file_location_globals const * globals = file_location_globals_get();
+    e_file_location_device result = globals->locations[location].device;
+    return result;
+}
+
+char const * file_location_get_root_absolute_path(e_file_location location)
+{
+    s_file_location_globals const * globals = file_location_globals_get();
+    s_file_location const * file_location = &globals->locations[location];
+    assert_tag_debug_untracked_jul_11_2011(66, file_location->usage_flags.test(_file_location_read));
+    char const * result = file_location->root_path.get_string();
+    return result;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void file_locations_configure(s_file_location_globals * globals)
+{
+    s_file_available_location utility_drive_locations[2];
+    unsigned long utility_drive_flags = file_locations_find_utility_drives(NUMBEROF(utility_drive_locations), utility_drive_locations);
 
-// public: static long const s_static_array<struct s_file_location, 5>::k_element_count; // "?k_element_count@?$s_static_array@Us_file_location@@$04@@2JB"
-// class t_initialization_container<struct s_file_location_globals> g_file_location_globals; // "?g_file_location_globals@@3V?$t_initialization_container@Us_file_location_globals@@@@A"
+    s_file_available_location working_directory;
+    bool contains_media;
+    bool found_working_directory = file_locations_find_working_directory(&working_directory, &contains_media);
 
-// void file_locations_initialize(void);
-// struct s_file_location_globals const * file_location_globals_get(void);
-// bool file_location_available(enum e_file_location, enum e_file_location_usage_mode);
-// enum e_file_location_device file_location_get_device_type(enum e_file_location);
-// char const * file_location_get_root_absolute_path(enum e_file_location);
-// void file_locations_configure(struct s_file_location_globals *);
-// void file_location_set_read_only(struct s_file_location *, struct s_file_available_location const *);
-// void file_location_set_read_write(struct s_file_location *, struct s_file_available_location const *);
-// public: void s_flags<enum e_file_location_usage_mode, unsigned long, 2>::clear(void);
-// public: bool s_flags<enum e_file_location_usage_mode, unsigned long, 2>::test(enum e_file_location_usage_mode) const;
-// public: void s_flags<enum e_file_location_usage_mode, unsigned long, 2>::set(enum e_file_location_usage_mode, bool);
-// ?get@?$t_initialization_container@Us_file_location_globals@@@@QAAPBUs_file_location_globals@@Q6AXPAU2@@Z@Z;
-// public: struct s_file_location const & s_static_array<struct s_file_location, 5>::operator[]<enum e_file_location>(enum e_file_location) const;
-// public: struct s_file_location & s_static_array<struct s_file_location, 5>::operator[]<long>(long);
-// public: static bool s_flags<enum e_file_location_usage_mode, unsigned long, 2>::valid_bit(enum e_file_location_usage_mode);
-// public: bool s_flags<enum e_file_location_usage_mode, unsigned long, 2>::valid(void) const;
-// private: static unsigned long s_flags<enum e_file_location_usage_mode, unsigned long, 2>::flag_size_type(enum e_file_location_usage_mode);
-// public: static bool s_static_array<struct s_file_location, 5>::valid<enum e_file_location>(enum e_file_location);
-// public: static bool s_static_array<struct s_file_location, 5>::valid<long>(long);
-// private: static unsigned long s_flags<enum e_file_location_usage_mode, unsigned long, 2>::make_mask_with_all_valid_bits_on_size_type(void);
-// private: static unsigned long s_flags<enum e_file_location_usage_mode, unsigned long, 2>::make_N_bit_mask_size_type(enum e_file_location_usage_mode);
-// public: t_initialization_container<struct s_file_location_globals>::t_initialization_container<struct s_file_location_globals>(void);
-// public: t_initialization_container<struct s_file_location_globals>::~t_initialization_container<struct s_file_location_globals>(void);
-// void g_file_location_globals::`dynamic atexit destructor'(void);
+    s_file_available_location media_directory;
+    bool has_media_directory = file_locations_find_media_directory(&media_directory);
 
-//void file_locations_initialize(void)
-//{
-//    mangled_ppc("?file_locations_initialize@@YAXXZ");
-//};
+    for (long location_index = 0; location_index < k_file_location_count; location_index++)
+    {
+        s_file_location * file_location = &globals->locations[location_index];
+        file_location->usage_flags.clear();
 
-//struct s_file_location_globals const * file_location_globals_get(void)
-//{
-//    mangled_ppc("?file_location_globals_get@@YAPBUs_file_location_globals@@XZ");
-//};
+        switch (location_index)
+        {
+        case _file_location_development_relative:
+            if (found_working_directory)
+            {
+                file_location_set_read_write(file_location, &working_directory);
+            }
+            break;
+        case _file_location_media:
+        case _file_location_media_content:
+            if (found_working_directory && contains_media)
+            {
+                file_location_set_read_write(file_location, &working_directory);
+            }
+            else if (has_media_directory)
+            {
+                file_location_set_read_only(file_location, &media_directory);
+            }
+            break;
+        case _file_location_utility_drive0:
+            if (TEST_BIT(utility_drive_flags, 0))
+            {
+                file_location_set_read_write(file_location, &utility_drive_locations[0]);
+            }
+            break;
+        case _file_location_utility_drive1:
+            if (TEST_BIT(utility_drive_flags, 1))
+            {
+                file_location_set_read_write(file_location, &utility_drive_locations[1]);
+            }
+            break;
+        default:
+            halt_tag_debug_untracked_jul_11_2011(137, "unreachable");
+            break;
+        }
+    }
+}
 
-//bool file_location_available(enum e_file_location, enum e_file_location_usage_mode)
-//{
-//    mangled_ppc("?file_location_available@@YA_NW4e_file_location@@W4e_file_location_usage_mode@@@Z");
-//};
+void file_location_set_read_only(s_file_location * file_location, s_file_available_location const * available_location)
+{
+    file_location->usage_flags.clear();
+    file_location->usage_flags.set(_file_location_read, true);
+    file_location->device = available_location->device;
+    file_location->root_path.set(available_location->root_path.get_string());
+}
 
-//enum e_file_location_device file_location_get_device_type(enum e_file_location)
-//{
-//    mangled_ppc("?file_location_get_device_type@@YA?AW4e_file_location_device@@W4e_file_location@@@Z");
-//};
-
-//char const * file_location_get_root_absolute_path(enum e_file_location)
-//{
-//    mangled_ppc("?file_location_get_root_absolute_path@@YAPBDW4e_file_location@@@Z");
-//};
-
-//void file_locations_configure(struct s_file_location_globals *)
-//{
-//    mangled_ppc("?file_locations_configure@@YAXPAUs_file_location_globals@@@Z");
-//};
-
-//void file_location_set_read_only(struct s_file_location *, struct s_file_available_location const *)
-//{
-//    mangled_ppc("?file_location_set_read_only@@YAXPAUs_file_location@@PBUs_file_available_location@@@Z");
-//};
-
-//void file_location_set_read_write(struct s_file_location *, struct s_file_available_location const *)
-//{
-//    mangled_ppc("?file_location_set_read_write@@YAXPAUs_file_location@@PBUs_file_available_location@@@Z");
-//};
-
-//public: void s_flags<enum e_file_location_usage_mode, unsigned long, 2>::clear(void)
-//{
-//    mangled_ppc("?clear@?$s_flags@W4e_file_location_usage_mode@@K$01@@QAAXXZ");
-//};
-
-//public: bool s_flags<enum e_file_location_usage_mode, unsigned long, 2>::test(enum e_file_location_usage_mode) const
-//{
-//    mangled_ppc("?test@?$s_flags@W4e_file_location_usage_mode@@K$01@@QBA_NW4e_file_location_usage_mode@@@Z");
-//};
-
-//public: void s_flags<enum e_file_location_usage_mode, unsigned long, 2>::set(enum e_file_location_usage_mode, bool)
-//{
-//    mangled_ppc("?set@?$s_flags@W4e_file_location_usage_mode@@K$01@@QAAXW4e_file_location_usage_mode@@_N@Z");
-//};
-
-//?get@?$t_initialization_container@Us_file_location_globals@@@@QAAPBUs_file_location_globals@@Q6AXPAU2@@Z@Z
-//{
-//    mangled_ppc("?get@?$t_initialization_container@Us_file_location_globals@@@@QAAPBUs_file_location_globals@@Q6AXPAU2@@Z@Z");
-//};
-
-//public: struct s_file_location const & s_static_array<struct s_file_location, 5>::operator[]<enum e_file_location>(enum e_file_location) const
-//{
-//    mangled_ppc("??$?AW4e_file_location@@@?$s_static_array@Us_file_location@@$04@@QBAABUs_file_location@@W4e_file_location@@@Z");
-//};
-
-//public: struct s_file_location & s_static_array<struct s_file_location, 5>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_file_location@@$04@@QAAAAUs_file_location@@J@Z");
-//};
-
-//public: static bool s_flags<enum e_file_location_usage_mode, unsigned long, 2>::valid_bit(enum e_file_location_usage_mode)
-//{
-//    mangled_ppc("?valid_bit@?$s_flags@W4e_file_location_usage_mode@@K$01@@SA_NW4e_file_location_usage_mode@@@Z");
-//};
-
-//public: bool s_flags<enum e_file_location_usage_mode, unsigned long, 2>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$s_flags@W4e_file_location_usage_mode@@K$01@@QBA_NXZ");
-//};
-
-//private: static unsigned long s_flags<enum e_file_location_usage_mode, unsigned long, 2>::flag_size_type(enum e_file_location_usage_mode)
-//{
-//    mangled_ppc("?flag_size_type@?$s_flags@W4e_file_location_usage_mode@@K$01@@CAKW4e_file_location_usage_mode@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_file_location, 5>::valid<enum e_file_location>(enum e_file_location)
-//{
-//    mangled_ppc("??$valid@W4e_file_location@@@?$s_static_array@Us_file_location@@$04@@SA_NW4e_file_location@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_file_location, 5>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_file_location@@$04@@SA_NJ@Z");
-//};
-
-//private: static unsigned long s_flags<enum e_file_location_usage_mode, unsigned long, 2>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_file_location_usage_mode@@K$01@@CAKXZ");
-//};
-
-//private: static unsigned long s_flags<enum e_file_location_usage_mode, unsigned long, 2>::make_N_bit_mask_size_type(enum e_file_location_usage_mode)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$s_flags@W4e_file_location_usage_mode@@K$01@@CAKW4e_file_location_usage_mode@@@Z");
-//};
-
-//public: t_initialization_container<struct s_file_location_globals>::t_initialization_container<struct s_file_location_globals>(void)
-//{
-//    mangled_ppc("??0?$t_initialization_container@Us_file_location_globals@@@@QAA@XZ");
-//};
-
-//public: t_initialization_container<struct s_file_location_globals>::~t_initialization_container<struct s_file_location_globals>(void)
-//{
-//    mangled_ppc("??1?$t_initialization_container@Us_file_location_globals@@@@QAA@XZ");
-//};
-
-//void g_file_location_globals::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_file_location_globals@@YAXXZ");
-//};
-
+void file_location_set_read_write(s_file_location * file_location, s_file_available_location const * available_location)
+{
+    file_location->usage_flags.clear();
+    file_location->usage_flags.set(_file_location_read, true);
+    file_location->usage_flags.set(_file_location_write, true);
+    file_location->device = available_location->device;
+    file_location->root_path.set(available_location->root_path.get_string());
+}

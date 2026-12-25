@@ -25,6 +25,8 @@ struct s_thread_id
 
 /* ---------- prototypes */
 
+extern s_thread_id thread_get_current_id(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

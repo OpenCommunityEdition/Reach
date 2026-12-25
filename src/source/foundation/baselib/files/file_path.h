@@ -17,6 +17,10 @@ enum e_file_location
 {
     k_file_location_invalid = -1,
     _file_location_development_relative = 0,
+    _file_location_media = 1,
+    _file_location_media_content = 2,
+    _file_location_utility_drive0 = 3,
+    _file_location_utility_drive1 = 4,
     k_file_location_count = 5,
 };
 

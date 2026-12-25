@@ -9,9 +9,14 @@
 #include "omaha\cseries\cseries.h"
 #include "omaha\memory\static_arrays.h"
 
+// The original asserts used __FILE__, so the separators follow the spelling of each unit's #include.
+#ifndef BITSTREAM_H_INCLUDE_PATH
+#define BITSTREAM_H_INCLUDE_PATH "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory\\bitstream.h"
+#endif
+
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
-#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory\\bitstream.h"
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ BITSTREAM_H_INCLUDE_PATH
 
 /* ---------- constants */
 
@@ -125,7 +130,7 @@ public:
     {
 #line 186
         assert_tag_debug_untracked_jul_11_2011(186, enum_value.in_range());
-        write_integer(name, enum_value, required_encoding_bits_for_enum(enum_value));
+        write_integer(name, enum_value - t_enum::k_minimum_value, required_encoding_bits_for_enum(enum_value));
     }
 
     template<typename t_enum>

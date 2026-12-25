@@ -50,6 +50,10 @@ enum
 
 class c_bitstream;
 
+typedef c_enum_no_init<e_content_item_type, char, k_content_item_type_none, k_content_item_type_count> c_content_item_type;
+typedef c_enum_no_init<e_gui_game_mode, char, k_gui_game_mode_none, k_gui_game_mode_count> c_content_item_activity;
+typedef c_enum_no_init<e_game_engine_type, char, _game_engine_type_none, _game_engine_type_5> c_content_item_game_engine_type;
+
 #pragma pack(push, 4)
 
 struct s_content_item_general_metadata
@@ -195,6 +199,13 @@ extern bool content_item_metadata_get_current_built_in_author(char * out_author_
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline e_content_item_type operator++(e_content_item_type & type, int)
+{
+    e_content_item_type previous_type = type;
+    type = static_cast<e_content_item_type>(type + 1);
+    return previous_type;
+}
 
 inline bool operator==(s_content_item_film_metadata const & lhs, s_content_item_film_metadata const & rhs)
 {

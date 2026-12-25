@@ -146,6 +146,15 @@ void s_static_string<k_maximum_count>::set_bounded(char const * string, long len
 }
 
 template<long k_maximum_count>
+void s_static_string<k_maximum_count>::set_length(long length)
+{
+    if (length >= 0 && length < k_maximum_count - 1)
+    {
+        m_string[length] = '\0';
+    }
+}
+
+template<long k_maximum_count>
 void s_static_string<k_maximum_count>::null_terminate(void)
 {
     m_string[k_maximum_count - 1] = '\0';

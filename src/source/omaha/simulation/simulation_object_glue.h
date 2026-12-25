@@ -4,14 +4,22 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 class c_bitstream;
 
+struct s_simulation_queue_object_glue_clear_data
+{
+    c_big_flags_typed_no_init<long, 2048> clear_flags;
+};
+
 /* ---------- prototypes */
 
+extern void simulation_object_glue_clear_by_flags(s_simulation_queue_object_glue_clear_data const * clear_data);
 extern long simulation_object_glue_create(void);
 extern long simulation_object_glue_create_at_index(long simulation_object_glue_index);
 extern void simulation_object_glue_delete(long simulation_object_glue_index);

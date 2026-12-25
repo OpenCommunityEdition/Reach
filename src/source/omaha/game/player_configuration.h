@@ -43,6 +43,7 @@ class c_bitstream;
 
 struct s_player_configuration_from_client
 {
+    s_player_configuration_from_client(void);
     union
     {
         unsigned char m_data[0xB8];
@@ -52,6 +53,9 @@ struct s_player_configuration_from_client
             unsigned __int64 player_xuid;
             unsigned char m_pad_28[0x50 - 0x28];
             c_flags_no_init<e_player_configuration_from_client_flags, unsigned short, k_player_configuration_from_client_flag_count> flags;
+            unsigned char m_pad_52[0x0C];
+            c_flags_no_init<e_network_banhammer_ban_flags, unsigned short, 16> ban_flags;
+            unsigned char m_pad_60[0x58];
         };
     };
 };
@@ -63,6 +67,7 @@ struct s_player_voice_settings
 
 struct s_player_configuration_from_host
 {
+    s_player_configuration_from_host(void);
     unsigned char m_pad_00[0x20];
     c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum> team_index;
     unsigned char m_data[0x30 - 0x21];
@@ -70,19 +75,7 @@ struct s_player_configuration_from_host
 
 struct s_player_configuration
 {
-    s_player_configuration(void);
-
-    union
-    {
-        unsigned char m_client_data[0xB8];
-        s_player_configuration_from_client client;
-        struct
-        {
-            unsigned char m_pad_00[0x5E];
-            c_flags_no_init<e_network_banhammer_ban_flags, unsigned short, 16> ban_flags;
-            unsigned char m_pad_60[0xB8 - 0x60];
-        };
-    };
+    s_player_configuration_from_client client;
     s_player_configuration_from_host host;
 };
 

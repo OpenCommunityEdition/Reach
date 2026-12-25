@@ -831,7 +831,7 @@ c_flags<e_network_banhammer_ban_flags, unsigned short, 16> c_simulation_watcher:
                 s_network_session_player const * player = membership->get_player(player_index);
                 if (player->peer_index == peer_index)
                 {
-                    result |= player->configuration.ban_flags;
+                    result |= player->configuration.client.ban_flags;
                 }
             }
         }

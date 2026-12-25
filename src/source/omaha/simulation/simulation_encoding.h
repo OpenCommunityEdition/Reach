@@ -4,8 +4,8 @@
 
 /* ---------- headers */
 
-#include "omaha\game\player_configuration.h"
 #include "omaha\game\players.h"
+#include "omaha\game\player_configuration.h"
 #include "omaha\input\controllers.h"
 
 /* ---------- constants */
@@ -32,22 +32,17 @@ struct simulation_machine_update
 
 struct simulation_player_update
 {
-    simulation_player_update(void);
-
     long player_index;
     s_player_identifier player_identifier;
     e_simulation_player_update_type update_type;
     s_machine_identifier machine_identifier;
-    unsigned char m_pad_16[2];
     e_input_user_index machine_input_user_index;
     e_controller_index machine_controller_index;
     bool player_left_game;
     bool joined_in_progress;
-    unsigned char m_pad_22[6];
     s_player_configuration configuration;
     long swap_player_index;
     s_player_identifier swap_player_identifier;
-    unsigned char m_pad_11C[4];
 };
 
 /* ---------- prototypes */

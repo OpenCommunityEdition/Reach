@@ -10,6 +10,7 @@
 
 enum e_network_session_parameter_type
 {
+    k_network_session_parameter_type_none = -1,
     _network_session_parameter_0 = 0,
     _network_session_parameter_1 = 1,
     _network_session_parameter_2 = 2,

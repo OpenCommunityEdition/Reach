@@ -469,6 +469,8 @@ extern void network_session_parameters_register_parameter_type_collection(class 
 
 /* ---------- globals */
 
+extern class c_network_session_parameter_type_collection * g_network_session_parameter_type_collection;
+
 /* ---------- public code */
 
 #endif // __NETWORK_SESSION_PARAMETERS_H__

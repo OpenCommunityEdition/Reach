@@ -2838,5 +2838,62 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu10-swarm-batch-03",
+    "timestamp_utc": "2026-12-25T05:10:01.745393+00:00",
+    "worker": "agy",
+    "cluster": "swarm_batch_01",
+    "clusters": [
+      "render_debug_commands",
+      "uncompressed_animated_data_codec",
+      "edit_text",
+      "network_time",
+      "game_powerups",
+      "profiler_tracedump",
+      "collision_constants",
+      "reference_lists"
+    ],
+    "allowed_files": [
+      "src/source/omaha/render/render_debug_commands.cpp",
+      "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp",
+      "src/source/omaha/dialogs/edit_text.cpp",
+      "src/source/omaha/networking/network_time.cpp",
+      "src/source/omaha/game/game_powerups.cpp",
+      "src/source/omaha/profiler/profiler_tracedump.cpp",
+      "src/source/omaha/physics/collision_constants.cpp",
+      "src/source/omaha/objects/reference_lists.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (4830/4830 BYTE_MATCH, 3232 unique bodies, 1,244,788 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp",
+      "src/source/omaha/dialogs/edit_text.cpp",
+      "src/source/omaha/game/game_powerups.cpp",
+      "src/source/omaha/networking/network_time.cpp",
+      "src/source/omaha/objects/reference_lists.cpp",
+      "src/source/omaha/physics/collision_constants.cpp",
+      "src/source/omaha/profiler/profiler_tracedump.cpp",
+      "src/source/omaha/render/render_debug_commands.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 90743,
+    "usage": {
+      "input_tokens": 47033,
+      "output_tokens": 14919,
+      "thinking_tokens": 533,
+      "cache_read_tokens": 99753,
+      "total_tokens": 61952
+    },
+    "conversation_id": "ee2539e5-0f6f-40e9-b1ea-a4887c8ea600",
+    "baseline_verified_text_bytes": 1220060,
+    "after_verified_text_bytes": 1244788,
+    "net_new_verified_text_bytes": 24728,
+    "unique_bodies": 3232,
+    "commit_sha": "9313b68672d3e983a8e5c0e11502b1d2bc09ca07",
+    "worktree_cleaned": true
   }
 ]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T08:18:00Z",
+  "updated_at": "2026-12-25T05:10:59Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -514,6 +514,141 @@
       "blocked_function": "?winsock_error_to_string_no_default@@YAPBDH@Z",
       "rva": "0x827EB300",
       "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent @ 0x827eb300."
+    },
+    {
+      "tu_file": "src/source/graphicslib/include_interfaces.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "80/81 (10148/10204B); std::string::assign <xstring> npos load vs li r6,-1 @ 0x8279A7F0"
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_tag.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "27/33 (4120/8400B); 6 funcs SET_FLAG on 16-bit short m_flags"
+    },
+    {
+      "tu_file": "src/source/core/corelib/cseries/cseries_strings.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "31/32 (2580/2892B); c_bit_vector_operator_interface<c_wrapped_flags>::set @ 0x82DA6658"
+    },
+    {
+      "tu_file": "src/source/omaha/effects/depth_of_field.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "23/25 (2608/4076B); update_internal @ 0x82730B08 + TLS @ 0x827312D0"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/character_physics_utilities.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "4/5 (680/2688B); 0x832C4120 fsel operand scheduling"
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_geometry.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "15/16 (1856/4168B); 0x82F5EBA8 SET_FLAG on 16-bit structure_bsp::flags"
+    },
+    {
+      "tu_file": "src/source/omaha/ai/actor_moving_objects.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "11/12 (1400/3572B); 0x83979400 3 SET_FLAG sites"
+    },
+    {
+      "tu_file": "src/source/omaha/devices/device_controls.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "20/23 (2564/4168B); 3 funcs SET_FLAG temp spill @ 0x82CA78C0, 0x82CA7E10, 0x82CA7FF8"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/materials.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "19/22 (2560/3016B); splits.txt .bss boundary 0x86056938..0x86056950"
+    },
+    {
+      "tu_file": "src/source/omaha/ai/ai_mission_dialogue.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "17/20 (3252/3420B); splits.txt .bss boundary 0x86C38568..0x86C385D4"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "21/25 (3116/3452B); merged_*/??_E weak-external vtable symbols"
+    },
+    {
+      "tu_file": "src/source/omaha/objects/object_activation_regions.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "21/24 (2432/2576B); splits.txt .bss boundary 0x85956FEC..0x85956FF8"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/physics_constants.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "28/31 (3284/3800B); 0x86001574 .data boundary + TLS 0x82EE3950"
+    },
+    {
+      "tu_file": "src/source/omaha/cseries/async_xoverlapped_memory.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "14/21 (1368/2960B); splits.txt .data boundary 0x860D4245 vs 0x860D4240"
+    },
+    {
+      "tu_file": "src/source/omaha/motor/biped_posture_motor_program.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "2/20 (220/3280B); splits.txt .bss 0x85958790..0x859587D8 + SET_FLAG"
+    },
+    {
+      "tu_file": "src/source/omaha/motor/biped_vehicle_motor_program.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "6/26 (540/4276B); splits.txt .bss 0x859589E0..0x85958A38"
+    },
+    {
+      "tu_file": "src/source/omaha/interface/user_interface_memory.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "18/28 (1740/3988B); splits.txt .data 0x86CEC901 vs 0x86CEC8F8"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/havok_contact_points.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "31/35 (3684/4348B); TLS 0x8322E778 + .bss 0x863B86F0..0x863B8700"
+    },
+    {
+      "tu_file": "src/source/omaha/effects/particle.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "30/32 (3988/4512B); .bss 0x864811C0..0x864811C4 + dup __real@3d088889"
+    },
+    {
+      "tu_file": "src/source/omaha/ai/actor_type_grunt.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "11/14 (2968/3424B); .bss 0x86C3E5E0..0x86C3E5F8"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/havok_debug.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "32/36 (3200/4560B); .bss 0x864980F0..0x86498210"
+    },
+    {
+      "tu_file": "src/source/omaha/motor/biped_flying_motor_program.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "10/17 (2476/3800B); .bss 0x85958968..0x85958990"
+    },
+    {
+      "tu_file": "src/source/omaha/motor/biped_bunker_motor_program.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "7/13 (1924/3392B); .bss 0x85958888..0x859588B0 + stack-slot diffs"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_ai.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "pre-screen leaf extent error on make_mask_with_all_valid_bits_on_size_type @ 0x83677E00"
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_visibility.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "pre-screen leaf extent error on XMVectorReplicate @ 0x827679D8"
+    },
+    {
+      "tu_file": "src/source/omaha/effects/particle_property_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "pre-screen leaf extent error on postprocess_forced_constant_flags @ 0x834215B0"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/physics_models.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "pre-screen leaf extent error on hkSimdReal::operator float @ 0x82FE9178"
     }
   ],
   "sprint_clusters": [
@@ -884,6 +1019,70 @@
       "text_bytes": 24444,
       "status": "ACCEPTED",
       "commit": "e9ac1ef"
+    },
+    {
+      "cluster": "render_debug_commands",
+      "tu_file": "src/source/omaha/render/render_debug_commands.cpp",
+      "functions": 3,
+      "text_bytes": 3248,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
+    },
+    {
+      "cluster": "uncompressed_animated_data_codec",
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp",
+      "functions": 11,
+      "text_bytes": 3112,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
+    },
+    {
+      "cluster": "edit_text",
+      "tu_file": "src/source/omaha/dialogs/edit_text.cpp",
+      "functions": 6,
+      "text_bytes": 3196,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
+    },
+    {
+      "cluster": "network_time",
+      "tu_file": "src/source/omaha/networking/network_time.cpp",
+      "functions": 20,
+      "text_bytes": 3524,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
+    },
+    {
+      "cluster": "game_powerups",
+      "tu_file": "src/source/omaha/game/game_powerups.cpp",
+      "functions": 13,
+      "text_bytes": 2936,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
+    },
+    {
+      "cluster": "profiler_tracedump",
+      "tu_file": "src/source/omaha/profiler/profiler_tracedump.cpp",
+      "functions": 16,
+      "text_bytes": 2676,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
+    },
+    {
+      "cluster": "collision_constants",
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp",
+      "functions": 34,
+      "text_bytes": 2676,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
+    },
+    {
+      "cluster": "reference_lists",
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp",
+      "functions": 9,
+      "text_bytes": 3360,
+      "status": "ACCEPTED",
+      "commit": "9313b68"
     }
   ]
 }

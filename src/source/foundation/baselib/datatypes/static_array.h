@@ -74,7 +74,7 @@ public:
 
     void set_memory(long value)
     {
-        if ((k_element_count * sizeof(t_type)) >= 4096 || (k_element_count * sizeof(t_type)) % sizeof(unsigned long) != 0)
+        if ((k_element_count * sizeof(t_type)) > 32 || (k_element_count * sizeof(t_type)) % sizeof(unsigned long) != 0)
         {
             memset_big_crossplatform_internal(m_elements, value, k_element_count * sizeof(t_type));
         }

@@ -695,7 +695,7 @@ void c_network_http_request_queue::request_succeeded(c_network_http_request_item
     make_url(request_item->get_description()->get_url(), &full_url);
     generate_event(_event_message, "networking:http_request_queue: request url '%s' request succeeded", full_url.get_string());
 
-    c_online_lsp_manager::get()->disconnect_from_server(m_lsp_connection_token, c_online_lsp_manager::_connection_result_succeeded);
+    c_online_lsp_manager::get()->disconnect_from_server(m_lsp_connection_token, c_online_lsp_manager::_connection_result_success);
     m_lsp_connection_token = NONE;
 
     assert_tag_debug_untracked_jul_11_2011(824, !m_http_client.is_started() && !m_http_client.is_connected());
@@ -722,17 +722,17 @@ void c_network_http_request_queue::request_failed(c_network_http_request_item * 
         case _network_http_request_queue_failure_reason_file_not_found:
         case _network_http_request_queue_failure_reason_bad_request:
         case _network_http_request_queue_failure_reason_unknown_during_running_request:
-            connection_result = c_online_lsp_manager::_connection_result_client_error;
+            connection_result = c_online_lsp_manager::_connection_result_failure_client;
             break;
         case _network_http_request_queue_failure_reason_internal_server_error:
         case _network_http_request_queue_failure_reason_unknown_response_code:
-            connection_result = c_online_lsp_manager::_connection_result_server_error;
+            connection_result = c_online_lsp_manager::_connection_result_failure_server;
             break;
         case _network_http_request_queue_failure_reason_failed_to_connect:
         case _network_http_request_queue_failure_reason_failed_to_send_data:
         case _network_http_request_queue_failure_reason_failed_to_receive_data:
         case _network_http_request_queue_failure_reason_failed_to_acquire_server:
-            connection_result = c_online_lsp_manager::_connection_result_network_error;
+            connection_result = c_online_lsp_manager::_connection_result_failure_network;
             break;
         default:
             halt_tag_debug_untracked_jul_11_2011(868, "unexpected state");

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T12:26:25Z",
+  "updated_at": "2026-12-25T12:42:06Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4570,6 +4570,24 @@
       "text_bytes": 2484,
       "commit": "f6ca584",
       "batch": "claude-remote-batch-13"
+    },
+    {
+      "cluster": "scenario_zone_set_multi_bsp",
+      "tu_file": "src/source/omaha/scenario/scenario_zone_set_multi_bsp.cpp",
+      "matched_functions": 131,
+      "total_functions": 131,
+      "text_bytes": 11164,
+      "commit": "5f5bf97",
+      "batch": "claude-remote-batch-14"
+    },
+    {
+      "cluster": "scenario_map_variant_action",
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp",
+      "matched_functions": 62,
+      "total_functions": 62,
+      "text_bytes": 9172,
+      "commit": "5f5bf97",
+      "batch": "claude-remote-batch-14"
     }
   ],
   "purviews": {

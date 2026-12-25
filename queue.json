@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T10:03:06Z",
+  "updated_at": "2026-12-25T10:20:35Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1279,6 +1279,16 @@
       "tu_file": "src/source/networkinglib/individual_field_preview_data.cpp",
       "category": "constant_folding",
       "reason": "get_serialized_size @ 0x84c1b180 keeps two separate adds (+1, +16) that locked cl folds into +17 in every spelling tried. 4/5 otherwise"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/network_team_picker.cpp",
+      "category": "enum_increment_spill",
+      "reason": "network_team_picker_unit_test @ 0x82996238: the 4 enum loop increments store, reload and store the same slot (e.g. +0x1460); locked cl gives that only through a reinterpret_cast<long &> increment. liquify_posse_or_squad @ 0x82989C90 needs an empty then-arm (allowed). 104/105 (63,952B) with natural source. Source on local branch claude/n51 @ b9c32fdd"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/session/network_session_membership.cpp",
+      "category": "elided_empty_if",
+      "reason": "handle_membership_update @ 0x82959C98 (4,348B): same size and instructions, but registers from +0x105C are off by one; only an empty if (critical_failure) with no code in the target reproduces it (probably a compiled-out body). 170/171, 59,320B. Also needs s_network_session_peer uses renamed in game_grief.cpp and simulation_watcher.cpp. Source on local branch claude/n50 @ bc35cc0d"
     }
   ],
   "sprint_clusters": [
@@ -3605,6 +3615,132 @@
       "text_bytes": 88,
       "commit": "34c98f7a",
       "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "life_cycle_state_handler",
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 3964,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "logic_matchmaking_query_builder",
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 18416,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "logic_matchmaking_session_rating",
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 3768,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_friends",
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "text_bytes": 7392,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_friends_leaderboard",
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp",
+      "matched_functions": 49,
+      "total_functions": 49,
+      "text_bytes": 10420,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_presence",
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp",
+      "matched_functions": 50,
+      "total_functions": 50,
+      "text_bytes": 8856,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_session_parameters_quality",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp",
+      "matched_functions": 40,
+      "total_functions": 40,
+      "text_bytes": 6156,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_session_parameters_voice",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_voice.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "text_bytes": 5372,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_constants_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 3668,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_error",
+      "tu_file": "src/source/omaha/networking/online/online_error.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 1028,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_party_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 868,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 5764,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "simulation_game_action_megalo",
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 5836,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "voice",
+      "tu_file": "src/source/omaha/networking/online/voice.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 180,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
     }
   ]
 }

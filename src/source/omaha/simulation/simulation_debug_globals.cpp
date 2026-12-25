@@ -1,6 +1,34 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_debug_globals.cpp"
+
 /* ---------- headers */
 
 #include "omaha\simulation\simulation_debug_globals.h"
+#include "baselib\system_time_xenon.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\datatypes\data_array.h"
+#include "omaha\game\game.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\game\players.h"
+#include "omaha\main\main_game.h"
+#include "omaha\main\main_time.h"
+#include "omaha\math\real_math.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\networking\delivery\network_channel_manager.h"
+#include "omaha\networking\logic\network_life_cycle.h"
+#include "omaha\networking\logic\network_session_interface.h"
+#include "omaha\networking\network_configuration.h"
+#include "omaha\networking\network_time.h"
+#include "omaha\networking\session\network_session.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\networking\session\network_session_parameters.h"
+#include "omaha\networking\session\network_session_parameters_matchmaking.h"
+#include "omaha\networking\session\network_session_parameters_quality.h"
+#include "omaha\simulation\game_interface\simulation_game_action.h"
+#include "omaha\simulation\simulation.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -10,240 +38,349 @@
 
 /* ---------- globals */
 
+bool g_network_debug_globals_basic_scoreboard_metrics_enabled = true;
+bool g_network_debug_globals_detailed_metrics_enabled = true;
+bool g_network_interface_show_latency_and_framerate_metrics_on_chud = false;
+bool g_network_interface_fake_latency_and_framerate_metrics_on_chud = false;
+bool g_network_debug_globals_latency_and_framerate_metrics_enabled = g_network_interface_show_latency_and_framerate_metrics_on_chud;
+__declspec(thread) s_simulation_debug_globals * g_simulation_debug_globals;
+t_restricted_allocation_manager<1, NULL, NULL, &__tls_set_g_simulation_debug_globals_allocator> g_simulation_debug_globals_allocator;
+
 /* ---------- public code */
 
+void __tls_set_g_simulation_debug_globals_allocator(void * new_address)
+{
+    g_simulation_debug_globals = static_cast<s_simulation_debug_globals *>(new_address);
+}
+
+void simulation_debug_globals_get_game_network_quality(s_network_game_quality * quality)
+{
+    memset(quality, 0, sizeof(*quality));
+    quality->latency_quality = get_local_latency_quality(&quality->latency);
+    c_network_session * session = NULL;
+    if (network_life_cycle_in_squad_session(&session) && session->established() && !session->is_host())
+    {
+        quality->host_framerate = g_simulation_debug_globals->host_framerate_quality;
+    }
+    quality->local_framerate = get_local_framerate_quality();
+}
+
+e_network_rough_quality get_local_framerate_quality(void)
+{
+    e_network_rough_quality quality = _network_rough_quality_none;
+    long frame_rate = static_cast<long>(main_time_compute_frame_rate_average());
+    if (frame_rate >= 28)
+    {
+        quality = _network_rough_quality_good;
+    }
+    else if (frame_rate >= 24)
+    {
+        quality = _network_rough_quality_moderate;
+    }
+    else if (frame_rate != NONE)
+    {
+        quality = _network_rough_quality_bad;
+    }
+    return quality;
+}
+
+e_network_rough_quality get_local_latency_quality(long * out_latency)
+{
+    e_network_rough_quality latency_quality = _network_rough_quality_none;
+    c_network_channel_manager * channel_manager = NULL;
+    network_life_cycle_get_channel_manager(&channel_manager);
+    if (channel_manager != NULL)
+    {
+        long latency_msec = channel_manager->get_latency_to_simulation_authority();
+        if (latency_msec != NONE)
+        {
+            if (out_latency != NULL)
+            {
+                if (latency_msec <= 50)
+                {
+                    *out_latency = 5;
+                }
+                else if (latency_msec >= 500)
+                {
+                    *out_latency = 50;
+                }
+                else
+                {
+                    *out_latency = latency_msec / 10;
+                }
+            }
+            if (latency_msec < 150)
+            {
+                latency_quality = _network_rough_quality_good;
+            }
+            else if (latency_msec < 200)
+            {
+                latency_quality = _network_rough_quality_moderate;
+            }
+            else
+            {
+                latency_quality = _network_rough_quality_bad;
+            }
+        }
+    }
+    return latency_quality;
+}
+
+s_simulation_player_network_metrics const * simulation_debug_globals_get_player_network_metrics(long absolute_player_index)
+{
+    return &g_simulation_debug_globals->player_network_metrics[absolute_player_index];
+}
+
+s_simulation_player_basic_scoreboard_metrics const * simulation_debug_globals_get_player_basic_scoreboard_metrics(long absolute_player_index)
+{
+    return &g_simulation_debug_globals->player_basic_scoreboard_metrics[absolute_player_index];
+}
+
+void simulation_debug_globals_set_host_framerate_quality(e_network_rough_quality framerate_quality)
+{
+    assert_tag_debug_untracked_jul_11_2011(176, !game_is_authoritative());
+    g_simulation_debug_globals->host_framerate_quality = framerate_quality;
+}
+
+void simulation_debug_globals_set_player_network_metrics(long absolute_player_index, s_simulation_player_network_metrics const * network_metrics)
+{
+    assert_tag_debug_untracked_jul_11_2011(185, !game_is_authoritative());
+    g_simulation_debug_globals->player_network_metrics[absolute_player_index] = *network_metrics;
+}
+
+void simulation_debug_globals_set_player_basic_scoreboard_metrics(long absolute_player_index, s_simulation_player_basic_scoreboard_metrics const * scoreboard_metrics)
+{
+    assert_tag_debug_untracked_jul_11_2011(194, !game_is_authoritative());
+    g_simulation_debug_globals->player_basic_scoreboard_metrics[absolute_player_index] = *scoreboard_metrics;
+}
+
+void simulation_debug_globals_initialize(void)
+{
+    g_simulation_debug_globals = static_cast<s_simulation_debug_globals *>(g_simulation_debug_globals_allocator.reserve_memory("simulation_debug_globals", NULL, sizeof(s_simulation_debug_globals), 0));
+    assert_tag_debug_untracked_jul_11_2011(207, g_simulation_debug_globals);
+}
+
+void simulation_debug_globals_dispose(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(213, g_simulation_debug_globals);
+    if (g_simulation_debug_globals != NULL)
+    {
+        g_simulation_debug_globals_allocator.free_memory();
+    }
+}
+
+void simulation_debug_globals_initialize_for_new_map(void)
+{
+    memset(g_simulation_debug_globals, 0, sizeof(*g_simulation_debug_globals));
+    g_simulation_debug_globals->simulation_object_glue_index = NONE;
+    g_simulation_debug_globals->host_framerate_quality = _network_rough_quality_none;
+    g_simulation_debug_globals->last_network_metrics_update_time = NONE;
+    for (long absolute_player_index = 0; absolute_player_index < k_simulation_debug_globals_player_count; absolute_player_index++)
+    {
+        g_simulation_debug_globals->player_basic_scoreboard_metrics[absolute_player_index].network_quality = 1.0f;
+    }
+}
+
+void simulation_debug_globals_dispose_from_old_map(void)
+{
+    simulation_action_debug_globals_delete();
+}
+
+void simulation_debug_globals_update(void)
+{
+    if (game_in_progress())
+    {
+        if (game_is_server())
+        {
+            simulation_debug_globals_update_host_framerate_quality();
+            simulation_debug_globals_update_network_metrics();
+        }
+        else if (game_is_synchronous_networking())
+        {
+            c_network_session * session;
+            if (network_session_interface_get_interactive_session(&session))
+            {
+                c_network_session_parameters * session_parameters = session->get_session_parameters();
+                if (session_parameters != NULL && session_parameters->m_parameters.scoreboard_quality.get_allowed())
+                {
+                    s_network_session_parameter_scoreboard_quality const * scoreboard_quality = session_parameters->m_parameters.scoreboard_quality.get();
+                    if (scoreboard_quality != NULL)
+                    {
+                        for (long absolute_player_index = 0; absolute_player_index < k_simulation_debug_globals_player_count; absolute_player_index++)
+                        {
+                            g_simulation_debug_globals->player_basic_scoreboard_metrics[absolute_player_index].network_quality = scoreboard_quality->peer_quality[absolute_player_index];
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void simulation_debug_globals_update_host_framerate_quality(void)
+{
+    g_simulation_debug_globals->host_framerate_quality = get_local_framerate_quality();
+    if (g_network_debug_globals_latency_and_framerate_metrics_enabled)
+    {
+        simulation_action_debug_globals_update(c_flags<long, unsigned __int64, 64>::make_flag(_simulation_debug_globals_update_host_framerate_bit));
+    }
+}
+
+void simulation_debug_globals_update_network_metrics(void)
+{
+    float seconds_since_update = network_time_since(g_simulation_debug_globals->last_network_metrics_update_time) / 1000.0f;
+    float update_interval_seconds = 1.0f;
+    if (simulation_in_progress())
+    {
+        g_simulation_debug_globals->simulation_started = true;
+    }
+    if (g_simulation_debug_globals->simulation_started)
+    {
+        if (g_simulation_debug_globals->last_network_metrics_update_time == NONE || seconds_since_update > update_interval_seconds)
+        {
+            s_network_session_parameter_scoreboard_quality scoreboard_quality;
+            scoreboard_quality.initialize();
+            c_player_in_game_iterator iterator;
+            iterator.begin();
+            while (iterator.next())
+            {
+                long player_index = iterator.get_index();
+                long absolute_player_index = DATUM_INDEX_TO_ABSOLUTE_INDEX(player_index);
+                assert_tag_debug_untracked_jul_11_2011(291, VALID_INDEX(absolute_player_index, NUMBEROF(g_simulation_debug_globals->player_network_metrics)));
+                simulation_update_player_network_metrics(player_index, &g_simulation_debug_globals->player_network_metrics[absolute_player_index]);
+                if (g_network_debug_globals_detailed_metrics_enabled)
+                {
+                    simulation_action_debug_globals_update(c_flags<long, unsigned __int64, 64>::make_flag(_simulation_debug_globals_update_player_network_metrics_bit + absolute_player_index));
+                }
+                if (g_network_debug_globals_basic_scoreboard_metrics_enabled)
+                {
+                    g_simulation_debug_globals->player_basic_scoreboard_metrics[absolute_player_index].network_quality = simulation_rate_player_network_metrics(&g_simulation_debug_globals->player_network_metrics[absolute_player_index]);
+                    simulation_action_debug_globals_update(c_flags<long, unsigned __int64, 64>::make_flag(_simulation_debug_globals_update_player_basic_scoreboard_metrics_bit + absolute_player_index));
+                    scoreboard_quality.peer_quality[absolute_player_index] = g_simulation_debug_globals->player_basic_scoreboard_metrics[absolute_player_index].network_quality;
+                }
+            }
+            if (game_is_synchronous_networking())
+            {
+                c_network_session * session;
+                if (network_session_interface_get_interactive_session(&session))
+                {
+                    c_network_session_parameters * session_parameters = session->get_session_parameters();
+                    if (session_parameters != NULL && session_parameters->m_parameters.scoreboard_quality.set_allowed())
+                    {
+                        unsigned char bitstream_storage[1024];
+                        c_bitstream bitstream(bitstream_storage, sizeof(bitstream_storage));
+                        bitstream.begin_writing(1);
+                        scoreboard_quality_encode_function(&bitstream, &scoreboard_quality, sizeof(scoreboard_quality));
+                        bitstream.finish_writing(NULL);
+                        assert_tag_debug_untracked_jul_11_2011(343, !bitstream.error_occurred());
+                        bitstream.begin_reading();
+                        scoreboard_quality_decode_function(&bitstream, &scoreboard_quality, sizeof(scoreboard_quality));
+                        bitstream.finish_reading();
+                        session_parameters->m_parameters.scoreboard_quality.set(&scoreboard_quality);
+                    }
+                }
+            }
+            g_simulation_debug_globals->last_network_metrics_update_time = network_time_get();
+        }
+    }
+}
+
+unsigned long network_time_get(void)
+{
+    return network_time_globals.clock_paused ? network_time_globals.time : network_time_get_exact();
+}
+
+unsigned long network_time_get_exact(void)
+{
+    return system_milliseconds();
+}
+
+long network_time_since(unsigned long timestamp)
+{
+    return network_time_difference_msec(timestamp, network_time_get());
+}
+
+long network_time_difference_msec(unsigned long start_time, unsigned long end_time)
+{
+    return end_time - start_time;
+}
+
+float simulation_rate_player_network_metrics(s_simulation_player_network_metrics const * network_metrics)
+{
+    float quality = 1.0f;
+    s_net_quality_visualization_mode_configuration const * configuration = get_quality_visualization_mode_configuration();
+    assert_tag_debug_untracked_jul_11_2011(365, network_metrics);
+    for (long metric_index = 0; metric_index < k_net_quality_visualization_metric_count; metric_index++)
+    {
+        float value;
+        switch (metric_index)
+        {
+        case _net_quality_visualization_metric_client_rtt:
+            value = network_metrics->client_rtt_msec;
+            break;
+        case _net_quality_visualization_metric_client_packet_rate:
+            value = network_metrics->client_packet_rate;
+            break;
+        case _net_quality_visualization_metric_client_bandwidth:
+            value = network_metrics->client_bandwidth_kbps;
+            break;
+        case _net_quality_visualization_metric_client_packet_loss:
+            value = network_metrics->client_packet_loss;
+            break;
+        case _net_quality_visualization_metric_client_rtt_deviation:
+            value = network_metrics->client_rtt_deviation_msec;
+            break;
+        default:
+            halt_tag_debug_untracked_jul_11_2011(397, "unreachable");
+            break;
+        }
+        s_net_quality_visualization_metric_range const * range = &configuration->metrics[metric_index];
+        float metric_quality = real_map_linear_intervals(static_cast<float>(range->best_value), static_cast<float>(range->worst_value), 1.0f, 0.0f, value);
+        quality = CEILING(quality, metric_quality);
+    }
+    return quality;
+}
+
+s_net_quality_visualization_mode_configuration const * get_quality_visualization_mode_configuration(void)
+{
+    s_sim_sub_06C0 const * visualization_configuration = &get_network_configuration().simulation.sub_06C0;
+    s_net_quality_visualization_mode_configuration const * configuration = &visualization_configuration->distributed;
+    if (simulation_is_synchronous())
+    {
+        configuration = &visualization_configuration->synchronous;
+    }
+    return configuration;
+}
+
+void simulation_debug_globals_set_simulation_object_glue_index(long simulation_object_glue_index)
+{
+    g_simulation_debug_globals->simulation_object_glue_index = simulation_object_glue_index;
+}
+
+long simulation_debug_globals_get_simulation_object_glue_index(void)
+{
+    long simulation_object_glue_index = NONE;
+    simulation_object_glue_index = g_simulation_debug_globals->simulation_object_glue_index;
+    return simulation_object_glue_index;
+}
+
+void simulation_debug_globals_detach_from_simulation(void)
+{
+    g_simulation_debug_globals->simulation_object_glue_index = NONE;
+}
+
+void simulation_debug_globals_promote_to_simulation_authority(void)
+{
+    if (simulation_debug_globals_get_simulation_object_glue_index() == NONE)
+    {
+        generate_event(_event_warning, "networking:simulation: debug globals entity does not exist, creating");
+        simulation_action_debug_globals_create();
+    }
+}
+
+void simulation_debug_globals_create_simulation_entity(void)
+{
+    simulation_action_debug_globals_create();
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// bool g_network_debug_globals_basic_scoreboard_metrics_enabled; // "?g_network_debug_globals_basic_scoreboard_metrics_enabled@@3_NA"
-// bool g_network_debug_globals_detailed_metrics_enabled; // "?g_network_debug_globals_detailed_metrics_enabled@@3_NA"
-// bool g_network_interface_show_latency_and_framerate_metrics_on_chud; // "?g_network_interface_show_latency_and_framerate_metrics_on_chud@@3_NA"
-// bool g_network_interface_fake_latency_and_framerate_metrics_on_chud; // "?g_network_interface_fake_latency_and_framerate_metrics_on_chud@@3_NA"
-// bool g_network_debug_globals_latency_and_framerate_metrics_enabled; // "?g_network_debug_globals_latency_and_framerate_metrics_enabled@@3_NA"
-// class t_restricted_allocation_manager<1, 0, 0, void (__cdecl __tls_set_g_simulation_debug_globals_allocator::*)(void *)> g_simulation_debug_globals_allocator; // "?g_simulation_debug_globals_allocator@@3V?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@A"
-// struct s_simulation_debug_globals *g_simulation_debug_globals; // "?g_simulation_debug_globals@@3PAUs_simulation_debug_globals@@A"
-
-// void __tls_set_g_simulation_debug_globals_allocator(void *);
-// void simulation_debug_globals_get_game_network_quality(struct s_network_game_quality *);
-// enum e_network_rough_quality get_local_framerate_quality(void);
-// enum e_network_rough_quality get_local_latency_quality(long *);
-// struct s_simulation_player_network_metrics const * simulation_debug_globals_get_player_network_metrics(long);
-// struct s_simulation_player_basic_scoreboard_metrics const * simulation_debug_globals_get_player_basic_scoreboard_metrics(long);
-// void simulation_debug_globals_set_host_framerate_quality(enum e_network_rough_quality);
-// void simulation_debug_globals_set_player_network_metrics(long, struct s_simulation_player_network_metrics const *);
-// void simulation_debug_globals_set_player_basic_scoreboard_metrics(long, struct s_simulation_player_basic_scoreboard_metrics const *);
-// void simulation_debug_globals_initialize(void);
-// void simulation_debug_globals_dispose(void);
-// void simulation_debug_globals_initialize_for_new_map(void);
-// void simulation_debug_globals_dispose_from_old_map(void);
-// void simulation_debug_globals_update(void);
-// void simulation_debug_globals_update_host_framerate_quality(void);
-// void simulation_debug_globals_update_network_metrics(void);
-// unsigned long network_time_get(void);
-// unsigned long network_time_get_exact(void);
-// long network_time_since(unsigned long);
-// long network_time_difference_msec(unsigned long, unsigned long);
-// float simulation_rate_player_network_metrics(struct s_simulation_player_network_metrics const *);
-// struct s_net_quality_visualization_mode_configuration const * get_quality_visualization_mode_configuration(void);
-// void simulation_debug_globals_set_simulation_object_glue_index(long);
-// long simulation_debug_globals_get_simulation_object_glue_index(void);
-// void simulation_debug_globals_detach_from_simulation(void);
-// void simulation_debug_globals_promote_to_simulation_authority(void);
-// void simulation_debug_globals_create_simulation_entity(void);
-// public: void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::reserve_memory(char const *, char const *, unsigned int, long);
-// public: void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::free_memory(void);
-// public: bool t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::valid(void) const;
-// public: static class c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver>::make_flag(long);
-// public: float const & s_static_array<float, 16>::operator[]<long>(long) const;
-// public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>(void);
-// public: virtual void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::allocate(unsigned int, char const *, long, char const *, char const *, char const *);
-// public: virtual void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::deallocate(void *, char const *, long);
-// public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::~t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>(void);
-// void g_simulation_debug_globals_allocator::`dynamic atexit destructor'(void);
-
-//void __tls_set_g_simulation_debug_globals_allocator(void *)
-//{
-//    mangled_ppc("?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z");
-//};
-
-//void simulation_debug_globals_get_game_network_quality(struct s_network_game_quality *)
-//{
-//    mangled_ppc("?simulation_debug_globals_get_game_network_quality@@YAXPAUs_network_game_quality@@@Z");
-//};
-
-//enum e_network_rough_quality get_local_framerate_quality(void)
-//{
-//    mangled_ppc("?get_local_framerate_quality@@YA?AW4e_network_rough_quality@@XZ");
-//};
-
-//enum e_network_rough_quality get_local_latency_quality(long *)
-//{
-//    mangled_ppc("?get_local_latency_quality@@YA?AW4e_network_rough_quality@@PAJ@Z");
-//};
-
-//struct s_simulation_player_network_metrics const * simulation_debug_globals_get_player_network_metrics(long)
-//{
-//    mangled_ppc("?simulation_debug_globals_get_player_network_metrics@@YAPBUs_simulation_player_network_metrics@@J@Z");
-//};
-
-//struct s_simulation_player_basic_scoreboard_metrics const * simulation_debug_globals_get_player_basic_scoreboard_metrics(long)
-//{
-//    mangled_ppc("?simulation_debug_globals_get_player_basic_scoreboard_metrics@@YAPBUs_simulation_player_basic_scoreboard_metrics@@J@Z");
-//};
-
-//void simulation_debug_globals_set_host_framerate_quality(enum e_network_rough_quality)
-//{
-//    mangled_ppc("?simulation_debug_globals_set_host_framerate_quality@@YAXW4e_network_rough_quality@@@Z");
-//};
-
-//void simulation_debug_globals_set_player_network_metrics(long, struct s_simulation_player_network_metrics const *)
-//{
-//    mangled_ppc("?simulation_debug_globals_set_player_network_metrics@@YAXJPBUs_simulation_player_network_metrics@@@Z");
-//};
-
-//void simulation_debug_globals_set_player_basic_scoreboard_metrics(long, struct s_simulation_player_basic_scoreboard_metrics const *)
-//{
-//    mangled_ppc("?simulation_debug_globals_set_player_basic_scoreboard_metrics@@YAXJPBUs_simulation_player_basic_scoreboard_metrics@@@Z");
-//};
-
-//void simulation_debug_globals_initialize(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_initialize@@YAXXZ");
-//};
-
-//void simulation_debug_globals_dispose(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_dispose@@YAXXZ");
-//};
-
-//void simulation_debug_globals_initialize_for_new_map(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_initialize_for_new_map@@YAXXZ");
-//};
-
-//void simulation_debug_globals_dispose_from_old_map(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_dispose_from_old_map@@YAXXZ");
-//};
-
-//void simulation_debug_globals_update(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_update@@YAXXZ");
-//};
-
-//void simulation_debug_globals_update_host_framerate_quality(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_update_host_framerate_quality@@YAXXZ");
-//};
-
-//void simulation_debug_globals_update_network_metrics(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_update_network_metrics@@YAXXZ");
-//};
-
-//unsigned long network_time_get(void)
-//{
-//    mangled_ppc("?network_time_get@@YAKXZ");
-//};
-
-//unsigned long network_time_get_exact(void)
-//{
-//    mangled_ppc("?network_time_get_exact@@YAKXZ");
-//};
-
-//long network_time_since(unsigned long)
-//{
-//    mangled_ppc("?network_time_since@@YAJK@Z");
-//};
-
-//long network_time_difference_msec(unsigned long, unsigned long)
-//{
-//    mangled_ppc("?network_time_difference_msec@@YAJKK@Z");
-//};
-
-//float simulation_rate_player_network_metrics(struct s_simulation_player_network_metrics const *)
-//{
-//    mangled_ppc("?simulation_rate_player_network_metrics@@YAMPBUs_simulation_player_network_metrics@@@Z");
-//};
-
-//struct s_net_quality_visualization_mode_configuration const * get_quality_visualization_mode_configuration(void)
-//{
-//    mangled_ppc("?get_quality_visualization_mode_configuration@@YAPBUs_net_quality_visualization_mode_configuration@@XZ");
-//};
-
-//void simulation_debug_globals_set_simulation_object_glue_index(long)
-//{
-//    mangled_ppc("?simulation_debug_globals_set_simulation_object_glue_index@@YAXJ@Z");
-//};
-
-//long simulation_debug_globals_get_simulation_object_glue_index(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_get_simulation_object_glue_index@@YAJXZ");
-//};
-
-//void simulation_debug_globals_detach_from_simulation(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_detach_from_simulation@@YAXXZ");
-//};
-
-//void simulation_debug_globals_promote_to_simulation_authority(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_promote_to_simulation_authority@@YAXXZ");
-//};
-
-//void simulation_debug_globals_create_simulation_entity(void)
-//{
-//    mangled_ppc("?simulation_debug_globals_create_simulation_entity@@YAXXZ");
-//};
-
-//public: void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::reserve_memory(char const *, char const *, unsigned int, long)
-//{
-//    mangled_ppc("?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z");
-//};
-
-//public: void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::free_memory(void)
-//{
-//    mangled_ppc("?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@QAAXXZ");
-//};
-
-//public: bool t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@QBA_NXZ");
-//};
-
-//public: static class c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver>::make_flag(long)
-//{
-//    mangled_ppc("?make_flag@?$c_flags_no_init@J_K$0EA@Us_default_enum_string_resolver@@@@SA?AV1@J@Z");
-//};
-
-//public: float const & s_static_array<float, 16>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@M$0BA@@@QBAABMJ@Z");
-//};
-
-//public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>(void)
-//{
-//    mangled_ppc("??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@QAA@XZ");
-//};
-
-//public: virtual void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::allocate(unsigned int, char const *, long, char const *, char const *, char const *)
-//{
-//    mangled_ppc("?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z");
-//};
-
-//public: virtual void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::deallocate(void *, char const *, long)
-//{
-//    mangled_ppc("?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z");
-//};
-
-//public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>::~t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_simulation_debug_globals_allocator::*)(void *)>(void)
-//{
-//    mangled_ppc("??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulation_debug_globals_allocator@@YAXPAX@Z@@QAA@XZ");
-//};
-
-//void g_simulation_debug_globals_allocator::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_simulation_debug_globals_allocator@@YAXXZ");
-//};
-

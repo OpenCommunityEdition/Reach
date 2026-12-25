@@ -167,6 +167,7 @@ public:
 
     bool channel_backlogged(e_network_channel_manager_owner owner, long channel_index, e_network_message_type message_type, bool a4) const;
     static long get_packet_minimum_game_data_bytes(void);
+    long get_latency_to_simulation_authority(void) const;
     void channel_set_waiting_on_backlog(e_network_channel_manager_owner owner, long channel_index, e_network_message_type message_type, bool a4);
 };
 

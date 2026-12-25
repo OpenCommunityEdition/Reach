@@ -1,0 +1,133 @@
+{
+  "cluster": "debug_menu_megalo_manager",
+  "description": "Megalo debug menu: c_debug_menu_megalo_manager scroll menu (ctor, notify_activated, notify_closed, rebuild_menu over the variant's user-defined options), add_if_necessary, notify_changed_variant, the inline c_game_engine_custom_variant::user_defined_option_count, 9 network_session_parameter mask initializers from the included header and the g_game_variant_scratchpad initializer (17 functions, 3332 B .text)",
+  "tus": [
+    "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/debug_menu_megalo_manager.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/networking/logic/network_session_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "debug_menu_megalo_manager_add_if_necessary",
+      "symbol": "?debug_menu_megalo_manager_add_if_necessary@@YAXPAVc_debug_menu@@@Z",
+      "rva": "0x84A065F8",
+      "size_bytes": 196,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "debug_menu_megalo_manager_notify_changed_variant",
+      "symbol": "?debug_menu_megalo_manager_notify_changed_variant@@YAXXZ",
+      "rva": "0x84A066C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "c_debug_menu_megalo_manager_ctor",
+      "symbol": "??0c_debug_menu_megalo_manager@@QAA@PAVc_debug_menu@@@Z",
+      "rva": "0x84A066D0",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "c_debug_menu_megalo_manager::notify_activated",
+      "symbol": "?notify_activated@c_debug_menu_megalo_manager@@UAAXXZ",
+      "rva": "0x84A067E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "c_debug_menu_megalo_manager::notify_closed",
+      "symbol": "?notify_closed@c_debug_menu_megalo_manager@@UAAXXZ",
+      "rva": "0x84A06810",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "c_debug_menu_megalo_manager::rebuild_menu",
+      "symbol": "?rebuild_menu@c_debug_menu_megalo_manager@@AAAXXZ",
+      "rva": "0x84A068D0",
+      "size_bytes": 308,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "c_game_engine_custom_variant::user_defined_option_count",
+      "symbol": "?user_defined_option_count@c_game_engine_custom_variant@@QBAJXZ",
+      "rva": "0x84A06A08",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8504ED20",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8504EDC0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8504EDF0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8504EFD0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8504EFE8",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8504F368",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8504F498",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8504F4B0",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8504F520",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    },
+    {
+      "name": "__Eg_game_variant_scratchpad",
+      "symbol": "??__Eg_game_variant_scratchpad@@YAXXZ",
+      "rva": "0x8504F5E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/debug_menu_megalo_manager.cpp"
+    }
+  ]
+}

@@ -138,6 +138,11 @@ public:
         return m_category_index;
     }
 
+    long user_defined_option_count(void) const
+    {
+        return user_defined_options.count();
+    }
+
 protected:
     unsigned char m_custom_data[0x60C4 - 0x2F8];
     c_static_stack<s_user_defined_option, k_maximum_user_defined_options> user_defined_options; // 0x60C4
@@ -163,6 +168,9 @@ public:
     c_game_engine_custom_variant const * get_custom_variant(void) const;
     bool is_custom_variant(void) const;
     unsigned __int64 get_unique_id(void) const;
+    void set_game_engine_index(e_game_engine_type game_engine_index);
+    c_game_engine_custom_variant * get_custom_variant_writeable(void);
+    void copy_from_unsafe(c_game_variant const * source);
 
 private:
     unsigned char m_data[0xF804];

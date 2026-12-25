@@ -95,20 +95,26 @@ struct s_content_item_display_metadata
 struct s_content_item_film_metadata
 {
     unsigned long length_seconds;
+    unsigned long m_pad_4[3];
 };
 
 struct s_content_item_game_variant_metadata
 {
     char icon_index;
+    unsigned char m_pad_1[3];
+    unsigned long m_pad_4[3];
 };
 
 struct s_content_item_matchmaking_metadata
 {
     unsigned short hopper_identifier;
+    unsigned char m_pad_2[2];
+    unsigned long m_pad_4[3];
 };
 
 struct s_content_item_forge_metadata
 {
+    unsigned long m_pad_0[4];
 };
 
 struct s_content_item_campaign_metadata
@@ -118,12 +124,14 @@ struct s_content_item_campaign_metadata
     c_enum_no_init<e_campaign_metagame_scoring, char, 0, 3> metagame_scoring;
     char insertion_point;
     unsigned long active_skulls;
+    unsigned long m_pad_8[2];
 };
 
 struct s_content_item_firefight_metadata
 {
     c_enum_no_init<e_campaign_difficulty_level, char, 0, 4> difficulty;
     unsigned long active_skulls;
+    unsigned long m_pad_8[2];
 };
 
 struct s_content_item_multiplayer_metadata

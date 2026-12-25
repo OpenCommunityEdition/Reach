@@ -1,0 +1,96 @@
+{
+  "cluster": "allocation_interface",
+  "description": "base, heap and null allocation interfaces (12 functions, 712B .text)",
+  "tus": [
+    "src/source/foundation/baselib/memory/allocation_interface.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/memory/allocation_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "allocate@c_base_allocation",
+      "symbol": "?allocate@c_base_allocation@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83727b40",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "deallocate@c_base_allocation",
+      "symbol": "?deallocate@c_base_allocation@@UAAXPAXPBDJ@Z",
+      "rva": "0x83727b80",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "allocate@c_heap_allocation",
+      "symbol": "?allocate@c_heap_allocation@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83727bb8",
+      "size_bytes": 92,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "deallocate@c_heap_allocation",
+      "symbol": "?deallocate@c_heap_allocation@@UAAXPAXPBDJ@Z",
+      "rva": "0x83727c18",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "allocate@c_null_allocation",
+      "symbol": "?allocate@c_null_allocation@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83727c58",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "deallocate@c_null_allocation",
+      "symbol": "?deallocate@c_null_allocation@@UAAXPAXPBDJ@Z",
+      "rva": "0x83727cd8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "c_base_allocation_ctor",
+      "symbol": "??0c_base_allocation@@QAA@XZ",
+      "rva": "0x83727cf0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "c_heap_allocation_ctor",
+      "symbol": "??0c_heap_allocation@@QAA@XZ",
+      "rva": "0x83727d30",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "c_null_allocation_ctor",
+      "symbol": "??0c_null_allocation@@QAA@XZ",
+      "rva": "0x83727d70",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "__Eg_base_allocation_instance",
+      "symbol": "??__Eg_base_allocation_instance@@YAXXZ",
+      "rva": "0x84ff83f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "__Eg_heap_allocation_instance",
+      "symbol": "??__Eg_heap_allocation_instance@@YAXXZ",
+      "rva": "0x84ff8418",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    },
+    {
+      "name": "__Eg_null_allocation_instance",
+      "symbol": "??__Eg_null_allocation_instance@@YAXXZ",
+      "rva": "0x84ff8440",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/memory/allocation_interface.cpp"
+    }
+  ]
+}

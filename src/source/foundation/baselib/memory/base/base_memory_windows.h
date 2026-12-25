@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void * base_malloc(unsigned int size);
+extern void base_free(void * pointer);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -14,24 +14,6 @@
 class c_tag_group_fixupper;
 class c_tag_resource_runtime_manager;
 
-struct s_tag_read_parameters
-{
-    c_allocation_interface * scratch_allocator;
-    c_tag_allocator * allocator;
-    c_tag_field_editor_manager * editor_manager;
-    e_runtime_platform_type runtime_platform;
-};
-
-struct s_tag_persist_parameters
-{
-    c_allocation_interface * scratch_allocator;
-    c_tag_allocator * allocator;
-    c_tag_field_editor_manager * editor_manager;
-    e_runtime_platform_type runtime_platform;
-    c_tag_resource_persist_reader * resource_reader;
-    c_tag_resource_persist_writer * resource_writer;
-};
-
 class c_tag_file_read_interface
 {
 public:
@@ -69,36 +51,6 @@ public:
     virtual bool next(void) = 0;
     virtual unsigned long get_stream_tag(void) = 0;
     virtual s_tag_block * get_stream_block(void) = 0;
-};
-
-class c_tag_file_read_backend
-{
-public:
-    virtual ~c_tag_file_read_backend(void);
-    virtual bool can_load_tags(void) = 0;
-    virtual bool tag_file_exists(s_tag_group const * group, char const * path) = 0;
-    virtual bool tag_file_get_checksum(s_tag_group const * group, char const * path, unsigned long * out_checksum) = 0;
-    virtual c_tag_file_read_interface * load_tag_file(c_allocation_interface * allocator, s_tag_group const * group, char const * path, bool * out_unknown, unsigned long * out_checksum, e_tag_file_open_result * out_open_result, c_tag_file_alternate_stream_read_iterator ** out_stream_iterator) = 0;
-    virtual void release_tag_file(s_tag_group const * group, char const * path, c_tag_file_read_interface * read_interface) = 0;
-};
-
-class c_tag_file_resource_backend
-{
-public:
-    virtual ~c_tag_file_resource_backend(void);
-    virtual c_tag_resource_runtime_manager * get_runtime_manager(void) = 0;
-    virtual c_tag_resource_persist_writer * get_persist_writer(void) = 0;
-    virtual c_tag_resource_persist_reader * get_persist_reader(s_tag_group const * group, char const * path) = 0;
-    virtual void release_persist_reader(s_tag_group const * group, char const * path, c_tag_resource_persist_reader * persist_reader) = 0;
-};
-
-class c_tag_file_create_backend
-{
-public:
-    virtual ~c_tag_file_create_backend(void);
-    virtual c_tag_file_write_interface * create_tag_file(s_tag_group const * group, bool unknown) = 0;
-    virtual bool save_tag_file(c_tag_file_write_interface * write_interface, char const * path, unsigned long * out_checksum) = 0;
-    virtual void cancel_save_tag_file(c_tag_file_write_interface * write_interface) = 0;
 };
 
 class c_tag_group_files_persist_context :

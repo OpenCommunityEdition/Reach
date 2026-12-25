@@ -10,24 +10,11 @@
 #include "foundation/baselib/datatypes/static_array.h"
 #include "omaha/memory/wrapped_arrays.h"
 #include "omaha/tag_files/tag_group_definitions.h"
+#include "omaha/tag_files/tag_groups.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
-
-class c_tag_allocator
-{
-public:
-    virtual void vslot0(void) = 0;
-    virtual void vslot1(void) = 0;
-    virtual void vslot2(void) = 0;
-    virtual void vslot3(void) = 0;
-    virtual void vslot4(void) = 0;
-    virtual void vslot5(void) = 0;
-    virtual void vslot6(void) = 0;
-    virtual void * allocate_buffer(long size, long alignment_bits, char const * name) = 0;
-    virtual void deallocate_buffer(void * ptr, long alignment_bits) = 0;
-};
 
 class c_tag_struct_fixup_iterator
 {

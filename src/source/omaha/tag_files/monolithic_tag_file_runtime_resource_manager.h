@@ -8,26 +8,12 @@
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "core\corelib\cseries\cseries_macros.h"
 #include "foundation\baselib\memory\allocation_interface.h"
+#include "omaha\tag_files\tag_groups.h"
 #include "omaha\tag_files\tag_resource_runtime.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
-
-class c_tag_allocator
-{
-public:
-    c_tag_allocator(void);
-    virtual long string_id_new(char const * string) = 0;
-    virtual char const * string_id_get_string_const(long string_id) = 0;
-    virtual void string_id_release(long string_id) = 0;
-    virtual char const * add_tracked_string(char const * string) = 0;
-    virtual void remove_tracked_string(char const * string) = 0;
-    virtual void * allocate(long size, long alignment_bits, char const * name, unsigned long flags) = 0;
-    virtual void deallocate(void * ptr, long alignment_bits, unsigned long flags) = 0;
-    virtual void * allocate_temporary(long size, long alignment_bits, char const * name) = 0;
-    virtual void deallocate_temporary(void * ptr, long alignment_bits) = 0;
-};
 
 class c_tag_allocator_wrapper_to_allocation_base : public c_allocation_interface
 {

@@ -598,6 +598,15 @@ public:
 		}
 	}
 
+	template<typename t_arg0, typename t_arg1>
+	t_type *construct(t_arg0 arg0, t_arg1 arg1)
+	{
+#line 1033
+		assert_tag_debug_untracked_jul_11_2011(1033, !m_live_object);
+		m_live_object = new (c_opaque_data<t_type, k_size, k_alignment>::get()) t_type(arg0, arg1);
+		return m_live_object;
+	}
+
 	template<typename t_arg0, typename t_arg1, typename t_arg2>
 	t_type *construct(t_arg0 arg0, t_arg1 arg1, t_arg2 arg2)
 	{

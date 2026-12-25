@@ -55,7 +55,7 @@ bool tag_file_read_into_block(s_tag_persist_parameters const * parameters, c_tag
                 tag_block_initialize(out_block, group_fixupper->get_destination_block_definition());
 
                 s_tag_fixup_context fixup_context;
-                fixup_context.allocator = parameters->allocator;
+                fixup_context.allocator = parameters->tag_allocator;
                 fixup_context.resource_reader = parameters->resource_reader;
                 fixup_context.needs_byteswapping = root_data_stream->needs_byteswapping();
 
@@ -93,7 +93,7 @@ c_tag_field_editor_manager * c_tag_group_files_persist_context::get_editor_manag
 
 c_tag_allocator * c_tag_group_files_persist_context::get_allocator(void)
 {
-    return m_persist_parameters->allocator;
+    return m_persist_parameters->tag_allocator;
 }
 
 c_allocation_interface * c_tag_group_files_persist_context::get_scratch_allocator(void)
@@ -188,7 +188,7 @@ bool tag_load_new_from_backend(s_tag_read_parameters * parameters, c_tag_file_re
     s_tag_persist_parameters persist_parameters;
 
     persist_parameters.scratch_allocator = parameters->scratch_allocator;
-    persist_parameters.allocator = parameters->allocator;
+    persist_parameters.tag_allocator = parameters->tag_allocator;
     persist_parameters.editor_manager = parameters->editor_manager;
     persist_parameters.runtime_platform = parameters->runtime_platform;
     persist_parameters.resource_reader = reader;

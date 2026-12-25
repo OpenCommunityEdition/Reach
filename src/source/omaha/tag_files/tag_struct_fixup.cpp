@@ -111,11 +111,11 @@ c_tag_struct_fixup_iterator::c_tag_struct_fixup_iterator(
     m_maximum_alignment_bits = maximum_alignment_bits;
     if (fixup_count > 1)
     {
-        m_temp_buffers[0].set_buffer(m_allocator->allocate_buffer(max_struct_size, maximum_alignment_bits, m_source_struct_definition->get_name()), max_struct_size);
+        m_temp_buffers[0].set_buffer(m_allocator->allocate_temporary(max_struct_size, maximum_alignment_bits, m_source_struct_definition->get_name()), max_struct_size);
     }
     if (fixup_count > 2)
     {
-        m_temp_buffers[1].set_buffer(m_allocator->allocate_buffer(max_struct_size, maximum_alignment_bits, m_source_struct_definition->get_name()), max_struct_size);
+        m_temp_buffers[1].set_buffer(m_allocator->allocate_temporary(max_struct_size, maximum_alignment_bits, m_source_struct_definition->get_name()), max_struct_size);
     }
     m_current_source_definition = NULL;
     m_current_dest_definition = source_struct_definition;
@@ -127,7 +127,7 @@ c_tag_struct_fixup_iterator::~c_tag_struct_fixup_iterator(void)
     {
         if (!m_temp_buffers[index].empty())
         {
-            m_allocator->deallocate_buffer(m_temp_buffers[index].begin(), m_maximum_alignment_bits);
+            m_allocator->deallocate_temporary(m_temp_buffers[index].begin(), m_maximum_alignment_bits);
             m_temp_buffers[index].set_buffer(NULL, 0);
         }
     }

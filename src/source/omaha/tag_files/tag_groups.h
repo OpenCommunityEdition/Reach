@@ -38,6 +38,20 @@ struct s_tag_reference
     long index;
 };
 
+class c_tag_allocator
+{
+public:
+    virtual long string_id_new(char const * string) = 0;
+    virtual char const * string_id_get_string_const(long string_id) = 0;
+    virtual void string_id_release(long string_id) = 0;
+    virtual char const * add_tracked_string(char const * string) = 0;
+    virtual void remove_tracked_string(char const * string) = 0;
+    virtual void * allocate(long size, long alignment_bits, char const * type, unsigned long flags) = 0;
+    virtual void deallocate(void * pointer, long alignment_bits, unsigned long flags) = 0;
+    virtual void * allocate_temporary(long size, long alignment_bits, char const * type) = 0;
+    virtual void deallocate_temporary(void * pointer, long alignment_bits) = 0;
+};
+
 struct tag_iterator
 {
     void * datum;
@@ -82,6 +96,11 @@ extern void tag_reference_clear(s_tag_reference * reference);
 extern void tag_reference_set_from_tag_index(s_tag_reference * reference, long tag_index);
 extern char const * tag_field_type_name(long field_type);
 extern bool tag_field_is_persistent(s_tag_field const * field);
+extern char const * tag_name_new(char const * name);
+extern void tag_name_free(char const * name);
+extern void * tag_memory_realloc(void * ptr, long size, long alignment_bits, char const * file, char const * type, unsigned long flags);
+extern void tag_memory_free(void * ptr, long alignment_bits);
+extern class c_tag_group_dictionary * tag_groups_get_default_dictionary(void);
 
 /* ---------- globals */
 

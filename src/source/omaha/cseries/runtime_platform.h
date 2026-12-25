@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+enum e_runtime_platform_type;
+
+extern e_runtime_platform_type get_runtime_platform_type(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -171,6 +171,7 @@ extern bool tag_resource_allocate_uninitialized(s_tag_resource * resource);
 extern void tag_resource_destroy(s_tag_resource * resource);
 extern void tag_resources_try_to_buyback_memory(unsigned long size);
 extern void tag_resources_prepare_for_tag_reload(void);
+extern void tag_resource_runtime_set_manager(class c_tag_resource_runtime_manager * manager);
 
 /* ---------- globals */
 

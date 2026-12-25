@@ -170,7 +170,7 @@ public:
     {
 #line 234
         assert_tag_debug_untracked_jul_11_2011(234, value==NONE || VALID_INDEX(value, k_maximum_count));
-        if (true)
+        if (BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count + 1) > BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count))
         {
             bool none = (value == NONE);
             write_bool(name, none);
@@ -189,7 +189,7 @@ public:
     long read_index(char const * name)
     {
         long value;
-        if (true)
+        if (BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count + 1) > BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count))
         {
             bool none = read_bool(name);
             if (none)

@@ -20,6 +20,9 @@ enum e_block_detection_type
 extern void block_detection_suspend(e_block_detection_type type);
 extern void block_detection_resume(e_block_detection_type type);
 
+extern long block_detection_notify_unblocked(e_block_detection_type type);
+extern void block_detection_configure(e_block_detection_type type, bool enabled, bool break_on_block, long threshold);
+
 /* ---------- globals */
 
 /* ---------- public code */

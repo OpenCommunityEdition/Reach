@@ -38,6 +38,11 @@ enum e_network_session_class
     k_network_session_class_count = 4
 };
 
+enum
+{
+    k_network_maximum_sessions = 4
+};
+
 enum e_disband_and_reestablish_policy
 {
     _disband_and_reestablish_policy_0 = 0,
@@ -72,6 +77,7 @@ struct s_network_message_player_remove;
 struct s_network_message_player_properties;
 struct s_transport_secure_key;
 class c_network_channel;
+class c_network_session_manager;
 
 enum e_network_session_boot_reason
 {
@@ -270,6 +276,15 @@ public:
     virtual bool channel_connects_to_tracked_peer(long channel_index) const;
 
     static char const * get_type_string(e_network_session_type type);
+    bool initialize_session(
+        long session_index,
+        e_network_session_type session_type,
+        c_network_message_gateway * message_gateway,
+        c_network_channel_manager * channel_manager,
+        c_network_session_manager * session_manager);
+    void destroy_session(void);
+    void idle(void);
+    struct s_network_session_find_host_per_peer_result const * get_last_peer_host_quality(long peer_index) const;
     c_network_session_parameters * get_session_parameters(void);
     c_network_session_parameters const * get_session_parameters(void) const;
     long get_session_membership_update_number(void) const;
@@ -451,7 +466,8 @@ private:
     unsigned char m_pad_00000[0x0013C];
     c_network_message_gateway * m_message_gateway;
     c_network_channel_manager * m_channel_manager;
-    unsigned char m_pad_0014C[0x00154 - 0x0014C];
+    unsigned char m_pad_0014C[0x00150 - 0x0014C];
+    long m_session_index;
     e_network_session_type m_session_type;
     unsigned char m_pad_00158[0x00160 - 0x00158];
     c_network_session_membership m_session_membership;

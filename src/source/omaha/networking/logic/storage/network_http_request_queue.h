@@ -130,6 +130,15 @@ private:
 
 /* ---------- prototypes */
 
+extern void network_http_request_queue_initialize(void);
+extern void network_http_request_queue_dispose(void);
+extern void network_http_request_queue_update(void);
+
+template<long k_maximum_count>
+class c_static_string;
+
+extern void network_http_request_queue_describe(e_network_http_request_queue_type queue_type, c_static_string<256> * out_description);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -6,6 +6,7 @@
 
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\cache\security_functions.h"
+#include "omaha\interface\user_interface_matchmaking.h"
 #include "omaha\networking\logic\storage\network_storage_cache.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
@@ -20,14 +21,6 @@ enum e_network_storage_file_state
     _network_storage_file_state_ready_with_data = 1,
     _network_storage_file_state_2 = 2,
     _network_storage_file_state_failed = 3,
-};
-
-enum e_network_file_load_status
-{
-    _network_file_load_none = 0,
-    _network_file_load_in_progress = 1,
-    _network_files_load_complete = 2,
-    _network_files_load_error = 3,
 };
 
 /* ---------- definitions */
@@ -127,6 +120,10 @@ struct s_network_storage_title_files
 extern s_network_storage_title_files * network_storage_files_get_title_files(void);
 extern s_network_storage_user_files * network_storage_files_get_user_files(unsigned __int64 user_xuid);
 extern bool create_configuration_file(char const * filename, void const * buffer, long size);
+
+extern void network_storage_files_initialize(void);
+extern void network_storage_files_dispose(void);
+extern void network_storage_files_update(void);
 
 /* ---------- globals */
 

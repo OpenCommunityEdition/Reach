@@ -304,7 +304,7 @@ bool c_life_cycle_state_handler_matchmaking_start::squad_allowed_to_start_matchm
     c_network_session_membership const * squad_session_membership = squad_session->get_session_membership();
     s_network_session_matchmaking_hopper_list const * hopper_list = squad_session_parameters->m_matchmaking_hopper_list.get();
     s_network_session_matchmaking_hopper const * hopper = squad_session_parameters->m_matchmaking_hopper.get();
-    if (hopper_list->hopper_load_status != _network_file_load_complete)
+    if (hopper_list->hopper_load_status != _network_files_load_complete)
     {
         if (log_failure)
         {

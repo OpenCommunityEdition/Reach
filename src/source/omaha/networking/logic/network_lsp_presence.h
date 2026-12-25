@@ -10,6 +10,13 @@
 
 /* ---------- prototypes */
 
+extern bool network_lsp_presence_initialize(void);
+extern void network_lsp_presence_dispose(void);
+extern void network_lsp_presence_update(void);
+
+extern bool network_lsp_presence_last_hearteat_failed(void);
+extern bool network_lsp_presence_hearteat_in_progress(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

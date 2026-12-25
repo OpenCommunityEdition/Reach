@@ -11,6 +11,7 @@
 #include "omaha\game\players.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\messages\network_message_gateway.h"
+#include "omaha\networking\replication\replication_scheduler.h"
 #include "omaha\networking\transport\transport_security.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
@@ -56,6 +57,13 @@ struct s_network_message_synchronous_join_catchup;
 enum e_network_synchronous_playback_control;
 class c_replication_control_view;
 
+class c_simulation_distributed_view
+{
+public:
+    unsigned char m_pad_00[0x08];
+    c_replication_scheduler m_replication_scheduler; // 0x08
+};
+
 struct s_simulation_update_range
 {
     bool valid(void) const;
@@ -74,6 +82,9 @@ public:
 
     long get_machine_index(void) const;
     long get_channel_index(void) const;
+    c_network_channel * get_channel(void) const;
+    char const * get_machine_name(void) const;
+    c_simulation_distributed_view * get_distributed_view(void);
     char const * get_view_description(void) const;
     e_simulation_view_type view_type(void) const;
     void attach_channel(c_network_channel_manager * channel_manager, long channel_index, s_transport_secure_address const * secure_address);
@@ -166,7 +177,8 @@ private:
     unsigned char m_pad_60[0x68 - 0x60];
     long m_last_valid_view_establishment_identifier;
     long m_illegal_view_establishment_identifier;
-    unsigned char m_pad_70[0x7C - 0x70];
+    unsigned char m_pad_70[0x78 - 0x70];
+    c_network_channel * m_channel;
     unsigned long m_connection_identifier;
 };
 

@@ -47,6 +47,10 @@ extern void transport_register_transition_functions(
     transport_transition_function reset_function,
     void * user_data);
 
+extern void transport_global_update(void);
+extern void transport_global_receive(void);
+extern void transport_reset(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

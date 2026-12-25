@@ -33,6 +33,7 @@ enum e_network_channel_closure_reason
 enum e_network_channel_message_queue
 {
     _network_channel_message_queue_reliable = 0,
+    _network_channel_message_queue_low_priority = 1,
     k_network_channel_message_queue_count
 };
 
@@ -54,6 +55,7 @@ enum e_network_channel_activity
 
 class c_bitstream;
 class c_network_message_queue;
+class c_network_connection;
 
 struct s_received_packet_info
 {
@@ -91,6 +93,9 @@ public:
     unsigned long get_identifier(void) const;
     unsigned long get_remote_identifier(void) const;
     char const * get_name(void) const;
+    static char const * get_state_string(e_network_channel_state state);
+    void get_channel_stats(long * out_packets_sent, long * out_packets_received) const;
+    c_network_connection const * network_connection_get(void) const;
     bool get_remote_address_list(c_transport_address_list * address_list) const;
     c_network_message_queue const * network_message_queue_get(e_network_channel_message_queue queue_type) const;
     void open(c_transport_address_list const * address_list, bool a2, long identifier);
@@ -105,12 +110,18 @@ public:
     static char const * get_closure_reason_string(e_network_channel_closure_reason reason);
 
 private:
-    unsigned char m_pad_0000[0x1630];
+    unsigned char m_pad_0000[0x18];
+    unsigned char m_connection_storage[0x910 - 0x18]; // c_network_connection, 0x18
+    unsigned char m_message_queues_storage[2 * 0x518]; // s_static_array<c_network_message_queue, 2>, 0x910
+    unsigned char m_pad_1340[0x137C - 0x1340];
+    e_network_channel_state m_state; // 0x137C
+    unsigned char m_pad_1380[0x1630 - 0x1380];
     c_transport_address_list m_remote_address_list;
 };
 
 /* ---------- prototypes */
 
+extern e_network_channel_message_queue operator++(e_network_channel_message_queue & queue_type, int);
 extern c_network_channel * network_channel_iterate(c_network_channel const * channel);
 
 /* ---------- globals */

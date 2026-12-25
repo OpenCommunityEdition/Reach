@@ -44,6 +44,7 @@ class c_transport_address_list
 {
 public:
     c_transport_address_list(void);
+    char const * get_description(void);
     void iterator_new(c_transport_address_list_iterator * iterator) const;
     bool iterator_next(c_transport_address_list_iterator * iterator, transport_address * address) const;
 

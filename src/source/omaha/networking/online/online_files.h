@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void online_files_initialize(void);
+extern void online_files_dispose(void);
+extern void online_files_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

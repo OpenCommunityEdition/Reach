@@ -202,6 +202,9 @@ public:
     void register_telemetry_provider(c_simulation_view_telemetry_provider * telemetry_provider);
     void deregister_telemetry_provider(void);
 
+    bool initialized(void);
+    float const get_average_wasted_bits(void);
+
     s_replication_scheduler_quality const * get_quality(void)
     {
         return m_quality_tracker.get_quality();

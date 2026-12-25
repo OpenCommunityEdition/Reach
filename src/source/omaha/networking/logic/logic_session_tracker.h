@@ -27,6 +27,10 @@ struct s_network_session_tracker_session_data
 
 /* ---------- prototypes */
 
+extern bool network_session_tracker_initialize(void);
+extern void network_session_tracker_dispose(void);
+extern void network_session_tracker_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -93,6 +93,8 @@ struct s_network_message_player_properties
 
 /* ---------- prototypes */
 
+extern void network_message_types_register_session_membership(class c_network_message_type_collection * message_collection);
+
 /* ---------- globals */
 
 /* ---------- public code */

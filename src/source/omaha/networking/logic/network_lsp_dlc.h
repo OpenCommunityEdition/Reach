@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+extern bool network_lsp_dlc_initialize(void);
+extern void network_lsp_dlc_dispose(void);
+extern void network_lsp_dlc_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

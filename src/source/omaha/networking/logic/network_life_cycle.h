@@ -363,6 +363,22 @@ extern bool network_squad_session_set_matchmaking_tip(long matchmaking_tip_index
 extern long network_squad_session_get_matchmaking_tip(void);
 extern bool network_life_cycle_get_matchmaking_gather_party_properties(s_matchmaking_gather_party_properties * gather_party_properties);
 
+class c_network_session_manager;
+
+extern bool network_life_cycle_initialize(
+    c_network_channel_manager * channel_manager,
+    c_network_session_manager * session_manager,
+    c_network_session * squad_session,
+    c_network_session * posse_session,
+    c_network_session * group_session,
+    c_network_session * target_session);
+extern void network_life_cycle_dispose(void);
+extern void network_life_cycle_update(void);
+extern bool network_life_cycle_in_posse_session(c_network_session ** out_session);
+extern char const * network_life_cycle_get_status_string(void);
+extern char const * network_life_cycle_get_state_description(e_life_cycle_state state);
+extern char const * network_life_cycle_get_session_description(c_network_session const * session);
+
 /* ---------- globals */
 
 /* ---------- public code */

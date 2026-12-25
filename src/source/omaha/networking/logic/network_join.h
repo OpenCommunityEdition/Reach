@@ -51,6 +51,7 @@ extern void network_join_group_to_remote_group(
     s_transport_secure_key const * session_key,
     s_transport_secure_address const * host_address,
     s_group_session_join_request_payload const * join_payload);
+extern void network_join_update(void);
 
 /* ---------- globals */
 

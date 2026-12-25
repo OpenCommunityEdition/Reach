@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void online_lsp_initialize(void);
+extern void online_lsp_dispose(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

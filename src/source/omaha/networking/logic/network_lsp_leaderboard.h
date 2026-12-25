@@ -9,4 +9,10 @@ extern long network_lsp_leaderboard_get_current_season(void);
 extern void network_lsp_leaderboard_submit_results(c_game_results const * game_results);
 extern bool network_lsp_leaderboard_submission_in_progress(void);
 
+/* ---------- prototypes */
+
+extern bool network_lsp_leaderboard_initialize(void);
+extern void network_lsp_leaderboard_dispose(void);
+extern void network_lsp_leaderboard_update(void);
+
 #endif // __NETWORK_LSP_LEADERBOARD_H__

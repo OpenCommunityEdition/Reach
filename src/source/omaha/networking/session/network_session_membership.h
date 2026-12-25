@@ -99,6 +99,13 @@ struct s_network_session_player
     unsigned char m_pad_108[0x118 - 0x108];
 };
 
+struct s_network_session_peer_channel
+{
+    unsigned char m_pad_00[4];
+    long channel_index;
+    unsigned char m_pad_08[4];
+};
+
 class c_network_session_membership
 {
 public:
@@ -236,14 +243,14 @@ public:
 
     unsigned char m_pad_0000[0x08];
     long m_update_number;
-    unsigned char m_pad_000C[0x04];
+    long m_leader_peer_index;
     long m_host_peer_index;
     unsigned char m_pad_0014[0x0020 - 0x0014];
     unsigned __int64 m_party_nonce; // 0x0020
-    unsigned char m_pad_0028[0x002C - 0x0028];
+    long m_peer_count;
     c_flags<long, unsigned long, 16> m_peer_valid_flags;
     s_network_session_peer m_peers[16];
-    unsigned char m_pad_17B0[0x17B4 - (0x0030 + 16 * 0x178)];
+    long m_player_count;
     c_flags<long, unsigned long, 16> m_player_valid_flags;
     s_network_session_player m_players[16];
     unsigned char m_pad_2938[0x527C - (0x17B8 + 16 * 0x118)];
@@ -252,7 +259,9 @@ public:
     unsigned char m_pad_527E[2];
     long m_host_transition_peer_index;
     long m_local_peer_index;
-    unsigned char m_pad_5288[0x56D8 - 0x5288];
+    unsigned char m_pad_5288[0x528C - 0x5288];
+    s_network_session_peer_channel m_peer_channels[16];
+    unsigned char m_pad_534C[0x56D8 - 0x534C];
 };
 
 /* ---------- prototypes */

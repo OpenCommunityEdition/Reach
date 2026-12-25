@@ -32,6 +32,9 @@ extern void network_get_build_identifiers(long * executable_type, long * compati
 extern void bandwidth_profiler_record_push(e_bandwidth_usage_type type, e_bandwidth_usage_context context, c_bitstream * packet);
 extern void bandwidth_profiler_record_pop(e_bandwidth_usage_type type, e_bandwidth_usage_context context, c_bitstream * packet);
 
+extern void bandwidth_profiler_update(void);
+extern bool network_get_machine_name(wchar_t * machine_name, long maximum_length);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -19,7 +19,9 @@ enum e_matchmaking_preference_flags
 enum e_network_file_load_status
 {
     _network_file_load_none = 0,
-    _network_file_load_complete = 2,
+    _network_file_load_in_progress = 1,
+    _network_files_load_complete = 2,
+    _network_files_load_error = 3,
     k_network_file_load_status_count
 };
 

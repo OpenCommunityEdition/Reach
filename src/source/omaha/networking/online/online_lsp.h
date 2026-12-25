@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+class c_online_lsp_manager
+{
+public:
+    static c_online_lsp_manager * get(void);
+    void update(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

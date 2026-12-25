@@ -57,6 +57,8 @@ enum e_network_session_parameter_type
 typedef c_flags<e_network_session_parameter_type, unsigned __int64, k_network_session_parameter_type_count> t_network_session_parameter_mask;
 typedef c_flags_no_init<e_network_session_parameter_type, unsigned __int64, k_network_session_parameter_type_count> t_network_session_parameter_mask_no_init;
 
+extern void network_session_parameter_types_register(class c_network_session_parameter_type_collection * session_parameter_types);
+
 /* ---------- globals */
 
 static t_network_session_parameter_mask const k_network_session_parameter_high_priority_mask =

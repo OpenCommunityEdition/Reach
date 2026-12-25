@@ -50,4 +50,12 @@ extern void network_session_interface_set_ready_hopper_identifier(unsigned short
 extern void network_session_interface_set_game_start_error(e_session_game_start_error error);
 extern void network_session_interface_set_peer_status_flag(e_network_session_peer_properties_status_flags flag, bool enable);
 
+extern bool network_session_interface_initialize(c_network_session_manager * session_manager);
+extern void network_session_interface_dispose(void);
+extern void network_session_interface_update(void);
+extern bool network_squad_session_delegate_leadership(long player_index);
+extern bool network_squad_session_delegate_host(long player_index);
+extern void network_session_interface_set_local_user_properties(e_output_user_index user_index, e_controller_index controller_index, s_player_configuration const * configuration, s_player_voice_settings const * voice_settings);
+extern void network_session_interface_set_local_name(wchar_t const * machine_name, wchar_t const * session_name);
+
 #endif // __NETWORK_SESSION_INTERFACE_H__

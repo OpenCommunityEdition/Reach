@@ -25,6 +25,8 @@ extern bool game_engine_has_teams(void);
 extern bool game_engine_is_sandbox(void);
 extern void game_engine_end_round_with_winner(long team_index, bool end_game, e_game_engine_end_condition end_condition);
 
+extern bool game_engine_load_variant(long variant_name, enum e_game_mode * out_game_mode, class c_game_variant * out_variant);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -202,9 +202,10 @@ public:
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::make_flag(t_enum bit)
 {
+#line 2083
+    assert_tag_debug_untracked_jul_11_2011(2083, valid_bit(bit));
     c_flags_no_init result;
-    result.clear();
-    result.set(bit, true);
+    result.set_unsafe(flag_size_type(bit));
     return result;
 }
 

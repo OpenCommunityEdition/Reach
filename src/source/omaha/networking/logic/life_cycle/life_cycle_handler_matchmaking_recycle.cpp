@@ -478,7 +478,7 @@ bool c_life_cycle_state_handler_matchmaking_recycle::posse_allowed_to_start_matc
     c_network_session_membership const * posse_membership = posse_session->get_session_membership();
     s_network_session_matchmaking_hopper_list const * hopper_list = posse_session_parameters->m_matchmaking_hopper_list.get();
     s_network_session_matchmaking_hopper const * hopper = posse_session_parameters->m_matchmaking_hopper.get();
-    if (hopper_list->hopper_load_status != _network_file_load_complete)
+    if (hopper_list->hopper_load_status != _network_files_load_complete)
     {
         if (log_failure)
         {

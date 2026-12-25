@@ -38,6 +38,12 @@ enum e_player_configuration_encoding_type
     k_player_configuration_encoding_type_count
 };
 
+enum e_player_color_index
+{
+    k_player_color_index_none = -1,
+    k_player_color_index_count = 32
+};
+
 enum e_voice_player_flag
 {
     _voice_player_flag_has_guest_sponsor = 6,
@@ -58,7 +64,9 @@ struct s_player_configuration_from_client
         {
             unsigned char m_pad_00[0x20];
             unsigned __int64 player_xuid;
-            unsigned char m_pad_28[0x50 - 0x28];
+            unsigned char m_pad_28[0x29 - 0x28];
+            c_enum_no_init<e_player_color_index, char, k_player_color_index_none, k_player_color_index_count> change_color_index[2];
+            unsigned char m_pad_2B[0x50 - 0x2B];
             c_flags_no_init<e_player_configuration_from_client_flags, unsigned short, k_player_configuration_from_client_flag_count> flags;
             unsigned char m_pad_52[0x08];
             c_flags_no_init<e_bungienet_user_flags, unsigned short, k_bungienet_user_flag_count> bungienet_user_flags; // 0x5A

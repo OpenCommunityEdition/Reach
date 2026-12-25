@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern char const * netdebug_get_sessionid(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

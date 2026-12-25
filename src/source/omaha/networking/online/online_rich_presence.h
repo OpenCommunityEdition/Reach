@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void online_rich_presence_initialize(void);
+extern void online_rich_presence_dispose(void);
+extern void online_rich_presence_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

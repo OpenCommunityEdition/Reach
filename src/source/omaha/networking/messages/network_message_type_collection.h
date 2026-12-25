@@ -20,6 +20,7 @@ public:
     typedef bool (*compare_message_function)(long, void *, void *);
     typedef void (*dispose_message_function)(long, void *);
 public:
+    void clear_message_types(void);
     void check_message_types(void) const;
     void register_message_type(
         e_network_message_type message_type,

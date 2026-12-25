@@ -21,6 +21,12 @@ struct s_network_active_roster_incoming_join_session_data
 /* ---------- prototypes */
 
 extern bool network_active_roster_incoming_join_in_progress(s_network_active_roster_incoming_join_session_data * session_data_out);
+extern bool network_active_roster_join_manager_initialize(void);
+extern void network_active_roster_join_manager_dispose(void);
+extern void network_active_roster_join_manager_update(void);
+
+extern char const * network_active_roster_join_manager_get_incoming_status_string(void);
+extern char const * network_active_roster_join_manager_get_outgoing_status_string(void);
 
 /* ---------- globals */
 

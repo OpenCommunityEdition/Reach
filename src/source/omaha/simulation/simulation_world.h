@@ -42,6 +42,8 @@ enum e_simulation_world_state
 /* ---------- definitions */
 
 class c_simulation_entity_database;
+class c_network_time_statistics;
+class c_network_time_variance_statistics;
 struct s_game_results_game_engine_snapshot;
 struct s_game_statborg_game_results_snapshot;
 struct s_machine_identifier;
@@ -85,6 +87,14 @@ public:
     c_simulation_entity_database * get_entity_database(void);
     long get_view_count(void) const;
     c_simulation_view * get_view_by_index(long view_index);
+    c_network_time_statistics * get_update_queue_length_statistics(long machine_index);
+    c_network_time_variance_statistics * get_synchronous_client_input_delay_statistics(void);
+    c_network_time_statistics * get_synchronous_action_send_delay_statistics(void);
+    c_network_time_statistics * get_host_input_use_delay_statistics(void);
+    c_network_time_statistics * get_host_update_send_delay_statistics(void);
+    c_network_time_variance_statistics * get_update_queue_delays_statistics(void);
+    c_network_time_statistics * get_local_input_processing_statistics(void);
+    long get_local_update_queue_length(void);
     static void iterator_begin(s_simulation_world_view_iterator * iterator, unsigned long flags);
     bool iterator_next(s_simulation_world_view_iterator * iterator, c_simulation_view ** out_view) const;
     bool claim_authority(void);

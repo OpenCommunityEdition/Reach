@@ -380,6 +380,8 @@ public:
 
 /* ---------- prototypes */
 
+extern void network_session_parameters_register_parameter_type_collection(class c_network_session_parameter_type_collection * session_parameter_types);
+
 /* ---------- globals */
 
 /* ---------- public code */

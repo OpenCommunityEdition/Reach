@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void network_team_picker_unit_test(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

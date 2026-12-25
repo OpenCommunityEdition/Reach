@@ -71,6 +71,7 @@ public:
 
     ~c_bitstream(void);
 
+    static void set_debug_parameters(bool const * display_errors);
     long get_space_used_in_bits(void) const;
     long get_space_used_in_bytes(void) const;
     long get_space_left_in_bits(void) const;
@@ -90,6 +91,7 @@ public:
     bool reading(void) const;
     bool writing(void) const;
     bool would_overflow(long size_in_bits) const;
+    bool overflowed(void) const;
     void data_is_untrusted(bool untrusted);
 
     void push_structure(char const * name, long count, unsigned long flags);
@@ -280,17 +282,39 @@ public:
     }
 
 private:
+    enum
+    {
+        k_bitstream_maximum_position_stack_size = 4,
+    };
+
+    struct s_bitstream_position
+    {
+        unsigned char m_pad_00[0x08]; // 0x00
+        unsigned __int64 accumulator; // 0x08
+        unsigned char m_pad_10[0x08]; // 0x10
+        long potential_bit_count; // 0x18
+        long value_count; // 0x1C
+    };
+
     void reset(long state);
 
     unsigned char * m_data; // 0x0
     unsigned char * m_data_max; // 0x4
     long m_data_size_bytes; // 0x8
     long m_state; // 0xC
-    unsigned char m_data10[0x10];
-    unsigned __int64 m_accumulator; // 0x20
-    unsigned char m_data28[0x14];
+    unsigned char m_data10[0x08];
+    s_bitstream_position m_position; // 0x18
+    unsigned char m_data38[0x04];
     bool m_error_occurred; // 0x3C
-    unsigned char m_data3D[0x10160 - 0x3D];
+    unsigned char m_data3D[0x44 - 0x3D];
+    long m_potential_bit_count; // 0x44
+    unsigned char m_data48[0x10048 - 0x48];
+    long m_value_count; // 0x10048
+    unsigned char m_data1004C[0x100D0 - 0x1004C];
+    long m_position_stack_depth; // 0x100D0
+    unsigned char m_data100D4[0x100D8 - 0x100D4];
+    s_bitstream_position m_position_stack[k_bitstream_maximum_position_stack_size]; // 0x100D8
+    unsigned char m_data10158[0x10160 - 0x10158];
 };
 
 class c_scoped_bitstream_structure

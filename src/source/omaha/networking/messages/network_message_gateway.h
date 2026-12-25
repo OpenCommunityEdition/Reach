@@ -70,8 +70,9 @@ enum e_network_message_type
 
 /* ---------- definitions */
 
-class c_network_message_handler;
+class c_network_link;
 class c_network_message_type_collection;
+class c_network_message_handler;
 
 class c_network_message_gateway : public c_network_out_of_band_consumer
 {

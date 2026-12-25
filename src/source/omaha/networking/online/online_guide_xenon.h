@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void online_guide_initialize(void);
+extern void online_guide_dispose(void);
+extern void online_guide_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

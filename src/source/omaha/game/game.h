@@ -42,6 +42,8 @@ extern void game_options_validate_for_saved_game(long game_state_proc_flags);
 extern unsigned long game_get_active_structure_bsp_mask(void);
 extern long game_coop_player_count(void);
 
+extern enum e_game_mode game_mode_get(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void upload_debug_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

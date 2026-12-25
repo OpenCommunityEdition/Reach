@@ -29,6 +29,8 @@ extern void simulation_notify_synchronous_actions_message_send_delay(long delay_
 extern void simulation_prepare_to_load_saved_game(long game_state_proc_flags);
 extern void simulation_initialize_for_saved_game(long game_state_proc_flags);
 
+extern void simulation_prepare_to_send(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

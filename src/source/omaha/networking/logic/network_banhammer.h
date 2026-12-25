@@ -29,6 +29,10 @@ extern void network_banhammer_notify_match_ending(c_game_results const * game_re
 
 extern bool network_banhammer_controller_idle_for_too_long(enum e_controller_index controller_index);
 
+extern bool network_banhammer_initialize(void);
+extern void network_banhammer_update(void);
+extern bool network_banhammer_get_controller_idle_status(enum e_controller_index controller_index, bool * out_idle, long quadrant_count, long * out_quadrants, long * out_stick_time_msec, long * out_quadrant_time_msec, long * out_button_time_msec);
+
 /* ---------- globals */
 
 /* ---------- public code */

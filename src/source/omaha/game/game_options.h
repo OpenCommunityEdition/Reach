@@ -60,6 +60,7 @@ enum e_campaign_id
 
 enum e_map_id
 {
+    _map_id_use_scenario_path = -2,
     k_map_id_none = -1
 };
 

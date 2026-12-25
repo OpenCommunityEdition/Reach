@@ -27,6 +27,10 @@ public:
 
 /* ---------- prototypes */
 
+extern void network_storage_cache_initialize(void);
+extern void network_storage_cache_dispose(void);
+extern void network_storage_cache_update(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

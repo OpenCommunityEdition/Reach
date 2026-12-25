@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern void network_webstats_force_reset(void);
+extern void network_webstats_update(void);
 
 /* ---------- globals */
 

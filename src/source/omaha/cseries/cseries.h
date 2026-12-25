@@ -107,6 +107,9 @@ extern union argb_color const * global_real_argb_aqua;
 extern union argb_color const * global_real_argb_darkgreen;
 extern union argb_color const * global_real_argb_salmon;
 
+extern union rgb_color const * global_real_rgb_red;
+extern union rgb_color const * global_real_rgb_green;
+
 /* ---------- public code */
 
 

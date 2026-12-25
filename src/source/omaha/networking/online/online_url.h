@@ -47,6 +47,8 @@ extern void online_url_make_shared_files_get_predefined_search_summary(c_url_str
 extern void online_url_make_shared_files_get_predefined_search_results(c_url_string * url, unsigned __int64 user_id, long search_id, e_content_item_category category, long page, char const * locale);
 extern void online_url_make_shared_files_post_recommendation(c_url_string * url, unsigned __int64 user_id, unsigned __int64 share_id, unsigned __int64 server_id);
 extern void online_url_make_shared_files_get_recommendations(c_url_string * url, unsigned __int64 user_id, unsigned __int64 share_id);
+extern void online_url_initialize(void);
+extern void online_url_dispose(void);
 
 /* ---------- globals */
 

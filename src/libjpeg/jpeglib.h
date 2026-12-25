@@ -16,6 +16,7 @@
 #ifndef JPEGLIB_H
 #define JPEGLIB_H
 
+#include <stdio.h>		/* FILE, used by the stdio source and destination managers */
 #include "libjpeg\jconfig.h"	/* widely used configuration options */
 #include "libjpeg\jmorecfg.h"	/* seldom changed options */
 

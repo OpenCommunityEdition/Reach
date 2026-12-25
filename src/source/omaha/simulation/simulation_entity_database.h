@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\simulation\game_interface\simulation_game_entities.h"
 
@@ -37,6 +38,20 @@ public:
     bool entity_is_local(long entity_index) const;
     void entity_update(long entity_index, c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_flags, bool force_update);
     void rotate_entity_index(long * entity_index) const;
+    void notify_mark_entity_for_deletion(long entity_index, bool deletion_from_entity_collision);
+    void notify_creation_sent(long entity_index);
+    c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> generate_current_entity_update_mask(long entity_index);
+    void write_update_description_to_string(
+        long entity_index,
+        c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_mask,
+        unsigned long update_timestamp,
+        void const * telemetry_data,
+        long buffer_length,
+        char * buffer);
+    c_static_string<256> describe_entity(long entity_index) const;
+    void rotate_entity_seed(long entity_index);
+    bool notify_promote_to_authority(long entity_index);
+    void notify_delete_entity(long entity_index);
 };
 
 /* ---------- prototypes */

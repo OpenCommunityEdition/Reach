@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
 #include "omaha\simulation\game_interface\simulation_game_entities.h"
 
 /* ---------- constants */
@@ -14,7 +15,19 @@ enum
     k_replication_entity_index_bits = 10,
     k_replication_entity_index_mask = (1 << k_replication_entity_index_bits) - 1,
     k_replication_entity_seed_bits = 2,
+    k_replication_entity_seed_shift = 32 - k_replication_entity_seed_bits,
     k_replication_entity_creation_nonce_bits = 8,
+};
+
+enum e_replication_entity_flags
+{
+    _replication_entity_allocated_flag = 0,
+    _replication_entity_marked_for_deletion_flag,
+    _replication_entity_local_flag,
+    _replication_entity_requires_explicit_deletion_flag,
+    _replication_entity_processing_for_reuse_flag,
+
+    k_replication_entity_flags_count
 };
 
 enum e_replication_entity_encoding_type
@@ -51,6 +64,16 @@ struct s_allocation_bucket_configuration
 {
     long first_absolute_index;
     long entity_count;
+};
+
+typedef c_flags<e_replication_entity_flags, unsigned char, k_replication_entity_flags_count> c_replication_entity_flags;
+
+struct s_replication_entity_data
+{
+    c_replication_entity_flags flags; // 0x0
+    unsigned char seed; // 0x1
+    unsigned long creation_nonce; // 0x4
+    unsigned long deletion_mask; // 0x8
 };
 
 class c_replication_entity_bucket_encoding_scope_controller

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T12:15:50Z",
+  "updated_at": "2026-12-25T12:24:37Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4552,6 +4552,15 @@
       "text_bytes": 6504,
       "commit": "0d82592",
       "batch": "claude-remote-batch-11"
+    },
+    {
+      "cluster": "scenario_dumplings",
+      "tu_file": "src/source/omaha/scenario/scenario_dumplings.cpp",
+      "matched_functions": 65,
+      "total_functions": 65,
+      "text_bytes": 6036,
+      "commit": "88cace6",
+      "batch": "claude-remote-batch-12"
     }
   ],
   "purviews": {

@@ -46,6 +46,7 @@ enum e_network_session_privacy
 enum e_network_session_closed_status
 {
     _network_session_closed_none = 0,
+    _network_session_closed_not_closed = 1,
     _network_session_closed_in_game = 1,
     _network_session_closed_2 = 2,
     _network_session_closed_3 = 3,

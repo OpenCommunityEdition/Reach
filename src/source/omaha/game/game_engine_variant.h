@@ -12,6 +12,8 @@ enum e_game_engine_type
 {
     _game_engine_type_none = 0,
     _game_engine_type_campaign = 1,
+    _game_engine_type_sandbox = 1,
+    _game_engine_type_custom = 2,
     _game_engine_type_forge = 2,
     _game_engine_type_megalo = 3,
     _game_engine_type_survival = 4,
@@ -101,8 +103,15 @@ public:
     virtual void decode(c_bitstream * packet);
     bool is_valid(void) const;
 
+    long get_category_index(void) const
+    {
+        return m_category_index;
+    }
+
 protected:
-    unsigned char m_custom_data[0xF7A8 - 0x2F8];
+    unsigned char m_custom_data[0xF714 - 0x2F8];
+    long m_category_index; // 0xF714
+    unsigned char m_custom_data_F718[0xF7A8 - 0xF718];
 };
 
 class c_game_variant
@@ -116,6 +125,7 @@ public:
     bool lossy_compare(c_game_variant * other);
     e_game_engine_type get_game_engine_index(void) const;
     c_game_engine_base_variant const * get_active_variant(void) const;
+    c_game_engine_custom_variant const * get_custom_variant(void) const;
 
 private:
     unsigned char m_data[0xF804];

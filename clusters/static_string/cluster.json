@@ -1,0 +1,40 @@
+{
+  "cluster": "static_string",
+  "description": "foundation baselib static_string (4 functions, 880B .text)",
+  "tus": [
+    "src/source/foundation/baselib/datatypes/static_string.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/static_string.h"
+  ],
+  "functions": [
+    {
+      "name": "wchar_string_to_ascii_string@c_static_string_utilities",
+      "symbol": "?wchar_string_to_ascii_string@c_static_string_utilities@@SAPADPB_WPADJ@Z",
+      "rva": "0x8372d7b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/datatypes/static_string.cpp"
+    },
+    {
+      "name": "tag_to_string@c_static_string_utilities",
+      "symbol": "?tag_to_string@c_static_string_utilities@@SAPADKPADJ@Z",
+      "rva": "0x8372d7f8",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/baselib/datatypes/static_string.cpp"
+    },
+    {
+      "name": "string_to_tag@c_static_string_utilities",
+      "symbol": "?string_to_tag@c_static_string_utilities@@SAKPBD@Z",
+      "rva": "0x8372d918",
+      "size_bytes": 188,
+      "tu_file": "src/source/foundation/baselib/datatypes/static_string.cpp"
+    },
+    {
+      "name": "wchar_string_to_ascii_string",
+      "symbol": "?wchar_string_to_ascii_string@@YAXPB_WPADJPAJ@Z",
+      "rva": "0x8372d9d8",
+      "size_bytes": 344,
+      "tu_file": "src/source/foundation/baselib/datatypes/static_string.cpp"
+    }
+  ]
+}

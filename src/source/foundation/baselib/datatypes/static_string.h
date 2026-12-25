@@ -204,9 +204,19 @@ public:
 
 #endif // __CSERIES_STRINGS_H__
 
+class c_static_string_utilities
+{
+public:
+    static char * wchar_string_to_ascii_string(wchar_t const * source, char * dest, long dest_length);
+    static char * tag_to_string(unsigned long source, char * dest, long dest_length);
+    static unsigned long string_to_tag(char const * string);
+};
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */
+
+extern void wchar_string_to_ascii_string(wchar_t const * source, char * dest, long dest_length, long * out_length);
 
 /* ---------- globals */
 

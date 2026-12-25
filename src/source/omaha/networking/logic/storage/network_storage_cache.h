@@ -10,8 +10,11 @@
 
 struct s_network_storage_cache_key
 {
-    char value[84];
+    char value[80]; // 0x00
+    unsigned long checksum; // 0x50
 
+    void set(char const * source, long source_size);
+    void copy_from(s_network_storage_cache_key const * other);
     bool equals(s_network_storage_cache_key const * other) const;
 };
 

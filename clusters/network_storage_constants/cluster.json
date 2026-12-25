@@ -1,0 +1,33 @@
+{
+  "cluster": "network_storage_constants",
+  "description": "network storage cache key set, copy and compare (3 functions, 492B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/storage/network_storage_constants.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/storage/network_storage_constants.h"
+  ],
+  "functions": [
+    {
+      "name": "set@s_network_storage_cache_key",
+      "symbol": "?set@s_network_storage_cache_key@@QAAXPBDJ@Z",
+      "rva": "0x82ae0a28",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_constants.cpp"
+    },
+    {
+      "name": "copy_from@s_network_storage_cache_key",
+      "symbol": "?copy_from@s_network_storage_cache_key@@QAAXPBU1@@Z",
+      "rva": "0x82ae0ad8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_constants.cpp"
+    },
+    {
+      "name": "equals@s_network_storage_cache_key",
+      "symbol": "?equals@s_network_storage_cache_key@@QBA_NPBU1@@Z",
+      "rva": "0x82ae0b10",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_constants.cpp"
+    }
+  ]
+}

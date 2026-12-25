@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T20:11:09Z",
+  "updated_at": "2026-12-25T20:36:50Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4745,6 +4745,69 @@
       "text_bytes": 17740,
       "commit": "af12bd62",
       "batch": "claude-batch-13"
+    },
+    {
+      "cluster": "logic_qos_reply_manager",
+      "tu_file": "src/source/omaha/networking/logic/logic_qos_reply_manager.cpp",
+      "matched_functions": 69,
+      "total_functions": 69,
+      "text_bytes": 12776,
+      "commit": "b423a309",
+      "batch": "claude-batch-14"
+    },
+    {
+      "cluster": "network_life_cycle",
+      "tu_file": "src/source/omaha/networking/logic/network_life_cycle.cpp",
+      "matched_functions": 284,
+      "total_functions": 284,
+      "text_bytes": 27724,
+      "commit": "b423a309",
+      "batch": "claude-batch-14"
+    },
+    {
+      "cluster": "network_session_interface",
+      "tu_file": "src/source/omaha/networking/logic/network_session_interface.cpp",
+      "matched_functions": 192,
+      "total_functions": 192,
+      "text_bytes": 58116,
+      "commit": "b423a309",
+      "batch": "claude-batch-14"
+    },
+    {
+      "cluster": "network_session_parameter_interface",
+      "tu_file": "src/source/omaha/networking/logic/network_session_parameter_interface.cpp",
+      "matched_functions": 69,
+      "total_functions": 69,
+      "text_bytes": 13480,
+      "commit": "b423a309",
+      "batch": "claude-batch-14"
+    },
+    {
+      "cluster": "network_session_parameters",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters.cpp",
+      "matched_functions": 992,
+      "total_functions": 992,
+      "text_bytes": 177920,
+      "commit": "b423a309",
+      "batch": "claude-batch-14"
+    },
+    {
+      "cluster": "network_session_parameters_matchmaking",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_matchmaking.cpp",
+      "matched_functions": 215,
+      "total_functions": 215,
+      "text_bytes": 35980,
+      "commit": "b423a309",
+      "batch": "claude-batch-14"
+    },
+    {
+      "cluster": "network_session_parameters_session",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp",
+      "matched_functions": 77,
+      "total_functions": 77,
+      "text_bytes": 13224,
+      "commit": "b423a309",
+      "batch": "claude-batch-14"
     }
   ],
   "purviews": {

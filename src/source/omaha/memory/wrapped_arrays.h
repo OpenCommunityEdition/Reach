@@ -10,6 +10,7 @@
 #include "omaha\cseries\cseries.h"
 #include "foundation\baselib\datatypes\static_array.h"
 #include <new>
+#include <string.h>
 
 extern long pointer_distance32(void const * p0, void const * p1);
 
@@ -827,6 +828,19 @@ private:
 	long m_dword_count;
 	unsigned long m_current_dword;
 };
+
+template<typename t_type>
+void reconstruct(t_type *object)
+{
+	new (object) t_type();
+}
+
+template<typename t_type>
+void zero_and_reconstruct(t_type *object)
+{
+	memset(object, 0, sizeof(t_type));
+	reconstruct(object);
+}
 
 #endif // __WRAPPED_ARRAYS_H__
 

@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\game\game_options.h"
+#include "omaha\game\player_rewards\player_cookies.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -166,6 +167,11 @@ extern bool game_results_calculate_incremental_update(s_game_results_incremental
 extern void game_results_apply_incremental_update(s_game_results_incremental * incremental, s_game_results_incremental_update const * update);
 extern void game_results_set_incremental(s_game_results_incremental const * incremental);
 extern void game_results_get_incremental(s_game_results_incremental * incremental);
+extern c_game_results const * game_results_get_current_results(void);
+extern void game_results_cookies_add(long player_absolute_index, long cookie_count, e_cookie_award_host_authoritative_type cookie_award_type);
+extern void game_results_local_cookies_add(e_controller_index controller_index, long cookie_count, e_cookie_award_client_authoritative_type cookie_award_type);
+extern void game_results_commendation_increment(long player_absolute_index, long commendation_index);
+extern void game_results_local_commendation_increment(e_controller_index controller_index, long commendation_index);
 
 /* ---------- globals */
 

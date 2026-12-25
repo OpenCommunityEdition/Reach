@@ -4,11 +4,23 @@
 
 /* ---------- headers */
 
+#include "omaha\input\controllers.h"
+
 /* ---------- constants */
+
+enum e_achievement
+{
+    _achievement_complete_all_daily_challenges = 35,
+    _achievement_commendation_silver = 38,
+    _achievement_complete_weekly_challenge = 39,
+    k_achievement_count = 79
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern void controller_grant_achievement(e_controller_index controller_index, e_achievement achievement);
 
 /* ---------- globals */
 

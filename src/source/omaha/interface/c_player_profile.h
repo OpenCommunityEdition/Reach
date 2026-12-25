@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\input\controllers.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -51,9 +52,16 @@ struct s_online_file_search_query;
 
 struct s_network_social_preferences;
 
+struct s_profile_user_reward_state;
+
 class c_player_profile_interface
 {
 public:
+    e_controller_index get_controller_index(void) const
+    {
+        return m_controller_index;
+    }
+
     c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> get_waypoint_integration_flags(void) const
     {
         return m_waypoint_integration_flags;
@@ -62,6 +70,11 @@ public:
 
     void set_new_user_loyalty_bonus(short bonus, bool dirty);
     void set_generic_bonus(short bonus, bool dirty);
+    long get_pending_bonus_value(void) const;
+    void get_reward_state(s_profile_user_reward_state * out_reward_state) const;
+    void set_reward_state(s_profile_user_reward_state const * reward_state, bool dirty);
+    void set_recently_advanced_grades(bool recently_advanced);
+    void set_recently_advanced_sub_grades(bool recently_advanced);
 
     unsigned __int64 get_file_share_timestamp(void) const;
     void set_file_share_timestamp(unsigned __int64 timestamp, bool dirty);
@@ -78,7 +91,9 @@ public:
     void set_social_preferences(s_network_social_preferences const * preferences, bool save);
 
 private:
-    unsigned char m_pad_000[0xAF4];
+    unsigned char m_pad_000[0x00C];
+    e_controller_index m_controller_index; // 0x00C
+    unsigned char m_pad_010[0xAF4 - 0x010];
     c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> m_waypoint_integration_flags; // 0xAF4
 };
 

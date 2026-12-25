@@ -4,10 +4,13 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 enum e_network_banhammer_ban_flags
 {
+    _network_banhammer_ban_flag_cookie_earning = 9,
     k_network_banhammer_ban_flags_count = 16
 };
 
@@ -51,6 +54,7 @@ extern void network_banhammer_notify_match_starting(void);
 extern void network_banhammer_notify_match_quit(void);
 extern void network_banhammer_notify_match_ending(c_game_results const * game_results);
 
+extern c_flags<e_network_banhammer_ban_flags, unsigned short, k_network_banhammer_ban_flags_count> network_banhammer_get_controller_ban_flags(enum e_controller_index controller_index);
 extern bool network_banhammer_controller_idle_for_too_long(enum e_controller_index controller_index);
 
 extern bool network_banhammer_initialize(void);

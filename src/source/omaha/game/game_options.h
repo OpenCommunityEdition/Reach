@@ -121,8 +121,13 @@ enum
 
 struct s_matchmaking_game_configuration_data
 {
-    long values[5];
-};
+    c_flags_no_init<e_game_set_replicated_data_flags, unsigned char, 1> flags; // 0x0
+    short game_set_entry_index; // 0x2
+    long leaderboard_column_index; // 0x4
+    float cookie_earn_scaling_factor; // 0x8
+    float cookie_winner_bonus_scaling_factor; // 0xC
+    float cookie_performance_scaling_factor; // 0x10
+}; // 0x14
 
 struct s_game_matchmaking_team_options
 {

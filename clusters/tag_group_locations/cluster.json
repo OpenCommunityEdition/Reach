@@ -1,0 +1,26 @@
+{
+  "cluster": "tag_group_locations",
+  "description": "tag group location path table and validation (2 functions, 324B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_group_locations.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_group_locations.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_group_location_get_tag_path",
+      "symbol": "?tag_group_location_get_tag_path@@YAPBDW4e_tag_group_location@@@Z",
+      "rva": "0x833c62c0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/tag_files/tag_group_locations.cpp"
+    },
+    {
+      "name": "tag_path_is_valid_for_location",
+      "symbol": "?tag_path_is_valid_for_location@@YA_NW4e_tag_group_location@@PBD@Z",
+      "rva": "0x833c6350",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/tag_files/tag_group_locations.cpp"
+    }
+  ]
+}

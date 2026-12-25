@@ -1,0 +1,103 @@
+{
+  "cluster": "mixing_board_slider",
+  "description": "animation mixing board slider movement, snapping and parent links (13 functions, 3536B .text)",
+  "tus": [
+    "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/mixing_board/mixing_board_slider.h"
+  ],
+  "functions": [
+    {
+      "name": "move_to_target@c_mixing_board_slider",
+      "symbol": "?move_to_target@c_mixing_board_slider@@QAAXW4e_slider_target_positions@@JV?$t_short_fixed@$07@@@Z",
+      "rva": "0x83280b00",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "move_to_target@c_mixing_board_slider",
+      "symbol": "?move_to_target@c_mixing_board_slider@@QAAXW4e_slider_target_positions@@JM@Z",
+      "rva": "0x83280c80",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "snap_to_target@c_mixing_board_slider",
+      "symbol": "?snap_to_target@c_mixing_board_slider@@QAAXW4e_slider_target_positions@@@Z",
+      "rva": "0x83280df0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "freeze@c_mixing_board_slider",
+      "symbol": "?freeze@c_mixing_board_slider@@QAAXXZ",
+      "rva": "0x83280e60",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "snap_to_position@c_mixing_board_slider",
+      "symbol": "?snap_to_position@c_mixing_board_slider@@QAAXV?$t_short_fixed@$0N@@@@Z",
+      "rva": "0x83280ec0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "snap_to_position@c_mixing_board_slider",
+      "symbol": "?snap_to_position@c_mixing_board_slider@@QAAXM@Z",
+      "rva": "0x83280f00",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "update@c_mixing_board_slider",
+      "symbol": "?update@c_mixing_board_slider@@QAA_NXZ",
+      "rva": "0x83280f48",
+      "size_bytes": 1728,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "set_parent_slider@c_mixing_board_slider",
+      "symbol": "?set_parent_slider@c_mixing_board_slider@@QAAXJW4e_mixing_board_parent_slider_type@@@Z",
+      "rva": "0x83281608",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "??8?$t_short_fixed@$0N@@@QBA_NABV0@@Z",
+      "symbol": "??8?$t_short_fixed@$0N@@@QBA_NABV0@@Z",
+      "rva": "0x83281728",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "??9?$t_short_fixed@$0N@@@QBA_NABV0@@Z",
+      "symbol": "??9?$t_short_fixed@$0N@@@QBA_NABV0@@Z",
+      "rva": "0x83281760",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "export_real@t_short_fixed",
+      "symbol": "?export_real@?$t_short_fixed@$07@@QBAMXZ",
+      "rva": "0x83281798",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "__Ek_fixed_target_positions",
+      "symbol": "??__Ek_fixed_target_positions@@YAXXZ",
+      "rva": "0x84f9fa38",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    },
+    {
+      "name": "__Fk_fixed_target_positions",
+      "symbol": "??__Fk_fixed_target_positions@@YAXXZ",
+      "rva": "0x85180230",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/mixing_board_slider.cpp"
+    }
+  ]
+}

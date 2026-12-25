@@ -102,6 +102,7 @@ extern union argb_color const * global_real_argb_salmon;
 
 
 enum { CHAR_BITS = 8 };
+enum { k_char_max = 127 };
 
 template<typename t_type, typename t_min, typename t_max>
 inline t_type int_pin(t_type const & value, t_min const & min_value, t_max const & max_value)

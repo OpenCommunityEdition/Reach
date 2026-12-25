@@ -270,6 +270,10 @@ extern real_rectangle2d const * global_zero_rectangle2d;
 extern real_rectangle3d const * global_zero_rectangle3d;
 extern float max_vmx_error;
 
+/* ---------- prototypes */
+
+extern float clamp_to_unit_space(float value);
+
 /* ---------- public code */
 
 #define __max(a,b) (((a) > (b)) ? (a) : (b))

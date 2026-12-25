@@ -75,6 +75,7 @@ enum e_online_lsp_service_type
     _online_lsp_service_type_user_files = 1,
     _online_lsp_service_type_mass_storage = 2,
     _online_lsp_service_type_mass_storage_uploads = 3,
+    _online_lsp_service_type_webstats = 4,
     _online_lsp_service_type_5 = 5,
     _online_lsp_service_type_6 = 6,
     k_online_lsp_service_type_count = 8

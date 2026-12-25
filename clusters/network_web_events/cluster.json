@@ -1,0 +1,33 @@
+{
+  "cluster": "network_web_events",
+  "description": "Network web event reporting for local and remote cheaters (3 functions, 1632B .text)",
+  "tus": [
+    "src/source/omaha/networking/tools/network_web_events.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/tools/network_web_events.h"
+  ],
+  "functions": [
+    {
+      "name": "network_web_event_report_local_cheater",
+      "symbol": "?network_web_event_report_local_cheater@@YA_NPBUs_network_web_event_cheating_local_player@@PBUs_network_web_event_local_player@@JW4e_map_id@@W4e_language@@@Z",
+      "rva": "0x82acbfa8",
+      "size_bytes": 628,
+      "tu_file": "src/source/omaha/networking/tools/network_web_events.cpp"
+    },
+    {
+      "name": "network_web_event_report_remote_cheater",
+      "symbol": "?network_web_event_report_remote_cheater@@YA_N_KPBUs_network_web_event_cheating_remote_player@@PBUs_network_web_event_local_player@@J@Z",
+      "rva": "0x82acc220",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/networking/tools/network_web_events.cpp"
+    },
+    {
+      "name": "fill_out_network_web_event",
+      "symbol": "?fill_out_network_web_event@@YAXPAUs_network_web_event@@JPBXJ@Z",
+      "rva": "0x82acc488",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/networking/tools/network_web_events.cpp"
+    }
+  ]
+}

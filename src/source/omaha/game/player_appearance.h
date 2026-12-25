@@ -4,20 +4,62 @@
 
 /* ---------- headers */
 
+#include "omaha\game\player_model_customization.h"
+#include "omaha\memory\static_arrays.h"
+#include "omaha\objects\emblems.h"
+
 /* ---------- constants */
+
+enum e_player_color_index;
+
+enum e_player_appearance_flags
+{
+    _player_appearance_female_voice_bit = 0,
+    k_player_appearance_flags_count = 1
+};
+
+enum e_player_model_choice
+{
+    _player_model_choice_spartan = 0,
+    _player_model_choice_elite = 1,
+    k_player_model_choice_count = 2
+};
+
+enum
+{
+    k_maximum_change_colors = 3,
+    k_maximum_emblem_index = 127,
+    k_service_tag_length = 4
+};
 
 /* ---------- definitions */
 
 struct s_player_appearance
 {
-    unsigned char m_data[0x28];
+    c_flags_no_init<e_player_appearance_flags, unsigned char, k_player_appearance_flags_count> flags; // 0x00
+    c_enum_no_init<e_player_color_index, char, -1, 32> change_color_index[k_maximum_change_colors]; // 0x01
+    c_enum_no_init<e_player_model_choice, char, 0, k_player_model_choice_count> player_model_choice; // 0x04
+    unsigned char m_pad_05[3];
+    s_emblem_info emblem_info; // 0x08
+    char model_customization[k_player_model_customization_area_count]; // 0x10
+    char non_model_customization[k_player_non_model_customization_count]; // 0x18
+    wchar_t service_tag[k_service_tag_length + 1]; // 0x1C
+    unsigned char m_pad_26[2];
 };
 
 /* ---------- prototypes */
 
+extern void player_appearance_initialize(s_player_appearance * player_appearance);
+extern void player_appearance_randomize(s_player_appearance * player_appearance);
+extern void player_appearance_override_for_debug(s_player_appearance * player_appearance);
+extern void player_appearance_force_model_area(long area, long selection_name);
+extern void player_appearance_force_model_area_disable(long area);
+
 extern bool player_appearance_valid(s_player_appearance const * appearance);
 
 /* ---------- globals */
+
+extern bool g_randomize_player_appearance;
 
 /* ---------- public code */
 

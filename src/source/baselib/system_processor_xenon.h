@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern long system_processor_get_logical_count(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

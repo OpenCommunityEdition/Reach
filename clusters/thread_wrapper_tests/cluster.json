@@ -1,0 +1,145 @@
+{
+  "cluster": "thread_wrapper_tests",
+  "description": "Thread wrapper and thread crew affinity unit tests (19 functions, 3628B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.h"
+  ],
+  "functions": [
+    {
+      "name": "thread_wrapper_run_unit_tests",
+      "symbol": "?thread_wrapper_run_unit_tests@@YAXXZ",
+      "rva": "0x84bf62d0",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_test_set_affinity",
+      "symbol": "?thread_wrapper_test_set_affinity@@YAXXZ",
+      "rva": "0x84bf62f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_test_affinity_single_thread",
+      "symbol": "?thread_wrapper_test_affinity_single_thread@@YAXXZ",
+      "rva": "0x84bf6320",
+      "size_bytes": 240,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "s_thread_platform_parameters_ctor",
+      "symbol": "??0s_thread_platform_parameters@@QAA@JW4e_thread_priority@@W4e_thread_xenon_processor@@V?$c_flags_zero_init@W4e_thread_platform_flags@@K$00@@@Z",
+      "rva": "0x84bf6410",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_test_affinity_function",
+      "symbol": "?thread_wrapper_test_affinity_function@@YAKPAX@Z",
+      "rva": "0x84bf6460",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_build_affinity",
+      "symbol": "?thread_wrapper_build_affinity@@YA?AW4e_thread_xenon_processor@@J@Z",
+      "rva": "0x84bf64a0",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_validate_affinity",
+      "symbol": "?thread_wrapper_validate_affinity@@YAXJW4e_thread_xenon_processor@@@Z",
+      "rva": "0x84bf64b8",
+      "size_bytes": 116,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_test_affinity_multiple_threads",
+      "symbol": "?thread_wrapper_test_affinity_multiple_threads@@YAXXZ",
+      "rva": "0x84bf6530",
+      "size_bytes": 952,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_test_affinity_thread_crew",
+      "symbol": "?thread_wrapper_test_affinity_thread_crew@@YAXXZ",
+      "rva": "0x84bf68e8",
+      "size_bytes": 496,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "s_thread_platform_parameters_ctor",
+      "symbol": "??0s_thread_platform_parameters@@QAA@XZ",
+      "rva": "0x84bf6ad8",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "thread_wrapper_test_affinity_suspension_thread_crew",
+      "symbol": "?thread_wrapper_test_affinity_suspension_thread_crew@@YAXXZ",
+      "rva": "0x84bf6b20",
+      "size_bytes": 896,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "c_flags_zero_init_ctor",
+      "symbol": "??0?$c_flags_zero_init@W4e_thread_platform_flags@@K$00@@QAA@XZ",
+      "rva": "0x84bf6ea0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "clear@s_flags",
+      "symbol": "?clear@?$s_flags@W4e_thread_platform_flags@@K$00@@QAAXXZ",
+      "rva": "0x84bf6ed0",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "set@s_flags",
+      "symbol": "?set@?$s_flags@W4e_thread_platform_flags@@K$00@@QAAXW4e_thread_platform_flags@@_N@Z",
+      "rva": "0x84bf6ee8",
+      "size_bytes": 284,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "valid_bit@s_flags",
+      "symbol": "?valid_bit@?$s_flags@W4e_thread_platform_flags@@K$00@@SA_NW4e_thread_platform_flags@@@Z",
+      "rva": "0x84bf7008",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "valid@s_flags",
+      "symbol": "?valid@?$s_flags@W4e_thread_platform_flags@@K$00@@QBA_NXZ",
+      "rva": "0x84bf7048",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "flag_size_type@s_flags",
+      "symbol": "?flag_size_type@?$s_flags@W4e_thread_platform_flags@@K$00@@CAKW4e_thread_platform_flags@@@Z",
+      "rva": "0x84bf70a8",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@s_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$s_flags@W4e_thread_platform_flags@@K$00@@CAKXZ",
+      "rva": "0x84bf70c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@s_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$s_flags@W4e_thread_platform_flags@@K$00@@CAKW4e_thread_platform_flags@@@Z",
+      "rva": "0x84bf70f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/thread_wrapper_tests.cpp"
+    }
+  ]
+}

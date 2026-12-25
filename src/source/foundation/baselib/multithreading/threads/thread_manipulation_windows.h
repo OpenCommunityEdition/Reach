@@ -8,6 +8,21 @@
 
 /* ---------- definitions */
 
+enum e_thread_priority
+{
+    _thread_priority_normal = 3,
+};
+
+struct s_thread_handle
+{
+    void * handle;
+};
+
+struct s_thread_id
+{
+    unsigned long id;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -4201,6 +4201,87 @@
       "text_bytes": 696,
       "commit": "ac088ef",
       "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "life_cycle_handler_end_game_write_stats",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_end_game_write_stats.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 7928,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "life_cycle_handler_end_match_write_stats",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_end_match_write_stats.cpp",
+      "matched_functions": 44,
+      "total_functions": 44,
+      "text_bytes": 12464,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "life_cycle_handler_joining",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_joining.cpp",
+      "matched_functions": 23,
+      "total_functions": 23,
+      "text_bytes": 4872,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "life_cycle_handler_leaving",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_leaving.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "text_bytes": 5144,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_prepare_rematch",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_prepare_rematch.cpp",
+      "matched_functions": 42,
+      "total_functions": 42,
+      "text_bytes": 10484,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "life_cycle_handler_post_match",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_post_match.cpp",
+      "matched_functions": 43,
+      "total_functions": 43,
+      "text_bytes": 9076,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "life_cycle_handler_start_game",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "text_bytes": 7108,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "network_messages_simulation_synchronous",
+      "tu_file": "src/source/omaha/networking/messages/network_messages_simulation_synchronous.cpp",
+      "matched_functions": 58,
+      "total_functions": 58,
+      "text_bytes": 11968,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "network_session_parameters_ui",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_ui.cpp",
+      "matched_functions": 21,
+      "total_functions": 21,
+      "text_bytes": 4268,
+      "commit": "07fb2b12",
+      "batch": "claude-batch-11"
     }
   ],
   "purviews": {

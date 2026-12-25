@@ -1,0 +1,208 @@
+{
+  "cluster": "xaudio_output_ring_buffer",
+  "description": "XAudio output frame ring buffer (28 functions, 2132B .text)",
+  "tus": [
+    "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_xaudio_output_ring_buffer",
+      "symbol": "?initialize@c_xaudio_output_ring_buffer@@QAAXPBDJ@Z",
+      "rva": "0x836d78d8",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_ring_count@c_xaudio_output_ring_buffer",
+      "symbol": "?get_ring_count@c_xaudio_output_ring_buffer@@QBAJXZ",
+      "rva": "0x836d7a10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_last_frame_output@c_xaudio_output_ring_buffer",
+      "symbol": "?get_last_frame_output@c_xaudio_output_ring_buffer@@QBAPBMJ@Z",
+      "rva": "0x836d7a20",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "accumulate_current_frame_output@c_xaudio_output_ring_buffer",
+      "symbol": "?accumulate_current_frame_output@c_xaudio_output_ring_buffer@@QBAXJV?$c_wrapped_array@$$CBM@@@Z",
+      "rva": "0x836d7a98",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "update_on_frame_start@c_xaudio_output_ring_buffer",
+      "symbol": "?update_on_frame_start@c_xaudio_output_ring_buffer@@QAAXXZ",
+      "rva": "0x836d7bc0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "reset@c_xaudio_output_ring_buffer",
+      "symbol": "?reset@c_xaudio_output_ring_buffer@@QAAXXZ",
+      "rva": "0x836d7c80",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "register_engine_callbacks@c_xaudio_output_ring_buffer",
+      "symbol": "?register_engine_callbacks@c_xaudio_output_ring_buffer@@QAAXXZ",
+      "rva": "0x836d7d00",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "xaudio_frame_start_callback@c_xaudio_output_ring_buffer",
+      "symbol": "?xaudio_frame_start_callback@c_xaudio_output_ring_buffer@@CAXPAX@Z",
+      "rva": "0x836d7d40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@V?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@$01@@SAJXZ",
+      "rva": "0x836d7d70",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QAAAAV?$s_static_array@M$0BAA@@@J@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QAAAAV?$s_static_array@M$0BAA@@@J@Z",
+      "rva": "0x836d7d78",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QBAABV?$s_static_array@M$0BAA@@@J@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QBAABV?$s_static_array@M$0BAA@@@J@Z",
+      "rva": "0x836d7e10",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_elements@c_array_operator_interface",
+      "symbol": "?get_elements@?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QAAPAV?$s_static_array@M$0BAA@@@XZ",
+      "rva": "0x836d7ea8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_total_element_size@c_array_operator_interface",
+      "symbol": "?get_total_element_size@?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QBAJXZ",
+      "rva": "0x836d7ed0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "valid_index@c_array_operator_interface",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QBA_NJ@Z",
+      "rva": "0x836d7f00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@M$0BAA@@@QBAPBMXZ",
+      "rva": "0x836d7f40",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@$$CBM@@QAAPBMXZ",
+      "rva": "0x836d7f50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "count@c_wrapped_array_no_init",
+      "symbol": "?count@?$c_wrapped_array_no_init@$$CBM@@QBAJXZ",
+      "rva": "0x836d7f60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@QAAPAV?$s_static_array@M$0BAA@@@XZ",
+      "rva": "0x836d7f70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@QBAPBV?$s_static_array@M$0BAA@@@XZ",
+      "rva": "0x836d7f80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "begin@c_array_operator_interface",
+      "symbol": "?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QAAPAV?$s_static_array@M$0BAA@@@XZ",
+      "rva": "0x836d7f90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "count@c_array_operator_interface",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@V?$s_static_array@M$0BAA@@@@@QBAJXZ",
+      "rva": "0x836d7fc0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@@@QAAPAV?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@XZ",
+      "rva": "0x836d7ff0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@@@QBAPBV?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@XZ",
+      "rva": "0x836d8000",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "count@c_wrapped_array_no_init",
+      "symbol": "?count@?$c_wrapped_array_no_init@V?$s_static_array@M$0BAA@@@@@QBAJXZ",
+      "rva": "0x836d8010",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@V?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@$01@@QAAAAV?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@$01@@QAAAAV?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@J@Z",
+      "rva": "0x836d8020",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "make_wrapped_array@V",
+      "symbol": "??$make_wrapped_array@V?$s_static_array@M$0BAA@@@@@YA?AV?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@PAV?$s_static_array@M$0BAA@@@J@Z",
+      "rva": "0x836d80a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "c_wrapped_array_ctor",
+      "symbol": "??0?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@QAA@PAV?$s_static_array@M$0BAA@@@J@Z",
+      "rva": "0x836d80e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_wrapped_array@V?$s_static_array@M$0BAA@@@@@$01@@SA_NJ@Z",
+      "rva": "0x836d8128",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/xaudio_output_ring_buffer.cpp"
+    }
+  ]
+}

@@ -100,6 +100,11 @@ public:
 		return begin();
 	}
 
+	long get_total_element_size(void) const
+	{
+		return count() * sizeof(t_element);
+	}
+
 	long count(void) const
 	{
 		return get_super_class()->count();

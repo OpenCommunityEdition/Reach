@@ -4,9 +4,24 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct s_animation_graph_node
+{
+    long name;
+    short next_sibling_node_index;
+    short first_child_node_index;
+    short parent_node_index;
+    unsigned char model_flags;
+    unsigned char node_joint_flags;
+    vector3d base_vector;
+    real vector_range;
+    real z_pos;
+};
 
 /* ---------- prototypes */
 

@@ -1,0 +1,474 @@
+{
+  "cluster": "animation_data",
+  "description": "animation data accessors, motion data evaluation and byte swapping (66 functions, 13800B .text)",
+  "tus": [
+    "src/source/omaha/animations/animation_data.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_data.h"
+  ],
+  "functions": [
+    {
+      "name": "setup@c_animation_data",
+      "symbol": "?setup@c_animation_data@@QAAXPBEJJJPBVc_animation_data_sizes@@@Z",
+      "rva": "0x83294218",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xy_translation@c_animation_data",
+      "symbol": "?get_frame_xy_translation@c_animation_data@@QBAPBUanimation_frame_info_xy_translation@@F@Z",
+      "rva": "0x83294430",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_info@c_animation_data",
+      "symbol": "?get_frame_info@c_animation_data@@QBAPAXFF@Z",
+      "rva": "0x83294468",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xy_translation_yaw_rotation@c_animation_data",
+      "symbol": "?get_frame_xy_translation_yaw_rotation@c_animation_data@@QBAPBUanimation_frame_info_xy_translation_yaw_rotation@@F@Z",
+      "rva": "0x832945a8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xyz_translation_yaw_rotation@c_animation_data",
+      "symbol": "?get_frame_xyz_translation_yaw_rotation@c_animation_data@@QBAPBUanimation_frame_info_xyz_translation_yaw_rotation@@F@Z",
+      "rva": "0x832945e0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xyz_translation_angle_axis_rotation@c_animation_data",
+      "symbol": "?get_frame_xyz_translation_angle_axis_rotation@c_animation_data@@QBAPBUanimation_frame_info_xyz_translation_angle_axis_rotation@@F@Z",
+      "rva": "0x83294618",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_animation_compression_codec@c_animation_data",
+      "symbol": "?get_animation_compression_codec@c_animation_data@@QBAJXZ",
+      "rva": "0x83294650",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_animation_compression_rate@c_animation_data",
+      "symbol": "?get_animation_compression_rate@c_animation_data@@QBAMXZ",
+      "rva": "0x83294708",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_animation_compression_error@c_animation_data",
+      "symbol": "?get_animation_compression_error@c_animation_data@@QBAMXZ",
+      "rva": "0x832947c8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_motion_data_for_frame_range@c_animation_data",
+      "symbol": "?get_motion_data_for_frame_range@c_animation_data@@QBAXMM_NPATvector3d@@1@Z",
+      "rva": "0x83294888",
+      "size_bytes": 1356,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_motion_data_for_frame@c_animation_data",
+      "symbol": "?get_motion_data_for_frame@c_animation_data@@QBAXJPATvector3d@@0@Z",
+      "rva": "0x83294dd8",
+      "size_bytes": 992,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xy_translation@c_animation_data",
+      "symbol": "?get_frame_xy_translation@c_animation_data@@QBAXFPATvector2d@@@Z",
+      "rva": "0x832951b8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xy_translation_yaw_rotation@c_animation_data",
+      "symbol": "?get_frame_xy_translation_yaw_rotation@c_animation_data@@QBAXFPATvector2d@@PAM@Z",
+      "rva": "0x83295218",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xyz_translation_yaw_rotation@c_animation_data",
+      "symbol": "?get_frame_xyz_translation_yaw_rotation@c_animation_data@@QBAXFPATvector3d@@PAM@Z",
+      "rva": "0x83295288",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_xyz_translation_angle_axis_rotation@c_animation_data",
+      "symbol": "?get_frame_xyz_translation_angle_axis_rotation@c_animation_data@@QBAXFPATvector3d@@0@Z",
+      "rva": "0x83295308",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_pill_offset_for_frame@c_animation_data",
+      "symbol": "?get_pill_offset_for_frame@c_animation_data@@QBAXJPATreal_point3d@@PATvector3d@@@Z",
+      "rva": "0x832953a8",
+      "size_bytes": 612,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "flag_nodes_used_by_animation@c_animation_data",
+      "symbol": "?flag_nodes_used_by_animation@c_animation_data@@QBAXPAV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x83295610",
+      "size_bytes": 692,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "flag_nodes_moved_by_animation@c_animation_data",
+      "symbol": "?flag_nodes_moved_by_animation@c_animation_data@@QBAXPAV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x832958c8",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap@c_animation_data",
+      "symbol": "?byte_swap@c_animation_data@@QAAX_N@Z",
+      "rva": "0x83295a50",
+      "size_bytes": 3160,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_frame_count@c_animation_data",
+      "symbol": "?get_frame_count@c_animation_data@@QBAJXZ",
+      "rva": "0x832966a8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "node_or_any_parent_contains_animated_translation_data@c_animation_data",
+      "symbol": "?node_or_any_parent_contains_animated_translation_data@c_animation_data@@QBA_NPBVc_model_animation_graph@@F@Z",
+      "rva": "0x832966c0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_writeable_bits_direct@c_big_flags_typed_no_init",
+      "symbol": "?get_writeable_bits_direct@?$c_big_flags_typed_no_init@J$0BAA@@@QAAPAKXZ",
+      "rva": "0x83296870",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Uanimation_frame_info_xy_translation",
+      "symbol": "??$byte_swap_type@Uanimation_frame_info_xy_translation@@@@YAXPAUanimation_frame_info_xy_translation@@J@Z",
+      "rva": "0x83296880",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Uanimation_frame_info_xy_translation_yaw_rotation",
+      "symbol": "??$byte_swap_type@Uanimation_frame_info_xy_translation_yaw_rotation@@@@YAXPAUanimation_frame_info_xy_translation_yaw_rotation@@J@Z",
+      "rva": "0x832968b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Uanimation_frame_info_xyz_translation_yaw_rotation",
+      "symbol": "??$byte_swap_type@Uanimation_frame_info_xyz_translation_yaw_rotation@@@@YAXPAUanimation_frame_info_xyz_translation_yaw_rotation@@J@Z",
+      "rva": "0x832968f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Uanimation_frame_info_xyz_translation_angle_axis_rotation",
+      "symbol": "??$byte_swap_type@Uanimation_frame_info_xyz_translation_angle_axis_rotation@@@@YAXPAUanimation_frame_info_xyz_translation_angle_axis_rotation@@J@Z",
+      "rva": "0x83296928",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Treal_point3d",
+      "symbol": "??$byte_swap_type@Treal_point3d@@@@YAXPATreal_point3d@@J@Z",
+      "rva": "0x83296960",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Us_blend_screen_data",
+      "symbol": "??$byte_swap_type@Us_blend_screen_data@@@@YAXPAUs_blend_screen_data@@J@Z",
+      "rva": "0x83296998",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Tvector2d",
+      "symbol": "??$byte_swap_type@Tvector2d@@@@YAXPATvector2d@@J@Z",
+      "rva": "0x832969d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Us_blend_screen_linear_segment",
+      "symbol": "??$byte_swap_type@Us_blend_screen_linear_segment@@@@YAXPAUs_blend_screen_linear_segment@@J@Z",
+      "rva": "0x83296a08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Us_blend_screen_delaunay_triangle",
+      "symbol": "??$byte_swap_type@Us_blend_screen_delaunay_triangle@@@@YAXPAUs_blend_screen_delaunay_triangle@@J@Z",
+      "rva": "0x83296a40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Us_blend_screen_sample_sphere_triangle",
+      "symbol": "??$byte_swap_type@Us_blend_screen_sample_sphere_triangle@@@@YAXPAUs_blend_screen_sample_sphere_triangle@@J@Z",
+      "rva": "0x83296a78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Us_object_space_offset_data",
+      "symbol": "??$byte_swap_type@Us_object_space_offset_data@@@@YAXPAUs_object_space_offset_data@@J@Z",
+      "rva": "0x83296ab0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Ureal_orientation",
+      "symbol": "??$byte_swap_type@Ureal_orientation@@@@YAXPAUreal_orientation@@J@Z",
+      "rva": "0x83296ae8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_extended_block_data@Ureal_orientation",
+      "symbol": "??$byte_swap_extended_block_data@Ureal_orientation@@@@YAX_NPAUs_extended_block_data_header@@0@Z",
+      "rva": "0x83296b20",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_entries@Ureal_orientation",
+      "symbol": "??$byte_swap_entries@Ureal_orientation@@@@YAX_NPBJJPAE@Z",
+      "rva": "0x83296d60",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_extended_block_data@M",
+      "symbol": "??$byte_swap_extended_block_data@M@@YAX_NPAUs_extended_block_data_header@@0@Z",
+      "rva": "0x83296e98",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_entries@M",
+      "symbol": "??$byte_swap_entries@M@@YAX_NPBJJPAE@Z",
+      "rva": "0x832970d8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_extended_block_data@Treal_point3d",
+      "symbol": "??$byte_swap_extended_block_data@Treal_point3d@@@@YAX_NPAUs_extended_block_data_header@@0@Z",
+      "rva": "0x83297158",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_entries@Treal_point3d",
+      "symbol": "??$byte_swap_entries@Treal_point3d@@@@YAX_NPBJJPAE@Z",
+      "rva": "0x83297398",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@Us_extended_block_data_header",
+      "symbol": "??$byte_swap_type@Us_extended_block_data_header@@@@YAXPAUs_extended_block_data_header@@J@Z",
+      "rva": "0x83297418",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "byte_swap_type@J",
+      "symbol": "??$byte_swap_type@J@@YAXPAJJ@Z",
+      "rva": "0x83297450",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Treal_point3d@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83297488",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Ureal_orientation@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x832974b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xy_translation@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x832974d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xy_translation_yaw_rotation@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83297500",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xyz_translation_yaw_rotation@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83297528",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xyz_translation_angle_axis_rotation@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83297550",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_blend_screen_data@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83297578",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_blend_screen_sample_sphere_triangle@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x832975a0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_blend_screen_delaunay_triangle@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x832975c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_blend_screen_linear_segment@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x832975f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_object_space_offset_data@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83297618",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_extended_block_data_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83297640",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Treal_point3d@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Treal_point3d@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa1560",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Ureal_orientation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Ureal_orientation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa1588",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xy_translation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xy_translation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa15b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xy_translation_yaw_rotation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xy_translation_yaw_rotation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa15d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xyz_translation_yaw_rotation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xyz_translation_yaw_rotation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa1600",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xyz_translation_angle_axis_rotation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Uanimation_frame_info_xyz_translation_angle_axis_rotation@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa1628",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_data@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_data@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa1650",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_sample_sphere_triangle@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_sample_sphere_triangle@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa1678",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_delaunay_triangle@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_delaunay_triangle@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa16a0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_linear_segment@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_blend_screen_linear_segment@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa16c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_object_space_offset_data@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_object_space_offset_data@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa16f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_extended_block_data_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_extended_block_data_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fa1718",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_data.cpp"
+    }
+  ]
+}

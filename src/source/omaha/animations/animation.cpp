@@ -28,7 +28,7 @@ void c_shared_model_animation::clear(void)
     m_node_count = static_cast<unsigned char>(NONE);
     m_frame_count = NONE;
     m_animation_type = _animation_type_base;
-    m_frame_info_type = _animation_frame_info_none;
+    m_frame_info_type = _animation_frame_info_type_none;
     m_desired_compression = _animation_compression_medium;
     m_current_compression = _animation_compression_medium;
     m_internal_flags.clear();

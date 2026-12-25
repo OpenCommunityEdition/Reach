@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\animations\animation_constants.h"
 #include "omaha\cseries\cseries.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
@@ -24,16 +25,6 @@ enum e_animation_types
     _animation_type_replacement,
     _animation_type_world_relative,
     k_animation_type_count,
-};
-
-enum e_animation_frame_info_types
-{
-    _animation_frame_info_none = 0,
-    _animation_frame_info_dx_dy,
-    _animation_frame_info_dx_dy_dyaw,
-    _animation_frame_info_dx_dy_dz_dyaw,
-    _animation_frame_info_dx_dy_dz_dangle_axis,
-    k_animation_frame_info_type_count,
 };
 
 enum e_animation_compression_settings
@@ -91,7 +82,7 @@ enum e_animation_internal_flags
 /* ---------- definitions */
 
 typedef c_enum<e_animation_types, char, _animation_type_base, k_animation_type_count> c_animation_type;
-typedef c_enum<e_animation_frame_info_types, char, _animation_frame_info_none, k_animation_frame_info_type_count> c_animation_frame_info_type;
+typedef c_enum<e_animation_frame_info_types, char, _animation_frame_info_type_none, k_animation_frame_info_type_count> c_animation_frame_info_type;
 typedef c_enum<e_animation_compression_settings, char, _animation_compression_medium, k_animation_compression_setting_count> c_animation_compression_setting;
 typedef c_enum<e_animation_frame_event_types, short, _animation_frame_event_none, k_animation_frame_event_type_count> c_animation_frame_event_type;
 typedef c_flags_no_init<e_animation_user_flags, unsigned short, k_animation_user_flag_count> c_animation_user_flags;

@@ -24,6 +24,15 @@ enum
     _extern_bs_code = -102,
 };
 
+/* ---------- macros */
+
+#define BYTE_SWAP_DEFINITION(type, count, ...) \
+    template<> long const c_byte_swap_traits<type>::g_bs_codes_internal[] = { _begin_bs_array, count, __VA_ARGS__, _end_bs_array }; \
+    template<> byte_swap_definition c_byte_swap_traits<type>::g_bs_definition_internal = { #type, sizeof(type), c_byte_swap_traits<type>::g_bs_codes_internal, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, __LINE__, 'bysw', false }; \
+    template<> byte_swap_definition * c_byte_swap_traits<type>::g_bs_definition = c_byte_swap_traits<type>::get_bs_definition()
+
+#define EXTERN_BYTE_SWAP_CODE(type) _extern_bs_code, reinterpret_cast<long>(&c_byte_swap_traits<type>::g_bs_definition_internal)
+
 /* ---------- definitions */
 
 struct byte_swap_definition

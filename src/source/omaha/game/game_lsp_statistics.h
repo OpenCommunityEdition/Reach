@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+struct s_matchmaking_quality_data;
+
 /* ---------- prototypes */
+
+extern bool game_lsp_submit_matchmaking_quality(s_matchmaking_quality_data const * matchmaking_quality_data);
 
 /* ---------- globals */
 

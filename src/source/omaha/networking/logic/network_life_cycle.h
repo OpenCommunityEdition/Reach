@@ -68,6 +68,10 @@ enum e_life_cycle_disbanding_reason
     _life_cycle_disbanding_reason_recycle_group_became_unestablished = 11,
     _life_cycle_disbanding_reason_recycle_peers_failed_to_join_group = 12,
     _life_cycle_disbanding_reason_recycle_waiting_for_sync = 13,
+    _life_cycle_disbanding_reason_failed_to_pick_voting_round = 30,
+    _life_cycle_disbanding_reason_out_of_load_failures = 31,
+    _life_cycle_disbanding_reason_all_peers_failed_to_load_map = 32,
+    _life_cycle_disbanding_reason_host_failed_to_load_map = 33,
     k_life_cycle_disbanding_reason_count = 34
 };
 
@@ -99,6 +103,13 @@ enum e_life_cycle_matchmaking_progress_configuring_match_flags
     _life_cycle_matchmaking_progress_configuring_match_flag_0 = 0,
     _life_cycle_matchmaking_progress_configuring_match_flag_1 = 1,
     k_life_cycle_matchmaking_progress_configuring_match_flags_count = 5
+};
+
+enum e_matchmaking_voting_description_flags
+{
+    _matchmaking_voting_description_firefight_map_bit = 0,
+    _matchmaking_voting_description_campaign_difficulty_bit = 1,
+    k_matchmaking_voting_description_flags_count = 2
 };
 
 /* ---------- definitions */
@@ -197,17 +208,29 @@ private:
 
 struct s_network_session_parameter_matchmaking_voting_description
 {
-    unsigned char m_pad_00[8];
+    c_flags_no_init<e_matchmaking_voting_description_flags, unsigned char, k_matchmaking_voting_description_flags_count> flags;
+    unsigned char m_pad_01[7];
     long map_id;
     c_static_wchar_string<16> game_variant_name;
     c_static_wchar_string<16> map_name;
-    unsigned char m_pad_4C[4];
+    long campaign_difficulty; // 0x4C
 };
 
 struct s_network_session_parameter_matchmaking_peer_voting_results
 {
     c_flags_no_init<unsigned long, unsigned char, 4> vote_flags;
 };
+
+struct s_network_session_parameter_matchmaking_voting_descriptions
+{
+    s_network_session_parameter_matchmaking_voting_descriptions(void);
+
+    long round_index; // 0x00
+    long voting_option_count; // 0x04
+    s_static_array<s_network_session_parameter_matchmaking_voting_description, 3> voting_descriptions; // 0x08
+    bool veto_option_available; // 0xF8
+    unsigned char m_pad_F9[3];
+}; // 0xFC
 
 struct s_replicated_life_cycle_matchmaking_progress_configuring_match
 {

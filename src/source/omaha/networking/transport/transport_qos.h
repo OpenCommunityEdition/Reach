@@ -10,7 +10,9 @@
 
 struct s_transport_qos_result
 {
-    unsigned char m_pad_00[0x0C];
+    long probes_sent; // 0x00
+    long probes_received; // 0x04
+    long ping_msec_minimum; // 0x08
     long ping_msec_median; // 0x0C
     long m_upstream_bandwidth_bps; // 0x10
     long m_downstream_bandwidth_bps; // 0x14

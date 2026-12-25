@@ -28,6 +28,8 @@ enum e_life_cycle_state
     _life_cycle_state_none = 0,
     _life_cycle_state_pre_game = 1,
     _life_cycle_state_start_game = 2,
+    _life_cycle_state_3 = 3,
+    _life_cycle_state_end_game_write_stats = 4,
     _life_cycle_state_in_game = 5,
     _life_cycle_state_joining = 6,
     _life_cycle_state_matchmaking_start = 7,

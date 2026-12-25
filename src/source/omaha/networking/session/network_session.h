@@ -77,6 +77,7 @@ enum e_network_session_boot_reason
 {
     _network_session_boot_reason_0 = 0,
     _network_session_boot_reason_2 = 2,
+    _network_session_boot_blocking_stats_write = 3,
     k_network_session_boot_reason_count
 };
 

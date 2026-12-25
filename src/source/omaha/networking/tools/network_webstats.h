@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void network_webstats_force_reset(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

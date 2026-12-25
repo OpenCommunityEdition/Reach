@@ -31,8 +31,16 @@ struct s_game_results_incremental_update
     unsigned char m_data[39912 - 8];
 };
 
+class c_game_results
+{
+public:
+    bool initialized; // 0x0
+    bool finalized; // 0x1
+};
+
 /* ---------- prototypes */
 
+extern c_game_results const * game_results_get_final_results(void);
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);
 extern void game_results_notify_only_machine_with_full_connectivity(s_machine_identifier const * machine_identifier);
 extern void game_results_notify_machine_on_only_team_with_full_connectivity(s_machine_identifier const * machine_identifier);

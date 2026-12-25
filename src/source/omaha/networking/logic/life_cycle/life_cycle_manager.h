@@ -21,6 +21,7 @@ struct s_qos_listener_data
 
 class c_life_cycle_state_handler;
 class c_matchmaking_quality;
+class c_network_channel_manager;
 class c_network_session;
 
 class c_life_cycle_state_manager
@@ -34,6 +35,7 @@ public:
     c_network_session * get_group_session(void) const;
     c_network_session * get_target_session(void) const;
     c_matchmaking_quality * get_matchmaking_quality(void);
+    c_network_channel_manager * get_channel_manager(void) const;
 };
 
 /* ---------- prototypes */

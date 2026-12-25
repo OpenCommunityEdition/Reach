@@ -79,7 +79,8 @@ struct s_network_session_peer
     wchar_t name[16];
     unsigned char m_pad_54[0x10C - 0x54];
     s_machine_locality locality; // 0x10C
-    unsigned char m_pad_118[0x140 - 0x118];
+    unsigned char m_pad_118[0x13C - 0x118];
+    c_flags_no_init<e_network_session_peer_properties_status_flags, unsigned long, k_network_session_peer_properties_status_flags_count> status_flags; // 0x13C
     unsigned __int64 join_nonce;
     unsigned char m_pad_148[0x164 - 0x148];
     long user_player_indices[4];

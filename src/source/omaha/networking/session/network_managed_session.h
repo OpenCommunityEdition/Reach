@@ -13,6 +13,9 @@ enum e_managed_session_status_flags
     _managed_session_game_start_in_progress_bit = 8,
     _managed_session_game_started_bit = 9,
     _managed_session_game_start_failed_bit = 10,
+    _managed_session_game_end_in_progress_bit = 11,
+    _managed_session_game_ended_bit = 12,
+    _managed_session_game_end_failed_bit = 13,
     k_managed_session_status_flags_count = 14
 };
 

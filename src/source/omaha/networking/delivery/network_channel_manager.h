@@ -90,6 +90,7 @@ public:
     void record_client_badness_at_end_of_bandwidth_tracking(void);
     void reset_bandwidth(void);
     void reset_congestion_bandwidth(void);
+    void prioritize_upload_bandwidth(bool prioritize);
     bool get_host_bandwidth_results(s_bandwidth_host_measurement * measurement, e_network_quality_context * context) const;
     bool get_client_bandwidth_results(s_bandwidth_client_measurement * measurement, e_network_quality_context * context) const;
 

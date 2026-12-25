@@ -56,6 +56,7 @@ public:
     static void update_gather_progress(c_network_session * session, long gather_start_time, c_network_session const * qos_session, s_life_cycle_qos_listener_data * qos_listener_data);
     static void update_matchmaking_search_criteria(c_network_session * session, e_life_cycle_session_type session_type, c_network_session * party_session, e_life_cycle_session_type party_session_type, bool a5);
     static void matchmaking_update_required_files_for_hopper(c_network_session const * session);
+    static bool all_peers_have_main_menu_ready(c_network_session const * session);
     static e_life_cycle_state session_get_life_cycle_state(c_network_session const * session);
     static long session_get_life_cycle_state_token(c_network_session const * session);
     static e_life_cycle_mode session_get_life_cycle_mode(c_network_session const * session);

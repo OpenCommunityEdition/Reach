@@ -8,11 +8,13 @@
 
 /* ---------- definitions */
 
+class c_game_results;
 struct s_matchmaking_quality_data;
 
 /* ---------- prototypes */
 
 extern bool game_lsp_submit_matchmaking_quality(s_matchmaking_quality_data const * matchmaking_quality_data);
+extern bool game_lsp_submit_result(c_game_results const * game_results);
 
 /* ---------- globals */
 

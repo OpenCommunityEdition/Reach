@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T13:21:57Z",
+  "updated_at": "2026-12-25T13:30:12Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4687,6 +4687,15 @@
       "text_bytes": 7588,
       "commit": "6031676",
       "batch": "claude-remote-batch-17"
+    },
+    {
+      "cluster": "structure_design_definitions",
+      "tu_file": "src/source/omaha/structures/structure_design_definitions.cpp",
+      "matched_functions": 94,
+      "total_functions": 94,
+      "text_bytes": 3852,
+      "commit": "c59657e",
+      "batch": "claude-remote-batch-18"
     }
   ],
   "purviews": {

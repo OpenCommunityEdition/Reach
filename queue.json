@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:34:33Z",
+  "updated_at": "2026-12-25T11:43:35Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4444,6 +4444,33 @@
       "text_bytes": 1152,
       "commit": "a833c0e",
       "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "device_terminals",
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 2444,
+      "commit": "d3176ab",
+      "batch": "claude-remote-batch-05"
+    },
+    {
+      "cluster": "scenario_zone_sets",
+      "tu_file": "src/source/omaha/scenario/scenario_zone_sets.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 1508,
+      "commit": "d3176ab",
+      "batch": "claude-remote-batch-05"
+    },
+    {
+      "cluster": "scenario_sky",
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 1532,
+      "commit": "d3176ab",
+      "batch": "claude-remote-batch-05"
     }
   ],
   "purviews": {

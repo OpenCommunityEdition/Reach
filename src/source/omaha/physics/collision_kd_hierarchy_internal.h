@@ -59,6 +59,7 @@ struct s_collision_hierarchy_element_header
     long node_index;
     long next_reference_element_index;
     long next_element_index;
+    unsigned char unknown_2C[0x30 - 0x2C]; // size 0x30 is proven by determinism_debug_consumers.cpp
 };
 
 /* ---------- prototypes */

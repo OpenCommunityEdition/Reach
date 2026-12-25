@@ -19,6 +19,7 @@
 #include "omaha\game\player_rewards\player_grade_definitions.h"
 #include "omaha\effects\effect_definitions.h"
 #include "omaha\objects\object_recycling.h"
+#include "omaha\physics\collision_kd_hierarchy_internal.h"
 #include "omaha\physics\collision_kd_hierarchy_types_internal.h"
 #include "omaha\physics\water_physics.h"
 #include "omaha\saved_games\determinism_debug\determinism_debug_consumer_ai.h"

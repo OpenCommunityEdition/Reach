@@ -29,9 +29,6 @@ typedef unsigned long dword;
 
 #define SUPER_NODE_PRECEDING_MASK(internal_super_node_index) static_cast<dword>((1i64 << (internal_super_node_index)) - 1)
 
-static float const k_log_complex_geometry_edge_length_cutoff = log10(0.2f);
-static float const k_log_complex_geometry_edge_length_max = log10(0.2f);
-static float const k_log_complex_geometry_edge_length_min = log10(0.05f);
 
 static float const k_initial_minimum_extent = 0.2f;
 static float const k_initial_maximum_extent_ratio = 0.333f;

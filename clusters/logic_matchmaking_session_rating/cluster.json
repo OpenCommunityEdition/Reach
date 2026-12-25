@@ -1,0 +1,110 @@
+{
+  "cluster": "logic_matchmaking_session_rating",
+  "description": "Matchmaking session rating from weighted search properties (14 functions, 3768B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/logic_matchmaking_session_rating.h"
+  ],
+  "functions": [
+    {
+      "name": "network_session_matchmaking_get_session_rating",
+      "symbol": "?network_session_matchmaking_get_session_rating@@YAMPBDPBUs_matchmaking_session_properties@@PBUs_matchmaking_search_party_preferences@@01@Z",
+      "rva": "0x82aff5c0",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "network_session_matchmaking_get_session_rating_internal",
+      "symbol": "?network_session_matchmaking_get_session_rating_internal@@YAMJPBV?$s_static_array@Us_online_weighted_property@@$0BB@@@J0@Z",
+      "rva": "0x82aff780",
+      "size_bytes": 836,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "network_session_matchmaking_hopper_property_is_boolean",
+      "symbol": "?network_session_matchmaking_hopper_property_is_boolean@@YA_NW4e_online_property_id@@@Z",
+      "rva": "0x82affac8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "abs",
+      "symbol": "?abs@@YANN@Z",
+      "rva": "0x82affb80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f1e390",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f1e430",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f1e460",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f1e640",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f1e658",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f1e9d8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f1eb08",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f1eb20",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f1eb90",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f1ec58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp"
+    }
+  ]
+}

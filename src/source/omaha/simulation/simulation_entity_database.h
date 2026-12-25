@@ -36,6 +36,7 @@ public:
     s_simulation_entity * entity_try_and_get(long entity_index);
     bool entity_is_local(long entity_index) const;
     void entity_update(long entity_index, c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_flags, bool force_update);
+    void rotate_entity_index(long * entity_index) const;
 };
 
 /* ---------- prototypes */

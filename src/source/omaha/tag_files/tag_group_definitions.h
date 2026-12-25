@@ -256,6 +256,10 @@ public:
     s_tag_struct_manual_fixup_definition const * m_manual_fixup;
 };
 
+class c_null_tag_vtable
+{
+};
+
 class c_tag_group_vtable_interface
 {
 public:
@@ -295,6 +299,411 @@ public:
     virtual bool estimate_final_resource_size_thunk(long,s_tag_resource_estimated_size *)const;
     virtual bool has_valid_for_reload_stage_proc(void)const;
     virtual bool valid_for_reload_stage_thunk(e_tag_reload_stage)const;
+};
+
+class c_tag_struct_vtable_defaults
+{
+public:
+    static void byte_swap_proc(void * address);
+    static bool postprocess_proc(long tag_index, void * address, bool new_tag);
+    static char * format_proc(long tag_index, __int64 locator, s_tag_block * block, long element_index, char * buffer, long buffer_size);
+    static void on_delete_proc(void * address);
+    static bool on_new_proc(void * address);
+    static bool on_copy_proc(void const * source, void * destination);
+    static void write_to_cache_file_proc(long tag_index, s_tag_block * block, s_cache_file_builder_stream_context const * context, void ** cursor, void ** end);
+    static bool block_does_not_exist_in_cache_file(void);
+    static s_tag_struct_definition * get_fixup_source_definition_proc(void);
+    static bool fixup_old_struct_proc(c_basic_buffer<void> & source_struct, s_tag_struct_definition const * source_struct_definition, c_basic_buffer<void> & dest_struct, s_tag_struct_definition const * dest_struct_definition, c_tag_allocator * allocator, bool source_from_disk);
+    static bool fixup_old_struct_from_disk_proc(s_tag_struct_definition const * root_struct_definition, c_basic_buffer<void> & source_struct, s_tag_struct_definition const * source_struct_definition, c_basic_buffer<void> & dest_struct, s_tag_struct_definition const * dest_struct_definition, c_tag_allocator * allocator, bool source_from_disk);
+};
+
+class c_tag_group_vtable_defaults
+{
+public:
+    static bool postprocess_tag(long tag_index, bool new_tag);
+    static void handle_missing_tag(unsigned long group_tag, char const * name, unsigned long parent_group_tag, unsigned long stream_name, char const * parent_name, long * tag_index);
+    static void on_save_tag(long tag_index);
+    static void write_tag_to_cache_file(long tag_index, unsigned long group_tag, c_cache_file_scratch_allocator * scratch_allocator, c_cache_file_resource_library * resource_library, c_cache_file_tracer * tracer, void ** cursor, void ** end);
+    static s_tag_group_stream_list * get_alternate_streams(void);
+    static bool should_load_tag_stream(unsigned long stream_name, bool default_result);
+    static unsigned long get_xsync_runtime_platforms(void);
+    static unsigned long get_current_xsync_version(void);
+    static unsigned long get_xsync_version_flags(unsigned long version);
+    static bool postprocess_tag_on_sync(long tag_index, e_runtime_platform_type platform, c_cache_file_global_tag_registry * tag_registry, bool new_tag);
+    static void generate_tag_report(long tag_index, c_tag_group_reporter * reporter);
+    static void build_predicted_tag_resources(long tag_index, c_tag_resource_predictor * predictor);
+    static void collect_predicted_tag_resources(long tag_index, c_tag_resource_prediction_collector * collector);
+    static bool can_group_ever_load_in_game(void);
+    static void optimize_tag_for_cache_file(long tag_index, e_runtime_platform_type platform, c_cache_file_global_tag_registry * tag_registry, bool new_tag);
+    static unsigned long on_edit_field(long tag_index, __int64 locator, s_tag_field const * field);
+    static bool estimate_final_resource_size(long tag_index, s_tag_resource_estimated_size * estimated_size);
+    static bool valid_for_reload_stage(e_tag_reload_stage reload_stage);
+};
+
+typedef char s_tag_vtable_proc_missing;
+struct s_tag_vtable_proc_present
+{
+    s_tag_vtable_proc_missing unused[2];
+};
+
+template<bool k_has_proc, typename t_vtable, typename t_defaults>
+struct s_tag_vtable_proc_owner
+{
+    typedef t_vtable t_owner;
+};
+
+template<typename t_vtable, typename t_defaults>
+struct s_tag_vtable_proc_owner<false, t_vtable, t_defaults>
+{
+    typedef t_defaults t_owner;
+};
+
+// selects t_vtable::proc_name when the vtable class declares it, and the default otherwise
+#define DECLARE_TAG_VTABLE_PROC(proc_name, t_defaults, t_result, parameters, arguments) \
+template<typename t_vtable> \
+struct s_tag_vtable_has_##proc_name \
+{ \
+    template<t_result (*k_proc)parameters> struct s_proc_signature; \
+    template<typename t_type> static s_tag_vtable_proc_present test(s_proc_signature<&t_type::proc_name> *); \
+    template<typename t_type> static s_tag_vtable_proc_missing test(...); \
+    static bool const k_value = sizeof(test<t_vtable>(0)) == sizeof(s_tag_vtable_proc_present); \
+    static t_result call parameters \
+    { \
+        return s_tag_vtable_proc_owner<k_value, t_vtable, t_defaults>::t_owner::proc_name arguments; \
+    } \
+};
+
+DECLARE_TAG_VTABLE_PROC(byte_swap_proc, c_tag_struct_vtable_defaults, void, (void * address), (address))
+DECLARE_TAG_VTABLE_PROC(postprocess_proc, c_tag_struct_vtable_defaults, bool, (long tag_index, void * address, bool new_tag), (tag_index, address, new_tag))
+DECLARE_TAG_VTABLE_PROC(format_proc, c_tag_struct_vtable_defaults, char *, (long tag_index, __int64 locator, s_tag_block * block, long element_index, char * buffer, long buffer_size), (tag_index, locator, block, element_index, buffer, buffer_size))
+DECLARE_TAG_VTABLE_PROC(on_delete_proc, c_tag_struct_vtable_defaults, void, (void * address), (address))
+DECLARE_TAG_VTABLE_PROC(on_new_proc, c_tag_struct_vtable_defaults, bool, (void * address), (address))
+DECLARE_TAG_VTABLE_PROC(on_copy_proc, c_tag_struct_vtable_defaults, bool, (void const * source, void * destination), (source, destination))
+DECLARE_TAG_VTABLE_PROC(write_to_cache_file_proc, c_tag_struct_vtable_defaults, void, (long tag_index, s_tag_block * block, s_cache_file_builder_stream_context const * context, void ** cursor, void ** end), (tag_index, block, context, cursor, end))
+DECLARE_TAG_VTABLE_PROC(block_does_not_exist_in_cache_file, c_tag_struct_vtable_defaults, bool, (void), ())
+DECLARE_TAG_VTABLE_PROC(get_fixup_source_definition_proc, c_tag_struct_vtable_defaults, s_tag_struct_definition *, (void), ())
+DECLARE_TAG_VTABLE_PROC(fixup_old_struct_proc, c_tag_struct_vtable_defaults, bool, (c_basic_buffer<void> & source_struct, s_tag_struct_definition const * source_struct_definition, c_basic_buffer<void> & dest_struct, s_tag_struct_definition const * dest_struct_definition, c_tag_allocator * allocator, bool source_from_disk), (source_struct, source_struct_definition, dest_struct, dest_struct_definition, allocator, source_from_disk))
+DECLARE_TAG_VTABLE_PROC(fixup_old_struct_from_disk_proc, c_tag_struct_vtable_defaults, bool, (s_tag_struct_definition const * root_struct_definition, c_basic_buffer<void> & source_struct, s_tag_struct_definition const * source_struct_definition, c_basic_buffer<void> & dest_struct, s_tag_struct_definition const * dest_struct_definition, c_tag_allocator * allocator, bool source_from_disk), (root_struct_definition, source_struct, source_struct_definition, dest_struct, dest_struct_definition, allocator, source_from_disk))
+
+DECLARE_TAG_VTABLE_PROC(postprocess_tag, c_tag_group_vtable_defaults, bool, (long tag_index, bool new_tag), (tag_index, new_tag))
+DECLARE_TAG_VTABLE_PROC(handle_missing_tag, c_tag_group_vtable_defaults, void, (unsigned long group_tag, char const * name, unsigned long parent_group_tag, unsigned long stream_name, char const * parent_name, long * tag_index), (group_tag, name, parent_group_tag, stream_name, parent_name, tag_index))
+DECLARE_TAG_VTABLE_PROC(on_save_tag, c_tag_group_vtable_defaults, void, (long tag_index), (tag_index))
+DECLARE_TAG_VTABLE_PROC(write_tag_to_cache_file, c_tag_group_vtable_defaults, void, (long tag_index, unsigned long group_tag, c_cache_file_scratch_allocator * scratch_allocator, c_cache_file_resource_library * resource_library, c_cache_file_tracer * tracer, void ** cursor, void ** end), (tag_index, group_tag, scratch_allocator, resource_library, tracer, cursor, end))
+DECLARE_TAG_VTABLE_PROC(get_alternate_streams, c_tag_group_vtable_defaults, s_tag_group_stream_list *, (void), ())
+DECLARE_TAG_VTABLE_PROC(should_load_tag_stream, c_tag_group_vtable_defaults, bool, (unsigned long stream_name, bool default_result), (stream_name, default_result))
+DECLARE_TAG_VTABLE_PROC(get_xsync_runtime_platforms, c_tag_group_vtable_defaults, unsigned long, (void), ())
+DECLARE_TAG_VTABLE_PROC(get_current_xsync_version, c_tag_group_vtable_defaults, unsigned long, (void), ())
+DECLARE_TAG_VTABLE_PROC(get_xsync_version_flags, c_tag_group_vtable_defaults, unsigned long, (unsigned long version), (version))
+DECLARE_TAG_VTABLE_PROC(postprocess_tag_on_sync, c_tag_group_vtable_defaults, bool, (long tag_index, e_runtime_platform_type platform, c_cache_file_global_tag_registry * tag_registry, bool new_tag), (tag_index, platform, tag_registry, new_tag))
+DECLARE_TAG_VTABLE_PROC(generate_tag_report, c_tag_group_vtable_defaults, void, (long tag_index, c_tag_group_reporter * reporter), (tag_index, reporter))
+DECLARE_TAG_VTABLE_PROC(build_predicted_tag_resources, c_tag_group_vtable_defaults, void, (long tag_index, c_tag_resource_predictor * predictor), (tag_index, predictor))
+DECLARE_TAG_VTABLE_PROC(collect_predicted_tag_resources, c_tag_group_vtable_defaults, void, (long tag_index, c_tag_resource_prediction_collector * collector), (tag_index, collector))
+DECLARE_TAG_VTABLE_PROC(can_group_ever_load_in_game, c_tag_group_vtable_defaults, bool, (void), ())
+DECLARE_TAG_VTABLE_PROC(optimize_tag_for_cache_file, c_tag_group_vtable_defaults, void, (long tag_index, e_runtime_platform_type platform, c_cache_file_global_tag_registry * tag_registry, bool new_tag), (tag_index, platform, tag_registry, new_tag))
+DECLARE_TAG_VTABLE_PROC(on_edit_field, c_tag_group_vtable_defaults, unsigned long, (long tag_index, __int64 locator, s_tag_field const * field), (tag_index, locator, field))
+DECLARE_TAG_VTABLE_PROC(estimate_final_resource_size, c_tag_group_vtable_defaults, bool, (long tag_index, s_tag_resource_estimated_size * estimated_size), (tag_index, estimated_size))
+DECLARE_TAG_VTABLE_PROC(valid_for_reload_stage, c_tag_group_vtable_defaults, bool, (e_tag_reload_stage reload_stage), (reload_stage))
+
+template<typename t_vtable>
+class c_tag_struct_vtable :
+    public c_tag_struct_vtable_interface
+{
+public:
+    virtual bool has_byte_swap_proc(void) const
+    {
+        return s_tag_vtable_has_byte_swap_proc<t_vtable>::k_value;
+    }
+
+    virtual void byte_swap_block_proc(void * address) const
+    {
+        return s_tag_vtable_has_byte_swap_proc<t_vtable>::call(address);
+    }
+
+    virtual bool has_postprocess_proc(void) const
+    {
+        return s_tag_vtable_has_postprocess_proc<t_vtable>::k_value;
+    }
+
+    virtual bool postprocess_thunk(long tag_index, void * address, bool new_tag) const
+    {
+        return s_tag_vtable_has_postprocess_proc<t_vtable>::call(tag_index, address, new_tag);
+    }
+
+    virtual bool has_format_proc(void) const
+    {
+        return s_tag_vtable_has_format_proc<t_vtable>::k_value;
+    }
+
+    virtual char * format_thunk(long tag_index, __int64 locator, s_tag_block * block, long element_index, char * buffer, long buffer_size) const
+    {
+        return s_tag_vtable_has_format_proc<t_vtable>::call(tag_index, locator, block, element_index, buffer, buffer_size);
+    }
+
+    virtual bool has_on_delete_proc(void) const
+    {
+        return s_tag_vtable_has_on_delete_proc<t_vtable>::k_value;
+    }
+
+    virtual void on_delete_thunk(void * address) const
+    {
+        return s_tag_vtable_has_on_delete_proc<t_vtable>::call(address);
+    }
+
+    virtual bool has_on_new_proc(void) const
+    {
+        return s_tag_vtable_has_on_new_proc<t_vtable>::k_value;
+    }
+
+    virtual bool on_new_thunk(void * address) const
+    {
+        return s_tag_vtable_has_on_new_proc<t_vtable>::call(address);
+    }
+
+    virtual bool has_on_copy_proc(void) const
+    {
+        return s_tag_vtable_has_on_copy_proc<t_vtable>::k_value;
+    }
+
+    virtual bool on_copy_thunk(void const * source, void * destination) const
+    {
+        return s_tag_vtable_has_on_copy_proc<t_vtable>::call(source, destination);
+    }
+
+    virtual bool has_write_to_cache_file_proc(void) const
+    {
+        return s_tag_vtable_has_write_to_cache_file_proc<t_vtable>::k_value;
+    }
+
+    virtual void write_to_cache_file_thunk(long tag_index, s_tag_block * block, s_cache_file_builder_stream_context const * context, void ** cursor, void ** end) const
+    {
+        return s_tag_vtable_has_write_to_cache_file_proc<t_vtable>::call(tag_index, block, context, cursor, end);
+    }
+
+    virtual bool has_block_does_not_exist_in_cache_file_proc(void) const
+    {
+        return s_tag_vtable_has_block_does_not_exist_in_cache_file<t_vtable>::k_value;
+    }
+
+    virtual bool block_does_not_exist_in_cache_file_thunk(void) const
+    {
+        return s_tag_vtable_has_block_does_not_exist_in_cache_file<t_vtable>::call();
+    }
+
+    virtual bool has_fixup_old_struct_definition(void) const
+    {
+        return s_tag_vtable_has_get_fixup_source_definition_proc<t_vtable>::k_value;
+    }
+
+    virtual s_tag_struct_definition * get_fixup_source_definition_thunk(void) const
+    {
+        return s_tag_vtable_has_get_fixup_source_definition_proc<t_vtable>::call();
+    }
+
+    virtual bool has_fixup_old_struct_proc(void) const
+    {
+        return s_tag_vtable_has_fixup_old_struct_proc<t_vtable>::k_value;
+    }
+
+    virtual bool fixup_old_struct_thunk(c_basic_buffer<void> & source_struct, s_tag_struct_definition const * source_struct_definition, c_basic_buffer<void> & dest_struct, s_tag_struct_definition const * dest_struct_definition, c_tag_allocator * allocator, bool source_from_disk) const
+    {
+        return s_tag_vtable_has_fixup_old_struct_proc<t_vtable>::call(source_struct, source_struct_definition, dest_struct, dest_struct_definition, allocator, source_from_disk);
+    }
+
+    virtual bool has_fixup_old_struct_from_disk_proc(void) const
+    {
+        return s_tag_vtable_has_fixup_old_struct_from_disk_proc<t_vtable>::k_value;
+    }
+
+    virtual bool fixup_old_struct_from_disk_thunk(s_tag_struct_definition const * root_struct_definition, c_basic_buffer<void> & source_struct, s_tag_struct_definition const * source_struct_definition, c_basic_buffer<void> & dest_struct, s_tag_struct_definition const * dest_struct_definition, c_tag_allocator * allocator, bool source_from_disk) const
+    {
+        return s_tag_vtable_has_fixup_old_struct_from_disk_proc<t_vtable>::call(root_struct_definition, source_struct, source_struct_definition, dest_struct, dest_struct_definition, allocator, source_from_disk);
+    }
+};
+
+template<typename t_vtable>
+class c_tag_group_vtable :
+    public c_tag_group_vtable_interface
+{
+public:
+    virtual bool has_custom_postprocess_proc(void) const
+    {
+        return s_tag_vtable_has_postprocess_tag<t_vtable>::k_value;
+    }
+
+    virtual bool postprocess_tag_thunk(long tag_index, bool new_tag) const
+    {
+        return s_tag_vtable_has_postprocess_tag<t_vtable>::call(tag_index, new_tag);
+    }
+
+    virtual bool has_custom_missing_tag_proc(void) const
+    {
+        return s_tag_vtable_has_handle_missing_tag<t_vtable>::k_value;
+    }
+
+    virtual void handle_missing_tag_thunk(unsigned long group_tag, char const * name, unsigned long parent_group_tag, unsigned long stream_name, char const * parent_name, long * tag_index) const
+    {
+        return s_tag_vtable_has_handle_missing_tag<t_vtable>::call(group_tag, name, parent_group_tag, stream_name, parent_name, tag_index);
+    }
+
+    virtual bool has_on_save_tag_proc(void) const
+    {
+        return s_tag_vtable_has_on_save_tag<t_vtable>::k_value;
+    }
+
+    virtual void on_save_tag_thunk(long tag_index) const
+    {
+        return s_tag_vtable_has_on_save_tag<t_vtable>::call(tag_index);
+    }
+
+    virtual bool has_write_to_cache_file_proc(void) const
+    {
+        return s_tag_vtable_has_write_tag_to_cache_file<t_vtable>::k_value;
+    }
+
+    virtual void write_tag_to_cache_file_thunk(long tag_index, unsigned long group_tag, c_cache_file_scratch_allocator * scratch_allocator, c_cache_file_resource_library * resource_library, c_cache_file_tracer * tracer, void ** cursor, void ** end) const
+    {
+        return s_tag_vtable_has_write_tag_to_cache_file<t_vtable>::call(tag_index, group_tag, scratch_allocator, resource_library, tracer, cursor, end);
+    }
+
+    virtual bool has_valid_alternate_streams(void) const
+    {
+        return s_tag_vtable_has_get_alternate_streams<t_vtable>::k_value;
+    }
+
+    virtual s_tag_group_stream_list * get_alterante_streams_thunk(void) const
+    {
+        return s_tag_vtable_has_get_alternate_streams<t_vtable>::call();
+    }
+
+    virtual bool has_should_load_tag_stream_proc(void) const
+    {
+        return s_tag_vtable_has_should_load_tag_stream<t_vtable>::k_value;
+    }
+
+    virtual bool should_load_tag_stream_thunk(unsigned long stream_name, bool default_result) const
+    {
+        return s_tag_vtable_has_should_load_tag_stream<t_vtable>::call(stream_name, default_result);
+    }
+
+    virtual bool has_custom_xsync_runtime_platforms(void) const
+    {
+        return s_tag_vtable_has_get_xsync_runtime_platforms<t_vtable>::k_value;
+    }
+
+    virtual unsigned long get_xsync_runtime_platforms_thunk(void) const
+    {
+        return s_tag_vtable_has_get_xsync_runtime_platforms<t_vtable>::call();
+    }
+
+    virtual bool has_get_current_xsync_version_proc(void) const
+    {
+        return s_tag_vtable_has_get_current_xsync_version<t_vtable>::k_value;
+    }
+
+    virtual unsigned long get_current_xsync_version_thunk(void) const
+    {
+        return s_tag_vtable_has_get_current_xsync_version<t_vtable>::call();
+    }
+
+    virtual bool has_get_xsync_version_flags_proc(void) const
+    {
+        return s_tag_vtable_has_get_xsync_version_flags<t_vtable>::k_value;
+    }
+
+    virtual unsigned long get_xsync_version_flags_thunk(unsigned long version) const
+    {
+        return s_tag_vtable_has_get_xsync_version_flags<t_vtable>::call(version);
+    }
+
+    virtual bool has_postprocess_on_sync_proc(void) const
+    {
+        return s_tag_vtable_has_postprocess_tag_on_sync<t_vtable>::k_value;
+    }
+
+    virtual bool postprocess_on_sync_thunk(long tag_index, e_runtime_platform_type platform, c_cache_file_global_tag_registry * tag_registry, bool new_tag) const
+    {
+        return s_tag_vtable_has_postprocess_tag_on_sync<t_vtable>::call(tag_index, platform, tag_registry, new_tag);
+    }
+
+    virtual bool has_generate_tag_report_proc(void) const
+    {
+        return s_tag_vtable_has_generate_tag_report<t_vtable>::k_value;
+    }
+
+    virtual void generate_tag_report_thunk(long tag_index, c_tag_group_reporter * reporter) const
+    {
+        return s_tag_vtable_has_generate_tag_report<t_vtable>::call(tag_index, reporter);
+    }
+
+    virtual bool has_build_tag_resource_prediction_proc(void) const
+    {
+        return s_tag_vtable_has_build_predicted_tag_resources<t_vtable>::k_value;
+    }
+
+    virtual void build_predicted_tag_resources_thunk(long tag_index, c_tag_resource_predictor * predictor) const
+    {
+        return s_tag_vtable_has_build_predicted_tag_resources<t_vtable>::call(tag_index, predictor);
+    }
+
+    virtual bool has_collect_tag_resource_prediction_proc(void) const
+    {
+        return s_tag_vtable_has_collect_predicted_tag_resources<t_vtable>::k_value;
+    }
+
+    virtual void collect_predicted_tag_resources_thunk(long tag_index, c_tag_resource_prediction_collector * collector) const
+    {
+        return s_tag_vtable_has_collect_predicted_tag_resources<t_vtable>::call(tag_index, collector);
+    }
+
+    virtual bool has_can_group_ever_load_in_game_proc(void) const
+    {
+        return s_tag_vtable_has_can_group_ever_load_in_game<t_vtable>::k_value;
+    }
+
+    virtual bool can_group_ever_load_in_game_thunk(void) const
+    {
+        return s_tag_vtable_has_can_group_ever_load_in_game<t_vtable>::call();
+    }
+
+    virtual bool has_optimize_for_cache_file_proc(void) const
+    {
+        return s_tag_vtable_has_optimize_tag_for_cache_file<t_vtable>::k_value;
+    }
+
+    virtual void optimize_for_cache_file_thunk(long tag_index, e_runtime_platform_type platform, c_cache_file_global_tag_registry * tag_registry, bool new_tag) const
+    {
+        return s_tag_vtable_has_optimize_tag_for_cache_file<t_vtable>::call(tag_index, platform, tag_registry, new_tag);
+    }
+
+    virtual bool has_on_edit_field_proc(void) const
+    {
+        return s_tag_vtable_has_on_edit_field<t_vtable>::k_value;
+    }
+
+    virtual unsigned long on_edit_field_thunk(long tag_index, __int64 locator, s_tag_field const * field) const
+    {
+        return s_tag_vtable_has_on_edit_field<t_vtable>::call(tag_index, locator, field);
+    }
+
+    virtual bool has_estimate_final_resource_size_proc(void) const
+    {
+        return s_tag_vtable_has_estimate_final_resource_size<t_vtable>::k_value;
+    }
+
+    virtual bool estimate_final_resource_size_thunk(long tag_index, s_tag_resource_estimated_size * estimated_size) const
+    {
+        return s_tag_vtable_has_estimate_final_resource_size<t_vtable>::call(tag_index, estimated_size);
+    }
+
+    virtual bool has_valid_for_reload_stage_proc(void) const
+    {
+        return s_tag_vtable_has_valid_for_reload_stage<t_vtable>::k_value;
+    }
+
+    virtual bool valid_for_reload_stage_thunk(e_tag_reload_stage reload_stage) const
+    {
+        return s_tag_vtable_has_valid_for_reload_stage<t_vtable>::call(reload_stage);
+    }
 };
 
 struct s_tag_group_legacy_vtable

@@ -1,0 +1,35 @@
+{
+  "cluster": "recorded_animation_definitions",
+  "description": "recorded animation tag helpers: byte_swap_recording (version switch to v1/current stream byteswap), scenario_get_animation_by_name, and the recorded_animation_block struct vtable-shim dynamic initializer (3 functions, 364 B .text)",
+  "tus": [
+    "src/source/omaha/cutscene/recorded_animation_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cutscene/recorded_animation_definitions.h",
+    "src/source/omaha/cutscene/recorded_animation_playback_v1.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "byte_swap_recording",
+      "symbol": "?byte_swap_recording@@YAXPAX0J_N@Z",
+      "rva": "0x83445808",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_definitions.cpp"
+    },
+    {
+      "name": "scenario_get_animation_by_name",
+      "symbol": "?scenario_get_animation_by_name@@YAFPBUscenario@@PBD@Z",
+      "rva": "0x834458A0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_definitions.cpp"
+    },
+    {
+      "name": "__Erecorded_animation_block_struct_definition_vtable_shim",
+      "symbol": "??__Erecorded_animation_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD2DA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_definitions.cpp"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "cluster": "scenario_map_variant_definitions",
+  "description": "map variant palette tag definitions: postprocess_map_variant_object_variant (clears palette references to tags without multiplayer properties) + 3 legacy tag struct vtable shim initializers (4 functions, 444 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_map_variant_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_map_variant_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_map_variant_object_variant",
+      "symbol": "?postprocess_map_variant_object_variant@@YA_NJPAX_N@Z",
+      "rva": "0x83445940",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_definitions.cpp"
+    },
+    {
+      "name": "__Emap_variant_object_variant_block_struct_definition_vtable_shim",
+      "symbol": "??__Emap_variant_object_variant_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD2DE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_definitions.cpp"
+    },
+    {
+      "name": "__Emap_variant_palette_entry_block_struct_definition_vtable_shim",
+      "symbol": "??__Emap_variant_palette_entry_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD2E18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_definitions.cpp"
+    },
+    {
+      "name": "__Emap_variant_palette_block_struct_definition_vtable_shim",
+      "symbol": "??__Emap_variant_palette_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD2E50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_definitions.cpp"
+    }
+  ]
+}

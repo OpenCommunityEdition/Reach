@@ -124,6 +124,11 @@ public:
         return m_elements;
     }
 
+    static long maximum_count(void)
+    {
+        return k_maximum_count;
+    }
+
     static unsigned int element_size(void)
     {
         return sizeof(t_type);

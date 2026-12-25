@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T08:55:59Z",
+  "updated_at": "2026-12-25T11:02:10Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1259,6 +1259,46 @@
       "tu_file": "src/source/omaha/animations/animation_manager.cpp",
       "category": "time_boxed_partial_probe",
       "reason": "345/390 (90,220B of 138,412B); at least 11 of the 45 missing functions (e.g. 0x831a1b20, 0x831a4c80, 0x831bd168, 0x831bfd88) need a two-step address of a base-class member that locked cl folds into one addi; the rest are unwritten. Source on local branch claude/a122 @ 8d60788a"
+    },
+    {
+      "tu_file": "src/source/omaha/gpu_particle/light_volume_gpu.cpp",
+      "category": "set_flag_temp_spill",
+      "reason": "set_state_value @ 0x826b85b0 (144B, also unmeasurable by the oracle) has the SET_BIT pre-store temp; also .data split looks shifted: proposed beam_gpu 0x85201A80-0x85201DC0, light_volume_gpu 0x85201DC0-0x85201F60, contrail_gpu 0x85201F60-0x85202440. TU not written"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_mix_master.cpp",
+      "category": "discarded_call",
+      "reason": "source_get_output @ 0x835ff370 calls flags.test(3) at +0x1b4 and discards the result; only an empty if reproduces it. 115/116 otherwise"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp",
+      "category": "xdk_file_string",
+      "reason": "158/162 measurable functions match (71,316B), 7 more are exact but unmeasurable. XMLoadFloat3 0x83007df8, XMLoadFloat4 0x83007ee0, XMVectorPermuteControl 0x83008020 and XMVectorPermute 0x83008218 embed the __FILE__ path of xnamathconvert.inl/xnamathvector.inl from the original build machine through XMASSERT; the locked include path gives another string. Source on local branch claude/w8 @ 6bc4145f"
+    },
+    {
+      "tu_file": "src/source/networkinglib/individual_field_preview_data.cpp",
+      "category": "constant_folding",
+      "reason": "get_serialized_size @ 0x84c1b180 keeps two separate adds (+1, +16) that locked cl folds into +17 in every spelling tried. 4/5 otherwise"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/network_team_picker.cpp",
+      "category": "enum_increment_spill",
+      "reason": "network_team_picker_unit_test @ 0x82996238: the 4 enum loop increments store, reload and store the same slot (e.g. +0x1460); locked cl gives that only through a reinterpret_cast<long &> increment. liquify_posse_or_squad @ 0x82989C90 needs an empty then-arm (allowed). 104/105 (63,952B) with natural source. Source on local branch claude/n51 @ b9c32fdd"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/session/network_session_membership.cpp",
+      "category": "elided_empty_if",
+      "reason": "handle_membership_update @ 0x82959C98 (4,348B): same size and instructions, but registers from +0x105C are off by one; only an empty if (critical_failure) with no code in the target reproduces it (probably a compiled-out body). 170/171, 59,320B. Also needs s_network_session_peer uses renamed in game_grief.cpp and simulation_watcher.cpp. Source on local branch claude/n50 @ bc35cc0d"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_helpers.cpp",
+      "category": "dead_branch",
+      "reason": "89/93 (36,628B of 43,136B) with natural source. all_peers_have_main_menu_ready @ 0x82aec378 has a second, unreachable b between the switch dispatch and the first case; only a doubled break reproduces it. update_simulation_aborted @ 0x82aecd40 evaluates a 4-call || chain whose last result is never compared (empty if). setup_initial_participants @ 0x82ae99c0 and pick_teams_internal @ 0x82aee4e0 also need renames in network_session_parameters.h (nested m_parameters) and network_session_membership.h (player_data). Source on local branch claude/n48 @ d80ac740"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "59/60 (11,244B). transport_security_initialize @ 0x8287fd10 passes the address of transport_secure_address_reset_for_new_networking_mode (0x82880318), defined in the same TU; the frozen oracle rejects any non-ADDR32 relocation in the referenced body, though no instruction differs. The same function also needs an unused XNADDR local. Source on local branch claude/q04 @ a4cc9ad3"
     }
   ],
   "sprint_clusters": [
@@ -3234,6 +3274,843 @@
       "text_bytes": 31676,
       "commit": "176b98a",
       "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "data_array_flags_iterator",
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array_flags_iterator.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 1480,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "game_sound_definitions",
+      "tu_file": "src/source/omaha/sound/game_sound_definitions.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 2520,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "game_sound_dispatch",
+      "tu_file": "src/source/omaha/sound/game_sound_dispatch.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "text_bytes": 5364,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "game_sound_transmission",
+      "tu_file": "src/source/omaha/sound/game_sound_transmission.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "text_bytes": 7792,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "http_stream",
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp",
+      "matched_functions": 52,
+      "total_functions": 52,
+      "text_bytes": 7408,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "life_cycle_component_gather",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_component_gather.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "text_bytes": 5688,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_bandwidth_desires",
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 92,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_bandwidth_estimation",
+      "tu_file": "src/source/omaha/networking/logic/network_bandwidth_estimation.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "text_bytes": 10336,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_party",
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "text_bytes": 5276,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_session_membership_interface",
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "text_bytes": 4392,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_storage_constants",
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_constants.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 492,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_storage_machine_file_definitions",
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 2900,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_user_messaging",
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "text_bytes": 3932,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "network_whitelist",
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 4168,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "online_file_identifier_list",
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "text_bytes": 3204,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "online_file_metadata",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_metadata.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "text_bytes": 5996,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "online_session_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp",
+      "matched_functions": 28,
+      "total_functions": 28,
+      "text_bytes": 11100,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "quick_preview",
+      "tu_file": "src/source/networkinglib/quick_preview.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "text_bytes": 2188,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "simulation_game_laser_designation",
+      "tu_file": "src/source/networkinglib/simulation_game_laser_designation.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 832,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "simulation_game_object_index_state_data",
+      "tu_file": "src/source/networkinglib/simulation_game_object_index_state_data.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 5420,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "simulation_priority_display",
+      "tu_file": "src/source/networkinglib/simulation_priority_display.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "text_bytes": 820,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "simulation_profiler",
+      "tu_file": "src/source/networkinglib/simulation_profiler.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 8,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "simulation_profiler_channel_glue",
+      "tu_file": "src/source/networkinglib/simulation_profiler_channel_glue.cpp",
+      "matched_functions": 23,
+      "total_functions": 23,
+      "text_bytes": 3348,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "simulation_profiler_database",
+      "tu_file": "src/source/networkinglib/simulation_profiler_database.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 12,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "simulation_profiler_graph_display",
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 3052,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_cache_file_definitions",
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "text_bytes": 1132,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_clusters",
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "text_bytes": 5860,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_environment_definitions",
+      "tu_file": "src/source/omaha/sound/sound_environment_definitions.cpp",
+      "matched_functions": 102,
+      "total_functions": 102,
+      "text_bytes": 4832,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_manager_platform_playback",
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1696,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_remote",
+      "tu_file": "src/source/omaha/sound/sound_remote.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1204,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_scenery",
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1376,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_tracker_manager",
+      "tu_file": "src/source/omaha/sound/sound_tracker_manager.cpp",
+      "matched_functions": 75,
+      "total_functions": 75,
+      "text_bytes": 13088,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_xaudio_xenon_dsp_manager",
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_dsp_manager.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 8944,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_xaudio_xenon_packet_controller_default",
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2940,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "sound_xaudio_xenon_source_manager",
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_source_manager.cpp",
+      "matched_functions": 87,
+      "total_functions": 87,
+      "text_bytes": 11000,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "voice_repeater",
+      "tu_file": "src/source/networkinglib/voice_repeater.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 20,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "voice_shared_definitions",
+      "tu_file": "src/source/networkinglib/voice_shared_definitions.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 600,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "voice_xenon",
+      "tu_file": "src/source/networkinglib/voice_xenon.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2260,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "xbox_connection_manager",
+      "tu_file": "src/source/omaha/networking/tools/xbox_connection_manager.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 88,
+      "commit": "34c98f7a",
+      "batch": "claude-batch-06"
+    },
+    {
+      "cluster": "life_cycle_state_handler",
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 3964,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "logic_matchmaking_query_builder",
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 18416,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "logic_matchmaking_session_rating",
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_session_rating.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 3768,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_friends",
+      "tu_file": "src/source/omaha/networking/logic/network_friends.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "text_bytes": 7392,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_friends_leaderboard",
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp",
+      "matched_functions": 49,
+      "total_functions": 49,
+      "text_bytes": 10420,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_presence",
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp",
+      "matched_functions": 50,
+      "total_functions": 50,
+      "text_bytes": 8856,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_session_parameters_quality",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_quality.cpp",
+      "matched_functions": 40,
+      "total_functions": 40,
+      "text_bytes": 6156,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "network_session_parameters_voice",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_voice.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "text_bytes": 5372,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_constants_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 3668,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_error",
+      "tu_file": "src/source/omaha/networking/online/online_error.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 1028,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_party_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 868,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 5764,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "simulation_game_action_megalo",
+      "tu_file": "src/source/networkinglib/simulation_game_action_megalo.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 5836,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "voice",
+      "tu_file": "src/source/omaha/networking/online/voice.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 180,
+      "commit": "15cb6293",
+      "batch": "claude-batch-07"
+    },
+    {
+      "cluster": "online_file_catalog_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2488,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_catalog_summary_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_catalog_summary_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2540,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_deleter",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_deleter.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1060,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_details",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_details.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "text_bytes": 4720,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 4440,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_predefined_search_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_predefined_search_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2504,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_predefined_search_summary",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_predefined_search_summary.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2460,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_recommendation_submit",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_recommendation_submit.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2912,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_recommendations_fetch",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_recommendations_fetch.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2788,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_request",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_request.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 616,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_search",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_search.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2376,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_search_listing",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_search_listing.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2496,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_search_summary",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_search_summary.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2396,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_summary_listing",
+      "tu_file": "src/source/networkinglib/online_file_summary_listing.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 3844,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "online_file_tagger",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_tagger.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2836,
+      "commit": "543722b2",
+      "batch": "claude-batch-08"
+    },
+    {
+      "cluster": "life_cycle_component_search",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_component_search.cpp",
+      "matched_functions": 59,
+      "total_functions": 59,
+      "text_bytes": 10136,
+      "commit": "e91b70c4",
+      "batch": "claude-batch-09"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_assemble_team",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_assemble_team.cpp",
+      "matched_functions": 43,
+      "total_functions": 43,
+      "text_bytes": 9872,
+      "commit": "e91b70c4",
+      "batch": "claude-batch-09"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_find_and_assemble_team",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_find_and_assemble_team.cpp",
+      "matched_functions": 39,
+      "total_functions": 39,
+      "text_bytes": 8160,
+      "commit": "e91b70c4",
+      "batch": "claude-batch-09"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_recycle",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_recycle.cpp",
+      "matched_functions": 39,
+      "total_functions": 39,
+      "text_bytes": 14900,
+      "commit": "e91b70c4",
+      "batch": "claude-batch-09"
+    },
+    {
+      "cluster": "network_messages_simulation",
+      "tu_file": "src/source/omaha/networking/messages/network_messages_simulation.cpp",
+      "matched_functions": 31,
+      "total_functions": 31,
+      "text_bytes": 6984,
+      "commit": "e91b70c4",
+      "batch": "claude-batch-09"
+    },
+    {
+      "cluster": "replication_scheduler",
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp",
+      "matched_functions": 57,
+      "total_functions": 57,
+      "text_bytes": 17908,
+      "commit": "e91b70c4",
+      "batch": "claude-batch-09"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_select_host",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_select_host.cpp",
+      "matched_functions": 28,
+      "total_functions": 28,
+      "text_bytes": 5800,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_start",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_start.cpp",
+      "matched_functions": 39,
+      "total_functions": 39,
+      "text_bytes": 12384,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "life_cycle_handler_none",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_none.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "text_bytes": 3680,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "life_cycle_matchmaking_quality",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_matchmaking_quality.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 5320,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "network_broadcast_search",
+      "tu_file": "src/source/omaha/networking/logic/network_broadcast_search.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 6348,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "network_message_gateway",
+      "tu_file": "src/source/omaha/networking/messages/network_message_gateway.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "text_bytes": 9696,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "network_session_manager",
+      "tu_file": "src/source/omaha/networking/session/network_session_manager.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "text_bytes": 3956,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "telnet_console",
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 4164,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "transport_address",
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2864,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "cui_emblem_info_property",
+      "tu_file": "src/source/interfacelib/cui_emblem_info_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 48,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "stop_watch",
+      "tu_file": "src/source/omaha/toolbox/stop_watch.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 404,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "cui_const_wchar_ptr_property",
+      "tu_file": "src/source/interfacelib/cui_const_wchar_ptr_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 132,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "perlin",
+      "tu_file": "src/source/omaha/math/perlin.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 1796,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "rockall_allocator",
+      "tu_file": "src/source/omaha/memory/rockall_allocator.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 368,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "misc_helpers",
+      "tu_file": "src/source/omaha/toolbox/misc_helpers.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 516,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "scenario_map_variant_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_definitions.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 444,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "recorded_animation_definitions",
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_definitions.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 364,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "cui_property_description",
+      "tu_file": "src/source/interfacelib/cui_property_description.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 136,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "cui_active_animation",
+      "tu_file": "src/source/interfacelib/cui_active_animation.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 120,
+      "commit": "09d7525",
+      "batch": "claude-remote-batch-01"
     }
   ]
 }

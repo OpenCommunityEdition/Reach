@@ -46,9 +46,12 @@ struct s_tag_group
 	char const *name;
 	unsigned long flags;
 	unsigned long group_tag;
-	unsigned char pad[8];
+	unsigned long parent_group_tag;
+	short version;
+	bool initialized;
 	c_tag_group_vtable_interface const *vtable;
 	s_tag_block_definition *header_block_definition;
+	long runtime[85];
 };
 
 struct s_tag_stream_definition

@@ -71,6 +71,8 @@ enum e_network_banhammer_upload_failure_type
 
 enum e_online_lsp_service_type
 {
+    _online_lsp_service_type_mass_storage = 2,
+    _online_lsp_service_type_mass_storage_uploads = 3,
     _online_lsp_service_type_5 = 5,
     k_online_lsp_service_type_count = 8
 };
@@ -116,6 +118,14 @@ struct s_host_selection_mode_configuration
     float weights[k_host_selection_factor_count]; // 0xD0..0x12B
 }; // 0x12C
 
+struct s_bandwidth_sample_weight_configuration
+{
+    long minimum_age_days; // 0x0
+    long maximum_age_days; // 0x4
+    float weight_at_minimum_age; // 0x8
+    float weight_at_maximum_age; // 0xC
+}; // 0x10
+
 struct s_host_selection_configuration
 {
     long m_u32_000C; // 0x000C (rel +0x0000)
@@ -160,6 +170,10 @@ struct s_host_selection_configuration
     long m_u32_0424; // 0x0424 (rel +0x0044)
     float m_f32_0428; // 0x0428 (rel +0x0048)
     float m_f32_042C; // 0x042C (rel +0x004C)
+    union
+    {
+    struct
+    {
     long m_u32_0430; // 0x0430 (rel +0x0050)
     long m_u32_0434; // 0x0434 (rel +0x0054)
     float m_f32_0438; // 0x0438 (rel +0x0058)
@@ -176,6 +190,15 @@ struct s_host_selection_configuration
     long m_u32_0464; // 0x0464 (rel +0x0084)
     float m_f32_0468; // 0x0468 (rel +0x0088)
     float m_f32_046C; // 0x046C (rel +0x008C)
+    };
+    struct
+    {
+        s_bandwidth_sample_weight_configuration m_latency_sample_weight; // 0x0430 (rel +0x0050)
+        s_bandwidth_sample_weight_configuration m_packet_loss_sample_weight; // 0x0440 (rel +0x0060)
+        s_bandwidth_sample_weight_configuration m_congested_bandwidth_sample_weight; // 0x0450 (rel +0x0070)
+        s_bandwidth_sample_weight_configuration m_peak_bandwidth_sample_weight; // 0x0460 (rel +0x0080)
+    };
+    };
 }; // 0x464
 
 struct s_simulation_event_configuration

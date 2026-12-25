@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+struct s_transport_secure_identifier;
+
+extern bool logic_qos_reply_manager_session_data_set_for_group(s_transport_secure_identifier const * session_id);
+
 /* ---------- globals */
 
 /* ---------- public code */

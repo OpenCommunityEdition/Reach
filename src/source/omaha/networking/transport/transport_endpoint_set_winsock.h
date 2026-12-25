@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern char const * winsock_error_to_string_no_default(int error);
+
 /* ---------- globals */
 
 /* ---------- public code */

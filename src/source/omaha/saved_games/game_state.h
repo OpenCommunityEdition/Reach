@@ -20,6 +20,7 @@ extern void game_state_security_write_signature(bool use_insecure_signature, voi
 extern void game_state_security_invalidate_signature(void);
 extern bool game_state_security_verify_signature_secure(void * header);
 extern bool game_state_security_verify_signature_insecure(void * header);
+extern bool game_state_is_locked(void);
 
 /* ---------- globals */
 

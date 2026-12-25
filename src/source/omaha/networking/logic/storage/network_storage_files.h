@@ -83,6 +83,37 @@ public:
     s_online_file_manifest_runtime const * get(void) const;
 };
 
+template<long k_buffer_size>
+class c_stored_buffer_network_storage_file :
+    public c_network_storage_file_base
+{
+public:
+    unsigned char const * get(long * out_buffer_length) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(418, ready_with_data());
+        *out_buffer_length = m_buffer_length;
+        return m_buffer;
+    }
+
+protected:
+    unsigned char m_pad_38[0x14]; // 0x38
+    unsigned char m_buffer[k_buffer_size]; // 0x4C
+    long m_buffer_length;
+};
+
+template<long k_buffer_size>
+class c_network_storage_file_user :
+    public c_stored_buffer_network_storage_file<k_buffer_size>
+{
+};
+
+struct s_network_storage_user_files
+{
+    c_network_storage_file_user<11029> user_file; // 0x0
+    unsigned char m_pad_2B68[0x31A8]; // 0x2B68
+    // recent players file at 0x5D10
+};
+
 struct s_network_storage_title_files
 {
     unsigned char m_pad_00[0x10F84];
@@ -94,6 +125,7 @@ struct s_network_storage_title_files
 /* ---------- prototypes */
 
 extern s_network_storage_title_files * network_storage_files_get_title_files(void);
+extern s_network_storage_user_files * network_storage_files_get_user_files(unsigned __int64 user_xuid);
 extern bool create_configuration_file(char const * filename, void const * buffer, long size);
 
 /* ---------- globals */

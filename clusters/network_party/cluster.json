@@ -1,0 +1,264 @@
+{
+  "cluster": "network_party",
+  "description": "Xbox LIVE party membership tracking, split into local and non-local users (36 functions, 5276B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_party.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/network_party.h"
+  ],
+  "functions": [
+    {
+      "name": "network_party_initialize",
+      "symbol": "?network_party_initialize@@YA_NXZ",
+      "rva": "0x828ab288",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_memory_initialize",
+      "symbol": "?network_party_memory_initialize@@YAXW4e_map_memory_configuration@@@Z",
+      "rva": "0x828ab290",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_memory_dispose",
+      "symbol": "?network_party_memory_dispose@@YAXXZ",
+      "rva": "0x828ab2b8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_dispose",
+      "symbol": "?network_party_dispose@@YAXXZ",
+      "rva": "0x828ab2d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_update",
+      "symbol": "?network_party_update@@YAXXZ",
+      "rva": "0x828ab308",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_notify_party_state_changed",
+      "symbol": "?network_party_notify_party_state_changed@@YAXXZ",
+      "rva": "0x828ab4d8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_get_membership",
+      "symbol": "?network_party_get_membership@@YA_NPAUs_online_party@@@Z",
+      "rva": "0x828ab518",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_get_membership_local",
+      "symbol": "?network_party_get_membership_local@@YA_NPAUs_online_party@@@Z",
+      "rva": "0x828ab5c0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_get_membership_non_local",
+      "symbol": "?network_party_get_membership_non_local@@YA_NPAUs_online_party@@@Z",
+      "rva": "0x828ab668",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_initialize_internal",
+      "symbol": "?network_party_initialize_internal@@YAXXZ",
+      "rva": "0x828ab710",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_initialize_state",
+      "symbol": "?network_party_initialize_state@@YAXXZ",
+      "rva": "0x828ab800",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "network_party_dispose_internal",
+      "symbol": "?network_party_dispose_internal@@YAXXZ",
+      "rva": "0x828ab830",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_party_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_network_party_flags@@@Z",
+      "rva": "0x828ab8b8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_party_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_network_party_flags@@_N@Z",
+      "rva": "0x828ab970",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_party_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_network_party_flags@@@Z",
+      "rva": "0x828aba48",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_party_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_network_party_flags@@@Z",
+      "rva": "0x828aba90",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eb3bb0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eb3c50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eb3c80",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eb3e60",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eb3e78",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eb41f8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eb4328",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eb4340",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eb43b0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eb4478",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84eb44a8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84eb4588",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84eb45b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84eb45e8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84eb4750",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84eb4780",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84eb47b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84eb47e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84eb4810",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84eb4840",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_party.cpp"
+    }
+  ]
+}

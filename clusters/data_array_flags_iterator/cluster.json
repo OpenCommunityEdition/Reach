@@ -1,0 +1,26 @@
+{
+  "cluster": "data_array_flags_iterator",
+  "description": "Data array iteration filtered by a word of flags in each datum (2 functions, 1480B .text)",
+  "tus": [
+    "src/source/foundation/baselib/datatypes/data_array_flags_iterator.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/data_array_flags_iterator.h"
+  ],
+  "functions": [
+    {
+      "name": "data_iterator_next_with_word_flags",
+      "symbol": "?data_iterator_next_with_word_flags@@YAPAXPAUs_data_iterator@@JGG@Z",
+      "rva": "0x8372f438",
+      "size_bytes": 1060,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array_flags_iterator.cpp"
+    },
+    {
+      "name": "data_next_absolute_index_with_word_flags",
+      "symbol": "?data_next_absolute_index_with_word_flags@@YAJPBUs_data_array@@JJGG@Z",
+      "rva": "0x8372f860",
+      "size_bytes": 420,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array_flags_iterator.cpp"
+    }
+  ]
+}

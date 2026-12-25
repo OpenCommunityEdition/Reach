@@ -13,6 +13,7 @@
 
 struct s_damage_owner;
 struct s_location;
+struct s_cluster_reference;
 
 /* ---------- constants */
 
@@ -107,7 +108,9 @@ struct s_object_data
     c_flags_no_init<e_object_physics_flags, unsigned long, k_object_physics_flag_count> physics_flags;
     unsigned char padE0[0xE4 - 0xE0];
     short water_ticks;
-    unsigned char padE6[0x108 - 0xE6];
+    unsigned char padE6[0x100 - 0xE6];
+    long simulation_object_glue_index; // 0x100
+    unsigned char pad104[0x108 - 0x104];
     long m_unknown_108;
     unsigned char pad10C[0x30];
     c_flags_no_init<e_object_damage_flags, unsigned long, k_object_damage_flag_count> damage_flags;
@@ -231,7 +234,14 @@ struct s_object_definition
     long model_definition_index;
 };
 
+struct object_cluster_iterator
+{
+    long storage[3];
+};
+
 /* ---------- globals */
+
+extern bool debug_objects_sound_spheres;
 
 extern __declspec(thread) s_data_array * object_header_data;
 extern bool debug_objects_sentinel_physics_ignore_lag;
@@ -260,6 +270,9 @@ extern long objects_in_sphere_attached(long object_index, unsigned long search_f
 extern long unit_get_current_or_last_weak_player_index(long unit_index);
 
 extern real_point3d * object_get_origin(long object_index, real_point3d * origin);
+extern void object_get_orientation(long object_index, vector3d * forward, vector3d * up);
+extern s_cluster_reference object_get_first_cluster(object_cluster_iterator * iterator, long object_index);
+extern s_cluster_reference object_get_next_cluster(object_cluster_iterator * iterator, long object_index);
 extern void object_get_bounding_sphere(long object_index, real_point3d * center, float * radius);
 extern long object_get_ultimate_parent(long object_index);
 extern real_point3d * object_get_origin_interpolated(long object_index, real_point3d * origin);

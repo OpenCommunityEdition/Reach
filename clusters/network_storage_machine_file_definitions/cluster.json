@@ -1,0 +1,103 @@
+{
+  "cluster": "network_storage_machine_file_definitions",
+  "description": "machine locality encode, decode and sanitize (13 functions, 2900B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "machine_locality_encode",
+      "symbol": "?machine_locality_encode@@YAXPAVc_bitstream@@PBUs_machine_locality@@@Z",
+      "rva": "0x82acbd20",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "machine_locality_decode",
+      "symbol": "?machine_locality_decode@@YA_NPAVc_bitstream@@PAUs_machine_locality@@@Z",
+      "rva": "0x82acbd60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "machine_locality_sanitize",
+      "symbol": "?machine_locality_sanitize@@YAXPAUs_machine_locality@@@Z",
+      "rva": "0x82acbda8",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f15960",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f15a00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f15a30",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f15c10",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f15c28",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f15fa8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f160d8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f160f0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f16160",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f16228",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/storage/game/network_storage_machine_file_definitions.cpp"
+    }
+  ]
+}

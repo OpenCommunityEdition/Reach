@@ -21,6 +21,12 @@ enum
     k_string_id_namespace_mask = 0x1FFFF,
 };
 
+enum
+{
+    _string_id_empty_string = 0x0,
+    _string_id_dry = 0x12F,
+};
+
 /* ---------- definitions */
 
 class c_allocation_interface;

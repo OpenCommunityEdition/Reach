@@ -1,0 +1,110 @@
+{
+  "cluster": "online_file_listing",
+  "description": "Online file listing download, fileshare item chunk validation and message access (14 functions, 4440B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/files/online_file_listing.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/files/online_file_listing.h"
+  ],
+  "functions": [
+    {
+      "name": "update@c_online_file_listing",
+      "symbol": "?update@c_online_file_listing@@QAAXXZ",
+      "rva": "0x84c17990",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "process_response@c_online_file_listing",
+      "symbol": "?process_response@c_online_file_listing@@AAA_NJ@Z",
+      "rva": "0x84c17b70",
+      "size_bytes": 820,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "process_fileshare_items@c_online_file_listing",
+      "symbol": "?process_fileshare_items@c_online_file_listing@@AAAPBUs_online_file_listing@@PBDJ@Z",
+      "rva": "0x84c17ea8",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "get_message@c_online_file_listing",
+      "symbol": "?get_message@c_online_file_listing@@QBA_NPAV?$c_static_wchar_string@$0BAA@@@@Z",
+      "rva": "0x84c18108",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "set_bounded@c_static_wchar_string",
+      "symbol": "?set_bounded@?$c_static_wchar_string@$0BAA@@@QAAXPB_WJ@Z",
+      "rva": "0x84c181e8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8510c5e8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8510c688",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8510c6b8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8510c898",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8510c8b0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8510cc30",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8510cd60",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8510cd78",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8510cde8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_listing.cpp"
+    }
+  ]
+}

@@ -20,7 +20,12 @@
 
 enum e_sound_speaker
 {
+    _speaker_front_left = 0,
+    _speaker_front_right = 1,
+    _speaker_back_left = 2,
+    _speaker_back_right = 3,
     k_number_of_positional_speakers = 4,
+    _speaker_center = 4,
     k_number_of_positional_speakers_plus_center = 5,
 };
 
@@ -39,6 +44,7 @@ struct s_sound_transmission_envelope
 
 /* ---------- prototypes */
 
+float power_2(float exponent);
 float power(float base, float exponent);
 float calculate_individual_positional_speaker_gain(vector3d const * localized_and_normalized_sound_position, e_sound_speaker speaker_index, bool use_exp);
 float calculate_individual_positional_speaker_gain_vap(vector3d const * localized_and_normalized_sound_position, e_sound_speaker speaker_index);

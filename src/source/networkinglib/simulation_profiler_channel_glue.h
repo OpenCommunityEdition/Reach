@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+class c_network_channel;
+
 /* ---------- prototypes */
+
+extern long simulation_profiler_channel_glue_get_machine_index(c_network_channel const * channel);
 
 /* ---------- globals */
 

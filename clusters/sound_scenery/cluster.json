@@ -1,0 +1,61 @@
+{
+  "cluster": "sound_scenery",
+  "description": "sound scenery objects (7 functions, 1376B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_scenery.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_scenery.h"
+  ],
+  "functions": [
+    {
+      "name": "sound_scenery_new",
+      "symbol": "?sound_scenery_new@@YA_NJPAUs_object_placement_data@@PA_N@Z",
+      "rva": "0x8322be38",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp"
+    },
+    {
+      "name": "sound_scenery_place",
+      "symbol": "?sound_scenery_place@@YAXJPBUs_scenario_sound_scenery@@@Z",
+      "rva": "0x8322be50",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp"
+    },
+    {
+      "name": "sound_scenery_render_debug",
+      "symbol": "?sound_scenery_render_debug@@YAXJ@Z",
+      "rva": "0x8322bf30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp"
+    },
+    {
+      "name": "sound_scenery_render_debug_direct",
+      "symbol": "?sound_scenery_render_debug_direct@@YAXJ@Z",
+      "rva": "0x8322bf68",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp"
+    },
+    {
+      "name": "sound_scenery_compute_bounding_sphere_radius",
+      "symbol": "?sound_scenery_compute_bounding_sphere_radius@@YAMJ@Z",
+      "rva": "0x8322c118",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp"
+    },
+    {
+      "name": "sound_scenery_compute_activation",
+      "symbol": "?sound_scenery_compute_activation@@YA_NJPBUs_game_cluster_bit_vectors@@PA_N@Z",
+      "rva": "0x8322c200",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f96f80",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_scenery.cpp"
+    }
+  ]
+}

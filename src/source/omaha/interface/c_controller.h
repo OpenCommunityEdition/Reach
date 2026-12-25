@@ -4,10 +4,20 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\input\controllers.h"
 #include "omaha\interface\c_player_profile.h"
+#include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
+
+enum e_controller_monitor_flags
+{
+    _controller_monitor_signed_in_to_live_bit = 0,
+    _controller_monitor_flag_1_bit = 1,
+    _controller_monitor_guest_bit = 2,
+    k_controller_monitor_flags_count = 3,
+};
 
 /* ---------- definitions */
 
@@ -15,14 +25,54 @@ class c_controller_interface
 {
 public:
     bool in_use(void) const;
+    e_output_user_index get_output_user_index(void) const;
     bool is_signed_in_to_live(void) const;
     unsigned __int64 const get_player_xuid(void) const;
     wchar_t const * get_display_name(void) const;
 };
 
+class c_controller_monitor
+{
+public:
+    enum e_controller_change_notification_flags
+    {
+        _controller_being_monitored_bit = 0,
+        k_controller_change_notification_flags_count = 1,
+    };
+
+    struct s_controller_monitor_controller
+    {
+        c_flags<e_controller_change_notification_flags, unsigned char, k_controller_change_notification_flags_count> flags;
+        unsigned __int64 xuid;
+        unsigned long monitor_start_time;
+    };
+
+    c_controller_monitor(void);
+
+    virtual bool controller_should_be_monitored(e_controller_index controller_index, c_flags<e_controller_monitor_flags, unsigned char, k_controller_monitor_flags_count> flags) = 0;
+    virtual void handle_controller_sign_in(e_controller_index controller_index) = 0;
+    virtual void handle_controller_sign_out(e_controller_index controller_index) = 0;
+
+    bool controller_being_monitored(e_controller_index controller_index) const;
+    unsigned __int64 controller_get_xuid(e_controller_index controller_index) const;
+    unsigned long controller_get_monitored_time_milliseconds(e_controller_index controller_index) const;
+    void notify_controller_sign_in(e_controller_index controller_index, c_flags<e_controller_monitor_flags, unsigned char, k_controller_monitor_flags_count> flags);
+    void notify_controller_sign_out(e_controller_index controller_index);
+    void notify_controller_state_changed(e_controller_index controller_index, c_flags<e_controller_monitor_flags, unsigned char, k_controller_monitor_flags_count> flags);
+
+private:
+    void controller_start_monitor(e_controller_index controller_index);
+    void controller_stop_monitor(e_controller_index controller_index);
+
+    s_static_array<s_controller_monitor_controller, k_number_of_controllers> m_controllers;
+};
+
 /* ---------- prototypes */
 
 extern c_controller_interface * controller_get(e_controller_index controller_index);
+extern e_controller_index get_controller_index_from_xuid(unsigned __int64 player_xuid);
+extern bool controller_change_notification_register(c_controller_monitor * controller_monitor);
+extern bool controller_change_notification_unregister(c_controller_monitor * controller_monitor);
 
 /* ---------- globals */
 

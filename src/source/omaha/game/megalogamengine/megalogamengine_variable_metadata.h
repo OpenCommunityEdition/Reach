@@ -82,6 +82,8 @@ struct s_variable_metadata
     bool is_valid(void) const;
     void encode(c_bitstream * packet) const;
     void decode(c_bitstream * packet);
+    long get_variable_count(e_variable_type variable_type) const;
+    e_megalo_variable_network_state get_variable_network_state(e_variable_type variable_type, unsigned char variable_index) const;
 };
 
 /* ---------- prototypes */

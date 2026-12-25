@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_leaderboard_high_score_column_count = 32
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

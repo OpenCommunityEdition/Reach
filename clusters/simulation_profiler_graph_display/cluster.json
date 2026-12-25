@@ -1,0 +1,166 @@
+{
+  "cluster": "simulation_profiler_graph_display",
+  "description": "Simulation profiler graph display stub and header static initializers (22 functions, 3052B .text)",
+  "tus": [
+    "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/simulation_profiler_graph_display.h"
+  ],
+  "functions": [
+    {
+      "name": "simulation_profiler_graph_display_enable_for_high_level_use",
+      "symbol": "?simulation_profiler_graph_display_enable_for_high_level_use@@YAXXZ",
+      "rva": "0x84c15408",
+      "size_bytes": 4,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x85108c60",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x85108c80",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85108ca0",
+      "size_bytes": 156,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85108d40",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85108d70",
+      "size_bytes": 476,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85108f50",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85108f68",
+      "size_bytes": 892,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x851092e8",
+      "size_bytes": 300,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85109418",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85109430",
+      "size_bytes": 108,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x851094a0",
+      "size_bytes": 200,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85109568",
+      "size_bytes": 48,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x85109598",
+      "size_bytes": 48,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x851095c8",
+      "size_bytes": 360,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x85109730",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x85109760",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x85109790",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x851097c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x851097f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x85109820",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x85109850",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/simulation_profiler_graph_display.cpp"
+    }
+  ]
+}

@@ -12,6 +12,8 @@
 
 extern void main_time_restore(long game_state_proc_flags);
 extern void main_time_reset(void);
+extern __int64 main_time_get_absolute(void);
+extern long main_time_get_absolute_rate(void);
 
 /* ---------- globals */
 

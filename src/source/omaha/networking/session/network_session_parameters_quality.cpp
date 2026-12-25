@@ -1,6 +1,16 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\session\\network_session_parameters_quality.cpp"
+
 /* ---------- headers */
 
 #include "omaha\networking\session\network_session_parameters_quality.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\memory\bitstream.h"
+
+#include <string.h>
 
 /* ---------- constants */
 
@@ -12,254 +22,212 @@
 
 /* ---------- public code */
 
+c_network_session_parameter_live_quality::c_network_session_parameter_live_quality(void)
+{
+    clear_internal();
+}
+
+void c_network_session_parameter_live_quality::notify_clear(void)
+{
+    clear_internal();
+}
+
+void c_network_session_parameter_live_quality::get_change_request_payload(
+    long peer_index,
+    long leader_peer_index,
+    void * payload_out) const
+{
+    s_network_quality_change_request_payload * request = static_cast<s_network_quality_change_request_payload *>(payload_out);
+    request->peer_index = peer_index;
+    request->quality = m_request_data.peers[peer_index];
+}
+
+long c_network_session_parameter_live_quality::get_change_request_payload_size(void) const
+{
+    return sizeof(s_network_quality_change_request_payload);
+}
+
+bool c_network_session_parameter_live_quality::handle_change_request_payload(void const * payload)
+{
+    s_network_quality_change_request_payload const * request = static_cast<s_network_quality_change_request_payload const *>(payload);
+    m_parameter_data.peers[request->peer_index] = request->quality;
+    return true;
+}
+
+void c_network_session_parameter_live_quality::validate_buffer(
+    long size,
+    void const * buffer,
+    void * old_buffer,
+    void * new_buffer)
+{
+}
+
+void c_network_session_parameter_live_quality::clear_internal(void)
+{
+    m_parameter_data.clear();
+    m_request_data.clear();
+}
+
+void network_quality_encode_update_function(
+    c_bitstream * packet,
+    void const * payload,
+    long payload_bytes)
+{
+    s_network_quality_live_for_all_peers const * quality = static_cast<s_network_quality_live_for_all_peers const *>(payload);
+    assert_tag_debug_untracked_jul_11_2011(91, payload_bytes==sizeof(s_network_quality_live_for_all_peers));
+    for (long peer_index = 0; peer_index < 16; peer_index++)
+    {
+        quality->peers[peer_index].encode(packet);
+    }
+}
+
+bool network_quality_decode_update_function(
+    c_bitstream * packet,
+    void * payload,
+    long payload_bytes)
+{
+    bool success = true;
+    s_network_quality_live_for_all_peers * live_quality = static_cast<s_network_quality_live_for_all_peers *>(payload);
+    assert_tag_debug_untracked_jul_11_2011(109, payload_bytes==sizeof(s_network_quality_live_for_all_peers));
+    for (long peer_index = 0; peer_index < 16; peer_index++)
+    {
+        live_quality->peers[peer_index].decode(packet);
+    }
+    success = success && !packet->error_occurred();
+    return success;
+}
+
+bool network_quality_compare_update_function(
+    void * old_update_message,
+    void * new_update_message,
+    long update_message_size)
+{
+    bool success = true;
+    s_network_quality_live_for_all_peers * old_quality = static_cast<s_network_quality_live_for_all_peers *>(old_update_message);
+    s_network_quality_live_for_all_peers * new_quality = static_cast<s_network_quality_live_for_all_peers *>(new_update_message);
+    assert_tag_debug_untracked_jul_11_2011(130, update_message_size==sizeof(s_network_quality_live_for_all_peers));
+    for (long peer_index = 0; peer_index < 16; peer_index++)
+    {
+        success = success && old_quality->peers[peer_index].compare_and_sanitize(&new_quality->peers[peer_index]);
+    }
+    return success;
+}
+
+void network_quality_encode_change_request_function(
+    c_bitstream * packet,
+    void const * payload,
+    long payload_bytes)
+{
+    s_network_quality_change_request_payload const * request = static_cast<s_network_quality_change_request_payload const *>(payload);
+    assert_tag_debug_untracked_jul_11_2011(150, payload_bytes==sizeof(s_network_quality_change_request_payload));
+    packet->write_index<16>("peer_index", request->peer_index);
+    request->quality.encode(packet);
+}
+
+bool network_quality_decode_change_request_function(
+    c_bitstream * packet,
+    void * payload,
+    long payload_bytes)
+{
+    bool success = true;
+    s_network_quality_change_request_payload * request = static_cast<s_network_quality_change_request_payload *>(payload);
+    assert_tag_debug_untracked_jul_11_2011(166, payload_bytes==sizeof(s_network_quality_change_request_payload));
+    request->peer_index = packet->read_index<16>("peer_index");
+    request->quality.decode(packet);
+    success = success && !packet->error_occurred();
+    return success;
+}
+
+bool network_quality_compare_change_request_function(
+    void * old_update_message,
+    void * new_update_message,
+    long update_message_size)
+{
+    bool success = true;
+    s_network_quality_change_request_payload * old_quality = static_cast<s_network_quality_change_request_payload *>(old_update_message);
+    s_network_quality_change_request_payload * new_quality = static_cast<s_network_quality_change_request_payload *>(new_update_message);
+    assert_tag_debug_untracked_jul_11_2011(185, update_message_size==sizeof(s_network_quality_change_request_payload));
+    success = success && old_quality->quality.compare_and_sanitize(&new_quality->quality);
+    return success;
+}
+
+void session_parameter_network_quality_request_change(
+    c_network_session_parameter_live_quality * parameter,
+    s_network_quality_live const * quality,
+    long peer_index)
+{
+    if (parameter->get_allowed())
+    {
+        s_network_quality_live_for_all_peers const * current_quality = parameter->get();
+        s_network_quality_live_for_all_peers requested_quality;
+        requested_quality = *current_quality;
+        requested_quality.peers[peer_index] = *quality;
+        requested_quality.peers[peer_index].sanitize_for_encode();
+        parameter->request_change(&requested_quality);
+    }
+    else
+    {
+        generate_event(
+            _event_warning,
+            "networking:session_parameters: cannot request change to network quality because get_allowed is false.");
+    }
+}
+
+void s_network_quality_live_for_all_peers::clear(void)
+{
+    memset(this, 0, sizeof(*this));
+}
+
+void scoreboard_quality_encode_function(
+    c_bitstream * packet,
+    void const * payload,
+    long payload_bytes)
+{
+    s_network_session_parameter_scoreboard_quality const * quality = static_cast<s_network_session_parameter_scoreboard_quality const *>(payload);
+    assert_tag_debug_untracked_jul_11_2011(229, payload_bytes==sizeof(s_network_session_parameter_scoreboard_quality));
+    for (long peer_index = 0; peer_index < quality->peer_quality.get_count(); peer_index++)
+    {
+        packet->write_quantized_real("quality", quality->peer_quality[peer_index], 0.0f, 1.0f, 5, false, true);
+    }
+}
+
+bool scoreboard_quality_decode_function(
+    c_bitstream * packet,
+    void * payload,
+    long payload_bytes)
+{
+    s_network_session_parameter_scoreboard_quality * quality = static_cast<s_network_session_parameter_scoreboard_quality *>(payload);
+    assert_tag_debug_untracked_jul_11_2011(245, payload_bytes==sizeof(s_network_session_parameter_scoreboard_quality));
+    for (long peer_index = 0; peer_index < quality->peer_quality.get_count(); peer_index++)
+    {
+        quality->peer_quality[peer_index] = packet->read_quantized_real("quality", 0.0f, 1.0f, 5, false, true);
+    }
+    return true;
+}
+
+bool scoreboard_quality_compare_function(
+    void * old_update_message,
+    void * new_update_message,
+    long update_message_size)
+{
+    bool success = true;
+    s_network_session_parameter_scoreboard_quality * old_quality = static_cast<s_network_session_parameter_scoreboard_quality *>(old_update_message);
+    s_network_session_parameter_scoreboard_quality * new_quality = static_cast<s_network_session_parameter_scoreboard_quality *>(new_update_message);
+    assert_tag_debug_untracked_jul_11_2011(266, update_message_size==sizeof(s_network_session_parameter_scoreboard_quality));
+    for (long peer_index = 0; peer_index < old_quality->peer_quality.get_count(); peer_index++)
+    {
+        success = success && c_bitstream::compare_quantized_reals(old_quality->peer_quality[peer_index], new_quality->peer_quality[peer_index], 0.0f, 1.0f, 5, false, true, false);
+        if (success)
+        {
+            old_quality->peer_quality[peer_index] = new_quality->peer_quality[peer_index];
+        }
+    }
+    return success;
+}
+
+void s_network_session_parameter_scoreboard_quality::initialize(void)
+{
+    peer_quality.set_all(1.0f);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// long volatile `public: virtual struct s_network_quality_live_for_all_peers const * __cdecl c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::get(void) const'::`8'::x_event_category_index; // "?x_event_category_index@?7??get@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UBAPBUs_network_quality_live_for_all_peers@@XZ@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::set(struct s_network_quality_live_for_all_peers const *)'::`30'::x_event_category_index; // "?x_event_category_index@?BO@??set@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::set(struct s_network_quality_live_for_all_peers const *)'::`15'::x_event_category_index; // "?x_event_category_index@?P@??set@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::request_change(struct s_network_quality_live_for_all_peers const *)'::`34'::x_event_category_index; // "?x_event_category_index@?CC@??request_change@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z@4JC"
-// long volatile `public: virtual bool __cdecl c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::request_change(struct s_network_quality_live_for_all_peers const *)'::`15'::x_event_category_index; // "?x_event_category_index@?P@??request_change@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z@4JC"
-
-// public: c_network_session_parameter_live_quality::c_network_session_parameter_live_quality(void);
-// public: c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>(void);
-// public: virtual void c_network_session_parameter_live_quality::notify_clear(void);
-// private: virtual void c_network_session_parameter_live_quality::get_change_request_payload(long, long, void *) const;
-// private: virtual long c_network_session_parameter_live_quality::get_change_request_payload_size(void) const;
-// private: virtual bool c_network_session_parameter_live_quality::handle_change_request_payload(void const *);
-// private: virtual void c_network_session_parameter_live_quality::validate_buffer(long, void const *, void *, void *);
-// private: void c_network_session_parameter_live_quality::clear_internal(void);
-// void network_quality_encode_update_function(class c_bitstream *, void const *, long);
-// bool network_quality_decode_update_function(class c_bitstream *, void *, long);
-// bool network_quality_compare_update_function(void *, void *, long);
-// void network_quality_encode_change_request_function(class c_bitstream *, void const *, long);
-// bool network_quality_decode_change_request_function(class c_bitstream *, void *, long);
-// bool network_quality_compare_change_request_function(void *, void *, long);
-// void session_parameter_network_quality_request_change(class c_network_session_parameter_live_quality *, struct s_network_quality_live const *, long);
-// public: void s_network_quality_live_for_all_peers::clear(void);
-// void scoreboard_quality_encode_function(class c_bitstream *, void const *, long);
-// bool scoreboard_quality_decode_function(class c_bitstream *, void *, long);
-// bool scoreboard_quality_compare_function(void *, void *, long);
-// public: void s_network_session_parameter_scoreboard_quality::initialize(void);
-// public: c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>(void);
-// protected: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::notify_reset_peer_state(long);
-// protected: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::notify_clear(void);
-// protected: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::notify_transition_state_to_become_host(void);
-// private: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_update_payload(long, void *) const;
-// private: virtual long c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_update_payload_size(void) const;
-// private: virtual bool c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::handle_update_payload(void const *);
-// private: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_change_request_payload(long, long, void *) const;
-// private: virtual long c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_change_request_payload_size(void) const;
-// private: virtual bool c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::handle_change_request_payload(void const *);
-// public: virtual struct s_network_quality_live_for_all_peers const * c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::get(void) const;
-// public: virtual struct s_network_quality_live_for_all_peers const * c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::get_request(void) const;
-// public: virtual bool c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::set(struct s_network_quality_live_for_all_peers const *);
-// public: virtual bool c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::request_change(struct s_network_quality_live_for_all_peers const *);
-// public: struct s_network_quality_live const & s_static_array<struct s_network_quality_live, 16>::operator[]<long>(long) const;
-// public: struct s_network_quality_live & s_static_array<struct s_network_quality_live, 16>::operator[]<long>(long);
-// protected: void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::validate(void);
-// protected: void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::validate_request(void);
-// private: void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::clear_internal(void);
-// public: static bool s_static_array<struct s_network_quality_live, 16>::valid<long>(long);
-
-//public: c_network_session_parameter_live_quality::c_network_session_parameter_live_quality(void)
-//{
-//    mangled_ppc("??0c_network_session_parameter_live_quality@@QAA@XZ");
-//};
-
-//public: c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>(void)
-//{
-//    mangled_ppc("??0?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@QAA@XZ");
-//};
-
-//public: virtual void c_network_session_parameter_live_quality::notify_clear(void)
-//{
-//    mangled_ppc("?notify_clear@c_network_session_parameter_live_quality@@UAAXXZ");
-//};
-
-//private: virtual void c_network_session_parameter_live_quality::get_change_request_payload(long, long, void *) const
-//{
-//    mangled_ppc("?get_change_request_payload@c_network_session_parameter_live_quality@@EBAXJJPAX@Z");
-//};
-
-//private: virtual long c_network_session_parameter_live_quality::get_change_request_payload_size(void) const
-//{
-//    mangled_ppc("?get_change_request_payload_size@c_network_session_parameter_live_quality@@EBAJXZ");
-//};
-
-//private: virtual bool c_network_session_parameter_live_quality::handle_change_request_payload(void const *)
-//{
-//    mangled_ppc("?handle_change_request_payload@c_network_session_parameter_live_quality@@EAA_NPBX@Z");
-//};
-
-//private: virtual void c_network_session_parameter_live_quality::validate_buffer(long, void const *, void *, void *)
-//{
-//    mangled_ppc("?validate_buffer@c_network_session_parameter_live_quality@@EAAXJPBXPAX1@Z");
-//};
-
-//private: void c_network_session_parameter_live_quality::clear_internal(void)
-//{
-//    mangled_ppc("?clear_internal@c_network_session_parameter_live_quality@@AAAXXZ");
-//};
-
-//void network_quality_encode_update_function(class c_bitstream *, void const *, long)
-//{
-//    mangled_ppc("?network_quality_encode_update_function@@YAXPAVc_bitstream@@PBXJ@Z");
-//};
-
-//bool network_quality_decode_update_function(class c_bitstream *, void *, long)
-//{
-//    mangled_ppc("?network_quality_decode_update_function@@YA_NPAVc_bitstream@@PAXJ@Z");
-//};
-
-//bool network_quality_compare_update_function(void *, void *, long)
-//{
-//    mangled_ppc("?network_quality_compare_update_function@@YA_NPAX0J@Z");
-//};
-
-//void network_quality_encode_change_request_function(class c_bitstream *, void const *, long)
-//{
-//    mangled_ppc("?network_quality_encode_change_request_function@@YAXPAVc_bitstream@@PBXJ@Z");
-//};
-
-//bool network_quality_decode_change_request_function(class c_bitstream *, void *, long)
-//{
-//    mangled_ppc("?network_quality_decode_change_request_function@@YA_NPAVc_bitstream@@PAXJ@Z");
-//};
-
-//bool network_quality_compare_change_request_function(void *, void *, long)
-//{
-//    mangled_ppc("?network_quality_compare_change_request_function@@YA_NPAX0J@Z");
-//};
-
-//void session_parameter_network_quality_request_change(class c_network_session_parameter_live_quality *, struct s_network_quality_live const *, long)
-//{
-//    mangled_ppc("?session_parameter_network_quality_request_change@@YAXPAVc_network_session_parameter_live_quality@@PBUs_network_quality_live@@J@Z");
-//};
-
-//public: void s_network_quality_live_for_all_peers::clear(void)
-//{
-//    mangled_ppc("?clear@s_network_quality_live_for_all_peers@@QAAXXZ");
-//};
-
-//void scoreboard_quality_encode_function(class c_bitstream *, void const *, long)
-//{
-//    mangled_ppc("?scoreboard_quality_encode_function@@YAXPAVc_bitstream@@PBXJ@Z");
-//};
-
-//bool scoreboard_quality_decode_function(class c_bitstream *, void *, long)
-//{
-//    mangled_ppc("?scoreboard_quality_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z");
-//};
-
-//bool scoreboard_quality_compare_function(void *, void *, long)
-//{
-//    mangled_ppc("?scoreboard_quality_compare_function@@YA_NPAX0J@Z");
-//};
-
-//public: void s_network_session_parameter_scoreboard_quality::initialize(void)
-//{
-//    mangled_ppc("?initialize@s_network_session_parameter_scoreboard_quality@@QAAXXZ");
-//};
-
-//public: c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>(void)
-//{
-//    mangled_ppc("??0?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@QAA@XZ");
-//};
-
-//protected: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::notify_reset_peer_state(long)
-//{
-//    mangled_ppc("?notify_reset_peer_state@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@MAAXJ@Z");
-//};
-
-//protected: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::notify_clear(void)
-//{
-//    mangled_ppc("?notify_clear@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@MAAXXZ");
-//};
-
-//protected: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::notify_transition_state_to_become_host(void)
-//{
-//    mangled_ppc("?notify_transition_state_to_become_host@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@MAAXXZ");
-//};
-
-//private: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_update_payload(long, void *) const
-//{
-//    mangled_ppc("?get_update_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAXJPAX@Z");
-//};
-
-//private: virtual long c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_update_payload_size(void) const
-//{
-//    mangled_ppc("?get_update_payload_size@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAJXZ");
-//};
-
-//private: virtual bool c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::handle_update_payload(void const *)
-//{
-//    mangled_ppc("?handle_update_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EAA_NPBX@Z");
-//};
-
-//private: virtual void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_change_request_payload(long, long, void *) const
-//{
-//    mangled_ppc("?get_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAXJJPAX@Z");
-//};
-
-//private: virtual long c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::get_change_request_payload_size(void) const
-//{
-//    mangled_ppc("?get_change_request_payload_size@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EBAJXZ");
-//};
-
-//private: virtual bool c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::handle_change_request_payload(void const *)
-//{
-//    mangled_ppc("?handle_change_request_payload@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@EAA_NPBX@Z");
-//};
-
-//public: virtual struct s_network_quality_live_for_all_peers const * c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::get(void) const
-//{
-//    mangled_ppc("?get@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UBAPBUs_network_quality_live_for_all_peers@@XZ");
-//};
-
-//public: virtual struct s_network_quality_live_for_all_peers const * c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::get_request(void) const
-//{
-//    mangled_ppc("?get_request@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UBAPBUs_network_quality_live_for_all_peers@@XZ");
-//};
-
-//public: virtual bool c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::set(struct s_network_quality_live_for_all_peers const *)
-//{
-//    mangled_ppc("?set@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z");
-//};
-
-//public: virtual bool c_generic_network_session_parameter<struct s_network_quality_live_for_all_peers>::request_change(struct s_network_quality_live_for_all_peers const *)
-//{
-//    mangled_ppc("?request_change@?$c_generic_network_session_parameter@Us_network_quality_live_for_all_peers@@@@UAA_NPBUs_network_quality_live_for_all_peers@@@Z");
-//};
-
-//public: struct s_network_quality_live const & s_static_array<struct s_network_quality_live, 16>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_network_quality_live@@$0BA@@@QBAABUs_network_quality_live@@J@Z");
-//};
-
-//public: struct s_network_quality_live & s_static_array<struct s_network_quality_live, 16>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_network_quality_live@@$0BA@@@QAAAAUs_network_quality_live@@J@Z");
-//};
-
-//protected: void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::validate(void)
-//{
-//    mangled_ppc("?validate@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@IAAXXZ");
-//};
-
-//protected: void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::validate_request(void)
-//{
-//    mangled_ppc("?validate_request@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@IAAXXZ");
-//};
-
-//private: void c_generic_network_session_parameter_data<struct s_network_quality_live_for_all_peers>::clear_internal(void)
-//{
-//    mangled_ppc("?clear_internal@?$c_generic_network_session_parameter_data@Us_network_quality_live_for_all_peers@@@@AAAXXZ");
-//};
-
-//public: static bool s_static_array<struct s_network_quality_live, 16>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_network_quality_live@@$0BA@@@SA_NJ@Z");
-//};
-

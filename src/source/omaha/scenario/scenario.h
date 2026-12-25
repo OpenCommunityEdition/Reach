@@ -32,13 +32,17 @@ struct scenario
     unsigned char pad_058[0x9C - 0x58];
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
-    unsigned char pad_0B4[0x3AC - 0xB4];
+    unsigned char pad_0B4[0x2C4 - 0xB4];
+    s_tag_block recorded_animations;
+    unsigned char pad_2D0[0x3AC - 0x2D0];
     s_tag_block squads;
     unsigned char pad_3B8[0x430 - 0x3B8];
     s_tag_data hs_string_constants;
     unsigned char pad_444[0x4D0 - 0x444];
     s_tag_block hs_unit_seats;
-    unsigned char pad_4DC[0x760 - 0x4DC];
+    unsigned char pad_4DC[0x604 - 0x4DC];
+    s_tag_reference sound_effect_collection;
+    unsigned char pad_614[0x760 - 0x614];
     s_tag_block objectives;
 };
 
@@ -134,6 +138,7 @@ extern void global_scenario_handle_tag_reloads(void);
 // bool global_structure_design_is_active(long);
 extern unsigned long global_structure_bsp_active_mask_get(void);
 // bool global_structure_bsp_is_active(long);
+extern bool global_structure_bsp_is_active(long structure_bsp_index);
 // bool global_cinematic_zone_is_active(long);
 // unsigned long scenario_get_touched_bsp_mask_internal(void);
 // unsigned long global_designer_zone_active_mask_get(void);
@@ -164,6 +169,15 @@ extern long global_scenario_index_get(void);
 // long global_scenario_game_globals_index_get(void);
 // struct scenario * global_scenario_get_internal(bool);
 // bool game_tag_defense_enabled(void);
+class c_game_tag_defense_push_scope
+{
+public:
+    c_game_tag_defense_push_scope(bool enabled);
+    ~c_game_tag_defense_push_scope(void);
+
+private:
+    bool m_enabled;
+};
 // struct scenario * global_scenario_get(void);
 // struct scenario * global_scenario_try_and_get(void);
 // struct s_game_globals * scenario_get_game_globals(void);
@@ -191,6 +205,7 @@ extern void scenario_location_from_point(struct s_location * location, union rea
 // public: s_water_physics_test_sphere_result::s_water_physics_test_sphere_result(void);
 // float scenario_position_water_depth(union real_point3d const *);
 // long scenario_zone_set_index_get(void);
+extern long scenario_zone_set_index_get(void);
 // long scenario_zone_set_index_from_string(char const *);
 extern char const * scenario_zone_set_string_get(void);
 // char const * scenario_zone_set_string_get(long);

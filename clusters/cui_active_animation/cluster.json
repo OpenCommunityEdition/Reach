@@ -1,0 +1,22 @@
+{
+  "cluster": "cui_active_animation",
+  "description": "sort comparator ordering c_cui_active_animation by get_name() (1 function, 120 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_active_animation.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_active_animation.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_active_animation_compare_sort",
+      "symbol": "?cui_active_animation_compare_sort@@YA_NPBX00@Z",
+      "rva": "0x84BDC700",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/cui_active_animation.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/interfacelib/cui_active_animation.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

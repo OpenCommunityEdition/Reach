@@ -1,6 +1,16 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\networkinglib\\quick_preview.cpp"
+
 /* ---------- headers */
 
 #include "networkinglib\quick_preview.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "networkinglib\individual_field_preview_data.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\memory\byte_swapping.h"
+#include "omaha\tag_files\tag_copy_paste.h"
+#include "omaha\tag_files\tag_field_locator.h"
+#include "omaha\toolbox\simple_persist_streams.h"
+#include <string.h>
 
 /* ---------- constants */
 
@@ -10,105 +20,216 @@
 
 /* ---------- globals */
 
+e_quick_preview_status c_quick_preview::m_status;
+bool g_use_in_place_field_preview;
+c_single_tag_instance_reloader c_quick_preview::m_tag_reloader;
+
 /* ---------- public code */
 
+c_quick_preview::c_quick_preview(void)
+{
+}
+
+c_quick_preview::~c_quick_preview(void)
+{
+}
+
+void c_quick_preview::initialize(void)
+{
+    m_tag_reloader.initialize("remote_tag", _tag_instance_loader_priority_remote, _tag_files_sync_source_remote);
+}
+
+void c_quick_preview::dispose(void)
+{
+    m_tag_reloader.dispose();
+}
+
+e_quick_preview_status c_quick_preview::get_status(void)
+{
+    return m_status;
+}
+
+void c_quick_preview::set_status(e_quick_preview_status status)
+{
+    m_status = status;
+}
+
+void c_quick_preview::quick_preview_tag(char const * name, unsigned long group_tag, bool needs_byteswapping, void const * data, long data_size)
+{
+    s_tag_group const * group = tag_group_get(group_tag);
+    if (group)
+    {
+        if (tag_loaded(group_tag, name) != NONE)
+        {
+            c_read_only_memory_stream stream(c_basic_buffer<void const>(data, data_size));
+            if (needs_byteswapping)
+            {
+                stream.set_needs_byteswapping(true);
+            }
+            tag_block_initialize(m_tag_reloader.get_block(), group->header_block_definition);
+            if (tag_block_paste_from_stream(&stream, m_tag_reloader.get_block()))
+            {
+                m_tag_reloader.set_block_context(group_tag, name);
+                m_status = _quick_preview_status_data_received;
+            }
+            else
+            {
+                m_status = _quick_preview_status_invalid_data;
+            }
+        }
+        else
+        {
+            m_status = _quick_preview_status_tag_not_loaded;
+        }
+    }
+    else
+    {
+        m_status = _quick_preview_status_invalid_group;
+    }
+}
+
+void c_quick_preview::quick_preview_prepare_ifp_tag(char const * name, unsigned long group_tag, bool needs_byteswapping, void const * data, long data_size)
+{
+    s_tag_group const * group = tag_group_get(group_tag);
+    if (group)
+    {
+        if (tag_loaded(group_tag, name) != NONE)
+        {
+            c_read_only_memory_stream stream(c_basic_buffer<void const>(data, data_size));
+            if (needs_byteswapping)
+            {
+                stream.set_needs_byteswapping(true);
+            }
+            tag_block_initialize(m_tag_reloader.get_block_ifp(), group->header_block_definition);
+            if (tag_block_paste_from_stream(&stream, m_tag_reloader.get_block_ifp()))
+            {
+                m_tag_reloader.set_block_context_ifp(group_tag, name);
+                m_status = _quick_preview_status_data_received;
+            }
+            else
+            {
+                m_status = _quick_preview_status_invalid_data;
+            }
+        }
+        else
+        {
+            m_status = _quick_preview_status_tag_not_loaded;
+        }
+    }
+    else
+    {
+        m_status = _quick_preview_status_invalid_group;
+    }
+}
+
+void c_quick_preview::quick_preview_individual_fields(char const * name, unsigned long group_tag, long field_count, bool needs_byteswapping, void const * data, long data_size)
+{
+    s_tag_block_from_offset_result block_result;
+    long tag_index = tag_loaded(group_tag, name);
+    if (tag_index != NONE)
+    {
+        if (m_tag_reloader.check_block_context_ifp(group_tag, name))
+        {
+            for (long field_index = 0, offset = 0; field_index < field_count; field_index++)
+            {
+                c_individual_field_preview_data preview_data;
+                preview_data.deserialize_from_buffer((unsigned char *)data + offset, needs_byteswapping);
+                offset += c_individual_field_preview_data::get_serialized_size(strlen(preview_data.m_name), preview_data.m_data_size);
+                c_set_tag_field_visitor field_visitor(preview_data.m_field_id, const_cast<void *>(preview_data.m_data), preview_data.m_data_size);
+                field_visitor.visit_tag_block(m_tag_reloader.get_block_ifp());
+                if (preview_data.m_use_block_context)
+                {
+                    m_tag_reloader.set_block_context_ifp(group_tag, name);
+                    m_status = _quick_preview_status_data_received;
+                }
+                else
+                {
+                    field_visitor.visit_tag_block(tag_get_root_block(tag_index));
+                }
+            }
+        }
+        else
+        {
+            m_status = _quick_preview_status_tag_not_prepared;
+        }
+    }
+    else
+    {
+        m_status = _quick_preview_status_tag_not_loaded;
+    }
+}
+
+c_set_tag_field_visitor::c_set_tag_field_visitor(__int64 field_locator, void * field_data, long field_data_size) :
+    m_field_locator(field_locator),
+    m_field_data(field_data),
+    m_field_data_size(field_data_size)
+{
+}
+
+void c_set_tag_field_visitor::initialize_tag_scanner(c_tag_field_scanner * scanner)
+{
+    scanner->add_all_scan_types();
+}
+
+bool c_set_tag_field_visitor::visit_field(s_tag_field const * field, c_basic_buffer<void> & data)
+{
+    if (m_field_locator == get_field_locator())
+    {
+        if (m_field_data_size == data.size())
+        {
+            if (m_field_data_size != 0)
+            {
+                long swap_code = *static_cast<long const *>(tag_field_type_byte_swap_codes(field->type));
+                long swap_count;
+                switch (swap_code)
+                {
+                case _8byte:
+                    swap_count = m_field_data_size >> 3;
+                    break;
+                case _4byte:
+                    swap_count = m_field_data_size >> 2;
+                    break;
+                case _2byte:
+                    swap_count = m_field_data_size >> 1;
+                    break;
+                default:
+                    swap_count = m_field_data_size;
+                    break;
+                }
+                byte_swap_memory(m_field_data, swap_count, swap_code);
+                memcpy(data.begin(), m_field_data, m_field_data_size);
+                generate_event(_event_message, "quick_preview: %s updated", field->name);
+            }
+        }
+    }
+    bool result = visit_field_default(field, data);
+    return result;
+}
+
+void c_quick_preview::quick_preview_tag_from_file(char const * name, unsigned long group_tag, bool needs_byteswapping, s_file_reference * out_file)
+{
+    s_tag_group const * group = tag_group_get(group_tag);
+    if (group)
+    {
+        if (tag_loaded(group_tag, name) != NONE)
+        {
+            m_tag_reloader.set_block_delay_load_file(group_tag, name, needs_byteswapping, out_file);
+            m_status = _quick_preview_status_data_received;
+        }
+        else
+        {
+            m_status = _quick_preview_status_tag_not_loaded;
+        }
+    }
+    else
+    {
+        m_status = _quick_preview_status_invalid_group;
+    }
+}
+
+void c_quick_preview::quick_preview_create_file_reference(char const * name, unsigned long group_tag, bool needs_byteswapping, s_file_reference * out_file)
+{
+    m_tag_reloader.create_file_reference(name, group_tag, needs_byteswapping, out_file);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// long volatile `public: virtual bool __cdecl c_set_tag_field_visitor::visit_field(struct s_tag_field const *, class c_basic_buffer<void> &)'::`11'::x_event_category_index; // "?x_event_category_index@?L@??visit_field@c_set_tag_field_visitor@@UAA_NPBUs_tag_field@@AAV?$c_basic_buffer@X@@@Z@4JC"
-// private: static enum e_quick_preview_status c_quick_preview::m_status; // "?m_status@c_quick_preview@@0W4e_quick_preview_status@@A"
-// bool g_use_in_place_field_preview; // "?g_use_in_place_field_preview@@3_NA"
-// private: static class c_single_tag_instance_reloader c_quick_preview::m_tag_reloader; // "?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A"
-
-// public: c_quick_preview::c_quick_preview(void);
-// public: c_quick_preview::~c_quick_preview(void);
-// public: static void c_quick_preview::initialize(void);
-// public: static void c_quick_preview::dispose(void);
-// public: static enum e_quick_preview_status c_quick_preview::get_status(void);
-// public: static void c_quick_preview::set_status(enum e_quick_preview_status);
-// public: static void c_quick_preview::quick_preview_tag(char const *, unsigned long, bool, void const *, long);
-// public: static void c_quick_preview::quick_preview_prepare_ifp_tag(char const *, unsigned long, bool, void const *, long);
-// public: static void c_quick_preview::quick_preview_individual_fields(char const *, unsigned long, long, bool, void const *, long);
-// public: c_set_tag_field_visitor::c_set_tag_field_visitor(__int64, void *, long);
-// public: virtual void c_set_tag_field_visitor::initialize_tag_scanner(class c_tag_field_scanner *);
-// public: virtual bool c_set_tag_field_visitor::visit_field(struct s_tag_field const *, class c_basic_buffer<void> &);
-// public: static void c_quick_preview::quick_preview_tag_from_file(char const *, unsigned long, bool, struct s_file_reference *);
-// public: static void c_quick_preview::quick_preview_create_file_reference(char const *, unsigned long, bool, struct s_file_reference *);
-// ??__F?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A@@YAXXZ;
-
-//public: c_quick_preview::c_quick_preview(void)
-//{
-//    mangled_ppc("??0c_quick_preview@@QAA@XZ");
-//};
-
-//public: c_quick_preview::~c_quick_preview(void)
-//{
-//    mangled_ppc("??1c_quick_preview@@QAA@XZ");
-//};
-
-//public: static void c_quick_preview::initialize(void)
-//{
-//    mangled_ppc("?initialize@c_quick_preview@@SAXXZ");
-//};
-
-//public: static void c_quick_preview::dispose(void)
-//{
-//    mangled_ppc("?dispose@c_quick_preview@@SAXXZ");
-//};
-
-//public: static enum e_quick_preview_status c_quick_preview::get_status(void)
-//{
-//    mangled_ppc("?get_status@c_quick_preview@@SA?AW4e_quick_preview_status@@XZ");
-//};
-
-//public: static void c_quick_preview::set_status(enum e_quick_preview_status)
-//{
-//    mangled_ppc("?set_status@c_quick_preview@@SAXW4e_quick_preview_status@@@Z");
-//};
-
-//public: static void c_quick_preview::quick_preview_tag(char const *, unsigned long, bool, void const *, long)
-//{
-//    mangled_ppc("?quick_preview_tag@c_quick_preview@@SAXPBDK_NPBXJ@Z");
-//};
-
-//public: static void c_quick_preview::quick_preview_prepare_ifp_tag(char const *, unsigned long, bool, void const *, long)
-//{
-//    mangled_ppc("?quick_preview_prepare_ifp_tag@c_quick_preview@@SAXPBDK_NPBXJ@Z");
-//};
-
-//public: static void c_quick_preview::quick_preview_individual_fields(char const *, unsigned long, long, bool, void const *, long)
-//{
-//    mangled_ppc("?quick_preview_individual_fields@c_quick_preview@@SAXPBDKJ_NPBXJ@Z");
-//};
-
-//public: c_set_tag_field_visitor::c_set_tag_field_visitor(__int64, void *, long)
-//{
-//    mangled_ppc("??0c_set_tag_field_visitor@@QAA@_JPAXJ@Z");
-//};
-
-//public: virtual void c_set_tag_field_visitor::initialize_tag_scanner(class c_tag_field_scanner *)
-//{
-//    mangled_ppc("?initialize_tag_scanner@c_set_tag_field_visitor@@UAAXPAVc_tag_field_scanner@@@Z");
-//};
-
-//public: virtual bool c_set_tag_field_visitor::visit_field(struct s_tag_field const *, class c_basic_buffer<void> &)
-//{
-//    mangled_ppc("?visit_field@c_set_tag_field_visitor@@UAA_NPBUs_tag_field@@AAV?$c_basic_buffer@X@@@Z");
-//};
-
-//public: static void c_quick_preview::quick_preview_tag_from_file(char const *, unsigned long, bool, struct s_file_reference *)
-//{
-//    mangled_ppc("?quick_preview_tag_from_file@c_quick_preview@@SAXPBDK_NPAUs_file_reference@@@Z");
-//};
-
-//public: static void c_quick_preview::quick_preview_create_file_reference(char const *, unsigned long, bool, struct s_file_reference *)
-//{
-//    mangled_ppc("?quick_preview_create_file_reference@c_quick_preview@@SAXPBDK_NPAUs_file_reference@@@Z");
-//};
-
-//??__F?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A@@YAXXZ
-//{
-//    mangled_ppc("??__F?m_tag_reloader@c_quick_preview@@0Vc_single_tag_instance_reloader@@A@@YAXXZ");
-//};
-

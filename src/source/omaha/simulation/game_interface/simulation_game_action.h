@@ -4,11 +4,19 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern void simulation_action_game_engine_globals_update(c_flags<long, unsigned __int64, 64> update_flags);
+extern void simulation_action_game_engine_player_update(short player_index, c_flags<long, unsigned __int64, 64> update_flags);
+
+template<typename t_update_flag>
+extern void simulation_action_object_update(long object_index, t_update_flag update_flag);
 
 /* ---------- globals */
 

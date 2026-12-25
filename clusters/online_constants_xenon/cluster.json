@@ -1,0 +1,166 @@
+{
+  "cluster": "online_constants_xenon",
+  "description": "Xbox Live leaderboard, context and property id tables and lookups (22 functions, 3668B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_constants_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_constants_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "online_constant_get_session_search_query_id",
+      "symbol": "?online_constant_get_session_search_query_id@@YAKW4e_online_session_search_query_id@@@Z",
+      "rva": "0x829e5a88",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_leaderboard_id",
+      "symbol": "?online_constant_get_leaderboard_id@@YAKW4e_online_leaderboard_id@@@Z",
+      "rva": "0x829e5b70",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_leaderboard_by_id",
+      "symbol": "?online_constant_get_leaderboard_by_id@@YA?AW4e_online_leaderboard_id@@K@Z",
+      "rva": "0x829e5c58",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_leaderboard_column_id_by_view",
+      "symbol": "?online_constant_get_leaderboard_column_id_by_view@@YAGW4e_online_leaderboard_column_id@@W4e_online_leaderboard_id@@@Z",
+      "rva": "0x829e5cc0",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_leaderboard_column_by_id_and_view",
+      "symbol": "?online_constant_get_leaderboard_column_by_id_and_view@@YA?AW4e_online_leaderboard_column_id@@GK@Z",
+      "rva": "0x829e5dd8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_context_id",
+      "symbol": "?online_constant_get_context_id@@YAKW4e_online_context_id@@@Z",
+      "rva": "0x829e5eb8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_context_by_id",
+      "symbol": "?online_constant_get_context_by_id@@YA?AW4e_online_context_id@@K@Z",
+      "rva": "0x829e5fa0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_context_value",
+      "symbol": "?online_constant_get_context_value@@YAKW4e_online_context_value@@@Z",
+      "rva": "0x829e6008",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_context_value_by_value",
+      "symbol": "?online_constant_get_context_value_by_value@@YA?AW4e_online_context_value@@K@Z",
+      "rva": "0x829e60f0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_property_id",
+      "symbol": "?online_constant_get_property_id@@YAKW4e_online_property_id@@@Z",
+      "rva": "0x829e6158",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_property_by_id",
+      "symbol": "?online_constant_get_property_by_id@@YA?AW4e_online_property_id@@K@Z",
+      "rva": "0x829e6240",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_property_data_type",
+      "symbol": "?online_constant_get_property_data_type@@YA?AW4e_online_data_type@@W4e_online_property_id@@@Z",
+      "rva": "0x829e62a8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_hopper_leaderboard_id_by_xlast_index",
+      "symbol": "?online_constant_get_hopper_leaderboard_id_by_xlast_index@@YA?AW4e_online_leaderboard_id@@J@Z",
+      "rva": "0x829e6390",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_hopper_skill_leaderboard_id_by_xlast_index",
+      "symbol": "?online_constant_get_hopper_skill_leaderboard_id_by_xlast_index@@YA?AW4e_online_leaderboard_id@@J_N@Z",
+      "rva": "0x829e6480",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_game_type",
+      "symbol": "?online_constant_get_game_type@@YA?AW4e_online_context_value@@_N@Z",
+      "rva": "0x829e65f0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_game_mode_by_xlast_index",
+      "symbol": "?online_constant_get_game_mode_by_xlast_index@@YA?AW4e_online_context_value@@J@Z",
+      "rva": "0x829e6688",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_property_id_is_matchmaking_weighted_parameter",
+      "symbol": "?online_constant_property_id_is_matchmaking_weighted_parameter@@YA_NW4e_online_property_id@@@Z",
+      "rva": "0x829e6770",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_default_mu",
+      "symbol": "?online_constant_get_default_mu@@YAMXZ",
+      "rva": "0x829e67b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_default_sigma",
+      "symbol": "?online_constant_get_default_sigma@@YAMXZ",
+      "rva": "0x829e67c0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_constant_get_trueskill_scale",
+      "symbol": "?online_constant_get_trueskill_scale@@YAMXZ",
+      "rva": "0x829e67d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_property_id_get_name",
+      "symbol": "?online_property_id_get_name@@YAPBDW4e_online_property_id@@@Z",
+      "rva": "0x829e67e0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    },
+    {
+      "name": "online_context_id_get_name",
+      "symbol": "?online_context_id_get_name@@YAPBDW4e_online_context_id@@@Z",
+      "rva": "0x829e6870",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/online/online_constants_xenon.cpp"
+    }
+  ]
+}

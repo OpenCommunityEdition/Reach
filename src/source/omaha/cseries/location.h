@@ -26,12 +26,19 @@ struct s_location
     s_cluster_reference cluster_reference;
 };
 
+struct s_portal_reference
+{
+    short bsp_index;
+    short portal_index;
+};
+
 /* ---------- prototypes */
 
 extern bool location_valid(s_location location);
 extern s_cluster_reference const * cluster_reference_set(s_cluster_reference * cluster_reference, long bsp_index, long cluster_index);
 extern bool cluster_reference_valid(s_cluster_reference cluster_reference);
 extern bool cluster_references_equal(s_cluster_reference a, s_cluster_reference b);
+extern bool portal_reference_valid(s_portal_reference reference);
 
 /* ---------- globals */
 

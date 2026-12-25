@@ -1,0 +1,362 @@
+{
+  "cluster": "network_presence",
+  "description": "Online presence tracking: per-controller presence subscriptions and enumeration (50 functions, 8856B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_presence.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/network_presence.h"
+  ],
+  "functions": [
+    {
+      "name": "network_presence_initialize",
+      "symbol": "?network_presence_initialize@@YA_NXZ",
+      "rva": "0x828affa0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_memory_initialize",
+      "symbol": "?network_presence_memory_initialize@@YAXW4e_map_memory_configuration@@@Z",
+      "rva": "0x828affc8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_memory_dispose",
+      "symbol": "?network_presence_memory_dispose@@YAXXZ",
+      "rva": "0x828afff8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_update",
+      "symbol": "?network_presence_update@@YAXXZ",
+      "rva": "0x828b0018",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_dispose",
+      "symbol": "?network_presence_dispose@@YAXXZ",
+      "rva": "0x828b0048",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_set_desired_players",
+      "symbol": "?network_presence_set_desired_players@@YA_N_KJPB_K@Z",
+      "rva": "0x828b0078",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x828b0448",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x828b0498",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_get_available_player_count",
+      "symbol": "?network_presence_get_available_player_count@@YA_N_KPAJ@Z",
+      "rva": "0x828b04b8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_get_player",
+      "symbol": "?network_presence_get_player@@YA_N_KJPAUs_online_presence@@@Z",
+      "rva": "0x828b0598",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_notify_controller_presence_changed",
+      "symbol": "?network_presence_notify_controller_presence_changed@@YA_N_K@Z",
+      "rva": "0x828b0700",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_initialize_internal",
+      "symbol": "?network_presence_initialize_internal@@YAXXZ",
+      "rva": "0x828b07d0",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_initialize_state",
+      "symbol": "?network_presence_initialize_state@@YAXXZ",
+      "rva": "0x828b0978",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_dispose_internal",
+      "symbol": "?network_presence_dispose_internal@@YAXXZ",
+      "rva": "0x828b09b0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_update_enumeration",
+      "symbol": "?network_presence_update_enumeration@@YAXXZ",
+      "rva": "0x828b0b00",
+      "size_bytes": 1160,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "get_controller_index@c_online_presence_enumerate_task",
+      "symbol": "?get_controller_index@c_online_presence_enumerate_task@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x828b0f88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "get_player_count@c_online_presence_enumerate_task",
+      "symbol": "?get_player_count@c_online_presence_enumerate_task@@QBAKXZ",
+      "rva": "0x828b0f98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x828b0fa8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x828b0fd8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_presence_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_presence_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x828b0ff0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_presence_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_presence_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828b1078",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_presence_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_presence_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828b1138",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_register_online_user_notification",
+      "symbol": "?network_presence_register_online_user_notification@@YAXXZ",
+      "rva": "0x828b11f8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "c_presence_controller_monitor_ctor",
+      "symbol": "??0c_presence_controller_monitor@@QAA@XZ",
+      "rva": "0x828b12b0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "network_presence_unregister_online_user_notification",
+      "symbol": "?network_presence_unregister_online_user_notification@@YAXXZ",
+      "rva": "0x828b12f0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@_K$0GF@@@QBAPB_KXZ",
+      "rva": "0x828b1370",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_network_presence_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828b1380",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_presence_controller_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_network_presence_controller_flags@@@Z",
+      "rva": "0x828b1398",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_presence_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_network_presence_controller_flags@@_N@Z",
+      "rva": "0x828b1450",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_presence_controller@@$03@@QAAAAUs_network_presence_controller@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_presence_controller@@$03@@QAAAAUs_network_presence_controller@@W4e_controller_index@@@Z",
+      "rva": "0x828b1528",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_presence@@$0GF@@@QAAAAUs_online_presence@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_presence@@$0GF@@@QAAAAUs_online_presence@@J@Z",
+      "rva": "0x828b15b0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "overlapped_track_delete@Vc_online_presence_enumerate_task",
+      "symbol": "??$overlapped_track_delete@Vc_online_presence_enumerate_task@@@@YAXPAVc_online_presence_enumerate_task@@@Z",
+      "rva": "0x828b1638",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NW4e_controller_monitor_flags@@@Z",
+      "rva": "0x828b16c8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_presence_controller_flags@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_network_presence_controller_flags@@@Z",
+      "rva": "0x828b1780",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_presence_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_network_presence_controller_flags@@@Z",
+      "rva": "0x828b17c8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_network_presence_controller@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x828b17e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_presence@@$0GF@@@SA_NJ@Z",
+      "rva": "0x828b1828",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@SA_NW4e_controller_monitor_flags@@@Z",
+      "rva": "0x828b1868",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_controller_monitor_flags@@@Z",
+      "rva": "0x828b18b0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eb5d08",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eb5da8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eb5dd8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eb5fb8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eb5fd0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eb6350",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eb6480",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eb6498",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eb6508",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eb65d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84eb6600",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_presence.cpp"
+    }
+  ]
+}

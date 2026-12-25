@@ -6,6 +6,12 @@
 
 /* ---------- constants */
 
+enum e_network_memory_block
+{
+    _network_memory_block_forward_simulation_queue_element = 10,
+    _network_memory_block_forward_simulation_object_glue = 11,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

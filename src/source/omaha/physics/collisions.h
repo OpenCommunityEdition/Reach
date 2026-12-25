@@ -106,6 +106,7 @@ public:
 /* ---------- prototypes */
 
 extern bool collision_test_vector(s_collision_test_flags flags, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, collision_result * collision);
+extern bool collision_test_vector_exit(collision_result const * entry_collision, s_collision_test_flags flags, real_point3d const * point, vector3d const * vector, collision_result * exit_collision);
 extern c_instance_collision_cull_flags collision_instance_cull_flags_from_instance(structure_instanced_geometry_instance const * instance, structure_instanced_geometry_definition const * definition);
 extern bool object_test_point_internal(long object_index, bool test_children, s_collision_test_flags flags, real_point3d const * point, long first_ignore_object_index, long second_ignore_object_index);
 extern bool object_test_vector(long object_index, bool test_children, s_collision_test_flags flags, unsigned long bsp_flags, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, long third_ignore_object_index, s_collision_materials_extant_flags const * material_flags, collision_result * collision);

@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\math\real_math.h"
+#include "omaha\cseries\location.h"
 
 /* ---------- constants */
 
@@ -51,6 +52,10 @@ extern void game_sound_clear(long game_state_proc_flags);
 extern void game_sound_cleanup(long game_state_proc_flags);
 extern void game_sound_restore(long game_state_proc_flags);
 extern void game_sound_handle_tag_reloads(void);
+
+extern float game_sound_get_door_occlusion(long structure_bsp_index, long game_portal_index);
+extern float game_sound_get_cluster_distance(s_cluster_reference start_cluster_reference, s_cluster_reference end_cluster_reference);
+extern s_portal_reference game_sound_find_closest_portal(real_point3d const * point, s_cluster_reference cluster_reference, float * out_portal_distance);
 
 /* ---------- globals */
 

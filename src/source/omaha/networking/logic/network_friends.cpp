@@ -2,6 +2,25 @@
 
 #include "omaha\networking\logic\network_friends.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cache\physical_memory_map.h"
+#include "omaha\cseries\async_xoverlapped.h"
+#include "omaha\cseries\async_xoverlapped_memory.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\input\controllers.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\networking\online\online_friend_xenon.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <new>
+#include <string.h>
+
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\logic\\network_friends.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,194 +29,287 @@
 
 /* ---------- globals */
 
+static s_network_friends_globals * network_friends_globals = NULL;
+
 /* ---------- public code */
+
+bool network_friends_initialize(void)
+{
+    return true;
+}
+
+void network_friends_memory_initialize(e_map_memory_configuration configuration)
+{
+    if (configuration == _map_memory_configuration_main_menu)
+    {
+        network_friends_initialize_internal();
+    }
+}
+
+void network_friends_memory_dispose(void)
+{
+    network_friends_dispose();
+}
+
+void network_friends_update(void)
+{
+    if (network_friends_globals)
+    {
+        network_friends_update_enumeration();
+    }
+}
+
+void network_friends_dispose(void)
+{
+    if (network_friends_globals)
+    {
+        network_friends_dispose_internal();
+    }
+}
+
+bool network_friends_notify_controller_friend_state_changed(unsigned __int64 controller_xuid)
+{
+    bool result = false;
+
+    if (network_friends_globals)
+    {
+        for (e_controller_index controller_index = first_controller();
+            controller_index != k_no_controller;
+            controller_index = next_controller(controller_index))
+        {
+            s_network_friend_controller * friend_controller = &network_friends_globals->controllers[controller_index];
+
+            if (network_friends_globals->controller_monitor.controller_being_monitored(controller_index) &&
+                network_friends_globals->controller_monitor.controller_get_xuid(controller_index) == controller_xuid)
+            {
+                friend_controller->flags.set(_network_friend_controller_friends_dirty_bit, true);
+                result = true;
+            }
+        }
+    }
+
+    return result;
+}
+
+bool network_friends_get_friend_count(unsigned __int64 controller_xuid, long * friend_count)
+{
+    bool result = false;
+
+    *friend_count = 0;
+
+    if (network_friends_globals)
+    {
+        for (e_controller_index controller_index = first_controller();
+            controller_index != k_no_controller;
+            controller_index = next_controller(controller_index))
+        {
+            s_network_friend_controller const * friend_controller = &network_friends_globals->controllers[controller_index];
+
+            if (network_friends_globals->controller_monitor.controller_being_monitored(controller_index) &&
+                network_friends_globals->controller_monitor.controller_get_xuid(controller_index) == controller_xuid)
+            {
+                *friend_count = friend_controller->friend_count;
+                result = true;
+                break;
+            }
+        }
+    }
+
+    return result;
+}
+
+bool network_friends_get_friend(unsigned __int64 controller_xuid, long friend_index, s_online_friend * online_friend)
+{
+    bool result = false;
+
+    memset(online_friend, 0, sizeof(*online_friend));
+
+    if (network_friends_globals)
+    {
+        for (e_controller_index controller_index = first_controller();
+            controller_index != k_no_controller;
+            controller_index = next_controller(controller_index))
+        {
+            s_network_friend_controller const * friend_controller = &network_friends_globals->controllers[controller_index];
+
+            if (network_friends_globals->controller_monitor.controller_being_monitored(controller_index) &&
+                network_friends_globals->controller_monitor.controller_get_xuid(controller_index) == controller_xuid)
+            {
+                assert_tag_debug_untracked_jul_11_2011(188, VALID_INDEX(friend_index, friend_controller->friend_count));
+                *online_friend = friend_controller->friends[friend_index];
+                result = true;
+                break;
+            }
+        }
+    }
+
+    return result;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void network_friends_initialize_internal(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(213, !network_friends_globals);
+    network_friends_globals = static_cast<s_network_friends_globals *>(_physical_memory_malloc(
+        _memory_stage_map_type_configuration,
+        "network-friends",
+        sizeof(s_network_friends_globals),
+        1,
+        __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__,
+        214));
+    assert_tag_debug_untracked_jul_11_2011(215, network_friends_globals);
+    network_friends_initialize_state();
 
-// public: static enum e_network_friend_controller_flags const c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@2W4e_network_friend_controller_flags@@B"
-// public: static long const s_static_array<struct s_online_friend, 100>::k_element_count; // "?k_element_count@?$s_static_array@Us_online_friend@@$0GE@@@2JB"
-// public: static long const s_static_array<struct s_network_friend_controller, 4>::k_element_count; // "?k_element_count@?$s_static_array@Us_network_friend_controller@@$03@@2JB"
+    network_friends_globals->friend_enumeration_task =
+        new (__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 219, _overlapped_allocation_marker)
+            c_online_friends_enumerate_task(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 219);
+    assert_tag_debug_untracked_jul_11_2011(220, network_friends_globals->friend_enumeration_task);
+    network_friends_register_online_user_notification();
+}
 
-// bool network_friends_initialize(void);
-// void network_friends_memory_initialize(enum e_map_memory_configuration);
-// void network_friends_memory_dispose(void);
-// void network_friends_update(void);
-// void network_friends_dispose(void);
-// bool network_friends_notify_controller_friend_state_changed(unsigned __int64);
-// bool network_friends_get_friend_count(unsigned __int64, long *);
-// bool network_friends_get_friend(unsigned __int64, long, struct s_online_friend *);
-// void network_friends_initialize_internal(void);
-// void network_friends_initialize_state(void);
-// void network_friends_dispose_internal(void);
-// public: virtual bool c_friends_controller_monitor::controller_should_be_monitored(enum e_controller_index, class c_flags<enum e_controller_monitor_flags, unsigned char, 3, struct s_default_enum_string_resolver>);
-// public: virtual void c_friends_controller_monitor::handle_controller_sign_in(enum e_controller_index);
-// public: virtual void c_friends_controller_monitor::handle_controller_sign_out(enum e_controller_index);
-// void network_friends_register_online_user_notification(void);
-// public: c_friends_controller_monitor::c_friends_controller_monitor(void);
-// void network_friends_unregister_online_user_notification(void);
-// void network_friends_update_enumeration(void);
-// public: enum e_controller_index c_online_friends_enumerate_task::get_controller_index(void) const;
-// public: unsigned long c_online_friends_enumerate_task::get_friends_count(void) const;
-// public: bool c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum e_network_friend_controller_flags) const;
-// public: void c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::set(enum e_network_friend_controller_flags, bool);
-// public: struct s_network_friend_controller & s_static_array<struct s_network_friend_controller, 4>::operator[]<enum e_controller_index>(enum e_controller_index);
-// public: struct s_online_friend const & s_static_array<struct s_online_friend, 100>::operator[]<long>(long) const;
-// void overlapped_track_delete<class c_online_friends_enumerate_task>(class c_online_friends_enumerate_task *);
-// public: struct s_online_friend & s_static_array<struct s_online_friend, 100>::operator[]<long>(long);
-// public: static bool c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::valid_bit(enum e_network_friend_controller_flags);
-// private: static unsigned char c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::flag_size_type(enum e_network_friend_controller_flags);
-// public: static bool s_static_array<struct s_network_friend_controller, 4>::valid<enum e_controller_index>(enum e_controller_index);
-// public: static bool s_static_array<struct s_online_friend, 100>::valid<long>(long);
+void network_friends_initialize_state(void)
+{
+    memset(network_friends_globals, 0, sizeof(*network_friends_globals));
+}
 
-//bool network_friends_initialize(void)
-//{
-//    mangled_ppc("?network_friends_initialize@@YA_NXZ");
-//};
+void network_friends_dispose_internal(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(230, network_friends_globals);
+    network_friends_unregister_online_user_notification();
 
-//void network_friends_memory_initialize(enum e_map_memory_configuration)
-//{
-//    mangled_ppc("?network_friends_memory_initialize@@YAXW4e_map_memory_configuration@@@Z");
-//};
+    overlapped_task_block_until_finished(network_friends_globals->friend_enumeration_task);
+    network_friends_globals->friend_enumeration_task->reset();
+    overlapped_track_delete(network_friends_globals->friend_enumeration_task);
 
-//void network_friends_memory_dispose(void)
-//{
-//    mangled_ppc("?network_friends_memory_dispose@@YAXXZ");
-//};
+    physical_memory_free(network_friends_globals);
+    network_friends_globals = NULL;
+}
 
-//void network_friends_update(void)
-//{
-//    mangled_ppc("?network_friends_update@@YAXXZ");
-//};
+bool c_friends_controller_monitor::controller_should_be_monitored(
+    e_controller_index controller_index,
+    c_flags<e_controller_monitor_flags, unsigned char, k_controller_monitor_flags_count> flags)
+{
+    bool result = false;
 
-//void network_friends_dispose(void)
-//{
-//    mangled_ppc("?network_friends_dispose@@YAXXZ");
-//};
+    result = flags.test(_controller_monitor_signed_in_to_live_bit) && !flags.test(_controller_monitor_guest_bit);
 
-//bool network_friends_notify_controller_friend_state_changed(unsigned __int64)
-//{
-//    mangled_ppc("?network_friends_notify_controller_friend_state_changed@@YA_N_K@Z");
-//};
+    return result;
+}
 
-//bool network_friends_get_friend_count(unsigned __int64, long *)
-//{
-//    mangled_ppc("?network_friends_get_friend_count@@YA_N_KPAJ@Z");
-//};
+void c_friends_controller_monitor::handle_controller_sign_in(e_controller_index controller_index)
+{
+    s_network_friend_controller * friend_controller = &network_friends_globals->controllers[controller_index];
 
-//bool network_friends_get_friend(unsigned __int64, long, struct s_online_friend *)
-//{
-//    mangled_ppc("?network_friends_get_friend@@YA_N_KJPAUs_online_friend@@@Z");
-//};
+    generate_event(_event_message, "networking:friends: controller %d being tracked for friends", controller_index);
+    friend_controller->flags.set(_network_friend_controller_friends_dirty_bit, true);
+}
 
-//void network_friends_initialize_internal(void)
-//{
-//    mangled_ppc("?network_friends_initialize_internal@@YAXXZ");
-//};
+void c_friends_controller_monitor::handle_controller_sign_out(e_controller_index controller_index)
+{
+    s_network_friend_controller * friend_controller = &network_friends_globals->controllers[controller_index];
 
-//void network_friends_initialize_state(void)
-//{
-//    mangled_ppc("?network_friends_initialize_state@@YAXXZ");
-//};
+    generate_event(_event_message, "networking:friends: controller %d no longer tracked for friends", controller_index);
+    memset(friend_controller, 0, sizeof(*friend_controller));
+}
 
-//void network_friends_dispose_internal(void)
-//{
-//    mangled_ppc("?network_friends_dispose_internal@@YAXXZ");
-//};
+void network_friends_register_online_user_notification(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(288, network_friends_globals);
 
-//public: virtual bool c_friends_controller_monitor::controller_should_be_monitored(enum e_controller_index, class c_flags<enum e_controller_monitor_flags, unsigned char, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?controller_should_be_monitored@c_friends_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z");
-//};
+    new (&network_friends_globals->controller_monitor) c_friends_controller_monitor;
+    controller_change_notification_register(&network_friends_globals->controller_monitor);
+}
 
-//public: virtual void c_friends_controller_monitor::handle_controller_sign_in(enum e_controller_index)
-//{
-//    mangled_ppc("?handle_controller_sign_in@c_friends_controller_monitor@@UAAXW4e_controller_index@@@Z");
-//};
+void network_friends_unregister_online_user_notification(void)
+{
+    bool unregistration_success = controller_change_notification_unregister(&network_friends_globals->controller_monitor);
 
-//public: virtual void c_friends_controller_monitor::handle_controller_sign_out(enum e_controller_index)
-//{
-//    mangled_ppc("?handle_controller_sign_out@c_friends_controller_monitor@@UAAXW4e_controller_index@@@Z");
-//};
+    assert_tag_debug_untracked_jul_11_2011(303, unregistration_success);
+}
 
-//void network_friends_register_online_user_notification(void)
-//{
-//    mangled_ppc("?network_friends_register_online_user_notification@@YAXXZ");
-//};
+void network_friends_update_enumeration(void)
+{
+    e_overlapped_task_state task_state = network_friends_globals->friend_enumeration_task->get_task_state();
 
-//public: c_friends_controller_monitor::c_friends_controller_monitor(void)
-//{
-//    mangled_ppc("??0c_friends_controller_monitor@@QAA@XZ");
-//};
+    if (task_state != _overlapped_task_state_none && !network_friends_globals->friend_enumeration_task->busy())
+    {
+        e_controller_index controller_index = network_friends_globals->friend_enumeration_task->get_controller_index();
+        s_network_friend_controller * enumerated_friend_controller = &network_friends_globals->controllers[controller_index];
 
-//void network_friends_unregister_online_user_notification(void)
-//{
-//    mangled_ppc("?network_friends_unregister_online_user_notification@@YAXXZ");
-//};
+        if (!network_friends_globals->controller_monitor.controller_being_monitored(controller_index))
+        {
+            // the controller stopped being tracked during the enumeration, so its results are no longer wanted
+        }
+        else if (network_friends_globals->controller_monitor.controller_get_xuid(controller_index) != network_friends_globals->friend_enumeration_xuid)
+        {
+            generate_event(
+                _event_message,
+                "networking:friends: friends enumeration complete, but with different controller xuid [cont %d]",
+                controller_index);
+        }
+        else if (task_state != _overlapped_task_state_succeeded)
+        {
+            generate_event(
+                _event_warning,
+                "networking:friends: friends enumeration failed for controller %d, marking dirty again",
+                controller_index);
+            enumerated_friend_controller->friend_count = 0;
+            enumerated_friend_controller->flags.set(_network_friend_controller_friends_dirty_bit, true);
+        }
+        else
+        {
+            long friend_count = network_friends_globals->friend_enumeration_task->get_friends_count();
 
-//void network_friends_update_enumeration(void)
-//{
-//    mangled_ppc("?network_friends_update_enumeration@@YAXXZ");
-//};
+            enumerated_friend_controller->friend_count = 0;
 
-//public: enum e_controller_index c_online_friends_enumerate_task::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_online_friends_enumerate_task@@QBA?AW4e_controller_index@@XZ");
-//};
+            for (long friend_index = 0; friend_index < friend_count; friend_index++)
+            {
+                s_online_friend online_friend;
 
-//public: unsigned long c_online_friends_enumerate_task::get_friends_count(void) const
-//{
-//    mangled_ppc("?get_friends_count@c_online_friends_enumerate_task@@QBAKXZ");
-//};
+                memset(&online_friend, 0, sizeof(online_friend));
+                network_friends_globals->friend_enumeration_task->get_friend_absolute_index(friend_index, &online_friend);
 
-//public: bool c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum e_network_friend_controller_flags) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_network_friend_controller_flags@@@Z");
-//};
+                if (online_friend_is_actual_friend(&online_friend))
+                {
+                    enumerated_friend_controller->friends[enumerated_friend_controller->friend_count] = online_friend;
+                    enumerated_friend_controller->friend_count++;
+                }
+            }
+        }
 
-//public: void c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::set(enum e_network_friend_controller_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_network_friend_controller_flags@@_N@Z");
-//};
+        network_friends_globals->friend_enumeration_xuid = 0;
+        network_friends_globals->friend_enumeration_task->reset();
+    }
 
-//public: struct s_network_friend_controller & s_static_array<struct s_network_friend_controller, 4>::operator[]<enum e_controller_index>(enum e_controller_index)
-//{
-//    mangled_ppc("??$?AW4e_controller_index@@@?$s_static_array@Us_network_friend_controller@@$03@@QAAAAUs_network_friend_controller@@W4e_controller_index@@@Z");
-//};
+    for (e_controller_index controller_index = first_controller();
+        controller_index != k_no_controller;
+        controller_index = next_controller(controller_index))
+    {
+        s_network_friend_controller * friend_controller = &network_friends_globals->controllers[controller_index];
 
-//public: struct s_online_friend const & s_static_array<struct s_online_friend, 100>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_online_friend@@$0GE@@@QBAABUs_online_friend@@J@Z");
-//};
+        if (network_friends_globals->controller_monitor.controller_being_monitored(controller_index) &&
+            network_friends_globals->controller_monitor.controller_get_monitored_time_milliseconds(controller_index) >
+                k_network_friends_minimum_monitored_time_milliseconds &&
+            friend_controller->flags.test(_network_friend_controller_friends_dirty_bit) &&
+            network_friends_globals->friend_enumeration_task->get_task_state() == _overlapped_task_state_none)
+        {
+            network_friends_globals->friend_enumeration_task->initialize(controller_index);
 
-//void overlapped_track_delete<class c_online_friends_enumerate_task>(class c_online_friends_enumerate_task *)
-//{
-//    mangled_ppc("??$overlapped_track_delete@Vc_online_friends_enumerate_task@@@@YAXPAVc_online_friends_enumerate_task@@@Z");
-//};
-
-//public: struct s_online_friend & s_static_array<struct s_online_friend, 100>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_online_friend@@$0GE@@@QAAAAUs_online_friend@@J@Z");
-//};
-
-//public: static bool c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::valid_bit(enum e_network_friend_controller_flags)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_network_friend_controller_flags@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_network_friend_controller_flags, unsigned char, 1, struct s_default_enum_string_resolver>::flag_size_type(enum e_network_friend_controller_flags)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_network_friend_controller_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_network_friend_controller_flags@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_network_friend_controller, 4>::valid<enum e_controller_index>(enum e_controller_index)
-//{
-//    mangled_ppc("??$valid@W4e_controller_index@@@?$s_static_array@Us_network_friend_controller@@$03@@SA_NW4e_controller_index@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_online_friend, 100>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_online_friend@@$0GE@@@SA_NJ@Z");
-//};
-
+            if (overlapped_task_start_internal(network_friends_globals->friend_enumeration_task, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 388))
+            {
+                friend_controller->flags.set(_network_friend_controller_friends_dirty_bit, false);
+                network_friends_globals->friend_enumeration_xuid =
+                    network_friends_globals->controller_monitor.controller_get_xuid(controller_index);
+            }
+            else
+            {
+                generate_event(
+                    _event_warning,
+                    "networking:friends: failed to launch friend enumeration task for controller %d",
+                    controller_index);
+                network_friends_globals->friend_enumeration_task->reset();
+            }
+        }
+    }
+}

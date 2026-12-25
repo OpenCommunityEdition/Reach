@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern char const * get_current_language_suffix(bool english_is_empty);
+
 /* ---------- globals */
 
 /* ---------- public code */

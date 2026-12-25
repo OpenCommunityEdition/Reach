@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool hs_simulation_profiler_database_enable_downstream_processing(bool enable);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -1,0 +1,376 @@
+{
+  "cluster": "http_stream",
+  "description": "HTTP get and post stream builders (52 functions, 7408B .text)",
+  "tus": [
+    "src/source/omaha/networking/tools/http_stream.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/tools/http_stream.h"
+  ],
+  "functions": [
+    {
+      "name": "c_http_stream_ctor",
+      "symbol": "??0c_http_stream@@QAA@XZ",
+      "rva": "0x8287e000",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_url@c_http_stream",
+      "symbol": "?set_url@c_http_stream@@QAAXPBD@Z",
+      "rva": "0x8287e070",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "clear_headers@c_http_stream",
+      "symbol": "?clear_headers@c_http_stream@@QAAXXZ",
+      "rva": "0x8287e140",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "add_header@c_http_stream",
+      "symbol": "?add_header@c_http_stream@@QAAXPBD0@Z",
+      "rva": "0x8287e170",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_headers@c_http_stream",
+      "symbol": "?set_headers@c_http_stream@@QAAXPBD@Z",
+      "rva": "0x8287e250",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_position@c_http_stream",
+      "symbol": "?get_position@c_http_stream@@QBAJXZ",
+      "rva": "0x8287e288",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_position@c_http_stream",
+      "symbol": "?set_position@c_http_stream@@QAAXJ@Z",
+      "rva": "0x8287e298",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "reset@c_http_stream",
+      "symbol": "?reset@c_http_stream@@UAA_NXZ",
+      "rva": "0x8287e2b0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_http_post_source_ctor",
+      "symbol": "??0c_http_post_source@@QAA@XZ",
+      "rva": "0x8287e2d0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_source_as_buffer@c_http_post_source",
+      "symbol": "?set_source_as_buffer@c_http_post_source@@QAAXPBDJ@Z",
+      "rva": "0x8287e358",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_source_as_file@c_http_post_source",
+      "symbol": "?set_source_as_file@c_http_post_source@@QAA_NPAUs_file_reference@@@Z",
+      "rva": "0x8287e3f0",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_content_type@c_http_post_source",
+      "symbol": "?set_content_type@c_http_post_source@@QAAXPBD@Z",
+      "rva": "0x8287e518",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_filename@c_http_post_source",
+      "symbol": "?set_filename@c_http_post_source@@QAAXPBD@Z",
+      "rva": "0x8287e5e8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_start_position@c_http_post_source",
+      "symbol": "?set_start_position@c_http_post_source@@QAAXJ@Z",
+      "rva": "0x8287e6b8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_http_post_stream_ctor",
+      "symbol": "??0c_http_post_stream@@QAA@XZ",
+      "rva": "0x8287e738",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set_source@c_http_post_stream",
+      "symbol": "?set_source@c_http_post_stream@@QAAXPBVc_http_post_source@@@Z",
+      "rva": "0x8287e7c0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "build_headers@c_http_post_stream",
+      "symbol": "?build_headers@c_http_post_stream@@MAAXXZ",
+      "rva": "0x8287e810",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_content_type@c_http_post_source",
+      "symbol": "?get_content_type@c_http_post_source@@QBAPBDXZ",
+      "rva": "0x8287e928",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_filename@c_http_post_source",
+      "symbol": "?get_filename@c_http_post_source@@QBAPBDXZ",
+      "rva": "0x8287e958",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_contents_length@c_http_post_source",
+      "symbol": "?get_contents_length@c_http_post_source@@QBAJXZ",
+      "rva": "0x8287e988",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "read@c_http_post_stream",
+      "symbol": "?read@c_http_post_stream@@UAA_NPADJPAJ@Z",
+      "rva": "0x8287e9a8",
+      "size_bytes": 1288,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_source_type@c_http_post_source",
+      "symbol": "?get_source_type@c_http_post_source@@QBA?AW4e_contents_source@1@XZ",
+      "rva": "0x8287eeb0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_contents_buffer@c_http_post_source",
+      "symbol": "?get_contents_buffer@c_http_post_source@@QBAPBDXZ",
+      "rva": "0x8287eec0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_contents_file@c_http_post_source",
+      "symbol": "?get_contents_file@c_http_post_source@@QBAPAUs_file_reference@@XZ",
+      "rva": "0x8287eed0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_start_position@c_http_post_source",
+      "symbol": "?get_start_position@c_http_post_source@@QBAJXZ",
+      "rva": "0x8287eee0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_length@c_http_post_stream",
+      "symbol": "?get_length@c_http_post_stream@@UAAJXZ",
+      "rva": "0x8287eef0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "at_end@c_http_post_stream",
+      "symbol": "?at_end@c_http_post_stream@@UAA_NXZ",
+      "rva": "0x8287ef48",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "reset@c_http_post_stream",
+      "symbol": "?reset@c_http_post_stream@@UAA_NXZ",
+      "rva": "0x8287efc0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "verify_nescessary_state_is_set@c_http_post_stream",
+      "symbol": "?verify_nescessary_state_is_set@c_http_post_stream@@MAA_NXZ",
+      "rva": "0x8287f050",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "unit_test@c_http_post_stream",
+      "symbol": "?unit_test@c_http_post_stream@@SA_NXZ",
+      "rva": "0x8287f100",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_http_get_stream_ctor",
+      "symbol": "??0c_http_get_stream@@QAA@XZ",
+      "rva": "0x8287f2b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "build_headers@c_http_get_stream",
+      "symbol": "?build_headers@c_http_get_stream@@MAAXXZ",
+      "rva": "0x8287f2f8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "read@c_http_get_stream",
+      "symbol": "?read@c_http_get_stream@@UAA_NPADJPAJ@Z",
+      "rva": "0x8287f370",
+      "size_bytes": 724,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_length@c_http_get_stream",
+      "symbol": "?get_length@c_http_get_stream@@UAAJXZ",
+      "rva": "0x8287f648",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "at_end@c_http_get_stream",
+      "symbol": "?at_end@c_http_get_stream@@UAA_NXZ",
+      "rva": "0x8287f658",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "verify_nescessary_state_is_set@c_http_get_stream",
+      "symbol": "?verify_nescessary_state_is_set@c_http_get_stream@@MAA_NXZ",
+      "rva": "0x8287f680",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "unit_test@c_http_get_stream",
+      "symbol": "?unit_test@c_http_get_stream@@SA_NXZ",
+      "rva": "0x8287f6e0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "print@s_static_string",
+      "symbol": "?print@?$s_static_string@$0GAA@@@QAAPBDPBDZZ",
+      "rva": "0x8287f828",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "length@s_static_string",
+      "symbol": "?length@?$s_static_string@$0GAA@@@QBAJXZ",
+      "rva": "0x8287f8e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "get_string@s_static_string",
+      "symbol": "?get_string@?$s_static_string@$0GAA@@@QBAPBDXZ",
+      "rva": "0x8287f910",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0GAA@@@QAA@XZ",
+      "rva": "0x8287f920",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "print@s_static_string",
+      "symbol": "?print@?$s_static_string@$0EAA@@@QAAPBDPBDZZ",
+      "rva": "0x8287f950",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "append_print@s_static_string",
+      "symbol": "?append_print@?$s_static_string@$0EAA@@@QAAPBDPBDZZ",
+      "rva": "0x8287fa08",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "length@s_static_string",
+      "symbol": "?length@?$s_static_string@$0EAA@@@QBAJXZ",
+      "rva": "0x8287fb30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0CA@@@QAA@PBD@Z",
+      "rva": "0x8287fb60",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "set@s_static_string",
+      "symbol": "?set@?$s_static_string@$0BAE@@@QAAXPBD@Z",
+      "rva": "0x8287fb98",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0BAE@@@QAA@PBD@Z",
+      "rva": "0x8287fbd0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "clear@s_static_string",
+      "symbol": "?clear@?$s_static_string@$0GAA@@@QAAXXZ",
+      "rva": "0x8287fc08",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_http_post_stream_unit_tester_ctor",
+      "symbol": "??0c_http_post_stream_unit_tester@@QAA@XZ",
+      "rva": "0x8287fc20",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "c_http_get_stream_unit_tester_ctor",
+      "symbol": "??0c_http_get_stream_unit_tester@@QAA@XZ",
+      "rva": "0x8287fc98",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "__Ehttp_post_stream_unit_tester",
+      "symbol": "??__Ehttp_post_stream_unit_tester@@YAXXZ",
+      "rva": "0x84eac9d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    },
+    {
+      "name": "__Ehttp_get_stream_unit_tester",
+      "symbol": "??__Ehttp_get_stream_unit_tester@@YAXXZ",
+      "rva": "0x84eaca00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/tools/http_stream.cpp"
+    }
+  ]
+}

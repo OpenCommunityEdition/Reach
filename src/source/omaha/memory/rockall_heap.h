@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+class c_rockall_heap
+{
+public:
+    void * allocate(long size);
+    void deallocate(void * pointer);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

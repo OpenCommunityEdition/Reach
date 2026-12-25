@@ -19,7 +19,7 @@ enum
     k_network_message_queue_sequence_number_compressed_bits = 4,
     k_outgoing_fragment_seq_number_in_flight_count = 2,
     k_network_message_queue_maximum_fragment_payload_bytes = 256,
-    k_network_message_maximum_size = 65536,
+    k_network_message_maximum_size = 131072,
     k_network_message_maximum_encoded_size_bytes = 65536,
 };
 
@@ -63,7 +63,7 @@ struct s_network_message_queue_status
 
 struct s_message_storage
 {
-    unsigned char buffer[k_network_message_maximum_size];
+    unsigned char buffer[k_network_message_maximum_encoded_size_bytes];
 };
 
 class c_network_message_queue : public c_network_channel_client

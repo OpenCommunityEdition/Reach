@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#include "omaha\cseries\cseries.h"
 #include "networkinglib\voice_repeater.h"
 
 /* ---------- constants */
@@ -12,14 +13,9 @@
 
 /* ---------- public code */
 
+void s_peer_voice_repeater_configuration_host_outputs::clear(void)
+{
+    repeater_peer_index = NONE;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: void s_peer_voice_repeater_configuration_host_outputs::clear(void);
-
-//public: void s_peer_voice_repeater_configuration_host_outputs::clear(void)
-//{
-//    mangled_ppc("?clear@s_peer_voice_repeater_configuration_host_outputs@@QAAXXZ");
-//};
-

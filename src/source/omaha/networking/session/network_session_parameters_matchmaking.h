@@ -24,6 +24,13 @@ static t_network_session_parameter_mask const k_base_group_matchmaking_session_p
     t_network_session_parameter_mask_no_init::make_flag(_network_session_parameter_12) |
     t_network_session_parameter_mask_no_init::make_flag(_network_session_parameter_9);
 
+enum e_network_session_parameter_session_messaging_type
+{
+    _network_session_parameter_session_messaging_none = 0,
+    _network_session_parameter_session_messaging_idle_controller = 1,
+    _network_session_parameter_session_messaging_matchmaking_start_failed = 3
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

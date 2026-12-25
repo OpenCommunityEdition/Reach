@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 enum e_game_simulation_type
@@ -19,6 +22,11 @@ enum e_game_simulation_type
 
 /* ---------- definitions */
 
+struct s_game_cluster_bit_vectors
+{
+    s_static_array<c_big_flags_typed_no_init<long, 255>, 16> bit_vectors;
+};
+
 /* ---------- prototypes */
 
 extern void game_finish(void);
@@ -27,6 +35,7 @@ extern bool game_is_campaign_or_survival(void);
 extern bool game_is_multiplayer(void);
 extern bool game_is_survival(void);
 extern bool game_is_authoritative(void);
+extern bool game_is_server(void);
 extern void game_options_validate_for_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */

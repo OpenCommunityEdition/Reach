@@ -15,6 +15,9 @@ enum e_overlapped_allocation_marker
 
 /* ---------- prototypes */
 
+extern void overlapped_free(void const * pointer);
+extern void * operator new(unsigned int size, char const * file, long line, e_overlapped_allocation_marker unused);
+
 /* ---------- globals */
 
 /* ---------- public code */

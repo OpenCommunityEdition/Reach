@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\memory\persist.h"
+#include "omaha\memory\wrapped_arrays.h"
 #include "omaha\tag_files\files.h"
 
 /* ---------- constants */
@@ -75,6 +76,44 @@ public:
     unsigned char m_stream_storage[0x120 - 8];
     bool m_open;
     unsigned char m_tail[3];
+};
+
+class c_positional_stream_base :
+    public c_simple_persist_stream_base
+{
+public:
+    c_positional_stream_base(void);
+    c_positional_stream_base(unsigned long position);
+    virtual ~c_positional_stream_base(void);
+    virtual bool read(void * buffer, unsigned long size);
+    virtual bool write(void const * buffer, unsigned long size);
+    virtual bool write_extend_to_position(void);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long position);
+    virtual bool get_absolute_position(unsigned long * out_position);
+
+private:
+    virtual bool read_from_position(c_basic_buffer<void> buffer, unsigned long position) = 0;
+    virtual bool write_to_position(c_basic_buffer<void const> buffer, unsigned long position) = 0;
+    virtual bool write_extend_to_position(unsigned long position) = 0;
+
+    unsigned long m_position;
+};
+
+class c_read_only_memory_stream :
+    public c_positional_stream_base
+{
+public:
+    c_read_only_memory_stream(c_basic_buffer<void const> buffer);
+    virtual ~c_read_only_memory_stream(void);
+    virtual bool get_total_size(unsigned long * out_total_size);
+
+private:
+    virtual bool read_from_position(c_basic_buffer<void> buffer, unsigned long position);
+    virtual bool write_to_position(c_basic_buffer<void const> buffer, unsigned long position);
+    virtual bool write_extend_to_position(unsigned long position);
+
+    c_basic_buffer<void const> m_buffer;
 };
 
 /* ---------- prototypes */

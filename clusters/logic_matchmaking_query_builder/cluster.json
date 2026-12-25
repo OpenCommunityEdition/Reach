@@ -1,0 +1,271 @@
+{
+  "cluster": "logic_matchmaking_query_builder",
+  "description": "matchmaking session search query builder (37 functions, 18416B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/logic_matchmaking_query_builder.h"
+  ],
+  "functions": [
+    {
+      "name": "network_build_session_search_query",
+      "symbol": "?network_build_session_search_query@@YAXV?$c_flags@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@PBUs_matchmaking_search_party_preferences@@W4e_online_context_value@@2PBUs_matchmaking_session_properties@@PAUs_matchmaking_session_search_query@@PAUs_online_session_search_parameters@@PA_N@Z",
+      "rva": "0x82af67d0",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "network_build_session_search_parameters_from_session_properties",
+      "symbol": "?network_build_session_search_parameters_from_session_properties@@YAXV?$c_flags@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@PBDPBUs_matchmaking_session_properties@@PBUs_matchmaking_search_party_preferences@@W4e_online_context_value@@4PAUs_online_session_search_parameters@@@Z",
+      "rva": "0x82af6a00",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "network_build_session_search_parameters_from_session_properties_simple",
+      "symbol": "?network_build_session_search_parameters_from_session_properties_simple@@YAXPBUs_matchmaking_session_properties@@PBUs_matchmaking_search_party_preferences@@PAUs_online_session_search_parameters@@@Z",
+      "rva": "0x82af6a88",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "build_expanding_query_parameters",
+      "symbol": "?build_expanding_query_parameters@@YAXV?$c_flags@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@W4e_hopper_query_type@@1PBUs_matchmaking_session_properties@@JPAUs_matchmaking_session_search_query@@PA_N@Z",
+      "rva": "0x82af6bf0",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "build_query_best",
+      "symbol": "?build_query_best@@YAXV?$c_flags@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@JPBUs_matchmaking_session_properties@@PAUs_matchmaking_session_search_query@@PA_N@Z",
+      "rva": "0x82af6db8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "build_static_query_parameters",
+      "symbol": "?build_static_query_parameters@@YAXV?$c_flags@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@W4e_hopper_query_type@@1_NW4e_matchmaking_search_stage@@JPBUs_matchmaking_session_properties@@PAUs_matchmaking_session_search_query@@@Z",
+      "rva": "0x82af6ea8",
+      "size_bytes": 6136,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "build_query_acceptible",
+      "symbol": "?build_query_acceptible@@YAXV?$c_flags@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@JPBUs_matchmaking_session_properties@@PAUs_matchmaking_session_search_query@@PA_N@Z",
+      "rva": "0x82af86a0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "build_online_query_from_query",
+      "symbol": "?build_online_query_from_query@@YAXPBUs_matchmaking_session_search_query@@W4e_online_context_value@@1PAUs_online_session_search_parameters@@@Z",
+      "rva": "0x82af87a0",
+      "size_bytes": 5980,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_matchmaking_session_search_query_flags@@G$06Us_default_enum_string_resolver@@@@QBA_NW4e_matchmaking_session_search_query_flags@@@Z",
+      "rva": "0x82af9f00",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_matchmaking_session_search_query_flags@@G$06Us_default_enum_string_resolver@@@@QAAXW4e_matchmaking_session_search_query_flags@@_N@Z",
+      "rva": "0x82af9fb8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_session_search_query_builder_flags@@@Z",
+      "rva": "0x82afa090",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_session_search_query_builder_flags@@_N@Z",
+      "rva": "0x82afa148",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82afa220",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "??$?AW4e_hopper_query_weight@@@?$s_static_array@M$0BB@@@QBAABMW4e_hopper_query_weight@@@Z",
+      "symbol": "??$?AW4e_hopper_query_weight@@@?$s_static_array@M$0BB@@@QBAABMW4e_hopper_query_weight@@@Z",
+      "rva": "0x82afa2a0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_context@@$05@@QAAAAUs_online_context@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_context@@$05@@QAAAAUs_online_context@@J@Z",
+      "rva": "0x82afa328",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_property@@$0BH@@@QAAAAUs_online_property@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_property@@$0BH@@@QAAAAUs_online_property@@J@Z",
+      "rva": "0x82afa3b0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_matchmaking_session_weighted_property@@$0BB@@@QBAABUs_matchmaking_session_weighted_property@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_matchmaking_session_weighted_property@@$0BB@@@QBAABUs_matchmaking_session_weighted_property@@J@Z",
+      "rva": "0x82afa438",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_weighted_property@@$0BB@@@QAAAAUs_online_weighted_property@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_weighted_property@@$0BB@@@QAAAAUs_online_weighted_property@@J@Z",
+      "rva": "0x82afa4c0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_matchmaking_session_search_query_flags@@G$06Us_default_enum_string_resolver@@@@SA_NW4e_matchmaking_session_search_query_flags@@@Z",
+      "rva": "0x82afa548",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_matchmaking_session_search_query_flags@@G$06Us_default_enum_string_resolver@@@@CAGW4e_matchmaking_session_search_query_flags@@@Z",
+      "rva": "0x82afa590",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82afa5b0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82afa5c8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_session_search_query_builder_flags@@@Z",
+      "rva": "0x82afa618",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_session_search_query_builder_flags@@@Z",
+      "rva": "0x82afa660",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "valid@W4e_hopper_query_weight",
+      "symbol": "??$valid@W4e_hopper_query_weight@@@?$s_static_array@M$0BB@@@SA_NW4e_hopper_query_weight@@@Z",
+      "rva": "0x82afa680",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x82afa6c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_session_search_query_builder_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_session_search_query_builder_flags@@@Z",
+      "rva": "0x82afa6f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f1d038",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f1d0d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f1d108",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f1d2e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f1d300",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f1d680",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f1d7b0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f1d7c8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f1d838",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f1d900",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_query_builder.cpp"
+    }
+  ]
+}

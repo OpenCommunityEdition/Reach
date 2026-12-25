@@ -26,6 +26,7 @@ enum e_game_engine_type
 class c_bitstream;
 struct s_content_item_metadata;
 class c_game_engine_map_override_options;
+struct s_custom_game_engine_definition;
 
 struct s_game_engine_base_variant_definition
 {
@@ -104,6 +105,8 @@ public:
     virtual void encode(c_bitstream * packet) const;
     virtual void decode(c_bitstream * packet);
     bool is_valid(void) const;
+
+    s_custom_game_engine_definition const * get_game_engine(void) const;
 
     long get_category_index(void) const
     {

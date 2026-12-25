@@ -95,7 +95,7 @@ long c_game_audibility::get_room_index(s_cluster_reference room_cluster_referenc
     long room_index = NONE;
     if (m_new_audibility != NULL)
     {
-        room_index = m_cluster_reference_to_room_index[room_cluster_reference.cluster_index][room_cluster_reference.bsp_index];
+        room_index = m_cluster_reference_to_room_index[room_cluster_reference.bsp_index][room_cluster_reference.cluster_index];
     }
     return room_index;
 }

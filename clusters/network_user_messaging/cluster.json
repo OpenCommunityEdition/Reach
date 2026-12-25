@@ -1,0 +1,131 @@
+{
+  "cluster": "network_user_messaging",
+  "description": "per-user nag message storage and lookup from the user storage file (17 functions, 3932B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_user_messaging.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/network_user_messaging.h"
+  ],
+  "functions": [
+    {
+      "name": "network_user_messaging_initialize",
+      "symbol": "?network_user_messaging_initialize@@YA_NXZ",
+      "rva": "0x8288d890",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "network_user_messaging_notify_user_file_updated",
+      "symbol": "?network_user_messaging_notify_user_file_updated@@YA_N_K_N@Z",
+      "rva": "0x8288d8c8",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "network_user_messaging_get_per_user_nag_message_index",
+      "symbol": "?network_user_messaging_get_per_user_nag_message_index@@YAJW4e_controller_index@@@Z",
+      "rva": "0x8288dbd8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "get@c_stored_buffer_network_storage_file",
+      "symbol": "?get@?$c_stored_buffer_network_storage_file@$0CLBF@@@QBAPBEPAJ@Z",
+      "rva": "0x8288dce8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_user_messaging_data@@$03@@QAAAAUs_network_user_messaging_data@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_user_messaging_data@@$03@@QAAAAUs_network_user_messaging_data@@W4e_controller_index@@@Z",
+      "rva": "0x8288dd78",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_network_user_messaging_data@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x8288de00",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eafbb8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eafc58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eafc88",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eafe68",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eafe80",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eb0200",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eb0330",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eb0348",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eb03b8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eb0480",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84eb04b0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_user_messaging.cpp"
+    }
+  ]
+}

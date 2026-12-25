@@ -24,6 +24,7 @@ enum e_tag_field
     _field_word_flags = 14,
     _field_byte_flags = 15,
     _field_point_2d = 16,
+    _field_real = 20,
     _field_tag_reference = 39,
     _field_block = 40,
     _field_char_block_index = 44,
@@ -32,6 +33,7 @@ enum e_tag_field
     _field_pad = 52,
     _field_useless_pad = 53,
     _field_skip = 54,
+    _field_explanation = 55,
     _field_custom = 56,
     _field_struct = 57,
     _field_array = 58,
@@ -183,6 +185,13 @@ struct s_tag_field
     char const *name;
     void const *definition;
     void const *custom_data;
+};
+
+struct s_tag_field_slider_definition
+{
+    float minimum;
+    float maximum;
+    float step;
 };
 
 template<e_tag_field k_field_type>

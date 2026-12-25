@@ -1,0 +1,82 @@
+{
+  "cluster": "sound_xaudio_xenon_packet_controller_default",
+  "description": "XAudio source packet controller: acquire, complete and fail queued sound packets (10 functions, 2940B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.h"
+  ],
+  "functions": [
+    {
+      "name": "set_owner@c_platform_source_packet_controller",
+      "symbol": "?set_owner@c_platform_source_packet_controller@@SAXPBVc_platform_source_datum@@@Z",
+      "rva": "0x8370ec88",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "notify_first_packet@c_platform_source_packet_controller",
+      "symbol": "?notify_first_packet@c_platform_source_packet_controller@@SAXPBVc_platform_source_datum@@@Z",
+      "rva": "0x8370ecf8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "debug_hardware_references@c_platform_source_packet_controller",
+      "symbol": "?debug_hardware_references@c_platform_source_packet_controller@@SAXPAVc_platform_source_datum@@PAVc_sound_cache_debugger@@@Z",
+      "rva": "0x8370ed68",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "acquire_packet@c_platform_source_packet_controller",
+      "symbol": "?acquire_packet@c_platform_source_packet_controller@@SA_NPAVc_platform_source_datum@@PAUs_platform_source_packet@@@Z",
+      "rva": "0x8370eef8",
+      "size_bytes": 972,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "success_packet@c_platform_source_packet_controller",
+      "symbol": "?success_packet@c_platform_source_packet_controller@@SAXPAVc_platform_source_datum@@PBUs_platform_source_packet@@@Z",
+      "rva": "0x8370f2c8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "failed_packet@c_platform_source_packet_controller",
+      "symbol": "?failed_packet@c_platform_source_packet_controller@@SAXPAVc_platform_source_datum@@PBUs_platform_source_packet@@@Z",
+      "rva": "0x8370f3c0",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "finished_packet@c_platform_source_packet_controller",
+      "symbol": "?finished_packet@c_platform_source_packet_controller@@SAXPAVc_platform_source_datum@@PAXK@Z",
+      "rva": "0x8370f510",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "flush@c_platform_source_packet_controller",
+      "symbol": "?flush@c_platform_source_packet_controller@@SAXXZ",
+      "rva": "0x8370f6f8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "more_sound_data_available@c_platform_source_packet_controller",
+      "symbol": "?more_sound_data_available@c_platform_source_packet_controller@@SA_NPBVc_platform_source_datum@@_N@Z",
+      "rva": "0x8370f700",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ff8220",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_packet_controller_default.cpp"
+    }
+  ]
+}

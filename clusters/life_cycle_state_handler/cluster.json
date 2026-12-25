@@ -1,0 +1,201 @@
+{
+  "cluster": "life_cycle_state_handler",
+  "description": "Base life cycle state handler: enter, exit, flags and required session parameter masks (27 functions, 3964B .text)",
+  "tus": [
+    "src/source/networkinglib/life_cycle_state_handler.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/life_cycle_state_handler.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_life_cycle_state_handler",
+      "symbol": "?initialize@c_life_cycle_state_handler@@IAAXPAVc_life_cycle_state_manager@@W4e_life_cycle_state@@PBV?$c_flags@W4e_life_cycle_state_handler_flags@@E$05Us_default_enum_string_resolver@@@@V?$c_flags@W4e_network_session_parameter_type@@_K$0DF@Us_default_enum_string_resolver@@@@33@Z",
+      "rva": "0x829e2070",
+      "size_bytes": 168,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "dispose@c_life_cycle_state_handler",
+      "symbol": "?dispose@c_life_cycle_state_handler@@QAAXXZ",
+      "rva": "0x829e2118",
+      "size_bytes": 68,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "enter@c_life_cycle_state_handler",
+      "symbol": "?enter@c_life_cycle_state_handler@@UAAXPAV1@JPAX@Z",
+      "rva": "0x829e2160",
+      "size_bytes": 464,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x829e2330",
+      "size_bytes": 76,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x829e2380",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "exit@c_life_cycle_state_handler",
+      "symbol": "?exit@c_life_cycle_state_handler@@UAAXPAV1@@Z",
+      "rva": "0x829e23a0",
+      "size_bytes": 172,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "handle_missing_required_session_parameter@c_life_cycle_state_handler",
+      "symbol": "?handle_missing_required_session_parameter@c_life_cycle_state_handler@@UAAXW4e_life_cycle_session_type@@@Z",
+      "rva": "0x829e2450",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "get_required_squad_session_parameter_mask@c_life_cycle_state_handler",
+      "symbol": "?get_required_squad_session_parameter_mask@c_life_cycle_state_handler@@QBA?AV?$c_flags@W4e_network_session_parameter_type@@_K$0DF@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x829e2460",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "get_required_posse_session_parameter_mask@c_life_cycle_state_handler",
+      "symbol": "?get_required_posse_session_parameter_mask@c_life_cycle_state_handler@@QBA?AV?$c_flags@W4e_network_session_parameter_type@@_K$0DF@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x829e2480",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "get_required_group_session_parameter_mask@c_life_cycle_state_handler",
+      "symbol": "?get_required_group_session_parameter_mask@c_life_cycle_state_handler@@QBA?AV?$c_flags@W4e_network_session_parameter_type@@_K$0DF@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x829e24a0",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "get_enter_time@c_life_cycle_state_handler",
+      "symbol": "?get_enter_time@c_life_cycle_state_handler@@QBAKXZ",
+      "rva": "0x829e24c0",
+      "size_bytes": 16,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "test_flag@c_life_cycle_state_handler",
+      "symbol": "?test_flag@c_life_cycle_state_handler@@QBA_NW4e_life_cycle_state_handler_flags@@@Z",
+      "rva": "0x829e24d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "get_state@c_life_cycle_state_handler",
+      "symbol": "?get_state@c_life_cycle_state_handler@@QBA?AW4e_life_cycle_state@@XZ",
+      "rva": "0x829e2508",
+      "size_bytes": 16,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_life_cycle_state_handler_flags@@E$05Us_default_enum_string_resolver@@@@QBA_NW4e_life_cycle_state_handler_flags@@@Z",
+      "rva": "0x829e2518",
+      "size_bytes": 180,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eec698",
+      "size_bytes": 156,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eec738",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eec768",
+      "size_bytes": 476,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eec948",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eec960",
+      "size_bytes": 892,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eecce0",
+      "size_bytes": 300,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eece10",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eece28",
+      "size_bytes": 108,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eece98",
+      "size_bytes": 200,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eecf60",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eecf90",
+      "size_bytes": 120,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eed008",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eed020",
+      "size_bytes": 212,
+      "tu_file": "src/source/networkinglib/life_cycle_state_handler.cpp"
+    }
+  ]
+}

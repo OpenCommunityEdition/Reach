@@ -1,0 +1,236 @@
+{
+  "cluster": "network_whitelist",
+  "description": "network_whitelist.cpp: whitelist state and permitted activities (32 functions, 4168B .text)",
+  "tus": [
+    "src/source/networkinglib/network_whitelist.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/network_whitelist.h"
+  ],
+  "functions": [
+    {
+      "name": "network_whitelist_initialize",
+      "symbol": "?network_whitelist_initialize@@YA_NXZ",
+      "rva": "0x8288d1c8",
+      "size_bytes": 8,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "network_whitelist_dispose",
+      "symbol": "?network_whitelist_dispose@@YAXXZ",
+      "rva": "0x8288d1d0",
+      "size_bytes": 4,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "network_whitelist_update",
+      "symbol": "?network_whitelist_update@@YAXXZ",
+      "rva": "0x8288d1d8",
+      "size_bytes": 4,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "network_whitelist_get_state",
+      "symbol": "?network_whitelist_get_state@@YA?AW4e_whitelist_state@@XZ",
+      "rva": "0x8288d1e0",
+      "size_bytes": 8,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "network_whitelist_are_activities_permitted",
+      "symbol": "?network_whitelist_are_activities_permitted@@YA_NV?$c_flags@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8288d1e8",
+      "size_bytes": 92,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "network_whitelist_get_permitted_activities",
+      "symbol": "?network_whitelist_get_permitted_activities@@YA?AV?$c_flags@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x8288d248",
+      "size_bytes": 172,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QAA@E@Z",
+      "rva": "0x8288d2f8",
+      "size_bytes": 52,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_bungienet_user_flags@@G$0BA@Us_default_enum_string_resolver@@@@QBA_NW4e_bungienet_user_flags@@@Z",
+      "rva": "0x8288d330",
+      "size_bytes": 180,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "set_all@c_flags_no_init",
+      "symbol": "?set_all@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8288d3e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QAAXW4e_restricted_activity@@_N@Z",
+      "rva": "0x8288d428",
+      "size_bytes": 216,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "??8?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "symbol": "??8?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x8288d500",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "??I?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??I?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x8288d530",
+      "size_bytes": 88,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x8288d588",
+      "size_bytes": 132,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_bungienet_user_flags@@G$0BA@Us_default_enum_string_resolver@@@@SA_NW4e_bungienet_user_flags@@@Z",
+      "rva": "0x8288d610",
+      "size_bytes": 68,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_bungienet_user_flags@@G$0BA@Us_default_enum_string_resolver@@@@CAGW4e_bungienet_user_flags@@@Z",
+      "rva": "0x8288d658",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "make_mask_from_range@c_flags_no_init",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@SA?AV1@W4e_restricted_activity@@0@Z",
+      "rva": "0x8288d678",
+      "size_bytes": 232,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@SA_NW4e_restricted_activity@@@Z",
+      "rva": "0x8288d760",
+      "size_bytes": 68,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8288d7a8",
+      "size_bytes": 104,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@CAEW4e_restricted_activity@@@Z",
+      "rva": "0x8288d810",
+      "size_bytes": 32,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@CAEW4e_restricted_activity@@@Z",
+      "rva": "0x8288d830",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_restricted_activity@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x8288d860",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eaf1e0",
+      "size_bytes": 156,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eaf280",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eaf2b0",
+      "size_bytes": 476,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eaf490",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eaf4a8",
+      "size_bytes": 892,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eaf828",
+      "size_bytes": 300,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eaf958",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eaf970",
+      "size_bytes": 108,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eaf9e0",
+      "size_bytes": 200,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eafaa8",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84eafad8",
+      "size_bytes": 224,
+      "tu_file": "src/source/networkinglib/network_whitelist.cpp"
+    }
+  ]
+}

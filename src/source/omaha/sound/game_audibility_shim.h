@@ -6,9 +6,14 @@
 
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\memory\wrapped_arrays.h"
-#include "omaha\visibility\visibility_collection_items.h"
+#include "omaha\cseries\location.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_maximum_audibility_structure_bsps = 16,
+};
 
 /* ---------- definitions */
 

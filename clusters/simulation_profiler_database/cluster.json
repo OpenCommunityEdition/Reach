@@ -1,0 +1,22 @@
+{
+  "cluster": "simulation_profiler_database",
+  "description": "Simulation profiler database script stub (1 functions, 12B .text)",
+  "tus": [
+    "src/source/networkinglib/simulation_profiler_database.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/simulation_profiler_database.h"
+  ],
+  "functions": [
+    {
+      "name": "hs_simulation_profiler_database_enable_downstream_processing",
+      "symbol": "?hs_simulation_profiler_database_enable_downstream_processing@@YA_N_N@Z",
+      "rva": "0x84c15410",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/simulation_profiler_database.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/networkinglib/simulation_profiler_database.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

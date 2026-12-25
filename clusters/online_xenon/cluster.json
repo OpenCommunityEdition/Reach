@@ -1,0 +1,201 @@
+{
+  "cluster": "online_xenon",
+  "description": "Xbox Live connection state, NAT type and debug output notification queue (27 functions, 5764B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "online_initialize",
+      "symbol": "?online_initialize@@YAXXZ",
+      "rva": "0x82936e28",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_dispose",
+      "symbol": "?online_dispose@@YAXXZ",
+      "rva": "0x82936eb8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_update",
+      "symbol": "?online_update@@YAXXZ",
+      "rva": "0x82936f10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_is_connected_to_live_immediate",
+      "symbol": "?online_is_connected_to_live_immediate@@YA_NXZ",
+      "rva": "0x82936f40",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_is_connected_to_live_internal",
+      "symbol": "?online_is_connected_to_live_internal@@YA_N_N0@Z",
+      "rva": "0x82936fd0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_notify_connected_to_live",
+      "symbol": "?online_notify_connected_to_live@@YAXXZ",
+      "rva": "0x82937068",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_is_connected_to_live",
+      "symbol": "?online_is_connected_to_live@@YA_NXZ",
+      "rva": "0x82937118",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_set_is_connected_to_live",
+      "symbol": "?online_set_is_connected_to_live@@YAX_N@Z",
+      "rva": "0x829371a8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_should_use_prerelease_settings",
+      "symbol": "?online_should_use_prerelease_settings@@YA_NXZ",
+      "rva": "0x82937280",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_get_title_name_string",
+      "symbol": "?online_get_title_name_string@@YAXKPA_WJ@Z",
+      "rva": "0x82937288",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_get_nat_type",
+      "symbol": "?online_get_nat_type@@YA?AW4e_online_nat_type@@XZ",
+      "rva": "0x829372c8",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_get_maximum_compatible_nat_type",
+      "symbol": "?online_get_maximum_compatible_nat_type@@YA?AW4e_online_nat_type@@W41@@Z",
+      "rva": "0x829374b0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_dump_machine_info",
+      "symbol": "?online_dump_machine_info@@YAX_K@Z",
+      "rva": "0x829375a0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_process_debug_notify",
+      "symbol": "?online_process_debug_notify@@YAKKK@Z",
+      "rva": "0x829376c0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "online_process_debug_output_queue",
+      "symbol": "?online_process_debug_output_queue@@YAXXZ",
+      "rva": "0x82937910",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ec5838",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ec5878",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ec5918",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ec5948",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ec5b28",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ec5b40",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ec5ec0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ec5ff0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ec6008",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ec6078",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ec6140",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84ec6170",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/online_xenon.cpp"
+    }
+  ]
+}

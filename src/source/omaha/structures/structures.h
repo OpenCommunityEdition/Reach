@@ -39,6 +39,12 @@ extern void structures_context_cache_load_from_game_state(long game_state_proc_f
 extern void structures_context_cache_initialize(void);
 extern structure_context const * structure_context_get(long structure_bsp_index, s_static_array<long, k_structure_context_storage_count> * storage);
 
+struct structure_bsp;
+struct cluster_portal;
+union real_point3d;
+
+extern float structure_distance_to_portal(structure_bsp const * structure, cluster_portal const * portal, real_point3d const * point);
+
 /* ---------- globals */
 
 /* ---------- public code */

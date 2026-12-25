@@ -17,7 +17,11 @@ enum e_simulation_abort_reason
 
 enum e_network_join_queue_mode
 {
+    _network_join_closed_to_all_joins = 0,
     _network_join_queue_mode_1 = 1,
+    _network_join_queue_joins_to_group = 3,
+    _network_join_process_queued_group_joins = 4,
+    _network_join_queue_closed_while_in_match = 5,
     k_network_join_queue_mode_count
 };
 
@@ -30,6 +34,7 @@ class c_network_session_parameters;
 extern void main_game_reload_map(char const * zone_set_name);
 extern bool main_game_change_in_progress(void);
 extern bool main_game_reset_in_progress(void);
+extern bool main_game_loaded_map(void);
 extern void main_game_change(s_game_options const * options);
 extern void main_save_and_exit_campaign_immediately(void);
 extern void main_menu_launch(void);

@@ -6,6 +6,7 @@
 
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\network_banhammer.h"
+#include "omaha\networking\network_game_definitions.h"
 
 /* ---------- constants */
 
@@ -37,6 +38,12 @@ enum e_player_configuration_encoding_type
     k_player_configuration_encoding_type_count
 };
 
+enum e_voice_player_flag
+{
+    _voice_player_flag_has_guest_sponsor = 6,
+    k_voice_player_flag_count = 7
+};
+
 /* ---------- definitions */
 
 class c_bitstream;
@@ -53,7 +60,9 @@ struct s_player_configuration_from_client
             unsigned __int64 player_xuid;
             unsigned char m_pad_28[0x50 - 0x28];
             c_flags_no_init<e_player_configuration_from_client_flags, unsigned short, k_player_configuration_from_client_flag_count> flags;
-            unsigned char m_pad_52[0x0C];
+            unsigned char m_pad_52[0x08];
+            c_flags_no_init<e_bungienet_user_flags, unsigned short, k_bungienet_user_flag_count> bungienet_user_flags; // 0x5A
+            unsigned char m_pad_5C[2];
             c_flags_no_init<e_network_banhammer_ban_flags, unsigned short, 16> ban_flags;
             unsigned char m_pad_60[0x58];
         };
@@ -62,7 +71,13 @@ struct s_player_configuration_from_client
 
 struct s_player_voice_settings
 {
-    unsigned char m_data[0x10];
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+
+    c_flags<long, unsigned long, 16> mute_mask; // 0x0
+    c_flags<long, unsigned long, 16> voluntary_mute_mask; // 0x4
+    c_flags<e_voice_player_flag, unsigned char, k_voice_player_flag_count> voice_player_flags; // 0x8
+    long guest_sponsor_player_index; // 0xC
 };
 
 struct s_player_configuration_from_host

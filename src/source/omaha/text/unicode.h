@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern int usnzprintf(wchar_t * string, long size, wchar_t const * format, ...);
+
 extern wchar_t * ustrncpy(wchar_t * s1, wchar_t const * s2, long size);
 extern wchar_t * ustrnzcpy(wchar_t * s1, wchar_t const * s2, long s1_size);
 extern int ustrncmp(wchar_t const * s1, wchar_t const * s2, long size);

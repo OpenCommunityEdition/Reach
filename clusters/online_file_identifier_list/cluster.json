@@ -1,0 +1,124 @@
+{
+  "cluster": "online_file_identifier_list",
+  "description": "online_file_identifier_list.cpp: builds the friends identifier list blob (16 functions, 3204B .text)",
+  "tus": [
+    "src/source/networkinglib/online_file_identifier_list.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/online_file_identifier_list.h"
+  ],
+  "functions": [
+    {
+      "name": "write_to_buffer",
+      "symbol": "?write_to_buffer@@YAIPAXI0I@Z",
+      "rva": "0x84c1aa58",
+      "size_bytes": 120,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "online_file_identifier_list_build",
+      "symbol": "?online_file_identifier_list_build@@YAIPADI_K@Z",
+      "rva": "0x84c1aad0",
+      "size_bytes": 240,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "online_file_identifier_list_initialise",
+      "symbol": "?online_file_identifier_list_initialise@@YAIPADII@Z",
+      "rva": "0x84c1abc0",
+      "size_bytes": 100,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "online_file_identifier_list_add_all_friends",
+      "symbol": "?online_file_identifier_list_add_all_friends@@YAIPADI_K@Z",
+      "rva": "0x84c1ac28",
+      "size_bytes": 288,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "online_file_identifier_list_add_friend",
+      "symbol": "?online_file_identifier_list_add_friend@@YAIPADI_KJ@Z",
+      "rva": "0x84c1ad48",
+      "size_bytes": 108,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "online_file_identifier_list_friends_available",
+      "symbol": "?online_file_identifier_list_friends_available@@YA_N_K@Z",
+      "rva": "0x84c1adb8",
+      "size_bytes": 76,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "online_file_identifier_list_get_friends_count",
+      "symbol": "?online_file_identifier_list_get_friends_count@@YAJ_K@Z",
+      "rva": "0x84c1ae08",
+      "size_bytes": 56,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x851126b8",
+      "size_bytes": 156,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85112758",
+      "size_bytes": 44,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85112788",
+      "size_bytes": 476,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85112968",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85112980",
+      "size_bytes": 892,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85112d00",
+      "size_bytes": 300,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85112e30",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85112e48",
+      "size_bytes": 108,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85112eb8",
+      "size_bytes": 200,
+      "tu_file": "src/source/networkinglib/online_file_identifier_list.cpp"
+    }
+  ]
+}

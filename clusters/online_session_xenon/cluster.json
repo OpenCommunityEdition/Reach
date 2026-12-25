@@ -1,0 +1,208 @@
+{
+  "cluster": "online_session_xenon",
+  "description": "Xenon online session slot counts and managed session overlapped tasks (28 functions, 11100B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_session_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_session_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "calculate_slot_counts_for_session",
+      "symbol": "?calculate_slot_counts_for_session@@YAXPBUs_online_session@@JJPAJ1@Z",
+      "rva": "0x82acc610",
+      "size_bytes": 884,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "calculate_slot_counts",
+      "symbol": "?calculate_slot_counts@@YAKPBUs_online_session@@PAU1@PAJ2@Z",
+      "rva": "0x82acc988",
+      "size_bytes": 1380,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "start@c_managed_session_overlapped_task",
+      "symbol": "?start@c_managed_session_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x82accef0",
+      "size_bytes": 2592,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_create@c_managed_session_overlapped_task",
+      "symbol": "?process_create@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@V?$c_flags_no_init@W4e_online_session_flags@@G$09Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82acd910",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_delete@c_managed_session_overlapped_task",
+      "symbol": "?process_delete@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@@Z",
+      "rva": "0x82acd9d0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_session_host_migrate@c_managed_session_overlapped_task",
+      "symbol": "?process_session_host_migrate@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@0PAUs_transport_session_description@@@Z",
+      "rva": "0x82acda80",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_modify@c_managed_session_overlapped_task",
+      "symbol": "?process_modify@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@22@Z",
+      "rva": "0x82acdb50",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_add_players@c_managed_session_overlapped_task",
+      "symbol": "?process_add_players@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@PB_KPB_N4J@Z",
+      "rva": "0x82acdc20",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_remove_players@c_managed_session_overlapped_task",
+      "symbol": "?process_remove_players@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@PB_KPB_NJ@Z",
+      "rva": "0x82acdd30",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_modify_immediately@c_managed_session_overlapped_task",
+      "symbol": "?process_modify_immediately@c_managed_session_overlapped_task@@SA_NPAUs_online_session@@0@Z",
+      "rva": "0x82acde38",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_add_players_immediately@c_managed_session_overlapped_task",
+      "symbol": "?process_add_players_immediately@c_managed_session_overlapped_task@@QAA_NPAUs_online_session@@PB_KPB_N2J@Z",
+      "rva": "0x82ace028",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_remove_players_immediately@c_managed_session_overlapped_task",
+      "symbol": "?process_remove_players_immediately@c_managed_session_overlapped_task@@QAA_NPAUs_online_session@@PB_KPB_NJ@Z",
+      "rva": "0x82ace1c8",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_game_start@c_managed_session_overlapped_task",
+      "symbol": "?process_game_start@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@@Z",
+      "rva": "0x82ace360",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "process_game_end@c_managed_session_overlapped_task",
+      "symbol": "?process_game_end@c_managed_session_overlapped_task@@QAAXJP6AXJ_NK@ZPAUs_online_session@@@Z",
+      "rva": "0x82ace410",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "build_xsession_flags_from_online_session_flags",
+      "symbol": "?build_xsession_flags_from_online_session_flags@@YAKV?$c_flags_no_init@W4e_online_session_flags@@G$09Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ace4c0",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "filter_local_users@c_managed_session_overlapped_task",
+      "symbol": "?filter_local_users@c_managed_session_overlapped_task@@IAAXJPB_KPB_N1@Z",
+      "rva": "0x82ace658",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "??I?$c_flags_no_init@W4e_online_session_flags@@G$09Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??I?$c_flags_no_init@W4e_online_session_flags@@G$09Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x82ace790",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f16258",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f162f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f16328",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f16508",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f16520",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f168a0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f169d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f169e8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f16a58",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f16b20",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f16b50",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/online_session_xenon.cpp"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "cluster": "cui_property_description",
+  "description": "sort/search comparators for s_cui_property_description arrays, keyed on the first field (2 functions, 136 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_property_description.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_property_description.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_property_description_compare_sort",
+      "symbol": "?cui_property_description_compare_sort@@YA_NPBX00@Z",
+      "rva": "0x84BC1B08",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/cui_property_description.cpp"
+    },
+    {
+      "name": "cui_property_description_compare_search",
+      "symbol": "?cui_property_description_compare_search@@YAJPBX00@Z",
+      "rva": "0x84BC1B60",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/cui_property_description.cpp"
+    }
+  ]
+}

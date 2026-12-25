@@ -23,8 +23,11 @@ extern matrix3x3 * matrix3x3_multiply(matrix3x3 const * a, matrix3x3 const * b, 
 extern matrix3x3 * matrix3x3_transpose(matrix3x3 const * matrix, matrix3x3 * result);
 extern vector3d * matrix3x3_transform_vector(matrix3x3 const * matrix, vector3d const * vector, vector3d * result);
 extern void matrix4x3_from_point_and_nonaxial_forward_and_left(real_matrix4x3 * matrix, real_point3d const * point, vector3d const * forward, vector3d const * left);
+extern void matrix4x3_rotation_from_vectors(real_matrix4x3 * matrix, vector3d const * forward, vector3d const * up);
+extern void matrix4x3_rotation_to_quaternion(real_matrix4x3 const * matrix, real32_quaternion * quaternion);
 extern void matrix4x3_rotation_from_quaternion(real_matrix4x3 * matrix, real32_quaternion const * quaternion);
 extern real32_quaternion * matrix3x3_rotation_to_quaternion(matrix3x3 const * __restrict matrix, real32_quaternion * __restrict quaternion);
+extern matrix3x3 * matrix3x3_rotation_from_quaternion(matrix3x3 * __restrict matrix, real32_quaternion const * __restrict quaternion);
 
 #endif // __MATRIX_MATH_H__
 

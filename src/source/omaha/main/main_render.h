@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern long main_render_get_player_window_count(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

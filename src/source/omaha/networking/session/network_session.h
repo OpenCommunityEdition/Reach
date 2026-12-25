@@ -9,6 +9,7 @@
 #include "omaha\networking\delivery\network_channel_manager.h"
 #include "omaha\networking\messages\network_message_gateway.h"
 #include "omaha\networking\network_configuration.h"
+#include "omaha\networking\network_game_definitions.h"
 #include "omaha\networking\session\network_session_membership.h"
 #include "omaha\networking\session\network_session_parameters.h"
 #include "omaha\networking\session\network_session_security.h"
@@ -35,22 +36,6 @@ enum e_network_session_class
     _network_session_class_system_link = 1,
     _network_session_class_xbox_live = 3,
     k_network_session_class_count = 4
-};
-
-enum e_network_session_privacy
-{
-    _network_session_privacy_none = 0,
-    k_network_session_privacy_count = 4
-};
-
-enum e_network_session_closed_status
-{
-    _network_session_closed_none = 0,
-    _network_session_closed_in_game = 1,
-    _network_session_closed_2 = 2,
-    _network_session_closed_3 = 3,
-    _network_session_closed_5 = 5,
-    k_network_session_closed_status_count
 };
 
 enum e_disband_and_reestablish_policy
@@ -99,8 +84,13 @@ enum e_network_session_boot_reason
 
 struct s_matchmaking_search_party_properties
 {
-    unsigned char m_data[488];
+    unsigned char m_data[484];
 };
+
+struct s_group_session_join_request_payload
+{
+    s_matchmaking_search_party_properties search_party_properties; // 0x0
+}; // 0x1E4
 
 struct s_network_session_join_request_peer
 {
@@ -288,6 +278,8 @@ public:
     long find_peer_index_by_machine_identifier(s_machine_identifier const * machine_identifier) const;
     bool host_boot_machine(long peer_index, e_network_session_boot_reason reason);
     void describe_status(char * buffer, long buffer_length) const;
+    long session_index(void) const;
+    bool compare_session_id(s_transport_secure_identifier const * id) const;
     long managed_session_index(void) const
     {
         assert_tag_debug_untracked_jul_11_2011(1072, m_managed_session_index != NONE);
@@ -306,6 +298,7 @@ public:
     e_network_session_state current_local_state(void) const;
     c_network_session_membership const * get_session_membership(void) const;
     c_network_session_membership const * get_session_membership_unsafe(void) const;
+    c_network_session_membership * get_session_membership_for_update(void);
     bool is_host(void) const;
     bool host_established(void) const
     {
@@ -319,6 +312,8 @@ public:
     long get_connection_identifier(void) const;
     bool disconnected(void) const;
     bool leaving_session(void) const;
+    void force_disconnect(void);
+    void leave_session_and_disconnect(void);
     bool peer_joining(void) const;
     bool is_peer_joining_this_session(void) const;
     bool waiting_for_initial_update(void) const;
@@ -333,6 +328,7 @@ public:
         bool use_posse,
         s_network_session_find_host_results * results) const;
     bool has_potential_hosts_for_matchmaking(bool a1, bool a2) const;
+    bool host_assume_leadership(void);
     void process_find_host_results_to_detect_bridging(s_network_session_find_host_results const * results);
     bool does_peer_have_gamestate(long peer_index) const;
 

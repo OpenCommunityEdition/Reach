@@ -1,0 +1,75 @@
+{
+  "cluster": "sound_manager_platform_playback",
+  "description": "sound platform playback designators (9 functions, 1696B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_manager_platform_playback.h"
+  ],
+  "functions": [
+    {
+      "name": "game_sound_find_platform_playback_by_label",
+      "symbol": "?game_sound_find_platform_playback_by_label@@YAJJ@Z",
+      "rva": "0x8332eae0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "playback_designator_from_type_and_index",
+      "symbol": "?playback_designator_from_type_and_index@@YAJW4e_game_sound_platform_playback_type@@J@Z",
+      "rva": "0x8332ec48",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "game_sound_get_platform_playback_label",
+      "symbol": "?game_sound_get_platform_playback_label@@YAJJ@Z",
+      "rva": "0x8332ec70",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "playback_type_from_designator",
+      "symbol": "?playback_type_from_designator@@YA?AW4e_game_sound_platform_playback_type@@J@Z",
+      "rva": "0x8332ede8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "playback_index_from_designator",
+      "symbol": "?playback_index_from_designator@@YAJJ@Z",
+      "rva": "0x8332ee00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "sound_effect_collection_find_playback",
+      "symbol": "?sound_effect_collection_find_playback@@YAJJJ@Z",
+      "rva": "0x8332ee10",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "game_sound_get_platform_playback_definition",
+      "symbol": "?game_sound_get_platform_playback_definition@@YAPBUs_platform_sound_playback_definition@@JJ@Z",
+      "rva": "0x8332eed8",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "game_sound_get_default_platform_playback_definition",
+      "symbol": "?game_sound_get_default_platform_playback_definition@@YAPBUs_platform_sound_playback_definition@@J@Z",
+      "rva": "0x8332f120",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fb6280",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_manager_platform_playback.cpp"
+    }
+  ]
+}

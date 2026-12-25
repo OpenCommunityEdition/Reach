@@ -1,0 +1,33 @@
+{
+  "cluster": "cui_emblem_info_property",
+  "description": "emblem info CUI property conversion stubs (3 functions, 48B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_emblem_info_property.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_emblem_info_property.h"
+  ],
+  "functions": [
+    {
+      "name": "emblem_info_property_can_convert_from",
+      "symbol": "?emblem_info_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84BAF3D0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/cui_emblem_info_property.cpp"
+    },
+    {
+      "name": "emblem_info_property_convert_from",
+      "symbol": "?emblem_info_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84BAF3E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cui_emblem_info_property.cpp"
+    },
+    {
+      "name": "emblem_info_property_to_string",
+      "symbol": "?emblem_info_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84BAF3F0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/cui_emblem_info_property.cpp"
+    }
+  ]
+}

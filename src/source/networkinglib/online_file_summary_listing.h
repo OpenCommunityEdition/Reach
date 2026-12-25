@@ -1,6 +1,6 @@
 #pragma once
-#ifndef __ONLINE_FILE_SUMMARY_LISTING_H__
-#define __ONLINE_FILE_SUMMARY_LISTING_H__
+#ifndef __NETWORKINGLIB_ONLINE_FILE_SUMMARY_LISTING_H__
+#define __NETWORKINGLIB_ONLINE_FILE_SUMMARY_LISTING_H__
 
 /* ---------- headers */
 
@@ -14,5 +14,5 @@
 
 /* ---------- public code */
 
-#endif // __ONLINE_FILE_SUMMARY_LISTING_H__
+#endif // __NETWORKINGLIB_ONLINE_FILE_SUMMARY_LISTING_H__
 

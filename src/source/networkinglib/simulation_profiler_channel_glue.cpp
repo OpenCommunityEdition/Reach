@@ -1,6 +1,11 @@
 /* ---------- headers */
 
 #include "networkinglib\simulation_profiler_channel_glue.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\networking\session\network_session_parameters_matchmaking.h"
+#include "omaha\units\units.h"
+#include "omaha\game\player_control.h"
 
 /* ---------- constants */
 
@@ -12,14 +17,9 @@
 
 /* ---------- public code */
 
+long simulation_profiler_channel_glue_get_machine_index(c_network_channel const * channel)
+{
+    return NONE;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// long simulation_profiler_channel_glue_get_machine_index(class c_network_channel const *);
-
-//long simulation_profiler_channel_glue_get_machine_index(class c_network_channel const *)
-//{
-//    mangled_ppc("?simulation_profiler_channel_glue_get_machine_index@@YAJPBVc_network_channel@@@Z");
-//};
-

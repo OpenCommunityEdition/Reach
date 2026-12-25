@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\sound\xenon\xaudio_effects.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_xenon_audio_reverb_manager
+{
+public:
+    s_static_array<IXAudioSubmixVoice *, 2> m_submix_voices; // 0x0
+};
 
 /* ---------- prototypes */
 

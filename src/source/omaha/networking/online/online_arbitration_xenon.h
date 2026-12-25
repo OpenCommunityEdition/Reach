@@ -31,6 +31,9 @@ struct s_arbitration_registration_result
 
 /* ---------- prototypes */
 
+extern void online_arbitration_initialize(void);
+extern void online_arbitration_dispose(void);
+
 extern bool online_arbitration_initiate_registration(void * session_handle, unsigned __int64 session_nonce);
 extern e_online_arbitration_registration_status online_arbitration_registration_get_status(void);
 extern bool online_arbitration_registration_get_result(s_arbitration_registration_result * arbitration_result_out);

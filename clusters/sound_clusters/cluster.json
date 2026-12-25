@@ -1,0 +1,299 @@
+{
+  "cluster": "sound_clusters",
+  "description": "Structure BSP sound cluster construction by portal flood fill (41 functions, 5860B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_clusters.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_clusters.h"
+  ],
+  "functions": [
+    {
+      "name": "build_structure_bsp_sound_clusters",
+      "symbol": "?build_structure_bsp_sound_clusters@@YAXJPRstructure_cluster@@FPQ1@FPAUs_tag_block@@@Z",
+      "rva": "0x8347a3b8",
+      "size_bytes": 2212,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@F$0EAA@@@QBAJXZ",
+      "rva": "0x8347ac60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "push_back@c_static_stack",
+      "symbol": "?push_back@?$c_static_stack@F$0EAA@@@QAAXABF@Z",
+      "rva": "0x8347ac70",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "get_elements@c_static_stack",
+      "symbol": "?get_elements@?$c_static_stack@F$0EAA@@@QAAPAFXZ",
+      "rva": "0x8347acb8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@F$0EAA@@@QAA@XZ",
+      "rva": "0x8347acc8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@F$0PP@@@QBAJXZ",
+      "rva": "0x8347ace0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "push_back@c_static_stack",
+      "symbol": "?push_back@?$c_static_stack@F$0PP@@@QAAXABF@Z",
+      "rva": "0x8347acf0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "get_elements@c_static_stack",
+      "symbol": "?get_elements@?$c_static_stack@F$0PP@@@QAAPAFXZ",
+      "rva": "0x8347ad38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@F$0PP@@@QAA@XZ",
+      "rva": "0x8347ad48",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@J$0PP@@@QBA_NXZ",
+      "rva": "0x8347ad60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@J$0PP@@@QBAJXZ",
+      "rva": "0x8347ade8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@J$0PP@@@QBAJXZ",
+      "rva": "0x8347ae68",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "push_back@c_static_stack",
+      "symbol": "?push_back@?$c_static_stack@J$0PP@@@QAAXABJ@Z",
+      "rva": "0x8347ae78",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "pop@c_static_stack",
+      "symbol": "?pop@?$c_static_stack@J$0PP@@@QAAXXZ",
+      "rva": "0x8347aec0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "??A?$c_static_stack@J$0PP@@@QAAAAJJ@Z",
+      "symbol": "??A?$c_static_stack@J$0PP@@@QAAAAJJ@Z",
+      "rva": "0x8347af48",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@J$0PP@@@QAAPAJJ@Z",
+      "rva": "0x8347afd8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@J$0PP@@@QAA@XZ",
+      "rva": "0x8347b068",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@F$0EAA@@@QAAJXZ",
+      "rva": "0x8347b080",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@F$0EAA@@@QAAPAFJ@Z",
+      "rva": "0x8347b118",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@F$0PP@@@QAAJXZ",
+      "rva": "0x8347b1a8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@F$0PP@@@QAAPAFJ@Z",
+      "rva": "0x8347b240",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@J$0PP@@@QBA_NXZ",
+      "rva": "0x8347b2d0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@J$0PP@@@QBA_NJ@Z",
+      "rva": "0x8347b318",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@J$0PP@@@QAAJXZ",
+      "rva": "0x8347b3d0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@F$0EAA@@@QBA_NJ@Z",
+      "rva": "0x8347b468",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@F$0EAA@@@QBA_NXZ",
+      "rva": "0x8347b520",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@F$0PP@@@QBA_NJ@Z",
+      "rva": "0x8347b5b0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@F$0PP@@@QBA_NXZ",
+      "rva": "0x8347b668",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@J$0PP@@@QBA_NXZ",
+      "rva": "0x8347b6f8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@F$0EAA@@@QBA_NXZ",
+      "rva": "0x8347b788",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@F$0PP@@@QBA_NXZ",
+      "rva": "0x8347b7d0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "copy@PAFPAF",
+      "symbol": "??$copy@PAFPAF@std@@YAPAFPAF00@Z",
+      "rva": "0x8347b818",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "_Iter_random@PAFPAF",
+      "symbol": "??$_Iter_random@PAFPAF@std@@YA?AUrandom_access_iterator_tag@0@ABQAF0@Z",
+      "rva": "0x8347b8b0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "_Ptr_cat@PAFPAF",
+      "symbol": "??$_Ptr_cat@PAFPAF@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAF0@Z",
+      "rva": "0x8347b8c8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "_Copy_opt@PAFPAFUrandom_access_iterator_tag",
+      "symbol": "??$_Copy_opt@PAFPAFUrandom_access_iterator_tag@std@@@std@@YAPAFPAF00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+      "rva": "0x8347b8d8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fd6790",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fd67c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fd67f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "__Estructure_sound_cluster_portal_designators_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_sound_cluster_portal_designators_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd6820",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "__Estructure_sound_cluster_interior_cluster_indices_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_sound_cluster_interior_cluster_indices_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd6858",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    },
+    {
+      "name": "__Estructure_bsp_sound_cluster_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_bsp_sound_cluster_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd6890",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_clusters.cpp"
+    }
+  ]
+}

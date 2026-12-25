@@ -1,0 +1,145 @@
+{
+  "cluster": "sound_cache_file_definitions",
+  "description": "Sound cache file gestalt tag vtable shims and cache build preparation (19 functions, 1132B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_cache_file_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "build_cache_file_prepare_sound_gestalt",
+      "symbol": "?build_cache_file_prepare_sound_gestalt@@YA_NPAVc_cache_file_global_tag_registry@@@Z",
+      "rva": "0x833ad9e0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fc0fa8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_codec_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_codec_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc0fe8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_playback_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_playback_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1020",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_scale_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_scale_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1058",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_import_names_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_import_names_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1090",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_pitch_range_parameters_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_pitch_range_parameters_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc10c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_permutations_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_permutations_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1100",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_permutation_languages_block_struct_struct_vtable",
+      "symbol": "??__Esound_gestalt_permutation_languages_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fc1138",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_pitch_ranges_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_pitch_ranges_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1160",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_custom_playback_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_custom_playback_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1198",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_runtime_permutation_bit_vector_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_runtime_permutation_bit_vector_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc11d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_promotions_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_promotions_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1208",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_facial_animation_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_facial_animation_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1240",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_gestalt_layer_markers_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_gestalt_layer_markers_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1278",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Esound_cache_file_gestalt_struct_definition_vtable_shim",
+      "symbol": "??__Esound_cache_file_gestalt_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc12b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_sound_cache_file_gestalt_vtable_shim",
+      "symbol": "??__Elegacy_sound_cache_file_gestalt_vtable_shim@@YAXXZ",
+      "rva": "0x84fc12e8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Ecache_file_sound_struct_definition_vtable_shim",
+      "symbol": "??__Ecache_file_sound_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1328",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cache_file_sound_vtable_shim",
+      "symbol": "??__Elegacy_cache_file_sound_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1360",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_cache_file_definitions.cpp"
+    }
+  ]
+}

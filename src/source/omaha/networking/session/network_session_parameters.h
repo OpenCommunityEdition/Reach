@@ -7,6 +7,7 @@
 #include "omaha\game\game_options.h"
 #include "omaha\interface\user_interface_matchmaking.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\networking\logic\network_life_cycle.h"
 #include "omaha\networking\logic\storage\game\network_storage_matchmaking_file_definitions.h"
 #include "omaha\networking\session\network_session_parameters_base.h"
 #include "omaha\networking\session\network_session_parameters_game_variant.h"
@@ -47,6 +48,7 @@ enum e_network_session_map_status
 
 enum e_network_session_matchmaking_hopper_flags
 {
+    _network_session_matchmaking_hopper_flag_6 = 6,
     k_network_session_matchmaking_hopper_flags_count = 9
 };
 
@@ -168,11 +170,21 @@ struct s_network_session_matchmaking_hopper_list
     s_network_session_matchmaking_hopper_list_entry entries[16];
 };
 
+class c_network_session_parameter_session_size :
+    public c_network_session_parameter_base
+{
+public:
+    bool set_max_player_count(long maximum_player_count);
+    unsigned char m_pad_70[0x80 - sizeof(c_network_session_parameter_base)];
+};
+
 class c_network_session_parameter_life_cycle :
     public c_network_session_parameter_base
 {
 public:
     bool set_state(e_life_cycle_state state);
+    bool set_mode(e_life_cycle_mode mode);
+    bool increment_state_token(void);
     unsigned char m_pad_70[0x100 - sizeof(c_network_session_parameter_base)];
 };
 
@@ -240,8 +252,10 @@ public:
     bool handle_update(s_network_message_parameters_update const * message);
     bool handle_change_request(e_parameter_change_request_source source, s_network_message_parameters_request const * message, long peer_index);
     void reset_peer_state(long peer_index);
+    void clear_parameter(e_network_session_parameter_type type);
+    void clear_parameters_with_mask(t_network_session_parameter_mask parameter_mask);
 
-    unsigned char m_pad_00000[0x00080];
+    c_network_session_parameter_session_size m_session_size; // 0x00000
     c_network_session_parameter_life_cycle m_life_cycle; // 0x00080
     c_network_session_parameter_ui_game_mode m_ui_game_mode; // 0x00180
     c_generic_network_session_parameter<s_network_session_parameter_map> m_map; // 0x001F8
@@ -260,12 +274,18 @@ public:
     c_network_session_parameter_map_variant m_map_variant; // 0x2BC48
     c_generic_network_session_parameter<s_saved_film_description> m_saved_film_description; // 0x5508C
     c_generic_network_session_parameter<s_network_session_parameter_game_start_status> m_game_start_status; // 0x55544
-    unsigned char m_pad_555DC[0x580BC - 0x55544 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_game_start_status>)];
+    unsigned char m_pad_555DC[0x57FC8 - 0x55544 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_game_start_status>)];
+    c_generic_network_session_parameter<unsigned __int64> m_matchmaking_arbitration_nonce; // 0x57FC8
+    c_generic_network_session_parameter<bool> m_parameter_58048; // 0x58048
     c_generic_network_session_parameter<s_network_session_matchmaking_hopper_list> m_matchmaking_hopper_list; // 0x580BC
     unsigned char m_pad_58C5C[0x59350 - 0x580BC - sizeof(c_generic_network_session_parameter<s_network_session_matchmaking_hopper_list>)];
     c_generic_network_session_parameter<s_network_session_matchmaking_hopper> m_matchmaking_hopper; // 0x59350
     c_generic_network_session_parameter<bool> m_end_game; // 0x594A8
-    unsigned char m_pad_5951A[0x5BA28 - 0x594A8 - sizeof(c_generic_network_session_parameter<bool>)];
+    unsigned char m_pad_5951C[0x59590 - 0x594A8 - sizeof(c_generic_network_session_parameter<bool>)];
+    c_generic_network_session_parameter<t_matchmaking_preference_flags> m_matchmaking_search_preference; // 0x59590
+    c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress> m_matchmaking_progress; // 0x59604
+    c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress_search_criteria> m_matchmaking_progress_search_criteria; // 0x596E4
+    unsigned char m_pad_5977C[0x5BA28 - 0x596E4 - sizeof(c_generic_network_session_parameter<s_replicated_life_cycle_matchmaking_progress_search_criteria>)];
     c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration> m_matchmaking_game_configuration; // 0x5BA28
     unsigned char m_pad_5BAC4[0x5BD38 - 0x5BA28 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration>)];
     c_network_session_parameter_quality m_quality; // 0x5BD38

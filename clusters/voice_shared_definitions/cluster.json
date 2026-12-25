@@ -1,0 +1,54 @@
+{
+  "cluster": "voice_shared_definitions",
+  "description": "Player voice settings bitstream encode/decode (6 functions, 600B .text)",
+  "tus": [
+    "src/source/networkinglib/voice_shared_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/voice_shared_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "encode@s_player_voice_settings",
+      "symbol": "?encode@s_player_voice_settings@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x82ae7198",
+      "size_bytes": 160,
+      "tu_file": "src/source/networkinglib/voice_shared_definitions.cpp"
+    },
+    {
+      "name": "decode@s_player_voice_settings",
+      "symbol": "?decode@s_player_voice_settings@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x82ae7238",
+      "size_bytes": 156,
+      "tu_file": "src/source/networkinglib/voice_shared_definitions.cpp"
+    },
+    {
+      "name": "write_flags@V",
+      "symbol": "??$write_flags@V?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae72d8",
+      "size_bytes": 68,
+      "tu_file": "src/source/networkinglib/voice_shared_definitions.cpp"
+    },
+    {
+      "name": "read_flags@V",
+      "symbol": "??$read_flags@V?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ae7320",
+      "size_bytes": 68,
+      "tu_file": "src/source/networkinglib/voice_shared_definitions.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x82ae7368",
+      "size_bytes": 16,
+      "tu_file": "src/source/networkinglib/voice_shared_definitions.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x82ae7378",
+      "size_bytes": 132,
+      "tu_file": "src/source/networkinglib/voice_shared_definitions.cpp"
+    }
+  ]
+}

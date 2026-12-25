@@ -1,0 +1,355 @@
+{
+  "cluster": "network_friends_leaderboard",
+  "description": "Friends leaderboard high score queries (49 functions, 10420B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/network_friends_leaderboard.h"
+  ],
+  "functions": [
+    {
+      "name": "network_friends_leaderboard_initialize",
+      "symbol": "?network_friends_leaderboard_initialize@@YA_NXZ",
+      "rva": "0x828b2c30",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_dispose",
+      "symbol": "?network_friends_leaderboard_dispose@@YAXXZ",
+      "rva": "0x828b2c90",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_update",
+      "symbol": "?network_friends_leaderboard_update@@YAXXZ",
+      "rva": "0x828b2c98",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_ui_enabled",
+      "symbol": "?network_friends_leaderboard_ui_enabled@@YA_NXZ",
+      "rva": "0x828b2cb8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_get_ui_friend_score",
+      "symbol": "?network_friends_leaderboard_get_ui_friend_score@@YA_N_KJPAUs_network_friends_leaderboard_friend_score@@@Z",
+      "rva": "0x828b2d70",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_query",
+      "symbol": "?network_friends_leaderboard_query@@YAXJJ@Z",
+      "rva": "0x828b3190",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_initialize_controller",
+      "symbol": "?network_friends_leaderboard_initialize_controller@@YAXW4e_controller_index@@@Z",
+      "rva": "0x828b3208",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_initiate_controller_query",
+      "symbol": "?network_friends_leaderboard_initiate_controller_query@@YAXW4e_controller_index@@JJ@Z",
+      "rva": "0x828b3280",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_update_query",
+      "symbol": "?network_friends_leaderboard_update_query@@YAXXZ",
+      "rva": "0x828b3678",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "network_friends_leaderboard_update_controller_query",
+      "symbol": "?network_friends_leaderboard_update_controller_query@@YAXW4e_controller_index@@@Z",
+      "rva": "0x828b3710",
+      "size_bytes": 2736,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "s_online_stat_query_result_ctor",
+      "symbol": "??0s_online_stat_query_result@@QAA@XZ",
+      "rva": "0x828b41c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "s_online_stat_query_leaderboard_result_ctor",
+      "symbol": "??0s_online_stat_query_leaderboard_result@@QAA@XZ",
+      "rva": "0x828b4208",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "s_online_player_stat_collection_ctor",
+      "symbol": "??0s_online_player_stat_collection@@QAA@XZ",
+      "rva": "0x828b4248",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "s_online_stat_ctor",
+      "symbol": "??0s_online_stat@@QAA@XZ",
+      "rva": "0x828b4288",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_network_friends_leaderboard_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_network_friends_leaderboard_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x828b42b8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_network_friends_leaderboard_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_network_friends_leaderboard_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828b4340",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_network_friends_leaderboard_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_network_friends_leaderboard_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828b43e0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_game_matchmaking_options_flags@@E$05Us_default_enum_string_resolver@@@@QBA_NW4e_game_matchmaking_options_flags@@@Z",
+      "rva": "0x828b4480",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_network_friends_leaderboard_controller_flags@@@Z",
+      "rva": "0x828b4538",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_network_friends_leaderboard_controller_flags@@_N@Z",
+      "rva": "0x828b45f0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@QAAAAUs_network_friends_leaderboard_controller@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@QAAAAUs_network_friends_leaderboard_controller@@W4e_controller_index@@@Z",
+      "rva": "0x828b46c8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_friends_leaderboard_friend_score@@$0GE@@@QAAAAUs_network_friends_leaderboard_friend_score@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_friends_leaderboard_friend_score@@$0GE@@@QAAAAUs_network_friends_leaderboard_friend_score@@J@Z",
+      "rva": "0x828b4750",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_game_matchmaking_options_flags@@E$05Us_default_enum_string_resolver@@@@SA_NW4e_game_matchmaking_options_flags@@@Z",
+      "rva": "0x828b47d8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_game_matchmaking_options_flags@@E$05Us_default_enum_string_resolver@@@@CAEW4e_game_matchmaking_options_flags@@@Z",
+      "rva": "0x828b4820",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_network_friends_leaderboard_controller_flags@@@Z",
+      "rva": "0x828b4840",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_network_friends_leaderboard_controller_flags@@@Z",
+      "rva": "0x828b4888",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x828b48a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_friends_leaderboard_friend_score@@$0GE@@@SA_NJ@Z",
+      "rva": "0x828b48e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "s_network_friends_leaderboard_globals_ctor",
+      "symbol": "??0s_network_friends_leaderboard_globals@@QAA@XZ",
+      "rva": "0x828b4928",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "c_network_friends_leaderboard_controller_monitor_ctor",
+      "symbol": "??0c_network_friends_leaderboard_controller_monitor@@QAA@XZ",
+      "rva": "0x828b4960",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_network_friends_leaderboard_controller@@$03@@QAA@XZ",
+      "rva": "0x828b49a0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "s_network_friends_leaderboard_controller_ctor",
+      "symbol": "??0s_network_friends_leaderboard_controller@@QAA@XZ",
+      "rva": "0x828b49e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828b4a10",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828b4a90",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828b4aa8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828b4af8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_friends_leaderboard_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_network_friends_leaderboard_controller_flags@@@Z",
+      "rva": "0x828b4b28",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84eb70b8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84eb7158",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84eb7188",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84eb7368",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84eb7380",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84eb7700",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eb7830",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eb7848",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eb78b8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eb7980",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84eb79b0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    },
+    {
+      "name": "__Enetwork_friends_leaderboard_globals",
+      "symbol": "??__Enetwork_friends_leaderboard_globals@@YAXXZ",
+      "rva": "0x84eb7a90",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_friends_leaderboard.cpp"
+    }
+  ]
+}

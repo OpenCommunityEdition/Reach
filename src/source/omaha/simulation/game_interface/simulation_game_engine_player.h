@@ -6,6 +6,12 @@
 
 /* ---------- constants */
 
+enum e_simulation_game_engine_player_update_flag
+{
+    _simulation_game_engine_player_update_megalo_low_priority_variables_bit = 24,
+    _simulation_game_engine_player_update_megalo_high_priority_variables_bit = 25
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

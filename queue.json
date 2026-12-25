@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T08:46:07Z",
+  "updated_at": "2026-12-25T08:55:59Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1244,6 +1244,21 @@
       "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp",
       "category": "decrement_temp_spill",
       "reason": "AddRef/Release (known blocker 3) match only with rearranged source (`operator delete` on a named copy of this); not accepted. Landed by mistake in batch 1 and withdrawn. Source on local branch claude/a077 @ 33d9ac59"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_effects.cpp",
+      "category": "target_not_od",
+      "reason": "target is optimised code, not /Od (tail branches e.g. iterate_next @ 0x8366d210 ends in `b 0x834c1c50`); locked flags cannot reproduce it"
+    },
+    {
+      "tu_file": "src/source/omaha/saved_games/determinism_debug/determinism_debug_consumer_players.cpp",
+      "category": "target_not_od",
+      "reason": "target is optimised code, not /Od (initializers 0x84ff4808..0x84ff49d8 tail-branch to their callee); locked flags cannot reproduce it"
+    },
+    {
+      "tu_file": "src/source/omaha/animations/animation_manager.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "345/390 (90,220B of 138,412B); at least 11 of the 45 missing functions (e.g. 0x831a1b20, 0x831a4c80, 0x831bd168, 0x831bfd88) need a two-step address of a base-class member that locked cl folds into one addi; the rest are unwritten. Source on local branch claude/a122 @ 8d60788a"
     }
   ],
   "sprint_clusters": [
@@ -3102,6 +3117,123 @@
       "text_bytes": 1916,
       "commit": "1f45d8c",
       "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "character_physics_mode_flying",
+      "tu_file": "src/source/omaha/physics/character_physics_mode_flying.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 2464,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "character_physics_mode_sentinel",
+      "tu_file": "src/source/omaha/physics/character_physics_mode_sentinel.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 3528,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "collision_kd_hierarchy_collision_internal",
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp",
+      "matched_functions": 71,
+      "total_functions": 71,
+      "text_bytes": 33708,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "collision_kd_hierarchy_static_definitions",
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp",
+      "matched_functions": 42,
+      "total_functions": 42,
+      "text_bytes": 14180,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "collision_models",
+      "tu_file": "src/source/omaha/physics/collision_models.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 4924,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "collision_references",
+      "tu_file": "src/source/omaha/physics/collision_references.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 6232,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "grounded_friction",
+      "tu_file": "src/source/omaha/physics/grounded_friction.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 2660,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "havok_profile",
+      "tu_file": "src/source/omaha/physics/havok_profile.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "text_bytes": 3216,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "havok_shape_cache",
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "text_bytes": 4396,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "havok_vehicle_physics_definitions",
+      "tu_file": "src/source/omaha/physics/havok_vehicle_physics_definitions.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 2740,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "point_physics",
+      "tu_file": "src/source/omaha/physics/point_physics.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 4364,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "walker_physics_definitions",
+      "tu_file": "src/source/omaha/physics/walker_physics_definitions.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 7056,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
+    },
+    {
+      "cluster": "water_physics",
+      "tu_file": "src/source/omaha/physics/water_physics.cpp",
+      "matched_functions": 119,
+      "total_functions": 119,
+      "text_bytes": 31676,
+      "commit": "176b98a",
+      "batch": "claude-batch-05"
     }
   ]
 }

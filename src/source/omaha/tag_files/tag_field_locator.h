@@ -53,7 +53,10 @@ struct s_tag_group
 
 struct s_tag_stream_definition
 {
-	unsigned char pad[16];
+	char const *name;
+	unsigned long flags;
+	unsigned long stream_tag;
+	unsigned char pad[4];
 	s_tag_block_definition *block_definition;
 };
 

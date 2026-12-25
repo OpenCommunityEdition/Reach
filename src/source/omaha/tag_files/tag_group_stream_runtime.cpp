@@ -1,3 +1,5 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\tag_files\\tag_group_stream_runtime.cpp"
+
 /* ---------- headers */
 
 #include "omaha\tag_files\tag_group_stream_runtime.h"
@@ -10,235 +12,262 @@
 
 /* ---------- globals */
 
+s_data_array * g_tag_stream_header_data;
+c_typed_data_array<s_tag_stream_datum> g_tag_stream_data;
+
 /* ---------- public code */
 
+void tag_group_streams_initialize(void)
+{
+    g_tag_stream_header_data = data_new("tag stream headers", k_maximum_tag_stream_headers, sizeof(s_tag_stream_header_datum), 0, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 157, g_heap_allocation);
+    assert_tag_debug_untracked_jul_11_2011(158, g_tag_stream_header_data);
+    data_make_valid(g_tag_stream_header_data);
+    g_tag_stream_data.initialize("tag streams", k_maximum_tag_streams, g_heap_allocation);
+}
+
+void tag_group_streams_dispose(void)
+{
+    g_tag_stream_data.dispose();
+    data_dispose(g_tag_stream_header_data, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 172);
+}
+
+void tag_group_streams_reset(void)
+{
+    c_data_iterator<s_tag_stream_datum> iterator;
+    iterator.begin(g_tag_stream_data.get_data());
+    while (iterator.next())
+    {
+        s_tag_stream_datum * stream = iterator.get_datum();
+        tag_block_delete_all_elements(&stream->stream_block);
+        datum_delete(g_tag_stream_data.get_data(), iterator.get_index());
+    }
+    assert_tag_debug_untracked_jul_11_2011(190, g_tag_stream_data.get_data()->actual_count==0);
+    for (long header_index = data_next_index(g_tag_stream_header_data, NONE); header_index != NONE; header_index = data_next_index(g_tag_stream_header_data, header_index))
+    {
+        datum_delete(g_tag_stream_header_data, header_index);
+    }
+    assert_tag_debug_untracked_jul_11_2011(198, g_tag_stream_header_data->actual_count==0);
+}
+
+long create_tag_stream_list(c_wrapped_array<s_tag_stream_definition const *> const & stream_definitions, c_wrapped_array<s_tag_group_stream> & out_streams)
+{
+    assert_tag_debug_untracked_jul_11_2011(207, stream_definitions.count()==out_streams.count());
+    long stream_list_index = NONE;
+    bool success = true;
+    long stream_header_index = datum_new(g_tag_stream_header_data);
+    if (stream_header_index != NONE)
+    {
+        s_tag_stream_header_datum * header = DATUM_GET(g_tag_stream_header_data, s_tag_stream_header_datum, stream_header_index);
+        header->first_stream_index.clear();
+        c_tag_stream_index * next_link = &header->first_stream_index;
+        for (long stream_index = 0, stream_count = stream_definitions.count(); stream_index < stream_count; stream_index++)
+        {
+            *next_link = g_tag_stream_data.new_datum();
+            if (next_link->valid())
+            {
+                s_tag_stream_datum * stream = g_tag_stream_data.get(*next_link);
+                stream->stream_tag = stream_definitions[stream_index]->stream_tag;
+                stream->next_stream_index.clear();
+                tag_block_initialize(&stream->stream_block, stream_definitions[stream_index]->block_definition);
+                out_streams[stream_index].stream_tag = stream->stream_tag;
+                out_streams[stream_index].stream_block = &stream->stream_block;
+                next_link = &stream->next_stream_index;
+            }
+            else
+            {
+                success = false;
+                break;
+            }
+        }
+    }
+    if (success)
+    {
+        stream_list_index = stream_header_index;
+    }
+    else
+    {
+        dispose_tag_stream_list(stream_header_index);
+    }
+    return stream_list_index;
+}
+
+void extract_tag_stream_list(long stream_list_index, c_wrapped_array<s_tag_group_stream> & out_streams, long * out_stream_count)
+{
+    assert_tag_debug_untracked_jul_11_2011(264, out_stream_count);
+    *out_stream_count = 0;
+    s_tag_stream_header_datum * header = DATUM_GET(g_tag_stream_header_data, s_tag_stream_header_datum, stream_list_index);
+    c_tag_stream_index stream_index = header->first_stream_index;
+    while (*out_stream_count < out_streams.count() && stream_index.valid())
+    {
+        s_tag_stream_datum * stream = g_tag_stream_data.get(stream_index);
+        out_streams[*out_stream_count].stream_tag = stream->stream_tag;
+        out_streams[*out_stream_count].stream_block = &stream->stream_block;
+        (*out_stream_count)++;
+        stream_index = stream->next_stream_index;
+    }
+}
+
+void dispose_tag_stream_list(long stream_list_index)
+{
+    s_tag_stream_header_datum * header = DATUM_GET(g_tag_stream_header_data, s_tag_stream_header_datum, stream_list_index);
+    c_tag_stream_index stream_index = header->first_stream_index;
+    while (stream_index.valid())
+    {
+        s_tag_stream_datum * stream = g_tag_stream_data.get(stream_index);
+        tag_block_delete_all_elements(&stream->stream_block);
+        c_tag_stream_index deleted_stream_index = stream_index;
+        stream_index = stream->next_stream_index;
+        g_tag_stream_data.delete_datum(deleted_stream_index);
+    }
+    datum_delete(g_tag_stream_header_data, stream_list_index);
+}
+
+long duplicate_tag_stream_list(long stream_list_index)
+{
+    long new_list_index = NONE;
+    long new_header_index = datum_new(g_tag_stream_header_data);
+    if (new_header_index != NONE)
+    {
+        s_tag_stream_header_datum * stream_header = DATUM_GET(g_tag_stream_header_data, s_tag_stream_header_datum, stream_list_index);
+        bool success = true;
+        s_tag_stream_header_datum * destination_header = DATUM_GET(g_tag_stream_header_data, s_tag_stream_header_datum, new_header_index);
+        destination_header->first_stream_index.clear();
+        c_tag_stream_index current_stream_index = stream_header->first_stream_index;
+        c_tag_stream_index * next_link = &destination_header->first_stream_index;
+        while (current_stream_index.valid())
+        {
+            s_tag_stream_datum * source_stream = g_tag_stream_data.get(current_stream_index);
+            *next_link = g_tag_stream_data.new_datum();
+            if (next_link->valid())
+            {
+                s_tag_stream_datum * new_stream = g_tag_stream_data.get(*next_link);
+                new_stream->next_stream_index.clear();
+                new_stream->stream_tag = source_stream->stream_tag;
+                tag_block_initialize(&new_stream->stream_block, source_stream->stream_block.definition);
+                if (duplicate_recursive_tag_block_elements(&source_stream->stream_block, &new_stream->stream_block))
+                {
+                    // elements copied, link the next stream below
+                }
+                else
+                {
+                    success = false;
+                    break;
+                }
+                next_link = &new_stream->next_stream_index;
+                current_stream_index = source_stream->next_stream_index;
+            }
+        }
+        if (success)
+        {
+            new_list_index = new_header_index;
+        }
+        else
+        {
+            dispose_tag_stream_list(new_header_index);
+        }
+    }
+    return new_list_index;
+}
+
+s_tag_block * find_tag_stream(long stream_list_index, unsigned long stream_tag)
+{
+    s_tag_block * result = NULL;
+    s_tag_stream_header_datum * stream_header = DATUM_GET(g_tag_stream_header_data, s_tag_stream_header_datum, stream_list_index);
+    c_tag_stream_index next_stream_index = stream_header->first_stream_index;
+    while (next_stream_index.valid())
+    {
+        s_tag_stream_datum * stream = g_tag_stream_data.get(next_stream_index);
+        if (stream->stream_tag == stream_tag)
+        {
+            result = &stream->stream_block;
+            break;
+        }
+        next_stream_index = stream->next_stream_index;
+    }
+    return result;
+}
+
+s_tag_block * find_or_create_tag_stream(long stream_list_index, unsigned long stream_tag)
+{
+    s_tag_block * stream_block = find_tag_stream(stream_list_index, stream_tag);
+    if (!stream_block)
+    {
+        s_tag_stream_header_datum * header = DATUM_GET(g_tag_stream_header_data, s_tag_stream_header_datum, stream_list_index);
+        c_tag_stream_index stream_index = g_tag_stream_data.new_datum();
+        if (stream_index.valid())
+        {
+            s_tag_stream_datum * stream = g_tag_stream_data.get(stream_index);
+            stream->stream_tag = stream_tag;
+            stream->next_stream_index = header->first_stream_index;
+            header->first_stream_index = stream_index;
+            stream_block = &stream->stream_block;
+        }
+    }
+    return stream_block;
+}
+
+c_tag_group_stream_iterator::c_tag_group_stream_iterator(s_tag_group_stream * streams, long stream_count) :
+    m_streams(streams, stream_count),
+    m_stream_index(NONE)
+{
+}
+
+bool c_tag_group_stream_iterator::next(void)
+{
+    m_stream_index++;
+    bool valid = m_streams.valid_index(m_stream_index);
+    return valid;
+}
+
+unsigned long c_tag_group_stream_iterator::get_stream_tag(void)
+{
+    unsigned long stream_tag = m_streams[m_stream_index].stream_tag;
+    return stream_tag;
+}
+
+s_tag_block * c_tag_group_stream_iterator::get_stream_block(void)
+{
+    s_tag_block * stream_block = m_streams[m_stream_index].stream_block;
+    return stream_block;
+}
+
+c_tag_group_stream_consumer::c_tag_group_stream_consumer(s_tag_group_stream * streams, long stream_count, unsigned long stream_mask, unsigned long stream_flags) :
+    m_streams(streams, stream_count)
+{
+    assert_tag_debug_untracked_jul_11_2011(467, (stream_mask & stream_flags)==stream_flags);
+    m_unconsumed_streams.set_range(0, stream_count - 1, true);
+    for (long stream_index = 0, count = m_streams.count(); stream_index < count; stream_index++)
+    {
+        assert_tag_debug_untracked_jul_11_2011(473, m_streams[stream_index].stream_block!=NULL);
+        assert_tag_debug_untracked_jul_11_2011(474, m_streams[stream_index].stream_block->definition!=NULL);
+        s_tag_stream_definition const * stream_definition = tag_stream_definition_get(m_streams[stream_index].stream_tag);
+        if ((stream_definition->flags & stream_mask) != stream_flags)
+        {
+            m_unconsumed_streams.set(stream_index, false);
+        }
+    }
+}
+
+bool c_tag_group_stream_consumer::can_keep_consuming_streams(void)
+{
+    return m_unconsumed_streams.get_unsafe() != 0;
+}
+
+s_tag_block * c_tag_group_stream_consumer::get_stream_block_destination(unsigned long stream_tag, s_tag_block_definition const ** out_block_definition)
+{
+    assert_tag_debug_untracked_jul_11_2011(497, out_block_definition);
+    s_tag_block * stream_block = NULL;
+    for (long stream_index = 0, stream_count = m_streams.count(); stream_index < stream_count; stream_index++)
+    {
+        if (m_unconsumed_streams.test(stream_index) && m_streams[stream_index].stream_tag == stream_tag)
+        {
+            *out_block_definition = m_streams[stream_index].stream_block->definition;
+            stream_block = m_streams[stream_index].stream_block;
+            m_unconsumed_streams.set(stream_index, false);
+            break;
+        }
+    }
+    return stream_block;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_data_array *g_tag_stream_header_data; // "?g_tag_stream_header_data@@3PAUs_data_array@@A"
-// class c_typed_data_array<struct s_tag_stream_datum> g_tag_stream_data; // "?g_tag_stream_data@@3V?$c_typed_data_array@Us_tag_stream_datum@@@@A"
-
-// void tag_group_streams_initialize(void);
-// void tag_group_streams_dispose(void);
-// void tag_group_streams_reset(void);
-// long create_tag_stream_list(class c_wrapped_array<struct s_tag_stream_definition const *> const &, class c_wrapped_array<struct s_tag_group_stream> &);
-// void extract_tag_stream_list(long, class c_wrapped_array<struct s_tag_group_stream> &, long *);
-// void dispose_tag_stream_list(long);
-// long duplicate_tag_stream_list(long);
-// struct s_tag_block * find_tag_stream(long, unsigned long);
-// struct s_tag_block * find_or_create_tag_stream(long, unsigned long);
-// public: c_tag_group_stream_iterator::c_tag_group_stream_iterator(struct s_tag_group_stream *, long);
-// public: c_tag_alternate_stream_iterator::c_tag_alternate_stream_iterator(void);
-// public: virtual bool c_tag_group_stream_iterator::next(void);
-// public: virtual unsigned long c_tag_group_stream_iterator::get_stream_tag(void);
-// public: virtual struct s_tag_block * c_tag_group_stream_iterator::get_stream_block(void);
-// public: c_tag_group_stream_consumer::c_tag_group_stream_consumer(struct s_tag_group_stream *, long, unsigned long, unsigned long);
-// public: c_tag_alternate_stream_consumer::c_tag_alternate_stream_consumer(void);
-// public: virtual bool c_tag_group_stream_consumer::can_keep_consuming_streams(void);
-// public: virtual struct s_tag_block * c_tag_group_stream_consumer::get_stream_block_destination(unsigned long, struct s_tag_block_definition const **);
-// public: bool c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >::valid(void) const;
-// public: void c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >::clear(void);
-// public: void c_typed_data_array<struct s_tag_stream_datum>::initialize(char const *, long, class c_allocation_interface *);
-// public: void c_typed_data_array<struct s_tag_stream_datum>::dispose(void);
-// public: class c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> > c_typed_data_array<struct s_tag_stream_datum>::new_datum(void);
-// public: void c_typed_data_array<struct s_tag_stream_datum>::delete_datum(class c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> > const &);
-// public: struct s_tag_stream_datum * c_typed_data_array<struct s_tag_stream_datum>::get(class c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> > const &);
-// public: struct s_data_array * c_typed_data_array<struct s_tag_stream_datum>::get_data(void) const;
-// public: void c_data_iterator<struct s_tag_stream_datum>::begin(struct s_data_array *);
-// public: bool c_data_iterator<struct s_tag_stream_datum>::next(void);
-// public: struct s_tag_stream_datum * c_data_iterator<struct s_tag_stream_datum>::get_datum(void) const;
-// public: long c_data_iterator<struct s_tag_stream_datum>::get_index(void) const;
-// public: long c_wrapped_array_no_init<struct s_tag_stream_definition const *>::count(void) const;
-// public: struct s_tag_stream_definition const *const & c_array_operator_interface<class c_wrapped_array_no_init<struct s_tag_stream_definition const *>, struct s_tag_stream_definition const *>::operator[](long) const;
-// private: c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >::c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >(long);
-// public: struct s_tag_stream_definition const *const * c_wrapped_array_no_init<struct s_tag_stream_definition const *>::begin(void) const;
-// public: bool c_array_operator_interface<class c_wrapped_array_no_init<struct s_tag_stream_definition const *>, struct s_tag_stream_definition const *>::valid_index(long) const;
-// public: class c_wrapped_array_no_init<struct s_tag_stream_definition const *> const * c_recursive_template_pattern<class c_wrapped_array_no_init<struct s_tag_stream_definition const *> >::get_super_class(void) const;
-// public: long c_array_operator_interface<class c_wrapped_array_no_init<struct s_tag_stream_definition const *>, struct s_tag_stream_definition const *>::count(void) const;
-
-//void tag_group_streams_initialize(void)
-//{
-//    mangled_ppc("?tag_group_streams_initialize@@YAXXZ");
-//};
-
-//void tag_group_streams_dispose(void)
-//{
-//    mangled_ppc("?tag_group_streams_dispose@@YAXXZ");
-//};
-
-//void tag_group_streams_reset(void)
-//{
-//    mangled_ppc("?tag_group_streams_reset@@YAXXZ");
-//};
-
-//long create_tag_stream_list(class c_wrapped_array<struct s_tag_stream_definition const *> const &, class c_wrapped_array<struct s_tag_group_stream> &)
-//{
-//    mangled_ppc("?create_tag_stream_list@@YAJABV?$c_wrapped_array@PBUs_tag_stream_definition@@@@AAV?$c_wrapped_array@Us_tag_group_stream@@@@@Z");
-//};
-
-//void extract_tag_stream_list(long, class c_wrapped_array<struct s_tag_group_stream> &, long *)
-//{
-//    mangled_ppc("?extract_tag_stream_list@@YAXJAAV?$c_wrapped_array@Us_tag_group_stream@@@@PAJ@Z");
-//};
-
-//void dispose_tag_stream_list(long)
-//{
-//    mangled_ppc("?dispose_tag_stream_list@@YAXJ@Z");
-//};
-
-//long duplicate_tag_stream_list(long)
-//{
-//    mangled_ppc("?duplicate_tag_stream_list@@YAJJ@Z");
-//};
-
-//struct s_tag_block * find_tag_stream(long, unsigned long)
-//{
-//    mangled_ppc("?find_tag_stream@@YAPAUs_tag_block@@JK@Z");
-//};
-
-//struct s_tag_block * find_or_create_tag_stream(long, unsigned long)
-//{
-//    mangled_ppc("?find_or_create_tag_stream@@YAPAUs_tag_block@@JK@Z");
-//};
-
-//public: c_tag_group_stream_iterator::c_tag_group_stream_iterator(struct s_tag_group_stream *, long)
-//{
-//    mangled_ppc("??0c_tag_group_stream_iterator@@QAA@PAUs_tag_group_stream@@J@Z");
-//};
-
-//public: c_tag_alternate_stream_iterator::c_tag_alternate_stream_iterator(void)
-//{
-//    mangled_ppc("??0c_tag_alternate_stream_iterator@@QAA@XZ");
-//};
-
-//public: virtual bool c_tag_group_stream_iterator::next(void)
-//{
-//    mangled_ppc("?next@c_tag_group_stream_iterator@@UAA_NXZ");
-//};
-
-//public: virtual unsigned long c_tag_group_stream_iterator::get_stream_tag(void)
-//{
-//    mangled_ppc("?get_stream_tag@c_tag_group_stream_iterator@@UAAKXZ");
-//};
-
-//public: virtual struct s_tag_block * c_tag_group_stream_iterator::get_stream_block(void)
-//{
-//    mangled_ppc("?get_stream_block@c_tag_group_stream_iterator@@UAAPAUs_tag_block@@XZ");
-//};
-
-//public: c_tag_group_stream_consumer::c_tag_group_stream_consumer(struct s_tag_group_stream *, long, unsigned long, unsigned long)
-//{
-//    mangled_ppc("??0c_tag_group_stream_consumer@@QAA@PAUs_tag_group_stream@@JKK@Z");
-//};
-
-//public: c_tag_alternate_stream_consumer::c_tag_alternate_stream_consumer(void)
-//{
-//    mangled_ppc("??0c_tag_alternate_stream_consumer@@QAA@XZ");
-//};
-
-//public: virtual bool c_tag_group_stream_consumer::can_keep_consuming_streams(void)
-//{
-//    mangled_ppc("?can_keep_consuming_streams@c_tag_group_stream_consumer@@UAA_NXZ");
-//};
-
-//public: virtual struct s_tag_block * c_tag_group_stream_consumer::get_stream_block_destination(unsigned long, struct s_tag_block_definition const **)
-//{
-//    mangled_ppc("?get_stream_block_destination@c_tag_group_stream_consumer@@UAAPAUs_tag_block@@KPAPBUs_tag_block_definition@@@Z");
-//};
-
-//public: bool c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_typed_datum_index@V?$c_typed_data_array@Us_tag_stream_datum@@@@@@QBA_NXZ");
-//};
-
-//public: void c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_typed_datum_index@V?$c_typed_data_array@Us_tag_stream_datum@@@@@@QAAXXZ");
-//};
-
-//public: void c_typed_data_array<struct s_tag_stream_datum>::initialize(char const *, long, class c_allocation_interface *)
-//{
-//    mangled_ppc("?initialize@?$c_typed_data_array@Us_tag_stream_datum@@@@QAAXPBDJPAVc_allocation_interface@@@Z");
-//};
-
-//public: void c_typed_data_array<struct s_tag_stream_datum>::dispose(void)
-//{
-//    mangled_ppc("?dispose@?$c_typed_data_array@Us_tag_stream_datum@@@@QAAXXZ");
-//};
-
-//public: class c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> > c_typed_data_array<struct s_tag_stream_datum>::new_datum(void)
-//{
-//    mangled_ppc("?new_datum@?$c_typed_data_array@Us_tag_stream_datum@@@@QAA?AV?$c_typed_datum_index@V?$c_typed_data_array@Us_tag_stream_datum@@@@@@XZ");
-//};
-
-//public: void c_typed_data_array<struct s_tag_stream_datum>::delete_datum(class c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> > const &)
-//{
-//    mangled_ppc("?delete_datum@?$c_typed_data_array@Us_tag_stream_datum@@@@QAAXABV?$c_typed_datum_index@V?$c_typed_data_array@Us_tag_stream_datum@@@@@@@Z");
-//};
-
-//public: struct s_tag_stream_datum * c_typed_data_array<struct s_tag_stream_datum>::get(class c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> > const &)
-//{
-//    mangled_ppc("?get@?$c_typed_data_array@Us_tag_stream_datum@@@@QAAPAUs_tag_stream_datum@@ABV?$c_typed_datum_index@V?$c_typed_data_array@Us_tag_stream_datum@@@@@@@Z");
-//};
-
-//public: struct s_data_array * c_typed_data_array<struct s_tag_stream_datum>::get_data(void) const
-//{
-//    mangled_ppc("?get_data@?$c_typed_data_array@Us_tag_stream_datum@@@@QBAPAUs_data_array@@XZ");
-//};
-
-//public: void c_data_iterator<struct s_tag_stream_datum>::begin(struct s_data_array *)
-//{
-//    mangled_ppc("?begin@?$c_data_iterator@Us_tag_stream_datum@@@@QAAXPAUs_data_array@@@Z");
-//};
-
-//public: bool c_data_iterator<struct s_tag_stream_datum>::next(void)
-//{
-//    mangled_ppc("?next@?$c_data_iterator@Us_tag_stream_datum@@@@QAA_NXZ");
-//};
-
-//public: struct s_tag_stream_datum * c_data_iterator<struct s_tag_stream_datum>::get_datum(void) const
-//{
-//    mangled_ppc("?get_datum@?$c_data_iterator@Us_tag_stream_datum@@@@QBAPAUs_tag_stream_datum@@XZ");
-//};
-
-//public: long c_data_iterator<struct s_tag_stream_datum>::get_index(void) const
-//{
-//    mangled_ppc("?get_index@?$c_data_iterator@Us_tag_stream_datum@@@@QBAJXZ");
-//};
-
-//public: long c_wrapped_array_no_init<struct s_tag_stream_definition const *>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_wrapped_array_no_init@PBUs_tag_stream_definition@@@@QBAJXZ");
-//};
-
-//public: struct s_tag_stream_definition const *const & c_array_operator_interface<class c_wrapped_array_no_init<struct s_tag_stream_definition const *>, struct s_tag_stream_definition const *>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_tag_stream_definition@@@@PBUs_tag_stream_definition@@@@QBAABQBUs_tag_stream_definition@@J@Z");
-//};
-
-//private: c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >::c_typed_datum_index<class c_typed_data_array<struct s_tag_stream_datum> >(long)
-//{
-//    mangled_ppc("??0?$c_typed_datum_index@V?$c_typed_data_array@Us_tag_stream_datum@@@@@@AAA@J@Z");
-//};
-
-//public: struct s_tag_stream_definition const *const * c_wrapped_array_no_init<struct s_tag_stream_definition const *>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_wrapped_array_no_init@PBUs_tag_stream_definition@@@@QBAPBQBUs_tag_stream_definition@@XZ");
-//};
-
-//public: bool c_array_operator_interface<class c_wrapped_array_no_init<struct s_tag_stream_definition const *>, struct s_tag_stream_definition const *>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_tag_stream_definition@@@@PBUs_tag_stream_definition@@@@QBA_NJ@Z");
-//};
-
-//public: class c_wrapped_array_no_init<struct s_tag_stream_definition const *> const * c_recursive_template_pattern<class c_wrapped_array_no_init<struct s_tag_stream_definition const *> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@PBUs_tag_stream_definition@@@@@@QBAPBV?$c_wrapped_array_no_init@PBUs_tag_stream_definition@@@@XZ");
-//};
-
-//public: long c_array_operator_interface<class c_wrapped_array_no_init<struct s_tag_stream_definition const *>, struct s_tag_stream_definition const *>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_tag_stream_definition@@@@PBUs_tag_stream_definition@@@@QBAJXZ");
-//};
-

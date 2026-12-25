@@ -50,6 +50,8 @@ extern void * tag_block_get_element(s_tag_block const * block, long element_inde
 extern void * tag_block_get_element_with_size(s_tag_block const * block, long element_index, long element_size);
 extern void * tag_block_get_range_with_size(s_tag_block const * block, long first_element_index, long element_count, long element_size);
 extern void tag_block_delete_element(s_tag_block * block, long element_index);
+extern void tag_block_initialize(s_tag_block * block, s_tag_block_definition const * definition);
+extern bool duplicate_recursive_tag_block_elements(s_tag_block const * source_block, s_tag_block * destination_block);
 extern bool tag_block_resize(s_tag_block * block, long new_count);
 extern long tag_block_add_element(s_tag_block * block);
 extern void tag_block_delete_all_elements(s_tag_block * block);

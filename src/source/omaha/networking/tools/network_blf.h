@@ -89,6 +89,7 @@ struct s_blf_chunk_end_of_file_with_crc
 /* ---------- prototypes */
 
 extern bool network_blf_verify_start_of_file(char const * buffer, long buffer_size, bool * out_byte_swapped, long * out_file_size);
+extern bool network_blf_find_chunk(char const * buffer, long buffer_size, bool byte_swapped, long chunk_type, short major_version, long * out_chunk_size, char const ** out_chunk, long * out_chunk_offset, short * out_minor_version, bool * out_end_of_file);
 
 /* ---------- globals */
 

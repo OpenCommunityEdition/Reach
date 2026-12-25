@@ -23,6 +23,7 @@ public:
 /* ---------- prototypes */
 
 extern c_controller_interface * controller_get(e_controller_index controller_index);
+extern e_controller_index get_controller_index_from_xuid(unsigned __int64 player_xuid);
 
 /* ---------- globals */
 

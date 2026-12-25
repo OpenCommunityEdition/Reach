@@ -151,6 +151,7 @@ public:
     bool channel_currently_alive(e_network_channel_manager_owner owner, long channel_index) const;
     bool channel_send_message(e_network_channel_manager_owner owner, long channel_index, bool a3, bool a4, e_network_message_type message_type, long data_length, void const * data);
     c_network_channel * channel_get_network_channel(e_network_channel_manager_owner owner, long channel_index);
+    void channel_get_bandwidth_events(e_network_channel_manager_owner owner, long channel_index, long bandwidth_event_type_count, long * bandwidth_event_counters) const;
     bool get_channel_status(long channel_index, s_network_managed_channel_status * status);
     bool get_global_status(s_network_channel_manager_global_status * status);
     void handle_connect_request(transport_address const * address, s_network_message_connect_request const * message);

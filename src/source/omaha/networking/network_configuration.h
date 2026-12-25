@@ -561,6 +561,16 @@ struct s_sim_sub_0754
     long m_u32_0854; // 0x0854 (rel +0x000C)
 };
 
+struct s_halt_configuration
+{
+    long m_unknown_00; // 0x0
+    long initial_countdown_ms; // 0x4
+    long maximum_countdown_ms; // 0x8
+    long countdown_recovery_rate; // 0xC
+    long m_unknown_10; // 0x10
+    long m_unknown_14; // 0x14
+}; // 0x18
+
 struct s_simulation_configuration
 {
     s_sim_sub_064C sub_064C;

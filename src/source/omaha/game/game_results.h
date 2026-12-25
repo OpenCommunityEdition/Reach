@@ -26,6 +26,16 @@ enum e_game_results_game_end_reason
     k_game_results_game_end_reason_count = 15
 };
 
+enum e_player_data_update_bit
+{
+    k_player_data_update_bit_count = 6
+};
+
+enum e_machine_data_update_bit
+{
+    k_machine_data_update_bit_count = 7
+};
+
 enum e_game_results_statistic
 {
     _game_results_statistic_games_played = 0
@@ -41,11 +51,6 @@ struct s_game_results_game_engine_snapshot
     long m_data[4100 / 4];
 };
 
-struct s_game_results_incremental_update
-{
-    unsigned char m_data[39912 - 8];
-};
-
 struct s_integer_statistic
 {
     unsigned short value : 15;
@@ -54,6 +59,8 @@ struct s_integer_statistic
 
 struct s_game_results_player_data
 {
+    s_game_results_player_data(void);
+
     bool exists; // 0x0
     unsigned char m_pad_001[0x30 - 0x01];
     unsigned __int64 xuid; // 0x30
@@ -64,6 +71,65 @@ struct s_game_results_player_statistics
 {
     s_integer_statistic statistics[0x6B8 / 2]; // 0x0
 }; // 0x6B8
+
+struct s_game_results_machine_data
+{
+    s_game_results_machine_data(void);
+
+    unsigned char m_data[24];
+}; // 0x18
+
+struct s_game_results_player_data_update
+{
+    c_flags<e_player_data_update_bit, unsigned char, k_player_data_update_bit_count> flags; // 0x0
+    c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> configuration_from_client_flags; // 0x4
+    c_flags<e_player_configuration_from_host_update_bit, unsigned char, k_player_configuration_from_host_update_bit_count> configuration_from_host_flags; // 0x8
+    s_game_results_player_data data; // 0x10
+}; // 0x150
+
+template<long k_statistic_count>
+struct s_real_statistic_array_update
+{
+    c_flags<char, unsigned char, k_statistic_count> flags; // 0x0
+    float values[k_statistic_count]; // 0x4
+};
+
+struct s_game_results_player_statistics_update
+{
+    unsigned char m_pad_000[0x6A8];
+    s_real_statistic_array_update<6> real_statistics; // 0x6A8
+}; // 0x6C4
+
+struct s_game_results_statistics_update
+{
+    s_game_results_player_statistics_update players[k_maximum_players]; // 0x0
+    unsigned char m_pad_6C40[0x74C0 - 0x6C40];
+}; // 0x74C0
+
+struct s_game_results_machine_data_update
+{
+    c_flags<e_machine_data_update_bit, unsigned char, k_machine_data_update_bit_count> flags; // 0x0
+    s_game_results_machine_data data; // 0x1
+}; // 0x19
+
+struct s_game_results_incremental
+{
+    bool finalized; // 0x0
+    unsigned char m_pad_0001[0x08 - 0x01];
+    unsigned __int64 m_pad_0008[(0xA940 - 0x08) / 8];
+}; // 0xA940
+
+struct s_game_results_incremental_update
+{
+    unsigned char m_pad_0000[0x20];
+    bool finalized; // 0x20
+    unsigned char m_pad_0021[0x28 - 0x21];
+    s_game_results_player_data_update players[k_maximum_players]; // 0x28
+    unsigned char m_pad_1528[0x1588 - 0x1528];
+    s_game_results_statistics_update statistics; // 0x1588
+    s_game_results_machine_data_update machines[16]; // 0x8A48
+    unsigned char m_pad_8BD8[0x9BE0 - 0x8BD8]; // game engine snapshot
+}; // 0x9BE0
 
 class c_game_results
 {
@@ -92,6 +158,14 @@ extern void game_results_incremental_update_encode(c_bitstream * packet, s_game_
 extern bool game_results_incremental_update_decode(c_bitstream * packet, s_game_results_incremental_update * update);
 extern bool game_results_incremental_update_clear_for_comparison(s_game_results_incremental_update * update_a, s_game_results_incremental_update * update_b);
 extern bool game_results_get_game_finalized(void);
+extern bool game_results_get_game_recording(void);
+extern bool game_results_get_game_updating(void);
+extern void game_results_start_updating(void);
+extern void game_results_stop_updating(void);
+extern bool game_results_calculate_incremental_update(s_game_results_incremental const * incremental, s_game_results_incremental_update * update);
+extern void game_results_apply_incremental_update(s_game_results_incremental * incremental, s_game_results_incremental_update const * update);
+extern void game_results_set_incremental(s_game_results_incremental const * incremental);
+extern void game_results_get_incremental(s_game_results_incremental * incremental);
 
 /* ---------- globals */
 

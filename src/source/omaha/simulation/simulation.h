@@ -30,6 +30,7 @@ extern void simulation_prepare_to_load_saved_game(long game_state_proc_flags);
 extern void simulation_initialize_for_saved_game(long game_state_proc_flags);
 
 extern void simulation_prepare_to_send(void);
+extern void simulation_notify_channel_closure(void * simulation_context);
 
 /* ---------- globals */
 

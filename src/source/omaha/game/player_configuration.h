@@ -42,6 +42,11 @@ enum e_player_configuration_from_client_update_bit
     k_player_configuration_from_client_update_bit_count = 17
 };
 
+enum e_player_configuration_from_host_update_bit
+{
+    k_player_configuration_from_host_update_bit_count = 4
+};
+
 enum e_player_configuration_encoding_type
 {
     _player_configuration_encoding_simple = 0,

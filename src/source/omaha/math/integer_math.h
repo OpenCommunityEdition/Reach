@@ -91,6 +91,10 @@ extern void bit_vector_set_range_to_false(long bit_count, unsigned long * bit_ve
 extern long required_encoding_bits_for_count(long count);
 extern long required_encoding_bits_for_max_value(long max_value);
 template<typename T> T int_max(T const & a, T const & b);
+template<typename T, typename t_floor> T int_floor(T const & value, t_floor const & floor)
+{
+    return int_max<T>(value, floor);
+}
 
 /* ---------- globals */
 

@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\game\player_control.h"
 #include "omaha\game\players.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\input\controllers.h"
@@ -66,7 +67,10 @@ struct simulation_update
     simulation_update(void);
 
     long update_number;
-    unsigned char m_data_0004[0x1CD0 - 0x0004];
+    unsigned char m_data_0004[0x0008 - 0x0004];
+    unsigned long player_flags; // 0x8
+    s_player_action player_actions[16]; // 0x10
+    unsigned char m_data_0B90[0x1CD0 - 0x0B90];
     unsigned char m_data_1CD0[0x1CF0 - 0x1CD0];
     unsigned char m_data_1CF0[0x1D18 - 0x1CF0];
     c_simulation_queue bookkeeping_simulation_queue;

@@ -15,9 +15,9 @@ class c_network_message_type_collection;
 
 struct s_network_message_distributed_game_results
 {
-    long m_unknown_00;
-    long m_unknown_04;
-    unsigned char m_data_08[sizeof(s_game_results_incremental_update)];
+    long establishment_identifier; // 0x0
+    long update_number; // 0x4
+    s_game_results_incremental_update incremental_update; // 0x8
 };
 
 class c_network_message_distributed_game_results

@@ -51,15 +51,15 @@ void c_network_message_synchronous_update::encode(c_bitstream * packet, long mes
     assert_tag_debug_untracked_jul_11_2011(47, message_storage_size==sizeof(struct s_network_message_synchronous_update));
 
     packet->push_structure("synchronous-update", NONE, 0);
-    simulation_update_encode(packet, reinterpret_cast<simulation_update const *>(message->simulation_update_data), true);
+    simulation_update_encode(packet, &message->update, true);
     packet->pop_structure("synchronous-update", NONE);
 
     packet->push_structure("synchronous-metadata", NONE, 0);
-    packet->write_integer("metadata-flags", reinterpret_cast<s_simulation_update_metadata const *>(message->metadata_data)->flags.get_unsafe(), k_simulation_update_metadata_flags_count);
-    if (reinterpret_cast<s_simulation_update_metadata const *>(message->metadata_data)->flags.test(_simulation_update_from_saved_film_bit))
+    packet->write_integer("metadata-flags", message->metadata.flags.get_unsafe(), k_simulation_update_metadata_flags_count);
+    if (message->metadata.flags.test(_simulation_update_from_saved_film_bit))
     {
-        packet->write_integer("saved-film-position", reinterpret_cast<s_simulation_update_metadata const *>(message->metadata_data)->saved_film_position, 32);
-        packet->write_integer("saved-film-tick", reinterpret_cast<s_simulation_update_metadata const *>(message->metadata_data)->saved_film_tick, 32);
+        packet->write_integer("saved-film-position", message->metadata.saved_film_position, 32);
+        packet->write_integer("saved-film-tick", message->metadata.saved_film_tick, 32);
     }
     packet->pop_structure("synchronous-metadata", NONE);
 }
@@ -85,16 +85,16 @@ bool c_network_message_synchronous_update::decode(c_bitstream * packet, long mes
         assert_tag_debug_untracked_jul_11_2011(86, message_storage_size==sizeof(struct s_network_message_synchronous_update));
 
         packet->push_structure("synchronous-update", NONE, 0);
-        simulation_decoded = simulation_update_decode(packet, reinterpret_cast<simulation_update *>(message->simulation_update_data), true);
+        simulation_decoded = simulation_update_decode(packet, &message->update, true);
         packet->pop_structure("synchronous-update", NONE);
 
         packet->push_structure("synchronous-metadata", NONE, 0);
         unsigned short metadata_flags = static_cast<unsigned short>(packet->read_integer("metadata-flags", k_simulation_update_metadata_flags_count));
-        reinterpret_cast<s_simulation_update_metadata *>(message->metadata_data)->flags.set_unsafe(metadata_flags);
-        if (reinterpret_cast<s_simulation_update_metadata *>(message->metadata_data)->flags.test(_simulation_update_from_saved_film_bit))
+        message->metadata.flags.set_unsafe(metadata_flags);
+        if (message->metadata.flags.test(_simulation_update_from_saved_film_bit))
         {
-            reinterpret_cast<s_simulation_update_metadata *>(message->metadata_data)->saved_film_position = packet->read_integer("saved-film-position", 32);
-            reinterpret_cast<s_simulation_update_metadata *>(message->metadata_data)->saved_film_tick = packet->read_integer("saved-film-tick", 32);
+            message->metadata.saved_film_position = packet->read_integer("saved-film-position", 32);
+            message->metadata.saved_film_tick = packet->read_integer("saved-film-tick", 32);
         }
         packet->pop_structure("synchronous-metadata", NONE);
 
@@ -102,7 +102,7 @@ bool c_network_message_synchronous_update::decode(c_bitstream * packet, long mes
         message_success = message_success && simulation_decoded;
         if (simulation_decoded && !message_success)
         {
-            simulation_destroy_update(reinterpret_cast<simulation_update *>(message->simulation_update_data));
+            simulation_destroy_update(&message->update);
         }
     }
 
@@ -114,17 +114,17 @@ bool c_network_message_synchronous_update::compare(long message_storage_size, vo
     s_network_message_synchronous_update * message1 = static_cast<s_network_message_synchronous_update *>(message1_storage);
     s_network_message_synchronous_update * message2 = static_cast<s_network_message_synchronous_update *>(message2_storage);
     bool updates_equal = simulation_update_compare(
-        reinterpret_cast<simulation_update *>(message1->simulation_update_data),
-        reinterpret_cast<simulation_update *>(message2->simulation_update_data));
+        &message1->update,
+        &message2->update);
 
     assert_tag_debug_untracked_jul_11_2011(130, message_storage_size==sizeof(struct s_network_message_synchronous_update));
 
-    memset(&reinterpret_cast<simulation_update *>(message1->simulation_update_data)->bookkeeping_simulation_queue, 0, sizeof(c_simulation_queue));
-    memset(&reinterpret_cast<simulation_update *>(message2->simulation_update_data)->bookkeeping_simulation_queue, 0, sizeof(c_simulation_queue));
-    memset(&reinterpret_cast<simulation_update *>(message1->simulation_update_data)->game_simulation_queue, 0, sizeof(c_simulation_queue_array));
-    memset(&reinterpret_cast<simulation_update *>(message2->simulation_update_data)->game_simulation_queue, 0, sizeof(c_simulation_queue_array));
-    memset(reinterpret_cast<simulation_update *>(message1->simulation_update_data)->m_data_1CD0, 0, sizeof(reinterpret_cast<simulation_update *>(message1->simulation_update_data)->m_data_1CD0));
-    memset(reinterpret_cast<simulation_update *>(message2->simulation_update_data)->m_data_1CD0, 0, sizeof(reinterpret_cast<simulation_update *>(message2->simulation_update_data)->m_data_1CD0));
+    memset(&message1->update.bookkeeping_simulation_queue, 0, sizeof(c_simulation_queue));
+    memset(&message2->update.bookkeeping_simulation_queue, 0, sizeof(c_simulation_queue));
+    memset(&message1->update.game_simulation_queue, 0, sizeof(c_simulation_queue_array));
+    memset(&message2->update.game_simulation_queue, 0, sizeof(c_simulation_queue_array));
+    memset(message1->update.m_data_1CD0, 0, sizeof(message1->update.m_data_1CD0));
+    memset(message2->update.m_data_1CD0, 0, sizeof(message2->update.m_data_1CD0));
 
     return updates_equal;
 }
@@ -135,7 +135,7 @@ void c_network_message_synchronous_update::dispose(long message_storage_size, vo
 
     assert_tag_debug_untracked_jul_11_2011(150, message_storage_size==sizeof(struct s_network_message_synchronous_update));
 
-    simulation_destroy_update(reinterpret_cast<simulation_update *>(message->simulation_update_data));
+    simulation_destroy_update(&message->update);
 }
 
 void c_network_message_synchronous_playback_control::encode(c_bitstream * packet, long message_storage_size, void const * message_storage)
@@ -189,13 +189,13 @@ void c_network_message_synchronous_actions::encode(c_bitstream * packet, long me
     assert_tag_debug_untracked_jul_11_2011(223, message_storage_size==sizeof(struct s_network_message_synchronous_actions));
 
     packet->push_structure("synchronous-actions", NONE, 0);
-    packet->write_integer("action-number", message->m_unknown_00, 32);
-    packet->write_integer("current-update-number", message->m_unknown_04 + 1, 32);
-    packet->write_integer("user-flags", message->m_unknown_08, k_number_of_input_users);
+    packet->write_integer("action-number", message->action_number, 32);
+    packet->write_integer("current-update-number", message->current_update_number + 1, 32);
+    packet->write_integer("user-flags", message->valid_user_mask, k_number_of_input_users);
 
     for (e_input_user_index user_index = first_input_user(); user_index != k_input_user_none; user_index = next_input_user(user_index))
     {
-        if (TEST_BIT(message->m_unknown_08, user_index))
+        if (TEST_BIT(message->valid_user_mask, user_index))
         {
             player_action_encode(packet, &message->actions[user_index]);
         }
@@ -212,13 +212,13 @@ bool c_network_message_synchronous_actions::decode(c_bitstream * packet, long me
     assert_tag_debug_untracked_jul_11_2011(254, message_storage_size==sizeof(struct s_network_message_synchronous_actions));
 
     packet->push_structure("synchronous-actions", NONE, 0);
-    message->m_unknown_00 = packet->read_integer("action-number", 32);
-    message->m_unknown_04 = packet->read_integer("current-update-number", 32) - 1;
-    message->m_unknown_08 = packet->read_integer("user-flags", k_number_of_input_users);
+    message->action_number = packet->read_integer("action-number", 32);
+    message->current_update_number = packet->read_integer("current-update-number", 32) - 1;
+    message->valid_user_mask = packet->read_integer("user-flags", k_number_of_input_users);
 
     for (e_input_user_index user_index = first_input_user(); user_index != k_input_user_none; user_index = next_input_user(user_index))
     {
-        if (TEST_BIT(message->m_unknown_08, user_index))
+        if (TEST_BIT(message->valid_user_mask, user_index))
         {
             message_success = message_success && player_action_decode(packet, &message->actions[user_index]);
 
@@ -233,8 +233,8 @@ bool c_network_message_synchronous_actions::decode(c_bitstream * packet, long me
     packet->pop_structure("synchronous-actions", NONE);
 
     message_success = message_success && !packet->error_occurred();
-    message_success = message_success && message->m_unknown_00 >= 0;
-    message_success = message_success && message->m_unknown_04 >= NONE;
+    message_success = message_success && message->action_number >= 0;
+    message_success = message_success && message->current_update_number >= NONE;
 
     return message_success;
 }
@@ -247,11 +247,11 @@ bool c_network_message_synchronous_actions::compare(long message_storage_size, v
 
     assert_tag_debug_untracked_jul_11_2011(305, message_storage_size==sizeof(struct s_network_message_synchronous_actions));
 
-    if (message1->m_unknown_08 == message2->m_unknown_08)
+    if (message1->valid_user_mask == message2->valid_user_mask)
     {
         for (e_input_user_index user_index = first_input_user(); user_index != k_input_user_none; user_index = next_input_user(user_index))
         {
-            if (TEST_BIT(message1->m_unknown_08, user_index))
+            if (TEST_BIT(message1->valid_user_mask, user_index))
             {
                 messages_equal = messages_equal && player_action_compare(&message1->actions[user_index], &message2->actions[user_index]);
             }
@@ -276,7 +276,7 @@ void c_network_message_synchronous_acknowledge::encode(c_bitstream * packet, lon
     assert_tag_debug_untracked_jul_11_2011(344, message_storage_size==sizeof(struct s_network_message_synchronous_acknowledge));
 
     packet->push_structure("synchronous-acknowledge", NONE, 0);
-    packet->write_integer("current-update-number", message->m_unknown_00 + 1, 32);
+    packet->write_integer("current-update-number", message->current_update_number + 1, 32);
     packet->pop_structure("synchronous-acknowledge", NONE);
 }
 
@@ -288,11 +288,11 @@ bool c_network_message_synchronous_acknowledge::decode(c_bitstream * packet, lon
     assert_tag_debug_untracked_jul_11_2011(362, message_storage_size==sizeof(struct s_network_message_synchronous_acknowledge));
 
     packet->push_structure("synchronous-acknowledge", NONE, 0);
-    message->m_unknown_00 = packet->read_integer("current-update-number", 32) - 1;
+    message->current_update_number = packet->read_integer("current-update-number", 32) - 1;
     packet->pop_structure("synchronous-acknowledge", NONE);
 
     message_success = message_success && !packet->error_occurred();
-    message_success = message_success && message->m_unknown_00 >= NONE;
+    message_success = message_success && message->current_update_number >= NONE;
 
     return message_success;
 }
@@ -315,13 +315,13 @@ void c_network_message_synchronous_join_catchup::encode(c_bitstream * packet, lo
         message->m_type == _network_message_synchronous_join_catchup_type_simulation_update;
     if (has_range)
     {
-        packet->write_integer("lower-bound", message->m_update_range.lower_bound, 32);
-        packet->write_integer("upper-bound", message->m_update_range.upper_bound, 32);
+        packet->write_integer("lower-bound", message->simulation_update_range.lower_bound, 32);
+        packet->write_integer("upper-bound", message->simulation_update_range.upper_bound, 32);
     }
 
     if (message->m_type == _network_message_synchronous_join_catchup_type_simulation_update)
     {
-        packet->write_integer("update-number", message->m_update_number, 32);
+        packet->write_integer("update-number", message->simulation_update_number, 32);
         packet->write_integer("encoded-size", message->m_encoded_size, 32);
         packet->write_raw_data("encoded-data", message->m_buffer, message->m_encoded_size * 8);
     }
@@ -348,14 +348,14 @@ bool c_network_message_synchronous_join_catchup::decode(c_bitstream * packet, lo
         message->m_type == _network_message_synchronous_join_catchup_type_simulation_update;
     if (message_has_range)
     {
-        message->m_update_range.lower_bound = packet->read_integer("lower-bound", 32);
-        message->m_update_range.upper_bound = packet->read_integer("upper-bound", 32);
-        message_success = message_success && message->m_update_range.valid();
+        message->simulation_update_range.lower_bound = packet->read_integer("lower-bound", 32);
+        message->simulation_update_range.upper_bound = packet->read_integer("upper-bound", 32);
+        message_success = message_success && message->simulation_update_range.valid();
     }
 
     if (message->m_type == _network_message_synchronous_join_catchup_type_simulation_update)
     {
-        message->m_update_number = packet->read_integer("update-number", 32);
+        message->simulation_update_number = packet->read_integer("update-number", 32);
         message->m_encoded_size = packet->read_integer("encoded-size", 32);
         if (message->m_encoded_size > 0)
         {

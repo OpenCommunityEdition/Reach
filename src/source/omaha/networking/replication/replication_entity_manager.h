@@ -37,6 +37,7 @@ public:
     void set_entity_dirty(long entity_index, c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_mask);
     void register_view(long view_index, c_replication_entity_manager_view * view);
     void deregister_view(long view_index);
+    bool is_entity_being_deleted(long entity_index) const;
     void validate(void) const;
     void dump_state(void) const;
     void make_all_local(void);

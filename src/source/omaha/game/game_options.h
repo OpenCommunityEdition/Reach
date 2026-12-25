@@ -248,5 +248,6 @@ extern bool game_options_verify(s_game_options const * options, char * error_str
 extern s_game_options const * game_options_get(void);
 extern void game_options_validate(s_game_options * options);
 extern bool game_options_valid(void);
+extern bool game_options_build_checksum(s_game_options const * options, unsigned long * checksum);
 
 #endif // __GAME_OPTIONS_H__

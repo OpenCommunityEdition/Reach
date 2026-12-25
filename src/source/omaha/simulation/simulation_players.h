@@ -34,6 +34,7 @@ public:
     bool exists(void) const;
     bool is_local(void) const;
     long get_control_index(void) const;
+    long get_player_index(void) const;
 
     void initialize(
         c_simulation_world * world,

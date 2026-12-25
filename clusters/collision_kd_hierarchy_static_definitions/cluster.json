@@ -1,0 +1,306 @@
+{
+  "cluster": "collision_kd_hierarchy_static_definitions",
+  "description": "Static collision kd hierarchy build: instance attachment, seam traversal, node headers, super node aabbs and tag struct vtable shims (42 functions, 14180B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_kd_hierarchy_static_initialize",
+      "symbol": "?collision_kd_hierarchy_static_initialize@@YAXXZ",
+      "rva": "0x832ee6b8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "collision_kd_hierarchy_static_build",
+      "symbol": "?collision_kd_hierarchy_static_build@@YAXXZ",
+      "rva": "0x832ee6c0",
+      "size_bytes": 2232,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "collision_kd_hierarchy_build_non_ternimal_traversal_geometry_recursive",
+      "symbol": "?collision_kd_hierarchy_build_non_ternimal_traversal_geometry_recursive@@YAXJJJJAAV?$s_static_array@J$0IA@@@AAJ@Z",
+      "rva": "0x832eef78",
+      "size_bytes": 1364,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "collision_kd_hierarchy_attach_instance",
+      "symbol": "?collision_kd_hierarchy_attach_instance@@YAXUs_cluster_reference@@_NTreal_rectangle3d@@JJ@Z",
+      "rva": "0x832ef4d0",
+      "size_bytes": 964,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "s_attach_element_to_cluster_data_ctor",
+      "symbol": "??0s_attach_element_to_cluster_data@@QAA@XZ",
+      "rva": "0x832ef898",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "collision_kd_hierarchy_attach_instance_recursive",
+      "symbol": "?collision_kd_hierarchy_attach_instance_recursive@@YAXPBUs_attach_element_to_cluster_data@@PBTreal_rectangle3d@@JJJJ_N2@Z",
+      "rva": "0x832ef8c8",
+      "size_bytes": 1516,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "viable_instance_bounds",
+      "symbol": "?viable_instance_bounds@@YA_NPBUs_attach_element_to_cluster_data@@PBTreal_rectangle3d@@1@Z",
+      "rva": "0x832efeb8",
+      "size_bytes": 684,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "collision_hierarchy_read_attached_seam_cluster_info",
+      "symbol": "?collision_hierarchy_read_attached_seam_cluster_info@@YA_NPBUs_attach_element_to_cluster_data@@JJJ@Z",
+      "rva": "0x832f0168",
+      "size_bytes": 868,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "collision_hierarchy_attach_element_to_kd_node",
+      "symbol": "?collision_hierarchy_attach_element_to_kd_node@@YAXPBTreal_rectangle3d@@PBUs_attach_element_to_cluster_data@@JJJ@Z",
+      "rva": "0x832f04d0",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "collision_hierarchy_create_headers_recursive",
+      "symbol": "?collision_hierarchy_create_headers_recursive@@YAXPBUs_attach_element_to_cluster_data@@JJPAFJ_N@Z",
+      "rva": "0x832f0788",
+      "size_bytes": 900,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "structure_bsp_build_collision_hierarchy_aabbs_recursive",
+      "symbol": "?structure_bsp_build_collision_hierarchy_aabbs_recursive@@YAXPAUstructure_bsp@@Vc_bsp3d_reference@@AAV?$s_static_array@Us_super_node_aabbs@@$0IAA@@@ABTreal_rectangle3d@@JJJ@Z",
+      "rva": "0x832f0b10",
+      "size_bytes": 900,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "structure_bsp_build_collision_hierarchy_aabbs",
+      "symbol": "?structure_bsp_build_collision_hierarchy_aabbs@@YAXJPBUs_structure_bsp_resources@@@Z",
+      "rva": "0x832f0e98",
+      "size_bytes": 972,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "get_element@c_static_hash_table_tag_data",
+      "symbol": "?get_element@?$c_static_hash_table_tag_data@J@@QAAPAJJ@Z",
+      "rva": "0x832f1268",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@F$0BP@@@SAJXZ",
+      "rva": "0x832f1298",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "get_data@c_static_hash_table_tag_data",
+      "symbol": "?get_data@?$c_static_hash_table_tag_data@J@@QAAPAUs_data@1@J@Z",
+      "rva": "0x832f12a0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "clear_all@c_static_hash_table_tag_data",
+      "symbol": "?clear_all@?$c_static_hash_table_tag_data@J@@QAAXXZ",
+      "rva": "0x832f1390",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "resize@c_static_hash_table_tag_data",
+      "symbol": "?resize@?$c_static_hash_table_tag_data@J@@QAAXJ@Z",
+      "rva": "0x832f13f0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@F$0BP@@@QAAAAFJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@F$0BP@@@QAAAAFJ@Z",
+      "rva": "0x832f1478",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "add_entry@c_static_hash_table",
+      "symbol": "?add_entry@?$c_static_hash_table@V?$c_static_hash_table_tag_data@J@@$0CBEFEFHE@$0GCFOFOCG@$0EMGBCFDG@@@SAJPAV?$c_static_hash_table_tag_data@J@@JJJ@Z",
+      "rva": "0x832f1500",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "element@J",
+      "symbol": "??$element@J@?$s_static_array@Us_super_node_aabbs@@$0IAA@@@QAAAAUs_super_node_aabbs@@J@Z",
+      "rva": "0x832f1670",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "element@J",
+      "symbol": "??$element@J@?$s_static_array@Treal_rectangle3d@@$0BP@@@QAAAATreal_rectangle3d@@J@Z",
+      "rva": "0x832f16f8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Treal_rectangle3d@@$0BP@@@QBAABTreal_rectangle3d@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Treal_rectangle3d@@$0BP@@@QBAABTreal_rectangle3d@@J@Z",
+      "rva": "0x832f1780",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "get_total_count@c_static_hash_table_tag_data",
+      "symbol": "?get_total_count@?$c_static_hash_table_tag_data@J@@QBAJXZ",
+      "rva": "0x832f1808",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "increment_total_count@c_static_hash_table_tag_data",
+      "symbol": "?increment_total_count@?$c_static_hash_table_tag_data@J@@QAAXXZ",
+      "rva": "0x832f1818",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "get_hash_entry_count@c_static_hash_table_tag_data",
+      "symbol": "?get_hash_entry_count@?$c_static_hash_table_tag_data@J@@QAAPAFXZ",
+      "rva": "0x832f18a0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "get_original_hash_entry@c_static_hash_table_tag_data",
+      "symbol": "?get_original_hash_entry@?$c_static_hash_table_tag_data@J@@QAAPAFXZ",
+      "rva": "0x832f1920",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@F$0BP@@@SA_NJ@Z",
+      "rva": "0x832f19a0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "find_new_hash_entry@c_static_hash_table",
+      "symbol": "?find_new_hash_entry@?$c_static_hash_table@V?$c_static_hash_table_tag_data@J@@$0CBEFEFHE@$0GCFOFOCG@$0EMGBCFDG@@@CAJPAV?$c_static_hash_table_tag_data@J@@J@Z",
+      "rva": "0x832f19e0",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_super_node_aabbs@@$0IAA@@@SA_NJ@Z",
+      "rva": "0x832f1b58",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Treal_rectangle3d@@$0BP@@@SA_NJ@Z",
+      "rva": "0x832f1b98",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fa6398",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fa63c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fa63f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Esuper_node_mapping_index_array_struct_definition_vtable_shim",
+      "symbol": "??__Esuper_node_mapping_index_array_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6428",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Esuper_node_mappings_block_struct_definition_vtable_shim",
+      "symbol": "??__Esuper_node_mappings_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6460",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ecluster_table_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecluster_table_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6498",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_kd_hierarchy_static_hash_table_headers_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecollision_kd_hierarchy_static_hash_table_headers_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa64d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_kd_hierarchy_static_nodes_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecollision_kd_hierarchy_static_nodes_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6508",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_kd_hierarchy_static_hash_table_short_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecollision_kd_hierarchy_static_hash_table_short_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6540",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_kd_hierarchy_static_hash_table_data_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecollision_kd_hierarchy_static_hash_table_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6578",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_kd_hierarchy_static_in_use_masks_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecollision_kd_hierarchy_static_in_use_masks_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa65b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_kd_hierarchy_static_struct_vtable_shim",
+      "symbol": "??__Ecollision_kd_hierarchy_static_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fa65e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_static_definitions.cpp"
+    }
+  ]
+}

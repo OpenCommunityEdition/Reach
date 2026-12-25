@@ -29,6 +29,9 @@ struct s_location
 /* ---------- prototypes */
 
 extern bool location_valid(s_location location);
+extern s_cluster_reference const * cluster_reference_set(s_cluster_reference * cluster_reference, long bsp_index, long cluster_index);
+extern bool cluster_reference_valid(s_cluster_reference cluster_reference);
+extern bool cluster_references_equal(s_cluster_reference a, s_cluster_reference b);
 
 /* ---------- globals */
 

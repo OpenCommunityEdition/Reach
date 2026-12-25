@@ -2,7 +2,19 @@
 #define __STRUCTURE_BSP_DEFINITIONS_H__
 #pragma once
 
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
+#include "omaha\memory\wrapped_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
+
+enum
+{
+    STRUCTURE_BSP_TAG = 'sbsp',
+};
+
+struct s_collision_kd_hierarchy_static;
+struct s_structure_bsp_resources;
 
 struct s_structure_material
 {
@@ -11,10 +23,85 @@ struct s_structure_material
     short unknown_16;
 };
 
+struct s_structure_super_node_mapping
+{
+    enum e_flag
+    {
+        _above_bit = 0,
+        k_flag_count,
+    };
+
+    short parent_super_node_index;
+    char parent_internal_node_index;
+    c_flags_no_init<e_flag, unsigned char, k_flag_count, s_default_enum_string_resolver> flags;
+    unsigned long has_traversal_geometry_mask;
+    short first_traversal_geometry_index;
+    short first_aabb_index;
+    unsigned long aabb_mask;
+    short non_terminal_traversal_geometry_index;
+};
+
+struct s_structure_super_node_traversal_geometry
+{
+    s_tag_block portal_indices;
+    s_tag_block seam_indices;
+};
+
+struct structure_cluster
+{
+    real_rectangle3d bounds;
+    unsigned char unknown_18[0x40 - 0x18];
+    short mesh_index;
+    s_tag_block seam_indices;
+    unsigned char unknown_50[0x8C - 0x50];
+};
+
+struct cluster_portal
+{
+    unsigned char unknown_00[0x28];
+    s_static_array<short, 2> cluster_indices;
+    unsigned char unknown_2C[0x50 - 0x2C];
+};
+
+struct s_structure_bsp_resources
+{
+    unsigned char unknown_00[0x18];
+    s_tag_block instanced_geometry_definitions;
+};
+
+class c_structure_bsp_resource_interface
+{
+public:
+    s_structure_bsp_resources * get_resources(void) const;
+
+private:
+    s_tag_block m_raw_resources;
+    unsigned char m_tag_resources[0x10];
+    long m_use_tag_resources;
+};
+
 struct structure_bsp
 {
-    unsigned char unknown_00[0x58];
+    unsigned char unknown_00[0x34];
+    long import_version;
+    unsigned char unknown_38[0x58 - 0x38];
     s_tag_block materials;
+    unsigned char unknown_64[0x70 - 0x64];
+    s_tag_block super_node_aabbs;
+    s_tag_block super_node_mappings;
+    s_tag_block super_node_recursable_masks;
+    s_tag_block super_node_traversal_geometry;
+    c_opaque_data<s_collision_kd_hierarchy_static, 76, 4> collision_kd_hierarchy;
+    unsigned char unknown_EC[0x11C - 0xEC];
+    s_tag_block cluster_portals;
+    unsigned char unknown_128[0x134 - 0x128];
+    s_tag_block clusters;
+    unsigned char unknown_140[0x254 - 0x140];
+    s_tag_block instanced_geometry_instances;
+    unsigned char unknown_260[0x44C - 0x260];
+    s_tag_block meshes;
+    unsigned char unknown_458[0x4FC - 0x458];
+    c_structure_bsp_resource_interface resource_interface;
 };
 
 #endif // __STRUCTURE_BSP_DEFINITIONS_H__

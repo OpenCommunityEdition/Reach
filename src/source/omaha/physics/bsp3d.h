@@ -23,6 +23,14 @@ enum
 
 enum
 {
+    k_bsp3d_maximum_super_node_count = 2048,
+    k_super_node_internal_node_levels = 4,
+    k_super_node_node_count = 15,
+    k_super_node_child_indices_count = 16,
+};
+
+enum
+{
     _bsp3d_plane_test_back = 0,
     _bsp3d_plane_test_front,
     _bsp3d_plane_test_on,
@@ -80,7 +88,10 @@ struct large_bsp3d
 class c_bsp3d_reference
 {
 public:
+    c_bsp3d_reference(void);
     bool valid(void) const;
+    long get_super_node_count(void) const;
+    s_bsp3d_kd_super_node const * get_super_node(long super_node_index) const;
     bsp3d const * get_small_bsp(void) const;
     large_bsp3d const * get_large_bsp(void) const;
     long get_node_count(void) const;
@@ -128,6 +139,7 @@ extern plane3d * bsp3d_get_plane_from_designator(bsp3d const * bsp, long plane_d
 extern plane3d * bsp3d_get_plane_from_designator(large_bsp3d const * bsp, long plane_designator, bool flipped, plane3d * plane);
 extern long bsp3d_kd_plane_dimension_index_get(plane3d const * plane);
 extern long bsp3d_kd_super_node_plane_dimension_index_get(s_bsp3d_kd_super_node const * super_node, long node_index);
+extern long bsp3d_kd_super_node_parent_index_get(long node_index);
 extern long bsp3d_kd_super_node_child_index_get(long node_index, bool above);
 extern float plane3d_distance_to_point_safe(plane3d const * plane, real_point3d const * point);
 

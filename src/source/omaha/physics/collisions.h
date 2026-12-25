@@ -7,6 +7,7 @@
 #include "omaha\cseries\location.h"
 #include "omaha\game\materials.h"
 #include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
 #include "omaha\physics\collision_bsp_references.h"
 #include "omaha\physics\collision_constants.h"
 
@@ -22,7 +23,20 @@ enum e_collision_result_type
     k_collision_result_type_count,
 };
 
+enum e_instance_collision_cull_flag
+{
+    _instance_collision_cull_non_pathfindable_bit = 0,
+    _instance_collision_cull_does_not_block_aoe_bit,
+    _instance_collision_cull_render_only_bit,
+    k_instance_collision_cull_flag_count,
+};
+
 /* ---------- definitions */
+
+struct structure_instanced_geometry_instance;
+struct structure_instanced_geometry_definition;
+
+typedef c_flags<e_instance_collision_cull_flag, unsigned short, k_instance_collision_cull_flag_count, s_default_enum_string_resolver> c_instance_collision_cull_flags;
 
 struct collision_result
 {
@@ -58,6 +72,7 @@ struct collision_result
 /* ---------- prototypes */
 
 extern bool collision_test_vector(s_collision_test_flags flags, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, collision_result * collision);
+extern c_instance_collision_cull_flags collision_instance_cull_flags_from_instance(structure_instanced_geometry_instance const * instance, structure_instanced_geometry_definition const * definition);
 
 /* ---------- globals */
 

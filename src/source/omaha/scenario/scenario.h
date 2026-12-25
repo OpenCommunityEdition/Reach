@@ -71,6 +71,9 @@ private:
 
 extern scenario * global_scenario_get(void);
 extern long global_structure_bsp_first_active_index_get(void);
+extern long global_structure_bsp_next_active_index_get(long structure_bsp_index);
+extern class c_collision_bsp_reference global_collision_bsp_get(long structure_bsp_index);
+extern long global_structure_bsp_tag_index_get(scenario const * scenario, long structure_bsp_index);
 
 // void scenario_initialize(void);
 // void scenario_dispose(void);

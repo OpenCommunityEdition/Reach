@@ -6,6 +6,7 @@ struct structure_bsp;
 struct collision_bsp;
 struct large_collision_bsp;
 struct collision_model_bsp;
+struct s_structure_bsp_resources;
 class c_bsp3d_reference;
 struct plane3d;
 union real_point3d;
@@ -16,6 +17,7 @@ public:
     c_collision_bsp_reference(void);
     c_collision_bsp_reference(structure_bsp const * bsp);
     c_collision_bsp_reference(collision_model_bsp const * bsp);
+    c_collision_bsp_reference(s_structure_bsp_resources const * resources);
     c_bsp3d_reference get_bsp3d_reference(void) const;
     long get_surface_count(void) const;
     long get_vertex_count(void) const;

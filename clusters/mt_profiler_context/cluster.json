@@ -1,0 +1,348 @@
+{
+  "cluster": "mt_profiler_context",
+  "description": "Multithreaded profiler context stacks, hardware counters and frame publishing (48 functions, 6648B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.h"
+  ],
+  "functions": [
+    {
+      "name": "get_free_context@mt_profiler_internal",
+      "symbol": "?get_free_context@mt_profiler_internal@@YAPAUs_mt_context@1@XZ",
+      "rva": "0x84bee170",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "context_stack_setup@mt_profiler_internal",
+      "symbol": "?context_stack_setup@mt_profiler_internal@@YAXPAPAVc_context_stack_manager@1@@Z",
+      "rva": "0x84bee200",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "initialize@c_context_stack_manager",
+      "symbol": "?initialize@c_context_stack_manager@mt_profiler_internal@@QAAXXZ",
+      "rva": "0x84bee240",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "initialize@c_context_stack",
+      "symbol": "?initialize@c_context_stack@mt_profiler_internal@@QAAXXZ",
+      "rva": "0x84bee2c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_hw_mode@c_context_stack_manager",
+      "symbol": "?set_hw_mode@c_context_stack_manager@mt_profiler_internal@@QAAXK@Z",
+      "rva": "0x84bee300",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_context_stack_manager@mt_profiler_internal",
+      "symbol": "?get_context_stack_manager@mt_profiler_internal@@YAPAVc_context_stack_manager@1@XZ",
+      "rva": "0x84bee388",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_context_stack@mt_profiler_internal",
+      "symbol": "?get_context_stack@mt_profiler_internal@@YAPAVc_context_stack@1@XZ",
+      "rva": "0x84bee3c0",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_thread_id@c_context_stack",
+      "symbol": "?set_thread_id@c_context_stack@mt_profiler_internal@@QAAXK@Z",
+      "rva": "0x84bee428",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_free@c_context_stack_manager",
+      "symbol": "?get_free@c_context_stack_manager@mt_profiler_internal@@QAAPAVc_context_stack@2@XZ",
+      "rva": "0x84bee468",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_thread_index@mt_profiler_internal",
+      "symbol": "?get_thread_index@mt_profiler_internal@@YAEK@Z",
+      "rva": "0x84bee4f8",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_thread_id@c_context_stack",
+      "symbol": "?get_thread_id@c_context_stack@mt_profiler_internal@@QAAKXZ",
+      "rva": "0x84bee598",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_details@c_context_stack_manager",
+      "symbol": "?get_details@c_context_stack_manager@mt_profiler_internal@@QAAPAVc_context_stack@2@AAK@Z",
+      "rva": "0x84bee5a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_current_time_index@mt_profiler_internal",
+      "symbol": "?get_current_time_index@mt_profiler_internal@@YAJXZ",
+      "rva": "0x84bee5e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_hw_counter@mt_profiler_internal",
+      "symbol": "?get_hw_counter@mt_profiler_internal@@YA_JKW4e_mt_profiler_mode@@@Z",
+      "rva": "0x84bee620",
+      "size_bytes": 156,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_current_hw_counter_offset@mt_profiler_internal",
+      "symbol": "?get_current_hw_counter_offset@mt_profiler_internal@@YAJKW4e_mt_profiler_mode@@@Z",
+      "rva": "0x84bee6c0",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_user_hw@mt_profiler_internal",
+      "symbol": "?get_user_hw@mt_profiler_internal@@YAMJM@Z",
+      "rva": "0x84bee718",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "start_context@mt_profiler_internal",
+      "symbol": "?start_context@mt_profiler_internal@@YAXG@Z",
+      "rva": "0x84bee768",
+      "size_bytes": 188,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_depth@s_mt_context",
+      "symbol": "?set_depth@s_mt_context@mt_profiler_internal@@QAAXE@Z",
+      "rva": "0x84bee828",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_wrapped@s_mt_context",
+      "symbol": "?set_wrapped@s_mt_context@mt_profiler_internal@@QAAXE@Z",
+      "rva": "0x84bee858",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "push@c_context_stack",
+      "symbol": "?push@c_context_stack@mt_profiler_internal@@QAAXPAUs_mt_context@2@@Z",
+      "rva": "0x84bee888",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_hw_thread@c_context_stack",
+      "symbol": "?get_hw_thread@c_context_stack@mt_profiler_internal@@QAAKXZ",
+      "rva": "0x84bee8d0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_depth@c_context_stack",
+      "symbol": "?get_depth@c_context_stack@mt_profiler_internal@@QAAEXZ",
+      "rva": "0x84bee8e0",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_mode@c_context_stack",
+      "symbol": "?get_mode@c_context_stack@mt_profiler_internal@@QAA?AW4e_mt_profiler_mode@@XZ",
+      "rva": "0x84bee8f8",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "end_context@mt_profiler_internal",
+      "symbol": "?end_context@mt_profiler_internal@@YAXG@Z",
+      "rva": "0x84bee908",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "pop@c_context_stack",
+      "symbol": "?pop@c_context_stack@mt_profiler_internal@@QAAPAUs_mt_context@2@XZ",
+      "rva": "0x84bee988",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_vsync_point@mt_profiler_internal",
+      "symbol": "?set_vsync_point@mt_profiler_internal@@YAXXZ",
+      "rva": "0x84bee9d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "start_frame@mt_profiler_internal",
+      "symbol": "?start_frame@mt_profiler_internal@@YAXXZ",
+      "rva": "0x84beea00",
+      "size_bytes": 3248,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_start@s_storage_context",
+      "symbol": "?set_start@s_storage_context@@QAAXM@Z",
+      "rva": "0x84bef6b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "encode@s_storage_context",
+      "symbol": "?encode@s_storage_context@@QAAGM@Z",
+      "rva": "0x84bef6e8",
+      "size_bytes": 112,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_end@s_storage_context",
+      "symbol": "?set_end@s_storage_context@@QAAXM@Z",
+      "rva": "0x84bef758",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_depth@s_mt_context",
+      "symbol": "?get_depth@s_mt_context@mt_profiler_internal@@QAAEXZ",
+      "rva": "0x84bef790",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_wrapped@s_mt_context",
+      "symbol": "?get_wrapped@s_mt_context@mt_profiler_internal@@QAAEXZ",
+      "rva": "0x84bef7a8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_max_depth@c_context_stack",
+      "symbol": "?get_max_depth@c_context_stack@mt_profiler_internal@@QAAEXZ",
+      "rva": "0x84bef7c0",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_max_depth@c_context_stack",
+      "symbol": "?set_max_depth@c_context_stack@mt_profiler_internal@@QAAXK@Z",
+      "rva": "0x84bef7d8",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "decay_depth@c_context_stack",
+      "symbol": "?decay_depth@c_context_stack@mt_profiler_internal@@QAAXXZ",
+      "rva": "0x84bef7f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "set_mode@c_context_stack",
+      "symbol": "?set_mode@c_context_stack@mt_profiler_internal@@QAAXW4e_mt_profiler_mode@@@Z",
+      "rva": "0x84bef828",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get_stack_ptr@c_context_stack",
+      "symbol": "?get_stack_ptr@c_context_stack@mt_profiler_internal@@QAAPAPAUs_mt_context@2@XZ",
+      "rva": "0x84bef840",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "get@t_initialization_container",
+      "symbol": "?get@?$t_initialization_container@PAVc_context_stack_manager@mt_profiler_internal@@@@QAAPBQAVc_context_stack_manager@mt_profiler_internal@@Q6AXPAPAV23@@Z@Z",
+      "rva": "0x84bef850",
+      "size_bytes": 376,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "c_context_stack_manager_ctor",
+      "symbol": "??0c_context_stack_manager@mt_profiler_internal@@QAA@XZ",
+      "rva": "0x84bef9c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "t_initialization_container_ctor",
+      "symbol": "??0?$t_initialization_container@PAVc_context_stack_manager@mt_profiler_internal@@@@QAA@XZ",
+      "rva": "0x84bef9f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "c_context_stack_manager_dtor",
+      "symbol": "??1c_context_stack_manager@mt_profiler_internal@@QAA@XZ",
+      "rva": "0x84befa30",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "t_initialization_container_dtor",
+      "symbol": "??1?$t_initialization_container@PAVc_context_stack_manager@mt_profiler_internal@@@@QAA@XZ",
+      "rva": "0x84befa60",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "__Ecurrent_context_index@mt_profiler_internal",
+      "symbol": "??__Ecurrent_context_index@mt_profiler_internal@@YAXXZ",
+      "rva": "0x85106368",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "??__E?m_internal_instance@c_context_stack_manager@mt_profiler_internal@@2V12@A@@YAXXZ",
+      "symbol": "??__E?m_internal_instance@c_context_stack_manager@mt_profiler_internal@@2V12@A@@YAXXZ",
+      "rva": "0x851063a0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "__Eg_context_stack_man@mt_profiler_internal",
+      "symbol": "??__Eg_context_stack_man@mt_profiler_internal@@YAXXZ",
+      "rva": "0x851063d8",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "__Fcurrent_context_index@mt_profiler_internal",
+      "symbol": "??__Fcurrent_context_index@mt_profiler_internal@@YAXXZ",
+      "rva": "0x85183400",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "??__F?m_internal_instance@c_context_stack_manager@mt_profiler_internal@@2V12@A@@YAXXZ",
+      "symbol": "??__F?m_internal_instance@c_context_stack_manager@mt_profiler_internal@@2V12@A@@YAXXZ",
+      "rva": "0x85183428",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    },
+    {
+      "name": "__Fg_context_stack_man@mt_profiler_internal",
+      "symbol": "??__Fg_context_stack_man@mt_profiler_internal@@YAXXZ",
+      "rva": "0x85183450",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_context.cpp"
+    }
+  ]
+}

@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+unsigned long thread_get_current_thread_user_index(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

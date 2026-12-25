@@ -4,8 +4,6 @@
 
 /* ---------- headers */
 
-#include "foundation\threadlib\multithreading\profiler\mt_profiler_context.h"
-
 /* ---------- constants */
 
 long const k_mtp_colors_max = 27;
@@ -13,13 +11,14 @@ long const k_mtp_name_defs_max = 1024;
 long const k_mtp_global_defs_max = 1024;
 long const k_profiler_frame_history_count = 240;
 unsigned long const k_profiler_backing_memory_size = 0x20000;
+long const k_mt_profiler_hw_thread_count = 6;
 
 enum e_mt_profiler_mode
 {
     _mt_profiler_mode_time = 0,
-    _mt_profiler_mode_1,
-    _mt_profiler_mode_2,
-    _mt_profiler_mode_3,
+    _mt_profiler_mode_core_misses,
+    _mt_profiler_mode_total_misses,
+    _mt_profiler_mode_instructions,
 };
 
 /* ---------- definitions */
@@ -48,10 +47,28 @@ struct s_mt_context_detail
 
 struct s_storage_context
 {
+    void set_start(float time)
+    {
+        start_time = encode(time);
+    }
+
+    void set_end(float time)
+    {
+        end_time = encode(time);
+    }
+
+    // 7.9 fixed point milliseconds
+    unsigned short encode(float time)
+    {
+        unsigned short integer = (unsigned short)time;
+        unsigned short fraction = (unsigned short)(512.0f * (time - integer));
+        return (integer << 9) | fraction;
+    }
+
     float user_hw;
-    unsigned short start;
-    unsigned short end;
-    unsigned short global_index;
+    unsigned short start_time;
+    unsigned short end_time;
+    unsigned short profiler_index;
     unsigned char thread_index;
     unsigned char depth : 6;
     unsigned char wrapped : 2;
@@ -60,22 +77,32 @@ struct s_storage_context
 struct s_storage_thread
 {
     unsigned long thread_id;
-    long depth;
+    unsigned long row;
     unsigned long hw_thread;
-    long depth_offset;
+    unsigned long flags;
 };
 
 struct s_profiler_frame_header
 {
+    s_storage_context * get_context_ptr(void)
+    {
+        return (s_storage_context *)(this + 1);
+    }
+
+    s_storage_thread * get_thread_ptr(void)
+    {
+        return (s_storage_thread *)(get_context_ptr() + context_count);
+    }
+
     unsigned long size;
     unsigned long context_count;
     __int64 start_time;
     __int64 end_time;
     __int64 frame_number;
     __int64 vsync_cycles;
-    float user_hw_maximum;
-    float frame_length;
-    float hw_counters[6];
+    float user_hw_scale;
+    float duration;
+    float hw_values[k_mt_profiler_hw_thread_count];
     unsigned short thread_count;
 };
 

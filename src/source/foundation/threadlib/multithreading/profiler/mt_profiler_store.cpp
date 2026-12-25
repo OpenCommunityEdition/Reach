@@ -3,6 +3,7 @@
 /* ---------- headers */
 
 #include "foundation\threadlib\multithreading\profiler\mt_profiler_store.h"
+#include "foundation\threadlib\multithreading\profiler\mt_profiler_context.h"
 #include "baselib\synchronized_value_windows.h"
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "foundation\baselib\datatypes\indexed_list.h"

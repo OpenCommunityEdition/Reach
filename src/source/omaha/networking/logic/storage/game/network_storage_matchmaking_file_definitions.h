@@ -184,6 +184,10 @@ public:
     long roll_jackpot(void) const;
     long get_maximum_player_count(void) const;
     long get_team_matchmaking_team_size(void) const;
+    unsigned short get_hopper_identifier(void) const;
+    long get_xlast_index(void) const;
+    bool is_ranked(void) const;
+    bool get_games_use_syncronous_networking(void) const;
 };
 
 struct s_hopper_category

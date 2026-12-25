@@ -4,11 +4,28 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+#include "omaha\networking\online\online_constants_xenon.h"
+
 /* ---------- constants */
+
+enum e_session_search_query_builder_flags
+{
+    _session_search_query_builder_synchronous_networking_bit = 0,
+    k_session_search_query_builder_flags_count = 1,
+};
 
 /* ---------- definitions */
 
+typedef c_flags<e_session_search_query_builder_flags, unsigned char, k_session_search_query_builder_flags_count> t_session_search_query_builder_flags;
+
+struct s_matchmaking_search_party_preferences;
+struct s_matchmaking_session_properties;
+struct s_online_session_search_parameters;
+
 /* ---------- prototypes */
+
+extern void network_build_session_search_parameters_from_session_properties(t_session_search_query_builder_flags query_flags, char const * description, s_matchmaking_session_properties const * session_properties, s_matchmaking_search_party_preferences const * search_preferences, e_online_context_value game_mode, e_online_context_value game_type, s_online_session_search_parameters * search_parameters_out);
 
 /* ---------- globals */
 

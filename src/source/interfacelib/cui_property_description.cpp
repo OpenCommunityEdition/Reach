@@ -1,3 +1,4 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\cui_property_description.cpp"
 /* ---------- headers */
 
 #include "interfacelib\cui_property_description.h"
@@ -12,20 +13,21 @@
 
 /* ---------- public code */
 
+bool cui_property_description_compare_sort(void const *a, void const *b, void const *context)
+{
+	s_cui_property_description const *description_a = static_cast<s_cui_property_description const *>(a);
+	s_cui_property_description const *description_b = static_cast<s_cui_property_description const *>(b);
+
+	return description_a->name > description_b->name;
+}
+
+long cui_property_description_compare_search(void const *a, void const *b, void const *context)
+{
+	s_cui_property_description const *description_a = static_cast<s_cui_property_description const *>(a);
+	s_cui_property_description const *description_b = static_cast<s_cui_property_description const *>(b);
+
+	return description_a->name - description_b->name;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// bool cui_property_description_compare_sort(void const *, void const *, void const *);
-// long cui_property_description_compare_search(void const *, void const *, void const *);
-
-//bool cui_property_description_compare_sort(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?cui_property_description_compare_sort@@YA_NPBX00@Z");
-//};
-
-//long cui_property_description_compare_search(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?cui_property_description_compare_search@@YAJPBX00@Z");
-//};
 

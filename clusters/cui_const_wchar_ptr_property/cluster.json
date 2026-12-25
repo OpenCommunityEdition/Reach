@@ -1,0 +1,34 @@
+{
+  "cluster": "cui_const_wchar_ptr_property",
+  "description": "const wchar_t* CUI property conversion and to_string (3 functions, 132 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_const_wchar_ptr_property.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_const_wchar_ptr_property.h",
+    "src/source/omaha/text/unicode.h"
+  ],
+  "functions": [
+    {
+      "name": "const_wchar_ptr_property_can_convert_from",
+      "symbol": "?const_wchar_ptr_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84BAFF20",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/cui_const_wchar_ptr_property.cpp"
+    },
+    {
+      "name": "const_wchar_ptr_property_convert_from",
+      "symbol": "?const_wchar_ptr_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84BAFF30",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cui_const_wchar_ptr_property.cpp"
+    },
+    {
+      "name": "const_wchar_ptr_property_to_string",
+      "symbol": "?const_wchar_ptr_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84BAFF40",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/cui_const_wchar_ptr_property.cpp"
+    }
+  ]
+}

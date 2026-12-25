@@ -32,7 +32,9 @@ struct scenario
     unsigned char pad_058[0x9C - 0x58];
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
-    unsigned char pad_0B4[0x3AC - 0xB4];
+    unsigned char pad_0B4[0x2C4 - 0xB4];
+    s_tag_block recorded_animations;
+    unsigned char pad_2D0[0x3AC - 0x2D0];
     s_tag_block squads;
     unsigned char pad_3B8[0x430 - 0x3B8];
     s_tag_data hs_string_constants;

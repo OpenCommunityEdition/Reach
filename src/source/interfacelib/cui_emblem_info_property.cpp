@@ -12,28 +12,19 @@
 
 /* ---------- public code */
 
+bool emblem_info_property_can_convert_from(enum e_cui_property_type type)
+{
+    return false;
+}
+
+bool emblem_info_property_convert_from(struct s_cui_property_value const * source, struct s_cui_property_value * destination)
+{
+    return false;
+}
+
+bool emblem_info_property_to_string(struct s_cui_property_value const * value, wchar_t * buffer, unsigned int buffer_length)
+{
+    return false;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_cui_property_editor const g_emblem_info_property_editor; // "?g_emblem_info_property_editor@@3Us_cui_property_editor@@B"
-
-// bool emblem_info_property_can_convert_from(enum e_cui_property_type);
-// bool emblem_info_property_convert_from(struct s_cui_property_value const *, struct s_cui_property_value *);
-// bool emblem_info_property_to_string(struct s_cui_property_value const *, wchar_t *, unsigned int);
-
-//bool emblem_info_property_can_convert_from(enum e_cui_property_type)
-//{
-//    mangled_ppc("?emblem_info_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z");
-//};
-
-//bool emblem_info_property_convert_from(struct s_cui_property_value const *, struct s_cui_property_value *)
-//{
-//    mangled_ppc("?emblem_info_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z");
-//};
-
-//bool emblem_info_property_to_string(struct s_cui_property_value const *, wchar_t *, unsigned int)
-//{
-//    mangled_ppc("?emblem_info_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z");
-//};
-

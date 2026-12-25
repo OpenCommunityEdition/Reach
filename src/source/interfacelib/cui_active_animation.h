@@ -8,7 +8,15 @@
 
 /* ---------- definitions */
 
+class c_cui_active_animation
+{
+public:
+	long get_name() const;
+};
+
 /* ---------- prototypes */
+
+bool cui_active_animation_compare_sort(void const *a, void const *b, void const *context);
 
 /* ---------- globals */
 

@@ -1,0 +1,33 @@
+{
+  "cluster": "misc_helpers",
+  "description": "Backslash path helpers: strip/add parent directories of a path (3 functions, 516 B .text)",
+  "tus": [
+    "src/source/omaha/toolbox/misc_helpers.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/toolbox/misc_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "path_remove_all_parent_directories",
+      "symbol": "?path_remove_all_parent_directories@@YAPBDPBD@Z",
+      "rva": "0x8332E8D8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/toolbox/misc_helpers.cpp"
+    },
+    {
+      "name": "path_add_parent_directory",
+      "symbol": "?path_add_parent_directory@@YAPBDPBD0@Z",
+      "rva": "0x8332E980",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/toolbox/misc_helpers.cpp"
+    },
+    {
+      "name": "path_get_name_with_parent_directories",
+      "symbol": "?path_get_name_with_parent_directories@@YAPBDPBDJ@Z",
+      "rva": "0x8332EA80",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/misc_helpers.cpp"
+    }
+  ]
+}

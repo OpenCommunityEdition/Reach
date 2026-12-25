@@ -1,0 +1,159 @@
+{
+  "cluster": "output_globals",
+  "description": "Routing of debug output, alerts and user queries to registered output handlers (21 functions, 2932B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/output/output_globals.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/output/output_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "output_route_to_default_handler",
+      "symbol": "?output_route_to_default_handler@@YAX_N@Z",
+      "rva": "0x83722250",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_message",
+      "symbol": "?output_message@@YAXPBDZZ",
+      "rva": "0x83722268",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_message_string",
+      "symbol": "?output_message_string@@YAXPBDZZ",
+      "rva": "0x837222e8",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_message_color",
+      "symbol": "?output_message_color@@YAXPBTargb_color@@PBDZZ",
+      "rva": "0x83722368",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_message_block_begin",
+      "symbol": "?output_message_block_begin@@YAXXZ",
+      "rva": "0x837223e8",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_message_block_end",
+      "symbol": "?output_message_block_end@@YAXXZ",
+      "rva": "0x83722470",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_error",
+      "symbol": "?output_error@@YAXPBDZZ",
+      "rva": "0x837224f8",
+      "size_bytes": 240,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_debug",
+      "symbol": "?output_debug@@YAXPBDZZ",
+      "rva": "0x837225e8",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_debug_string",
+      "symbol": "?output_debug_string@@YAXPBD@Z",
+      "rva": "0x83722678",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_event",
+      "symbol": "?output_event@@YAXW4e_event_level@@PBD1PBTrgb_color@@@Z",
+      "rva": "0x83722708",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_wait_for_keypress",
+      "symbol": "?output_wait_for_keypress@@YA_NXZ",
+      "rva": "0x837227c0",
+      "size_bytes": 176,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_alert",
+      "symbol": "?output_alert@@YAXPBD@Z",
+      "rva": "0x83722870",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_has_console_window",
+      "symbol": "?output_has_console_window@@YA_NXZ",
+      "rva": "0x83722928",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_ask_user",
+      "symbol": "?output_ask_user@@YA?AW4e_output_user_choice@@PBD0W4e_output_user_query@@@Z",
+      "rva": "0x837229f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_ask_user_with_timeout",
+      "symbol": "?output_ask_user_with_timeout@@YA?AW4e_output_user_choice@@PBD0W4e_output_user_query@@JW41@@Z",
+      "rva": "0x83722a30",
+      "size_bytes": 508,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "output_message_internal",
+      "symbol": "?output_message_internal@@YAXPBTargb_color@@PAV?$s_static_string@$0EAAA@@@_N@Z",
+      "rva": "0x83722c30",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "append@s_static_string",
+      "symbol": "?append@?$s_static_string@$0EAAA@@@QAAPBDPBD@Z",
+      "rva": "0x83722cf8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "print_va@s_static_string",
+      "symbol": "?print_va@?$s_static_string@$0EAAA@@@QAAXPBDPAD@Z",
+      "rva": "0x83722d30",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "get_string@s_static_string",
+      "symbol": "?get_string@?$s_static_string@$0EAAA@@@QBAPBDXZ",
+      "rva": "0x83722d70",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "c_default_output_handler_ctor",
+      "symbol": "??0c_default_output_handler@@QAA@XZ",
+      "rva": "0x83722d80",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    },
+    {
+      "name": "__Eg_default_output_handler",
+      "symbol": "??__Eg_default_output_handler@@YAXXZ",
+      "rva": "0x84ff83c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/output/output_globals.cpp"
+    }
+  ]
+}

@@ -131,6 +131,12 @@ char const * s_static_string<k_maximum_count>::append_print(char const * format,
 }
 
 template<long k_maximum_count>
+void s_static_string<k_maximum_count>::print_va(char const * format, va_list list)
+{
+    cvsnzprintf(m_string, k_maximum_count, format, list);
+}
+
+template<long k_maximum_count>
 void s_static_string<k_maximum_count>::set_bounded(char const * string, long length)
 {
     long min_length = int_min<long>(k_maximum_count, length + 1);

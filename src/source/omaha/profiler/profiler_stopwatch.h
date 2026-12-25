@@ -13,6 +13,7 @@ class c_stop_watch
 public:
     c_stop_watch(void);
     c_stop_watch(bool start_paused);
+    ~c_stop_watch(void) {}
     __int64 start(void);
     __int64 hold(void);
     __int64 reset(void);

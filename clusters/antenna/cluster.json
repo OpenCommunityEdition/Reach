@@ -1,0 +1,205 @@
+{
+  "cluster": "antenna",
+  "description": "Swarm Batch 3: source/omaha/objects/widgets/antenna.cpp (27 funcs, 6300B .text)",
+  "tus": [
+    "src/source/omaha/objects/widgets/antenna.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_group.h",
+    "src/source/omaha/objects/widgets/antenna.h",
+    "src/source/omaha/objects/widgets/antenna_definitions.h",
+    "src/source/omaha/physics/point_physics.h",
+    "src/source/omaha/render/render_sprite.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_antenna_data_allocator",
+      "symbol": "?__tls_set_g_antenna_data_allocator@@YAXPAX@Z",
+      "rva": "0x82C92DA8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antennas_initialize",
+      "symbol": "?antennas_initialize@@YAXXZ",
+      "rva": "0x82C92DE0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antennas_initialize_for_new_map",
+      "symbol": "?antennas_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82C92E88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antennas_dispose_from_old_map",
+      "symbol": "?antennas_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82C92EB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antennas_dispose",
+      "symbol": "?antennas_dispose@@YAXXZ",
+      "rva": "0x82C92EE8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_new",
+      "symbol": "?antenna_new@@YAJJJPAUreal_matrix4x3@@@Z",
+      "rva": "0x82C92F10",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_delete",
+      "symbol": "?antenna_delete@@YAXJ@Z",
+      "rva": "0x82C93170",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_render_transparent",
+      "symbol": "?antenna_render_transparent@@YAXPBXJFF@Z",
+      "rva": "0x82C931A8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_get_sorting_position",
+      "symbol": "?antenna_get_sorting_position@@YAXJPATreal_point3d@@PAUs_location@@PAJ@Z",
+      "rva": "0x82C93228",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antennas_update",
+      "symbol": "?antennas_update@@YAXM@Z",
+      "rva": "0x82C932B0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_update",
+      "symbol": "?antenna_update@@YAXPAUantenna_datum@@PBUantenna_definition@@M@Z",
+      "rva": "0x82C93390",
+      "size_bytes": 1284,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_update_attachment",
+      "symbol": "?antenna_update_attachment@@YAXPAUantenna_datum@@PBUantenna_definition@@PAUs_location@@PATreal_point3d@@PATvector3d@@@Z",
+      "rva": "0x82C93898",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "get_vertex_scale_by_distance",
+      "symbol": "?get_vertex_scale_by_distance@@YAXPBUantenna_definition@@JMPATvector2d@@@Z",
+      "rva": "0x82C93A88",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_render_proper",
+      "symbol": "?antenna_render_proper@@YAXPAUantenna_datum@@PBUantenna_definition@@@Z",
+      "rva": "0x82C93C68",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "0c_hermite",
+      "symbol": "??0c_hermite@@QAA@AATreal_point3d@@0AATvector3d@@1@Z",
+      "rva": "0x82C93E08",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "evaluate@c_hermite",
+      "symbol": "?evaluate@c_hermite@@QAAXMPATreal_point3d@@@Z",
+      "rva": "0x82C93EB0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_get_hermite_vectors",
+      "symbol": "?antenna_get_hermite_vectors@@YAXPAUantenna_datum@@PATreal_point3d@@1PATvector3d@@2@Z",
+      "rva": "0x82C94060",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "antenna_render_debug",
+      "symbol": "?antenna_render_debug@@YAXJJ@Z",
+      "rva": "0x82C94180",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82C942E0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82C94338",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82C94388",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82C943C0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82C94490",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82C94578",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_antenna_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82C94600",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "__Eg_antenna_data_allocator",
+      "symbol": "??__Eg_antenna_data_allocator@@YAXXZ",
+      "rva": "0x84F346C8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    },
+    {
+      "name": "__Fg_antenna_data_allocator",
+      "symbol": "??__Fg_antenna_data_allocator@@YAXXZ",
+      "rva": "0x8517E4E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/widgets/antenna.cpp"
+    }
+  ]
+}

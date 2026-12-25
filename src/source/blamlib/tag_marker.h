@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_tag_marker
+{
+public:
+    bool tag_is_marked(long tag_index) const;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -15,4 +21,3 @@
 /* ---------- public code */
 
 #endif // __TAG_MARKER_H__
-

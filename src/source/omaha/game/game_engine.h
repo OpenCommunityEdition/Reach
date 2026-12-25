@@ -6,6 +6,12 @@
 
 /* ---------- constants */
 
+enum e_game_engine_end_condition
+{
+    _game_engine_end_condition_none = 0,
+    _game_engine_end_condition_scripting = 1
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
@@ -15,6 +21,8 @@ extern long game_engine_get_betrayal_points(void);
 extern float game_engine_calculate_player_probability_of_winning(long player_index);
 extern bool incident_get_paused(void);
 extern bool game_engine_running(void);
+extern bool game_engine_has_teams(void);
+extern void game_engine_end_round_with_winner(long team_index, bool end_game, e_game_engine_end_condition end_condition);
 
 /* ---------- globals */
 

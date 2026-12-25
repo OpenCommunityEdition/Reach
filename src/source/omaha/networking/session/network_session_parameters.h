@@ -8,6 +8,7 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\storage\game\network_storage_matchmaking_file_definitions.h"
 #include "omaha\networking\session\network_session_parameters_base.h"
+#include "omaha\networking\session\network_session_parameters_game_variant.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
@@ -186,15 +187,6 @@ class c_network_session_parameter_initial_participants :
 public:
     bool get(game_machine_options const ** machine_options, game_player_options const ** player_options) const;
     bool set(game_machine_options const * machine_options, game_player_options const * player_options);
-};
-
-class c_network_session_parameter_game_variant :
-    public c_network_session_parameter_base
-{
-public:
-    c_game_variant const * get(void) const;
-    bool set(c_game_variant const * variant);
-    unsigned char m_pad_70[0x290EC - sizeof(c_network_session_parameter_base)];
 };
 
 class c_network_session_parameter_map_variant :

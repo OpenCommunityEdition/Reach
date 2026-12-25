@@ -15,6 +15,8 @@
 
 extern long player_mapping_get_unit_by_output_user(e_output_user_index user_index);
 extern e_input_user_index player_mapping_get_input_user(long player_index);
+extern e_output_user_index player_mapping_first_active_output_user(void);
+extern e_output_user_index player_mapping_next_active_output_user(e_output_user_index user_index);
 
 /* ---------- globals */
 

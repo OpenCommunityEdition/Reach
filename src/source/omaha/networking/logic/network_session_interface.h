@@ -26,5 +26,6 @@ extern e_network_session_map_status network_squad_session_get_map_precache_statu
 extern void network_session_interface_clear_speculative_migration_history(void);
 extern bool network_session_interface_get_squad_session(c_network_session ** out_session);
 extern bool network_session_interface_get_group_session(c_network_session ** out_session);
+extern void network_session_interface_notify_game_variant_changed(c_network_session * session);
 
 #endif // __NETWORK_SESSION_INTERFACE_H__

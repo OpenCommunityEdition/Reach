@@ -15,6 +15,7 @@ enum e_byte_order
 
 enum
 {
+    _1byte = 1,
     _2byte = -2,
     _4byte = -4,
     _8byte = -8,

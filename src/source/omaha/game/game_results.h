@@ -18,6 +18,7 @@ enum e_game_results_player_griefing_statistic
 
 /* ---------- definitions */
 
+class c_bitstream;
 struct s_machine_identifier;
 
 struct s_game_results_game_engine_snapshot
@@ -25,11 +26,19 @@ struct s_game_results_game_engine_snapshot
     long m_data[4100 / 4];
 };
 
+struct s_game_results_incremental_update
+{
+    unsigned char m_data[39912 - 8];
+};
+
 /* ---------- prototypes */
 
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);
 extern void game_results_notify_only_machine_with_full_connectivity(s_machine_identifier const * machine_identifier);
 extern void game_results_notify_machine_on_only_team_with_full_connectivity(s_machine_identifier const * machine_identifier);
+extern void game_results_incremental_update_encode(c_bitstream * packet, s_game_results_incremental_update const * update);
+extern bool game_results_incremental_update_decode(c_bitstream * packet, s_game_results_incremental_update * update);
+extern bool game_results_incremental_update_clear_for_comparison(s_game_results_incremental_update * update_a, s_game_results_incremental_update * update_b);
 
 /* ---------- globals */
 

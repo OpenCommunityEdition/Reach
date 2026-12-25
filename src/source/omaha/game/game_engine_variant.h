@@ -54,6 +54,8 @@ public:
     void encode(c_bitstream * packet) const;
     bool decode(c_bitstream * packet);
     void copy_from_and_validate(c_game_variant const * source);
+    bool is_equal_to(c_game_variant const * other) const;
+    bool lossy_compare(c_game_variant * other);
     e_game_engine_type get_game_engine_index(void) const;
     c_game_engine_base_variant const * get_active_variant(void) const;
 
@@ -65,6 +67,7 @@ private:
 
 extern c_game_variant const * current_game_variant(void);
 extern bool game_engine_variant_is_valid(c_game_variant const * variant);
+extern void game_engine_variant_describe_invalidity(c_game_variant const * variant);
 extern bool game_engine_variant_has_teams(c_game_variant const * variant);
 
 #endif // __GAME_ENGINE_VARIANT_H__

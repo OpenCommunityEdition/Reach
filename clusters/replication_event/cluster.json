@@ -1,0 +1,208 @@
+{
+  "cluster": "replication_event",
+  "description": "Swarm Batch 3: source/omaha/networking/replication/replication_event.cpp (28 funcs, 4432B .text)",
+  "tus": [
+    "src/source/omaha/networking/replication/replication_event.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/replication/replication_event.h"
+  ],
+  "functions": [
+    {
+      "name": "make_ready@c_replication_outgoing_event",
+      "symbol": "?make_ready@c_replication_outgoing_event@@AAAXXZ",
+      "rva": "0x82AE74E0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x82AE7608",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x82AE7658",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "validate@c_replication_outgoing_event",
+      "symbol": "?validate@c_replication_outgoing_event@@QBAXXZ",
+      "rva": "0x82AE7678",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F1ACF0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F1AD90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F1ADC0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F1AFA0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F1AFB8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F1B338",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F1B468",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F1B480",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F1B4F0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F1B5B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F1B5E8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F1B660",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F1B678",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F1B750",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F1B780",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F1B7B0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F1B918",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F1B948",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F1B978",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F1B9A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F1B9D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F1BA08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F1BA38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84F1BA78",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/replication/replication_event.cpp"
+    }
+  ]
+}

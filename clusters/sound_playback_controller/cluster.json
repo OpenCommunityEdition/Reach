@@ -1,0 +1,321 @@
+{
+  "cluster": "sound_playback_controller",
+  "description": "Swarm Batch 3: source/omaha/sound/sound_playback_controller.cpp (43 funcs, 6084B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_playback_controller.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/runtime_state.h",
+    "src/source/omaha/game/player_mapping.h",
+    "src/source/omaha/math/random_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/sound/game_sound_definitions.h",
+    "src/source/omaha/sound/sound_manager.h",
+    "src/source/omaha/sound/sound_manager_platform_playback.h",
+    "src/source/omaha/sound/sound_playback_controller.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z",
+      "rva": "0x833254C8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_get",
+      "symbol": "?sound_playback_controller_get@@YAPAVc_sound_playback_controller@@J@Z",
+      "rva": "0x83325500",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_try_and_get",
+      "symbol": "?sound_playback_controller_try_and_get@@YAPAVc_sound_playback_controller@@J@Z",
+      "rva": "0x83325568",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_find_add_reference",
+      "symbol": "?sound_playback_controller_find_add_reference@@YAJJ@Z",
+      "rva": "0x833255D0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_find_existing",
+      "symbol": "?sound_playback_controller_find_existing@@YAJJ@Z",
+      "rva": "0x833256C0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_find_or_create",
+      "symbol": "?sound_playback_controller_find_or_create@@YAJJ@Z",
+      "rva": "0x833257A0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_get_identifier",
+      "symbol": "?sound_playback_controller_get_identifier@@YAJJ@Z",
+      "rva": "0x833258B0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controllers_initialize",
+      "symbol": "?sound_playback_controllers_initialize@@YA_NXZ",
+      "rva": "0x833258E8",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controllers_dispose_from_old_map",
+      "symbol": "?sound_playback_controllers_dispose_from_old_map@@YAXXZ",
+      "rva": "0x83325AB0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controllers_dispose",
+      "symbol": "?sound_playback_controllers_dispose@@YAXXZ",
+      "rva": "0x83325AF0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_refresh",
+      "symbol": "?sound_playback_controller_refresh@@YAXJPBUs_sound_source@@@Z",
+      "rva": "0x83325B38",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controller_release_reference",
+      "symbol": "?sound_playback_controller_release_reference@@YAXJ@Z",
+      "rva": "0x83325BF0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controllers_update",
+      "symbol": "?sound_playback_controllers_update@@YAXXZ",
+      "rva": "0x83325C68",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "sound_playback_controllers_synch_playback",
+      "symbol": "?sound_playback_controllers_synch_playback@@YAX_N@Z",
+      "rva": "0x83325CF0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "render_debug_sound_playback_controllers",
+      "symbol": "?render_debug_sound_playback_controllers@@YAXXZ",
+      "rva": "0x83325DD0",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "get_random_seed@c_sound_playback_controller",
+      "symbol": "?get_random_seed@c_sound_playback_controller@@QAAKXZ",
+      "rva": "0x83325F08",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "update@c_sound_playback_controller",
+      "symbol": "?update@c_sound_playback_controller@@QAAXXZ",
+      "rva": "0x83325F60",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "get_identifier@c_sound_playback_controller",
+      "symbol": "?get_identifier@c_sound_playback_controller@@QBAJXZ",
+      "rva": "0x83325FA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "matches_identifier@c_sound_playback_controller",
+      "symbol": "?matches_identifier@c_sound_playback_controller@@QBA_NJ@Z",
+      "rva": "0x83325FB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "add_reference@c_sound_playback_controller",
+      "symbol": "?add_reference@c_sound_playback_controller@@AAADXZ",
+      "rva": "0x83325FD8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "release_reference@c_sound_playback_controller",
+      "symbol": "?release_reference@c_sound_playback_controller@@AAADXZ",
+      "rva": "0x833260A0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "initialize@c_sound_playback_controller",
+      "symbol": "?initialize@c_sound_playback_controller@@AAAXJK_N@Z",
+      "rva": "0x833261A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "update_controller_source@c_sound_playback_controller",
+      "symbol": "?update_controller_source@c_sound_playback_controller@@QAAXPBUs_sound_source@@_N@Z",
+      "rva": "0x83326268",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "get_doppler_shift@c_sound_playback_controller",
+      "symbol": "?get_doppler_shift@c_sound_playback_controller@@QBAMW4e_output_user_index@@@Z",
+      "rva": "0x83326380",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "started_synchronized_sounds@c_sound_playback_controller",
+      "symbol": "?started_synchronized_sounds@c_sound_playback_controller@@QBA_NXZ",
+      "rva": "0x833264B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "ever_started_synchronized_sounds@c_sound_playback_controller",
+      "symbol": "?ever_started_synchronized_sounds@c_sound_playback_controller@@QBA_NXZ",
+      "rva": "0x833264C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "can_start_synchronized_sounds@c_sound_playback_controller",
+      "symbol": "?can_start_synchronized_sounds@c_sound_playback_controller@@QBA_NXZ",
+      "rva": "0x833264E0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "can_restart_synchronized_sound@c_sound_playback_controller",
+      "symbol": "?can_restart_synchronized_sound@c_sound_playback_controller@@QBA_NXZ",
+      "rva": "0x83326578",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "synchronized_sound_ready@c_sound_playback_controller",
+      "symbol": "?synchronized_sound_ready@c_sound_playback_controller@@QAADD@Z",
+      "rva": "0x83326610",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "add_synch_count@c_sound_playback_controller",
+      "symbol": "?add_synch_count@c_sound_playback_controller@@QAAXJ@Z",
+      "rva": "0x833267A8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "on_synch_playback@c_sound_playback_controller",
+      "symbol": "?on_synch_playback@c_sound_playback_controller@@QAAXXZ",
+      "rva": "0x83326898",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x833268C8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83326920",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x83326970",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x833269A8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x83326A78",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x83326B60",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$07$0A@$0A@$1?__tls_set_g_sound_playback_controller_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83326BE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84FA7AA0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FA7AB8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "__Eoo_speed_of_sound",
+      "symbol": "??__Eoo_speed_of_sound@@YAXXZ",
+      "rva": "0x84FA7AF8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "__Eg_sound_playback_controller_data_allocator",
+      "symbol": "??__Eg_sound_playback_controller_data_allocator@@YAXXZ",
+      "rva": "0x84FA7B28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    },
+    {
+      "name": "__Fg_sound_playback_controller_data_allocator",
+      "symbol": "??__Fg_sound_playback_controller_data_allocator@@YAXXZ",
+      "rva": "0x851804C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/sound_playback_controller.cpp"
+    }
+  ]
+}

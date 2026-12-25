@@ -9,6 +9,7 @@
 /* ---------- definitions */
 
 class c_bitstream;
+class c_network_session;
 
 struct s_network_session_parameter_quality_data
 {
@@ -59,7 +60,9 @@ protected:
     virtual void vslot_17(void) {}
     virtual void vslot_18(void) {}
 
-    unsigned char m_pad_04[0x6C];
+    unsigned char m_pad_04[0x08];
+    c_network_session * m_session;
+    unsigned char m_pad_10[0x60];
 };
 
 template<typename t_type>
@@ -76,9 +79,9 @@ protected:
 
     void validate_request(void)
     {
-        t_type temp_previous;
-        t_type temp_validated;
-        validate_buffer(sizeof(t_type), &m_request_data, &temp_validated, &temp_previous);
+        t_type old_data;
+        t_type new_data;
+        validate_buffer(sizeof(t_type), &m_request_data, &old_data, &new_data);
     }
 
     t_type m_parameter_data;

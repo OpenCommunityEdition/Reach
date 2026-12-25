@@ -10,9 +10,11 @@
 
 /* ---------- prototypes */
 
+extern long object_list_new(void);
+extern void object_list_add(long list_index, long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __OBJECT_LISTS_H__
-

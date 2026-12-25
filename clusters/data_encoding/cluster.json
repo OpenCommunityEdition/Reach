@@ -1,0 +1,125 @@
+{
+  "cluster": "data_encoding",
+  "description": "Swarm Batch 3: source/omaha/memory/data_encoding.cpp (16 funcs, 5736B .text)",
+  "tus": [
+    "src/source/omaha/memory/data_encoding.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/byte_swapping.h",
+    "src/source/omaha/memory/data_encoding.h"
+  ],
+  "functions": [
+    {
+      "name": "data_encode_new",
+      "symbol": "?data_encode_new@@YAXPAUdata_encoding_state@@PAXJ@Z",
+      "rva": "0x84C38CC0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_encode_memory",
+      "symbol": "?data_encode_memory@@YAEPAUdata_encoding_state@@PBXFJ@Z",
+      "rva": "0x84C38DA8",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_encode_integer",
+      "symbol": "?data_encode_integer@@YAEPAUdata_encoding_state@@JJ@Z",
+      "rva": "0x84C38FF8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_encode_structures",
+      "symbol": "?data_encode_structures@@YAEPAUdata_encoding_state@@PBXFPAUbyte_swap_definition@@@Z",
+      "rva": "0x84C39100",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_encode_array",
+      "symbol": "?data_encode_array@@YAEPAUdata_encoding_state@@JPBXJPAUbyte_swap_definition@@@Z",
+      "rva": "0x84C39310",
+      "size_bytes": 912,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_encode_string",
+      "symbol": "?data_encode_string@@YAEPAUdata_encoding_state@@PBDF@Z",
+      "rva": "0x84C396A0",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_new",
+      "symbol": "?data_decode_new@@YAXPAUdata_encoding_state@@PAXJ@Z",
+      "rva": "0x84C397F8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_structures",
+      "symbol": "?data_decode_structures@@YAPAXPAUdata_encoding_state@@FPAUbyte_swap_definition@@@Z",
+      "rva": "0x84C398E0",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_memory",
+      "symbol": "?data_decode_memory@@YAPAXPAUdata_encoding_state@@FJ@Z",
+      "rva": "0x84C39AD8",
+      "size_bytes": 612,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_byte",
+      "symbol": "?data_decode_byte@@YAEPAUdata_encoding_state@@@Z",
+      "rva": "0x84C39D40",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_short",
+      "symbol": "?data_decode_short@@YAFPAUdata_encoding_state@@@Z",
+      "rva": "0x84C39DA0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_long",
+      "symbol": "?data_decode_long@@YAJPAUdata_encoding_state@@@Z",
+      "rva": "0x84C39E08",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_int64",
+      "symbol": "?data_decode_int64@@YA_KPAUdata_encoding_state@@@Z",
+      "rva": "0x84C39E68",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_integer",
+      "symbol": "?data_decode_integer@@YAJPAUdata_encoding_state@@J@Z",
+      "rva": "0x84C39EC8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_array",
+      "symbol": "?data_decode_array@@YAPAXPAUdata_encoding_state@@JPAJJPAUbyte_swap_definition@@@Z",
+      "rva": "0x84C39F90",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    },
+    {
+      "name": "data_decode_string",
+      "symbol": "?data_decode_string@@YAPADPAUdata_encoding_state@@F@Z",
+      "rva": "0x84C3A278",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/memory/data_encoding.cpp"
+    }
+  ]
+}

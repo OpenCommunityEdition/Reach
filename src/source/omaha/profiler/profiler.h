@@ -23,6 +23,7 @@ private:
 /* ---------- prototypes */
 
 extern long profiler_add_new_definition(char const * name, long flags, char const * file, long line);
+extern void profiler_notify_gpu_stall_time(long stall_type, float stall_time_ms);
 
 /* ---------- globals */
 

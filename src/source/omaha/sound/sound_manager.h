@@ -4,15 +4,43 @@
 
 /* ---------- headers */
 
+#include "omaha\game\players.h"
+#include "omaha\sound\game_sound_definitions.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_number_of_sound_manager_listeners = 4,
+};
+
+enum e_sound_spatialization_mode
+{
+    _sound_spatialization_mode_none = 0,
+    _sound_spatialization_mode_absolute = 1,
+};
 
 /* ---------- definitions */
 
+struct s_sound_source
+{
+    unsigned short flags;
+    char volume_type;
+    char spatialization_mode : 4;
+    char default_spatialization_mode : 4;
+    float scale;
+    float gain_db;
+    s_sound_location location;
+};
+
 /* ---------- prototypes */
+
+extern bool sound_is_active(void);
+extern unsigned char sound_manager_get_flip_flop(void);
+extern float calculate_doppler_shift_cents(e_output_user_index closest_listener_index, s_sound_location const * location);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __SOUND_MANAGER_H__
-

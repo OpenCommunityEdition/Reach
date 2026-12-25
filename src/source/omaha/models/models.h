@@ -5,13 +5,26 @@
 /* ---------- headers */
 
 #include "omaha\memory\static_arrays.h"
+#include "omaha\tag_files\tag_groups.h"
 
 /* ---------- definitions */
 
+struct render_model_definition;
+
 struct s_model_definition
 {
-    unsigned char pad0[356];
-    c_big_flags_typed_no_init<long, 256> active_nodes;
+    unsigned char pad0[0x84];
+    s_tag_block variants;               // 0x84 (132)
+    unsigned char pad90[0x0C];
+    s_tag_block instance_groups;        // 0x9C (156)
+    unsigned char padA8[0x78];
+    s_tag_block runtime_regions;        // 0x120 (288)
+    unsigned char pad12C[0x38];
+    c_big_flags_typed_no_init<long, 256> active_nodes; // 0x164 (356)
 };
+
+/* ---------- prototypes */
+
+extern render_model_definition * model_get_render_model(long model_index);
 
 #endif // __MODELS_H__

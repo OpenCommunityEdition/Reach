@@ -82,12 +82,21 @@ unsigned long count_bits(t_type value)
 
 extern char const g_zero_buffer[];
 extern union argb_color const * global_real_argb_white;
+extern union argb_color const * global_real_argb_grey;
 extern union argb_color const * global_real_argb_black;
 extern union argb_color const * global_real_argb_red;
 extern union argb_color const * global_real_argb_green;
 extern union argb_color const * global_real_argb_blue;
+extern union argb_color const * global_real_argb_cyan;
 extern union argb_color const * global_real_argb_yellow;
+extern union argb_color const * global_real_argb_magenta;
+extern union argb_color const * global_real_argb_pink;
+extern union argb_color const * global_real_argb_lightblue;
 extern union argb_color const * global_real_argb_orange;
+extern union argb_color const * global_real_argb_purple;
+extern union argb_color const * global_real_argb_aqua;
+extern union argb_color const * global_real_argb_darkgreen;
+extern union argb_color const * global_real_argb_salmon;
 
 /* ---------- public code */
 

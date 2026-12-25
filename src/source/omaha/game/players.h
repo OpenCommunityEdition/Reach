@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "foundation\baselib\datatypes\data_array.h"
+#include "omaha\game\game_allegiance.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\input\controllers.h"
 #include "omaha\math\real_math.h"
@@ -63,7 +64,9 @@ struct player_datum
     e_controller_index machine_controller_index;
     unsigned char pad_24[0x04];
     long unit_index;
-    unsigned char pad_2C[0x198 - 0x2C];
+    unsigned char pad_2C[0xAC - 0x2C];
+    c_game_team team;
+    unsigned char pad_AE[0x198 - 0xAE];
     s_player_configuration configuration;
     unsigned char pad_280[0x28C - 0x280];
     long m_unknown_28C;
@@ -71,7 +74,9 @@ struct player_datum
     long m_unknown_2A0;
     unsigned char pad_2A4[0x2A8 - 0x2A4];
     bool m_unknown_2A8;
-    unsigned char pad_2A9[0x4D4 - 0x2A9];
+    unsigned char pad_2A9[0x3BE - 0x2A9];
+    short remaining_lives;
+    unsigned char pad_3C0[0x4D4 - 0x3C0];
     real_point3d desired_respawn_position;
     vector3d desired_respawn_facing;
     unsigned char pad_4EC[0x4F4 - 0x4EC];

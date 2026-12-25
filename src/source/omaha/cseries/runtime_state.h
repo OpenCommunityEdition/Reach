@@ -10,9 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void * runtime_state_malloc_verbose(char const * file, long line, char const * name, char const * type, long size);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __RUNTIME_STATE_H__
-

@@ -1,0 +1,75 @@
+{
+  "cluster": "model_resources",
+  "description": "Swarm Batch 3: source/omaha/models/model_resources.cpp (8 funcs, 6140B .text)",
+  "tus": [
+    "src/source/omaha/models/model_resources.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/tag_marker.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/models/model_definitions.h",
+    "src/source/omaha/models/model_resources.h",
+    "src/source/omaha/models/models.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/tag_files/string_ids.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "model_definition_mark_permutation_materials",
+      "symbol": "?model_definition_mark_permutation_materials@@YAXPBUrender_model_definition@@PBUrender_model_permutation@@Vc_wrapped_flags@@@Z",
+      "rva": "0x835D7670",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    },
+    {
+      "name": "model_definition_get_variant_used_materials",
+      "symbol": "?model_definition_get_variant_used_materials@@YAXJJVc_wrapped_flags@@@Z",
+      "rva": "0x835D7790",
+      "size_bytes": 2384,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    },
+    {
+      "name": "model_variant_find_region_by_name",
+      "symbol": "?model_variant_find_region_by_name@@YAPAUs_model_variant_region@@PAUs_model_variant@@J@Z",
+      "rva": "0x835D80E0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    },
+    {
+      "name": "render_model_find_region_by_name",
+      "symbol": "?render_model_find_region_by_name@@YAPAUrender_model_region@@PAUrender_model_definition@@J@Z",
+      "rva": "0x835D8178",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    },
+    {
+      "name": "render_model_find_permutation_by_name",
+      "symbol": "?render_model_find_permutation_by_name@@YAPAUrender_model_permutation@@PAUrender_model_region@@J@Z",
+      "rva": "0x835D8210",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    },
+    {
+      "name": "render_model_collect_resources_for_permutation",
+      "symbol": "?render_model_collect_resources_for_permutation@@YAXPAUrender_model_definition@@PAUrender_model_permutation@@Vc_wrapped_flags@@@Z",
+      "rva": "0x835D82A8",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    },
+    {
+      "name": "render_model_collect_resources_for_model_variant",
+      "symbol": "?render_model_collect_resources_for_model_variant@@YAXJPAUs_model_variant@@Vc_wrapped_flags@@@Z",
+      "rva": "0x835D84E0",
+      "size_bytes": 1304,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    },
+    {
+      "name": "render_model_delete_unused_variants_from_object_tag",
+      "symbol": "?render_model_delete_unused_variants_from_object_tag@@YAXJPAU?$array_template@Us_variant_map@@@@PAVc_tag_marker@@@Z",
+      "rva": "0x835D89F8",
+      "size_bytes": 1148,
+      "tu_file": "src/source/omaha/models/model_resources.cpp"
+    }
+  ]
+}

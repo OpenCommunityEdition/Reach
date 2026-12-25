@@ -1,0 +1,216 @@
+{
+  "cluster": "network_statistics",
+  "description": "Swarm Batch 3: source/omaha/networking/network_statistics.cpp (29 funcs, 5620B .text)",
+  "tus": [
+    "src/source/omaha/networking/network_statistics.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/multithreading/threads.h",
+    "src/source/omaha/networking/network_statistics.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_network_time_statistics",
+      "symbol": "?initialize@c_network_time_statistics@@QAAXJ@Z",
+      "rva": "0x827C4C48",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "reset@c_network_time_statistics",
+      "symbol": "?reset@c_network_time_statistics@@QAAXXZ",
+      "rva": "0x827C4D18",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "add_event@c_network_time_statistics",
+      "symbol": "?add_event@c_network_time_statistics@@QAAXJ@Z",
+      "rva": "0x827C4DC0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "total_events@c_network_time_statistics",
+      "symbol": "?total_events@c_network_time_statistics@@QBA_KXZ",
+      "rva": "0x827C4EA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "total_values@c_network_time_statistics",
+      "symbol": "?total_values@c_network_time_statistics@@QBA_KXZ",
+      "rva": "0x827C4EB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "average_events_per_second@c_network_time_statistics",
+      "symbol": "?average_events_per_second@c_network_time_statistics@@QAAMXZ",
+      "rva": "0x827C4EC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "average_values_per_second@c_network_time_statistics",
+      "symbol": "?average_values_per_second@c_network_time_statistics@@QAAMXZ",
+      "rva": "0x827C4F10",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "average_value@c_network_time_statistics",
+      "symbol": "?average_value@c_network_time_statistics@@QAAMXZ",
+      "rva": "0x827C4F60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "most_recent_value@c_network_time_statistics",
+      "symbol": "?most_recent_value@c_network_time_statistics@@QAAJXZ",
+      "rva": "0x827C4FE8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "add_event@c_network_time_variance_statistics",
+      "symbol": "?add_event@c_network_time_variance_statistics@@QAAXJ@Z",
+      "rva": "0x827C5018",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "approximate_variance@c_network_time_variance_statistics",
+      "symbol": "?approximate_variance@c_network_time_variance_statistics@@QAAMXZ",
+      "rva": "0x827C50D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "reset@c_network_accumulator_statistics",
+      "symbol": "?reset@c_network_accumulator_statistics@@QAAXXZ",
+      "rva": "0x827C5100",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "add_event@c_network_accumulator_statistics",
+      "symbol": "?add_event@c_network_accumulator_statistics@@QAAXJ@Z",
+      "rva": "0x827C5140",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "total_events@c_network_accumulator_statistics",
+      "symbol": "?total_events@c_network_accumulator_statistics@@QBA_KXZ",
+      "rva": "0x827C5228",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "total_values@c_network_accumulator_statistics",
+      "symbol": "?total_values@c_network_accumulator_statistics@@QBA_KXZ",
+      "rva": "0x827C5238",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "average_value@c_network_accumulator_statistics",
+      "symbol": "?average_value@c_network_accumulator_statistics@@QBAMXZ",
+      "rva": "0x827C5248",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "most_recent_value@c_network_accumulator_statistics",
+      "symbol": "?most_recent_value@c_network_accumulator_statistics@@QBAJXZ",
+      "rva": "0x827C52B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "approximate_variance@c_network_accumulator_statistics",
+      "symbol": "?approximate_variance@c_network_accumulator_statistics@@QBAMXZ",
+      "rva": "0x827C52C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "check_interval_rollover@c_network_time_statistics",
+      "symbol": "?check_interval_rollover@c_network_time_statistics@@IAAXXZ",
+      "rva": "0x827C52D8",
+      "size_bytes": 2356,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x827C5C10",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x827C5C60",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x827C5C80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x827C5CB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "initialize@c_network_window_statistics",
+      "symbol": "?initialize@c_network_window_statistics@@QAAXJ@Z",
+      "rva": "0x827C5CC8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "reset@c_network_window_statistics",
+      "symbol": "?reset@c_network_window_statistics@@QAAXXZ",
+      "rva": "0x827C5D98",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "add_event@c_network_window_statistics",
+      "symbol": "?add_event@c_network_window_statistics@@QAAXJ@Z",
+      "rva": "0x827C5E98",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "window_size@c_network_window_statistics",
+      "symbol": "?window_size@c_network_window_statistics@@QBAJXZ",
+      "rva": "0x827C6120",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "window_aperture_msec@c_network_window_statistics",
+      "symbol": "?window_aperture_msec@c_network_window_statistics@@QBAJXZ",
+      "rva": "0x827C6198",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    },
+    {
+      "name": "average_values_in_window@c_network_window_statistics",
+      "symbol": "?average_values_in_window@c_network_window_statistics@@QBAMXZ",
+      "rva": "0x827C61A8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/network_statistics.cpp"
+    }
+  ]
+}

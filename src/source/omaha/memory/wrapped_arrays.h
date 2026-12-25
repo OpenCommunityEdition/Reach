@@ -406,6 +406,7 @@ public:
 	bool test(long index) const;
 	long bit_count(void) const;
 	unsigned long const * get_bits(void) const { return get_super_class()->get_bits_internal(); }
+	unsigned long * get_bits_unsafe(void);
 };
 
 class c_wrapped_flags :

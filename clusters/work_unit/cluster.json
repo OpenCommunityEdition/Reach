@@ -1,0 +1,40 @@
+{
+  "cluster": "work_unit",
+  "description": "job manager work unit (4 functions, 708B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_work_unit",
+      "symbol": "?initialize@c_work_unit@@QAAXABUs_work_unit_params@@@Z",
+      "rva": "0x84bf4248",
+      "size_bytes": 324,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.cpp"
+    },
+    {
+      "name": "set_scheduler@c_kernel",
+      "symbol": "?set_scheduler@c_kernel@@QAAXPAVc_scheduler_fifo@@@Z",
+      "rva": "0x84bf4390",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.cpp"
+    },
+    {
+      "name": "execute@c_work_unit",
+      "symbol": "?execute@c_work_unit@@QAAXK@Z",
+      "rva": "0x84bf43a8",
+      "size_bytes": 148,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.cpp"
+    },
+    {
+      "name": "dispose@c_work_unit",
+      "symbol": "?dispose@c_work_unit@@QAAXXZ",
+      "rva": "0x84bf4440",
+      "size_bytes": 212,
+      "tu_file": "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.cpp"
+    }
+  ]
+}

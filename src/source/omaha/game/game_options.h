@@ -42,6 +42,7 @@ enum e_gui_game_mode
     _gui_game_mode_matchmaking_lobby = 2,
     _gui_game_mode_custom_games_lobby = 3,
     _gui_game_mode_map_editor_lobby = 4,
+    _gui_game_mode_theater_lobby = 5,
     _gui_game_mode_survival_lobby = 6,
     k_gui_game_mode_count = 7
 };

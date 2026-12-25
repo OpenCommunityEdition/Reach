@@ -232,6 +232,7 @@ public:
     bool is_player_valid(long player_index) const;
     long get_first_player(void) const;
     long get_next_player(long player_index) const;
+    long get_compatible_determinism_version_from_peers(void) const;
 
     unsigned char m_pad_0000[0x08];
     long m_update_number;

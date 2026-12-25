@@ -25,7 +25,8 @@ struct s_network_globals
     long m_matchmaking_hopper_id_adjustment; // 0x5C
     bool m_security_challenges_never_timeout;
     bool m_matchmaking_skip_host_migration; // 0x61
-    unsigned char m_pad_62[366 - 98];
+    bool m_skip_host_delegation; // 0x62
+    unsigned char m_pad_63[366 - 99];
     bool m_bandwidth_tracking_minimum_duration_disabled;
     unsigned char m_pad_16F[372 - 367];
     long m_matchmaking_jackpot_override; // 0x174

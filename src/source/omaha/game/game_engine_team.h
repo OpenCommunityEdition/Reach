@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+class c_game_variant;
+
 /* ---------- prototypes */
+
+extern bool game_engine_variant_uses_fireteams(c_game_variant const * variant);
 
 /* ---------- globals */
 

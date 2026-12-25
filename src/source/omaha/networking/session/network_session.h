@@ -278,6 +278,7 @@ public:
     bool observing_channel(long channel_index) const;
     long find_peer_index_by_machine_identifier(s_machine_identifier const * machine_identifier) const;
     bool host_boot_machine(long peer_index, e_network_session_boot_reason reason);
+    bool host_delegate_host(long peer_index, bool a2);
     void describe_status(char * buffer, long buffer_length) const;
     long session_index(void) const;
     bool compare_session_id(s_transport_secure_identifier const * id) const;
@@ -305,6 +306,15 @@ public:
     bool host_established(void) const
     {
         return current_local_state() == _network_session_state_host_established;
+    }
+    bool delegating_host(void) const
+    {
+        bool delegating = false;
+        if (m_local_state == _network_session_state_host_handoff && !m_local_state_data.host_handoff.host_leaving)
+        {
+            delegating = true;
+        }
+        return delegating;
     }
     bool established(void) const;
     bool established_or_electing(void) const;

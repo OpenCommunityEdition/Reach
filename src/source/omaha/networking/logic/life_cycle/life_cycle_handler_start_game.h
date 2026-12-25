@@ -17,8 +17,24 @@ class c_life_cycle_state_handler_start_game :
 {
     friend class c_life_cycle_state_handler_matchmaking_select_host;
 
+public:
+    c_life_cycle_state_handler_start_game(void);
+    void initialize(c_life_cycle_state_manager * manager);
+    void dispose(void);
+    bool is_waiting_for_session_parameters(void);
+    static void setup_initial_participants_fireteams(c_network_session * session, bool a2);
+
+    virtual void update(void);
+    virtual e_life_cycle_state_transition_type update_for_state_transition(long state_token);
+    virtual void enter(c_life_cycle_state_handler * from, long entry_data_size, void * entry_data);
+    virtual void exit(c_life_cycle_state_handler * to);
+    virtual char const * get_state_string(void);
+
 private:
-    static bool check_host(c_network_session * session, bool allow_host_migration, bool * attempted_delegation);
+    void set_unique_game_parameters(void);
+    static bool check_host(c_network_session * session, bool allow_delegation, bool * attempted_delegation);
+
+    bool m_allow_delegation; // 0x050
 };
 
 /* ---------- prototypes */

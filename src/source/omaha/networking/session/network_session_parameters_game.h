@@ -16,23 +16,6 @@
 
 /* ---------- constants */
 
-enum e_network_game_countdown_delayed_reason
-{
-    _network_game_countdown_delayed_reason_none = 0,
-    _network_game_countdown_delayed_reason_waiting_on_player = 1,
-    k_network_game_countdown_delayed_reason_count = 3
-};
-
-enum e_network_game_start_mode
-{
-    k_network_game_start_mode_count = 4
-};
-
-enum e_network_campaign_quit_reason
-{
-    k_network_campaign_quit_reason_count = 4
-};
-
 /* ---------- definitions */
 
 class c_bitstream;
@@ -42,41 +25,10 @@ struct s_campaign_armaments
     unsigned char data[112];
 };
 
-struct s_network_session_parameter_countdown_timer
-{
-    long countdown_timer;
-    e_network_game_countdown_delayed_reason countdown_delayed_reason;
-    long countdown_delayed_timer;
-    s_player_identifier countdown_delayed_culprit;
-    bool countdown_running;
-};
-
-class c_network_session_parameter_countdown_timer :
-    public c_generic_network_session_parameter_data<s_network_session_parameter_countdown_timer>
-{
-public:
-    long get_countdown_timer(void) const;
-    e_network_game_countdown_delayed_reason get_countdown_delayed_reason(void) const;
-    s_player_identifier const * get_countdown_delayed_culprit(void) const;
-    bool set(bool countdown_running, long countdown_timer, e_network_game_countdown_delayed_reason countdown_delayed_reason, s_player_identifier const * culprit);
-    bool request_change(bool countdown_running, long countdown_timer, e_network_game_countdown_delayed_reason countdown_delayed_reason, s_player_identifier const * culprit);
-
-private:
-    virtual bool handle_change_payload(void const * payload);
-    virtual bool handle_change_request_payload(void const * payload);
-    bool set_internal(bool countdown_running, long countdown_timer, long countdown_delayed_timer, e_network_game_countdown_delayed_reason countdown_delayed_reason, s_player_identifier const * culprit);
-};
-
 struct s_network_session_parameter_synchronous_out_of_sync
 {
     bool out_of_sync;
     bool determinism_failure;
-};
-
-struct s_network_session_parameter_request_campaign_quit
-{
-    e_network_campaign_quit_reason reason;
-    long peer_index;
 };
 
 struct s_network_session_parameter_leader_properties

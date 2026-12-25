@@ -1,0 +1,180 @@
+{
+  "cluster": "life_cycle_handler_start_game",
+  "description": "Life cycle handler for starting a game: host delegation, unique game parameters and initial participant fireteams (24 functions, 7108B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_life_cycle_state_handler_start_game",
+      "symbol": "?initialize@c_life_cycle_state_handler_start_game@@QAAXPAVc_life_cycle_state_manager@@@Z",
+      "rva": "0x829d8e18",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "dispose@c_life_cycle_state_handler_start_game",
+      "symbol": "?dispose@c_life_cycle_state_handler_start_game@@QAAXXZ",
+      "rva": "0x829d8ea8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "update@c_life_cycle_state_handler_start_game",
+      "symbol": "?update@c_life_cycle_state_handler_start_game@@UAAXXZ",
+      "rva": "0x829d8ed0",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "update_for_state_transition@c_life_cycle_state_handler_start_game",
+      "symbol": "?update_for_state_transition@c_life_cycle_state_handler_start_game@@UAA?AW4e_life_cycle_state_transition_type@@J@Z",
+      "rva": "0x829d90d8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "enter@c_life_cycle_state_handler_start_game",
+      "symbol": "?enter@c_life_cycle_state_handler_start_game@@UAAXPAVc_life_cycle_state_handler@@JPAX@Z",
+      "rva": "0x829d91f8",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "exit@c_life_cycle_state_handler_start_game",
+      "symbol": "?exit@c_life_cycle_state_handler_start_game@@UAAXPAVc_life_cycle_state_handler@@@Z",
+      "rva": "0x829d93a8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "is_waiting_for_session_parameters@c_life_cycle_state_handler_start_game",
+      "symbol": "?is_waiting_for_session_parameters@c_life_cycle_state_handler_start_game@@QAA_NXZ",
+      "rva": "0x829d93d8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "set_unique_game_parameters@c_life_cycle_state_handler_start_game",
+      "symbol": "?set_unique_game_parameters@c_life_cycle_state_handler_start_game@@AAAXXZ",
+      "rva": "0x829d9490",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "check_host@c_life_cycle_state_handler_start_game",
+      "symbol": "?check_host@c_life_cycle_state_handler_start_game@@CA_NPAVc_network_session@@_NPA_N@Z",
+      "rva": "0x829d97b0",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "delegating_host@c_network_session",
+      "symbol": "?delegating_host@c_network_session@@QBA_NXZ",
+      "rva": "0x829d9a20",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "setup_initial_participants_fireteams@c_life_cycle_state_handler_start_game",
+      "symbol": "?setup_initial_participants_fireteams@c_life_cycle_state_handler_start_game@@SAXPAVc_network_session@@_N@Z",
+      "rva": "0x829d9a70",
+      "size_bytes": 1348,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ee98f0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ee9990",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ee99c0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ee9ba0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ee9bb8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ee9f38",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84eea068",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84eea080",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84eea0f0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84eea1b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eea1e8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eea260",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84eea278",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_start_game.cpp"
+    }
+  ]
+}

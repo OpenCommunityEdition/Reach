@@ -17,9 +17,16 @@ enum e_life_cycle_matchmaking_role
     _life_cycle_matchmaking_role_gathering = 2
 };
 
+enum e_initial_participants_setup_flags
+{
+    k_initial_participants_setup_flags_count = 2
+};
+
 /* ---------- definitions */
 
+class c_game_variant;
 class c_network_session;
+struct game_player_options;
 struct s_matchmaking_session_properties;
 struct s_qos_listener_data;
 struct s_matchmaking_search_party_properties;
@@ -41,6 +48,13 @@ public:
     static void close_advertised_session(c_network_session * session, bool a2);
     static void update_qos_listener_data(c_network_session * session, s_qos_listener_data * qos_listener_data);
     static void session_host_abort_matchmaking(c_network_session * session);
+    static bool setup_initial_participants(c_network_session * session, c_flags<e_initial_participants_setup_flags, unsigned char, k_initial_participants_setup_flags_count> setup_flags);
+    static void initial_participants_build_fireteam_indices(
+        bool a1,
+        c_network_session const * session,
+        c_game_variant const * game_variant,
+        game_player_options const * player_options,
+        game_player_options * new_player_options);
     static void disband_session(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
     static void return_session_to_pre_game(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
     static void return_session_to_matchmaking_start(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);

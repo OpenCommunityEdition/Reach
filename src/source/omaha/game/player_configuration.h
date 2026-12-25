@@ -83,7 +83,7 @@ struct s_player_voice_settings
 struct s_player_configuration_from_host
 {
     s_player_configuration_from_host(void);
-    unsigned char m_pad_00[0x20];
+    wchar_t name[16];
     c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum> team_index;
     unsigned char m_data[0x30 - 0x21];
 };

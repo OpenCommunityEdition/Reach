@@ -53,6 +53,27 @@ enum e_network_session_matchmaking_hopper_flags
     k_network_session_matchmaking_hopper_flags_count = 9
 };
 
+enum e_network_game_countdown_delayed_reason
+{
+    _network_game_countdown_delayed_reason_none = 0,
+    _network_game_countdown_delayed_reason_waiting_on_player = 1,
+    k_network_game_countdown_delayed_reason_count = 3
+};
+
+enum e_network_game_start_mode
+{
+    _network_game_start_mode_none = 0,
+    _network_game_start_mode_custom_game = 1,
+    _network_game_start_mode_matchmaking = 2,
+    _network_game_start_mode_film = 3,
+    k_network_game_start_mode_count = 4
+};
+
+enum e_network_campaign_quit_reason
+{
+    k_network_campaign_quit_reason_count = 4
+};
+
 enum e_matchmaking_game_configuration_flags
 {
     k_matchmaking_game_configuration_flags_count = 1
@@ -194,6 +215,21 @@ struct s_network_session_parameter_matchmaking_rematch_data
     s_static_array<s_network_session_parameter_matchmaking_rematch_team_data, 16> teams;
 };
 
+struct s_network_session_parameter_countdown_timer
+{
+    long countdown_timer;
+    e_network_game_countdown_delayed_reason countdown_delayed_reason;
+    long countdown_delayed_timer;
+    s_player_identifier countdown_delayed_culprit;
+    bool countdown_running;
+};
+
+struct s_network_session_parameter_request_campaign_quit
+{
+    e_network_campaign_quit_reason reason;
+    long peer_index;
+};
+
 class c_network_session_parameter_session_size :
     public c_network_session_parameter_base
 {
@@ -260,6 +296,22 @@ public:
     unsigned char m_pad_70[0x29444 - sizeof(c_network_session_parameter_base)];
 };
 
+class c_network_session_parameter_countdown_timer :
+    public c_generic_network_session_parameter_data<s_network_session_parameter_countdown_timer>
+{
+public:
+    long get_countdown_timer(void) const;
+    e_network_game_countdown_delayed_reason get_countdown_delayed_reason(void) const;
+    s_player_identifier const * get_countdown_delayed_culprit(void) const;
+    bool set(bool countdown_running, long countdown_timer, e_network_game_countdown_delayed_reason countdown_delayed_reason, s_player_identifier const * culprit);
+    bool request_change(bool countdown_running, long countdown_timer, e_network_game_countdown_delayed_reason countdown_delayed_reason, s_player_identifier const * culprit);
+
+private:
+    virtual bool handle_change_payload(void const * payload);
+    virtual bool handle_change_request_payload(void const * payload);
+    bool set_internal(bool countdown_running, long countdown_timer, long countdown_delayed_timer, e_network_game_countdown_delayed_reason countdown_delayed_reason, s_player_identifier const * culprit);
+};
+
 enum e_parameter_change_request_source
 {
     _parameter_change_request_source_peer = 0,
@@ -278,6 +330,7 @@ public:
     void update(void);
     t_network_session_parameter_mask get_valid_parameter_mask(void) const;
     bool parameter_valid(e_network_session_parameter_type type) const;
+    bool parameters_transmitted_to_peers(t_network_session_parameter_mask parameter_mask) const;
     bool handle_update(s_network_message_parameters_update const * message);
     bool handle_change_request(e_parameter_change_request_source source, s_network_message_parameters_request const * message, long peer_index);
     void reset_peer_state(long peer_index);
@@ -298,12 +351,13 @@ public:
     c_generic_network_session_parameter<c_flags<e_game_skulls, unsigned long, k_game_skulls_count> > m_campaign_active_skulls; // 0x02980
     c_generic_network_session_parameter<e_campaign_metagame_scoring> m_campaign_metagame_scoring; // 0x029F8
     c_generic_network_session_parameter<short> m_campaign_insertion_point; // 0x02A70
-    unsigned char m_pad_02AE4[0x02B5C - 0x02A70 - sizeof(c_generic_network_session_parameter<short>)];
+    c_generic_network_session_parameter<e_network_game_start_mode> m_start_mode; // 0x02AE4
     c_network_session_parameter_game_variant m_game_variant; // 0x02B5C
     c_network_session_parameter_map_variant m_map_variant; // 0x2BC48
     c_generic_network_session_parameter<s_saved_film_description> m_saved_film_description; // 0x5508C
     c_generic_network_session_parameter<s_network_session_parameter_game_start_status> m_game_start_status; // 0x55544
-    unsigned char m_pad_555DC[0x57FC8 - 0x55544 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_game_start_status>)];
+    c_network_session_parameter_countdown_timer m_countdown_timer; // 0x555DC
+    unsigned char m_pad_5567C[0x57FC8 - 0x555DC - sizeof(c_network_session_parameter_countdown_timer)];
     c_generic_network_session_parameter<unsigned __int64> m_matchmaking_arbitration_nonce; // 0x57FC8
     c_generic_network_session_parameter<bool> m_parameter_58048; // 0x58048
     c_generic_network_session_parameter<s_network_session_matchmaking_hopper_list> m_matchmaking_hopper_list; // 0x580BC
@@ -318,7 +372,8 @@ public:
     c_generic_network_session_parameter<s_network_session_parameter_matchmaking_rematch_data> m_matchmaking_rematch_data; // 0x597F4
     unsigned char m_pad_5A0EC[0x5BA28 - 0x597F4 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_matchmaking_rematch_data>)];
     c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration> m_matchmaking_game_configuration; // 0x5BA28
-    unsigned char m_pad_5BAC4[0x5BD38 - 0x5BA28 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_matchmaking_game_configuration>)];
+    c_generic_network_session_parameter<s_network_session_parameter_request_campaign_quit> m_request_campaign_quit; // 0x5BAC8
+    unsigned char m_pad_5BB48[0x5BD38 - 0x5BAC8 - sizeof(c_generic_network_session_parameter<s_network_session_parameter_request_campaign_quit>)];
     c_network_session_parameter_quality m_quality; // 0x5BD38
     unsigned char m_pad_5BDA8[0x67408 - 0x0AF18 - 0x5BD38 - sizeof(c_network_session_parameter_quality)];
 };

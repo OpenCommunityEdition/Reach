@@ -13,6 +13,7 @@
 #define VALID_INDEX(index, count) ((index) >= 0 && (index) < (count))
 #define VALID_COUNT(index, count) ((index) >= 0 && (index) <= (count))
 #define FLAG(bit) (1 << (bit))
+#define SUFFICIENT_INDEX_BITS(index, bits) ((index) <= (FLAG(bits) - 1))
 #define FLAG_RANGE(first_bit, last_bit) (((1 << ((last_bit) - (first_bit) + 1)) - 1) << (first_bit))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))

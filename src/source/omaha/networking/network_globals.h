@@ -10,7 +10,9 @@
 
 struct s_network_globals
 {
-    unsigned char m_pad_00[58];
+    unsigned char m_pad_00[17];
+    bool m_print_replication_requests; // 0x11
+    unsigned char m_pad_12[58 - 18];
     bool m_matchmaking_force_no_joining; // 0x3A
     unsigned char m_pad_3B[62 - 59];
     bool m_matchmaking_allow_early_start; // 0x3E
@@ -33,6 +35,7 @@ struct s_network_globals
 /* ---------- globals */
 
 extern s_network_globals network_globals;
+extern char g_network_status_filter_name[256];
 
 /* ---------- public code */
 

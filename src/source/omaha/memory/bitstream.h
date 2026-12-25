@@ -55,6 +55,14 @@ public:
         set_data(data, data_length);
     }
 
+    c_bitstream(void) :
+        m_data(NULL),
+        m_data_max(NULL),
+        m_data_size_bytes(0)
+    {
+        reset(0);
+    }
+
     ~c_bitstream(void);
 
     long get_space_used_in_bits(void) const;
@@ -83,6 +91,7 @@ private:
     unsigned long read_dword_internal(long size_in_bits);
 public:
     void writing_potential_bytes(long potential_bytes);
+    void append(c_bitstream const * other);
 
     void write_bool(char const * name, bool value);
     bool read_bool(char const * name);
@@ -244,7 +253,11 @@ public:
     }
 
 private:
-    unsigned char m_data0[0xC];
+    void reset(long state);
+
+    unsigned char * m_data; // 0x0
+    unsigned char * m_data_max; // 0x4
+    long m_data_size_bytes; // 0x8
     long m_state; // 0xC
     unsigned char m_data10[0x2C];
     bool m_error_occurred; // 0x3C

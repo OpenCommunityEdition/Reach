@@ -1,0 +1,411 @@
+{
+  "cluster": "replication_scheduler",
+  "description": "Replication scheduler packet read/write, client registration and quality tracking (57 functions, 17908B .text)",
+  "tus": [
+    "src/source/omaha/networking/replication/replication_scheduler.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/replication/replication_scheduler.h"
+  ],
+  "functions": [
+    {
+      "name": "get_channel_index_from_view_index",
+      "symbol": "?get_channel_index_from_view_index@@YAJJ@Z",
+      "rva": "0x82a6a788",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "clear_bandwidth_desires_by_view_index",
+      "symbol": "?clear_bandwidth_desires_by_view_index@@YAXJ@Z",
+      "rva": "0x82a6a880",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "initialize@c_replication_scheduler",
+      "symbol": "?initialize@c_replication_scheduler@@QAAXJPBD@Z",
+      "rva": "0x82a6a8d8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "test_safety_of_maximum_request_identifier_index@s_replication_outgoing_request",
+      "symbol": "?test_safety_of_maximum_request_identifier_index@s_replication_outgoing_request@@SAXJ@Z",
+      "rva": "0x82a6aa48",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "destroy@c_replication_scheduler",
+      "symbol": "?destroy@c_replication_scheduler@@QAAXXZ",
+      "rva": "0x82a6aab8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "has_data_to_transmit@c_replication_scheduler",
+      "symbol": "?has_data_to_transmit@c_replication_scheduler@@UBA_NPA_N@Z",
+      "rva": "0x82a6ab50",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "register_client@c_replication_scheduler",
+      "symbol": "?register_client@c_replication_scheduler@@QAAXJPAVc_replication_scheduler_client@@@Z",
+      "rva": "0x82a6ac58",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "deregister_client@c_replication_scheduler",
+      "symbol": "?deregister_client@c_replication_scheduler@@QAAXJ@Z",
+      "rva": "0x82a6ae00",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "register_telemetry_provider@c_replication_scheduler",
+      "symbol": "?register_telemetry_provider@c_replication_scheduler@@QAAXPAVc_simulation_view_telemetry_provider@@@Z",
+      "rva": "0x82a6af68",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "deregister_telemetry_provider@c_replication_scheduler",
+      "symbol": "?deregister_telemetry_provider@c_replication_scheduler@@QAAXXZ",
+      "rva": "0x82a6b038",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "space_required_bits@c_replication_scheduler",
+      "symbol": "?space_required_bits@c_replication_scheduler@@UAAJJJ@Z",
+      "rva": "0x82a6b108",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "write_to_packet@c_replication_scheduler",
+      "symbol": "?write_to_packet@c_replication_scheduler@@UAA_NJPAVc_bitstream@@JJ@Z",
+      "rva": "0x82a6b190",
+      "size_bytes": 5876,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "c_bitstream_ctor",
+      "symbol": "??0c_bitstream@@QAA@XZ",
+      "rva": "0x82a6c888",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "get_priority@s_replication_outgoing_request",
+      "symbol": "?get_priority@s_replication_outgoing_request@@QBAMXZ",
+      "rva": "0x82a6c8e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "get_client_index@s_replication_outgoing_request",
+      "symbol": "?get_client_index@s_replication_outgoing_request@@QBAKXZ",
+      "rva": "0x82a6c918",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "read_from_packet@c_replication_scheduler",
+      "symbol": "?read_from_packet@c_replication_scheduler@@UAA?AW4e_network_read_result@@PAUs_received_packet_info@@PAVc_bitstream@@@Z",
+      "rva": "0x82a6c930",
+      "size_bytes": 1676,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "notify_packet_acknowledged@c_replication_scheduler",
+      "symbol": "?notify_packet_acknowledged@c_replication_scheduler@@UAAXJ_N@Z",
+      "rva": "0x82a6cfc0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "notify_packet_retired@c_replication_scheduler",
+      "symbol": "?notify_packet_retired@c_replication_scheduler@@UAAXJ_N0@Z",
+      "rva": "0x82a6d0a8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "initialize@c_replication_scheduler_quality_tracker",
+      "symbol": "?initialize@c_replication_scheduler_quality_tracker@@QAAXXZ",
+      "rva": "0x82a6d198",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "dispose@c_replication_scheduler_quality_tracker",
+      "symbol": "?dispose@c_replication_scheduler_quality_tracker@@QAAXXZ",
+      "rva": "0x82a6d1d8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "add_packet_quality_sample@c_replication_scheduler_quality_tracker",
+      "symbol": "?add_packet_quality_sample@c_replication_scheduler_quality_tracker@@QAAXPBUs_replication_outgoing_request@@JJ@Z",
+      "rva": "0x82a6d1e0",
+      "size_bytes": 636,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x82a6d460",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x82a6d4b0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "update@c_replication_scheduler_quality_tracker",
+      "symbol": "?update@c_replication_scheduler_quality_tracker@@AAAXXZ",
+      "rva": "0x82a6d4d0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x82a6d850",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x82a6d868",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "view_is_to_remote_client@c_replication_scheduler",
+      "symbol": "?view_is_to_remote_client@c_replication_scheduler@@ABA_NXZ",
+      "rva": "0x82a6d898",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "get_element@t_static_ring_buffer",
+      "symbol": "?get_element@?$t_static_ring_buffer@Us_packet_quality_sample@c_replication_scheduler_quality_tracker@@$0DM@@@QAAAAUs_packet_quality_sample@c_replication_scheduler_quality_tracker@@J@Z",
+      "rva": "0x82a6d9f8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "get_element@t_static_ring_buffer",
+      "symbol": "?get_element@?$t_static_ring_buffer@Us_second_quality_sample@c_replication_scheduler_quality_tracker@@$0BO@@@QAAAAUs_second_quality_sample@c_replication_scheduler_quality_tracker@@J@Z",
+      "rva": "0x82a6da88",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "qsort_elements_fast@Us_sorted_replication_outgoing_request",
+      "symbol": "??$qsort_elements_fast@Us_sorted_replication_outgoing_request@@@@YAXPAUs_sorted_replication_outgoing_request@@JPAX@Z",
+      "rva": "0x82a6db18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "qsort_elements_fast_inlined@Us_sorted_replication_outgoing_request",
+      "symbol": "??$qsort_elements_fast_inlined@Us_sorted_replication_outgoing_request@@@@YAXPAUs_sorted_replication_outgoing_request@@JPAX@Z",
+      "rva": "0x82a6db50",
+      "size_bytes": 1004,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "compare@s_sorted_replication_outgoing_request",
+      "symbol": "?compare@s_sorted_replication_outgoing_request@@SA_NPIAU1@0@Z",
+      "rva": "0x82a6df40",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "swap@s_sorted_replication_outgoing_request",
+      "symbol": "?swap@s_sorted_replication_outgoing_request@@SAXPIAU1@0PAX@Z",
+      "rva": "0x82a6df80",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f06088",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f06128",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f06158",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f06338",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f06350",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f066d0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f06800",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f06818",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f06888",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f06950",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f06980",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f069f8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f06a10",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f06ae8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f06b18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f06b48",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f06cb0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f06ce0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f06d10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f06d40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f06d70",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f06da0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f06dd0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84f06e10",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/replication/replication_scheduler.cpp"
+    }
+  ]
+}

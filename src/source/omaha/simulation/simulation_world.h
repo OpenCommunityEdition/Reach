@@ -83,6 +83,8 @@ public:
     c_simulation_view * get_client_view_by_machine_index(long machine_index);
     c_simulation_view * get_view_by_observer(long observer_index);
     c_simulation_entity_database * get_entity_database(void);
+    long get_view_count(void) const;
+    c_simulation_view * get_view_by_index(long view_index);
     static void iterator_begin(s_simulation_world_view_iterator * iterator, unsigned long flags);
     bool iterator_next(s_simulation_world_view_iterator * iterator, c_simulation_view ** out_view) const;
     bool claim_authority(void);

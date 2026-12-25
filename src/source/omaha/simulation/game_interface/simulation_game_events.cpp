@@ -241,7 +241,7 @@ void simulation_event_build_entity_reference_indices(long object_reference_count
         }
         if (object_reference_indices[reference_index] != NONE && reference_entity_indices_out[reference_index] == NONE)
         {
-            bool object_is_being_deleted = TEST_BIT(DATUM_GET(object_header_data, object_header_datum, object_reference_indices[reference_index])->flags, _object_header_being_deleted_bit) != 0;
+            bool object_is_being_deleted = TEST_BIT(DATUM_GET(object_header_data, object_header_datum, object_reference_indices[reference_index])->pad2, _object_header_being_deleted_bit) != 0;
             if (!object_is_being_deleted)
             {
                 generate_event(_event_error, "networking:simulation:event: generating exclusive event %d/%s on object [0x%08X] without a simulation entity", event_type, event_handler->get_event_type_name(event_type), object_reference_indices[reference_index]);

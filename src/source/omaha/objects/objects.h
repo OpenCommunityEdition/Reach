@@ -77,7 +77,7 @@ struct object_region_information
 struct object_header_datum
 {
     unsigned short identifier;
-    unsigned short flags;
+    unsigned short pad2;
     unsigned char type;
     unsigned char pad5[3];
     long m_unknown_08;

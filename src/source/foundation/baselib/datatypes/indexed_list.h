@@ -50,6 +50,14 @@ public:
             return *this;
         }
 
+        iterator & operator--(void)
+        {
+            m_next = m_current;
+            m_current = m_prev;
+            m_prev = m_list->get_prev(m_current);
+            return *this;
+        }
+
         bool operator==(iterator const & other) const
         {
             return other.m_current == m_current && other.m_list == m_list;
@@ -249,6 +257,11 @@ public:
     bool empty(void) const
     {
         return m_num_nodes == 0;
+    }
+
+    bool full(void) const
+    {
+        return m_num_nodes == m_capacity;
     }
 
 private:

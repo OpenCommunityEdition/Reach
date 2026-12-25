@@ -1,0 +1,145 @@
+{
+  "cluster": "saved_film_manager",
+  "description": "Saved film references, descriptions, filenames and display names (19 functions, 3880B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/saved_film_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/saved_games/saved_film_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "s_saved_film_reference_ctor",
+      "symbol": "??0s_saved_film_reference@@QAA@XZ",
+      "rva": "0x830cd368",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "s_saved_film_reference_ctor",
+      "symbol": "??0s_saved_film_reference@@QAA@PBDPB_W@Z",
+      "rva": "0x830cd3c0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "s_saved_film_reference_ctor",
+      "symbol": "??0s_saved_film_reference@@QAA@W4e_controller_index@@W4e_content_item_type@@PBUs_content_item_platform_handle@@@Z",
+      "rva": "0x830cd4a0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "s_saved_film_description_ctor",
+      "symbol": "??0s_saved_film_description@@QAA@XZ",
+      "rva": "0x830cd578",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "saved_film_reference_get_filename",
+      "symbol": "?saved_film_reference_get_filename@@YA_NPBUs_saved_film_reference@@PAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x830cd608",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "saved_film_reference_get_display_name",
+      "symbol": "?saved_film_reference_get_display_name@@YAPB_WPBUs_saved_film_reference@@@Z",
+      "rva": "0x830cd770",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "saved_film_reference_set_display_name",
+      "symbol": "?saved_film_reference_set_display_name@@YAXPAUs_saved_film_reference@@PB_W@Z",
+      "rva": "0x830cd830",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f70b40",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f70be0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f70c10",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f70df0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f70e08",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f71188",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f712b8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f712d0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f71340",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f71408",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84f71438",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84f71458",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/saved_film_manager.cpp"
+    }
+  ]
+}

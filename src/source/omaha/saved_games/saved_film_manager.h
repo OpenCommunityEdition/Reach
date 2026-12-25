@@ -4,11 +4,86 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
+#include "omaha\input\controllers.h"
+#include "omaha\memory\wrapped_arrays.h"
+#include "omaha\saved_games\content\content.h"
+#include "omaha\saved_games\content\content_item_metadata.h"
+
 /* ---------- constants */
+
+enum e_saved_film_reference_type
+{
+    _saved_film_reference_type_none = 0,
+    _saved_film_reference_type_file,
+    _saved_film_reference_type_content_item,
+    k_saved_film_reference_type_count
+};
+
+enum
+{
+    k_saved_film_display_name_length = 128,
+    k_saved_film_reference_storage_size = 512
+};
 
 /* ---------- definitions */
 
+struct s_saved_film_file_reference
+{
+    char filename[256];
+    wchar_t display_name[k_saved_film_display_name_length];
+};
+
+struct s_saved_film_content_item_reference
+{
+    e_controller_index controller_index;
+    e_content_item_type content_item_type;
+    c_opaque_data<s_content_item_platform_handle, 308, 4> platform_handle;
+};
+
+struct s_saved_film_reference
+{
+    s_saved_film_reference(void);
+    s_saved_film_reference(char const * filename, wchar_t const * display_name);
+    s_saved_film_reference(
+        e_controller_index controller_index,
+        e_content_item_type content_item_type,
+        s_content_item_platform_handle const * platform_handle);
+
+    e_saved_film_reference_type type; // 0x0
+    union
+    {
+        s_saved_film_file_reference file; // 0x4
+        s_saved_film_content_item_reference content_item; // 0x4
+        unsigned char storage[k_saved_film_reference_storage_size]; // 0x4
+    };
+};
+
+struct s_saved_film_description
+{
+    s_saved_film_description(void);
+
+    s_saved_film_reference reference; // 0x0
+    long category; // 0x204
+    long campaign_id; // 0x208
+    long map_id; // 0x20C
+    long field_210; // 0x210
+    long field_214; // 0x214
+    long field_218; // 0x218
+    long field_21C; // 0x21C
+    long field_220; // 0x220
+};
+
 /* ---------- prototypes */
+
+extern bool saved_film_reference_get_filename(
+    s_saved_film_reference const * reference,
+    c_static_string<256> * out_filename);
+extern wchar_t const * saved_film_reference_get_display_name(
+    s_saved_film_reference const * reference);
+extern void saved_film_reference_set_display_name(
+    s_saved_film_reference * reference,
+    wchar_t const * display_name);
 
 /* ---------- globals */
 

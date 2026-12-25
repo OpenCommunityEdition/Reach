@@ -424,6 +424,28 @@
       "rva": "0x82B05890",
       "size_bytes": 22972,
       "reason": "Frozen 9804af2 ppc_coff_oracle.py requires exact COFF symbol match including MSVC path hash ?A0x2ae97b09 from retail build machine path C:\\SD\\Reach\\... vs local workspace path. Parked cleanly and swapped to anon=0 TU."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/logic/logic_matchmaking_desirability.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "79/83 BYTE_MATCH (12,932B / 20,224B) in lmd_probe.cpp (+ [13] 97.0% stack-slot, [16]/[17] exact size pending stack-slot names)",
+      "blocked_function": "?network_matchmaking_session_properties_decode@@YA_NPAVc_bitstream@@PAUs_matchmaking_session_properties@@@Z",
+      "rva": "0x829E9680",
+      "size_bytes": 1804,
+      "oracle_verdict": "UNMATCHED (cand=1844B vs ref=1804B, frame -416 vs -288)",
+      "instruction_diff": "+0x244..+0x2b4: XDK 9328 cl.exe 15.00.8153 /Od lowers struct-member assignment from a by-value 64-byte return (`session_properties->party_player_counts = decode_party_player_counts(...)`) as ret_buf -> stack_temp -> member (two 64B memcpys, +128B stack frame, +40B code), whereas retail 16.0.11886.0 /Od copies ret_buf directly to member (one memcpy per call, proved via test_decode3.cpp).",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od RVO/temp-copy elision divergence on by-value 64B s_static_array assignment; parked cleanly and retained lmd_probe.cpp in SCRATCH."
+    },
+    {
+      "tu_file": "src/source/omaha/visibility/visibility_portal_traversal.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "78/89 BYTE_MATCH (11,092B / 24,540B) in vpt_probe.cpp (remaining 10 solvable + 1 blocker)",
+      "blocked_function": "?set@?$s_static_bitarray@$0EAA@@@QAAXJ_N@Z",
+      "rva": "0x8304DD38",
+      "size_bytes": 188,
+      "oracle_verdict": "UNMATCHED (cand=204B vs ref=188B)",
+      "instruction_diff": "+0x40..+0x64: retail 16.0.11886.0 lowers SET_FLAG / BIT_VECTOR_SET_FLAG ternary compound assignment (value ? |= : &=) by saving RHS result to -16(r1) before stwx and copying -16(r1)->-12(r1) (188B), whereas XDK 9328 cl.exe 15.00.8153 re-fetches m_storage[index>>5] via lwzx after stwx (204B, verified via 18 variants in test_bit41.py).",
+      "reason": "15.00.8153 vs 16.0.11886.0 /Od compound-assignment-in-ternary lowering difference on s_static_bitarray<1024>::set; parked cleanly and swapping to clean non-bitarray-set TU."
     }
   ],
   "sprint_clusters": [

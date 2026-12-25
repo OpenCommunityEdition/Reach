@@ -254,6 +254,7 @@ struct c_network_session_security
 
 class c_network_session
 {
+    friend class c_host_selector;
 public:
     enum e_disconnection_context
     {
@@ -331,6 +332,9 @@ public:
         c_flags<long, unsigned long, 16> preferred_peers,
         bool use_posse,
         s_network_session_find_host_results * results) const;
+    bool has_potential_hosts_for_matchmaking(bool a1, bool a2) const;
+    void process_find_host_results_to_detect_bridging(s_network_session_find_host_results const * results);
+    bool does_peer_have_gamestate(long peer_index) const;
 
     bool channel_is_authoritative(c_network_channel * channel) const;
     bool handle_leave_internal(long peer_index);

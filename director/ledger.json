@@ -2508,5 +2508,41 @@
     "unique_bodies": 2928,
     "commit_sha": "64cd59a782a45968c71b383563068a04eaf20b70",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu5-network-session-host-01",
+    "timestamp_utc": "2026-12-24T21:08:15.511498+00:00",
+    "worker": "agy",
+    "cluster": "network_session_host",
+    "clusters": [
+      "network_session_host"
+    ],
+    "allowed_files": [
+      "src/source/omaha/networking/session/network_session_host.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (4295/4295 BYTE_MATCH, 2962 unique bodies, 1,116,928 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/networking/session/network_session_host.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 94713,
+    "usage": {
+      "input_tokens": 101522,
+      "output_tokens": 15101,
+      "thinking_tokens": 831,
+      "cache_read_tokens": 153833,
+      "total_tokens": 116623
+    },
+    "conversation_id": "08dacd4c-9a94-43db-b5e5-49a83d86cb70",
+    "baseline_verified_text_bytes": 1093640,
+    "after_verified_text_bytes": 1116928,
+    "net_new_verified_text_bytes": 23288,
+    "unique_bodies": 2962,
+    "commit_sha": "d3f604dfa5668c92e39dc7ca9e29ada10d2b8d3e",
+    "worktree_cleaned": true
   }
 ]

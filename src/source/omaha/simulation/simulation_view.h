@@ -5,7 +5,9 @@
 /* ---------- headers */
 
 #include "omaha\cseries\cseries.h"
+#ifndef __STATIC_STRING_H__
 #include "omaha\cseries\cseries_strings.h"
+#endif
 #include "omaha\game\players.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\messages\network_message_gateway.h"
@@ -20,7 +22,12 @@
 enum e_simulation_view_establishment_mode
 {
     _simulation_view_establishment_mode_none = 0,
-    k_simulation_view_establishment_mode_count
+    _simulation_view_establishment_mode_connect = 1,
+    _simulation_view_establishment_mode_join = 2,
+    _simulation_view_establishment_mode_join_finished = 3,
+    _simulation_view_establishment_mode_4 = 4,
+    _simulation_view_establishment_mode_established = 5,
+    k_simulation_view_establishment_mode_count = 6
 };
 
 enum e_simulation_view_type
@@ -66,6 +73,7 @@ public:
     bool observer_channel_backlogged(e_network_message_type message_type, bool a2) const;
     void observer_channel_set_waiting_on_backlog(e_network_message_type message_type, bool a2);
     bool is_client_view(void) const;
+    bool client_join_is_finished(void) const;
     bool is_synchronous(void) const;
     e_simulation_view_establishment_mode get_view_establishment_mode(void) const;
     long get_view_establishment_identifier(void) const;

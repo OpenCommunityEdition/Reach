@@ -18,9 +18,13 @@ enum e_game_results_player_griefing_statistic
 
 /* ---------- definitions */
 
+struct s_machine_identifier;
+
 /* ---------- prototypes */
 
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);
+extern void game_results_notify_only_machine_with_full_connectivity(s_machine_identifier const * machine_identifier);
+extern void game_results_notify_machine_on_only_team_with_full_connectivity(s_machine_identifier const * machine_identifier);
 
 /* ---------- globals */
 

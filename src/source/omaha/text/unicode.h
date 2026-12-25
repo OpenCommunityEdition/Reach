@@ -20,6 +20,8 @@ extern int ustrncmp(wchar_t const * s1, wchar_t const * s2, long size);
 extern void ascii_string_to_wchar_string(char const * source, wchar_t * destination, long max_chars, long * out_length);
 extern void utf8_string_to_wchar_string(utf8 const * source, wchar_t * destination, long max_chars, long * out_length);
 extern int usnzprintf(wchar_t * buffer, long buffer_size, wchar_t const * format, ...);
+extern unsigned int ustrnlen(wchar_t const * string, long size);
+extern int uvsnzprintf(wchar_t * string, long size, wchar_t const * format, char * argument_list);
 
 /* ---------- globals */
 

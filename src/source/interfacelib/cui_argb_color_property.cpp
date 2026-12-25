@@ -1,6 +1,13 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\cui_argb_color_property.cpp"
+
 /* ---------- headers */
 
 #include "interfacelib\cui_argb_color_property.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\math\color_math.h"
+#include "omaha\text\static_wchar_string.h"
+
+#include <stdlib.h>
 
 /* ---------- constants */
 
@@ -12,101 +19,64 @@
 
 /* ---------- public code */
 
+bool cui_argb_color_property_to_string(struct s_cui_property_value const * value, wchar_t * buffer, unsigned int buffer_length)
+{
+    c_static_wchar_string<30> string;
+    argb_color colour;
+    cui_property_value_get_argb_color(value, &colour);
+    string.print(L"%.2f, %.2f, %.2f, %.2f", colour.alpha, colour.red, colour.green, colour.blue);
+    return true;
+}
+
+bool cui_argb_color_property_from_string(wchar_t const * string, unsigned int string_length, struct s_cui_property_value * value)
+{
+    bool converted = false;
+    argb_color colour;
+    c_static_wchar_string<30> color_string;
+    color_string.set(string);
+    long first_separator = color_string.index_of(L",");
+    long second_separator = color_string.next_index_of(L",", first_separator > 0 ? first_separator : 0);
+    long third_index = color_string.next_index_of(L",", second_separator > 0 ? second_separator : 0);
+    long length = color_string.length();
+    if (first_separator != NONE && second_separator != NONE && third_index != NONE && length != NONE)
+    {
+        c_static_wchar_string<30> component;
+
+        converted = converted && color_string.substring(0, first_separator, &component);
+        component.trim();
+        colour.alpha = static_cast<real>(_wtof(component.get_string()));
+
+        converted = converted && color_string.substring(first_separator + 1, second_separator, &component);
+        component.trim();
+        colour.red = static_cast<real>(_wtof(component.get_string()));
+
+        converted = converted && color_string.substring(second_separator + 1, third_index, &component);
+        component.trim();
+        colour.green = static_cast<real>(_wtof(component.get_string()));
+
+        converted = converted && color_string.substring(third_index + 1, length, &component);
+        component.trim();
+        colour.blue = static_cast<real>(_wtof(component.get_string()));
+
+        cui_property_value_set_argb_color(value, &colour);
+        converted = true;
+    }
+    return converted;
+}
+
+bool argb_color_property_can_convert_from(enum e_cui_property_type type)
+{
+    return false;
+}
+
+bool argb_color_property_convert_from(struct s_cui_property_value const * source, struct s_cui_property_value * destination)
+{
+    return false;
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */
 
 // struct s_cui_property_editor const g_argb_color_property_editor; // "?g_argb_color_property_editor@@3Us_cui_property_editor@@B"
 // public: static int const c_static_wchar_string<30>::k_buffer_size; // "?k_buffer_size@?$c_static_wchar_string@$0BO@@@2HB"
-
-// bool cui_argb_color_property_to_string(struct s_cui_property_value const *, wchar_t *, unsigned int);
-// bool cui_argb_color_property_from_string(wchar_t const *, unsigned int, struct s_cui_property_value *);
-// bool argb_color_property_can_convert_from(enum e_cui_property_type);
-// bool argb_color_property_convert_from(struct s_cui_property_value const *, struct s_cui_property_value *);
-// public: c_static_wchar_string<30>::c_static_wchar_string<30>(void);
-// public: void c_static_wchar_string<30>::set(wchar_t const *);
-// public: wchar_t const * c_static_wchar_string<30>::print(wchar_t const *, ...);
-// public: void c_static_wchar_string<30>::trim(void);
-// public: long c_static_wchar_string<30>::index_of(wchar_t const *) const;
-// public: long c_static_wchar_string<30>::next_index_of(wchar_t const *, long) const;
-// public: bool c_static_wchar_string<30>::substring(long, long, class c_static_wchar_string<30> *) const;
-// public: long c_static_wchar_string<30>::length(void) const;
-// public: wchar_t const * c_static_wchar_string<30>::get_string(void) const;
-// public: void c_static_wchar_string<30>::trim_start(void);
-// public: void c_static_wchar_string<30>::trim_end(void);
-
-//bool cui_argb_color_property_to_string(struct s_cui_property_value const *, wchar_t *, unsigned int)
-//{
-//    mangled_ppc("?cui_argb_color_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z");
-//};
-
-//bool cui_argb_color_property_from_string(wchar_t const *, unsigned int, struct s_cui_property_value *)
-//{
-//    mangled_ppc("?cui_argb_color_property_from_string@@YA_NPB_WIPAUs_cui_property_value@@@Z");
-//};
-
-//bool argb_color_property_can_convert_from(enum e_cui_property_type)
-//{
-//    mangled_ppc("?argb_color_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z");
-//};
-
-//bool argb_color_property_convert_from(struct s_cui_property_value const *, struct s_cui_property_value *)
-//{
-//    mangled_ppc("?argb_color_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z");
-//};
-
-//public: c_static_wchar_string<30>::c_static_wchar_string<30>(void)
-//{
-//    mangled_ppc("??0?$c_static_wchar_string@$0BO@@@QAA@XZ");
-//};
-
-//public: void c_static_wchar_string<30>::set(wchar_t const *)
-//{
-//    mangled_ppc("?set@?$c_static_wchar_string@$0BO@@@QAAXPB_W@Z");
-//};
-
-//public: wchar_t const * c_static_wchar_string<30>::print(wchar_t const *, ...)
-//{
-//    mangled_ppc("?print@?$c_static_wchar_string@$0BO@@@QAAPB_WPB_WZZ");
-//};
-
-//public: void c_static_wchar_string<30>::trim(void)
-//{
-//    mangled_ppc("?trim@?$c_static_wchar_string@$0BO@@@QAAXXZ");
-//};
-
-//public: long c_static_wchar_string<30>::index_of(wchar_t const *) const
-//{
-//    mangled_ppc("?index_of@?$c_static_wchar_string@$0BO@@@QBAJPB_W@Z");
-//};
-
-//public: long c_static_wchar_string<30>::next_index_of(wchar_t const *, long) const
-//{
-//    mangled_ppc("?next_index_of@?$c_static_wchar_string@$0BO@@@QBAJPB_WJ@Z");
-//};
-
-//public: bool c_static_wchar_string<30>::substring(long, long, class c_static_wchar_string<30> *) const
-//{
-//    mangled_ppc("?substring@?$c_static_wchar_string@$0BO@@@QBA_NJJPAV1@@Z");
-//};
-
-//public: long c_static_wchar_string<30>::length(void) const
-//{
-//    mangled_ppc("?length@?$c_static_wchar_string@$0BO@@@QBAJXZ");
-//};
-
-//public: wchar_t const * c_static_wchar_string<30>::get_string(void) const
-//{
-//    mangled_ppc("?get_string@?$c_static_wchar_string@$0BO@@@QBAPB_WXZ");
-//};
-
-//public: void c_static_wchar_string<30>::trim_start(void)
-//{
-//    mangled_ppc("?trim_start@?$c_static_wchar_string@$0BO@@@QAAXXZ");
-//};
-
-//public: void c_static_wchar_string<30>::trim_end(void)
-//{
-//    mangled_ppc("?trim_end@?$c_static_wchar_string@$0BO@@@QAAXXZ");
-//};
-

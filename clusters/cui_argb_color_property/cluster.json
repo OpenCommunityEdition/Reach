@@ -1,0 +1,119 @@
+{
+  "cluster": "cui_argb_color_property",
+  "description": "CUI argb_color property editor callbacks (to_string, from_string, can/convert_from) plus the c_static_wchar_string<30> template instantiations (15 functions, 2220 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_argb_color_property.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_argb_color_property.h",
+    "src/source/omaha/text/static_wchar_string.h",
+    "src/source/omaha/text/unicode.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_argb_color_property_to_string",
+      "symbol": "?cui_argb_color_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84BAF440",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "cui_argb_color_property_from_string",
+      "symbol": "?cui_argb_color_property_from_string@@YA_NPB_WIPAUs_cui_property_value@@@Z",
+      "rva": "0x84BAF4C0",
+      "size_bytes": 800,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "argb_color_property_can_convert_from",
+      "symbol": "?argb_color_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84BAF7E0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "argb_color_property_convert_from",
+      "symbol": "?argb_color_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84BAF7F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "??0?$c_static_wchar_string@$0BO@@@QAA@XZ",
+      "symbol": "??0?$c_static_wchar_string@$0BO@@@QAA@XZ",
+      "rva": "0x84BAF800",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?set@?$c_static_wchar_string@$0BO@@@QAAXPB_W@Z",
+      "symbol": "?set@?$c_static_wchar_string@$0BO@@@QAAXPB_W@Z",
+      "rva": "0x84BAF818",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?print@?$c_static_wchar_string@$0BO@@@QAAPB_WPB_WZZ",
+      "symbol": "?print@?$c_static_wchar_string@$0BO@@@QAAPB_WPB_WZZ",
+      "rva": "0x84BAF850",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?trim@?$c_static_wchar_string@$0BO@@@QAAXXZ",
+      "symbol": "?trim@?$c_static_wchar_string@$0BO@@@QAAXXZ",
+      "rva": "0x84BAF908",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?index_of@?$c_static_wchar_string@$0BO@@@QBAJPB_W@Z",
+      "symbol": "?index_of@?$c_static_wchar_string@$0BO@@@QBAJPB_W@Z",
+      "rva": "0x84BAF938",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?next_index_of@?$c_static_wchar_string@$0BO@@@QBAJPB_WJ@Z",
+      "symbol": "?next_index_of@?$c_static_wchar_string@$0BO@@@QBAJPB_WJ@Z",
+      "rva": "0x84BAF970",
+      "size_bytes": 212,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?substring@?$c_static_wchar_string@$0BO@@@QBA_NJJPAV1@@Z",
+      "symbol": "?substring@?$c_static_wchar_string@$0BO@@@QBA_NJJPAV1@@Z",
+      "rva": "0x84BAFA48",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?length@?$c_static_wchar_string@$0BO@@@QBAJXZ",
+      "symbol": "?length@?$c_static_wchar_string@$0BO@@@QBAJXZ",
+      "rva": "0x84BAFB10",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?get_string@?$c_static_wchar_string@$0BO@@@QBAPB_WXZ",
+      "symbol": "?get_string@?$c_static_wchar_string@$0BO@@@QBAPB_WXZ",
+      "rva": "0x84BAFB40",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?trim_start@?$c_static_wchar_string@$0BO@@@QAAXXZ",
+      "symbol": "?trim_start@?$c_static_wchar_string@$0BO@@@QAAXXZ",
+      "rva": "0x84BAFB50",
+      "size_bytes": 260,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    },
+    {
+      "name": "?trim_end@?$c_static_wchar_string@$0BO@@@QAAXXZ",
+      "symbol": "?trim_end@?$c_static_wchar_string@$0BO@@@QAAXXZ",
+      "rva": "0x84BAFC58",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/cui_argb_color_property.cpp"
+    }
+  ]
+}

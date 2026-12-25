@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern c_static_string<256> const online_error_get_string(unsigned long error);
 
 /* ---------- globals */
 

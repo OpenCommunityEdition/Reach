@@ -107,7 +107,9 @@ struct s_object_data
     c_flags_no_init<e_object_physics_flags, unsigned long, k_object_physics_flag_count> physics_flags;
     unsigned char padE0[0xE4 - 0xE0];
     short water_ticks;
-    unsigned char padE6[0x108 - 0xE6];
+    unsigned char padE6[0x100 - 0xE6];
+    long simulation_object_glue_index; // 0x100
+    unsigned char pad104[0x108 - 0x104];
     long m_unknown_108;
     unsigned char pad10C[0x30];
     c_flags_no_init<e_object_damage_flags, unsigned long, k_object_damage_flag_count> damage_flags;

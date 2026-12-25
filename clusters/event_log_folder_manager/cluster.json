@@ -1,0 +1,68 @@
+{
+  "cluster": "event_log_folder_manager",
+  "description": "Event log report folder and subfolder management (8 functions, 544B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/events/event_log_folder_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_event_log_folder_manager",
+      "symbol": "?initialize@c_event_log_folder_manager@@QAAXXZ",
+      "rva": "0x83753158",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    },
+    {
+      "name": "dispose@c_event_log_folder_manager",
+      "symbol": "?dispose@c_event_log_folder_manager@@QAAXXZ",
+      "rva": "0x83753180",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    },
+    {
+      "name": "obtain_report_directory_lock@c_event_log_folder_manager",
+      "symbol": "?obtain_report_directory_lock@c_event_log_folder_manager@@QAAXXZ",
+      "rva": "0x837531a8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    },
+    {
+      "name": "release_report_directory_lock@c_event_log_folder_manager",
+      "symbol": "?release_report_directory_lock@c_event_log_folder_manager@@QAAXXZ",
+      "rva": "0x837531b0",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    },
+    {
+      "name": "has_subfolder@c_event_log_folder_manager",
+      "symbol": "?has_subfolder@c_event_log_folder_manager@@QBA_NXZ",
+      "rva": "0x837531b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    },
+    {
+      "name": "get_subfolder@c_event_log_folder_manager",
+      "symbol": "?get_subfolder@c_event_log_folder_manager@@QBA_NJPAD@Z",
+      "rva": "0x837531f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    },
+    {
+      "name": "set_subfolder@c_event_log_folder_manager",
+      "symbol": "?set_subfolder@c_event_log_folder_manager@@QAAXPBD@Z",
+      "rva": "0x83753230",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    },
+    {
+      "name": "build_report_file_path@c_event_log_folder_manager",
+      "symbol": "?build_report_file_path@c_event_log_folder_manager@@QBAXPBDW4e_report_file_location@@PAVc_file_path@@@Z",
+      "rva": "0x83753278",
+      "size_bytes": 256,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_folder_manager.cpp"
+    }
+  ]
+}

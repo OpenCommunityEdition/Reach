@@ -71,6 +71,7 @@ public:
     {
         return m_string;
     }
+    char * copy_to(char * buffer, unsigned int buffer_size) const;
     char const * get_offset(long offset) const
     {
         char const * result = "";

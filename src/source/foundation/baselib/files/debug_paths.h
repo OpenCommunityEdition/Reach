@@ -15,6 +15,7 @@ class c_debug_path
 public:
     c_debug_path(void);
     void get_path(char const * filename, c_file_path * out_path);
+    void get_directory_path(char const * directory, c_file_path * out_path);
 
 private:
     unsigned char m_storage[524];

@@ -27,7 +27,7 @@
 
 s_saved_film_reference::s_saved_film_reference(void)
 {
-    type = _saved_film_reference_type_none;
+    type = _type_none;
     memset(&storage, 0, sizeof(storage));
     memset(&content_item, 0, sizeof(content_item));
 }
@@ -36,7 +36,7 @@ s_saved_film_reference::s_saved_film_reference(
     char const * filename,
     wchar_t const * display_name)
 {
-    type = _saved_film_reference_type_file;
+    type = _type_file;
 #line 34
     assert_tag_debug_untracked_jul_11_2011(34, filename);
     memset(&content_item, 0, sizeof(content_item));
@@ -53,7 +53,7 @@ s_saved_film_reference::s_saved_film_reference(
     e_content_item_type content_item_type,
     s_content_item_platform_handle const * platform_handle)
 {
-    type = _saved_film_reference_type_content_item;
+    type = _type_content_item;
 #line 54
     assert_tag_debug_untracked_jul_11_2011(54, platform_handle);
     memset(&storage, 0, sizeof(storage));
@@ -83,12 +83,12 @@ bool saved_film_reference_get_filename(
     assert_tag_debug_untracked_jul_11_2011(80, out_filename);
 
     bool success = false;
-    if (reference->type == _saved_film_reference_type_file)
+    if (reference->type == s_saved_film_reference::_type_file)
     {
         out_filename->set(reference->file.filename);
         success = true;
     }
-    else if (reference->type == _saved_film_reference_type_content_item)
+    else if (reference->type == s_saved_film_reference::_type_content_item)
     {
         s_static_string<256> filename;
         s_static_string<256> content_filename;
@@ -109,11 +109,11 @@ wchar_t const * saved_film_reference_get_display_name(
     assert_tag_debug_untracked_jul_11_2011(108, reference);
 
     wchar_t const * display_name = NULL;
-    if (reference->type == _saved_film_reference_type_file)
+    if (reference->type == s_saved_film_reference::_type_file)
     {
         display_name = reference->file.display_name;
     }
-    else if (reference->type == _saved_film_reference_type_content_item)
+    else if (reference->type == s_saved_film_reference::_type_content_item)
     {
         display_name = reference->content_item.platform_handle.get_const()->content_data.get_const()->szDisplayName;
     }
@@ -129,12 +129,12 @@ void saved_film_reference_set_display_name(
     assert_tag_debug_untracked_jul_11_2011(130, reference);
     assert_tag_debug_untracked_jul_11_2011(131, display_name);
 
-    if (reference->type == _saved_film_reference_type_file)
+    if (reference->type == s_saved_film_reference::_type_file)
     {
         memset(reference->file.display_name, 0, sizeof(reference->file.display_name));
         ustrnzcpy(reference->file.display_name, display_name, k_saved_film_display_name_length);
     }
-    else if (reference->type == _saved_film_reference_type_content_item)
+    else if (reference->type == s_saved_film_reference::_type_content_item)
     {
         memset(reference->content_item.platform_handle.get()->content_data.get()->szDisplayName, 0, sizeof(reference->file.display_name));
         ustrnzcpy(reference->content_item.platform_handle.get()->content_data.get()->szDisplayName, display_name, k_saved_film_display_name_length);

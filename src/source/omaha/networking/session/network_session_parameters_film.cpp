@@ -2,6 +2,12 @@
 
 #include "omaha\networking\session\network_session_parameters_film.h"
 
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,143 +18,92 @@
 
 /* ---------- public code */
 
+void saved_film_encode_function(
+    c_bitstream * packet,
+    void const * update_message,
+    long update_message_size)
+{
+    s_saved_film_description const * description = static_cast<s_saved_film_description const *>(update_message);
+
+    packet->push_structure("saved-film", NONE, 0);
+    saved_film_reference_encode(packet, &description->reference);
+    packet->write_integer("film-category", description->category, k_saved_film_category_bits);
+    packet->write_integer("campaign-id", description->campaign_id, 32);
+    packet->write_integer("map-id", description->map_id, 32);
+    packet->write_integer("difficulty", description->field_210, k_saved_film_campaign_difficulty_bits);
+    packet->write_integer("length-seconds", description->field_214, 32);
+    packet->write_integer("length-ticks", description->field_218, 32);
+    packet->write_integer("start-tick", description->field_21C, 32);
+    packet->write_integer("determinism-version", description->field_220, k_saved_film_determinism_version_bits);
+    packet->pop_structure("saved-film", NONE);
+}
+
+bool saved_film_decode_function(
+    c_bitstream * packet,
+    void * update_message,
+    long update_message_size)
+{
+    s_saved_film_description * description = static_cast<s_saved_film_description *>(update_message);
+
+    packet->push_structure("saved-film", NONE, 0);
+    saved_film_reference_decode(packet, &description->reference);
+    description->category = packet->read_integer("film-category", k_saved_film_category_bits);
+    description->campaign_id = packet->read_integer("campaign-id", 32);
+    description->map_id = packet->read_integer("map-id", 32);
+    description->field_210 = packet->read_integer("difficulty", k_saved_film_campaign_difficulty_bits);
+    description->field_214 = packet->read_integer("length-seconds", 32);
+    description->field_218 = packet->read_integer("length-ticks", 32);
+    description->field_21C = packet->read_integer("start-tick", 32);
+    description->field_220 = packet->read_integer("determinism-version", k_saved_film_determinism_version_bits);
+    packet->pop_structure("saved-film", NONE);
+
+    return !packet->error_occurred();
+}
+
+void saved_film_reference_encode(
+    c_bitstream * packet,
+    s_saved_film_reference const * reference)
+{
+    packet->push_structure("saved-film-reference", NONE, 0);
+    packet->write_enum("type", c_enum<s_saved_film_reference::e_type, char, s_saved_film_reference::_type_none, s_saved_film_reference::k_type_count>(reference->type));
+    if (reference->type == s_saved_film_reference::_type_file)
+    {
+        packet->write_string("file-filename", reference->file.filename, NUMBEROF(reference->file.filename));
+        packet->write_string_wchar("file-display-name", reference->file.display_name, NUMBEROF(reference->file.display_name));
+    }
+    else if (reference->type == s_saved_film_reference::_type_content_item)
+    {
+        packet->write_integer("content-item-controller-index", reference->content_item.controller_index + 1, k_saved_film_controller_index_bits);
+        packet->write_enum("content-item-type", c_enum<e_content_item_type, char, k_content_item_type_none, k_content_item_type_count>(reference->content_item.content_item_type));
+        packet->write_raw_data("content-item-platform-handle", reference->content_item.platform_handle.get_const(), sizeof(s_content_item_platform_handle) * 8);
+    }
+    packet->pop_structure("saved-film-reference", NONE);
+}
+
+void saved_film_reference_decode(
+    c_bitstream * packet,
+    s_saved_film_reference * reference)
+{
+    c_enum<s_saved_film_reference::e_type, char, s_saved_film_reference::_type_none, s_saved_film_reference::k_type_count> type(s_saved_film_reference::_type_none);
+
+    packet->push_structure("saved-film-reference", NONE, 0);
+    packet->read_enum("type", &type);
+    reference->type = type;
+    if (reference->type == s_saved_film_reference::_type_file)
+    {
+        packet->read_string("file-filename", reference->file.filename, NUMBEROF(reference->file.filename));
+        packet->read_string_wchar("file-display-name", reference->file.display_name, NUMBEROF(reference->file.display_name));
+    }
+    else if (reference->type == s_saved_film_reference::_type_content_item)
+    {
+        c_enum<e_content_item_type, char, k_content_item_type_none, k_content_item_type_count> content_item_type(k_content_item_type_none);
+
+        reference->content_item.controller_index = static_cast<e_controller_index>(packet->read_integer("content-item-controller-index", k_saved_film_controller_index_bits) - 1);
+        packet->read_enum("content-item-type", &content_item_type);
+        reference->content_item.content_item_type = content_item_type;
+        packet->read_raw_data("content-item-platform-handle", reference->content_item.platform_handle.get(), sizeof(s_content_item_platform_handle) * 8);
+    }
+    packet->pop_structure("saved-film-reference", NONE);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static int const c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum s_saved_film_reference::e_type const c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@2W4e_type@s_saved_film_reference@@B"
-
-// void saved_film_encode_function(class c_bitstream *, void const *, long);
-// bool saved_film_decode_function(class c_bitstream *, void *, long);
-// void saved_film_reference_encode(class c_bitstream *, struct s_saved_film_reference const *);
-// void saved_film_reference_decode(class c_bitstream *, struct s_saved_film_reference *);
-// public: c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>(enum s_saved_film_reference::e_type);
-// public: enum s_saved_film_reference::e_type c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::operator enum s_saved_film_reference::e_type(void) const;
-// public: c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>(enum e_content_item_type);
-// public: struct s_content_item_platform_handle * c_opaque_data<struct s_content_item_platform_handle, 308, 4>::get(void);
-// public: struct s_content_item_platform_handle const * c_opaque_data<struct s_content_item_platform_handle, 308, 4>::get_const(void) const;
-// public: void c_bitstream::write_enum<class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::write_enum<class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::read_enum<class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> *);
-// public: void c_bitstream::read_enum<class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> *);
-// public: void c_enum_no_init<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::set_raw_value(char);
-// public: bool c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: void c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::set_raw_value(char);
-// long required_encoding_bits_for_enum<class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> >(class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>);
-// long required_encoding_bits_for_enum<class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> >(class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>);
-// public: static enum s_saved_film_reference::e_type c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static char c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
-// public: static enum e_content_item_type c_enum_no_init<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static char c_enum_no_init<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
-
-//void saved_film_encode_function(class c_bitstream *, void const *, long)
-//{
-//    mangled_ppc("?saved_film_encode_function@@YAXPAVc_bitstream@@PBXJ@Z");
-//};
-
-//bool saved_film_decode_function(class c_bitstream *, void *, long)
-//{
-//    mangled_ppc("?saved_film_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z");
-//};
-
-//void saved_film_reference_encode(class c_bitstream *, struct s_saved_film_reference const *)
-//{
-//    mangled_ppc("?saved_film_reference_encode@@YAXPAVc_bitstream@@PBUs_saved_film_reference@@@Z");
-//};
-
-//void saved_film_reference_decode(class c_bitstream *, struct s_saved_film_reference *)
-//{
-//    mangled_ppc("?saved_film_reference_decode@@YAXPAVc_bitstream@@PAUs_saved_film_reference@@@Z");
-//};
-
-//public: c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>(enum s_saved_film_reference::e_type)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_type@s_saved_film_reference@@@Z");
-//};
-
-//public: enum s_saved_film_reference::e_type c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::operator enum s_saved_film_reference::e_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_type@s_saved_film_reference@@XZ");
-//};
-
-//public: c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>(enum e_content_item_type)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@QAA@W4e_content_item_type@@@Z");
-//};
-
-//public: struct s_content_item_platform_handle * c_opaque_data<struct s_content_item_platform_handle, 308, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Us_content_item_platform_handle@@$0BDE@$03@@QAAPAUs_content_item_platform_handle@@XZ");
-//};
-
-//public: struct s_content_item_platform_handle const * c_opaque_data<struct s_content_item_platform_handle, 308, 4>::get_const(void) const
-//{
-//    mangled_ppc("?get_const@?$c_opaque_data@Us_content_item_platform_handle@@$0BDE@$03@@QBAPBUs_content_item_platform_handle@@XZ");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_enum_no_init<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::set_raw_value(char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@QAAXD@Z");
-//};
-
-//public: bool c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::set_raw_value(char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@QAAXD@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver> >(class c_enum<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver> >(class c_enum<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static enum s_saved_film_reference::e_type c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@SA?AW4e_type@s_saved_film_reference@@H@Z");
-//};
-
-//public: static char c_enum_no_init<enum s_saved_film_reference::e_type, char, 0, 3, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_type@s_saved_film_reference@@D$0A@$02Us_default_enum_string_resolver@@@@SADK@Z");
-//};
-
-//public: static enum e_content_item_type c_enum_no_init<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@SA?AW4e_content_item_type@@H@Z");
-//};
-
-//public: static char c_enum_no_init<enum e_content_item_type, char, -1, 8, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@SADK@Z");
-//};
-

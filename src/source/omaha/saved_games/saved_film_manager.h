@@ -12,14 +12,6 @@
 
 /* ---------- constants */
 
-enum e_saved_film_reference_type
-{
-    _saved_film_reference_type_none = 0,
-    _saved_film_reference_type_file,
-    _saved_film_reference_type_content_item,
-    k_saved_film_reference_type_count
-};
-
 enum
 {
     k_saved_film_display_name_length = 128,
@@ -43,6 +35,14 @@ struct s_saved_film_content_item_reference
 
 struct s_saved_film_reference
 {
+    enum e_type
+    {
+        _type_none = 0,
+        _type_file,
+        _type_content_item,
+        k_type_count
+    };
+
     s_saved_film_reference(void);
     s_saved_film_reference(char const * filename, wchar_t const * display_name);
     s_saved_film_reference(
@@ -50,7 +50,7 @@ struct s_saved_film_reference
         e_content_item_type content_item_type,
         s_content_item_platform_handle const * platform_handle);
 
-    e_saved_film_reference_type type; // 0x0
+    e_type type; // 0x0
     union
     {
         s_saved_film_file_reference file; // 0x4

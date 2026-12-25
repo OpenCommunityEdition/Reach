@@ -25,7 +25,7 @@ struct s_content_item_platform_handle
 {
     s_content_item_platform_handle(void);
 
-    c_opaque_data<_XCONTENT_DATA, 308, 4> content_data;
+    __declspec(align(4)) c_opaque_data<_XCONTENT_DATA, 308, 4> content_data;
 };
 
 struct s_opened_content_item
@@ -55,6 +55,7 @@ public:
     };
 
     c_content_open_items_task(void);
+    virtual ~c_content_open_items_task(void);
     void initialize(s_input const * inputs, long input_count, unsigned char * const buffer, long buffer_size);
     s_results const * get_results(void) const;
 
@@ -66,6 +67,7 @@ class c_content_close_items_task :
 {
 public:
     c_content_close_items_task(void);
+    virtual ~c_content_close_items_task(void);
     void initialize(s_content_item_platform_handle const * const platform_handles, long platform_handle_count);
 
     c_typed_opaque_data<s_content_close_items_private_data, 648, 4> m_close_items_data;
@@ -82,6 +84,7 @@ public:
     };
 
     c_content_create_item_task(void);
+    virtual ~c_content_create_item_task(void);
     void initialize(
         s_content_item_mini_metadata_input const * mini_metadata,
         c_static_wchar_string<128> const * display_name,
@@ -96,6 +99,7 @@ class c_content_delete_item_task :
 {
 public:
     c_content_delete_item_task(void);
+    virtual ~c_content_delete_item_task(void);
     void initialize(s_content_item_platform_handle const * platform_handle);
 
     c_typed_opaque_data<s_content_delete_item_private_data, 932, 4> m_delete_item_data;

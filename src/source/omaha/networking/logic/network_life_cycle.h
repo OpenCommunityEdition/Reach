@@ -61,6 +61,7 @@ enum e_life_cycle_matchmaking_progress_configuring_match_flags
 class c_bitstream;
 class c_network_session;
 class c_network_channel_manager;
+struct s_matchmaking_gather_party_properties;
 
 struct s_network_session_status_data
 {
@@ -213,6 +214,7 @@ extern bool network_squad_session_get_hopper_statistics(unsigned short hopper_id
 extern bool network_squad_session_get_current_hopper_statistics(s_matchmaking_single_hopper_statistics * hopper_statistics);
 extern bool network_squad_session_set_matchmaking_tip(long matchmaking_tip_index);
 extern long network_squad_session_get_matchmaking_tip(void);
+extern bool network_life_cycle_get_matchmaking_gather_party_properties(s_matchmaking_gather_party_properties * gather_party_properties);
 
 /* ---------- globals */
 

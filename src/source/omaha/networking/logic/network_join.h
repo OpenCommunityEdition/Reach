@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\main\main_game.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern e_network_join_queue_mode network_join_get_join_queue_mode(void);
 
 /* ---------- globals */
 

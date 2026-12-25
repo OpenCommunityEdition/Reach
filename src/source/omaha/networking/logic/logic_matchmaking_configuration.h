@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+class c_hopper_configuration;
+
+extern c_hopper_configuration const * multiplayer_game_hoppers_get_current_hopper_configuration(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -306,6 +306,7 @@ public:
     e_network_session_state current_local_state(void) const;
     c_network_session_membership const * get_session_membership(void) const;
     c_network_session_membership const * get_session_membership_unsafe(void) const;
+    c_network_session_membership * get_session_membership_for_update(void);
     bool is_host(void) const;
     bool host_established(void) const
     {

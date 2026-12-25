@@ -182,6 +182,8 @@ public:
     bool uses_arena_lsp_stats(void) const;
     bool is_active_for_current_arena_season(void) const;
     long roll_jackpot(void) const;
+    long get_maximum_player_count(void) const;
+    long get_team_matchmaking_team_size(void) const;
 };
 
 struct s_hopper_category

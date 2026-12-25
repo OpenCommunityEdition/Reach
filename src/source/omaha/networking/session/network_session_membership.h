@@ -90,6 +90,7 @@ public:
     void clear_update_number(void);
     void set_update_number(void);
     void set_membership_update_number(long peer_index, long update_number);
+    void set_slot_counts(long private_slot_count, long public_slot_count, bool a3);
     void reset_membership_update_received(void)
     {
         m_membership_update_received = false;

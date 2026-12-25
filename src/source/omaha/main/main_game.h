@@ -18,6 +18,9 @@ enum e_simulation_abort_reason
 enum e_network_join_queue_mode
 {
     _network_join_queue_mode_1 = 1,
+    _network_join_queue_joins_to_group = 3,
+    _network_join_process_queued_group_joins = 4,
+    _network_join_queue_closed_while_in_match = 5,
     k_network_join_queue_mode_count
 };
 

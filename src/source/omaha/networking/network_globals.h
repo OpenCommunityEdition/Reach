@@ -10,7 +10,8 @@
 
 struct s_network_globals
 {
-    unsigned char m_pad_00[96];
+    unsigned char m_pad_00[92];
+    long m_matchmaking_hopper_id_adjustment; // 0x5C
     bool m_security_challenges_never_timeout;
     unsigned char m_pad_61[366 - 97];
     bool m_bandwidth_tracking_minimum_duration_disabled;

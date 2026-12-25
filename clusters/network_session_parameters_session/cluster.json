@@ -1,0 +1,551 @@
+{
+  "cluster": "network_session_parameters_session",
+  "description": "network_session_parameters_session session networking code (77 functions, 13224B .text)",
+  "tus": [
+    "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/session/network_session_parameters_session.h"
+  ],
+  "functions": [
+    {
+      "name": "remote_join_data_encode_function",
+      "symbol": "?remote_join_data_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x829efdf8",
+      "size_bytes": 980,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "remote_join_data_decode_function",
+      "symbol": "?remote_join_data_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x829f01d0",
+      "size_bytes": 1124,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "get_max_peer_count@c_network_session_parameter_session_size",
+      "symbol": "?get_max_peer_count@c_network_session_parameter_session_size@@QBAJXZ",
+      "rva": "0x829f0638",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "get_max_player_count@c_network_session_parameter_session_size",
+      "symbol": "?get_max_player_count@c_network_session_parameter_session_size@@QBAJXZ",
+      "rva": "0x829f0700",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_max_peer_count@c_network_session_parameter_session_size",
+      "symbol": "?set_max_peer_count@c_network_session_parameter_session_size@@QAA_NJ@Z",
+      "rva": "0x829f07c8",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_max_player_count@c_network_session_parameter_session_size",
+      "symbol": "?set_max_player_count@c_network_session_parameter_session_size@@QAA_NJ@Z",
+      "rva": "0x829f0948",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "request_set_max_player_count@c_network_session_parameter_session_size",
+      "symbol": "?request_set_max_player_count@c_network_session_parameter_session_size@@QAA_NJ@Z",
+      "rva": "0x829f0ac8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "handle_change_request_payload@c_network_session_parameter_session_size",
+      "symbol": "?handle_change_request_payload@c_network_session_parameter_session_size@@EAA_NPBX@Z",
+      "rva": "0x829f0c30",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "session_size_encode_function",
+      "symbol": "?session_size_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x829f0d00",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "session_size_decode_function",
+      "symbol": "?session_size_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x829f0d98",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_state@c_network_session_parameter_life_cycle",
+      "symbol": "?set_state@c_network_session_parameter_life_cycle@@QAA_NW4e_life_cycle_state@@@Z",
+      "rva": "0x829f0f10",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_mode@c_network_session_parameter_life_cycle",
+      "symbol": "?set_mode@c_network_session_parameter_life_cycle@@QAA_NW4e_life_cycle_mode@@@Z",
+      "rva": "0x829f10c0",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "increment_state_token@c_network_session_parameter_life_cycle",
+      "symbol": "?increment_state_token@c_network_session_parameter_life_cycle@@QAA_NXZ",
+      "rva": "0x829f1278",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_disbanding@c_network_session_parameter_life_cycle",
+      "symbol": "?set_disbanding@c_network_session_parameter_life_cycle@@QAA_NW4e_life_cycle_disbanding_reason@@@Z",
+      "rva": "0x829f1370",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "increment_state_token_internal@c_network_session_parameter_life_cycle",
+      "symbol": "?increment_state_token_internal@c_network_session_parameter_life_cycle@@AAAXXZ",
+      "rva": "0x829f14e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "life_cycle_encode_function",
+      "symbol": "?life_cycle_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x829f1510",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "life_cycle_decode_function",
+      "symbol": "?life_cycle_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x829f15f0",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "network_active_roster_outgoing_join_request_encode_function",
+      "symbol": "?network_active_roster_outgoing_join_request_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x829f17b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "network_active_roster_outgoing_join_request_decode_function",
+      "symbol": "?network_active_roster_outgoing_join_request_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x829f17f8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "network_active_roster_outgoing_join_data_encode_function",
+      "symbol": "?network_active_roster_outgoing_join_data_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x829f1848",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "network_active_roster_outgoing_join_data_decode_function",
+      "symbol": "?network_active_roster_outgoing_join_data_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x829f1888",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "network_active_roster_incoming_join_data_encode_function",
+      "symbol": "?network_active_roster_incoming_join_data_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x829f18d8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "network_active_roster_incoming_join_data_decode_function",
+      "symbol": "?network_active_roster_incoming_join_data_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x829f1918",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "encode@s_network_session_parameter_speculative_migration",
+      "symbol": "?encode@s_network_session_parameter_speculative_migration@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x829f1968",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "decode@s_network_session_parameter_speculative_migration",
+      "symbol": "?decode@s_network_session_parameter_speculative_migration@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x829f1ab0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "speculative_migration_encode_function",
+      "symbol": "?speculative_migration_encode_function@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x829f1b88",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "speculative_migration_decode_function",
+      "symbol": "?speculative_migration_decode_function@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x829f1bc8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_life_cycle_mode@@@Z",
+      "rva": "0x829f1c08",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_life_cycle_mode@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_life_cycle_mode@@@Z",
+      "rva": "0x829f1c28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@QAA@W4e_life_cycle_disbanding_reason@@@Z",
+      "rva": "0x829f1c50",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@QBA?AW4e_life_cycle_disbanding_reason@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@QBA?AW4e_life_cycle_disbanding_reason@@XZ",
+      "rva": "0x829f1c70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "validate_request@c_generic_network_session_parameter_data",
+      "symbol": "?validate_request@?$c_generic_network_session_parameter_data@Us_network_session_parameter_session_size@@@@IAAXXZ",
+      "rva": "0x829f1c80",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f1cd0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f1d80",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f1e40",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f1ef0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f1fa0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f2060",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x829f2120",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@QAAXD@Z",
+      "rva": "0x829f2168",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x829f21f0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x829f2238",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x829f22c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x829f2308",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f2390",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@SA?AW4e_life_cycle_join_result@@H@Z",
+      "rva": "0x829f23a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_life_cycle_join_result@@D$0A@$0BF@Us_default_enum_string_resolver@@@@SADK@Z",
+      "rva": "0x829f23b0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f23c0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x829f23d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@SA?AW4e_life_cycle_mode@@H@Z",
+      "rva": "0x829f23e0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_life_cycle_mode@@E$0A@$02Us_default_enum_string_resolver@@@@SAEK@Z",
+      "rva": "0x829f23f0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@SA?AW4e_life_cycle_disbanding_reason@@H@Z",
+      "rva": "0x829f2400",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_life_cycle_disbanding_reason@@E$0A@$0CC@Us_default_enum_string_resolver@@@@SAEK@Z",
+      "rva": "0x829f2410",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ef0758",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ef07f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ef0828",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ef0a08",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ef0a20",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ef0da0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ef0ed0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ef0ee8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ef0f58",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ef1020",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ef1050",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ef10c8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ef10e0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84ef11b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84ef11e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84ef1218",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84ef1380",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84ef13b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84ef13e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84ef1410",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84ef1440",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84ef1470",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ef14a0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84ef14e0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_session.cpp"
+    }
+  ]
+}

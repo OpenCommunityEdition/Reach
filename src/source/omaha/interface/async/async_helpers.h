@@ -41,6 +41,46 @@ public:
     void set_result(t_result const & result);
 };
 
+template<typename t_class, typename t_arg0>
+struct s_async_indirect_function1
+{
+    s_async_indirect_function1(t_class * in_function) :
+        function(in_function)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+        assert_tag_debug_untracked_jul_11_2011(551, function);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    }
+
+    enum e_async_completion operator()(t_arg0 arg0)
+    {
+        return (*function)(arg0);
+    }
+
+    t_class * function;
+};
+
+template<typename t_result, typename t_func, typename t_arg0>
+class c_async_function1
+{
+public:
+    c_async_function1(t_func function, t_arg0 arg0) :
+        m_function(function),
+        m_arg0(arg0)
+    {
+    }
+
+    t_result operator()(void)
+    {
+        return m_function(m_arg0);
+    }
+
+    t_func m_function;
+    t_arg0 m_arg0;
+};
+
 template<typename t_class, typename t_arg0, typename t_arg1>
 struct s_async_indirect_function2
 {
@@ -124,6 +164,16 @@ struct s_async_task_functions
 };
 
 /* ---------- prototypes */
+
+template<typename t_class, typename t_arg0>
+c_async_function1<enum e_async_completion, s_async_indirect_function1<t_class, t_arg0>, t_arg0> async_function_make(
+    t_class * object,
+    t_arg0 arg0)
+{
+    return c_async_function1<enum e_async_completion, s_async_indirect_function1<t_class, t_arg0>, t_arg0>(
+        s_async_indirect_function1<t_class, t_arg0>(object),
+        arg0);
+}
 
 template<typename t_class, typename t_arg0, typename t_arg1>
 c_async_function2<enum e_async_pending_bool, s_async_indirect_function2<t_class, t_arg0, t_arg1>, t_arg0, t_arg1> async_function_make(

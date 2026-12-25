@@ -276,6 +276,10 @@ public:
     };
 
     c_saved_game_file_load_metadata_async(void);
+    void reset(void)
+    {
+        m_state = _state_open;
+    }
     e_async_pending_bool operator()(s_file_reference * file_reference, s_content_item_metadata * out_metadata, c_synchronized_int32 * cancel);
 
 private:

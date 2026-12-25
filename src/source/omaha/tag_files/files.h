@@ -18,6 +18,16 @@ struct s_file_reference
 };
 #pragma pack(pop)
 
+struct s_find_file_data
+{
+    unsigned char m_data[904];
+};
+
+struct s_file_last_modification_date
+{
+    unsigned long m_data[2];
+};
+
 /* ---------- prototypes */
 
 extern s_file_reference * file_reference_create_from_path(s_file_reference * reference, char const * path, bool is_directory);
@@ -32,6 +42,8 @@ extern void file_printf(s_file_reference * reference, char const * format, ...);
 extern bool file_delete(s_file_reference * reference);
 extern bool file_create_parent_directories_if_not_present(s_file_reference const * reference);
 extern void find_files_start(s_find_file_data * data, unsigned long flags, s_file_reference const * directory);
+extern void find_files_start_with_search_spec(s_find_file_data * data, unsigned long flags, s_file_reference const * directory, char const * search_spec);
+extern int file_compare_last_modification_dates(s_file_last_modification_date const * date0, s_file_last_modification_date const * date1);
 extern void find_files_end(s_find_file_data * data);
 extern bool find_files_next(s_find_file_data * data, s_file_reference * out_reference, s_file_last_modification_date * out_date);
 

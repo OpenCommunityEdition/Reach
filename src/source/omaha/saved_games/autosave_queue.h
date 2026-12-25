@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern char const * autosave_queue_get_directory_path(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

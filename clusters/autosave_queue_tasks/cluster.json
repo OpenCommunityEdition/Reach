@@ -1,0 +1,243 @@
+{
+  "cluster": "autosave_queue_tasks",
+  "description": "autosave queue enumeration async task and item sorting (33 functions, 5440B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/saved_games/autosave_queue_tasks.h"
+  ],
+  "functions": [
+    {
+      "name": "autosave_queue_sort_items_by_file_modification_date",
+      "symbol": "?autosave_queue_sort_items_by_file_modification_date@@YAXPAUs_autosave_queue_item@@0@Z",
+      "rva": "0x83663cc8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "autosave_queue_sort_items_by_metadata_display_name",
+      "symbol": "?autosave_queue_sort_items_by_metadata_display_name@@YAXPAUs_autosave_queue_item@@0@Z",
+      "rva": "0x83663d80",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "submit@c_autosave_queue_enumerate_async",
+      "symbol": "?submit@c_autosave_queue_enumerate_async@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x83663e38",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "c_autosave_queue_enumerate_async_ctor",
+      "symbol": "??0c_autosave_queue_enumerate_async@@QAA@W4e_content_item_type@@PAUs_autosave_queue_item@@IPAI@Z",
+      "rva": "0x83663eb0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "Rc_autosave_queue_enumerate_async",
+      "symbol": "??Rc_autosave_queue_enumerate_async@@QAA?AW4e_async_completion@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x83664030",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "start_finding_files@c_autosave_queue_enumerate_async",
+      "symbol": "?start_finding_files@c_autosave_queue_enumerate_async@@AAA?AW4e_async_completion@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x836640e0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "switch_state@c_autosave_queue_enumerate_async",
+      "symbol": "?switch_state@c_autosave_queue_enumerate_async@@AAAXW4e_state@1@@Z",
+      "rva": "0x83664178",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "find_next_file@c_autosave_queue_enumerate_async",
+      "symbol": "?find_next_file@c_autosave_queue_enumerate_async@@AAA?AW4e_async_completion@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x83664190",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "reset@c_saved_game_file_load_metadata_async",
+      "symbol": "?reset@c_saved_game_file_load_metadata_async@@QAAXXZ",
+      "rva": "0x83664250",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "read_metadata@c_autosave_queue_enumerate_async",
+      "symbol": "?read_metadata@c_autosave_queue_enumerate_async@@AAA?AW4e_async_completion@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x83664268",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "finish_finding_files@c_autosave_queue_enumerate_async",
+      "symbol": "?finish_finding_files@c_autosave_queue_enumerate_async@@AAA?AW4e_async_completion@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x83664450",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "item_compare_sort_by_file_modification_date",
+      "symbol": "?item_compare_sort_by_file_modification_date@@YA_NPBX00@Z",
+      "rva": "0x83664488",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "item_compare_sort_by_metadata_display_name",
+      "symbol": "?item_compare_sort_by_metadata_display_name@@YA_NPBX00@Z",
+      "rva": "0x836644f8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "async_function_make@Vc_autosave_queue_enumerate_async",
+      "symbol": "??$async_function_make@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x83664570",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "async_function_submit@W4e_async_completion",
+      "symbol": "??$async_function_submit@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x836645c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "s_async_indirect_function1_ctor",
+      "symbol": "??0?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@QAA@PAVc_autosave_queue_enumerate_async@@@Z",
+      "rva": "0x83664600",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "c_async_function1_ctor",
+      "symbol": "??0?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x83664688",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "submit@W4e_async_completion",
+      "symbol": "??$submit@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x836646b8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "callback@s_async_callback_context",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x836647e8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "s_async_callback_context_ctor",
+      "symbol": "??0?$s_async_callback_context@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_completion@@@@ABV?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x83664840",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "async_task_add@U",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83664870",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "??R?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_completion@@XZ",
+      "symbol": "??R?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_completion@@XZ",
+      "rva": "0x836648c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "async_task_add_ex@U",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_function1@W4e_async_completion@@U?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x836648f8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "??R?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_completion@@PAVc_synchronized_int32@@@Z",
+      "symbol": "??R?$s_async_indirect_function1@Vc_autosave_queue_enumerate_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_completion@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x83664960",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ff3b90",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ff3c30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ff3c60",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ff3e40",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ff3e58",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ff41d8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ff4308",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ff4320",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ff4390",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/saved_games/autosave_queue_tasks.cpp"
+    }
+  ]
+}

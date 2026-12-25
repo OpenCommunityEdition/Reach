@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern wchar_t * ustrncpy(wchar_t * s1, wchar_t const * s2, long size);
+extern int ustrncmp(wchar_t const * s1, wchar_t const * s2, long count);
 
 /* ---------- globals */
 

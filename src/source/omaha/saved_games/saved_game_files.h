@@ -26,6 +26,7 @@ extern bool saved_game_files_read_metadata_from_buffer(
     unsigned int buffer_size,
     s_content_item_metadata * out_metadata);
 extern char const * saved_game_files_get_filename_for_type(e_content_item_type content_type);
+extern char const * saved_game_files_get_extension_for_type(e_content_item_type content_type, bool autosave);
 
 /* ---------- globals */
 

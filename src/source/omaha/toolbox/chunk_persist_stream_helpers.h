@@ -25,6 +25,7 @@ enum e_chunk_archive_action
 struct s_persist_chunk_header;
 class c_persist_archiver;
 class c_persist_chunk_iterator;
+class c_persist_chunk_writer;
 
 class c_typed_pointer_holder
 {
@@ -140,6 +141,9 @@ private:
 extern bool restore_chunk_with_archiver(c_persist_archiver const * archiver, c_typed_pointer_holder & object, c_persist_chunk_iterator * chunk_iterator);
 extern c_raw_buffer_chunk_section_archiver make_raw_buffer_archiver(char const * description, unsigned long chunk_tag, long chunk_version, c_basic_buffer<void> buffer);
 extern bool save_or_restore_with_archiver(c_persist_archiver const * archiver, c_typed_pointer_holder & object, c_persist_stream * persist_stream, e_chunk_archive_action action);
+extern bool persist_chunk_with_archiver(c_persist_archiver const * archiver, c_typed_pointer_holder & object, c_persist_chunk_writer * chunk_writer);
+extern bool persist_chunk_with_archiver_explicit(c_persist_archiver const * archiver, c_typed_pointer_holder & object, c_persist_stream * persist_stream);
+extern bool restore_chunk_with_archiver_explicit(c_persist_archiver const * archiver, c_typed_pointer_holder & object, s_persist_chunk_header const * chunk_header, c_persist_stream * persist_stream);
 
 /* ---------- globals */
 

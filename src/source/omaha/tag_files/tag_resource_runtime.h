@@ -172,6 +172,8 @@ extern void tag_resource_destroy(s_tag_resource * resource);
 extern void tag_resources_try_to_buyback_memory(unsigned long size);
 extern void tag_resources_prepare_for_tag_reload(void);
 extern void tag_resource_runtime_set_manager(class c_tag_resource_runtime_manager * manager);
+extern c_basic_buffer<void> tag_resources_try_to_steal_memory(unsigned long size);
+extern void tag_resources_return_memory(c_basic_buffer<void> memory);
 
 extern long tag_resources_lock_game(void);
 extern void tag_resources_unlock_game(long & lock);

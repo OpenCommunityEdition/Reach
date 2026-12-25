@@ -88,6 +88,7 @@ public:
 	void const *definition(void) const;
 	__int64 external_element_locator_base(void) const;
 	__int64 try_to_get_external_element_locator_base(void) const;
+	c_tag_field_scanner(s_tag_block const *block, long element_index);
 
 private:
 	unsigned long m_storage[52];

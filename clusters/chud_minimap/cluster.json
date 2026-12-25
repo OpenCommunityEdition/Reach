@@ -1,0 +1,176 @@
+{
+  "cluster": "chud_minimap",
+  "description": "HUD minimap: c_chud_minimap activation timer, objective status refresh and 10-slot ping list (13 member funcs + 10 header static initializers, 2460 B .text)",
+  "tus": [
+    "src/source/interfacelib/chud_minimap.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/chud_minimap.h",
+    "src/source/omaha/game/game_engine_interface_state.h",
+    "src/source/omaha/interface/chud/chud.h",
+    "src/source/omaha/interface/chud/chud_globals_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "c_chud_minimap_ctor",
+      "symbol": "??0c_chud_minimap@@QAA@XZ",
+      "rva": "0x84A0A2E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "s_objective_status_ctor",
+      "symbol": "??0s_objective_status@@QAA@XZ",
+      "rva": "0x84A0A310",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::initialize",
+      "symbol": "?initialize@c_chud_minimap@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x84A0A340",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::reset",
+      "symbol": "?reset@c_chud_minimap@@QAAXXZ",
+      "rva": "0x84A0A380",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::activate",
+      "symbol": "?activate@c_chud_minimap@@QAAXM@Z",
+      "rva": "0x84A0A398",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::toggle_activation",
+      "symbol": "?toggle_activation@c_chud_minimap@@QAAXXZ",
+      "rva": "0x84A0A3E0",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::is_active",
+      "symbol": "?is_active@c_chud_minimap@@QAA_NXZ",
+      "rva": "0x84A0A428",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::update",
+      "symbol": "?update@c_chud_minimap@@QAAXM@Z",
+      "rva": "0x84A0A468",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::get_ping_duration",
+      "symbol": "?get_ping_duration@c_chud_minimap@@AAAMW4e_minimap_ping_cause@@@Z",
+      "rva": "0x84A0A518",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::update_ping",
+      "symbol": "?update_ping@c_chud_minimap@@AAAXJM@Z",
+      "rva": "0x84A0A540",
+      "size_bytes": 212,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::add_ping",
+      "symbol": "?add_ping@c_chud_minimap@@QAAXPBTreal_point3d@@W4e_minimap_ping_cause@@J@Z",
+      "rva": "0x84A0A618",
+      "size_bytes": 328,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::kill_matching_pings",
+      "symbol": "?kill_matching_pings@c_chud_minimap@@QAAXW4e_minimap_ping_cause@@J@Z",
+      "rva": "0x84A0A760",
+      "size_bytes": 236,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "c_chud_minimap::ping_spotted_players",
+      "symbol": "?ping_spotted_players@c_chud_minimap@@QAAXV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A0A850",
+      "size_bytes": 344,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_maximum_state_timer_msec",
+      "symbol": "??__Ek_maximum_state_timer_msec@@YAXXZ",
+      "rva": "0x8504F918",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8504F938",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8504F968",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8504F998",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8504FB00",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8504FB30",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8504FB60",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8504FB90",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8504FBC0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8504FBF0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp"
+    }
+  ]
+}

@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+class c_online_file_transfer;
+
+extern c_online_file_transfer const* online_file_transfer_manager_get_transfer(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

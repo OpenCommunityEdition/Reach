@@ -75,6 +75,18 @@ private:
     long m_unknown;
 };
 
+class c_event_context
+{
+public:
+    c_event_context(char const * type, unsigned long flags, char const * format, ...);
+    ~c_event_context(void);
+
+private:
+    static long const k_maximum_size = 256;
+
+    char m_string[k_maximum_size];
+};
+
 /* ---------- prototypes */
 
 bool event_level_query(e_event_level level);

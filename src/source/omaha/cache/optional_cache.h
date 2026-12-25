@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\cache\optional_cache_constants.h"
+
 /* ---------- constants */
 
 enum e_optional_cache_user
@@ -16,10 +18,10 @@ enum e_optional_cache_user
 class c_optional_cache_user_callback
 {
 public:
-    virtual void vslot0(void const *) {}
+    virtual char const * get_name(void) = 0;
+    virtual void get_memory_configuration(e_map_memory_configuration memory_configuration, s_optional_cache_user_memory_configuration * out_configuration) = 0;
     virtual void idle(void const *) {}
-    virtual void vslot2(void const *) {}
-    virtual void terminate(void const *) {}
+    virtual void terminate(void const *) = 0;
 };
 
 /* ---------- prototypes */

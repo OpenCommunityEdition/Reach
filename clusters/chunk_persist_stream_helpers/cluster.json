@@ -1,0 +1,48 @@
+{
+  "cluster": "chunk_persist_stream_helpers",
+  "description": "chunk persist stream helpers: persist/restore an object through a c_persist_archiver via chunk writer/iterator with event-context logging (5 functions, 1536 B .text)",
+  "tus": [
+    "src/source/omaha/toolbox/chunk_persist_stream_helpers.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/toolbox/chunk_persist_stream_helpers.h",
+    "src/source/core/corelib/cseries/cseries_events.h"
+  ],
+  "functions": [
+    {
+      "name": "persist_chunk_with_archiver",
+      "symbol": "?persist_chunk_with_archiver@@YA_NPBVc_persist_archiver@@AAVc_typed_pointer_holder@@PAVc_persist_chunk_writer@@@Z",
+      "rva": "0x833C9928",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_stream_helpers.cpp"
+    },
+    {
+      "name": "persist_chunk_with_archiver_explicit",
+      "symbol": "?persist_chunk_with_archiver_explicit@@YA_NPBVc_persist_archiver@@AAVc_typed_pointer_holder@@PAVc_persist_stream@@@Z",
+      "rva": "0x833C9A08",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_stream_helpers.cpp"
+    },
+    {
+      "name": "restore_chunk_with_archiver",
+      "symbol": "?restore_chunk_with_archiver@@YA_NPBVc_persist_archiver@@AAVc_typed_pointer_holder@@PAVc_persist_chunk_iterator@@@Z",
+      "rva": "0x833C9B38",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_stream_helpers.cpp"
+    },
+    {
+      "name": "restore_chunk_with_archiver_explicit",
+      "symbol": "?restore_chunk_with_archiver_explicit@@YA_NPBVc_persist_archiver@@AAVc_typed_pointer_holder@@PBUs_persist_chunk_header@@PAVc_persist_stream@@@Z",
+      "rva": "0x833C9BA8",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_stream_helpers.cpp"
+    },
+    {
+      "name": "save_or_restore_with_archiver",
+      "symbol": "?save_or_restore_with_archiver@@YA_NPBVc_persist_archiver@@AAVc_typed_pointer_holder@@PAVc_persist_stream@@W4e_chunk_archive_action@@@Z",
+      "rva": "0x833C9E08",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_stream_helpers.cpp"
+    }
+  ]
+}

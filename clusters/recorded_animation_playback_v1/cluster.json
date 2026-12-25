@@ -1,0 +1,131 @@
+{
+  "cluster": "recorded_animation_playback_v1",
+  "description": "Legacy (v1) recorded-animation event stream playback: 11 static apply_* handlers dispatched through a 24-entry apply_funcs table, init/apply/byte_swap entry points, plus the units.h k_unit_control_*_mask dynamic initializers (17 functions, 6096 B .text)",
+  "tus": [
+    "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cutscene/recorded_animation_playback_v1.h"
+  ],
+  "functions": [
+    {
+      "name": "apply_animation_seat",
+      "symbol": "?apply_animation_seat@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83476990",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_aiming_speed",
+      "symbol": "?apply_aiming_speed@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83476B20",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_control_flags",
+      "symbol": "?apply_control_flags@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83476CB0",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_primary_weapon_index",
+      "symbol": "?apply_primary_weapon_index@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83476E38",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_secondary_weapon_index",
+      "symbol": "?apply_secondary_weapon_index@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83476FC8",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_throttle",
+      "symbol": "?apply_throttle@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83477158",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_facing_vector",
+      "symbol": "?apply_facing_vector@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83477300",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_aiming_vector",
+      "symbol": "?apply_aiming_vector@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x834774A0",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_looking_vector",
+      "symbol": "?apply_looking_vector@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83477640",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_angle_vector",
+      "symbol": "?apply_angle_vector@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x834777E0",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "apply_multi_vector",
+      "symbol": "?apply_multi_vector@@YAXPAUunit_control_data@@PBUanimation_event_v1@@PAPBD@Z",
+      "rva": "0x83477A40",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "recorded_animation_initialize_event_stream_v1",
+      "symbol": "?recorded_animation_initialize_event_stream_v1@@YAXPAUanimation_playback_controller@@PAUunit_control_data@@PAPBDE@Z",
+      "rva": "0x83477C78",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "recorded_animation_apply_event_stream_v1",
+      "symbol": "?recorded_animation_apply_event_stream_v1@@YA_NPAUanimation_playback_controller@@PAUunit_control_data@@PAJPAPBD@Z",
+      "rva": "0x83477CB8",
+      "size_bytes": 740,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "byte_swap_recording_stream_v1",
+      "symbol": "?byte_swap_recording_stream_v1@@YAXPAXJE@Z",
+      "rva": "0x83477FA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FD6318",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FD6348",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FD6378",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp"
+    }
+  ]
+}

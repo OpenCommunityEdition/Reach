@@ -20,6 +20,7 @@ struct s_cluster_reference;
 enum e_object_data_flags
 {
     _object_created_above_ground_bit = 0,
+    _object_static_pathfinding_bit = 21,
     _object_has_havok_component_bit = 29,
     k_object_data_flag_count = 32,
 };
@@ -46,6 +47,11 @@ enum e_object_header_flags
 };
 
 struct s_object_data_flags_string_resolver;
+
+enum e_object_source
+{
+    _object_source_structure_object = 0,
+};
 
 /* ---------- definitions */
 
@@ -264,6 +270,7 @@ extern void * object_get_and_verify_type(long object_index, unsigned long type_m
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
 extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void object_get_damage_owner(long object_index, s_damage_owner * damage_owner);
+extern e_object_source object_get_root_source(long object_index);
 extern void object_get_velocities(long object_index, vector3d * linear_velocity, vector3d * angular_velocity);
 extern void object_set_velocities(long object_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
 extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);

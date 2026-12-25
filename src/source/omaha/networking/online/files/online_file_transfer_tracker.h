@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern unsigned int online_file_transfer_tracker_get_token(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

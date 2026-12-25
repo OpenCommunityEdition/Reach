@@ -15,6 +15,9 @@ extern void chud_handle_tag_changes(void);
 
 /* ---------- globals */
 
+struct s_chud_globals_definition;
+extern s_chud_globals_definition * chud_globals;
+
 /* ---------- public code */
 
 #endif // __CHUD_H__

@@ -1,0 +1,107 @@
+{
+  "cluster": "file_browser_refresh_data",
+  "description": "c_file_browser_refresh_data ctor + update(controller) that tracks the current online file transfer id, the transfer-tracker token and the marketplace subscription cookie; plus the c_player_marketplace::subscription_get_cookie COMDAT and 10 header-static dynamic initializers (9 network session parameter masks, k_remappable_action_defaults) (13 functions, 2832 B .text)",
+  "tus": [
+    "src/source/interfacelib/file_browser_refresh_data.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/file_browser_refresh_data.h",
+    "src/source/omaha/interface/c_player_marketplace.h",
+    "src/source/omaha/networking/online/files/online_file_transfer.h",
+    "src/source/omaha/networking/online/files/online_file_transfer_manager.h",
+    "src/source/omaha/networking/online/files/online_file_transfer_tracker.h"
+  ],
+  "functions": [
+    {
+      "name": "c_file_browser_refresh_data_ctor",
+      "symbol": "??0c_file_browser_refresh_data@@QAA@XZ",
+      "rva": "0x84BD6FF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "c_file_browser_refresh_data::update",
+      "symbol": "?update@c_file_browser_refresh_data@@QAAXW4e_controller_index@@@Z",
+      "rva": "0x84BD7038",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "c_player_marketplace::subscription_get_cookie",
+      "symbol": "?subscription_get_cookie@c_player_marketplace@@QBAJXZ",
+      "rva": "0x84BD7168",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85100D18",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85100DB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85100DE8",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85100FC8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85100FE0",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85101360",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85101490",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x851014A8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85101518",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x851015E0",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp"
+    }
+  ]
+}

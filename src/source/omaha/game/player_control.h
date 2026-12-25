@@ -78,6 +78,10 @@ extern bool player_action_compare(s_player_action const * action1, s_player_acti
 extern bool player_motion_valid(s_player_motion const * motion);
 extern bool player_prediction_valid(s_player_prediction const * prediction);
 
+enum e_output_user_index;
+union vector3d;
+extern void player_control_get_aiming_vector(e_output_user_index user_index, vector3d * aiming_vector);
+
 /* ---------- public code */
 
 #endif // __PLAYER_CONTROL_H__

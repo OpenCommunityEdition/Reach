@@ -1,0 +1,113 @@
+{
+  "cluster": "user_interface_rewards",
+  "description": "UI rewards notifications: cookie cap reached, online-rewards prompt, cookie award granted (4 functions, 324 B) plus 10 header-static ??__E initializers (network session parameter masks, k_remappable_action_defaults) pulled in via network_session_parameter_types.h and c_player_profile.h",
+  "tus": [
+    "src/source/interfacelib/user_interface_rewards.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/user_interface_rewards.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/user_interface_controller.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_notify_daily_offline_cookie_cap_reached",
+      "symbol": "?user_interface_notify_daily_offline_cookie_cap_reached@@YAXW4e_controller_index@@@Z",
+      "rva": "0x849F4898",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "user_interface_notify_daily_online_cookie_cap_reached",
+      "symbol": "?user_interface_notify_daily_online_cookie_cap_reached@@YAXW4e_controller_index@@@Z",
+      "rva": "0x849F48C8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "user_interface_ask_user_to_become_online_rewards_player",
+      "symbol": "?user_interface_ask_user_to_become_online_rewards_player@@YAXW4e_controller_index@@J@Z",
+      "rva": "0x849F48F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "user_interface_notify_cookie_award_granted",
+      "symbol": "?user_interface_notify_cookie_award_granted@@YAXW4e_controller_index@@JW4e_cookie_award_type@@@Z",
+      "rva": "0x849F4928",
+      "size_bytes": 188,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8504AC58",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8504ACF8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8504AD28",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8504AF08",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8504AF20",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8504B2A0",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8504B3D0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8504B3E8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8504B458",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8504B520",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp"
+    }
+  ]
+}

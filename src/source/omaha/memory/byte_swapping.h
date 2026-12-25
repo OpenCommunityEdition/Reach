@@ -85,6 +85,10 @@ void byte_swap_type(t_type * data, long count)
 
 /* ---------- globals */
 
+extern byte_swap_definition byte_bs_definition;
+extern byte_swap_definition word_bs_definition;
+extern byte_swap_definition long_bs_definition;
+
 /* ---------- public code */
 
 #endif // __BYTE_SWAPPING_H__

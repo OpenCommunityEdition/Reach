@@ -80,12 +80,15 @@ struct unit_control_data
 {
     long animation_seat;
     short aiming_speed;
-    unsigned char pad6[2];
+    short weapon_set_identifier;
     s_unit_weapon_set weapon_set;
-    unsigned char padA[6];
+    short grenade_index;
+    short zoom_level;
+    unsigned char padE[2];
     t_unit_control_flags_no_init control_flags;
     vector3d throttle;
-    unsigned char pad24[12];
+    float primary_trigger;
+    unsigned char pad28[8];
     vector3d facing_vector;
     vector3d aiming_vector;
     vector3d looking_vector;
@@ -118,6 +121,7 @@ public:
 
 extern short unit_get_all_seats(long unit_index, unit_seat_source * out_seats, short maximum_seat_count, bool include_children);
 extern bool unit_seat_filled(long unit_index, short seat_index);
+extern void unit_get_camera_position(long unit_index, real_point3d * position);
 
 static t_unit_control_flags_no_init const k_unit_control_motion_mask =
     t_unit_control_flags_no_init::make_mask_from_range(_unit_control_bit_0, _unit_control_bit_24);

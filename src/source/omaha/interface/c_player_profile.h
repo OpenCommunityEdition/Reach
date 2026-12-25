@@ -56,6 +56,9 @@ public:
     }
     void set_waypoint_integration_flags(c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> flags);
 
+    void set_new_user_loyalty_bonus(short bonus, bool dirty);
+    void set_generic_bonus(short bonus, bool dirty);
+
 private:
     unsigned char m_pad_000[0xAF4];
     c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> m_waypoint_integration_flags; // 0xAF4

@@ -1,0 +1,106 @@
+{
+  "cluster": "scenario_mostly_guaranteed_allocator",
+  "description": "Single-scenario 'mostly guaranteed' allocator that steals memory from tag resources; c_tracked_allocation_base + c_scenario_mostly_guaranteed_allocation (13 functions, 1180 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.h",
+    "src/source/omaha/cache/optional_cache.h",
+    "src/source/omaha/cache/optional_cache_constants.h",
+    "src/source/omaha/tag_files/tag_resource_runtime.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_mostly_guaranteed_allocator_initialize",
+      "symbol": "?scenario_mostly_guaranteed_allocator_initialize@@YAPAVc_allocation_interface@@XZ",
+      "rva": "0x832DFF68",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "scenario_mostly_guaranteed_allocator_dispose",
+      "symbol": "?scenario_mostly_guaranteed_allocator_dispose@@YAXXZ",
+      "rva": "0x832DFF78",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_scenario_mostly_guaranteed_allocation_ctor",
+      "symbol": "??0c_scenario_mostly_guaranteed_allocation@@QAA@XZ",
+      "rva": "0x832DFF80",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_tracked_allocation_base::allocate",
+      "symbol": "?allocate@c_tracked_allocation_base@@UAAPAXIPBDJ000@Z",
+      "rva": "0x832DFFE8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_tracked_allocation_base::deallocate",
+      "symbol": "?deallocate@c_tracked_allocation_base@@UAAXPAXPBDJ@Z",
+      "rva": "0x832E0090",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_scenario_mostly_guaranteed_allocation::get_name",
+      "symbol": "?get_name@c_scenario_mostly_guaranteed_allocation@@EAAPBDXZ",
+      "rva": "0x832E0118",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_scenario_mostly_guaranteed_allocation::get_memory_configuration",
+      "symbol": "?get_memory_configuration@c_scenario_mostly_guaranteed_allocation@@EAAXW4e_map_memory_configuration@@PAUs_optional_cache_user_memory_configuration@@@Z",
+      "rva": "0x832E0128",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_scenario_mostly_guaranteed_allocation::idle",
+      "symbol": "?idle@c_scenario_mostly_guaranteed_allocation@@EAAXPBX@Z",
+      "rva": "0x832E0150",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_scenario_mostly_guaranteed_allocation::terminate",
+      "symbol": "?terminate@c_scenario_mostly_guaranteed_allocation@@EAAXPBX@Z",
+      "rva": "0x832E0160",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_scenario_mostly_guaranteed_allocation::allocate_internal",
+      "symbol": "?allocate_internal@c_scenario_mostly_guaranteed_allocation@@EAAPAXI@Z",
+      "rva": "0x832E01C8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_scenario_mostly_guaranteed_allocation::deallocate_internal",
+      "symbol": "?deallocate_internal@c_scenario_mostly_guaranteed_allocation@@EAAXPAX@Z",
+      "rva": "0x832E02B8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "c_tracked_allocation_base_ctor",
+      "symbol": "??0c_tracked_allocation_base@@QAA@XZ",
+      "rva": "0x832E03B8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    },
+    {
+      "name": "__Eg_scenario_single_allocation",
+      "symbol": "??__Eg_scenario_single_allocation@@YAXXZ",
+      "rva": "0x84FA5620",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp"
+    }
+  ]
+}

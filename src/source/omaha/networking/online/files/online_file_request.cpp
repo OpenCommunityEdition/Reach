@@ -1,6 +1,11 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\files\\online_file_request.cpp"
+
 /* ---------- headers */
 
 #include "omaha\networking\online\files\online_file_request.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\networking\network_configuration.h"
 
 /* ---------- constants */
 
@@ -12,26 +17,23 @@
 
 /* ---------- public code */
 
+bool c_online_files_transient_request::start(c_network_http_request_description const * description, e_online_lsp_service_type service_type)
+{
+    assert_tag_debug_untracked_jul_11_2011(16, description);
+    c_network_http_request_queue * queue = c_network_http_request_queue::get(_network_http_request_queue_type_optional);
+    assert_tag_debug_untracked_jul_11_2011(23, service_type == _online_lsp_service_type_mass_storage_uploads || service_type == _online_lsp_service_type_mass_storage);
+    m_request_cookie = queue->start_request_into_buffer(service_type, description, m_response_buffer, m_response_buffer_size);
+    m_status = _network_http_request_result_pending;
+    return m_request_cookie;
+}
+
+e_network_http_request_result c_online_files_transient_request::get_status(long * out_bytes_read, e_network_http_request_queue_failure_reason * out_failure_reason, long * out_http_response_code)
+{
+    if (m_request_cookie)
+    {
+        m_status = m_request_cookie.get_status(out_bytes_read, out_failure_reason, out_http_response_code);
+    }
+    return m_status;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: bool c_online_files_transient_request::start(class c_network_http_request_description const *, enum e_online_lsp_service_type);
-// public: enum e_network_http_request_result c_online_files_transient_request::get_status(long *, enum e_network_http_request_queue_failure_reason *, long *);
-// public: enum e_network_http_request_result c_network_http_request_handle<2>::get_status(long *, enum e_network_http_request_queue_failure_reason *, long *);
-
-//public: bool c_online_files_transient_request::start(class c_network_http_request_description const *, enum e_online_lsp_service_type)
-//{
-//    mangled_ppc("?start@c_online_files_transient_request@@QAA_NPBVc_network_http_request_description@@W4e_online_lsp_service_type@@@Z");
-//};
-
-//public: enum e_network_http_request_result c_online_files_transient_request::get_status(long *, enum e_network_http_request_queue_failure_reason *, long *)
-//{
-//    mangled_ppc("?get_status@c_online_files_transient_request@@QAA?AW4e_network_http_request_result@@PAJPAW4e_network_http_request_queue_failure_reason@@0@Z");
-//};
-
-//public: enum e_network_http_request_result c_network_http_request_handle<2>::get_status(long *, enum e_network_http_request_queue_failure_reason *, long *)
-//{
-//    mangled_ppc("?get_status@?$c_network_http_request_handle@$01@@QAA?AW4e_network_http_request_result@@PAJPAW4e_network_http_request_queue_failure_reason@@0@Z");
-//};
-

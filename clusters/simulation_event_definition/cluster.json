@@ -1,0 +1,89 @@
+{
+  "cluster": "simulation_event_definition",
+  "description": "Simulation event definition base class: replication family lookup through the event's player index (11 functions, 2464B .text)",
+  "tus": [
+    "src/source/omaha/simulation/simulation_event_definition.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/simulation/simulation_event_definition.h"
+  ],
+  "functions": [
+    {
+      "name": "get_replication_family_index@c_simulation_event_definition",
+      "symbol": "?get_replication_family_index@c_simulation_event_definition@@QAAJJPBJJPBX@Z",
+      "rva": "0x82ae7410",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f1a3f8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f1a498",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f1a4c8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f1a6a8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f1a6c0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f1aa40",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f1ab70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f1ab88",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f1abf8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f1acc0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp"
+    }
+  ]
+}

@@ -10,6 +10,13 @@
 
 /* ---------- prototypes */
 
+extern long binary_search_4byte(
+    long key,
+    long const * base,
+    long count,
+    long (* const compare_function)(long, long, void const *),
+    void const * compare_data);
+
 extern long binary_search_elements(
     void const * key,
     void const * base,

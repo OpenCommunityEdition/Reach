@@ -11,6 +11,10 @@
 /* ---------- prototypes */
 
 extern void events_internal_error(char const * format, ...);
+extern void events_blocking_begin(void);
+extern void events_blocking_end(void);
+extern void events_force_emergency_redirection_thread_push(void);
+extern void events_force_emergency_redirection_thread_pop(void);
 extern bool events_register_listener(class c_event_listener * listener);
 extern void events_unregister_listener(class c_event_listener * listener);
 

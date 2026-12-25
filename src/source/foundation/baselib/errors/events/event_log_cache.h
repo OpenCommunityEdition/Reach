@@ -27,7 +27,14 @@ public:
     void initialize(c_event_log_manager * manager);
     void dispose(void);
     bool is_empty(void) const;
-    bool get_enabled(void) const;
+    bool get_enabled(void) const
+    {
+        return m_enabled;
+    }
+    void set_enabled(bool enabled)
+    {
+        m_enabled = enabled;
+    }
     bool is_space_available(long size) const;
     bool add_to_cache(long event_log_count, e_event_log_index const * event_log_indices, char const * string, bool * out_request_flush);
     void flush(void);

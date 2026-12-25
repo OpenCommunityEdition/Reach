@@ -26,6 +26,7 @@ struct s_thread_id
 /* ---------- prototypes */
 
 extern s_thread_id thread_get_current_id(void);
+extern void thread_set_current_thread_name(char const * name);
 
 /* ---------- globals */
 

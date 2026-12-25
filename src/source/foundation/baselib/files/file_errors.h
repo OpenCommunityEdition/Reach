@@ -21,6 +21,8 @@ enum e_file_error_mode
 
 struct s_file_accessor;
 
+void file_errors_suppress_push(void);
+void file_errors_suppress_pop(void);
 void file_error(char const * function_name, e_file_error_mode error_mode, s_file_accessor const * file);
 void file_utility_error(char const * function_name, e_file_error_mode error_mode, c_file_path const * path1, c_file_path const * path2);
 

@@ -35,6 +35,10 @@ public:
     void write_to_log(e_event_log_index event_log_index, e_write_buffer_mode buffer_mode, char const * string);
     void flush_all_open_logs(void);
     bool get_retain_open_files(void) const;
+    void set_retain_open_files(bool retain_open_files)
+    {
+        m_retain_open_files = retain_open_files;
+    }
     void touch_all_logs(void);
     void close_all_logs(void);
     void reset_all_logs_for_redirect(void);

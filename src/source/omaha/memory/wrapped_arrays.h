@@ -548,6 +548,15 @@ public:
 		return m_live_object;
 	}
 
+	template<typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3>
+	t_type *construct(t_arg0 arg0, t_arg1 arg1, t_arg2 arg2, t_arg3 arg3)
+	{
+#line 1051
+		assert_tag_debug_untracked_jul_11_2011(1051, !m_live_object);
+		m_live_object = new (c_opaque_data<t_type, k_size, k_alignment>::get()) t_type(arg0, arg1, arg2, arg3);
+		return m_live_object;
+	}
+
 	void destruct(void)
 	{
 #line 1077
@@ -560,6 +569,16 @@ public:
 #line 1087
 		assert_tag_debug_untracked_jul_11_2011(1087, m_live_object);
 		return m_live_object;
+	}
+
+	t_type *try_and_get(void)
+	{
+		return alive() ? get() : NULL;
+	}
+
+	bool alive(void) const
+	{
+		return m_live_object != NULL;
 	}
 
 private:

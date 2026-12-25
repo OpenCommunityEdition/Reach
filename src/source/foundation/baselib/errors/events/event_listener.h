@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
+
 /* ---------- constants */
 
 enum e_event_listener
@@ -13,6 +15,7 @@ enum e_event_listener
 };
 
 enum e_event_category;
+enum e_event_level;
 
 /* ---------- definitions */
 
@@ -31,6 +34,12 @@ public:
     void set_listener_index(e_event_listener index);
     void register_listener(void);
     void unregister_listener(void);
+    virtual void handle_event(e_event_level level, char const * event_text) = 0;
+
+private:
+    s_static_string<64> m_category_name;
+    e_event_category m_category_index;
+    e_event_listener m_listener_index;
 };
 
 /* ---------- prototypes */

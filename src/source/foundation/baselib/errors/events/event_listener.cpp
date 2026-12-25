@@ -1,6 +1,11 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\foundation\\baselib\\errors\\events\\event_listener.cpp"
+
 /* ---------- headers */
 
 #include "foundation\baselib\errors\events\event_listener.h"
+#include "foundation\baselib\errors\events\event_globals.h"
+#include "foundation\baselib\errors\events\event_manager.h"
+#include "core\corelib\cseries\cseries_asserts.h"
 
 /* ---------- constants */
 
@@ -12,74 +17,78 @@
 
 /* ---------- public code */
 
+c_event_listener::c_event_listener(void)
+{
+    m_category_name.clear();
+    m_category_index = k_event_category_invalid;
+    m_listener_index = k_event_listener_invalid;
+}
+
+c_event_listener::c_event_listener(char const * category_name)
+{
+    m_category_name.set(category_name);
+    m_category_index = k_event_category_invalid;
+    m_listener_index = k_event_listener_invalid;
+}
+
+c_event_listener::~c_event_listener(void)
+{
+    if (m_listener_index != k_event_listener_invalid)
+    {
+        unregister_listener();
+    }
+}
+
+char const * c_event_listener::get_category_name(void) const
+{
+    return m_category_name.get_string();
+}
+
+void c_event_listener::set_category_name(char const * category_name)
+{
+    bool registered = m_listener_index != k_event_listener_invalid;
+
+    assert_tag_debug_untracked_jul_11_2011(54, category_name!=NULL);
+    if (registered)
+    {
+        unregister_listener();
+    }
+    m_category_name.set(category_name);
+    if (registered)
+    {
+        register_listener();
+    }
+}
+
+e_event_category c_event_listener::get_category_index(void) const
+{
+    return m_category_index;
+}
+
+e_event_listener c_event_listener::get_listener_index(void) const
+{
+    return m_listener_index;
+}
+
+void c_event_listener::set_category_index(e_event_category index)
+{
+    m_category_index = index;
+}
+
+void c_event_listener::set_listener_index(e_event_listener index)
+{
+    m_listener_index = index;
+}
+
+void c_event_listener::register_listener(void)
+{
+    bool registered = events_register_listener(this);
+    vassert_tag_debug_untracked_jul_11_2011(98, registered, "tried to register an event listener before event system was initialized");
+}
+
+void c_event_listener::unregister_listener(void)
+{
+    events_unregister_listener(this);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: c_event_listener::c_event_listener(void);
-// public: c_event_listener::c_event_listener(char const *);
-// public: c_event_listener::~c_event_listener(void);
-// public: char const * c_event_listener::get_category_name(void) const;
-// public: void c_event_listener::set_category_name(char const *);
-// public: enum e_event_category c_event_listener::get_category_index(void) const;
-// public: enum e_event_listener c_event_listener::get_listener_index(void) const;
-// public: void c_event_listener::set_category_index(enum e_event_category);
-// public: void c_event_listener::set_listener_index(enum e_event_listener);
-// public: void c_event_listener::register_listener(void);
-// public: void c_event_listener::unregister_listener(void);
-
-//public: c_event_listener::c_event_listener(void)
-//{
-//    mangled_ppc("??0c_event_listener@@QAA@XZ");
-//};
-
-//public: c_event_listener::c_event_listener(char const *)
-//{
-//    mangled_ppc("??0c_event_listener@@QAA@PBD@Z");
-//};
-
-//public: c_event_listener::~c_event_listener(void)
-//{
-//    mangled_ppc("??1c_event_listener@@QAA@XZ");
-//};
-
-//public: char const * c_event_listener::get_category_name(void) const
-//{
-//    mangled_ppc("?get_category_name@c_event_listener@@QBAPBDXZ");
-//};
-
-//public: void c_event_listener::set_category_name(char const *)
-//{
-//    mangled_ppc("?set_category_name@c_event_listener@@QAAXPBD@Z");
-//};
-
-//public: enum e_event_category c_event_listener::get_category_index(void) const
-//{
-//    mangled_ppc("?get_category_index@c_event_listener@@QBA?AW4e_event_category@@XZ");
-//};
-
-//public: enum e_event_listener c_event_listener::get_listener_index(void) const
-//{
-//    mangled_ppc("?get_listener_index@c_event_listener@@QBA?AW4e_event_listener@@XZ");
-//};
-
-//public: void c_event_listener::set_category_index(enum e_event_category)
-//{
-//    mangled_ppc("?set_category_index@c_event_listener@@QAAXW4e_event_category@@@Z");
-//};
-
-//public: void c_event_listener::set_listener_index(enum e_event_listener)
-//{
-//    mangled_ppc("?set_listener_index@c_event_listener@@QAAXW4e_event_listener@@@Z");
-//};
-
-//public: void c_event_listener::register_listener(void)
-//{
-//    mangled_ppc("?register_listener@c_event_listener@@QAAXXZ");
-//};
-
-//public: void c_event_listener::unregister_listener(void)
-//{
-//    mangled_ppc("?unregister_listener@c_event_listener@@QAAXXZ");
-//};
-

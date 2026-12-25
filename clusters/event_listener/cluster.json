@@ -1,0 +1,89 @@
+{
+  "cluster": "event_listener",
+  "description": "Event listener registration and category binding (11 functions, 740B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/event_listener.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/events/event_listener.h"
+  ],
+  "functions": [
+    {
+      "name": "c_event_listener_ctor",
+      "symbol": "??0c_event_listener@@QAA@XZ",
+      "rva": "0x83740420",
+      "size_bytes": 88,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "c_event_listener_ctor",
+      "symbol": "??0c_event_listener@@QAA@PBD@Z",
+      "rva": "0x83740478",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "c_event_listener_dtor",
+      "symbol": "??1c_event_listener@@QAA@XZ",
+      "rva": "0x837404d8",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "get_category_name@c_event_listener",
+      "symbol": "?get_category_name@c_event_listener@@QBAPBDXZ",
+      "rva": "0x83740520",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "set_category_name@c_event_listener",
+      "symbol": "?set_category_name@c_event_listener@@QAAXPBD@Z",
+      "rva": "0x83740550",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "get_category_index@c_event_listener",
+      "symbol": "?get_category_index@c_event_listener@@QBA?AW4e_event_category@@XZ",
+      "rva": "0x83740618",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "get_listener_index@c_event_listener",
+      "symbol": "?get_listener_index@c_event_listener@@QBA?AW4e_event_listener@@XZ",
+      "rva": "0x83740628",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "set_category_index@c_event_listener",
+      "symbol": "?set_category_index@c_event_listener@@QAAXW4e_event_category@@@Z",
+      "rva": "0x83740638",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "set_listener_index@c_event_listener",
+      "symbol": "?set_listener_index@c_event_listener@@QAAXW4e_event_listener@@@Z",
+      "rva": "0x83740650",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "register_listener@c_event_listener",
+      "symbol": "?register_listener@c_event_listener@@QAAXXZ",
+      "rva": "0x83740668",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    },
+    {
+      "name": "unregister_listener@c_event_listener",
+      "symbol": "?unregister_listener@c_event_listener@@QAAXXZ",
+      "rva": "0x837406e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_listener.cpp"
+    }
+  ]
+}

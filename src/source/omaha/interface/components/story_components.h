@@ -8,6 +8,19 @@
 
 /* ---------- definitions */
 
+class c_cui_story_parameters
+{
+public:
+    c_cui_story_parameters(void);
+    c_cui_story_parameters(long terminal_definition_index) :
+        m_terminal_definition_index(terminal_definition_index)
+    {
+    }
+
+private:
+    long m_terminal_definition_index;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

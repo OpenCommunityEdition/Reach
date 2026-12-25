@@ -50,7 +50,8 @@ struct s_structure_super_node_traversal_geometry
 struct structure_cluster
 {
     real_rectangle3d bounds;
-    unsigned char unknown_18[0x1C - 0x18];
+    char sky_index;
+    unsigned char unknown_19[0x1C - 0x19];
     short acoustics_palette_index;
     short acoustics_sound_cluster_index;
     unsigned char unknown_20[0x34 - 0x20];

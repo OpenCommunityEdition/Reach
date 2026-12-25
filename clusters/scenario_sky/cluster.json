@@ -1,0 +1,93 @@
+{
+  "cluster": "scenario_sky",
+  "description": "Sky object creation and sky cluster visibility helpers (8 functions + 3 header dynamic initializers, 1532 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_sky.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_sky.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/objects/object_types.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_sky_objects_initialize",
+      "symbol": "?scenario_sky_objects_initialize@@YAXXZ",
+      "rva": "0x8320CA30",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "scenario_sky_objects_dispose",
+      "symbol": "?scenario_sky_objects_dispose@@YAXXZ",
+      "rva": "0x8320CA38",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "scenario_sky_objects_initialize_for_new_map",
+      "symbol": "?scenario_sky_objects_initialize_for_new_map@@YAXXZ",
+      "rva": "0x8320CA40",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "scenario_sky_objects_dispose_from_old_map",
+      "symbol": "?scenario_sky_objects_dispose_from_old_map@@YAXXZ",
+      "rva": "0x8320CA48",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "c_scenerio_sky_objects_helper::create_sky_objects",
+      "symbol": "?create_sky_objects@c_scenerio_sky_objects_helper@@SAXPBUscenario@@@Z",
+      "rva": "0x8320CA50",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "c_scenerio_sky_objects_helper::create_sky_object",
+      "symbol": "?create_sky_object@c_scenerio_sky_objects_helper@@SAJJ@Z",
+      "rva": "0x8320CAB8",
+      "size_bytes": 580,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "c_scenerio_sky_objects_helper::calculate_sky_object_cluster_visibility",
+      "symbol": "?calculate_sky_object_cluster_visibility@c_scenerio_sky_objects_helper@@SAPBUs_game_cluster_bit_vectors@@JPAU2@@Z",
+      "rva": "0x8320CD00",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "scenario_cluster_get_attached_sky_reference_index",
+      "symbol": "?scenario_cluster_get_attached_sky_reference_index@@YAJJJJ@Z",
+      "rva": "0x8320CEA8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F96A38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F96A68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F96A98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_sky.cpp"
+    }
+  ]
+}

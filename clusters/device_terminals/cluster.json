@@ -1,0 +1,172 @@
+{
+  "cluster": "device_terminals",
+  "description": "Terminal device stubs + start_terminal (cui story launch with 4 error events) + 2 inline cui ctors/dtor + 10 header mask initializers (22 functions, 2444 B .text)",
+  "tus": [
+    "src/source/omaha/devices/device_terminals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/devices/device_terminals.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/game/player_mapping.h",
+    "src/source/omaha/sound/game_sound.h",
+    "src/source/omaha/interface/cui/cui_story.h",
+    "src/source/omaha/interface/components/story_components.h",
+    "src/source/omaha/interface/cui/cui_screen_reference.h"
+  ],
+  "functions": [
+    {
+      "name": "device_terminal_place",
+      "symbol": "?device_terminal_place@@YAXJPAUs_scenario_terminal@@@Z",
+      "rva": "0x82CA8538",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "device_terminal_new",
+      "symbol": "?device_terminal_new@@YA_NJPAUs_object_placement_data@@PA_N@Z",
+      "rva": "0x82CA8548",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "device_terminal_delete",
+      "symbol": "?device_terminal_delete@@YAXJ@Z",
+      "rva": "0x82CA8560",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "device_terminal_update",
+      "symbol": "?device_terminal_update@@YA_NJ@Z",
+      "rva": "0x82CA8568",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "device_terminal_get_action_string",
+      "symbol": "?device_terminal_get_action_string@@YAJJ@Z",
+      "rva": "0x82CA8578",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "device_terminal_allow_interaction",
+      "symbol": "?device_terminal_allow_interaction@@YA_NJPBTreal_point3d@@@Z",
+      "rva": "0x82CA85C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "device_terminal_touched",
+      "symbol": "?device_terminal_touched@@YAXJJ@Z",
+      "rva": "0x82CA85D8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "device_terminal_compute_function_value",
+      "symbol": "?device_terminal_compute_function_value@@YA_NJJJPAMPA_N1@Z",
+      "rva": "0x82CA8628",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "start_terminal",
+      "symbol": "?start_terminal@@YAXJJ@Z",
+      "rva": "0x82CA87E8",
+      "size_bytes": 872,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "c_cui_story_parameters_ctor",
+      "symbol": "??0c_cui_story_parameters@@QAA@J@Z",
+      "rva": "0x82CA8B50",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "c_cui_story_reference_ctor",
+      "symbol": "??0c_cui_story_reference@@QAA@XZ",
+      "rva": "0x82CA8B70",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "c_cui_story_reference_dtor",
+      "symbol": "??1c_cui_story_reference@@QAA@XZ",
+      "rva": "0x82CA8BB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F35170",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F351A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F351D0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F35338",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F35368",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F35398",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F353C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F353F8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F35428",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F35458",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/devices/device_terminals.cpp"
+    }
+  ]
+}

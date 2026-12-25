@@ -42,6 +42,9 @@ class c_object_identifier
 {
 public:
     e_object_type get_type(void) const;
+    void create_from_sky(e_object_type type, long sky_index);
+    long find_object_index(void) const;
+    long get_sky_identifier(void) const;
 
 private:
     long m_unique_id;

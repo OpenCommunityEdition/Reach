@@ -8,6 +8,7 @@
 
 /* ---------- definitions */
 
+class c_cui_screen_pipe;
 class c_cui_screen_reference
 {
 public:
@@ -17,7 +18,7 @@ public:
     void destroy(void);
 
 private:
-    void * m_vtable;
+    virtual c_cui_screen_pipe * do_create_pipe(void const * data);
     long m_handle;
 };
 

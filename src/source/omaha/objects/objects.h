@@ -107,7 +107,8 @@ struct s_object_data
     vector3d linear_velocity;
     unsigned char pad74[0x88 - 0x74];
     c_object_identifier m_object_identifier;
-    unsigned char pad90[0x3C];
+    short name_index;
+    unsigned char pad92[0x3A];
     long havok_component_index;
     long water_physics_cache_index;
     unsigned char padD4[0xDC - 0xD4];
@@ -240,6 +241,24 @@ struct s_object_definition
     long model_definition_index;
 };
 
+enum e_object_placement_flags
+{
+    _object_placement_flag_unknown6_bit = 6,
+    k_object_placement_flag_count = 12,
+};
+
+struct s_object_placement_data
+{
+    s_object_placement_data(void);
+    ~s_object_placement_data(void);
+
+    long definition_index;
+    c_object_identifier object_identifier;
+    unsigned char pad_0C[0x18 - 0x0C];
+    c_flags_no_init<e_object_placement_flags, unsigned long, k_object_placement_flag_count> flags;
+    unsigned char pad_1C[0x1A4 - 0x1C];
+};
+
 struct object_cluster_iterator
 {
     long storage[3];
@@ -268,6 +287,9 @@ extern char const * object_describe(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
+extern void object_placement_data_new(s_object_placement_data * data, long definition_index, long owner_object_index, s_damage_owner const * damage_owner);
+extern long object_new(s_object_placement_data * data);
+extern void object_set_object_index_for_name_index(short name_index, long object_index);
 extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void object_get_damage_owner(long object_index, s_damage_owner * damage_owner);
 extern e_object_source object_get_root_source(long object_index);
@@ -296,7 +318,6 @@ extern void game_state_after_load_objects_setup_structure_bsp_fake_lightprobes(l
 extern void object_set_position(long object_index, real_point3d const * position, vector3d const * forward, vector3d const * up, s_location const * location);
 extern bool object_is_running_sync_action(long object_index);
 
-extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);
 
 /* ---------- public code */
@@ -305,5 +326,7 @@ inline bool objects_move_in_progress(void)
 {
     return g_objects_move_in_progress.peek() > 0;
 }
+
+extern void object_wake(long object_index);
 
 #endif // __OBJECTS_H__

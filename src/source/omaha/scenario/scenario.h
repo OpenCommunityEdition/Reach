@@ -29,7 +29,9 @@ struct scenario
 {
     unsigned char pad_000[0x4C];
     s_tag_block structure_bsp_references;
-    unsigned char pad_058[0x9C - 0x58];
+    unsigned char pad_058[0x84 - 0x58];
+    s_tag_block sky_references;
+    unsigned char pad_090[0x9C - 0x90];
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
     unsigned char pad_0B4[0x2C4 - 0xB4];
@@ -44,11 +46,37 @@ struct scenario
     s_tag_reference sound_effect_collection;
     unsigned char pad_614[0x760 - 0x614];
     s_tag_block objectives;
+    s_tag_block designer_zones;
+    unsigned char pad_778[0x7A8 - 0x778];
+    s_tag_block cinematics;
+};
+
+struct scenario_structure_bsp_reference
+{
+    unsigned char pad_000[0x52];
+    short default_sky_index;
+    unsigned char pad_054[0x68 - 0x54];
+    s_tag_reference wind;
+    unsigned char pad_078[0xAC - 0x78];
+};
+
+struct s_scenario_sky_reference
+{
+    s_tag_reference sky;
+    unsigned char pad_010[0x2C - 0x10];
+    short name_index;
+    unsigned char pad_02E[0x30 - 0x2E];
 };
 
 struct s_scenario_zone_set
 {
-    unsigned char pad_000[0x12C];
+    unsigned char pad_000[0x114];
+    unsigned long bsp_zone_flags;
+    unsigned char pad_118[0x11C - 0x118];
+    unsigned long required_designer_zone_flags;
+    unsigned long forbidden_designer_zone_flags;
+    unsigned long cinematic_zone_flags;
+    unsigned char pad_128[0x12C - 0x128];
     long new_audibility_index;
     unsigned char pad_130[0x13C - 0x130];
 };
@@ -313,6 +341,7 @@ extern void scenario_recalculate_all_bsp_geometry_flags(void);
 // class c_static_string<256> scenario_game_state_describe(struct s_scenario_game_state const *);
 extern void scenario_handle_tag_resource_lock(long thread_index);
 extern void scenario_handle_tag_resource_unlock(long thread_index);
+extern bool scenario_use_designer_zones(void);
 // void scenario_alias_tag_resource_shortcuts_to_thread(long);
 // void scenario_clear_tag_resource_shortcuts_in_thread(long);
 // bool scenario_is_in_space(void);

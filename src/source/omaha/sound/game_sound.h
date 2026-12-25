@@ -71,4 +71,6 @@ enum e_campaign_unspatialized_sound
 
 extern long unspatialized_campaign_impulse_sound_new(e_campaign_unspatialized_sound sound, float volume);
 
+extern void scripted_sound_new(long sound_index, long object_index, float scale);
+
 #endif // __GAME_SOUND_H__

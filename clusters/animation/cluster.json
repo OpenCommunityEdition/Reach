@@ -1,0 +1,271 @@
+{
+  "cluster": "animation",
+  "description": "Model animation accessors, keyframe and event queries, and shared animation management (37 functions, 8568B .text)",
+  "tus": [
+    "src/source/omaha/animations/animation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation.h"
+  ],
+  "functions": [
+    {
+      "name": "clear@c_shared_model_animation",
+      "symbol": "?clear@c_shared_model_animation@@QAAXXZ",
+      "rva": "0x83238f80",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "clear@c_model_animation",
+      "symbol": "?clear@c_model_animation@@QAAXXZ",
+      "rva": "0x832391a0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "reset_to_default_compression_settings@c_model_animation",
+      "symbol": "?reset_to_default_compression_settings@c_model_animation@@QAAXXZ",
+      "rva": "0x83239248",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_default_compression_settings@c_model_animation",
+      "symbol": "?get_default_compression_settings@c_model_animation@@QBA?AV?$c_enum@W4e_animation_compression_settings@@D$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x832394b8",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "create_shared_animation@c_model_animation",
+      "symbol": "?create_shared_animation@c_model_animation@@QAA_NXZ",
+      "rva": "0x83239710",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_writable_shared_animation@c_model_animation",
+      "symbol": "?get_writable_shared_animation@c_model_animation@@QAAPAVc_shared_model_animation@@XZ",
+      "rva": "0x832397b8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "clear_shared_animation@c_model_animation",
+      "symbol": "?clear_shared_animation@c_model_animation@@QAAXXZ",
+      "rva": "0x83239850",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "remove_shared_animation@c_model_animation",
+      "symbol": "?remove_shared_animation@c_model_animation@@QAAXXZ",
+      "rva": "0x832398e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "clear_shared_animation_reference@c_model_animation",
+      "symbol": "?clear_shared_animation_reference@c_model_animation@@QAAXXZ",
+      "rva": "0x83239918",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "set_shared_animation_reference@c_model_animation",
+      "symbol": "?set_shared_animation_reference@c_model_animation@@QAAXJJ@Z",
+      "rva": "0x83239950",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_name_string@c_model_animation",
+      "symbol": "?get_name_string@c_model_animation@@QBAPBDXZ",
+      "rva": "0x83239a58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_frame_position_from_blend_marker_and_fraction@c_model_animation",
+      "symbol": "?get_frame_position_from_blend_marker_and_fraction@c_model_animation@@QBAMJM@Z",
+      "rva": "0x83239a88",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_blend_range_frame_count@c_model_animation",
+      "symbol": "?get_blend_range_frame_count@c_model_animation@@QBAMMPAM0PAJ@Z",
+      "rva": "0x83239be8",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_blend_range_marker_and_playback_fraction@c_model_animation",
+      "symbol": "?get_blend_range_marker_and_playback_fraction@c_model_animation@@QBA_NMPAJPAM@Z",
+      "rva": "0x83239e18",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_total_keyframe_events@c_model_animation",
+      "symbol": "?get_total_keyframe_events@c_model_animation@@QBAJXZ",
+      "rva": "0x83239f78",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_keyframe_event@c_model_animation",
+      "symbol": "?get_keyframe_event@c_model_animation@@QBAPBUs_frame_event@@J@Z",
+      "rva": "0x83239fd0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_total_sound_events@c_model_animation",
+      "symbol": "?get_total_sound_events@c_model_animation@@QBAJXZ",
+      "rva": "0x8323a0d8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_sound_events@c_model_animation",
+      "symbol": "?get_sound_events@c_model_animation@@QBAABUs_tag_block@@XZ",
+      "rva": "0x8323a130",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_sound_event@c_model_animation",
+      "symbol": "?get_sound_event@c_model_animation@@QBAPBUs_sound_event@@J@Z",
+      "rva": "0x8323a318",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_total_effect_events@c_model_animation",
+      "symbol": "?get_total_effect_events@c_model_animation@@QBAJXZ",
+      "rva": "0x8323a420",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_effect_event@c_model_animation",
+      "symbol": "?get_effect_event@c_model_animation@@QBAPBUs_effect_event@@J@Z",
+      "rva": "0x8323a478",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_total_dialogue_events@c_model_animation",
+      "symbol": "?get_total_dialogue_events@c_model_animation@@QBAJXZ",
+      "rva": "0x8323a580",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_dialogue_events@c_model_animation",
+      "symbol": "?get_dialogue_events@c_model_animation@@QBAABUs_tag_block@@XZ",
+      "rva": "0x8323a5d8",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_dialogue_event@c_model_animation",
+      "symbol": "?get_dialogue_event@c_model_animation@@QBAPBUs_dialogue_event@@J@Z",
+      "rva": "0x8323a7c0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "find_first_key_of_type@c_model_animation",
+      "symbol": "?find_first_key_of_type@c_model_animation@@QBAFV?$c_enum@W4e_animation_frame_event_types@@F$0A@$0BH@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8323a8c8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "find_next_key_of_type@c_model_animation",
+      "symbol": "?find_next_key_of_type@c_model_animation@@QBAFV?$c_enum@W4e_animation_frame_event_types@@F$0A@$0BH@Us_default_enum_string_resolver@@@@F_N@Z",
+      "rva": "0x8323a978",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "find_most_recent_key_of_type@c_model_animation",
+      "symbol": "?find_most_recent_key_of_type@c_model_animation@@QBAFV?$c_enum@W4e_animation_frame_event_types@@F$0A@$0BH@Us_default_enum_string_resolver@@@@M_NPAM@Z",
+      "rva": "0x8323aa90",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "find_first_sound_event@c_model_animation",
+      "symbol": "?find_first_sound_event@c_model_animation@@QBAFPAJ@Z",
+      "rva": "0x8323ac20",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "find_first_match_key@c_model_animation",
+      "symbol": "?find_first_match_key@c_model_animation@@QBAFPAV?$c_enum@W4e_animation_frame_event_types@@F$0A@$0BH@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8323aca0",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_last_frame_index@c_model_animation",
+      "symbol": "?get_last_frame_index@c_model_animation@@QBAMXZ",
+      "rva": "0x8323adb8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_frame_position_from_playback_ratio@c_model_animation",
+      "symbol": "?get_frame_position_from_playback_ratio@c_model_animation@@QBAMM@Z",
+      "rva": "0x8323ae00",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_playback_ratio_from_frame_position@c_model_animation",
+      "symbol": "?get_playback_ratio_from_frame_position@c_model_animation@@QBAMM@Z",
+      "rva": "0x8323af08",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_authored_duration@c_model_animation",
+      "symbol": "?get_authored_duration@c_model_animation@@QBAMXZ",
+      "rva": "0x8323b020",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "get_average_angular_rate@c_model_animation",
+      "symbol": "?get_average_angular_rate@c_model_animation@@QBAMXZ",
+      "rva": "0x8323b078",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_animation_user_flags@@G$0P@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8323b108",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_animation_production_flags@@G$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8323b120",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_animation_internal_flags@@G$09Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8323b138",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/animations/animation.cpp"
+    }
+  ]
+}

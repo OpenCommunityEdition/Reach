@@ -1,8 +1,10 @@
 #pragma once
-#ifndef __LIFE_CYCLE_STATE_HANDLER_H__
-#define __LIFE_CYCLE_STATE_HANDLER_H__
+#ifndef __NETWORKINGLIB_LIFE_CYCLE_STATE_HANDLER_H__
+#define __NETWORKINGLIB_LIFE_CYCLE_STATE_HANDLER_H__
 
 /* ---------- headers */
+
+#include "omaha\networking\logic\life_cycle\life_cycle_state_handler.h"
 
 /* ---------- constants */
 
@@ -14,5 +16,5 @@
 
 /* ---------- public code */
 
-#endif // __LIFE_CYCLE_STATE_HANDLER_H__
+#endif // __NETWORKINGLIB_LIFE_CYCLE_STATE_HANDLER_H__
 

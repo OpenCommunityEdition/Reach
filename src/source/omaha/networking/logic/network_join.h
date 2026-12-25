@@ -13,6 +13,8 @@
 /* ---------- prototypes */
 
 extern e_network_join_queue_mode network_join_get_join_queue_mode(void);
+extern bool network_join_is_join_to_squad_in_progress(void);
+extern bool network_join_is_leaving_or_will_leave_group(void);
 
 /* ---------- globals */
 

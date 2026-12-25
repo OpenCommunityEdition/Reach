@@ -191,6 +191,8 @@ extern bool network_life_cycle_game_is_in_progress(void);
 extern bool network_life_cycle_in_game(void);
 extern bool network_life_cycle_in_group_session(c_network_session ** out_session);
 extern bool network_life_cycle_in_squad_session(c_network_session ** out_session);
+extern bool network_life_cycle_in_target_session(c_network_session ** out_session);
+extern bool network_life_cycle_in_matchmaking(void);
 extern bool network_session_interface_get_squad_session(c_network_session ** out_session);
 extern bool network_life_cycle_get_channel_manager(c_network_channel_manager ** out_channel_manager);
 extern e_life_cycle_state network_life_cycle_get_state(void);

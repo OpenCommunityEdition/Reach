@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T10:41:35Z",
+  "updated_at": "2026-12-25T10:52:02Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1294,6 +1294,11 @@
       "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_helpers.cpp",
       "category": "dead_branch",
       "reason": "89/93 (36,628B of 43,136B) with natural source. all_peers_have_main_menu_ready @ 0x82aec378 has a second, unreachable b between the switch dispatch and the first case; only a doubled break reproduces it. update_simulation_aborted @ 0x82aecd40 evaluates a 4-call || chain whose last result is never compared (empty if). setup_initial_participants @ 0x82ae99c0 and pick_teams_internal @ 0x82aee4e0 also need renames in network_session_parameters.h (nested m_parameters) and network_session_membership.h (player_data). Source on local branch claude/n48 @ d80ac740"
+    },
+    {
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "59/60 (11,244B). transport_security_initialize @ 0x8287fd10 passes the address of transport_secure_address_reset_for_new_networking_mode (0x82880318), defined in the same TU; the frozen oracle rejects any non-ADDR32 relocation in the referenced body, though no instruction differs. The same function also needs an unused XNADDR local. Source on local branch claude/q04 @ a4cc9ad3"
     }
   ],
   "sprint_clusters": [
@@ -3935,6 +3940,87 @@
       "text_bytes": 17908,
       "commit": "e91b70c4",
       "batch": "claude-batch-09"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_select_host",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_select_host.cpp",
+      "matched_functions": 28,
+      "total_functions": 28,
+      "text_bytes": 5800,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "life_cycle_handler_matchmaking_start",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_matchmaking_start.cpp",
+      "matched_functions": 39,
+      "total_functions": 39,
+      "text_bytes": 12384,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "life_cycle_handler_none",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_handler_none.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "text_bytes": 3680,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "life_cycle_matchmaking_quality",
+      "tu_file": "src/source/omaha/networking/logic/life_cycle/life_cycle_matchmaking_quality.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 5320,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "network_broadcast_search",
+      "tu_file": "src/source/omaha/networking/logic/network_broadcast_search.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 6348,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "network_message_gateway",
+      "tu_file": "src/source/omaha/networking/messages/network_message_gateway.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "text_bytes": 9696,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "network_session_manager",
+      "tu_file": "src/source/omaha/networking/session/network_session_manager.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "text_bytes": 3956,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "telnet_console",
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 4164,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
+    },
+    {
+      "cluster": "transport_address",
+      "tu_file": "src/source/omaha/networking/transport/transport_address.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 2864,
+      "commit": "c8163634",
+      "batch": "claude-batch-10"
     }
   ]
 }

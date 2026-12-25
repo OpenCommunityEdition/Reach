@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "foundation\baselib\datatypes\static_stack.h"
+
 /* ---------- constants */
 
 enum e_event_level;
@@ -47,6 +50,20 @@ public:
     virtual e_output_user_choice handle_ask_user_with_timeout(char const * title, char const * message, e_output_user_query query_type, long timeout_milliseconds, e_output_user_choice timeout_choice);
 };
 
+class c_output_handler_registry
+{
+    friend class c_output_handler_iterator;
+
+public:
+    static void attach_handler(c_output_handler * handler);
+    static void detach_handler(c_output_handler * handler);
+    static bool active(void);
+
+protected:
+    static long const k_maximum_output_handlers = 8;
+    static c_static_stack<c_output_handler *, k_maximum_output_handlers> g_handlers;
+};
+
 class c_output_handler_iterator
 {
 public:
@@ -65,4 +82,3 @@ private:
 /* ---------- public code */
 
 #endif // __OUTPUT_HANDLER_H__
-

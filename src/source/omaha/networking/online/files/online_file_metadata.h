@@ -16,7 +16,7 @@ struct s_online_file_general_metadata
 {
     unsigned __int64 unique_id;
     c_enum_no_init<e_content_item_type, char, k_content_item_type_none, k_content_item_type_count> type;
-    unsigned char m_pad_9;
+    unsigned char tag_count;
     char megalo_category_index;
     unsigned char m_pad_b;
     unsigned long file_size;

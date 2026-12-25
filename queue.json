@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:20:28Z",
+  "updated_at": "2026-12-25T11:29:10Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4282,6 +4282,87 @@
       "text_bytes": 4268,
       "commit": "07fb2b12",
       "batch": "claude-batch-11"
+    },
+    {
+      "cluster": "game_helpers",
+      "tu_file": "src/source/omaha/toolbox/game_helpers.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 1140,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "chunk_persist_stream_helpers",
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_stream_helpers.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 1536,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "recorded_animation_initialize",
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_initialize.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 1524,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "recorded_animation_playback_v1",
+      "tu_file": "src/source/omaha/cutscene/recorded_animation_playback_v1.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "text_bytes": 6096,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "scenario_mostly_guaranteed_allocator",
+      "tu_file": "src/source/omaha/scenario/scenario_mostly_guaranteed_allocator.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 1180,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "scenario_zone_resource_attachment",
+      "tu_file": "src/source/omaha/scenario/scenario_zone_resource_attachment.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 636,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "user_interface_rewards",
+      "tu_file": "src/source/interfacelib/user_interface_rewards.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 2764,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "file_browser_refresh_data",
+      "tu_file": "src/source/interfacelib/file_browser_refresh_data.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 2832,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "chud_minimap",
+      "tu_file": "src/source/interfacelib/chud_minimap.cpp",
+      "matched_functions": 23,
+      "total_functions": 23,
+      "text_bytes": 2460,
+      "commit": "f6db4e6",
+      "batch": "claude-remote-batch-03"
     }
   ],
   "purviews": {

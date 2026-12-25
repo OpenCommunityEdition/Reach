@@ -65,6 +65,7 @@ public:
         return m_string;
     }
     void null_terminate(void);
+    char * from_tag(unsigned long tag);
     char const * print(char const * format, ...);
     void print_va(char const * format, va_list list);
     char const * append_print(char const * format, ...);

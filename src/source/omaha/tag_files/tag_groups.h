@@ -107,6 +107,7 @@ extern class c_tag_group_dictionary * tag_groups_get_default_dictionary(void);
 extern void build_byte_swap_codes_for_block_definition(s_tag_block_definition * block_definition, c_allocation_interface * allocator);
 extern void destroy_byte_swap_codes_for_struct_definition_nonrecursive(s_tag_struct_definition * struct_definition, c_allocation_interface * allocator);
 extern void verify_block_field_definitions(s_tag_block_definition * block_definition, c_tag_identifier_unique_set * unique_identifiers);
+extern bool reference_points_somewhere(s_tag_reference const * reference);
 
 /* ---------- globals */
 

@@ -4,11 +4,45 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\persist.h"
 #include "omaha\tag_files\files.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_simple_persist_stream_base :
+    public c_persist_stream
+{
+public:
+    c_simple_persist_stream_base(void);
+    c_simple_persist_stream_base(bool needs_byteswapping);
+    virtual bool needs_byteswapping(void);
+    virtual void set_needs_byteswapping(bool needs_byteswapping);
+
+private:
+    bool m_needs_byteswapping;
+};
+
+class c_used_size_only_stream :
+    public c_simple_persist_stream_base
+{
+public:
+    c_used_size_only_stream(void);
+    virtual bool read(void * buffer, unsigned long size);
+    virtual bool write(void const * buffer, unsigned long size);
+    virtual bool write_extend_to_position(void);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long position);
+    virtual bool get_absolute_position(unsigned long * out_position);
+    virtual bool get_total_size(unsigned long * out_total_size);
+    unsigned long get_used_size(void) const;
+
+private:
+    unsigned long m_write_count;
+    unsigned long m_total_size;
+    unsigned long m_position;
+};
 
 class c_simple_file_persist_stream
 {

@@ -1,0 +1,68 @@
+{
+  "cluster": "tag_reference_editor",
+  "description": "Tag reference field editor: persist chunk read, write, create and dispose (8 functions, 1916B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.h"
+  ],
+  "functions": [
+    {
+      "name": "write@c_tag_reference_editor",
+      "symbol": "?write@c_tag_reference_editor@@UAA_NPAX0PBXPAVc_persist_chunk_writer@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x83648c98",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    },
+    {
+      "name": "create@c_tag_reference_editor",
+      "symbol": "?create@c_tag_reference_editor@@UAA_NPAXPBXPAVc_tag_persist_context@@@Z",
+      "rva": "0x83648ea8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    },
+    {
+      "name": "dispose@c_tag_reference_editor",
+      "symbol": "?dispose@c_tag_reference_editor@@UAAXPAXPBXPAVc_tag_persist_context@@@Z",
+      "rva": "0x83648f50",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    },
+    {
+      "name": "read@c_tag_reference_editor",
+      "symbol": "?read@c_tag_reference_editor@@UAA_NPAXPBUs_tag_struct_definition@@0PBXPBUs_persist_chunk_header@@PAVc_persist_stream@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x83648fd0",
+      "size_bytes": 660,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    },
+    {
+      "name": "write_to_stream@c_tag_reference_editor",
+      "symbol": "?write_to_stream@c_tag_reference_editor@@CA_NPAVc_persist_stream@@PAUs_tag_reference@@@Z",
+      "rva": "0x83649268",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    },
+    {
+      "name": "get_default_tag_reference_editor",
+      "symbol": "?get_default_tag_reference_editor@@YAPAVc_tag_field_editor@@XZ",
+      "rva": "0x836493b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    },
+    {
+      "name": "c_tag_reference_editor_ctor",
+      "symbol": "??0c_tag_reference_editor@@QAA@XZ",
+      "rva": "0x836493c0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    },
+    {
+      "name": "__Eg_tag_reference_editor",
+      "symbol": "??__Eg_tag_reference_editor@@YAXXZ",
+      "rva": "0x84ff15b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp"
+    }
+  ]
+}

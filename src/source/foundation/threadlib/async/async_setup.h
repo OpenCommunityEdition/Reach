@@ -57,6 +57,7 @@ extern long async_setup_get_total_tasks_added(void);
 extern long async_setup_increment_total_tasks_added(void);
 extern long async_setup_get_thread_work_delay(long thread_index);
 extern c_async_profile_interface * async_setup_get_registered_profiler(void);
+extern s_async_task_id async_add_task_to_work_list_ordered(s_async_thread_context * thread_context, t_thread_safe_list<s_async_task_element>::s_list_element * task_element);
 extern long async_setup_get_encoding_bit_count_for_thread_indices(void);
 
 /* ---------- globals */

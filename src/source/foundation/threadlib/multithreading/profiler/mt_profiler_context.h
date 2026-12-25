@@ -9,6 +9,7 @@
 enum e_mt_color
 {
     _mt_color_10 = 10,
+    _mt_color_12 = 12,
 };
 
 /* ---------- definitions */

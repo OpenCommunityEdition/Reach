@@ -15,6 +15,16 @@ struct s_virtual_guard_block
     s_synchronization_handle handle;
 };
 
+class c_virtual_guard_block_scope
+{
+public:
+    c_virtual_guard_block_scope(s_virtual_guard_block guard);
+    ~c_virtual_guard_block_scope(void);
+
+private:
+    s_virtual_guard_block m_guard;
+};
+
 /* ---------- prototypes */
 
 extern void virtual_guard_block_enter(s_virtual_guard_block guard);

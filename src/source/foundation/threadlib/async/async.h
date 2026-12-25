@@ -20,7 +20,8 @@ enum e_async_completion
 {
     _async_completion_done = 0,
     _async_completion_retry = 1,
-    _async_completion_exit_thread = 2
+    _async_completion_exit_thread = 2,
+    k_async_completion_count = 3
 };
 
 enum e_async_block_if_full

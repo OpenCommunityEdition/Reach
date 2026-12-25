@@ -1,0 +1,40 @@
+{
+  "cluster": "async_thread",
+  "description": "async worker thread tick and profiler indices (4 functions, 2268B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/async/async_thread.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/async/async_thread.h"
+  ],
+  "functions": [
+    {
+      "name": "get_profile_index",
+      "symbol": "?get_profile_index@@YAAAGK@Z",
+      "rva": "0x84bf0fe0",
+      "size_bytes": 1412,
+      "tu_file": "src/source/foundation/threadlib/async/async_thread.cpp"
+    },
+    {
+      "name": "async_thread_tick",
+      "symbol": "?async_thread_tick@@YA_NPAX@Z",
+      "rva": "0x84bf1568",
+      "size_bytes": 748,
+      "tu_file": "src/source/foundation/threadlib/async/async_thread.cpp"
+    },
+    {
+      "name": "c_virtual_guard_block_scope_ctor",
+      "symbol": "??0c_virtual_guard_block_scope@@QAA@Us_virtual_guard_block@@@Z",
+      "rva": "0x84bf1858",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/threadlib/async/async_thread.cpp"
+    },
+    {
+      "name": "c_virtual_guard_block_scope_dtor",
+      "symbol": "??1c_virtual_guard_block_scope@@QAA@XZ",
+      "rva": "0x84bf1898",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/async/async_thread.cpp"
+    }
+  ]
+}

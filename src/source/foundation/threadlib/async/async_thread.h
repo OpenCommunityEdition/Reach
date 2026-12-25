@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool async_thread_tick(void * context);
+
 /* ---------- globals */
 
 /* ---------- public code */

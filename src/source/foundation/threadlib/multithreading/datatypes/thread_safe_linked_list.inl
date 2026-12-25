@@ -126,6 +126,14 @@ struct t_thread_safe_list
         }
         assert_tag_debug_untracked_jul_11_2011(212, element->next != element);
     }
+
+    void add_element_to_front(s_list_element * element)
+    {
+        lock();
+        element->next = m_head;
+        m_head = element;
+        unlock();
+    }
 };
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -1,0 +1,139 @@
+{
+  "cluster": "scenario_map_variant_blf",
+  "description": "map variant BLF chunk and file (de)serialize, bitstream encode/decode with incremental hash check, and extract-from-buffer: 9 own funcs plus the 9 network_session_parameter mask ??__E initializers from the include (6504 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_map_variant_blf.h",
+    "src/source/omaha/scenario/scenario_map_variant.h"
+  ],
+  "functions": [
+    {
+      "name": "s_blffile_map_variant::copy_to_and_validate",
+      "symbol": "?copy_to_and_validate@s_blffile_map_variant@@QBA_NPAVc_map_variant@@PA_N@Z",
+      "rva": "0x8312F718",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "s_blffile_hopper_map_variant::copy_to_and_validate",
+      "symbol": "?copy_to_and_validate@s_blffile_hopper_map_variant@@QBA_NPAVc_map_variant@@PA_N@Z",
+      "rva": "0x8312F758",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "s_blffile_hopper_map_variant::serialize",
+      "symbol": "?serialize@s_blffile_hopper_map_variant@@QBAXPAEPAJ@Z",
+      "rva": "0x8312F798",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "s_blffile_hopper_map_variant::deserialize",
+      "symbol": "?deserialize@s_blffile_hopper_map_variant@@QAA_NPBEJ@Z",
+      "rva": "0x8312F8D0",
+      "size_bytes": 1180,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_map_variant::serialize",
+      "symbol": "?serialize@s_blf_chunk_map_variant@@QBAXPAEPAJ@Z",
+      "rva": "0x8312FD70",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_map_variant::deserialize",
+      "symbol": "?deserialize@s_blf_chunk_map_variant@@QAAXPBEJ@Z",
+      "rva": "0x8312FF78",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_map_variant::encode_from",
+      "symbol": "?encode_from@s_blf_chunk_map_variant@@QAAXPBVc_map_variant@@@Z",
+      "rva": "0x831300F8",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_map_variant::decode_to",
+      "symbol": "?decode_to@s_blf_chunk_map_variant@@QBA_NPAVc_map_variant@@@Z",
+      "rva": "0x83130398",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "extract_map_variant_from_blf_buffer",
+      "symbol": "?extract_map_variant_from_blf_buffer@@YA_NPBDJPAVc_map_variant@@PA_N@Z",
+      "rva": "0x83130588",
+      "size_bytes": 612,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F845A0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F84640",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F84670",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F84850",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F84868",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F84BE8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F84D18",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F84D30",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F84DA0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_blf.cpp"
+    }
+  ]
+}

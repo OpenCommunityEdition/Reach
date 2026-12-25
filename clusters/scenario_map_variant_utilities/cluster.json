@@ -1,0 +1,200 @@
+{
+  "cluster": "scenario_map_variant_utilities",
+  "description": "Sandbox object-property value-pair lookups, the map/game-variant compatibility check and the megalo object-bitvector-vs-level check, plus c_static_stack<c_object_filter,16>, c_big_flags_typed_no_init<long,2048> and c_enum_no_init instantiations and 11 header dynamic initializers (26 functions, 6592 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_map_variant_utilities.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/foundation/baselib/datatypes/static_stack.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/blamlib/megalogamengine_map_objects.h",
+    "src/source/omaha/scenario/scenario_map_variant.h",
+    "src/source/omaha/main/levels.h"
+  ],
+  "functions": [
+    {
+      "name": "map_variant_value_pair_get_value_index",
+      "symbol": "?map_variant_value_pair_get_value_index@@YAJJJ@Z",
+      "rva": "0x83136C88",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "map_variant_value_pair_get_value_index",
+      "symbol": "?map_variant_value_pair_get_value_index@@YAJJM@Z",
+      "rva": "0x83136EC8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "map_variant_value_pair_get_real",
+      "symbol": "?map_variant_value_pair_get_real@@YAMJJ@Z",
+      "rva": "0x831370A8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "map_variant_value_pair_get_integer",
+      "symbol": "?map_variant_value_pair_get_integer@@YAJJJ@Z",
+      "rva": "0x83137230",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "map_variant_value_pair_get_string_id",
+      "symbol": "?map_variant_value_pair_get_string_id@@YAJJJ@Z",
+      "rva": "0x83137390",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "map_variant_compatible_with_game_variant",
+      "symbol": "?map_variant_compatible_with_game_variant@@YA_NPBVc_map_variant@@PBVc_game_variant@@@Z",
+      "rva": "0x831373A0",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "check_multiplayer_object_bitvector_for_map",
+      "symbol": "?check_multiplayer_object_bitvector_for_map@@YA_NPBV?$c_big_flags_typed_no_init@J$0IAA@@@W4e_map_id@@@Z",
+      "rva": "0x83137530",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "?count@?$c_static_stack@Vc_object_filter@@$0BA@@@QBAJXZ",
+      "symbol": "?count@?$c_static_stack@Vc_object_filter@@$0BA@@@QBAJXZ",
+      "rva": "0x83137760",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "?get_element@?$c_static_stack@Vc_object_filter@@$0BA@@@QBAABVc_object_filter@@J@Z",
+      "symbol": "?get_element@?$c_static_stack@Vc_object_filter@@$0BA@@@QBAABVc_object_filter@@J@Z",
+      "rva": "0x83137770",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_text_value_pair_parameter_type@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_text_value_pair_parameter_type@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_text_value_pair_parameter_type@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_text_value_pair_parameter_type@@@Z",
+      "rva": "0x83137800",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "?valid@?$c_static_stack@Vc_object_filter@@$0BA@@@QBA_NJ@Z",
+      "symbol": "?valid@?$c_static_stack@Vc_object_filter@@$0BA@@@QBA_NJ@Z",
+      "rva": "0x83137830",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "?valid@?$c_static_stack@Vc_object_filter@@$0BA@@@QBA_NXZ",
+      "symbol": "?valid@?$c_static_stack@Vc_object_filter@@$0BA@@@QBA_NXZ",
+      "rva": "0x831378E8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "?and_not@?$c_big_flags_typed_no_init@J$0IAA@@@QAAXPBV1@@Z",
+      "symbol": "?and_not@?$c_big_flags_typed_no_init@J$0IAA@@@QAAXPBV1@@Z",
+      "rva": "0x83137930",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "?and_not_range@?$c_big_flags_typed_no_init@J$0IAA@@@QAAXPBV1@JJ@Z",
+      "symbol": "?and_not_range@?$c_big_flags_typed_no_init@J$0IAA@@@QAAXPBV1@JJ@Z",
+      "rva": "0x83137968",
+      "size_bytes": 876,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0IAA@@@KAKJ@Z",
+      "symbol": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0IAA@@@KAKJ@Z",
+      "rva": "0x83137CD8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F86108",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F861A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F861D8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F863B8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F863D0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F86750",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F86880",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F86898",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F86908",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F869D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F86A00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_utilities.cpp"
+    }
+  ]
+}

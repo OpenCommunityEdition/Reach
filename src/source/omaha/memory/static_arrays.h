@@ -543,6 +543,8 @@ public:
     c_big_flags_typed_no_init & operator<<=(long shift);
     c_big_flags_typed_no_init & operator>>=(long shift);
     c_big_flags_typed_no_init & operator&=(c_big_flags_typed_no_init const & rhs);
+    void and_not(c_big_flags_typed_no_init const * rsa);
+    void and_not_range(c_big_flags_typed_no_init const * rsa, long first_bit, long last_bit);
     unsigned long const * get_bits_direct(void) const
     {
         return m_storage;
@@ -964,6 +966,45 @@ long required_encoding_bits_for_enum(t_enum enum_value)
         (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 64 ? 6 :
         (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 128 ? 7 :
         (t_enum::k_enum_max_value_plus_one - t_enum::k_enum_min_value) <= 256 ? 8 : 16;
+}
+
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::and_not(c_big_flags_typed_no_init const * rsa)
+{
+    and_not_range(rsa, 0, k_maximum_count - 1);
+}
+
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::and_not_range(c_big_flags_typed_no_init const * rsa, long first_bit, long last_bit)
+{
+    long first_chunk_index = bit_index_to_flag_chunk_index(first_bit);
+    long last_chunk_index = bit_index_to_flag_chunk_index(last_bit);
+#line 2974
+    assert_tag_debug_untracked_jul_11_2011(2974, valid_bit(first_bit));
+#line 2975
+    assert_tag_debug_untracked_jul_11_2011(2975, valid_bit(last_bit));
+#line 2976
+    assert_tag_debug_untracked_jul_11_2011(2976, valid());
+#line 2977
+    assert_tag_debug_untracked_jul_11_2011(2977, rsa->valid());
+    if (first_chunk_index == last_chunk_index)
+    {
+        unsigned long mask = get_mask_of_second_slice_of_chunk_inclusive(first_bit) & get_mask_of_first_slice_of_chunk_inclusive(last_bit);
+        m_storage[first_chunk_index] = m_storage[first_chunk_index] & ~(rsa->m_storage[first_chunk_index] | ~mask);
+    }
+    else
+    {
+        unsigned long first_slice_mask = get_mask_of_second_slice_of_chunk_inclusive(first_bit);
+        m_storage[first_chunk_index] = m_storage[first_chunk_index] & ~(rsa->m_storage[first_chunk_index] | ~first_slice_mask);
+        unsigned long last_slice_mask = get_mask_of_first_slice_of_chunk_inclusive(first_bit);
+        m_storage[last_chunk_index] = m_storage[last_chunk_index] & ~(rsa->m_storage[last_chunk_index] | ~last_slice_mask);
+        for (long chunk_index = first_chunk_index + 1; chunk_index < last_chunk_index; chunk_index++)
+        {
+            m_storage[chunk_index] = m_storage[chunk_index] & ~rsa->m_storage[chunk_index];
+        }
+    }
+#line 3009
+    assert_tag_debug_untracked_jul_11_2011(3009, valid());
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -91,6 +91,12 @@ public:
         return m_elements[index];
     }
 
+    t_type const & get_element(long index) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(39, valid(index));
+        return m_elements[index];
+    }
+
     t_type & get_element(long index)
     {
         assert_tag_debug_untracked_jul_11_2011(40, valid(index));

@@ -35,6 +35,8 @@ public:
     void set_name(wchar_t const * name);
     s_content_item_metadata * get_metadata(void);
     unsigned __int64 get_unique_id(void) const;
+    bool is_built_from_scenario(void) const;
+    void create_default(e_map_id map_id);
 
 private:
     unsigned char m_data_00[0x2B0];

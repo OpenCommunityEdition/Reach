@@ -26,6 +26,7 @@ enum e_game_engine_type
 class c_bitstream;
 struct s_content_item_metadata;
 class c_game_engine_map_override_options;
+enum e_map_id;
 struct s_custom_game_engine_definition;
 
 struct s_game_engine_base_variant_definition
@@ -107,6 +108,7 @@ public:
     bool is_valid(void) const;
 
     s_custom_game_engine_definition const * get_game_engine(void) const;
+    bool allowed_on_default_map(e_map_id map_id) const;
 
     long get_category_index(void) const
     {
@@ -131,6 +133,7 @@ public:
     e_game_engine_type get_game_engine_index(void) const;
     c_game_engine_base_variant const * get_active_variant(void) const;
     c_game_engine_custom_variant const * get_custom_variant(void) const;
+    bool is_custom_variant(void) const;
     unsigned __int64 get_unique_id(void) const;
 
 private:

@@ -4,11 +4,24 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+enum e_map_id;
+
+struct s_level_datum
+{
+    unsigned char m_data_000[0x35C];
+    c_big_flags_typed_no_init<long, 2048> multiplayer_object_types; // 0x35C
+    unsigned char m_data_45C[0x470 - 0x45C];
+};
+
 /* ---------- prototypes */
+
+extern bool levels_try_and_get_multiplayer_map(e_map_id map_id, s_level_datum * level);
 
 /* ---------- globals */
 

@@ -1,0 +1,54 @@
+{
+  "cluster": "catmull_spline",
+  "description": "Catmull spline curve fitting and error evaluation (6 functions, 2056B .text)",
+  "tus": [
+    "src/source/omaha/animations/curve_codec/catmull_spline.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/curve_codec/catmull_spline.h"
+  ],
+  "functions": [
+    {
+      "name": "calculate_fitting_error@s_catmull_spline",
+      "symbol": "?calculate_fitting_error@s_catmull_spline@@QBAMJPBMPAM1@Z",
+      "rva": "0x835d3dd0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/animations/curve_codec/catmull_spline.cpp"
+    },
+    {
+      "name": "interpolate_by_index@s_catmull_spline",
+      "symbol": "?interpolate_by_index@s_catmull_spline@@QBAMJJ@Z",
+      "rva": "0x835d3f10",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/animations/curve_codec/catmull_spline.cpp"
+    },
+    {
+      "name": "index_2_time@s_catmull_spline",
+      "symbol": "?index_2_time@s_catmull_spline@@ABAMJJ@Z",
+      "rva": "0x835d3f58",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/animations/curve_codec/catmull_spline.cpp"
+    },
+    {
+      "name": "pregenerate_sample_coefficients@s_catmull_spline",
+      "symbol": "?pregenerate_sample_coefficients@s_catmull_spline@@ABAXJPAUs_catmull_coefficients@@@Z",
+      "rva": "0x835d4068",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/animations/curve_codec/catmull_spline.cpp"
+    },
+    {
+      "name": "calculate_fitting_error_fast@s_catmull_spline",
+      "symbol": "?calculate_fitting_error_fast@s_catmull_spline@@ABAMJPBMPBUs_catmull_coefficients@@PAM2@Z",
+      "rva": "0x835d4188",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/animations/curve_codec/catmull_spline.cpp"
+    },
+    {
+      "name": "fit_with_optimization@s_catmull_spline",
+      "symbol": "?fit_with_optimization@s_catmull_spline@@QAAMJPBMM@Z",
+      "rva": "0x835d4320",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/animations/curve_codec/catmull_spline.cpp"
+    }
+  ]
+}

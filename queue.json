@@ -848,6 +848,14 @@
       "text_bytes": 18004,
       "status": "ACCEPTED",
       "commit": "64cd59a"
+    },
+    {
+      "cluster": "megalogamengine",
+      "tu_file": "src/source/blamlib/megalogamengine.cpp",
+      "functions": 137,
+      "text_bytes": 24444,
+      "status": "ACCEPTED",
+      "commit": "e9ac1ef"
     }
   ]
 }

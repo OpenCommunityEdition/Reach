@@ -1,0 +1,61 @@
+{
+  "cluster": "tag_dependency_definitions",
+  "description": "tag dependency list building, alternate stream access and tag vtable shims (7 functions, 1168B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_dependency_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "build_tag_dependency_list_from_tag",
+      "symbol": "?build_tag_dependency_list_from_tag@@YA_NPBUs_tag_block@@PAU1@@Z",
+      "rva": "0x833933c8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+    },
+    {
+      "name": "add_tag_dependencies_from_block",
+      "symbol": "?add_tag_dependencies_from_block@@YA_NPBUs_tag_block@@PAUs_tag_dependency_list_definition@@@Z",
+      "rva": "0x833934c8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+    },
+    {
+      "name": "add_single_tag_dependency",
+      "symbol": "?add_single_tag_dependency@@YA_NPBUs_tag_reference@@PBUs_tag_reference_definition@@PAUs_tag_dependency_list_definition@@@Z",
+      "rva": "0x833935f8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+    },
+    {
+      "name": "tag_try_and_get_tag_dependency_list",
+      "symbol": "?tag_try_and_get_tag_dependency_list@@YAPAUs_tag_block@@J@Z",
+      "rva": "0x83393780",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+    },
+    {
+      "name": "tag_get_or_create_tag_dependency_list",
+      "symbol": "?tag_get_or_create_tag_dependency_list@@YAPAUs_tag_block@@J@Z",
+      "rva": "0x833937b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+    },
+    {
+      "name": "__Etag_dependency_block_definition_struct_definition_vtable_shim",
+      "symbol": "??__Etag_dependency_block_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbbd38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+    },
+    {
+      "name": "__Etag_dependency_list_block_struct_definition_vtable_shim",
+      "symbol": "??__Etag_dependency_list_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbbd70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp"
+    }
+  ]
+}

@@ -67,6 +67,7 @@ class c_tag_field_scanner
 public:
 	c_tag_field_scanner(s_tag_struct_definition const *struct_definition, void const *address);
 	c_tag_field_scanner(tag_field_scan_state const *state);
+	c_tag_field_scanner(s_tag_block_definition const *block_definition, void const *address);
 	void set_scan_flags(unsigned long flags);
 	void add_scan_type(e_tag_field field_type);
 	void add_all_external_aggregate_types(void);
@@ -79,6 +80,8 @@ public:
 	long base_address_offset(void) const;
 	long cache_file_address_offset(void) const;
 	unsigned long size(void) const;
+	e_tag_field type(void) const;
+	void const *definition(void) const;
 	__int64 external_element_locator_base(void) const;
 	__int64 try_to_get_external_element_locator_base(void) const;
 

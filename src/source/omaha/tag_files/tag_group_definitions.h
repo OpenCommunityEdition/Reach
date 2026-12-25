@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\byte_swapping.h"
 #include "omaha/memory/static_arrays.h"
 #include "omaha\tag_files\tag_group_series.h"
 
@@ -87,20 +88,43 @@ struct s_block_index_custom_search_definition
 
 class c_tag_struct_vtable_interface;
 
-struct s_tag_struct_runtime_data
+typedef bool (*t_legacy_field_set_upgrade_proc)(
+    unsigned long struct_tag,
+    s_tag_field const * old_fields,
+    long old_element_count,
+    long old_element_size,
+    void * old_elements,
+    s_tag_field const * new_fields,
+    long new_element_count,
+    long new_element_size,
+    void * new_elements);
+
+extern s_tag_struct_definition declare_legacy_field_set(
+    s_tag_field const * fields,
+    char const * name,
+    long struct_size,
+    long alignment_bits,
+    long unknown34,
+    t_legacy_field_set_upgrade_proc legacy_upgrade_proc);
+
+struct s_tag_struct_runtime_definition
 {
     __int64 exploded_struct_size;
     c_tag_memory_attributes memory_attributes;
-    unsigned long validation_flags;
-    unsigned long byte_swap_definition_storage[8];
-    unsigned long runtime_flags;
-    long cache_file_alignment_bits;
+    s_tag_field const *original_fields;
+    byte_swap_definition byte_swap;
+    long original_struct_size;
+    unsigned long flags;
+    s_tag_field const *combined_fields;
     long cache_file_struct_size;
-    unsigned long scan_flags[4];
-    c_big_flags_typed_no_init<long, k_tag_field_count> field_types;
+    long unknown40;
+    long field_count;
+    unsigned long unknown48;
+    long unique_index;
+    c_big_flags_typed_no_init<long, k_tag_field_count> inlined_field_types;
     c_big_flags_typed_no_init<long, k_tag_field_count> recursive_field_types;
     s_tag_struct_definition *descendent_definition;
-    s_tag_struct_definition *next_definition;
+    unsigned long unknown64;
 };
 
 struct s_tag_struct_definition
@@ -112,18 +136,18 @@ struct s_tag_struct_definition
     s_tag_persistent_identifier persistent_identifier;
     s_tag_field const *fields;
     long struct_size;
-    char const *struct_size_string;
+    char const *size_string;
     long alignment_bits;
-    long legacy_struct_tag;
-    long legacy_struct_version;
-    s_tag_struct_definition *ancestor_definition;
+    unsigned long legacy_struct_tag;
+    long unknown34;
+    t_legacy_field_set_upgrade_proc legacy_upgrade_proc;
     long legacy_version;
-    unsigned long flags;
-    void const *type_key;
-    byte_swap_definition *legacy_byte_swap_definition;
-    bool does_not_exist_in_cache_build;
+    s_tag_struct_definition *legacy_field_sets;
+    long legacy_field_set_count;
+    s_tag_struct_definition *legacy_ancestor_field_set;
+    bool is_legacy_field_set;
     c_tag_struct_vtable_interface const *struct_vtable;
-    s_tag_struct_runtime_data runtime_data;
+    s_tag_struct_runtime_definition runtime;
 
     s_tag_field const *get_fields(void) const;
     long get_struct_size(void) const;

@@ -8,6 +8,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    MAXIMUM_BITMAPS_PER_BITMAP_GROUP = 65536,
+};
+
 enum e_bitmap_type
 {
     _bitmap_type_2d = 0,
@@ -141,9 +146,46 @@ struct bitmap_data
     void * base_address;
 };
 
+struct s_tag_block_definition;
+struct s_tag_field;
+struct s_tag_struct_definition;
+
+struct s_bitmap_data_v1
+{
+    unsigned long signature;
+    short width;
+    short height;
+    short depth;
+    short type;
+    short format;
+    unsigned short flags;
+    short registration_point_x;
+    short registration_point_y;
+    short mipmap_count;
+    short pad16;
+    long pixels_offset;
+    long pad1C[5];
+};
+
 /* ---------- prototypes */
 
+extern bool load_old_bitmap(
+    unsigned long struct_tag,
+    s_tag_field const * old_fields,
+    long old_element_count,
+    long old_element_size,
+    void * old_elements,
+    s_tag_field const * new_fields,
+    long new_element_count,
+    long new_element_size,
+    void * new_elements);
+extern bool postprocess_bitmap(long tag_index, void * element, bool for_editor);
+extern void delete_bitmap(void * element);
+
 /* ---------- globals */
+
+extern s_tag_block_definition bitmap_data_block_def;
+extern s_tag_struct_definition bitmap_data_block_def_struct_definition;
 
 /* ---------- public code */
 

@@ -1,0 +1,54 @@
+{
+  "cluster": "bitmap_tag_definition",
+  "description": "Bitmap data block tag definition: legacy field set upgrade, postprocess, delete and definition initializers (6 functions, 984B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/bitmap_tag_definition.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_tag_definition.h"
+  ],
+  "functions": [
+    {
+      "name": "load_old_bitmap",
+      "symbol": "?load_old_bitmap@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x83636448",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tag_definition.cpp"
+    },
+    {
+      "name": "postprocess_bitmap",
+      "symbol": "?postprocess_bitmap@@YA_NJPAX_N@Z",
+      "rva": "0x836365a0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tag_definition.cpp"
+    },
+    {
+      "name": "delete_bitmap",
+      "symbol": "?delete_bitmap@@YAXPAX@Z",
+      "rva": "0x836365f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tag_definition.cpp"
+    },
+    {
+      "name": "__Ebitmap_data_block_field_set",
+      "symbol": "??__Ebitmap_data_block_field_set@@YAXXZ",
+      "rva": "0x84ff1290",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tag_definition.cpp"
+    },
+    {
+      "name": "__Ebitmap_data_block_def_struct_definition_vtable_shim",
+      "symbol": "??__Ebitmap_data_block_def_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84ff1310",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tag_definition.cpp"
+    },
+    {
+      "name": "__Ebitmap_data_block_def_struct_definition",
+      "symbol": "??__Ebitmap_data_block_def_struct_definition@@YAXXZ",
+      "rva": "0x84ff1348",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tag_definition.cpp"
+    }
+  ]
+}

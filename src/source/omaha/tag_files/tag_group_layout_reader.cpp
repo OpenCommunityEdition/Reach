@@ -744,9 +744,9 @@ void c_tag_layout_rebuilder::build_aggregates_prechunk(s_tag_persist_aggregate_p
         };
 
         m_struct_definitions[index] = tag_struct_definition;
-        m_struct_definitions[index].runtime_data.runtime_flags |= FLAG(6);
-        m_struct_definitions[index].runtime_data.field_types.set_all();
-        m_struct_definitions[index].runtime_data.recursive_field_types.set_all();
+        m_struct_definitions[index].runtime.flags |= FLAG(6);
+        m_struct_definitions[index].runtime.inlined_field_types.set_all();
+        m_struct_definitions[index].runtime.recursive_field_types.set_all();
 
         s_tag_block_definition block_definition =
         {
@@ -797,7 +797,7 @@ void c_tag_layout_rebuilder::build_string_lists(s_tag_persist_string_list const 
         string_list_definition.postprocess_proc = NULL;
         string_list_definition.strings = get_string_array(persist_string_list.first_string, persist_string_list.string_count);
         string_list_definition.string_count = persist_string_list.string_count;
-        memset(&string_list_definition.runtime_data, 0, sizeof(string_list_definition.runtime_data));
+        memset(&string_list_definition.source, 0, sizeof(string_list_definition.source));
     }
 }
 
@@ -832,9 +832,9 @@ void c_tag_layout_rebuilder::build_struct_definitions(s_tag_persist_struct_defin
         };
 
         m_struct_definitions[index] = struct_definition;
-        m_struct_definitions[index].runtime_data.runtime_flags |= FLAG(6);
-        m_struct_definitions[index].runtime_data.field_types.set_all();
-        m_struct_definitions[index].runtime_data.recursive_field_types.set_all();
+        m_struct_definitions[index].runtime.flags |= FLAG(6);
+        m_struct_definitions[index].runtime.inlined_field_types.set_all();
+        m_struct_definitions[index].runtime.recursive_field_types.set_all();
     }
 
     for (long index = 0; index < struct_definition_count; index++)

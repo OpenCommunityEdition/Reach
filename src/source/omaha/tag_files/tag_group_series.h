@@ -12,8 +12,18 @@ enum e_tag_field
 {
     _field_string = 0,
     _field_long_string = 1,
+    _field_char_integer = 4,
+    _field_short_integer = 5,
+    _field_long_integer = 6,
+    _field_tag = 9,
+    _field_char_enum = 10,
+    _field_enum = 11,
+    _field_word_flags = 14,
+    _field_byte_flags = 15,
+    _field_point_2d = 16,
     _field_tag_reference = 39,
     _field_block = 40,
+    _field_char_block_index = 44,
     _field_data = 50,
     _field_pad = 52,
     _field_useless_pad = 53,
@@ -48,6 +58,12 @@ template<typename t_type> class c_wrapped_array;
 struct s_block_index_custom_search_definition;
 struct s_tag_resource_definition;
 
+struct s_string_list_definition_source
+{
+    char const *file;
+    long line;
+};
+
 struct s_string_list_definition
 {
     char const *name;
@@ -55,7 +71,7 @@ struct s_string_list_definition
     char const * const *strings;
     void const *postprocess_proc;
     void const *postprocess_context;
-    unsigned long runtime_data[2];
+    s_string_list_definition_source source;
 };
 
 struct s_tag_block_definition

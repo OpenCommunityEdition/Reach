@@ -183,6 +183,7 @@ extern c_game_variant const * current_game_variant(void);
 extern bool game_engine_variant_is_valid(c_game_variant const * variant);
 extern void game_engine_variant_describe_invalidity(c_game_variant const * variant);
 extern bool game_engine_variant_has_teams(c_game_variant const * variant);
+extern c_game_variant * build_default_game_variant(c_game_variant * out_variant, e_game_engine_type game_engine_type);
 
 enum e_map_id;
 extern long game_engine_variant_get_maximum_team_count(c_game_variant const * variant, e_map_id map_id);

@@ -44,6 +44,7 @@ extern unsigned long game_get_active_structure_bsp_mask(void);
 extern long game_coop_player_count(void);
 
 extern enum e_game_mode game_mode_get(void);
+extern void game_options_setup_default_players(long player_count, struct s_game_options * options);
 
 /* ---------- globals */
 

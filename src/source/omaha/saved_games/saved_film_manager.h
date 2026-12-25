@@ -87,6 +87,7 @@ extern void saved_film_reference_set_display_name(
 extern long saved_film_manager_get_current_tick(void);
 extern long saved_film_manager_get_current_tick_estimate(void);
 extern bool saved_film_manager_seek_to_marker_hs(long marker_index);
+extern bool saved_film_manager_should_record_film(struct s_game_options const * options);
 
 /* ---------- globals */
 

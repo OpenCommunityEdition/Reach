@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\game\game_options.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern e_language get_map_language(void);
 
 /* ---------- globals */
 

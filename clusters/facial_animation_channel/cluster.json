@@ -1,0 +1,411 @@
+{
+  "cluster": "facial_animation_channel",
+  "description": "Facial animation mixing board channel (emotion, lipsync, blink and gesture blending) (57 functions, 15024B .text)",
+  "tus": [
+    "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.h"
+  ],
+  "functions": [
+    {
+      "name": "get_facial_animation_track_name",
+      "symbol": "?get_facial_animation_track_name@@YAPBDJ@Z",
+      "rva": "0x835c7d88",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "get_facial_animation_emotion_name",
+      "symbol": "?get_facial_animation_emotion_name@@YAPBDJ@Z",
+      "rva": "0x835c7dd0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "facial_animation_get_lipsync_frame_offset",
+      "symbol": "?facial_animation_get_lipsync_frame_offset@@YAJJ@Z",
+      "rva": "0x835c7e38",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "c_facial_animation_channel_ctor",
+      "symbol": "??0c_facial_animation_channel@@QAA@XZ",
+      "rva": "0x835c7ec8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "c_facial_animation_emotion_ctor",
+      "symbol": "??0c_facial_animation_emotion@@QAA@XZ",
+      "rva": "0x835c7f70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "c_facial_animation_channel_dtor",
+      "symbol": "??1c_facial_animation_channel@@QAA@XZ",
+      "rva": "0x835c7fa0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "c_facial_animation_emotion_dtor",
+      "symbol": "??1c_facial_animation_emotion@@QAA@XZ",
+      "rva": "0x835c8028",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "initialize@c_facial_animation_channel",
+      "symbol": "?initialize@c_facial_animation_channel@@QAAXXZ",
+      "rva": "0x835c8030",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "reset@c_facial_animation_channel",
+      "symbol": "?reset@c_facial_animation_channel@@QAAXXZ",
+      "rva": "0x835c8060",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "update_track_weights_from_audio@c_facial_animation_channel",
+      "symbol": "?update_track_weights_from_audio@c_facial_animation_channel@@IAAXAAUs_track_weights@@@Z",
+      "rva": "0x835c8198",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "english_cinematic_in_progress",
+      "symbol": "?english_cinematic_in_progress@@YA_NXZ",
+      "rva": "0x835c84c0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "update_facial_animation_lipsync@c_facial_animation_channel",
+      "symbol": "?update_facial_animation_lipsync@c_facial_animation_channel@@IAAXJJM@Z",
+      "rva": "0x835c8518",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "end_facial_animation_lipsync@c_facial_animation_channel",
+      "symbol": "?end_facial_animation_lipsync@c_facial_animation_channel@@IAAXJ@Z",
+      "rva": "0x835c85f0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "update@c_facial_animation_channel",
+      "symbol": "?update@c_facial_animation_channel@@IAA_NXZ",
+      "rva": "0x835c86d8",
+      "size_bytes": 2880,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "real_to_short_fixed",
+      "symbol": "?real_to_short_fixed@@YAFM@Z",
+      "rva": "0x835c9218",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "set_weight@c_facial_animation_emotion",
+      "symbol": "?set_weight@c_facial_animation_emotion@@QAAXM@Z",
+      "rva": "0x835c9248",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "get_weight@c_facial_animation_emotion",
+      "symbol": "?get_weight@c_facial_animation_emotion@@QBAMXZ",
+      "rva": "0x835c9328",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "weight_non_zero@c_facial_animation_emotion",
+      "symbol": "?weight_non_zero@c_facial_animation_emotion@@QBA_NXZ",
+      "rva": "0x835c9360",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "set_target@c_facial_animation_emotion",
+      "symbol": "?set_target@c_facial_animation_emotion@@QAAXM@Z",
+      "rva": "0x835c9398",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "get_target@c_facial_animation_emotion",
+      "symbol": "?get_target@c_facial_animation_emotion@@QBAMXZ",
+      "rva": "0x835c9478",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "set_transition@c_facial_animation_emotion",
+      "symbol": "?set_transition@c_facial_animation_emotion@@QAAXM@Z",
+      "rva": "0x835c94b0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "get_transition@c_facial_animation_emotion",
+      "symbol": "?get_transition@c_facial_animation_emotion@@QBAMXZ",
+      "rva": "0x835c94e8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "short_fixed_to_real",
+      "symbol": "?short_fixed_to_real@@YAMF@Z",
+      "rva": "0x835c9518",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "set_short_fixed_transition@c_facial_animation_emotion",
+      "symbol": "?set_short_fixed_transition@c_facial_animation_emotion@@QAAXF@Z",
+      "rva": "0x835c9550",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "get_short_fixed_transition@c_facial_animation_emotion",
+      "symbol": "?get_short_fixed_transition@c_facial_animation_emotion@@QBAFXZ",
+      "rva": "0x835c9568",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "snap_to_target@c_facial_animation_emotion",
+      "symbol": "?snap_to_target@c_facial_animation_emotion@@QAAXXZ",
+      "rva": "0x835c9578",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "append_debug_string@c_facial_animation_channel",
+      "symbol": "?append_debug_string@c_facial_animation_channel@@IBAXPBD0PADH@Z",
+      "rva": "0x835c95a0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "apply_gesture_orientations@c_facial_animation_channel",
+      "symbol": "?apply_gesture_orientations@c_facial_animation_channel@@IAAXPBUrender_model_definition@@MJJPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z",
+      "rva": "0x835c96a0",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "apply_node_orientations@c_facial_animation_channel",
+      "symbol": "?apply_node_orientations@c_facial_animation_channel@@IAAXPBUrender_model_definition@@MPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z",
+      "rva": "0x835c9910",
+      "size_bytes": 4952,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "setup_channel@c_facial_animation_channel",
+      "symbol": "?setup_channel@c_facial_animation_channel@@QAA_NPBVc_facial_animation_channel_settings@@@Z",
+      "rva": "0x835cac68",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "set_target_emotion@c_facial_animation_channel",
+      "symbol": "?set_target_emotion@c_facial_animation_channel@@QAAXJMM@Z",
+      "rva": "0x835cad38",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "set_target_emotion_by_name@c_facial_animation_channel",
+      "symbol": "?set_target_emotion_by_name@c_facial_animation_channel@@QAAXJMM@Z",
+      "rva": "0x835cae28",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "get_channel_settings@c_facial_animation_channel",
+      "symbol": "?get_channel_settings@c_facial_animation_channel@@QBAXPAVc_facial_animation_channel_settings@@@Z",
+      "rva": "0x835caf50",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "get_nodes_moved_by_animation@c_facial_animation_channel",
+      "symbol": "?get_nodes_moved_by_animation@c_facial_animation_channel@@IBAXPAV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x835caff0",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "facial_animation_in_progress@c_facial_animation_channel",
+      "symbol": "?facial_animation_in_progress@c_facial_animation_channel@@QBA_NXZ",
+      "rva": "0x835cb190",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "??4?$t_short_fixed@$07@@QAAAAV0@H@Z",
+      "symbol": "??4?$t_short_fixed@$07@@QAAAAV0@H@Z",
+      "rva": "0x835cb348",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "??M?$t_short_fixed@$07@@QBA_NH@Z",
+      "symbol": "??M?$t_short_fixed@$07@@QBA_NH@Z",
+      "rva": "0x835cb368",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "??M?$t_short_fixed@$07@@QBA_NABV0@@Z",
+      "symbol": "??M?$t_short_fixed@$07@@QBA_NABV0@@Z",
+      "rva": "0x835cb3a8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "??Z?$t_short_fixed@$07@@QAAAAV0@ABV0@@Z",
+      "symbol": "??Z?$t_short_fixed@$07@@QAAAAV0@ABV0@@Z",
+      "rva": "0x835cb3f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_facial_animation_track_list@@J$0A@$0CC@Us_default_enum_string_resolver@@@@QBA?AW4e_facial_animation_track_list@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_facial_animation_track_list@@J$0A@$0CC@Us_default_enum_string_resolver@@@@QBA?AW4e_facial_animation_track_list@@XZ",
+      "rva": "0x835cb428",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_facial_animation_settings_flags@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x835cb438",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_facial_animation_settings_flags@@E$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x835cb450",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_facial_animation_state_flags@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x835cb4d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_facial_animation_state_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NW4e_facial_animation_state_flags@@@Z",
+      "rva": "0x835cb4e8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_facial_animation_state_flags@@E$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x835cb5a0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_facial_animation_settings_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x835cb620",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_facial_animation_state_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x835cb670",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_facial_animation_settings_flags@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x835cb6c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_facial_animation_state_flags@@E$04Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x835cb6f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_facial_animation_settings_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_facial_animation_settings_flags@@@Z",
+      "rva": "0x835cb720",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_facial_animation_state_flags@@E$04Us_default_enum_string_resolver@@@@CAEW4e_facial_animation_state_flags@@@Z",
+      "rva": "0x835cb750",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "t_short_fixed_ctor",
+      "symbol": "??0?$t_short_fixed@$07@@QAA@J@Z",
+      "rva": "0x835cb780",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fefad0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "__Ek_blink_duration",
+      "symbol": "??__Ek_blink_duration@@YAXXZ",
+      "rva": "0x84fefb10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "__Ek_blink_inv_count",
+      "symbol": "??__Ek_blink_inv_count@@YAXXZ",
+      "rva": "0x84fefb48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "__Fk_blink_duration",
+      "symbol": "??__Fk_blink_duration@@YAXXZ",
+      "rva": "0x85180768",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    },
+    {
+      "name": "__Fk_blink_inv_count",
+      "symbol": "??__Fk_blink_inv_count@@YAXXZ",
+      "rva": "0x85180790",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/facial_animation_channel.cpp"
+    }
+  ]
+}

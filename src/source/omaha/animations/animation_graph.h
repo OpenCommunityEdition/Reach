@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\animations\animation_id.h"
 #include "omaha\math\real_math.h"
 
 /* ---------- constants */
@@ -50,6 +51,7 @@ public:
     short get_node_count(void) const;
     s_animation_graph_node * get_node(long node_index) const;
     s_additional_node_data const * get_additional_node_data(long node_index) const;
+    bool get_animation_data(c_animation_id animation_id, c_animation_data * animation_data) const;
     bool get_local_animation_data(c_model_animation const * animation, c_animation_data * animation_data) const;
     c_animation_mode const * find_mode(long mode_name, c_animation_graph_search_cache * search_cache) const;
 };

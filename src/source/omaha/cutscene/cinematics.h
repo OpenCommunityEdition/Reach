@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool cinematic_in_progress(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -527,6 +527,7 @@ public:
     bool operator==(c_big_flags_typed_no_init const & rhs) const;
     c_big_flags_typed_no_init & operator<<=(long shift);
     c_big_flags_typed_no_init & operator>>=(long shift);
+    c_big_flags_typed_no_init & operator&=(c_big_flags_typed_no_init const & rhs);
     unsigned long const * get_bits_direct(void) const
     {
         return m_storage;
@@ -872,6 +873,18 @@ c_big_flags_typed_no_init<t_enum, k_bit_count> & c_big_flags_typed_no_init<t_enu
     }
 #line 2913
     assert_tag_debug_untracked_jul_11_2011(2913, valid());
+    return *this;
+}
+
+template<typename t_enum, long k_bit_count>
+c_big_flags_typed_no_init<t_enum, k_bit_count> & c_big_flags_typed_no_init<t_enum, k_bit_count>::operator&=(c_big_flags_typed_no_init const & rhs)
+{
+    for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
+    {
+        m_storage[chunk_index] = m_storage[chunk_index] & rhs.m_storage[chunk_index];
+    }
+#line 2770
+    assert_tag_debug_untracked_jul_11_2011(2770, valid());
     return *this;
 }
 

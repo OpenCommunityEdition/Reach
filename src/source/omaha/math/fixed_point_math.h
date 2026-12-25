@@ -6,6 +6,12 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_short_fixed_fractional_bits = 8,
+    k_short_fixed_one = 1 << k_short_fixed_fractional_bits
+};
+
 /* ---------- definitions */
 
 template<long k_fractional_bits>
@@ -25,6 +31,10 @@ public:
     bool operator==(t_short_fixed const & rhs) const;
     bool operator!=(t_short_fixed const & rhs) const;
     bool operator>(t_short_fixed const & rhs) const;
+    bool operator>(int rhs) const;
+    bool operator<(t_short_fixed const & rhs) const;
+    bool operator<(int rhs) const;
+    t_short_fixed & operator-=(t_short_fixed const & rhs);
 
     void import_real(float source);
     float export_real(void) const;
@@ -46,6 +56,18 @@ template<long k_fractional_bits>
 short const t_short_fixed<k_fractional_bits>::k_fixed_half = 1 << (k_fractional_bits - 1);
 
 /* ---------- public code */
+
+inline short real_to_short_fixed(float f)
+{
+    short result = static_cast<short>(f * static_cast<float>(k_short_fixed_one));
+    return result;
+}
+
+inline float short_fixed_to_real(short f)
+{
+    float result = static_cast<float>(f) / static_cast<float>(k_short_fixed_one);
+    return result;
+}
 
 template<long k_fractional_bits>
 t_short_fixed<k_fractional_bits>::t_short_fixed(void)
@@ -99,6 +121,31 @@ template<long k_fractional_bits>
 bool t_short_fixed<k_fractional_bits>::operator>(t_short_fixed const & rhs) const
 {
     return raw_bits > rhs.raw_bits;
+}
+
+template<long k_fractional_bits>
+bool t_short_fixed<k_fractional_bits>::operator<(t_short_fixed const & rhs) const
+{
+    return raw_bits < rhs.raw_bits;
+}
+
+template<long k_fractional_bits>
+bool t_short_fixed<k_fractional_bits>::operator<(int rhs) const
+{
+    return raw_bits < rhs;
+}
+
+template<long k_fractional_bits>
+bool t_short_fixed<k_fractional_bits>::operator>(int rhs) const
+{
+    return raw_bits > rhs;
+}
+
+template<long k_fractional_bits>
+t_short_fixed<k_fractional_bits> & t_short_fixed<k_fractional_bits>::operator-=(t_short_fixed const & rhs)
+{
+    raw_bits -= rhs.raw_bits;
+    return *this;
 }
 
 template<long k_fractional_bits>

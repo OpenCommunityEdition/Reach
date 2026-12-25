@@ -293,6 +293,8 @@ public:
     long find_peer_index_by_machine_identifier(s_machine_identifier const * machine_identifier) const;
     bool host_boot_machine(long peer_index, e_network_session_boot_reason reason);
     void describe_status(char * buffer, long buffer_length) const;
+    long session_index(void) const;
+    bool compare_session_id(s_transport_secure_identifier const * id) const;
     long managed_session_index(void) const
     {
         assert_tag_debug_untracked_jul_11_2011(1072, m_managed_session_index != NONE);

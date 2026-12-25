@@ -1,0 +1,26 @@
+{
+  "cluster": "tag_file_interface",
+  "description": "tag block load/save through a persist context (2 functions, 652B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_file_interface.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_file_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_block_load_from_context",
+      "symbol": "?tag_block_load_from_context@@YA_NPAUs_tag_block@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x83645488",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/tag_files/tag_file_interface.cpp"
+    },
+    {
+      "name": "tag_block_save_into_context",
+      "symbol": "?tag_block_save_into_context@@YA_NPAUs_tag_block@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x836455f0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/tag_files/tag_file_interface.cpp"
+    }
+  ]
+}

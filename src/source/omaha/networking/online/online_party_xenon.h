@@ -25,7 +25,7 @@ struct s_online_party_user
     unsigned long title_id; // 0x20
     unsigned long flags; // 0x24
     unsigned char session_info[60]; // 0x28
-    unsigned char custom_data[20]; // 0x64
+    unsigned __int64 custom_data[2]; // 0x68
 };
 
 // mirrors XPARTY_USER_LIST
@@ -37,8 +37,12 @@ struct s_online_party
 
 /* ---------- prototypes */
 
-extern bool online_party_get_membership(s_online_party * online_party);
+extern bool online_party_get_membership(s_online_party * party);
+extern unsigned __int64 online_party_get_bandwidth_used_since_boot(void);
 extern bool online_party_user_is_local(s_online_party_user const * online_party_user);
+extern bool online_party_user_is_in_party_voice(s_online_party_user const * online_party_user);
+extern bool online_party_user_is_talking(s_online_party_user const * online_party_user);
+extern bool online_party_user_in_game_session(s_online_party_user const * online_party_user);
 
 /* ---------- globals */
 

@@ -1,0 +1,54 @@
+{
+  "cluster": "online_party_xenon",
+  "description": "Xbox Live party membership, bandwidth and per-user flag queries (6 functions, 868B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_party_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_party_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "online_party_get_membership",
+      "symbol": "?online_party_get_membership@@YA_NPAUs_online_party@@@Z",
+      "rva": "0x82ab4ab8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp"
+    },
+    {
+      "name": "online_party_get_bandwidth_used_since_boot",
+      "symbol": "?online_party_get_bandwidth_used_since_boot@@YA_KXZ",
+      "rva": "0x82ab4bc8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp"
+    },
+    {
+      "name": "online_party_user_is_local",
+      "symbol": "?online_party_user_is_local@@YA_NPBUs_online_party_user@@@Z",
+      "rva": "0x82ab4c00",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp"
+    },
+    {
+      "name": "online_party_user_is_in_party_voice",
+      "symbol": "?online_party_user_is_in_party_voice@@YA_NPBUs_online_party_user@@@Z",
+      "rva": "0x82ab4c88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp"
+    },
+    {
+      "name": "online_party_user_is_talking",
+      "symbol": "?online_party_user_is_talking@@YA_NPBUs_online_party_user@@@Z",
+      "rva": "0x82ab4d10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp"
+    },
+    {
+      "name": "online_party_user_in_game_session",
+      "symbol": "?online_party_user_in_game_session@@YA_NPBUs_online_party_user@@@Z",
+      "rva": "0x82ab4d98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_party_xenon.cpp"
+    }
+  ]
+}

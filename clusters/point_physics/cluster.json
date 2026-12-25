@@ -1,0 +1,96 @@
+{
+  "cluster": "point_physics",
+  "description": "Point physics update, interpolation, postprocess and tag vtable shims (12 functions, 4364B .text)",
+  "tus": [
+    "src/source/omaha/physics/point_physics.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/point_physics.h"
+  ],
+  "functions": [
+    {
+      "name": "point_physics_initialize",
+      "symbol": "?point_physics_initialize@@YAXXZ",
+      "rva": "0x832b2fc8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "point_physics_dispose",
+      "symbol": "?point_physics_dispose@@YAXXZ",
+      "rva": "0x832b2fd0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "point_physics_initialize_for_new_map",
+      "symbol": "?point_physics_initialize_for_new_map@@YAXXZ",
+      "rva": "0x832b2fd8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "point_physics_dispose_from_old_map",
+      "symbol": "?point_physics_dispose_from_old_map@@YAXXZ",
+      "rva": "0x832b3070",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "point_physics_postprocess",
+      "symbol": "?point_physics_postprocess@@YA_NJPAUpoint_physics_definition@@_N@Z",
+      "rva": "0x832b3078",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "point_physics_definition_get_mass",
+      "symbol": "?point_physics_definition_get_mass@@YAMPBUpoint_physics_definition@@M@Z",
+      "rva": "0x832b3138",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "point_physics_update",
+      "symbol": "?point_physics_update@@YAKJPBUpoint_physics_definition@@PAUs_location@@FPATreal_point3d@@PATvector3d@@PBT4@3PAVc_global_material_type@@MM@Z",
+      "rva": "0x832b3168",
+      "size_bytes": 2952,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "point_physics_definition_interpolate",
+      "symbol": "?point_physics_definition_interpolate@@YAPAUpoint_physics_definition@@PBU1@0MPAU1@@Z",
+      "rva": "0x832b3cf0",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "render_debug_point_physics",
+      "symbol": "?render_debug_point_physics@@YAXPBUpoint_physics_definition@@PBTreal_point3d@@M@Z",
+      "rva": "0x832b3ff0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84fa3f08",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "__Epoint_physics_struct_definition_vtable_shim",
+      "symbol": "??__Epoint_physics_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa3f20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    },
+    {
+      "name": "__Elegacy_point_physics_vtable_shim",
+      "symbol": "??__Elegacy_point_physics_vtable_shim@@YAXXZ",
+      "rva": "0x84fa3f58",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/point_physics.cpp"
+    }
+  ]
+}

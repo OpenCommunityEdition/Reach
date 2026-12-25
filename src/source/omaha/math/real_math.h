@@ -542,6 +542,7 @@ extern bool projection_sign_from_vector3d(vector3d const * v, short projection);
 extern real_point2d * project_point3d(real_point3d const * p3d, short projection, bool sign, real_point2d * p2d);
 extern bool vector_intersect_plane3d(real_point3d const * origin, vector3d const * direction, plane3d const * plane, float min_t, float max_t, float * t_out);
 extern bool valid_real_point2d(real_point2d const * p);
+extern void component_vectors_from_normal3d(vector3d const * v, vector3d const * normal, vector3d * parallel, vector3d * perpendicular);
 
 
 extern real real_max(real a, real b);

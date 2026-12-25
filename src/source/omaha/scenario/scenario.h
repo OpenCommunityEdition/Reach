@@ -164,7 +164,7 @@ extern long global_scenario_index_get(void);
 // bool scenario_location_valid(struct s_location);
 // bool scenario_cluster_reference_valid(struct s_cluster_reference);
 // void scenario_location_from_leaf(struct s_location *, long, long);
-// void scenario_location_from_point(struct s_location *, union real_point3d const *);
+extern void scenario_location_from_point(struct s_location * location, union real_point3d const * point);
 // void scenario_location_from_line(struct s_location *, struct s_location const *, union real_point3d const *, union real_point3d const *);
 // bool scenario_location_deafening(struct s_location const *);
 // bool scenario_illumination_at_point(union real_point3d const *, union vector3d *, union vector3d *, union rgb_color *, union rgb_color *);

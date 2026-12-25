@@ -4,10 +4,23 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\location.h"
+#include "omaha\game\materials.h"
 #include "omaha\math\real_math.h"
+#include "omaha\physics\collision_bsp_references.h"
 #include "omaha\physics\collision_constants.h"
 
 /* ---------- constants */
+
+enum e_collision_result_type
+{
+    _collision_result_none = 0,
+    _collision_result_structure,
+    _collision_result_media,
+    _collision_result_instanced_geometry,
+    _collision_result_object,
+    k_collision_result_type_count,
+};
 
 /* ---------- definitions */
 
@@ -15,15 +28,31 @@ struct collision_result
 {
     collision_result(void);
 
-    long type;                          // 0x00
-    float t;                            // 0x04
-    real_point3d point;                 // 0x08
-    unsigned char m_pad_14[0x2C - 0x14];
-    plane3d plane;                      // 0x2C
-    long fog_plane_index;               // 0x3C
-    long instanced_geometry_instance_index; // 0x40
-    long object_index;                  // 0x44
-    unsigned char m_pad_48[0x68 - 0x48];
+    e_collision_result_type type;               // 0x00
+    float t;                                    // 0x04
+    real_point3d point;                         // 0x08
+    s_location start_location;                  // 0x14
+    s_location location;                        // 0x16
+    c_collision_bsp_reference bsp;              // 0x18
+    c_global_material_type global_material_type; // 0x20
+    plane3d plane;                              // 0x24
+    long instanced_geometry_instance_index;     // 0x34
+    long object_index;                          // 0x38
+    short region_index;                         // 0x3C
+    short node_index;                           // 0x3E
+    long bsp_reference;                         // 0x40
+    long structure_bsp_index;                   // 0x44
+    long leaf_index;                            // 0x48
+    long surface_index;                         // 0x4C
+    long plane_designator;                      // 0x50
+    unsigned char flags;                        // 0x54
+    unsigned char breakable_surface_index;      // 0x55
+    unsigned char breakable_surface_set_index;  // 0x56
+    short material_index;                       // 0x58
+    unsigned char unknown_5a;                   // 0x5A
+    long kd_node_test_count;                    // 0x5C
+    long instance_test_count;                   // 0x60
+    long unknown_64;                            // 0x64
 };
 
 /* ---------- prototypes */

@@ -16,6 +16,7 @@ extern void render_debug_line(bool immediate, union real_point3d const * p0, uni
 extern void render_debug_sphere(bool immediate, union real_point3d const * center, float radius, union argb_color const * color);
 extern void render_debug_string_at_point(union real_point3d const * point, char const * string, union argb_color const * color);
 extern void render_debug_cylinder(bool immediate, union real_point3d const * base, union vector3d const * height, float radius, union argb_color const * color);
+extern void render_debug_screenspace_quad(bool immediate, union real_point2d const * points, unsigned long const * colors);
 
 /* ---------- globals */
 

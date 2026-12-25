@@ -1,0 +1,159 @@
+{
+  "cluster": "sound_xaudio_xenon_engine",
+  "description": "XAudio engine startup, speaker peak meter query and debug meter rendering (21 functions, 6908B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_xaudio_xenon_engine.h"
+  ],
+  "functions": [
+    {
+      "name": "sound_xaudio_engine_initialize",
+      "symbol": "?sound_xaudio_engine_initialize@@YA_NXZ",
+      "rva": "0x835fb3f8",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "sound_xaudio_engine_get_peak_meter",
+      "symbol": "?sound_xaudio_engine_get_peak_meter@@YA_NPAUs_peak_meter_state@@@Z",
+      "rva": "0x835fb538",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "sound_xaudio_engine_render_debug",
+      "symbol": "?sound_xaudio_engine_render_debug@@YAXXZ",
+      "rva": "0x835fb708",
+      "size_bytes": 4812,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "begin@s_static_array",
+      "symbol": "?begin@?$s_static_array@M$05@@QAAPAMXZ",
+      "rva": "0x835fc9d8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@M$05@@QAAAAMJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@M$05@@QAAAAMJ@Z",
+      "rva": "0x835fc9e8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "copy@PAMPAM",
+      "symbol": "??$copy@PAMPAM@std@@YAPAMPAM00@Z",
+      "rva": "0x835fca70",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@M$05@@QBAABMJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@M$05@@QBAABMJ@Z",
+      "rva": "0x835fcb08",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@M$05@@SA_NJ@Z",
+      "rva": "0x835fcb90",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Checked_base@PAM",
+      "symbol": "??$_Checked_base@PAM@std@@YAPAMAAPAM@Z",
+      "rva": "0x835fcbd0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Iter_random@PAMPAM",
+      "symbol": "??$_Iter_random@PAMPAM@std@@YA?AUrandom_access_iterator_tag@0@ABQAM0@Z",
+      "rva": "0x835fcc00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Ptr_cat@PAMPAM",
+      "symbol": "??$_Ptr_cat@PAMPAM@std@@YA?AU_Scalar_ptr_iterator_tag@0@AAPAM0@Z",
+      "rva": "0x835fcc18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Copy_opt@PAMPAMUrandom_access_iterator_tag",
+      "symbol": "??$_Copy_opt@PAMPAMUrandom_access_iterator_tag@std@@@std@@YAPAMPAM00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+      "rva": "0x835fcc28",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Checked_base@PAM",
+      "symbol": "??$_Checked_base@PAM@std@@YAPAMAAPAMU_Unchanged_checked_iterator_base_type_tag@0@@Z",
+      "rva": "0x835fccf0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Debug_range@PAM",
+      "symbol": "??$_Debug_range@PAM@std@@YAXPAM0PB_WI@Z",
+      "rva": "0x835fcd08",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Debug_pointer@M",
+      "symbol": "??$_Debug_pointer@M@std@@YAXPAMPB_WI@Z",
+      "rva": "0x835fcd58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Iter_cat@PAM",
+      "symbol": "??$_Iter_cat@PAM@std@@YA?AUrandom_access_iterator_tag@0@ABQAM@Z",
+      "rva": "0x835fcda0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "_Debug_range2@PAM",
+      "symbol": "??$_Debug_range2@PAM@std@@YAXPAM0PB_WIUrandom_access_iterator_tag@0@@Z",
+      "rva": "0x835fcdb0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "XAudioVolumeToDecibels",
+      "symbol": "?XAudioVolumeToDecibels@@YAMM@Z",
+      "rva": "0x835fce38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "GetEffectParam@IXAudioVoice",
+      "symbol": "?GetEffectParam@IXAudioVoice@@QAAJEEEPATXAUDIOFXPARAM@@@Z",
+      "rva": "0x835fce70",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "__ETWO_PI",
+      "symbol": "??__ETWO_PI@@YAXXZ",
+      "rva": "0x84ff0bf0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ff0c10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_engine.cpp"
+    }
+  ]
+}

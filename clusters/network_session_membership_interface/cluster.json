@@ -1,0 +1,138 @@
+{
+  "cluster": "network_session_membership_interface",
+  "description": "Session membership queries for the squad, posse, group and interactive sessions (18 functions, 4392B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/network_session_membership_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "network_squad_session_get_membership",
+      "symbol": "?network_squad_session_get_membership@@YA_NPAJ000PAV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PAPBUs_network_session_peer@@01PAPBUs_network_session_player@@@Z",
+      "rva": "0x82ab83e8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "network_posse_session_get_membership",
+      "symbol": "?network_posse_session_get_membership@@YA_NPAJ000PAV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PAPBUs_network_session_peer@@01PAPBUs_network_session_player@@@Z",
+      "rva": "0x82ab8488",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "network_group_session_get_membership",
+      "symbol": "?network_group_session_get_membership@@YA_NPAJ000PAV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PAPBUs_network_session_peer@@01PAPBUs_network_session_player@@@Z",
+      "rva": "0x82ab8528",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "network_interactive_session_get_membership",
+      "symbol": "?network_interactive_session_get_membership@@YA_NPAJ000PAV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PAPBUs_network_session_peer@@01PAPBUs_network_session_player@@@Z",
+      "rva": "0x82ab85c8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "network_session_get_membership",
+      "symbol": "?network_session_get_membership@@YA_NPBVc_network_session@@PAJ111PAV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@PAPBUs_network_session_peer@@12PAPBUs_network_session_player@@@Z",
+      "rva": "0x82ab8668",
+      "size_bytes": 1156,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f117b0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f11850",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f11880",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f11a60",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f11a78",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f11df8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f11f28",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f11f40",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f11fb0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f12078",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f120a8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f12120",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f12138",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/network_session_membership_interface.cpp"
+    }
+  ]
+}

@@ -12,7 +12,8 @@
 
 enum e_critical_section_recursive
 {
-    _critical_section_recursive_0 = 0
+    _critical_section_recursive_0 = 0,
+    _critical_section_recursive_1 = 1
 };
 
 struct s_critical_section

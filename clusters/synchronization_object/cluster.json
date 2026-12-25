@@ -1,0 +1,47 @@
+{
+  "cluster": "synchronization_object",
+  "description": "Synchronization object group index, name and prerequisite acquire/release (5 functions, 800B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.h"
+  ],
+  "functions": [
+    {
+      "name": "get_synchronization_group_index@c_synchronization_object",
+      "symbol": "?get_synchronization_group_index@c_synchronization_object@@QBAJXZ",
+      "rva": "0x8374c638",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.cpp"
+    },
+    {
+      "name": "get_name@c_synchronization_object",
+      "symbol": "?get_name@c_synchronization_object@@QBAPBDXZ",
+      "rva": "0x8374c650",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.cpp"
+    },
+    {
+      "name": "acquire_prerequisites@c_synchronization_object",
+      "symbol": "?acquire_prerequisites@c_synchronization_object@@QBAXXZ",
+      "rva": "0x8374c680",
+      "size_bytes": 360,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.cpp"
+    },
+    {
+      "name": "release_prerequisites@c_synchronization_object",
+      "symbol": "?release_prerequisites@c_synchronization_object@@QBAXXZ",
+      "rva": "0x8374c7e8",
+      "size_bytes": 360,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@K$07@@QAAPAKXZ",
+      "rva": "0x8374c950",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.cpp"
+    }
+  ]
+}

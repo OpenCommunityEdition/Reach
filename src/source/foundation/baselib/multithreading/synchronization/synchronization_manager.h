@@ -8,7 +8,12 @@
 
 /* ---------- definitions */
 
+class c_lock_hierarchy;
+
 /* ---------- prototypes */
+
+extern c_lock_hierarchy const * synchronization_get_lock_hierarchy_const(void);
+extern char const * synchronization_object_get_name(unsigned long object_id);
 
 /* ---------- globals */
 

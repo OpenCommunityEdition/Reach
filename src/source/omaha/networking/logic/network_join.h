@@ -40,6 +40,7 @@ extern void network_join_leave_group_session_and_swap_if_necessary(e_networking_
 extern long network_join_number_of_joins_in_queue(void);
 extern e_life_cycle_join_result network_join_get_join_result(void);
 extern void network_join_clear_join_result(void);
+extern void network_join_local_squad_to_local_posse(void);
 extern void network_join_local_posse_to_local_group(void);
 extern void network_join_group_to_remote_group(
     s_transport_secure_identifier const * session_id,

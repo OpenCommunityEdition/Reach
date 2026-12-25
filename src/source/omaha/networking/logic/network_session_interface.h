@@ -17,12 +17,14 @@ class c_map_variant;
 
 struct s_transport_qos_result;
 enum e_online_nat_type;
+enum e_network_session_parameter_session_messaging_type;
 
 /* ---------- prototypes */
 
 extern void network_session_interface_set_peer_status_flag(e_network_session_peer_properties_status_flags flag, bool enable);
 extern bool network_session_interface_test_peer_status_flag(e_network_session_peer_properties_status_flags flag);
 extern void network_session_interface_clear_peer_status_flags(void);
+extern void network_session_interface_set_session_messaging(c_network_session * session, e_network_session_parameter_session_messaging_type messaging_type);
 extern void network_session_interface_clear_matchmaking_team_nonce(void);
 extern bool network_session_interface_get_live_connection_info(s_transport_qos_result * live_service_qos_out, e_online_nat_type * nat_type_out, long * a3);
 extern bool network_session_interface_get_local_user_properties(

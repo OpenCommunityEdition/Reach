@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:43:35Z",
+  "updated_at": "2026-12-25T11:55:00Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4471,6 +4471,33 @@
       "text_bytes": 1532,
       "commit": "d3176ab",
       "batch": "claude-remote-batch-05"
+    },
+    {
+      "cluster": "contiguous_allocation",
+      "tu_file": "src/source/omaha/memory/contiguous_allocation.cpp",
+      "matched_functions": 69,
+      "total_functions": 69,
+      "text_bytes": 5340,
+      "commit": "ab2b8d4",
+      "batch": "claude-remote-batch-06"
+    },
+    {
+      "cluster": "file_browser_new_item_data",
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp",
+      "matched_functions": 21,
+      "total_functions": 21,
+      "text_bytes": 4268,
+      "commit": "6ccca95",
+      "batch": "claude-remote-batch-06"
+    },
+    {
+      "cluster": "cui_debug_test",
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "text_bytes": 3956,
+      "commit": "6ccca95",
+      "batch": "claude-remote-batch-06"
     }
   ],
   "purviews": {

@@ -84,6 +84,7 @@ extern wchar_t const * saved_film_reference_get_display_name(
 extern void saved_film_reference_set_display_name(
     s_saved_film_reference * reference,
     wchar_t const * display_name);
+extern long saved_film_manager_get_current_tick(void);
 extern long saved_film_manager_get_current_tick_estimate(void);
 extern bool saved_film_manager_seek_to_marker_hs(long marker_index);
 
@@ -92,6 +93,16 @@ extern bool saved_film_manager_seek_to_marker_hs(long marker_index);
 /* ---------- public code */
 
 inline bool saved_film_manager_snippets_available(void)
+{
+    return false;
+}
+
+inline bool saved_film_manager_is_writing(void)
+{
+    return false;
+}
+
+inline bool saved_film_manager_insert_marker(long tick, c_static_string<256> * marker_name)
 {
     return false;
 }

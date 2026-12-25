@@ -10,8 +10,27 @@
 
 /* ---------- definitions */
 
+class c_bitstream;
+class c_simulation_view;
 class c_simulation_world;
 class c_simulation_type_collection;
+struct s_simulation_player_network_metrics;
+
+class c_simulation_debug_update_client_interface
+{
+public:
+    c_simulation_debug_update_client_interface(void)
+    {
+    }
+
+    virtual void generate_blob_for_update(unsigned char ** out_blob, long * out_blob_size, bool a3) = 0;
+    virtual void process_blob_from_update(unsigned char const * blob, long bytes) = 0;
+    virtual void encode_blob_into_bitstream(c_bitstream * bitstream, unsigned char const * blob, long bytes) = 0;
+    virtual bool decode_blob_from_bitstream(c_bitstream * bitstream, unsigned char ** out_blob, long * out_blob_size) = 0;
+    virtual void free_blob(unsigned char * blob) = 0;
+    virtual void handle_time_discontinuity(void) = 0;
+    virtual void initialize_for_new_map(void) = 0;
+};
 
 /* ---------- prototypes */
 
@@ -31,6 +50,14 @@ extern void simulation_initialize_for_saved_game(long game_state_proc_flags);
 
 extern void simulation_prepare_to_send(void);
 extern void simulation_notify_channel_closure(void * simulation_context);
+
+extern bool simulation_in_progress(void);
+extern bool simulation_is_synchronous(void);
+extern void simulation_update_player_network_metrics(long player_index, s_simulation_player_network_metrics * out_network_metrics);
+extern c_simulation_view * simulation_get_remote_view_by_machine_index(long machine_index);
+extern long simulation_register_debug_update_client(c_simulation_debug_update_client_interface * client, char const * name);
+extern bool simulation_debug_update_client_allocate(c_simulation_debug_update_client_interface * client, void ** out_block, long block_size);
+extern void simulation_debug_update_client_free(c_simulation_debug_update_client_interface * client, void * block);
 
 /* ---------- globals */
 

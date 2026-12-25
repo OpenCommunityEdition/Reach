@@ -1,0 +1,89 @@
+{
+  "cluster": "synchronization_dependencies",
+  "description": "Lock hierarchy dependency declarations between synchronization objects (11 functions, 1260B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.h"
+  ],
+  "functions": [
+    {
+      "name": "critical_section_dependency",
+      "symbol": "?critical_section_dependency@@YAXUs_critical_section@@0@Z",
+      "rva": "0x83739fe0",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "critical_section_mutex_dependency",
+      "symbol": "?critical_section_mutex_dependency@@YAXUs_critical_section@@Us_mutex@@@Z",
+      "rva": "0x8373a010",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "critical_section_semaphore_dependency",
+      "symbol": "?critical_section_semaphore_dependency@@YAXUs_critical_section@@Us_semaphore@@@Z",
+      "rva": "0x8373a040",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "critical_section_virtual_guard_block_dependency",
+      "symbol": "?critical_section_virtual_guard_block_dependency@@YAXUs_critical_section@@Us_virtual_guard_block@@@Z",
+      "rva": "0x8373a070",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "virtual_guard_block_critical_section_dependency",
+      "symbol": "?virtual_guard_block_critical_section_dependency@@YAXUs_virtual_guard_block@@Us_critical_section@@@Z",
+      "rva": "0x8373a0a0",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "virtual_guard_block_semaphore_dependency",
+      "symbol": "?virtual_guard_block_semaphore_dependency@@YAXUs_virtual_guard_block@@Us_semaphore@@@Z",
+      "rva": "0x8373a0d0",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "critical_section_optional_dependency",
+      "symbol": "?critical_section_optional_dependency@@YAXUs_critical_section@@0@Z",
+      "rva": "0x8373a100",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "critical_section_reverse_dependency",
+      "symbol": "?critical_section_reverse_dependency@@YAXUs_critical_section@@0@Z",
+      "rva": "0x8373a130",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "synchronization_object_set_dependency",
+      "symbol": "?synchronization_object_set_dependency@@YAXKK@Z",
+      "rva": "0x8373a160",
+      "size_bytes": 292,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "synchronization_object_set_optional_dependency",
+      "symbol": "?synchronization_object_set_optional_dependency@@YAXKK@Z",
+      "rva": "0x8373a288",
+      "size_bytes": 292,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    },
+    {
+      "name": "synchronization_object_set_reverse_dependency",
+      "symbol": "?synchronization_object_set_reverse_dependency@@YAXKK@Z",
+      "rva": "0x8373a3b0",
+      "size_bytes": 292,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_dependencies.cpp"
+    }
+  ]
+}

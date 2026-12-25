@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T12:24:37Z",
+  "updated_at": "2026-12-25T12:26:25Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4561,6 +4561,15 @@
       "text_bytes": 6036,
       "commit": "88cace6",
       "batch": "claude-remote-batch-12"
+    },
+    {
+      "cluster": "jpeg_internal",
+      "tu_file": "src/source/interfacelib/jpeg_internal.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 2484,
+      "commit": "f6ca584",
+      "batch": "claude-remote-batch-13"
     }
   ],
   "purviews": {

@@ -1,0 +1,509 @@
+{
+  "cluster": "collision_kd_hierarchy_collision_internal",
+  "description": "Collision kd-hierarchy vector, point, sphere, aabb, cone and frustum tests against clusters (71 functions, 33708B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_hierarchy_kd_node_test_vector",
+      "symbol": "?collision_hierarchy_kd_node_test_vector@@YAJPAUs_collision_hierarchy_test_arguements@@PAVc_collision_bsp_test_vector_full_result@@PBTreal_rectangle3d@@JJUs_collision_test_flags@@PAUs_object_marking_data@@@Z",
+      "rva": "0x8305dce8",
+      "size_bytes": 1332,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_result_normalize_t_and_vector",
+      "symbol": "?collision_result_normalize_t_and_vector@@YAXPAUcollision_result@@PATvector3d@@@Z",
+      "rva": "0x8305e220",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_result_denormalize_t_and_vector",
+      "symbol": "?collision_result_denormalize_t_and_vector@@YAXPAUcollision_result@@PBTvector3d@@PAT2@@Z",
+      "rva": "0x8305e268",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_dynamic_kd_node_test_vector",
+      "symbol": "?collision_hierarchy_dynamic_kd_node_test_vector@@YAKPAUs_collision_hierarchy_test_arguements@@PBVc_collision_bsp_test_vector_full_result@@PBTreal_rectangle3d@@Us_collision_test_flags@@PBTvector3d@@JJPAUs_object_marking_data@@@Z",
+      "rva": "0x8305e350",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_static_kd_node_test_vector",
+      "symbol": "?collision_hierarchy_static_kd_node_test_vector@@YAKPAUs_collision_hierarchy_test_arguements@@PBVc_collision_bsp_test_vector_full_result@@PBTreal_rectangle3d@@V?$c_flags_no_init@W4e_collision_test_flag@@K$0BI@Us_default_enum_string_resolver@@@@PBTvector3d@@JJ@Z",
+      "rva": "0x8305e770",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "structure_instanced_geometry_mark",
+      "symbol": "?structure_instanced_geometry_mark@@YA_NJJK@Z",
+      "rva": "0x8305eb68",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_test_point_against_cluster",
+      "symbol": "?collision_hierarchy_test_point_against_cluster@@YA_NUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@V?$c_flags@W4e_instance_collision_cull_flag@@G$02Us_default_enum_string_resolver@@@@PBTreal_point3d@@JJUs_cluster_reference@@PAUs_collision_test_point_result@@PAUs_object_marking_data@@@Z",
+      "rva": "0x8305ec00",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_static_point_against_cluster",
+      "symbol": "?collision_hierarchy_static_point_against_cluster@@YA_NUs_collision_test_flags@@V?$c_flags@W4e_instance_collision_cull_flag@@G$02Us_default_enum_string_resolver@@@@PBTreal_point3d@@Us_cluster_reference@@PAUs_collision_test_point_result@@@Z",
+      "rva": "0x8305ecf8",
+      "size_bytes": 996,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "structure_context_get_super_node",
+      "symbol": "?structure_context_get_super_node@@YAPBUs_bsp3d_kd_super_node@@PBUstructure_context@@J@Z",
+      "rva": "0x8305f0e0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_dynamic_point_against_cluster",
+      "symbol": "?collision_hierarchy_dynamic_point_against_cluster@@YA_NUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@PBTreal_point3d@@JJPBUstructure_context@@Us_cluster_reference@@PAUs_collision_test_point_result@@PAUs_object_marking_data@@@Z",
+      "rva": "0x8305f188",
+      "size_bytes": 1024,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_test_sphere_against_cluster",
+      "symbol": "?collision_hierarchy_test_sphere_against_cluster@@YAXUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@V?$c_flags@W4e_instance_collision_cull_flag@@G$02Us_default_enum_string_resolver@@@@PBTreal_point3d@@MMMJJUs_cluster_reference@@PAUcollision_feature_list@@PAUs_object_marking_data@@@Z",
+      "rva": "0x8305f588",
+      "size_bytes": 812,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_static_test_aabb_against_cluster",
+      "symbol": "?collision_hierarhcy_static_test_aabb_against_cluster@@YAJPBTreal_rectangle3d@@PBTreal_point3d@@MV?$c_flags@W4e_instance_collision_cull_flag@@G$02Us_default_enum_string_resolver@@@@PBUstructure_context@@Us_cluster_reference@@PAUs_structure_instance_reference@@J@Z",
+      "rva": "0x8305f8b8",
+      "size_bytes": 2076,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "structure_instance_reference_set",
+      "symbol": "?structure_instance_reference_set@@YAXPAUs_structure_instance_reference@@JJ@Z",
+      "rva": "0x830600d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "static_stack_element_get",
+      "symbol": "?static_stack_element_get@@YAPBUs_hierarchy_stack_element@@PAU1@PBTreal_rectangle3d@@JJJ_N@Z",
+      "rva": "0x83060108",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "rectangle_split_by_plane",
+      "symbol": "?rectangle_split_by_plane@@YA_NPBTreal_rectangle3d@@JM_NPAT1@@Z",
+      "rva": "0x830601b8",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_aabb_against_cluster",
+      "symbol": "?collision_hierarhcy_dynamic_test_aabb_against_cluster@@YAJUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@EKPBTreal_rectangle3d@@PBTreal_point3d@@MPBUstructure_context@@Us_cluster_reference@@PAUs_collision_hierarchy_element_reference@@JPAUs_object_marking_data@@PAV?$s_static_array@Us_cluster_reference@@$0CAA@@@PAJ@Z",
+      "rva": "0x830603b8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "s_dynamic_test_aabb_against_cluster_input_ctor",
+      "symbol": "??0s_dynamic_test_aabb_against_cluster_input@@QAA@PBUstructure_context@@Us_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@EKPBTreal_rectangle3d@@PBTreal_point3d@@MUs_cluster_reference@@PAUs_collision_hierarchy_element_reference@@JPAUs_object_marking_data@@PAJPAV?$s_static_array@Us_cluster_reference@@$0CAA@@@@Z",
+      "rva": "0x83060460",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_aabb_against_cluster",
+      "symbol": "?collision_hierarhcy_dynamic_test_aabb_against_cluster@@YAJPAUs_dynamic_test_aabb_against_cluster_input@@PBUs_bsp3d_kd_super_node@@@Z",
+      "rva": "0x830605a8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_aabb",
+      "symbol": "?collision_hierarhcy_dynamic_test_aabb@@YAXPBUs_hierarchy_stack_element@@PAUs_dynamic_test_aabb_against_cluster_input@@PBUs_bsp3d_kd_super_node@@@Z",
+      "rva": "0x83060698",
+      "size_bytes": 3864,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_aabb_test_element_headers",
+      "symbol": "?collision_hierarhcy_dynamic_test_aabb_test_element_headers@@YAXJPAUs_dynamic_test_aabb_against_cluster_input@@@Z",
+      "rva": "0x830615b0",
+      "size_bytes": 588,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_aabb_read_leaf",
+      "symbol": "?collision_hierarhcy_dynamic_test_aabb_read_leaf@@YAXPBUs_structure_super_node_mapping@@JJJ_NPAUs_dynamic_test_aabb_against_cluster_input@@@Z",
+      "rva": "0x83061800",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_test_sphere_against_cluster_instances",
+      "symbol": "?collision_hierarchy_test_sphere_against_cluster_instances@@YAJV?$c_flags@W4e_instance_collision_cull_flag@@G$02Us_default_enum_string_resolver@@@@PBTreal_point3d@@MUs_cluster_reference@@PAUs_structure_instance_reference@@J@Z",
+      "rva": "0x83061900",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_objects_in_sphere",
+      "symbol": "?collision_hierarchy_objects_in_sphere@@YAJUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@PBTreal_point3d@@MUs_cluster_reference@@PAJJPAUs_object_marking_data@@@Z",
+      "rva": "0x83061a08",
+      "size_bytes": 904,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_objects_in_sphere_attached",
+      "symbol": "?collision_hierarchy_objects_in_sphere_attached@@YAJJUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@PBTreal_point3d@@MUs_cluster_reference@@PAJJPAUs_object_marking_data@@@Z",
+      "rva": "0x83061d90",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_aabb_against_node",
+      "symbol": "?collision_hierarhcy_dynamic_test_aabb_against_node@@YAJJUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@EKPBTreal_rectangle3d@@PBTreal_point3d@@MPBUstructure_context@@PAUs_collision_hierarchy_element_reference@@JPAUs_object_marking_data@@@Z",
+      "rva": "0x830620e8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_aabb_against_node",
+      "symbol": "?collision_hierarhcy_dynamic_test_aabb_against_node@@YAJPAUs_dynamic_test_aabb_against_cluster_input@@J@Z",
+      "rva": "0x830621b8",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_cone_against_cluster",
+      "symbol": "?collision_hierarhcy_dynamic_test_cone_against_cluster@@YAXPAUs_dynamic_test_cone_against_cluster_input@@Us_cluster_reference@@@Z",
+      "rva": "0x830623a0",
+      "size_bytes": 4120,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_frustum_test_element_headers",
+      "symbol": "?collision_hierarhcy_dynamic_test_frustum_test_element_headers@@YAXJPAUs_dynamic_test_cone_against_cluster_input@@@Z",
+      "rva": "0x830633b8",
+      "size_bytes": 688,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "FastIntersectSpherePlane",
+      "symbol": "?FastIntersectSpherePlane@@YAXU__vector4@@00AAU1@1@Z",
+      "rva": "0x83063668",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarhcy_dynamic_test_frustum_read_leaf",
+      "symbol": "?collision_hierarhcy_dynamic_test_frustum_read_leaf@@YAXPBUs_structure_super_node_mapping@@Us_cluster_reference@@JJJ_NPAUs_dynamic_test_cone_against_cluster_input@@@Z",
+      "rva": "0x83063740",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_objects_in_cone",
+      "symbol": "?collision_hierarchy_objects_in_cone@@YAJUs_collision_test_flags@@V?$c_flags@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@PBTreal_point3d@@PBTvector3d@@MMUs_cluster_reference@@PAJJ_N@Z",
+      "rva": "0x83063868",
+      "size_bytes": 1760,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "set_real_plane3d",
+      "symbol": "?set_real_plane3d@@YAXPAUplane3d@@MMMM@Z",
+      "rva": "0x83063f48",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "s_dynamic_test_cone_against_cluster_input_ctor",
+      "symbol": "??0s_dynamic_test_cone_against_cluster_input@@QAA@XZ",
+      "rva": "0x83063f98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_get_first_object_and_payload",
+      "symbol": "?collision_hierarchy_cluster_get_first_object_and_payload@@YAJPAUs_collisoin_hierarchy_cluster_iterator@@Us_cluster_reference@@PAUs_object_marking_data@@PAPBUs_object_cluster_payload@@@Z",
+      "rva": "0x83063fc8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_iterator_initialize",
+      "symbol": "?collision_hierarchy_cluster_iterator_initialize@@YAXPAUs_collisoin_hierarchy_cluster_iterator@@KUs_cluster_reference@@@Z",
+      "rva": "0x83064018",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_get_next_object_and_payload",
+      "symbol": "?collision_hierarchy_cluster_get_next_object_and_payload@@YAJPAUs_collisoin_hierarchy_cluster_iterator@@PAUs_object_marking_data@@PAPBUs_object_cluster_payload@@@Z",
+      "rva": "0x830640c0",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_get_next_element",
+      "symbol": "?collision_hierarchy_cluster_get_next_element@@YAJPAUs_collisoin_hierarchy_cluster_iterator@@@Z",
+      "rva": "0x830641b8",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_test_frustum",
+      "symbol": "?collision_hierarchy_cluster_test_frustum@@YAXUs_cluster_reference@@PAVc_visibility_collection@@JPAUs_object_marking_data@@PAUs_object_user_marking_data@@JJ_N@Z",
+      "rva": "0x83064410",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_test_frustum_stack",
+      "symbol": "?collision_hierarchy_cluster_test_frustum_stack@@YAXPBTreal_rectangle3d@@PAUs_frustum_test_input@@@Z",
+      "rva": "0x830645e8",
+      "size_bytes": 2472,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_visibility_consume_header",
+      "symbol": "?collision_hierarchy_cluster_visibility_consume_header@@YAX_NPBUs_collision_hierarchy_element_header@@PAUs_frustum_test_input@@@Z",
+      "rva": "0x83064f90",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_test_frustum_stack_test_child",
+      "symbol": "?collision_hierarchy_cluster_test_frustum_stack_test_child@@YAJJJJPBTreal_rectangle3d@@_NAAV?$s_static_array@Us_hierarchy_stack_element@@$0EAA@@@JPBUs_bsp3d_kd_super_node@@PAUs_frustum_test_input@@@Z",
+      "rva": "0x83065168",
+      "size_bytes": 1040,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "collision_hierarchy_cluster_visibility_consume_fully_contained_node_recursive",
+      "symbol": "?collision_hierarchy_cluster_visibility_consume_fully_contained_node_recursive@@YAXJPAUs_frustum_test_input@@@Z",
+      "rva": "0x83065578",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "s_frustum_test_input_ctor",
+      "symbol": "??0s_frustum_test_input@@QAA@XZ",
+      "rva": "0x830656e0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "Sphere_ctor",
+      "symbol": "??0Sphere@@QAA@XZ",
+      "rva": "0x83065720",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@J$0IAA@@@QBA_NXZ",
+      "rva": "0x83065750",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "clear@c_static_stack",
+      "symbol": "?clear@?$c_static_stack@J$0IAA@@@QAAXXZ",
+      "rva": "0x830657d8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "push_back@c_static_stack",
+      "symbol": "?push_back@?$c_static_stack@J$0IAA@@@QAAXABJ@Z",
+      "rva": "0x830657f0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "pop@c_static_stack",
+      "symbol": "?pop@?$c_static_stack@J$0IAA@@@QAAXXZ",
+      "rva": "0x83065838",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "get_top@c_static_stack",
+      "symbol": "?get_top@?$c_static_stack@J$0IAA@@@QAAPAJXZ",
+      "rva": "0x830658c0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@Us_cluster_reference@@$0CAA@@@QAAPAUs_cluster_reference@@XZ",
+      "rva": "0x830658f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@J$0IAA@@@QBA_NXZ",
+      "rva": "0x83065908",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@J$0IAA@@@QBAJXZ",
+      "rva": "0x83065950",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@J$0IAA@@@QAAJXZ",
+      "rva": "0x830659d0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@J$0IAA@@@QAAPAJJ@Z",
+      "rva": "0x83065a68",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@J$0IAA@@@QBA_NJ@Z",
+      "rva": "0x83065af8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@J$0IAA@@@QBA_NXZ",
+      "rva": "0x83065bb0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_hierarchy_stack_element@@$0IAA@@@QAAAAUs_hierarchy_stack_element@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_hierarchy_stack_element@@$0IAA@@@QAAAAUs_hierarchy_stack_element@@J@Z",
+      "rva": "0x83065c40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "??$?AF@?$s_static_array@M$0P@@@QBAABMF@Z",
+      "symbol": "??$?AF@?$s_static_array@M$0P@@@QBAABMF@Z",
+      "rva": "0x83065cc8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@Us_cluster_reference@@$0CAA@@@QAAAAUs_cluster_reference@@H@Z",
+      "symbol": "??$?AH@?$s_static_array@Us_cluster_reference@@$0CAA@@@QAAAAUs_cluster_reference@@H@Z",
+      "rva": "0x83065d58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_hierarchy_stack_element@@$0EAA@@@QAAAAUs_hierarchy_stack_element@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_hierarchy_stack_element@@$0EAA@@@QAAAAUs_hierarchy_stack_element@@J@Z",
+      "rva": "0x83065de0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "_XMFLOAT3_ctor",
+      "symbol": "??0_XMFLOAT3@@QAA@MMM@Z",
+      "rva": "0x83065e68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_hierarchy_stack_element@@$0IAA@@@SA_NJ@Z",
+      "rva": "0x83065ea8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "valid@F",
+      "symbol": "??$valid@F@?$s_static_array@M$0P@@@SA_NF@Z",
+      "rva": "0x83065ee8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@Us_cluster_reference@@$0CAA@@@SA_NH@Z",
+      "rva": "0x83065f28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_hierarchy_stack_element@@$0EAA@@@SA_NJ@Z",
+      "rva": "0x83065f68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "4_XMFLOAT3",
+      "symbol": "??4_XMFLOAT3@@QAAAAU0@ABU0@@Z",
+      "rva": "0x83065fa8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "s_collision_hierarchy_node_header_empty_ctor",
+      "symbol": "??0s_collision_hierarchy_node_header_empty@@QAA@XZ",
+      "rva": "0x83065fe8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84f6a958",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84f6a988",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84f6a9b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    },
+    {
+      "name": "__Ek_collision_hierarchy_node_header_empty",
+      "symbol": "??__Ek_collision_hierarchy_node_header_empty@@YAXXZ",
+      "rva": "0x84f6a9e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/collision_kd_hierarchy_collision_internal.cpp"
+    }
+  ]
+}

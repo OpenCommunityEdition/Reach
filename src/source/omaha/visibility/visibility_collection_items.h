@@ -43,11 +43,13 @@ enum e_visibility_object_values_flags
 
 /* ---------- definitions */
 
+#ifndef __LOCATION_H__
 struct s_cluster_reference
 {
     char cluster_index;
     unsigned char bsp_index;
 };
+#endif
 
 struct s_render_object_info
 {

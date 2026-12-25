@@ -63,6 +63,12 @@ enum e_collision_test_objects_flag
 };
 typedef c_flags_no_init<e_collision_test_objects_flag, unsigned long, k_collision_test_objects_flags_count> c_collision_test_objects_flags;
 
+enum e_object_collision_cull_flag
+{
+    k_object_collision_cull_flags_count = 13,
+};
+typedef c_flags<e_object_collision_cull_flag, unsigned short, k_object_collision_cull_flags_count> c_object_collision_cull_flags;
+
 /* ---------- definitions */
 
 struct s_collision_test_flags

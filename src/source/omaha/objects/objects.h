@@ -92,7 +92,10 @@ struct s_object_data
         };
     };
     real_point3d position;
-    unsigned char pad2C[0x68 - 0x2C];
+    unsigned char pad2C[0x04];
+    real_point3d bounding_sphere_center; // 0x30
+    float bounding_sphere_radius; // 0x3C
+    unsigned char pad40[0x68 - 0x40];
     vector3d linear_velocity;
     unsigned char pad74[0x88 - 0x74];
     c_object_identifier m_object_identifier;

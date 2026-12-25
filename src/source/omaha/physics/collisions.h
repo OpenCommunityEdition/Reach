@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\cseries\location.h"
 #include "omaha\game\materials.h"
 #include "omaha\math\real_math.h"
@@ -32,6 +33,10 @@ enum e_instance_collision_cull_flag
 };
 
 /* ---------- definitions */
+
+struct structure_context;
+struct collision_feature_list;
+struct s_collision_materials_extant_flags;
 
 struct structure_instanced_geometry_instance;
 struct structure_instanced_geometry_definition;
@@ -69,10 +74,45 @@ struct collision_result
     long unknown_64;                            // 0x64
 };
 
+struct s_collision_test_point_result
+{
+    long type;
+    long structure_bsp_index;
+    long instanced_geometry_instance_index;
+    long object_index;
+};
+
+class c_collision_bsp_test_vector_full_result
+{
+public:
+    enum
+    {
+        k_maximum_super_node_references = 256,
+    };
+
+    struct s_super_node_reference
+    {
+        short next_reference_index;
+        short super_node_index;
+        short node_index;
+    };
+
+    unsigned char unknown_000[0x1C];
+    s_static_array<short, k_maximum_super_node_references> leaf_cluster_indices;
+    unsigned char unknown_21C[0xA28 - 0x21C];
+    s_static_array<s_super_node_reference, k_maximum_super_node_references> super_node_references;
+};
+
 /* ---------- prototypes */
 
 extern bool collision_test_vector(s_collision_test_flags flags, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, collision_result * collision);
 extern c_instance_collision_cull_flags collision_instance_cull_flags_from_instance(structure_instanced_geometry_instance const * instance, structure_instanced_geometry_definition const * definition);
+extern bool object_test_point_internal(long object_index, bool test_children, s_collision_test_flags flags, real_point3d const * point, long first_ignore_object_index, long second_ignore_object_index);
+extern bool object_test_vector(long object_index, bool test_children, s_collision_test_flags flags, unsigned long bsp_flags, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, long third_ignore_object_index, s_collision_materials_extant_flags const * material_flags, collision_result * collision);
+extern void object_get_features_in_sphere(long object_index, s_collision_test_flags flags, real_point3d const * center, float radius, float height, float width, long first_ignore_object_index, long second_ignore_object_index, collision_feature_list * features);
+extern bool instanced_geometry_test_point_internal(structure_context const * context, long instanced_geometry_instance_index, c_collision_test_flags flags, real_point3d const * point);
+extern bool instanced_geometry_test_vector_internal(structure_context const * context, long instanced_geometry_instance_index, c_collision_test_flags flags, unsigned long bsp_flags, real_point3d const * point, vector3d const * vector, collision_result * collision);
+extern void instanced_geometry_get_features_in_sphere(structure_context const * context, long instanced_geometry_instance_index, c_collision_test_flags flags, real_point3d const * center, float radius, float height, float width, collision_feature_list * features);
 
 /* ---------- globals */
 

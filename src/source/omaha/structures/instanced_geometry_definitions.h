@@ -5,16 +5,14 @@
 /* ---------- headers */
 
 #include <math.h>
+#include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
 
 static float const k_log_complex_geometry_edge_length_cutoff = log10(0.2f);
 static float const k_log_complex_geometry_edge_length_max = log10(0.2f);
 static float const k_log_complex_geometry_edge_length_min = log10(0.05f);
-#include "omaha\math\real_math.h"
-#include "omaha\memory\static_arrays.h"
-
-/* ---------- constants */
 
 enum e_structure_instanced_geometry_instance_flags
 {

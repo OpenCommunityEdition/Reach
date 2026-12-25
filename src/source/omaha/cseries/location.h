@@ -17,7 +17,7 @@ struct s_cluster_reference
             char bsp_index;
             unsigned char cluster_index;
         };
-        short packed;
+        short packed_value;
     };
 };
 

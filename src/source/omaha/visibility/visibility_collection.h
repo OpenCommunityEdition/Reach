@@ -6,7 +6,9 @@
 
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\cseries\cseries.h"
+#include "foundation\baselib\datatypes\static_stack.h"
 #include "omaha\math\real_math.h"
+#include "omaha\physics\collision_constants.h"
 #include "omaha\visibility\visibility_collection_items.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
@@ -43,6 +45,7 @@ enum e_occlusion_query_types;
 
 /* ---------- definitions */
 
+struct visibility_volume;
 struct s_object_marking_data;
 struct s_object_user_marking_data;
 
@@ -51,12 +54,13 @@ struct visibility_cluster
     unsigned char pad0[2];
     short cluster_index;
     s_cluster_reference cluster_reference;
-    unsigned char pad6[24];
+    short projection_volume_counts[12];
 };
 
 struct s_visibility_region
 {
-    unsigned char pad0[0xD30];
+    short projection_count;
+    unsigned char pad2[0xD30 - 0x2];
     short cluster_count;
     visibility_cluster clusters[1];
 };
@@ -75,11 +79,15 @@ struct s_visibility_collection_input
     e_collection_shape collection_shape;
 };
 
+struct s_visibility_input : public s_visibility_collection_input
+{
+};
+
 struct s_object_cluster_payload
 {
     unsigned char object_type;
     unsigned char visibility_flags;
-    unsigned short pad2;
+    c_flags_no_init<e_object_collision_cull_flag, unsigned short, k_object_collision_cull_flags_count, s_default_enum_string_resolver> collision_cull_flags;
     real_point3d bounding_sphere_center;
     float bounding_sphere_radius;
 };
@@ -88,7 +96,9 @@ struct s_collisoin_hierarchy_cluster_iterator
 {
     s_collisoin_hierarchy_cluster_iterator(void);
 
-    unsigned char storage[0x200C];
+    c_static_stack<long, 2048> node_stack;
+    long element_index;
+    unsigned long element_type_mask;
 };
 
 class c_visibility_collection
@@ -102,6 +112,9 @@ public:
         assert_tag_debug_untracked_jul_11_2011(97, m_input->collection_type>=0 && m_input->collection_type<k_number_collection_types);
         return m_input->collection_type;
     }
+
+    s_visibility_input * get_input(void) const;
+    s_visibility_region const * get_region(void) const;
 
     static void expand_sky_object_into_real_object(long object_index);
     void root_object_try_and_add_to_collection(long object_index, long region_cluster_index, bool force_visible, s_cluster_reference const & cluster_reference, s_object_cluster_payload const * payload, s_object_user_marking_data * user_marking_data);
@@ -130,6 +143,7 @@ private:
 /* ---------- prototypes */
 
 extern visibility_cluster const * visibility_region_get_cluster(s_visibility_region const * region, long index);
+extern visibility_volume const * visibility_region_get_cluster_volume(s_visibility_region const * region, visibility_cluster const * cluster, long projection_index, long volume_index);
 extern bool visibility_region_test_sphere(s_visibility_region const * region, long region_cluster_index, real_point3d const * center, float radius, bool * fully_contained);
 extern void collision_hierarchy_cluster_test_frustum(s_cluster_reference cluster_reference, c_visibility_collection * collection, long region_cluster_index, s_object_marking_data * marking_data, s_object_user_marking_data * user_marking_data, long cluster_light_marker, long light_marker, bool single_window);
 extern bool point_in_sphere(real_point3d const * point, real_point3d const * center, float radius);

@@ -12,6 +12,8 @@
 
 /* ---------- globals */
 
+extern bool render_sky_enabled;
+
 /* ---------- public code */
 
 #endif // __RENDER_GLOBALS_H__

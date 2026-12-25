@@ -4,14 +4,40 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\physics\bsp3d.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
+enum
+{
+    k_structure_context_storage_count = 280,
+};
+
 /* ---------- definitions */
+
+struct structure_bsp;
+struct s_collision_kd_hierarchy_static;
+
+struct structure_context
+{
+    long structure_bsp_index;
+    long unknown_04;
+    structure_bsp const * bsp;
+    unsigned char unknown_0C[0x08];
+    s_collision_kd_hierarchy_static const * collision_hierarchy;
+    s_tag_block super_node_mappings;
+    unsigned char unknown_24[0x30];
+    s_bsp3d_kd_super_node const * super_nodes;
+    long super_node_count;
+};
 
 /* ---------- prototypes */
 
 extern void structures_context_cache_load_from_game_state(long game_state_proc_flags);
 extern void structures_context_cache_initialize(void);
+extern structure_context const * structure_context_get(long structure_bsp_index, s_static_array<long, k_structure_context_storage_count> * storage);
 
 /* ---------- globals */
 

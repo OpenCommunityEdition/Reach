@@ -132,7 +132,7 @@ extern void global_scenario_handle_tag_reloads(void);
 // unsigned long global_structure_design_active_mask_get(void);
 // long global_structure_design_next_active_index_get(long);
 // bool global_structure_design_is_active(long);
-// unsigned long global_structure_bsp_active_mask_get(void);
+extern unsigned long global_structure_bsp_active_mask_get(void);
 // bool global_structure_bsp_is_active(long);
 // bool global_cinematic_zone_is_active(long);
 // unsigned long scenario_get_touched_bsp_mask_internal(void);

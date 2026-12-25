@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T12:06:50Z",
+  "updated_at": "2026-12-25T12:07:47Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4516,6 +4516,15 @@
       "text_bytes": 40,
       "commit": "609d3c2",
       "batch": "claude-remote-batch-08"
+    },
+    {
+      "cluster": "film_farm",
+      "tu_file": "src/source/interfacelib/film_farm.cpp",
+      "matched_functions": 26,
+      "total_functions": 26,
+      "text_bytes": 3576,
+      "commit": "af0b420",
+      "batch": "claude-remote-batch-09"
     }
   ],
   "purviews": {

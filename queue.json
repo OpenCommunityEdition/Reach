@@ -456,6 +456,36 @@
       "oracle_verdict": "UNMATCHED (cand=204B vs ref=188B)",
       "instruction_diff": "+0x40..+0x64: retail 16.0.11886.0 lowers SET_FLAG / BIT_VECTOR_SET_FLAG ternary compound assignment (value ? |= : &=) by saving RHS result to -16(r1) before stwx and copying -16(r1)->-12(r1) (188B), whereas XDK 9328 cl.exe 15.00.8153 re-fetches m_storage[index>>5] via lwzx after stwx (204B, verified via 18 variants in test_bit41.py).",
       "reason": "15.00.8153 vs 16.0.11886.0 /Od compound-assignment-in-ternary lowering difference on s_static_bitarray<1024>::set; parked cleanly and swapping to clean non-bitarray-set TU."
+    },
+    {
+      "tu_file": "src/source/omaha/items/equipment.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "84/116 BYTE_MATCH (11,260B / 25,648B in eq_probe.cpp preflight; remaining non-oracle diffs are stack-slot names and minor branch/expression tweaks, while 4 functions hit duplicate .rdata __real@ constants)",
+      "blocked_function": "?equipment_compute_function_value@@YA_NJJJPAMPA_N1@Z / ?equipment_calculate_noise_maker_blip@@YAXJPAKJPATreal_point2d@@@Z / ?equipment_active_fraction@@YAMJ@Z / ?equipment_deactivate_client_request@@YA_NJ@Z",
+      "rva": "0x82BFDE88 / 0x82BFE5A0 / 0x82BFF190 / 0x82C011F0",
+      "size_bytes": 1884,
+      "oracle_verdict": "UNMATCHED (duplicate .rdata constant check: REFHI/REFLO '__real@...' failed despite local .rdata payload verified)",
+      "reason": "Frozen 9804af2 tools/ppc_coff_oracle.py line 952 rejects un-merged local .rdata constants __real@40a00000 (PE 0x820FA4A0 vs symbols.txt 0x8200C5F4), __real@40c90fdb / __real@3c8efa35 (PE 0x820FA588 / 0x820FA590 vs symbols.txt 0x8200A11C / 0x8214C87C), __real@3a83126f (PE 0x820FA598 vs symbols.txt 0x82011BDC), and __real@3dcccccd (PE 0x820FA584 vs symbols.txt 0x8200A018) even when payload bytes match. Parked cleanly and swapped to unicode.cpp."
+    },
+    {
+      "tu_file": "src/source/omaha/text/unicode.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened in Python before drafting code (110/111 leaf extents valid, 1 leaf switch/table extent unresolvable under frozen resolve_reference_extent)",
+      "blocked_function": "?utf32_is_non_beginning_character@@YA_NUutf32@@@Z",
+      "rva": "0x82D90120",
+      "size_bytes": 1440,
+      "oracle_verdict": "ValueError: Cannot establish exact leaf extent for '?utf32_is_non_beginning_character@@YA_NUutf32@@@Z' @ 0x82d90120",
+      "reason": "Frozen 9804af2 tools/ppc_coff_oracle.py resolve_reference_extent() cannot establish exact leaf extent for 1/111 functions. Pre-screened and swapped cleanly before writing TU probe."
+    },
+    {
+      "tu_file": "src/source/omaha/text/xml_parser.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "Pre-screened vtables in xml_vtable_test.cpp (3 merged_* scalar-deleting destructors + ??_7 vtable ??_E weak externals)",
+      "blocked_function": "merged_84C2F650 / merged_84C32850 / merged_84C32898 / ??0c_wchar_retrad_parser@@QAA@PB_W@Z",
+      "rva": "0x84C2F650 / 0x84C32850 / 0x84C32898 / 0x84C2F4E0",
+      "size_bytes": 1356,
+      "oracle_verdict": "COFF extract failed for merged_* + ??_7 vtable reloc '??_E...' weak-external mismatch",
+      "reason": "Frozen 9804af2 tools/ppc_coff_oracle.py lacks COFF weak-external (scl=105) + merged_* scalar-deleting-destructor resolution. Pre-screened and swapped cleanly to megalogamengine.cpp."
     }
   ],
   "sprint_clusters": [

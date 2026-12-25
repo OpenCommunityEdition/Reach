@@ -13,6 +13,7 @@ enum
 {
     RENDER_MODEL_DEFINITION_TAG = 'mode',
     k_render_model_instance_bitfield_bit_count = 128,
+    k_render_model_instance_bitfield_dword_count = 4,
     MAXIMUM_NODES_PER_MODEL = 255,
     MAXIMUM_REGIONS_PER_MODEL = 16,
 };
@@ -62,7 +63,8 @@ struct render_model_node
     unsigned char padA[2];              // 0x0A
     real_point3d default_translation;   // 0x0C
     real32_quaternion default_rotation; // 0x18
-    unsigned char pad28[0x38];          // 0x28
+    real_matrix4x3 default_inverse_matrix; // 0x28
+    unsigned char pad5C[4];             // 0x5C
 };
 
 struct render_model_marker
@@ -96,6 +98,8 @@ struct render_model_definition
     s_tag_block materials;              // 0x48 (72)
     unsigned char pad54[20];
     s_tag_block meshes;                 // 0x68 (104)
+    unsigned char pad74[0x1D8];
+    s_tag_block default_node_orientations; // 0x24C (588)
 };
 
 /* ---------- prototypes */

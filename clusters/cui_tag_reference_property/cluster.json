@@ -1,0 +1,70 @@
+{
+  "cluster": "cui_tag_reference_property",
+  "description": "Swarm Batch 8: source/omaha/interface/cui/properties/cui_tag_reference_property.cpp (8 funcs, 1816B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/omaha/interface/cui/properties/cui_tag_reference_property.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_tag_reference_property_to_string",
+      "symbol": "?cui_tag_reference_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84A29118",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    },
+    {
+      "name": "cui_tag_reference_property_from_string",
+      "symbol": "?cui_tag_reference_property_from_string@@YA_NPB_WIPAUs_cui_property_value@@@Z",
+      "rva": "0x84A291E8",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    },
+    {
+      "name": "cui_tag_reference_property_valid",
+      "symbol": "?cui_tag_reference_property_valid@@YA_NJPBDPBUs_tag_reference@@K@Z",
+      "rva": "0x84A292F0",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    },
+    {
+      "name": "cui_tag_reference_one_of",
+      "symbol": "?cui_tag_reference_one_of@@YA_NJPBDPBUs_tag_reference@@PBKI@Z",
+      "rva": "0x84A29480",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    },
+    {
+      "name": "tag_reference_property_can_convert_from",
+      "symbol": "?tag_reference_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84A296C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    },
+    {
+      "name": "tag_reference_property_convert_from",
+      "symbol": "?tag_reference_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84A296D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    },
+    {
+      "name": "set_wchar@?$s_static_string@$0BAE",
+      "symbol": "?set_wchar@?$s_static_string@$0BAE@@@QAAXPB_W@Z",
+      "rva": "0x84A296E8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    },
+    {
+      "name": "cui_property_value_get_tag_reference",
+      "symbol": "?cui_property_value_get_tag_reference@@YAXPBUs_cui_property_value@@PAUs_tag_reference@@@Z",
+      "rva": "0x84A29720",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp"
+    }
+  ]
+}

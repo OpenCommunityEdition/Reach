@@ -10,11 +10,18 @@ struct s_file_last_modification_date;
 #pragma pack(push, 1)
 struct s_file_reference
 {
-    unsigned long m_signature;
-    unsigned short m_flags;
-    short m_location;
-    char m_path[256];
-    long m_extra[2];
+    union
+    {
+        char m_data[272];
+        struct
+        {
+            unsigned long m_signature;
+            unsigned short m_flags;
+            short m_location;
+            char m_path[256];
+            long m_extra[2];
+        };
+    };
 };
 #pragma pack(pop)
 

@@ -31,6 +31,7 @@ class c_gui_error_manager
 public:
     bool post_toast(long toast_name);
     bool post_error(long error_name, e_controller_index controller_index, bool a3);
+    void clear_all_errors(void);
 };
 
 /* ---------- prototypes */
@@ -42,4 +43,3 @@ extern c_gui_error_manager * user_interface_error_manager_get(void);
 /* ---------- public code */
 
 #endif // __USER_INTERFACE_ERROR_MANAGER_H__
-

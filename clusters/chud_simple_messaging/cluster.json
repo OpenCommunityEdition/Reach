@@ -1,0 +1,82 @@
+{
+  "cluster": "chud_simple_messaging",
+  "description": "Swarm Batch 8: source/omaha/interface/chud/chud_simple_messaging.cpp (10 funcs, 1760B .text)",
+  "tus": [
+    "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/chud/chud_simple_messaging.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_chud_simple_messaging_message_parameters",
+      "symbol": "?initialize@c_chud_simple_messaging_message_parameters@@AAAXXZ",
+      "rva": "0x84961F98",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "dispose@c_chud_simple_messaging_message_parameters",
+      "symbol": "?dispose@c_chud_simple_messaging_message_parameters@@AAAXXZ",
+      "rva": "0x84962028",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "chud_simple_messaging_post",
+      "symbol": "?chud_simple_messaging_post@@YAXW4e_output_user_index@@PBV?$c_static_string@$0BAA@@@PBVc_chud_simple_messaging_message_parameters@@@Z",
+      "rva": "0x84962030",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "post@c_chud_simple_messaging_manager",
+      "symbol": "?post@c_chud_simple_messaging_manager@@QAAXPBV?$c_static_string@$0BAA@@@PBVc_chud_simple_messaging_message_parameters@@@Z",
+      "rva": "0x849620B0",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "update@c_chud_simple_messaging_manager",
+      "symbol": "?update@c_chud_simple_messaging_manager@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x849622E0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "reset@c_chud_simple_messaging_manager",
+      "symbol": "?reset@c_chud_simple_messaging_manager@@QAAXXZ",
+      "rva": "0x849623A0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "find_message_index_by_checksum@c_chud_simple_messaging_manager",
+      "symbol": "?find_message_index_by_checksum@c_chud_simple_messaging_manager@@AAAJJ@Z",
+      "rva": "0x84962410",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "allocate_message_index@c_chud_simple_messaging_manager",
+      "symbol": "?allocate_message_index@c_chud_simple_messaging_manager@@AAAJXZ",
+      "rva": "0x849624A8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "free_message_index@c_chud_simple_messaging_manager",
+      "symbol": "?free_message_index@c_chud_simple_messaging_manager@@AAAXJ@Z",
+      "rva": "0x84962588",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    },
+    {
+      "name": "__Ek_maximum_state_timer_msec",
+      "symbol": "??__Ek_maximum_state_timer_msec@@YAXXZ",
+      "rva": "0x85035C98",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_simple_messaging.cpp"
+    }
+  ]
+}

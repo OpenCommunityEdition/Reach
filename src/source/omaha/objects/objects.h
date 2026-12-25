@@ -69,7 +69,9 @@ struct s_object_damage_section
 
 struct object_region_information
 {
-    unsigned char pad0[3];
+    char variant_permutation_index;
+    char region_state;
+    unsigned char region_state_properties;
     unsigned char m_unknown_03;
 };
 
@@ -326,6 +328,7 @@ extern void object_set_always_active(long object_index, bool always_active);
 extern void object_set_shadowless(long object_index, bool shadowless);
 extern void object_cinematic_visibility(long object_index, bool visible);
 
+extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);
 
 /* ---------- public code */

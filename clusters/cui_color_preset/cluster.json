@@ -1,0 +1,49 @@
+{
+  "cluster": "cui_color_preset",
+  "description": "Swarm Batch 8: source/omaha/interface/cui/cui_color_preset.cpp (5 funcs, 1692B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_color_preset.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_team.h",
+    "src/source/omaha/interface/cui/cui_color_preset.h",
+    "src/source/omaha/interface/user_interface_widget_group.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_color_preset_get_named_preset",
+      "symbol": "?cui_color_preset_get_named_preset@@YA_NPBUs_user_interface_shared_globals@@JPATargb_color@@@Z",
+      "rva": "0x84BC1B98",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/cui/cui_color_preset.cpp"
+    },
+    {
+      "name": "cui_color_preset_get_player_text_tint",
+      "symbol": "?cui_color_preset_get_player_text_tint@@YA_NPBUs_user_interface_shared_globals@@JPATargb_color@@@Z",
+      "rva": "0x84BC1CF8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/cui/cui_color_preset.cpp"
+    },
+    {
+      "name": "cui_color_preset_get_player_bitmap_tint",
+      "symbol": "?cui_color_preset_get_player_bitmap_tint@@YA_NPBUs_user_interface_shared_globals@@JPATargb_color@@@Z",
+      "rva": "0x84BC1E30",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/interface/cui/cui_color_preset.cpp"
+    },
+    {
+      "name": "cui_color_preset_get_team_text_tint",
+      "symbol": "?cui_color_preset_get_team_text_tint@@YA_NPBVc_game_variant@@PBUs_user_interface_shared_globals@@JPATargb_color@@@Z",
+      "rva": "0x84BC1F70",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/interface/cui/cui_color_preset.cpp"
+    },
+    {
+      "name": "cui_color_preset_get_team_bitmap_tint",
+      "symbol": "?cui_color_preset_get_team_bitmap_tint@@YA_NPBVc_game_variant@@PBUs_user_interface_shared_globals@@JPATargb_color@@@Z",
+      "rva": "0x84BC20D8",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/interface/cui/cui_color_preset.cpp"
+    }
+  ]
+}

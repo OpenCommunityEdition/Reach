@@ -20,9 +20,6 @@ private:
     unsigned long m_current_milliseconds;
     c_cui_screen_manager * m_screen_manager;
     c_cui_screen_widget * m_root_screen;
-    c_cui_screen_widget * m_screen;
-    long m_flags;
-    long m_reserved;
 };
 
 /* ---------- prototypes */

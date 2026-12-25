@@ -1,0 +1,331 @@
+{
+  "cluster": "cseries_windows_debug",
+  "description": "Swarm Batch 8: source/omaha/cseries/cseries_windows_debug.cpp (45 funcs, 9208B .text)",
+  "tus": [
+    "src/source/omaha/cseries/cseries_windows_debug.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries_windows_debug.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/main/main_render.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/tag_files/files.h"
+  ],
+  "functions": [
+    {
+      "name": "has_cached_exception",
+      "symbol": "?has_cached_exception@@YA_NXZ",
+      "rva": "0x82D9BA78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "cache_exception_information",
+      "symbol": "?cache_exception_information@@YAXPAUs_exception_pointers@@@Z",
+      "rva": "0x82D9BAB8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "get_cached_exception_information",
+      "symbol": "?get_cached_exception_information@@YAPAUs_exception_information@@XZ",
+      "rva": "0x82D9BB38",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "generic_exception_filter",
+      "symbol": "?generic_exception_filter@@YAJKPAU_EXCEPTION_POINTERS@@@Z",
+      "rva": "0x82D9BB48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "exceptions_update",
+      "symbol": "?exceptions_update@@YAJXZ",
+      "rva": "0x82D9BB78",
+      "size_bytes": 2848,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "exception_code_get_string",
+      "symbol": "?exception_code_get_string@@YAPBDK@Z",
+      "rva": "0x82D9C698",
+      "size_bytes": 836,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "warn_user_and_create_minidump",
+      "symbol": "?warn_user_and_create_minidump@@YAXKPBUs_exception_information@@@Z",
+      "rva": "0x82D9C9E0",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "build_error_report_progress_string",
+      "symbol": "?build_error_report_progress_string@@YAXPADJPBD@Z",
+      "rva": "0x82D9CC68",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "crash_uploading_render_pregame_safe",
+      "symbol": "?crash_uploading_render_pregame_safe@@YAXPBDW4e_main_pregame_frame@@@Z",
+      "rva": "0x82D9CCC8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "is_debugger_present_internal",
+      "symbol": "?is_debugger_present_internal@@YA_NXZ",
+      "rva": "0x82D9CD30",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "debug_get_binary_filename",
+      "symbol": "?debug_get_binary_filename@@YA_NPAV?$c_static_string@$0BAE@@@@Z",
+      "rva": "0x82D9CD88",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "crash_report_folder_create_if_not_present",
+      "symbol": "?crash_report_folder_create_if_not_present@@YAXXZ",
+      "rva": "0x82D9CE48",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "crash_report_folder_cleanup",
+      "symbol": "?crash_report_folder_cleanup@@YAXXZ",
+      "rva": "0x82D9CEF0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "error_report_think_of_the_kittens",
+      "symbol": "?error_report_think_of_the_kittens@@YAXPADJ@Z",
+      "rva": "0x82D9CEF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "0c_debug_output_path",
+      "symbol": "??0c_debug_output_path@@QAA@XZ",
+      "rva": "0x82D9CF60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "get_root@c_debug_output_path",
+      "symbol": "?get_root@c_debug_output_path@@QAAPBDXZ",
+      "rva": "0x82D9CFB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "get_path@c_debug_output_path",
+      "symbol": "?get_path@c_debug_output_path@@QAAPBDPBD@Z",
+      "rva": "0x82D9CFE0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "build_root_if_necessary@c_debug_output_path",
+      "symbol": "?build_root_if_necessary@c_debug_output_path@@AAAXXZ",
+      "rva": "0x82D9D040",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "make_debug_path",
+      "symbol": "?make_debug_path@@YA?AV?$c_static_string@$0BAE@@@PBD@Z",
+      "rva": "0x82D9D088",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "0c_crash_report_output_path",
+      "symbol": "??0c_crash_report_output_path@@QAA@XZ",
+      "rva": "0x82D9D100",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "get_path@c_crash_report_output_path",
+      "symbol": "?get_path@c_crash_report_output_path@@QAAPBDPBD@Z",
+      "rva": "0x82D9D180",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "get_root@c_crash_report_output_path",
+      "symbol": "?get_root@c_crash_report_output_path@@QAAPBDXZ",
+      "rva": "0x82D9D200",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "get_crash_folder_name@c_crash_report_output_path",
+      "symbol": "?get_crash_folder_name@c_crash_report_output_path@@QAAPBDXZ",
+      "rva": "0x82D9D228",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "append@?$s_static_string@$0BAE",
+      "symbol": "?append@?$s_static_string@$0BAE@@@QAAPBDPBD@Z",
+      "rva": "0x82D9D258",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "print@?$s_static_string@$0EIE",
+      "symbol": "?print@?$s_static_string@$0EIE@@@QAAPBDPBDZZ",
+      "rva": "0x82D9D290",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "append_print@?$s_static_string@$0EIE",
+      "symbol": "?append_print@?$s_static_string@$0EIE@@@QAAPBDPBDZZ",
+      "rva": "0x82D9D348",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "B?$s_static_string@$0EIE",
+      "symbol": "??B?$s_static_string@$0EIE@@@QBAPBDXZ",
+      "rva": "0x82D9D470",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "0?$c_static_string@$0EIE",
+      "symbol": "??0?$c_static_string@$0EIE@@@QAA@XZ",
+      "rva": "0x82D9D480",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "is_empty@?$s_static_string@$0CA",
+      "symbol": "?is_empty@?$s_static_string@$0CA@@@QBA_NXZ",
+      "rva": "0x82D9D4B0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "clear@?$s_static_string@$0EIE",
+      "symbol": "?clear@?$s_static_string@$0EIE@@@QAAXXZ",
+      "rva": "0x82D9D4D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "length@?$s_static_string@$0EIE",
+      "symbol": "?length@?$s_static_string@$0EIE@@@QBAJXZ",
+      "rva": "0x82D9D4F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F4C2A8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F4C348",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F4C378",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F4C558",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F4C570",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F4C8F0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F4CA20",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F4CA38",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F4CAA8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F4CB70",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Eg_exception_caching_in_progress",
+      "symbol": "??__Eg_exception_caching_in_progress@@YAXXZ",
+      "rva": "0x84F4CBA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Eg_exception_ready",
+      "symbol": "??__Eg_exception_ready@@YAXXZ",
+      "rva": "0x84F4CBD8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Fg_exception_caching_in_progress",
+      "symbol": "??__Fg_exception_caching_in_progress@@YAXXZ",
+      "rva": "0x8517EC60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    },
+    {
+      "name": "__Fg_exception_ready",
+      "symbol": "??__Fg_exception_ready@@YAXXZ",
+      "rva": "0x8517EC88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/cseries_windows_debug.cpp"
+    }
+  ]
+}

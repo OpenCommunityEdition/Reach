@@ -39,7 +39,10 @@ public:
 
     void set_name(char const * name);
     char const * get_name(void) const;
-    bool get_active(void) const;
+    bool get_active(void) const
+    {
+        return m_active;
+    }
     void set_active(bool active)
     {
         m_active = active;

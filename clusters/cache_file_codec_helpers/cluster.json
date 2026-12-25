@@ -1,0 +1,54 @@
+{
+  "cluster": "cache_file_codec_helpers",
+  "description": "Swarm Batch 8: source/omaha/cache/cache_file_codec_helpers.cpp (6 funcs, 1620B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_codec_helpers.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_codec_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_bufferred_output_stream",
+      "symbol": "??0c_bufferred_output_stream@@QAA@PAVc_persist_stream@@@Z",
+      "rva": "0x836DCF40",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/cache/cache_file_codec_helpers.cpp"
+    },
+    {
+      "name": "1c_bufferred_output_stream",
+      "symbol": "??1c_bufferred_output_stream@@QAA@XZ",
+      "rva": "0x836DCFB8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cache/cache_file_codec_helpers.cpp"
+    },
+    {
+      "name": "get_buffer@c_bufferred_output_stream",
+      "symbol": "?get_buffer@c_bufferred_output_stream@@QAA?AV?$c_basic_buffer@X@@XZ",
+      "rva": "0x836DD058",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cache/cache_file_codec_helpers.cpp"
+    },
+    {
+      "name": "commit_buffer@c_bufferred_output_stream",
+      "symbol": "?commit_buffer@c_bufferred_output_stream@@QAAXV?$c_basic_buffer@X@@@Z",
+      "rva": "0x836DD078",
+      "size_bytes": 688,
+      "tu_file": "src/source/omaha/cache/cache_file_codec_helpers.cpp"
+    },
+    {
+      "name": "flush@c_bufferred_output_stream",
+      "symbol": "?flush@c_bufferred_output_stream@@QAA_NXZ",
+      "rva": "0x836DD328",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/cache/cache_file_codec_helpers.cpp"
+    },
+    {
+      "name": "flunk@c_bufferred_output_stream",
+      "symbol": "?flunk@c_bufferred_output_stream@@QAAXXZ",
+      "rva": "0x836DD588",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/cache_file_codec_helpers.cpp"
+    }
+  ]
+}

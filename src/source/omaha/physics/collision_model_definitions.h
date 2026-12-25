@@ -44,9 +44,10 @@ struct collision_model_definition
 
 /* ---------- prototypes */
 
+extern void collision_model_fixup(long collision_model_index, long model_index);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __COLLISION_MODEL_DEFINITIONS_H__
-

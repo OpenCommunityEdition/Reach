@@ -58,6 +58,7 @@ struct s_object_definition_fields
     s_tag_block water_physics_hull_surfaces;
     unsigned char m_pad_120[0x150 - 0x120];
     s_tag_block multiplayer_object;
+    unsigned char m_pad_15C[0x178 - 0x15C];
 };
 
 struct object_definition

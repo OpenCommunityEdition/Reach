@@ -28,7 +28,7 @@ struct s_entity_update_encode_data
 
     bool is_creation;
     t_simulation_entity_update_mask update_mask;
-    t_simulation_entity_update_mask * out_update_mask;
+    t_simulation_entity_update_mask * update_mask_written;
     long state_data_size;
     void const * state_data;
     void * m_unknown_1C;

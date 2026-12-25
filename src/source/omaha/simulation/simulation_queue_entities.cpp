@@ -698,7 +698,7 @@ bool encode_simulation_queue_creation_to_buffer(
 
         encode_data.is_creation = true;
         encode_data.update_mask = initial_update_mask;
-        encode_data.out_update_mask = &update_mask_written;
+        encode_data.update_mask_written = &update_mask_written;
         encode_data.m_unknown_1C = NULL;
         encode_data.set_entity_index(NONE);
         encode_data.entity_type = entity_data->entity_type;
@@ -843,7 +843,7 @@ bool encode_simulation_queue_update_to_buffer(
 
         encode_data.is_creation = false;
         encode_data.update_mask = update_mask;
-        encode_data.out_update_mask = &update_mask_written;
+        encode_data.update_mask_written = &update_mask_written;
         encode_data.m_unknown_1C = NULL;
         encode_data.set_entity_index(NONE);
         encode_data.entity_type = entity_data->entity_type;

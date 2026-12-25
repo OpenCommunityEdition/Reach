@@ -26,8 +26,19 @@ struct s_simulation_entity
     long entity_index;
     e_simulation_entity_type entity_type;
     c_flags_no_init<e_simulation_entity_flag, unsigned char, k_simulation_entity_flag_count, s_default_enum_string_resolver> flags;
-    unsigned char pad09[3];
-    long simulation_object_glue_index;
+    char event_reference_count; // 0x9
+    unsigned char pad0A[2];
+    long simulation_object_glue_index; // 0xC
+    c_flags_no_init<long, unsigned __int64, 64, s_default_enum_string_resolver> pending_update_mask; // 0x10
+    c_flags_no_init<long, unsigned __int64, 64, s_default_enum_string_resolver> force_update_mask; // 0x18
+    long field_20; // 0x20
+    long creation_data_size; // 0x24
+    void * creation_data; // 0x28
+    long state_data_size; // 0x2C
+    void * state_data; // 0x30
+    unsigned long field_34; // 0x34
+    char field_38[4]; // 0x38
+    unsigned char pad3C[4];
 };
 
 class c_simulation_entity_database

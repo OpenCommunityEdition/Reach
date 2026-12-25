@@ -4,6 +4,16 @@
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
+      "tu_file": "src/source/omaha/game/game_statborg.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "42/75 BYTE_MATCH on Attempt 1 preflight (29 remaining trivial stack/assert fixes); 4 functions blocked by frozen oracle",
+      "blocked_function": "?record_damage@c_game_statborg@@QAAXJMJJW4e_multiplayer_team@@@Z / ?record_player_death@c_game_statborg@@AAAXJ@Z / ?record_player_spawn@c_game_statborg@@QAAXJJM@Z / ?reset_spawn_profiler@c_game_statborg@@AAAXXZ",
+      "rva": "0x830E90C0 / 0x830E92D0 / 0x830E9750 / 0x830E9910",
+      "size_bytes": 1896,
+      "oracle_verdict": "UNMATCHED (duplicate .rdata constant check: REFHI/REFLO '__real@38d1b717' and '__real@ff7fffff' failed despite local .rdata payload verified)",
+      "reason": "Frozen tools/ppc_coff_oracle.py line 952 rejects local .rdata constants __real@38d1b717 (PE 0x821D59F4 vs symbols.txt 0x8200A044) and __real@ff7fffff (PE 0x821D59EC vs symbols.txt 0x821A4808) even when payload bytes match; parked cleanly and moved to clean sprint TUs."
+    },
+    {
       "tu_file": "src/source/omaha/memory/data_persist.cpp",
       "category": "compiler_version_codegen_mismatch",
       "matched_without_blocker": "9/10 (3,372B / 4,528B verified with local .data oracle)",

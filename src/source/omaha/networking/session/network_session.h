@@ -11,6 +11,7 @@
 #include "omaha\networking\network_configuration.h"
 #include "omaha\networking\session\network_session_membership.h"
 #include "omaha\networking\session\network_session_parameters.h"
+#include "omaha\networking\session\network_session_security.h"
 #include "omaha\networking\session\network_session_state.h"
 #include "omaha\networking\transport\transport_security.h"
 
@@ -246,12 +247,6 @@ struct s_local_user_player_add
     long m_field_0C;
 };
 
-struct c_network_session_security
-{
-    bool handle_message(long peer_index, s_network_message_security const * message);
-    unsigned char m_data[4];
-};
-
 class c_network_session
 {
     friend class c_host_selector;
@@ -317,6 +312,9 @@ public:
     }
     bool established(void) const;
     bool established_or_electing(void) const;
+    bool get_session_id(s_transport_secure_identifier * out_id) const;
+    c_network_channel_manager * get_channel_manager(void);
+    long get_connection_identifier(void) const;
     bool disconnected(void) const;
     bool leaving_session(void) const;
     bool peer_joining(void) const;

@@ -16,6 +16,7 @@ public:
     void initialize(c_cui_update_context * update_context);
     void pre_update(c_cui_update_context * update_context);
     void update(c_cui_update_context * update_context);
+    long get_name() const;
 
 protected:
     c_cui_component * m_parent;

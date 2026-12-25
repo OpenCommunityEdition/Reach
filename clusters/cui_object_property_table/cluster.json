@@ -1,0 +1,76 @@
+{
+  "cluster": "cui_object_property_table",
+  "description": "CUI object property table: sorted name->entry table with parent chaining, plus the binary search template instance and s_compare_entry_search (9 functions, 1152 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_object_property_table.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_object_property_table.h",
+    "src/source/foundation/baselib/algorithms/binary_search.h"
+  ],
+  "functions": [
+    {
+      "name": "c_cui_object_property_table_ctor",
+      "symbol": "??0c_cui_object_property_table@@QAA@PAV0@PAUs_cui_object_property_table_entry@@J@Z",
+      "rva": "0x84A29CA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "c_cui_object_property_table_ctor",
+      "symbol": "??0c_cui_object_property_table@@QAA@PAUs_cui_object_property_table_entry@@J@Z",
+      "rva": "0x84A29CF0",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "c_cui_object_property_table::initialize",
+      "symbol": "?initialize@c_cui_object_property_table@@QAAXXZ",
+      "rva": "0x84A29D38",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "c_cui_object_property_table::get_entry_count",
+      "symbol": "?get_entry_count@c_cui_object_property_table@@QBAJXZ",
+      "rva": "0x84A29DB8",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "c_cui_object_property_table::find_entry",
+      "symbol": "?find_entry@c_cui_object_property_table@@QBAPBUs_cui_object_property_table_entry@@JPAJ@Z",
+      "rva": "0x84A29E20",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "c_cui_object_property_table::get_entry",
+      "symbol": "?get_entry@c_cui_object_property_table@@QBAPBUs_cui_object_property_table_entry@@J@Z",
+      "rva": "0x84A29F30",
+      "size_bytes": 212,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "??$binary_search_elements_fast@Us_compare_entry_search@@JUs_cui_object_property_table_entry@@@@YAJJPBUs_cui_object_property_table_entry@@J@Z",
+      "symbol": "??$binary_search_elements_fast@Us_compare_entry_search@@JUs_cui_object_property_table_entry@@@@YAJJPBUs_cui_object_property_table_entry@@J@Z",
+      "rva": "0x84A2A008",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "??$binary_search_elements_fast_inlined@Us_compare_entry_search@@JUs_cui_object_property_table_entry@@@@YAJJPBUs_cui_object_property_table_entry@@J@Z",
+      "symbol": "??$binary_search_elements_fast_inlined@Us_compare_entry_search@@JUs_cui_object_property_table_entry@@@@YAJJPBUs_cui_object_property_table_entry@@J@Z",
+      "rva": "0x84A2A040",
+      "size_bytes": 220,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    },
+    {
+      "name": "s_compare_entry_search::compare",
+      "symbol": "?compare@s_compare_entry_search@@SAJJPBUs_cui_object_property_table_entry@@@Z",
+      "rva": "0x84A2A120",
+      "size_bytes": 28,
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp"
+    }
+  ]
+}

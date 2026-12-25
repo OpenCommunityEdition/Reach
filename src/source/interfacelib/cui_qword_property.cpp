@@ -1,6 +1,11 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\cui_qword_property.cpp"
+
 /* ---------- headers */
 
 #include "interfacelib\cui_qword_property.h"
+#include "interfacelib\cui_const_wchar_ptr_property.h"
+
+#include <stdlib.h>
 
 /* ---------- constants */
 
@@ -12,34 +17,48 @@
 
 /* ---------- public code */
 
+bool qword_property_can_convert_from(enum e_cui_property_type type)
+{
+    bool result = false;
+
+    switch (type)
+    {
+    case 1:
+        result = true;
+        break;
+    }
+
+    return result;
+}
+
+bool qword_property_convert_from(struct s_cui_property_value const * source, struct s_cui_property_value * destination)
+{
+    bool result = false;
+
+    switch (source->type)
+    {
+    case 1:
+        cui_property_value_set_qword(destination, source->long_value);
+        result = true;
+        break;
+    }
+
+    return result;
+}
+
+bool qword_property_to_string(struct s_cui_property_value const * value, wchar_t * buffer, unsigned int buffer_length)
+{
+    return _i64tow_s(value->qword_value, buffer, buffer_length, 16) == 0;
+}
+
+void cui_property_value_set_qword(struct s_cui_property_value * value, unsigned __int64 qword_value)
+{
+    cui_property_value_set(value, qword_value);
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */
 
 // struct s_cui_property_editor const g_qword_property_editor; // "?g_qword_property_editor@@3Us_cui_property_editor@@B"
-
-// bool qword_property_can_convert_from(enum e_cui_property_type);
-// bool qword_property_convert_from(struct s_cui_property_value const *, struct s_cui_property_value *);
-// bool qword_property_to_string(struct s_cui_property_value const *, wchar_t *, unsigned int);
-// void cui_property_value_set_qword(struct s_cui_property_value *, unsigned __int64);
-
-//bool qword_property_can_convert_from(enum e_cui_property_type)
-//{
-//    mangled_ppc("?qword_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z");
-//};
-
-//bool qword_property_convert_from(struct s_cui_property_value const *, struct s_cui_property_value *)
-//{
-//    mangled_ppc("?qword_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z");
-//};
-
-//bool qword_property_to_string(struct s_cui_property_value const *, wchar_t *, unsigned int)
-//{
-//    mangled_ppc("?qword_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z");
-//};
-
-//void cui_property_value_set_qword(struct s_cui_property_value *, unsigned __int64)
-//{
-//    mangled_ppc("?cui_property_value_set_qword@@YAXPAUs_cui_property_value@@_K@Z");
-//};
 

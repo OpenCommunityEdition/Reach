@@ -1,0 +1,33 @@
+{
+  "cluster": "cui_player_identifier_property",
+  "description": "player_identifier CUI property stubs: can_convert_from/convert_from/to_string all return false (3 functions, 48 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_player_identifier_property.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_player_identifier_property.h"
+  ],
+  "functions": [
+    {
+      "name": "player_identifier_property_can_convert_from",
+      "symbol": "?player_identifier_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84BAF398",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/cui_player_identifier_property.cpp"
+    },
+    {
+      "name": "player_identifier_property_convert_from",
+      "symbol": "?player_identifier_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84BAF3A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cui_player_identifier_property.cpp"
+    },
+    {
+      "name": "player_identifier_property_to_string",
+      "symbol": "?player_identifier_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84BAF3B8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/cui_player_identifier_property.cpp"
+    }
+  ]
+}

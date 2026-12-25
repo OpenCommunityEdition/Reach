@@ -1,0 +1,41 @@
+{
+  "cluster": "cui_qword_property",
+  "description": "qword CUI property: converts from type 1 (long, sign-extended), to_string via _i64tow_s radix 16, cui_property_value_set_qword wrapper (4 functions, 280 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_qword_property.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_qword_property.h",
+    "src/source/interfacelib/cui_const_wchar_ptr_property.h"
+  ],
+  "functions": [
+    {
+      "name": "qword_property_can_convert_from",
+      "symbol": "?qword_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84BAFFA8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/cui_qword_property.cpp"
+    },
+    {
+      "name": "qword_property_convert_from",
+      "symbol": "?qword_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84BAFFE0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/cui_qword_property.cpp"
+    },
+    {
+      "name": "qword_property_to_string",
+      "symbol": "?qword_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84BB0048",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/cui_qword_property.cpp"
+    },
+    {
+      "name": "cui_property_value_set_qword",
+      "symbol": "?cui_property_value_set_qword@@YAXPAUs_cui_property_value@@_K@Z",
+      "rva": "0x84BB0098",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/cui_qword_property.cpp"
+    }
+  ]
+}

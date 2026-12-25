@@ -1,0 +1,154 @@
+{
+  "cluster": "cui_property_animator",
+  "description": "c_cui_property_animator: 6 constructors (long/real/argb_color, one or two values) + 3 initialize_relative_* helpers, plus c_enum/c_flags template instantiations from static_arrays.h (20 functions, 2400 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_property_animator.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_property_animator.h",
+    "src/source/interfacelib/cui_const_wchar_ptr_property.h",
+    "src/source/omaha/interface/cui/cui_load.h"
+  ],
+  "functions": [
+    {
+      "name": "c_cui_property_animator_ctor",
+      "symbol": "??0c_cui_property_animator@@QAA@JW4e_cui_property_absolute_composition_type@@W4e_cui_property_relative_composition_type@@J@Z",
+      "rva": "0x84A26EC0",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator::initialize_relative_long",
+      "symbol": "?initialize_relative_long@c_cui_property_animator@@AAAXXZ",
+      "rva": "0x84A26F78",
+      "size_bytes": 188,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator_ctor",
+      "symbol": "??0c_cui_property_animator@@QAA@JW4e_cui_property_absolute_composition_type@@W4e_cui_property_relative_composition_type@@JJ@Z",
+      "rva": "0x84A27038",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator_ctor",
+      "symbol": "??0c_cui_property_animator@@QAA@JW4e_cui_property_absolute_composition_type@@W4e_cui_property_relative_composition_type@@M@Z",
+      "rva": "0x84A270F0",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator::initialize_relative_real",
+      "symbol": "?initialize_relative_real@c_cui_property_animator@@AAAXXZ",
+      "rva": "0x84A271A8",
+      "size_bytes": 196,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator_ctor",
+      "symbol": "??0c_cui_property_animator@@QAA@JW4e_cui_property_absolute_composition_type@@W4e_cui_property_relative_composition_type@@MM@Z",
+      "rva": "0x84A27270",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator_ctor",
+      "symbol": "??0c_cui_property_animator@@QAA@JW4e_cui_property_absolute_composition_type@@W4e_cui_property_relative_composition_type@@PBTargb_color@@@Z",
+      "rva": "0x84A27328",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator::initialize_relative_argb_color",
+      "symbol": "?initialize_relative_argb_color@c_cui_property_animator@@AAAXXZ",
+      "rva": "0x84A273E0",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "c_cui_property_animator_ctor",
+      "symbol": "??0c_cui_property_animator@@QAA@JW4e_cui_property_absolute_composition_type@@W4e_cui_property_relative_composition_type@@PBTargb_color@@2@Z",
+      "rva": "0x84A274B0",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "??0?$c_enum@W4e_cui_property_absolute_composition_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_cui_property_absolute_composition_type@@@Z",
+      "symbol": "??0?$c_enum@W4e_cui_property_absolute_composition_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_cui_property_absolute_composition_type@@@Z",
+      "rva": "0x84A27568",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "??0?$c_enum@W4e_cui_property_relative_composition_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_cui_property_relative_composition_type@@@Z",
+      "symbol": "??0?$c_enum@W4e_cui_property_relative_composition_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_cui_property_relative_composition_type@@@Z",
+      "rva": "0x84A27588",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_cui_property_relative_composition_type@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_cui_property_relative_composition_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_cui_property_relative_composition_type@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_cui_property_relative_composition_type@@XZ",
+      "rva": "0x84A275A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "?set@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_flags@c_cui_property_animator@@_N@Z",
+      "symbol": "?set@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_flags@c_cui_property_animator@@_N@Z",
+      "rva": "0x84A275B8",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "??0?$c_flags@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "symbol": "??0?$c_flags@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A27690",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "?clear@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "symbol": "?clear@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x84A27710",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "?is_clear@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84A27728",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "?valid_bit@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_flags@c_cui_property_animator@@@Z",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_flags@c_cui_property_animator@@@Z",
+      "rva": "0x84A27778",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "?flag_size_type@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@CAEW4e_flags@c_cui_property_animator@@@Z",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@CAEW4e_flags@c_cui_property_animator@@@Z",
+      "rva": "0x84A277C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x84A277E0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    },
+    {
+      "name": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@CAEW4e_flags@c_cui_property_animator@@@Z",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@CAEW4e_flags@c_cui_property_animator@@@Z",
+      "rva": "0x84A27810",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "cluster": "cui_bool_property",
+  "description": "CUI bool property editor callbacks: can_convert_from, convert_from (long/real/string_id -> bool), to_string (3 functions, 460 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_bool_property.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_bool_property.h",
+    "src/source/interfacelib/cui_const_wchar_ptr_property.h",
+    "src/source/omaha/interface/cui/cui_load.h",
+    "src/source/omaha/text/unicode.h"
+  ],
+  "functions": [
+    {
+      "name": "bool_property_can_convert_from",
+      "symbol": "?bool_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84BB02E8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/cui_bool_property.cpp"
+    },
+    {
+      "name": "bool_property_convert_from",
+      "symbol": "?bool_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84BB0338",
+      "size_bytes": 280,
+      "tu_file": "src/source/interfacelib/cui_bool_property.cpp"
+    },
+    {
+      "name": "bool_property_to_string",
+      "symbol": "?bool_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84BB0450",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/cui_bool_property.cpp"
+    }
+  ]
+}

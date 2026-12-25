@@ -4721,7 +4721,9 @@
         "source/omaha/render_methods/",
         "source/omaha/bitmaps/",
         "source/foundation/baselib/",
-        "source/foundation/threadlib/"
+        "source/foundation/threadlib/",
+        "source/omaha/networking/",
+        "source/networkinglib/"
       ]
     },
     "claude_remote_purview": {

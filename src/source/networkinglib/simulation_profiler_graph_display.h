@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void simulation_profiler_graph_display_enable_for_high_level_use(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

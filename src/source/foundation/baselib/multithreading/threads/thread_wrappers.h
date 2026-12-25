@@ -21,7 +21,6 @@ enum e_thread_platform_flags
 };
 
 typedef c_flags_zero_init<e_thread_platform_flags, unsigned long, k_thread_platform_flags_count> c_thread_platform_flags;
-typedef unsigned long (* const thread_function_t)(void *);
 
 struct s_thread_platform_parameters
 {

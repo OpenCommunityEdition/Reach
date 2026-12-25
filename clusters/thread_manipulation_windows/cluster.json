@@ -1,0 +1,96 @@
+{
+  "cluster": "thread_manipulation_windows",
+  "description": "Thread priority, creation, resume, wait, destroy and naming (12 functions, 2776B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "thread_get_priority",
+      "symbol": "?thread_get_priority@@YA?AW4e_thread_priority@@Us_thread_handle@@@Z",
+      "rva": "0x837394c8",
+      "size_bytes": 508,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_set_priority",
+      "symbol": "?thread_set_priority@@YAXUs_thread_handle@@W4e_thread_priority@@@Z",
+      "rva": "0x837396c8",
+      "size_bytes": 476,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_handle_valid",
+      "symbol": "?thread_handle_valid@@YA_NUs_thread_handle@@@Z",
+      "rva": "0x837398a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_get_current_handle",
+      "symbol": "?thread_get_current_handle@@YA?AUs_thread_handle@@XZ",
+      "rva": "0x837398e8",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_id_valid",
+      "symbol": "?thread_id_valid@@YA_NUs_thread_id@@@Z",
+      "rva": "0x83739968",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_get_current_id",
+      "symbol": "?thread_get_current_id@@YA?AUs_thread_id@@XZ",
+      "rva": "0x837399d0",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_create",
+      "symbol": "?thread_create@@YA?AUs_thread_handle@@Q6AKPAX@Z0W4e_thread_creation_state@@W4e_thread_creation_inheritance@@IPAUs_thread_id@@@Z",
+      "rva": "0x83739a50",
+      "size_bytes": 464,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_resume",
+      "symbol": "?thread_resume@@YAXUs_thread_handle@@@Z",
+      "rva": "0x83739c20",
+      "size_bytes": 280,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_destroy",
+      "symbol": "?thread_destroy@@YAXUs_thread_handle@@@Z",
+      "rva": "0x83739d38",
+      "size_bytes": 252,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_wait",
+      "symbol": "?thread_wait@@YAXUs_thread_handle@@@Z",
+      "rva": "0x83739e38",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_wait_timeout",
+      "symbol": "?thread_wait_timeout@@YA_NUs_thread_handle@@J@Z",
+      "rva": "0x83739eb8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    },
+    {
+      "name": "thread_set_current_thread_name_for_platform",
+      "symbol": "?thread_set_current_thread_name_for_platform@@YAXPBD@Z",
+      "rva": "0x83739ef0",
+      "size_bytes": 212,
+      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_manipulation_windows.cpp"
+    }
+  ]
+}

@@ -2895,5 +2895,71 @@
     "unique_bodies": 3232,
     "commit_sha": "9313b68672d3e983a8e5c0e11502b1d2bc09ca07",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu10-swarm-batch-04",
+    "timestamp_utc": "2026-12-25T05:22:09.574892+00:00",
+    "worker": "agy",
+    "cluster": "swarm_batch_02",
+    "clusters": [
+      "job_list",
+      "rasterizer_resource_definitions",
+      "replication_entity",
+      "network_session_parameters_map_variant",
+      "network_messages_test",
+      "targa_file",
+      "network_messages_session_parameters",
+      "network_search",
+      "data_compress",
+      "network_session_helpers",
+      "bsp3d"
+    ],
+    "allowed_files": [
+      "src/source/foundation/threadlib/jobmanager/scheduler/job_list.cpp",
+      "src/source/omaha/rasterizer/rasterizer_resource_definitions.cpp",
+      "src/source/omaha/networking/replication/replication_entity.cpp",
+      "src/source/omaha/networking/session/network_session_parameters_map_variant.cpp",
+      "src/source/omaha/networking/messages/network_messages_test.cpp",
+      "src/source/omaha/bitmaps/targa_file.cpp",
+      "src/source/omaha/networking/messages/network_messages_session_parameters.cpp",
+      "src/source/omaha/networking/logic/network_search.cpp",
+      "src/source/omaha/memory/data_compress.cpp",
+      "src/source/omaha/networking/session/network_session_helpers.cpp",
+      "src/source/omaha/physics/bsp3d.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (5110/5110 BYTE_MATCH, 3387 unique bodies, 1,306,840 net-new .text bytes).",
+    "touched_files": [
+      "src/source/foundation/threadlib/jobmanager/scheduler/job_list.cpp",
+      "src/source/omaha/bitmaps/targa_file.cpp",
+      "src/source/omaha/memory/data_compress.cpp",
+      "src/source/omaha/networking/logic/network_search.cpp",
+      "src/source/omaha/networking/messages/network_messages_session_parameters.cpp",
+      "src/source/omaha/networking/messages/network_messages_test.cpp",
+      "src/source/omaha/networking/replication/replication_entity.cpp",
+      "src/source/omaha/networking/session/network_session_helpers.cpp",
+      "src/source/omaha/networking/session/network_session_parameters_map_variant.cpp",
+      "src/source/omaha/physics/bsp3d.cpp",
+      "src/source/omaha/rasterizer/rasterizer_resource_definitions.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 232990,
+    "usage": {
+      "input_tokens": 151541,
+      "output_tokens": 41895,
+      "thinking_tokens": 1997,
+      "cache_read_tokens": 123345,
+      "total_tokens": 193436
+    },
+    "conversation_id": "5f1ea8d7-7662-4cea-a5d5-6d8175d7ef56",
+    "baseline_verified_text_bytes": 1244788,
+    "after_verified_text_bytes": 1306840,
+    "net_new_verified_text_bytes": 62052,
+    "unique_bodies": 3387,
+    "commit_sha": "e9638fb998530bc66e97543ffdbf95f0b964e1ec",
+    "worktree_cleaned": true
   }
 ]

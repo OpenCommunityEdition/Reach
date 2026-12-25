@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T05:10:59Z",
+  "updated_at": "2026-12-25T05:22:25Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -649,6 +649,56 @@
       "tu_file": "src/source/omaha/physics/physics_models.cpp",
       "category": "frozen_oracle_limitation",
       "reason": "pre-screen leaf extent error on hkSimdReal::operator float @ 0x82FE9178"
+    },
+    {
+      "tu_file": "src/source/omaha/interface/user_interface_text_parser.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "25/32 BYTE_MATCH (4440/5040B); 32/32 instruction-exact; 7 blocked on merged_* deleting dtors"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "8/9 BYTE_MATCH (4544/4640B); 9/9 instruction-exact; ??_Ec_capsule_shape alias @ merged_83273A10"
+    },
+    {
+      "tu_file": "src/source/omaha/units/biped_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "18/26 BYTE_MATCH (4108/4688B); 6 splits.txt .bss boundary + 2 POD array-sret codegen diffs"
+    },
+    {
+      "tu_file": "src/source/omaha/cseries/xenon_minidump.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "24/32 BYTE_MATCH (3192/5424B); SEH funclets + merged_833486F0 + REL_REL24 local .text"
+    },
+    {
+      "tu_file": "src/source/omaha/visibility/visibility_portal_activation.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "30/35 BYTE_MATCH (2916/5552B); TLS reloc 0xf inside local .text + splits.txt .data boundary"
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_kill_trigger_volumes.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "19/22 BYTE_MATCH (3624/5380B); 2 BIT_VECTOR_SET_FLAG ternary diffs + TLS reloc 0xf local .text"
+    },
+    {
+      "tu_file": "src/source/omaha/units/vehicle_type_human_jeep.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "16/17 BYTE_MATCH (3140/5472B); 205/205 PE game sites load false_val before mfcr vs 15.00.8153"
+    },
+    {
+      "tu_file": "src/source/omaha/items/projectile_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "16/26 BYTE_MATCH (4192/5564B); 7 splits.txt .bss boundary + 3 POD/non-POD init diffs"
+    },
+    {
+      "tu_file": "src/source/omaha/physics/havok_memory_cleanup.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "16/20 BYTE_MATCH (4500/4764B); 20/20 byte-identical in COFF; merged_83472E50/83472F58"
+    },
+    {
+      "tu_file": "src/source/omaha/objects/object_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "9/24 BYTE_MATCH (1376/5252B); SET_FLAG offset!=0 temp-spill (80/80 PE sites) + splits.txt + dup __real@3d088889"
     }
   ],
   "sprint_clusters": [
@@ -1083,6 +1133,94 @@
       "text_bytes": 3360,
       "status": "ACCEPTED",
       "commit": "9313b68"
+    },
+    {
+      "cluster": "job_list",
+      "tu_file": "src/source/foundation/threadlib/jobmanager/scheduler/job_list.cpp",
+      "functions": 69,
+      "text_bytes": 9432,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "rasterizer_resource_definitions",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_resource_definitions.cpp",
+      "functions": 26,
+      "text_bytes": 9236,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "replication_entity",
+      "tu_file": "src/source/omaha/networking/replication/replication_entity.cpp",
+      "functions": 21,
+      "text_bytes": 5200,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "network_session_parameters_map_variant",
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_map_variant.cpp",
+      "functions": 22,
+      "text_bytes": 5072,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "network_messages_test",
+      "tu_file": "src/source/omaha/networking/messages/network_messages_test.cpp",
+      "functions": 33,
+      "text_bytes": 4884,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "targa_file",
+      "tu_file": "src/source/omaha/bitmaps/targa_file.cpp",
+      "functions": 3,
+      "text_bytes": 4804,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "network_messages_session_parameters",
+      "tu_file": "src/source/omaha/networking/messages/network_messages_session_parameters.cpp",
+      "functions": 33,
+      "text_bytes": 4732,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "network_search",
+      "tu_file": "src/source/omaha/networking/logic/network_search.cpp",
+      "functions": 26,
+      "text_bytes": 4720,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "data_compress",
+      "tu_file": "src/source/omaha/memory/data_compress.cpp",
+      "functions": 16,
+      "text_bytes": 4428,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "network_session_helpers",
+      "tu_file": "src/source/omaha/networking/session/network_session_helpers.cpp",
+      "functions": 14,
+      "text_bytes": 4340,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
+    },
+    {
+      "cluster": "bsp3d",
+      "tu_file": "src/source/omaha/physics/bsp3d.cpp",
+      "functions": 17,
+      "text_bytes": 5204,
+      "status": "ACCEPTED",
+      "commit": "e9638fb"
     }
   ]
 }

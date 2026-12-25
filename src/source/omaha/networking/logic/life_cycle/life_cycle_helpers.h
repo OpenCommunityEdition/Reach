@@ -49,6 +49,7 @@ public:
     static bool session_has_full_team_for_team_matchmaking(c_network_session const * session);
     static void get_matchmaking_progress_for_search(c_network_session const * session, s_life_cycle_matchmaking_progress * progress);
     static void update_search_progress(c_network_session * session, c_life_cycle_component_search const * component_search, c_network_session const * group_session, s_life_cycle_qos_listener_data * qos_listener_data);
+    static void update_gather_progress(c_network_session * session, long gather_start_time, c_network_session const * qos_session, s_life_cycle_qos_listener_data * qos_listener_data);
     static void update_matchmaking_search_criteria(c_network_session * session, e_life_cycle_session_type session_type, c_network_session * party_session, e_life_cycle_session_type party_session_type, bool a5);
     static e_life_cycle_state session_get_life_cycle_state(c_network_session const * session);
     static long session_get_life_cycle_state_token(c_network_session const * session);
@@ -64,6 +65,14 @@ public:
         c_life_cycle_component_gather * component_gather,
         c_matchmaking_quality * matchmaking_quality,
         c_flags<e_life_cycle_component_gather_start_flags, unsigned char, k_life_cycle_component_gather_start_flags_count> gather_start_flags);
+    static void update_role_for_assemble(
+        c_network_session * session,
+        long * established_player_count,
+        unsigned long * established_player_count_time,
+        c_life_cycle_component_search * component_search,
+        c_life_cycle_component_gather * component_gather,
+        c_matchmaking_quality * matchmaking_quality,
+        t_life_cycle_component_gather_start_flags gather_start_flags);
     static bool get_search_party_properties(c_network_session const * session, c_life_cycle_component_search const * component_search, s_matchmaking_search_party_properties * search_party_properties);
     static bool get_gather_party_properties(c_network_session const * session, c_life_cycle_component_search const * component_search, c_life_cycle_component_gather const * component_gather, s_matchmaking_gather_party_properties * gather_party_properties);
     static bool is_gathering(c_life_cycle_component_gather const * component_gather);

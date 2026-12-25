@@ -123,14 +123,38 @@ struct s_replicated_life_cycle_matchmaking_progress_searching
     unsigned char m_pad_2C[0x20];
 };
 
+struct s_replicated_life_cycle_matchmaking_progress_assembling_match
+{
+    long give_up_timer_seconds;
+    long field_04;
+    long qos_listener_data_replies_sent;
+};
+
+struct s_replicated_life_cycle_matchmaking_progress
+{
+    c_enum_no_init<e_life_cycle_matchmaking_progress_type, e_life_cycle_matchmaking_progress_type, _life_cycle_matchmaking_progress_none, k_life_cycle_matchmaking_progress_type_count> progress_type;
+    union
+    {
+        s_replicated_life_cycle_matchmaking_progress_assembling_match assembling_match;
+        unsigned char m_data[0x34];
+    };
+};
+
 struct s_replicated_life_cycle_matchmaking_progress_assembling
 {
     t_matchmaking_preference_flags search_preference;
     unsigned char m_pad_01[3];
     s_replicated_life_cycle_matchmaking_progress_search_criteria search_criteria;
+    union
+    {
+        s_replicated_life_cycle_matchmaking_progress_assembling_match assembling_match;
+        struct
+        {
     long give_up_timer_seconds;
     long field_1C;
     long qos_listener_data_replies_sent;
+        };
+    };
     unsigned char m_pad_24[4];
 };
 
@@ -200,7 +224,9 @@ struct s_life_cycle_matchmaking_progress_common
     wchar_t hopper_name[32];
     long current_squad_player_count;
     long current_group_player_count;
-    unsigned char m_pad_48[4];
+    bool field_48;
+    bool field_49;
+    unsigned char m_pad_4A[2];
 };
 
 struct s_life_cycle_matchmaking_progress

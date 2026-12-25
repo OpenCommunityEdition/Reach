@@ -10,7 +10,10 @@
 
 struct s_network_globals
 {
-    unsigned char m_pad_00[76];
+    unsigned char m_pad_00[62];
+    bool m_matchmaking_allow_early_start; // 0x3E
+    bool m_matchmaking_force_disband; // 0x3F
+    unsigned char m_pad_40[76 - 64];
     long m_online_nat_type_override; // 0x4C
     unsigned char m_pad_50[92 - 80];
     long m_matchmaking_hopper_id_adjustment; // 0x5C

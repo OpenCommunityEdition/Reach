@@ -23,16 +23,22 @@ enum e_life_cycle_component_search_flags
 
 /* ---------- definitions */
 
+class c_matchmaking_quality;
 class c_network_session;
+
+typedef c_flags<e_life_cycle_component_search_update_flags, unsigned char, k_life_cycle_component_search_update_flags_count> t_life_cycle_component_search_update_flags;
 
 class c_life_cycle_component_search
 {
 public:
+    c_life_cycle_component_search(void);
+    void start_search(c_matchmaking_quality * matchmaking_quality);
     void stop_search(void);
     void update(c_flags<e_life_cycle_component_search_update_flags, unsigned char, k_life_cycle_component_search_update_flags_count> update_flags, c_network_session * session, e_life_cycle_session_type session_type);
     bool searching(void) const;
     bool searching_in_desperation(void) const;
     unsigned long get_desperation_start_time(void) const;
+    bool is_waiting_for_join_to_complete(void) const;
 
 private:
     unsigned __int64 m_unknown_0000[0x82E8 / sizeof(unsigned __int64)]; // 0x0

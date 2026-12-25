@@ -16,6 +16,7 @@ public:
     void set_aborted(e_life_cycle_disbanding_reason disbanding_reason);
     void set_role_searching(void);
     void set_role_gathering(void);
+    bool needs_submission_to_webstats(void) const;
     void submit_to_webstats(void);
 };
 

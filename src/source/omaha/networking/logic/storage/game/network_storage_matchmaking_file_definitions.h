@@ -261,6 +261,7 @@ public:
     long roll_jackpot(void) const;
     long get_maximum_player_count(void) const;
     long get_team_matchmaking_team_size(void) const;
+    long get_gather_give_up_seconds(void) const;
 };
 
 struct s_hopper_category

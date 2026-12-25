@@ -111,7 +111,12 @@ public:
     long get_peer_count(void) const;
     long get_player_count(void) const;
     long get_established_peer_count(void) const;
+    long get_established_player_count(void) const;
     bool all_peers_established(void) const;
+    unsigned __int64 get_party_nonce(void) const
+    {
+        return m_party_nonce;
+    }
     long get_first_peer(void) const;
     long get_next_peer(long peer_index) const;
     long get_channel_index(long peer_index) const;
@@ -190,7 +195,9 @@ public:
     long m_update_number;
     unsigned char m_pad_000C[0x04];
     long m_host_peer_index;
-    unsigned char m_pad_0014[0x002C - 0x0014];
+    unsigned char m_pad_0014[0x0020 - 0x0014];
+    unsigned __int64 m_party_nonce; // 0x0020
+    unsigned char m_pad_0028[0x002C - 0x0028];
     c_flags<long, unsigned long, 16> m_peer_valid_flags;
     s_network_session_peer m_peers[16];
     unsigned char m_pad_17B0[0x17B4 - (0x0030 + 16 * 0x178)];

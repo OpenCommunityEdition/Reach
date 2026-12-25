@@ -32,6 +32,8 @@ enum e_life_cycle_component_gather_flags
 
 class c_network_session;
 
+typedef c_flags<e_life_cycle_component_gather_start_flags, unsigned char, k_life_cycle_component_gather_start_flags_count> t_life_cycle_component_gather_start_flags;
+
 class c_life_cycle_component_gather
 {
 public:

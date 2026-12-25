@@ -1,0 +1,257 @@
+{
+  "cluster": "voice_ring_buffer_effect",
+  "description": "Voice headset XAudio ring buffer effect (35 functions, 4056B .text)",
+  "tus": [
+    "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.h"
+  ],
+  "functions": [
+    {
+      "name": "c_voice_headset_ring_buffer_effect_ctor",
+      "symbol": "??0c_voice_headset_ring_buffer_effect@@QAA@W4e_voice_headset_ring_buffer_mode@@PAX@Z",
+      "rva": "0x83601cb0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "IXAudioEffect_ctor",
+      "symbol": "??0IXAudioEffect@@QAA@XZ",
+      "rva": "0x83601d28",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "IXAudioRefCount_ctor",
+      "symbol": "??0IXAudioRefCount@@QAA@XZ",
+      "rva": "0x83601d58",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "Initialize@c_voice_headset_ring_buffer_effect",
+      "symbol": "?Initialize@c_voice_headset_ring_buffer_effect@@UAAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@@Z",
+      "rva": "0x83601d68",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "Process@c_voice_headset_ring_buffer_effect",
+      "symbol": "?Process@c_voice_headset_ring_buffer_effect@@UAAJPAUIXAudioFrameBuffer@@0@Z",
+      "rva": "0x83601d88",
+      "size_bytes": 764,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "GetInfo@c_voice_headset_ring_buffer_effect",
+      "symbol": "?GetInfo@c_voice_headset_ring_buffer_effect@@UAAJPAUXAUDIOFXINFO@@@Z",
+      "rva": "0x83602088",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "GetParam@c_voice_headset_ring_buffer_effect",
+      "symbol": "?GetParam@c_voice_headset_ring_buffer_effect@@UAAJEEPATXAUDIOFXPARAM@@@Z",
+      "rva": "0x83602158",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "SetParam@c_voice_headset_ring_buffer_effect",
+      "symbol": "?SetParam@c_voice_headset_ring_buffer_effect@@UAAJEEPBTXAUDIOFXPARAM@@@Z",
+      "rva": "0x83602240",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "GetContext@c_voice_headset_ring_buffer_effect",
+      "symbol": "?GetContext@c_voice_headset_ring_buffer_effect@@UAAJPAPAX@Z",
+      "rva": "0x836022f0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "xaudio_fx_query_size@c_voice_headset_ring_buffer_effect",
+      "symbol": "?xaudio_fx_query_size@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAK@Z",
+      "rva": "0x83602378",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "xaudio_fx_create_mixbin_effect@c_voice_headset_ring_buffer_effect",
+      "symbol": "?xaudio_fx_create_mixbin_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z",
+      "rva": "0x83602448",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "2c_voice_headset_ring_buffer_effect",
+      "symbol": "??2c_voice_headset_ring_buffer_effect@@SAPAXIPAUIXAudioBatchAllocator@@@Z",
+      "rva": "0x836025e0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "xaudio_fx_create_output_effect@c_voice_headset_ring_buffer_effect",
+      "symbol": "?xaudio_fx_create_output_effect@c_voice_headset_ring_buffer_effect@@SAJPBUXAUDIOFXINIT@@PAUIXAudioBatchAllocator@@PAPAUIXAudioEffect@@@Z",
+      "rva": "0x83602620",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "AddRef@c_voice_headset_ring_buffer_effect",
+      "symbol": "?AddRef@c_voice_headset_ring_buffer_effect@@UAAKXZ",
+      "rva": "0x836027b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "Release@c_voice_headset_ring_buffer_effect",
+      "symbol": "?Release@c_voice_headset_ring_buffer_effect@@UAAKXZ",
+      "rva": "0x836027e0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "3c_voice_headset_ring_buffer_effect",
+      "symbol": "??3c_voice_headset_ring_buffer_effect@@SAXPAX@Z",
+      "rva": "0x83602850",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "set_remote_voice_boost@c_voice_headset_ring_buffer_effect",
+      "symbol": "?set_remote_voice_boost@c_voice_headset_ring_buffer_effect@@SAXM@Z",
+      "rva": "0x83602858",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "c_wrapped_array_ctor",
+      "symbol": "??0?$c_wrapped_array@M@@QAA@PAMJ@Z",
+      "rva": "0x836028c0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QAAAAMJ@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QAAAAMJ@Z",
+      "rva": "0x83602900",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "set_elements@c_wrapped_array_no_init",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@M@@QAAXPAMJ@Z",
+      "rva": "0x83602998",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@M@@QAAPAMXZ",
+      "rva": "0x83602a28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "valid_index@c_array_operator_interface",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBA_NJ@Z",
+      "rva": "0x83602a38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@M@@@@QAAPAV?$c_wrapped_array_no_init@M@@XZ",
+      "rva": "0x83602a78",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "count@c_array_operator_interface",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBAJXZ",
+      "rva": "0x83602a88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "count@c_wrapped_array_no_init",
+      "symbol": "?count@?$c_wrapped_array_no_init@M@@QBAJXZ",
+      "rva": "0x83602ab8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@M@@@@QBAPBV?$c_wrapped_array_no_init@M@@XZ",
+      "rva": "0x83602ac8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "make_wrapped_array@M",
+      "symbol": "??$make_wrapped_array@M@@YA?AV?$c_wrapped_array@M@@PAMJ@Z",
+      "rva": "0x83602ad8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "??$?0M@?$c_wrapped_array@$$CBM@@QAA@ABV?$c_wrapped_array@M@@@Z",
+      "symbol": "??$?0M@?$c_wrapped_array@$$CBM@@QAA@ABV?$c_wrapped_array@M@@@Z",
+      "rva": "0x83602b18",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "get_elements@c_array_operator_interface",
+      "symbol": "?get_elements@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBAPBMXZ",
+      "rva": "0x83602b70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "set_elements@c_wrapped_array_no_init",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@$$CBM@@QAAXPBMJ@Z",
+      "rva": "0x83602b98",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "begin@c_array_operator_interface",
+      "symbol": "?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@M@@M@@QBAPBMXZ",
+      "rva": "0x83602c28",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@M@@QBAPBMXZ",
+      "rva": "0x83602c58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "GetProcessingData@IXAudioFrameBuffer",
+      "symbol": "?GetProcessingData@IXAudioFrameBuffer@@QAAJPAUXAUDIOFRAMEBUFDATA@@@Z",
+      "rva": "0x83602c68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "Unprepare@IXAudioFrameBuffer",
+      "symbol": "?Unprepare@IXAudioFrameBuffer@@QAAJXZ",
+      "rva": "0x83602c98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    },
+    {
+      "name": "__ETWO_PI",
+      "symbol": "??__ETWO_PI@@YAXXZ",
+      "rva": "0x84ff0d00",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/sound/xenon/dsp/voice_ring_buffer_effect.cpp"
+    }
+  ]
+}

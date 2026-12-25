@@ -1,0 +1,320 @@
+{
+  "cluster": "network_blf",
+  "description": "BLF chunk constructors, start and end of file verification (crc, sha1, rsa), chunk search and c_network_blf_writer (44 functions, 10204B .text)",
+  "tus": [
+    "src/source/omaha/networking/tools/network_blf.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/tools/network_blf.h"
+  ],
+  "functions": [
+    {
+      "name": "setup@s_blf_header",
+      "symbol": "?setup@s_blf_header@@QAAXJJJJ@Z",
+      "rva": "0x82a75e50",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_start_of_file_ctor",
+      "symbol": "??0s_blf_chunk_start_of_file@@QAA@XZ",
+      "rva": "0x82a75ea0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_start_of_file",
+      "symbol": "?initialize@s_blf_chunk_start_of_file@@QAAXXZ",
+      "rva": "0x82a75ed0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize_BE@s_blf_chunk_start_of_file",
+      "symbol": "?initialize_BE@s_blf_chunk_start_of_file@@QAAXXZ",
+      "rva": "0x82a75f40",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_end_of_file_ctor",
+      "symbol": "??0s_blf_chunk_end_of_file@@QAA@XZ",
+      "rva": "0x82a75fc0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_end_of_file",
+      "symbol": "?initialize@s_blf_chunk_end_of_file@@QAAXXZ",
+      "rva": "0x82a75ff8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_end_of_file_with_crc_ctor",
+      "symbol": "??0s_blf_chunk_end_of_file_with_crc@@QAA@XZ",
+      "rva": "0x82a76058",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_end_of_file_with_crc",
+      "symbol": "?initialize@s_blf_chunk_end_of_file_with_crc@@QAAXXZ",
+      "rva": "0x82a76090",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_end_of_file_with_sha1_ctor",
+      "symbol": "??0s_blf_chunk_end_of_file_with_sha1@@QAA@XZ",
+      "rva": "0x82a76100",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_end_of_file_with_sha1",
+      "symbol": "?initialize@s_blf_chunk_end_of_file_with_sha1@@QAAXXZ",
+      "rva": "0x82a76138",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_end_of_file_with_rsa_ctor",
+      "symbol": "??0s_blf_chunk_end_of_file_with_rsa@@QAA@XZ",
+      "rva": "0x82a761b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_end_of_file_with_rsa",
+      "symbol": "?initialize@s_blf_chunk_end_of_file_with_rsa@@QAAXXZ",
+      "rva": "0x82a761e8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_parent_ctor",
+      "symbol": "??0s_blf_chunk_parent@@QAA@XZ",
+      "rva": "0x82a76260",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_parent",
+      "symbol": "?initialize@s_blf_chunk_parent@@QAAXXZ",
+      "rva": "0x82a76290",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_compressed_data",
+      "symbol": "?initialize@s_blf_chunk_compressed_data@@QAAXXZ",
+      "rva": "0x82a762d8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_compressed_data_ctor",
+      "symbol": "??0s_blf_chunk_compressed_data@@QAA@XZ",
+      "rva": "0x82a76338",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_author",
+      "symbol": "?initialize@s_blf_chunk_author@@QAAXXZ",
+      "rva": "0x82a76370",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_author_ctor",
+      "symbol": "??0s_blf_chunk_author@@QAA@XZ",
+      "rva": "0x82a763f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_content_header",
+      "symbol": "?initialize@s_blf_chunk_content_header@@QAAXXZ",
+      "rva": "0x82a76428",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "s_blf_chunk_content_header_ctor",
+      "symbol": "??0s_blf_chunk_content_header@@QAA@XZ",
+      "rva": "0x82a76490",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "network_blf_verify_start_of_file",
+      "symbol": "?network_blf_verify_start_of_file@@YA_NPBDJPA_NPAJ@Z",
+      "rva": "0x82a764c0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "network_blf_read_for_known_chunk",
+      "symbol": "?network_blf_read_for_known_chunk@@YA_NPBDJ_NJFPAJPAPBD2PAFPA_N@Z",
+      "rva": "0x82a766d8",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "network_blf_find_chunk",
+      "symbol": "?network_blf_find_chunk@@YA_NPBDJ_NJFPAJPAPBD2PAFPA_N@Z",
+      "rva": "0x82a76ac0",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "network_blf_verify_end_of_file",
+      "symbol": "?network_blf_verify_end_of_file@@YA_NPBDJ_N0W4e_blf_file_authentication_type@@@Z",
+      "rva": "0x82a76c30",
+      "size_bytes": 3076,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "find_chunk@c_network_blf_buffer_reader",
+      "symbol": "?find_chunk@c_network_blf_buffer_reader@@SAPBDPBDJJFW4e_blf_file_authentication_type@@PAJ@Z",
+      "rva": "0x82a77838",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "c_network_blf_writer_ctor",
+      "symbol": "??0c_network_blf_writer@@QAA@PAEJ@Z",
+      "rva": "0x82a779e8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "start@c_network_blf_writer",
+      "symbol": "?start@c_network_blf_writer@@QAAXXZ",
+      "rva": "0x82a77a88",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "finish@c_network_blf_writer",
+      "symbol": "?finish@c_network_blf_writer@@QAAJXZ",
+      "rva": "0x82a77b50",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blf_file_authentication_type@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82a77c38",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_blf_file_authentication_type@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_blf_file_authentication_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_blf_file_authentication_type@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_blf_file_authentication_type@@XZ",
+      "rva": "0x82a77c48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_blf_file_authentication_type@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_blf_file_authentication_type@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_blf_file_authentication_type@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_blf_file_authentication_type@@@Z",
+      "rva": "0x82a77c58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blf_file_compression_type@@E$0A@$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82a77c80",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blf_file_compression_type@@E$0A@$00Us_default_enum_string_resolver@@@@QAA@W4e_blf_file_compression_type@@@Z",
+      "rva": "0x82a77c90",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "add_chunk_internal@Us_blf_chunk_start_of_file",
+      "symbol": "??$add_chunk_internal@Us_blf_chunk_start_of_file@@@c_network_blf_writer@@AAAPAUs_blf_chunk_start_of_file@@XZ",
+      "rva": "0x82a77cb0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "add_chunk_internal@Us_blf_chunk_end_of_file",
+      "symbol": "??$add_chunk_internal@Us_blf_chunk_end_of_file@@@c_network_blf_writer@@AAAPAUs_blf_chunk_end_of_file@@XZ",
+      "rva": "0x82a77d38",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f08b88",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f08c28",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f08c58",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f08e38",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f08e50",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f091d0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f09300",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f09318",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f09388",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/tools/network_blf.cpp"
+    }
+  ]
+}

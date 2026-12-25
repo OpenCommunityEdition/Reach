@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include <new>
+
 #include "omaha\memory\static_arrays.h"
 #include "omaha\saved_games\content\content_item_metadata.h"
 
@@ -12,7 +14,16 @@
 enum e_blf_file_authentication_type
 {
     _blf_file_authentication_type_none = 0,
+    _blf_file_authentication_type_crc = 1,
+    _blf_file_authentication_type_sha1 = 2,
+    _blf_file_authentication_type_rsa = 3,
     k_blf_file_authentication_type_count = 4,
+};
+
+enum e_blf_file_compression_type
+{
+    _blf_file_compression_type_lzw = 0,
+    k_blf_file_compression_type_count = 1,
 };
 
 /* ---------- definitions */
@@ -30,12 +41,19 @@ struct s_blf_header
 #pragma pack(push, 1)
 struct s_blf_chunk_start_of_file
 {
+    enum
+    {
+        k_chunk_type = '_blf',
+        k_version_major = 1,
+        k_version_minor = 2,
+    };
+
     s_blf_chunk_start_of_file(void);
 
     s_blf_header header; // 0x0
-    short byte_order_mark; // 0xC
+    unsigned short byte_order_mark; // 0xC
     char file_type[32]; // 0xE
-    short padding2E; // 0x2E
+    char alignment_padding_unused[2]; // 0x2E
 
     void initialize(void);
     void initialize_BE(void);
@@ -43,6 +61,13 @@ struct s_blf_chunk_start_of_file
 
 struct s_blf_chunk_author
 {
+    enum
+    {
+        k_chunk_type = 'athr',
+        k_version_major = 3,
+        k_version_minor = 1,
+    };
+
     s_blf_chunk_author(void);
 
     s_blf_header header; // 0x0
@@ -56,6 +81,13 @@ struct s_blf_chunk_author
 
 struct s_blf_chunk_content_header
 {
+    enum
+    {
+        k_chunk_type = 'chdr',
+        k_version_major = 10,
+        k_version_minor = 2,
+    };
+
     s_blf_chunk_content_header(void);
 
     s_blf_header header; // 0x0
@@ -68,6 +100,13 @@ struct s_blf_chunk_content_header
 
 struct s_blf_chunk_end_of_file
 {
+    enum
+    {
+        k_chunk_type = '_eof',
+        k_version_major = 1,
+        k_version_minor = 1,
+    };
+
     s_blf_chunk_end_of_file(void);
 
     s_blf_header header; // 0x0
@@ -76,15 +115,127 @@ struct s_blf_chunk_end_of_file
 
     void initialize(void);
 }; // 0x11
-#pragma pack(pop)
 
 struct s_blf_chunk_end_of_file_with_crc
-    : public s_blf_chunk_end_of_file
 {
+    enum
+    {
+        k_chunk_type = '_eof',
+        k_version_major = 1,
+        k_version_minor = 1,
+    };
+
     s_blf_chunk_end_of_file_with_crc(void);
 
-    unsigned long crc; // 0x14
-}; // 0x18
+    s_blf_header header; // 0x0
+    long authentication_data_size; // 0xC
+    c_enum<e_blf_file_authentication_type, unsigned char, 0, 4> authentication_type; // 0x10
+    unsigned long authenticator_crc; // 0x11
+
+    void initialize(void);
+}; // 0x15
+
+struct s_blf_chunk_end_of_file_with_sha1
+{
+    enum
+    {
+        k_chunk_type = '_eof',
+        k_version_major = 1,
+        k_version_minor = 1,
+    };
+
+    s_blf_chunk_end_of_file_with_sha1(void);
+
+    s_blf_header header; // 0x0
+    long authentication_data_size; // 0xC
+    c_enum<e_blf_file_authentication_type, unsigned char, 0, 4> authentication_type; // 0x10
+    unsigned char hash[256]; // 0x11
+
+    void initialize(void);
+}; // 0x111
+
+struct s_blf_chunk_end_of_file_with_rsa
+{
+    enum
+    {
+        k_chunk_type = '_eof',
+        k_version_major = 1,
+        k_version_minor = 1,
+    };
+
+    s_blf_chunk_end_of_file_with_rsa(void);
+
+    s_blf_header header; // 0x0
+    long authentication_data_size; // 0xC
+    c_enum<e_blf_file_authentication_type, unsigned char, 0, 4> authentication_type; // 0x10
+    unsigned char signature[256]; // 0x11
+
+    void initialize(void);
+}; // 0x111
+
+struct s_blf_chunk_parent
+{
+    enum
+    {
+        k_chunk_type = '_par',
+        k_version_major = 2,
+        k_version_minor = 1,
+    };
+
+    s_blf_chunk_parent(void);
+
+    s_blf_header header; // 0x0
+    long number_of_children; // 0xC
+
+    void initialize(void);
+}; // 0x10
+
+struct s_blf_chunk_compressed_data
+{
+    enum
+    {
+        k_chunk_type = '_cmp',
+        k_version_major = 1,
+        k_version_minor = 1,
+    };
+
+    s_blf_chunk_compressed_data(void);
+
+    s_blf_header header; // 0x0
+    c_enum<e_blf_file_compression_type, unsigned char, 0, 1> compression_type; // 0xC
+    long uncompressed_size; // 0xD
+
+    void initialize(void);
+}; // 0x11
+#pragma pack(pop)
+
+class c_network_blf_buffer_reader
+{
+public:
+    static char const * find_chunk(char const * buffer, long buffer_count, long desired_chunk_type, short desired_version_major, e_blf_file_authentication_type authentication_type, long * out_data_length);
+};
+
+class c_network_blf_writer
+{
+public:
+    c_network_blf_writer(unsigned char * buffer, long buffer_bytes);
+    void start(void);
+    long finish(void);
+
+private:
+    template<typename t_chunk>
+    t_chunk * add_chunk_internal(void)
+    {
+        t_chunk * chunk = reinterpret_cast<t_chunk *>(m_buffer + m_current_buffer_byte);
+        new (chunk) t_chunk();
+        m_current_buffer_byte += sizeof(t_chunk);
+        return chunk;
+    }
+
+    unsigned char * m_buffer; // 0x0
+    long m_buffer_bytes; // 0x4
+    long m_current_buffer_byte; // 0x8
+}; // 0xC
 
 /* ---------- prototypes */
 

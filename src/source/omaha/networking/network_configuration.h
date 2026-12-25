@@ -1345,7 +1345,7 @@ struct s_network_configuration_file
     s_blf_chunk_author author; // 0x0030..0x007F
     s_blf_header configuration_header; // 0x0080..0x008B
     s_network_configuration configuration; // 0x008C..0x22DF
-    s_blf_chunk_end_of_file_with_crc end_of_file; // 0x22E0..0x22F7
+    s_blf_chunk_end_of_file_with_crc end_of_file; // 0x22E0..0x22F4
 }; // 0x22F8
 
 /* ---------- prototypes */

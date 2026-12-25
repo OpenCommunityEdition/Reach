@@ -7,6 +7,19 @@
 #include "core\corelib\cseries\cseries_memory.h"
 
 template<typename t_event_type, long k_maximum_count>
+t_event_queue<t_event_type, k_maximum_count>::t_event_queue(void) :
+    m_initialized(false),
+    m_limit_count(0),
+    m_name(NULL)
+{
+}
+
+template<typename t_event_type, long k_maximum_count>
+t_event_queue<t_event_type, k_maximum_count>::~t_event_queue(void)
+{
+}
+
+template<typename t_event_type, long k_maximum_count>
 void t_event_queue<t_event_type, k_maximum_count>::initialize(void)
 {
     initialize_limited(k_maximum_count);
@@ -29,17 +42,31 @@ void t_event_queue<t_event_type, k_maximum_count>::initialize_limited(long limit
     m_initialized = true;
     m_limit_count = limit_count;
 
-    if (m_limit_count > 0)
+    if (m_limit_count != 0)
     {
-        s_static_array<s_synchronized_list_entry *, k_maximum_count> entries;
-        long push_count = 0;
+        s_static_array<s_synchronized_list_entry *, k_maximum_count> initial_entries;
+        long entry_count = 0;
         for (long index = m_limit_count - 1; index >= 0; index--)
         {
-            entries[push_count] = &m_events[index];
-            push_count++;
+            initial_entries[entry_count++] = &m_events[index];
         }
-        synchronized_list_push_multiple(&m_free_list, push_count, entries.get_elements());
+        synchronized_list_push_multiple(&m_free_list, entry_count, initial_entries.get_elements());
     }
+}
+
+template<typename t_event_type, long k_maximum_count>
+void t_event_queue<t_event_type, k_maximum_count>::set_name(char const * name)
+{
+    assert_tag_debug_untracked_jul_11_2011(74, m_initialized);
+    m_name = name;
+}
+
+template<typename t_event_type, long k_maximum_count>
+void t_event_queue<t_event_type, k_maximum_count>::dispose(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(84, m_initialized);
+    reset();
+    m_initialized = false;
 }
 
 template<typename t_event_type, long k_maximum_count>
@@ -52,6 +79,13 @@ void t_event_queue<t_event_type, k_maximum_count>::reset(void)
     {
         chain = release_chain_top_event(chain);
     }
+}
+
+template<typename t_event_type, long k_maximum_count>
+long t_event_queue<t_event_type, k_maximum_count>::peek_pending_count(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(112, m_initialized);
+    return synchronized_list_get_count(const_cast<s_synchronized_list_header *>(&m_pending_list));
 }
 
 template<typename t_event_type, long k_maximum_count>
@@ -69,10 +103,31 @@ bool t_event_queue<t_event_type, k_maximum_count>::valid_event(void const * even
 template<typename t_event_type, long k_maximum_count>
 void t_event_queue<t_event_type, k_maximum_count>::assert_valid_chain(s_synchronized_list_entry * event_chain) const
 {
-    for (s_synchronized_list_entry * test_event = event_chain; test_event != NULL; test_event = synchronized_list_entry_next(test_event))
+    for (s_synchronized_list_entry * entry = event_chain; entry != NULL; entry = synchronized_list_entry_next(entry))
     {
+        t_event_type * test_event = static_cast<t_event_type *>(entry);
         assert_tag_debug_untracked_jul_11_2011(160, valid_event(test_event));
     }
+}
+
+template<typename t_event_type, long k_maximum_count>
+t_event_type * t_event_queue<t_event_type, k_maximum_count>::allocate_event(void)
+{
+    s_synchronized_list_entry * entry = NULL;
+    long attempt_count = 0;
+
+    assert_tag_debug_untracked_jul_11_2011(175, m_initialized);
+
+    while (entry == NULL)
+    {
+        entry = synchronized_list_pop(&m_free_list);
+        attempt_count++;
+        vassert_tag_debug_untracked_jul_11_2011(184, attempt_count < 1000000, "deadlock in t_event_queue::allocate_event?");
+    }
+
+    t_event_type * new_event = static_cast<t_event_type *>(entry);
+    assert_tag_debug_untracked_jul_11_2011(189, valid_event(new_event));
+    return new_event;
 }
 
 template<typename t_event_type, long k_maximum_count>
@@ -95,13 +150,14 @@ void t_event_queue<t_event_type, k_maximum_count>::queue_event(t_event_type * ev
 template<typename t_event_type, long k_maximum_count>
 t_event_type * t_event_queue<t_event_type, k_maximum_count>::acquire_top_event(void)
 {
-    t_event_type * event = static_cast<t_event_type *>(synchronized_list_pop(&m_pending_list));
+    s_synchronized_list_entry * entry = synchronized_list_pop(&m_pending_list);
+    t_event_type * event = static_cast<t_event_type *>(entry);
     assert_tag_debug_untracked_jul_11_2011(224, m_initialized);
     if (event != NULL)
     {
         assert_tag_debug_untracked_jul_11_2011(230, valid_event(event));
-        synchronized_list_entry_set(event, NULL);
-        assert_valid_chain(event);
+        synchronized_list_entry_set(entry, NULL);
+        assert_valid_chain(entry);
     }
     return event;
 }
@@ -123,16 +179,16 @@ t_event_type * t_event_queue<t_event_type, k_maximum_count>::acquire_event_chain
         if (desired_order == _event_queue_chain_order_lifo)
         {
             s_synchronized_list_entry * current = flushed_chain;
-            s_synchronized_list_entry * prev = NULL;
+            s_synchronized_list_entry * previous = NULL;
             s_synchronized_list_entry * next = NULL;
             while (current != NULL)
             {
                 next = synchronized_list_entry_next(current);
-                synchronized_list_entry_set(current, prev);
-                prev = current;
+                synchronized_list_entry_set(current, previous);
+                previous = current;
                 current = next;
             }
-            flushed_chain = prev;
+            flushed_chain = previous;
             event_chain = static_cast<t_event_type *>(flushed_chain);
             assert_tag_debug_untracked_jul_11_2011(275, valid_event(event_chain));
             assert_valid_chain(flushed_chain);

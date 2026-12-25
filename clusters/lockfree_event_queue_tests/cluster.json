@@ -1,0 +1,194 @@
+{
+  "cluster": "lockfree_event_queue_tests",
+  "description": "Lock-free event queue unit test and its t_event_queue/s_static_array instantiations (26 functions, 6812B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.h"
+  ],
+  "functions": [
+    {
+      "name": "lockfree_event_queue_run_unit_test",
+      "symbol": "?lockfree_event_queue_run_unit_test@@YAXXZ",
+      "rva": "0x84bf7120",
+      "size_bytes": 2472,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "t_event_queue_ctor",
+      "symbol": "??0?$t_event_queue@Us_test_event@@$0CA@@@QAA@XZ",
+      "rva": "0x84bf7ac8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "t_event_queue_dtor",
+      "symbol": "??1?$t_event_queue@Us_test_event@@$0CA@@@QAA@XZ",
+      "rva": "0x84bf7af8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "initialize@t_event_queue",
+      "symbol": "?initialize@?$t_event_queue@Us_test_event@@$0CA@@@QAAXXZ",
+      "rva": "0x84bf7b00",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "set_name@t_event_queue",
+      "symbol": "?set_name@?$t_event_queue@Us_test_event@@$0CA@@@QAAXPBD@Z",
+      "rva": "0x84bf7b30",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "dispose@t_event_queue",
+      "symbol": "?dispose@?$t_event_queue@Us_test_event@@$0CA@@@QAAXXZ",
+      "rva": "0x84bf7bb0",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "reset@t_event_queue",
+      "symbol": "?reset@?$t_event_queue@Us_test_event@@$0CA@@@QAAXXZ",
+      "rva": "0x84bf7c38",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "peek_pending_count@t_event_queue",
+      "symbol": "?peek_pending_count@?$t_event_queue@Us_test_event@@$0CA@@@QBAJXZ",
+      "rva": "0x84bf7cd8",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "allocate_event@t_event_queue",
+      "symbol": "?allocate_event@?$t_event_queue@Us_test_event@@$0CA@@@QAAPAUs_test_event@@XZ",
+      "rva": "0x84bf7d58",
+      "size_bytes": 356,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "queue_event@t_event_queue",
+      "symbol": "?queue_event@?$t_event_queue@Us_test_event@@$0CA@@@QAAXPAUs_test_event@@@Z",
+      "rva": "0x84bf7ec0",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "acquire_top_event@t_event_queue",
+      "symbol": "?acquire_top_event@?$t_event_queue@Us_test_event@@$0CA@@@QAAPAUs_test_event@@XZ",
+      "rva": "0x84bf7fa0",
+      "size_bytes": 264,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "acquire_event_chain@t_event_queue",
+      "symbol": "?acquire_event_chain@?$t_event_queue@Us_test_event@@$0CA@@@QAAPAUs_test_event@@W4e_event_queue_chain_order@@@Z",
+      "rva": "0x84bf80a8",
+      "size_bytes": 552,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "release_chain_top_event@t_event_queue",
+      "symbol": "?release_chain_top_event@?$t_event_queue@Us_test_event@@$0CA@@@QAAPAUs_test_event@@PAU2@@Z",
+      "rva": "0x84bf82d0",
+      "size_bytes": 272,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "requeue_chain_top_event@t_event_queue",
+      "symbol": "?requeue_chain_top_event@?$t_event_queue@Us_test_event@@$0CA@@@QAAPAUs_test_event@@PAU2@@Z",
+      "rva": "0x84bf83e0",
+      "size_bytes": 272,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "initialize_limited@t_event_queue",
+      "symbol": "?initialize_limited@?$t_event_queue@Us_test_event@@$0CA@@@QAAXJ@Z",
+      "rva": "0x84bf84f0",
+      "size_bytes": 472,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "valid_event@t_event_queue",
+      "symbol": "?valid_event@?$t_event_queue@Us_test_event@@$0CA@@@QBA_NPBX@Z",
+      "rva": "0x84bf86c8",
+      "size_bytes": 372,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "assert_valid_chain@t_event_queue",
+      "symbol": "?assert_valid_chain@?$t_event_queue@Us_test_event@@$0CA@@@QBAXPAUs_synchronized_list_entry@@@Z",
+      "rva": "0x84bf8840",
+      "size_bytes": 172,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Us_test_event@@$0CA@@@SAJXZ",
+      "rva": "0x84bf88f0",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@PAUs_synchronized_list_entry@@$0CA@@@QAAPAPAUs_synchronized_list_entry@@XZ",
+      "rva": "0x84bf88f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_test_event@@$0CA@@@QAAAAUs_test_event@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_test_event@@$0CA@@@QAAAAUs_test_event@@J@Z",
+      "rva": "0x84bf8908",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@PAUs_synchronized_list_entry@@$0CA@@@QAAAAPAUs_synchronized_list_entry@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@PAUs_synchronized_list_entry@@$0CA@@@QAAAAPAUs_synchronized_list_entry@@J@Z",
+      "rva": "0x84bf8990",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@Us_test_event@@$0CA@@@QBAABUs_test_event@@H@Z",
+      "symbol": "??$?AH@?$s_static_array@Us_test_event@@$0CA@@@QBAABUs_test_event@@H@Z",
+      "rva": "0x84bf8a18",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_test_event@@$0CA@@@QBAABUs_test_event@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_test_event@@$0CA@@@QBAABUs_test_event@@J@Z",
+      "rva": "0x84bf8aa0",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_test_event@@$0CA@@@SA_NJ@Z",
+      "rva": "0x84bf8b28",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@PAUs_synchronized_list_entry@@$0CA@@@SA_NJ@Z",
+      "rva": "0x84bf8b68",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@Us_test_event@@$0CA@@@SA_NH@Z",
+      "rva": "0x84bf8ba8",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_queue_tests.cpp"
+    }
+  ]
+}

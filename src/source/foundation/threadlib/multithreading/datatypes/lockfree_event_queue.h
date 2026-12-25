@@ -22,9 +22,15 @@ template<typename t_event_type, long k_maximum_count>
 class __declspec(align(32)) t_event_queue
 {
 public:
+    t_event_queue(void);
+    ~t_event_queue(void);
     void initialize(void);
     void initialize_limited(long limit_count);
+    void set_name(char const * name);
+    void dispose(void);
     void reset(void);
+    long peek_pending_count(void) const;
+    t_event_type * allocate_event(void);
     t_event_type * try_to_allocate_event(void);
     void queue_event(t_event_type * event);
     t_event_type * acquire_top_event(void);

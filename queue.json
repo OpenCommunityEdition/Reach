@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:02:10Z",
+  "updated_at": "2026-12-25T11:20:28Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4112,5 +4112,45 @@
       "commit": "09d7525",
       "batch": "claude-remote-batch-01"
     }
-  ]
+  ],
+  "purviews": {
+    "claude_local_purview": {
+      "owner": "local Claude #1",
+      "libraries": [
+        "source/omaha/tag_files/",
+        "source/omaha/animations/",
+        "source/omaha/hs/",
+        "source/omaha/sound/",
+        "source/omaha/physics/",
+        "source/omaha/saved_games/",
+        "source/omaha/gpu_particle/",
+        "source/omaha/render_methods/",
+        "source/omaha/bitmaps/",
+        "source/foundation/baselib/",
+        "source/foundation/threadlib/"
+      ]
+    },
+    "claude_remote_purview": {
+      "owner": "remote Claude #2 (X:\\Reachwork\\)",
+      "libraries": [
+        "source/interfacelib/",
+        "source/omaha/scenario/",
+        "source/omaha/math/",
+        "source/omaha/cutscene/",
+        "source/omaha/geometry/",
+        "source/omaha/memory/",
+        "source/omaha/items/",
+        "source/omaha/structures/",
+        "source/omaha/sky_atm/",
+        "source/omaha/devices/",
+        "source/omaha/bink/",
+        "source/omaha/toolbox/",
+        "source/omaha/weather/"
+      ]
+    },
+    "antigravity_purview": {
+      "owner": "Antigravity coordinator + swarm",
+      "note": "Everything outside claude_local_purview and claude_remote_purview"
+    }
+  }
 }

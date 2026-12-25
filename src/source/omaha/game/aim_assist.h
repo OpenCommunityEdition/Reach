@@ -8,7 +8,15 @@
 
 /* ---------- definitions */
 
+struct s_aim_assist_targeting_result
+{
+    unsigned long m_data[40 / 4];
+};
+
 /* ---------- prototypes */
+
+extern bool aim_assist_targeting_valid(s_aim_assist_targeting_result const * result);
+extern void aim_assist_targeting_clear(s_aim_assist_targeting_result * result);
 
 /* ---------- globals */
 

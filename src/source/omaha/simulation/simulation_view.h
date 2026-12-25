@@ -56,6 +56,14 @@ struct s_network_message_synchronous_join_catchup;
 enum e_network_synchronous_playback_control;
 class c_replication_control_view;
 
+struct s_simulation_update_range
+{
+    bool valid(void) const;
+
+    long lower_bound;
+    long upper_bound;
+};
+
 class c_simulation_view
 {
 public:

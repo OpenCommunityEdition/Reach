@@ -38,7 +38,9 @@ struct s_player_action
     s_player_action(void);
 
     unsigned __int64 alignment_anchor;
-    unsigned char m_data_08[0xAC - 0x08];
+    unsigned char m_data_08[0x78 - 0x08];
+    unsigned char m_targeting_data[0xA0 - 0x78]; // c_opaque_data<s_aim_assist_targeting_result, 40, 4>
+    unsigned char m_data_A0[0xAC - 0xA0];
     unsigned long creation_time;
     long age_msec;
     long m_unknown_B4;
@@ -72,6 +74,7 @@ extern void player_action_merge(s_player_action * target_action, s_player_action
 extern bool player_action_valid(s_player_action const * action, e_player_action_validity_test_type test_type);
 extern void player_action_encode(c_bitstream * bitstream, s_player_action const * action);
 extern bool player_action_decode(c_bitstream * bitstream, s_player_action * action);
+extern bool player_action_compare(s_player_action const * action1, s_player_action * action2);
 extern bool player_motion_valid(s_player_motion const * motion);
 extern bool player_prediction_valid(s_player_prediction const * prediction);
 

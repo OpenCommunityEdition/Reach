@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:29:10Z",
+  "updated_at": "2026-12-25T11:34:33Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4363,6 +4363,87 @@
       "text_bytes": 2460,
       "commit": "f6db4e6",
       "batch": "claude-remote-batch-03"
+    },
+    {
+      "cluster": "cui_property_animator",
+      "tu_file": "src/source/interfacelib/cui_property_animator.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "text_bytes": 2400,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_bool_property",
+      "tu_file": "src/source/interfacelib/cui_bool_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 460,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_qword_property",
+      "tu_file": "src/source/interfacelib/cui_qword_property.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 280,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_const_char_ptr_property",
+      "tu_file": "src/source/interfacelib/cui_const_char_ptr_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 224,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_component_ptr_property",
+      "tu_file": "src/source/interfacelib/cui_component_ptr_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 152,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_const_utf8_ptr_property",
+      "tu_file": "src/source/interfacelib/cui_const_utf8_ptr_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 132,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_player_identifier_property",
+      "tu_file": "src/source/interfacelib/cui_player_identifier_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 48,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_player_configuration_ptr_property",
+      "tu_file": "src/source/interfacelib/cui_player_configuration_ptr_property.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 48,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
+    },
+    {
+      "cluster": "cui_object_property_table",
+      "tu_file": "src/source/interfacelib/cui_object_property_table.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1152,
+      "commit": "a833c0e",
+      "batch": "claude-remote-batch-04"
     }
   ],
   "purviews": {

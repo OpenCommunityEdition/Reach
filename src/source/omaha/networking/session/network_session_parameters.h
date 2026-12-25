@@ -118,8 +118,13 @@ struct s_network_session_matchmaking_hopper
     float field_0C;
     float field_10;
     unsigned char m_pad_14[0x34];
+    union
+    {
     c_flags_no_init<long, long, 1> field_48;
-    unsigned char m_pad_4C[8];
+        c_enum_no_init<e_posse_formation, e_posse_formation, _posse_formation_disabled, k_posse_formation_count> posse_formation;
+    };
+    long post_match_countdown_seconds;
+    unsigned char m_pad_50[4];
     c_flags_no_init<e_multiplayer_team, unsigned long, 16> valid_teams;
     s_static_array<s_network_session_matchmaking_hopper_team_data, k_multiplayer_team_count> teams;
     c_enum_no_init<e_game_engine_team_options_model_override_type, unsigned char, 0, 5> model_override_type;

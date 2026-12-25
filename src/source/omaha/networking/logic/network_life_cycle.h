@@ -115,6 +115,15 @@ enum e_matchmaking_voting_description_flags
     k_matchmaking_voting_description_flags_count = 2
 };
 
+enum e_posse_formation
+{
+    _posse_formation_disabled = 0,
+    _posse_formation_team = 1,
+    _posse_formation_allied_team = 2,
+    _posse_formation_group = 3,
+    k_posse_formation_count = 4
+};
+
 /* ---------- definitions */
 
 class c_bitstream;
@@ -174,12 +183,20 @@ struct s_replicated_life_cycle_matchmaking_progress_assembling_match
     long qos_listener_data_replies_sent;
 };
 
+struct s_replicated_life_cycle_progress_post_match
+{
+    bool countdown_running;
+    unsigned char m_pad_01[3];
+    long countdown_timer;
+};
+
 struct s_replicated_life_cycle_matchmaking_progress
 {
     c_enum_no_init<e_life_cycle_matchmaking_progress_type, e_life_cycle_matchmaking_progress_type, _life_cycle_matchmaking_progress_none, k_life_cycle_matchmaking_progress_type_count> progress_type;
     union
     {
         s_replicated_life_cycle_matchmaking_progress_assembling_match assembling_match;
+        s_replicated_life_cycle_progress_post_match post_match;
         unsigned char m_data[0x34];
     };
 };
@@ -269,10 +286,17 @@ struct s_replicated_life_cycle_matchmaking_progress_configuring_match
 
 struct s_replicated_life_cycle_matchmaking_progress_post_match
 {
+    union
+    {
+        s_replicated_life_cycle_progress_post_match progress;
+        struct
+        {
     bool countdown_running;
     unsigned char m_pad_01[3];
     long countdown_timer;
-    unsigned char m_pad_08[4];
+        };
+    };
+    e_posse_formation posse_formation;
 };
 
 struct s_life_cycle_matchmaking_progress_common

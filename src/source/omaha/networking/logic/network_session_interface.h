@@ -45,5 +45,7 @@ extern bool network_session_interface_get_posse_session(c_network_session ** out
 extern bool network_session_interface_get_interactive_session(c_network_session ** out_session);
 extern void network_session_interface_notify_game_variant_changed(c_network_session * session);
 extern void network_session_interface_set_matchmaking_team_nonce(unsigned __int64 team_nonce);
+extern void network_session_interface_set_ready_hopper_identifier(unsigned short hopper_identifier);
+extern void network_session_interface_set_game_start_error(e_session_game_start_error error);
 
 #endif // __NETWORK_SESSION_INTERFACE_H__

@@ -1,0 +1,82 @@
+{
+  "cluster": "initialization_lock",
+  "description": "initialization lock state and thread checks (10 functions, 1952B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.h"
+  ],
+  "functions": [
+    {
+      "name": "initialization_lock_startup_begin",
+      "symbol": "?initialization_lock_startup_begin@@YAXXZ",
+      "rva": "0x83719728",
+      "size_bytes": 216,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "initialization_lock_thread_begin",
+      "symbol": "?initialization_lock_thread_begin@@YAXXZ",
+      "rva": "0x83719800",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "initialization_lock_thread_end",
+      "symbol": "?initialization_lock_thread_end@@YAXXZ",
+      "rva": "0x837199a0",
+      "size_bytes": 260,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "initialization_lock_startup_complete",
+      "symbol": "?initialization_lock_startup_complete@@YAXXZ",
+      "rva": "0x83719aa8",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "initialization_lock_assert_thread_read_valid",
+      "symbol": "?initialization_lock_assert_thread_read_valid@@YAXXZ",
+      "rva": "0x83719b88",
+      "size_bytes": 276,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "initialization_lock_assert_thread_write_valid",
+      "symbol": "?initialization_lock_assert_thread_write_valid@@YAXXZ",
+      "rva": "0x83719ca0",
+      "size_bytes": 340,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "s_initialization_lock_globals_ctor",
+      "symbol": "??0s_initialization_lock_globals@@QAA@XZ",
+      "rva": "0x83719df8",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "s_initialization_lock_globals_dtor",
+      "symbol": "??1s_initialization_lock_globals@@QAA@XZ",
+      "rva": "0x83719e40",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "__Eg_initialization_lock_globals",
+      "symbol": "??__Eg_initialization_lock_globals@@YAXXZ",
+      "rva": "0x84ff8358",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    },
+    {
+      "name": "__Fg_initialization_lock_globals",
+      "symbol": "??__Fg_initialization_lock_globals@@YAXXZ",
+      "rva": "0x851809c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.cpp"
+    }
+  ]
+}

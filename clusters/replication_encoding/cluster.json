@@ -1,0 +1,348 @@
+{
+  "cluster": "replication_encoding",
+  "description": "Networking replication encoding helpers (48 functions, 13788B .text) (48 functions, 13788B .text)",
+  "tus": [
+    "src/source/omaha/networking/replication/replication_encoding.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/replication/replication_encoding.h"
+  ],
+  "functions": [
+    {
+      "name": "player_motion_encode",
+      "symbol": "?player_motion_encode@@YAXPAVc_bitstream@@PBUs_player_motion@@@Z",
+      "rva": "0x82a60990",
+      "size_bytes": 1012,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "player_motion_decode",
+      "symbol": "?player_motion_decode@@YA_NPAVc_bitstream@@PAUs_player_motion@@@Z",
+      "rva": "0x82a60d88",
+      "size_bytes": 988,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "player_motion_compare",
+      "symbol": "?player_motion_compare@@YA_NPBUs_player_motion@@PAU1@@Z",
+      "rva": "0x82a61168",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "player_motion_valid",
+      "symbol": "?player_motion_valid@@YA_NPBUs_player_motion@@@Z",
+      "rva": "0x82a612a0",
+      "size_bytes": 980,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "predicted_aim_assist_clear",
+      "symbol": "?predicted_aim_assist_clear@@YAXPAUs_player_predicted_aim_assist@@@Z",
+      "rva": "0x82a61678",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "predicted_aim_assist_encode",
+      "symbol": "?predicted_aim_assist_encode@@YAXPAVc_bitstream@@PBUs_player_predicted_aim_assist@@_NW4e_aim_assist_encoding_precision@@@Z",
+      "rva": "0x82a616b0",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "predicted_aim_assist_decode",
+      "symbol": "?predicted_aim_assist_decode@@YA_NPAVc_bitstream@@PAUs_player_predicted_aim_assist@@W4e_aim_assist_encoding_precision@@@Z",
+      "rva": "0x82a619c0",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "predicted_aim_assist_compare",
+      "symbol": "?predicted_aim_assist_compare@@YA_NPBUs_player_predicted_aim_assist@@PAU1@@Z",
+      "rva": "0x82a61c20",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "initialize@c_player_prediction_object",
+      "symbol": "?initialize@c_player_prediction_object@@QAAXXZ",
+      "rva": "0x82a61df0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "is_valid@c_player_prediction_object",
+      "symbol": "?is_valid@c_player_prediction_object@@QBA_NXZ",
+      "rva": "0x82a61e10",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "encode@c_player_prediction_object",
+      "symbol": "?encode@c_player_prediction_object@@QBAXPAVc_bitstream@@W4e_replication_entity_encoding_type@@_N@Z",
+      "rva": "0x82a61e90",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "decode@c_player_prediction_object",
+      "symbol": "?decode@c_player_prediction_object@@QAAXPAVc_bitstream@@W4e_replication_entity_encoding_type@@_N@Z",
+      "rva": "0x82a61f90",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "set_object_index@c_player_prediction_object",
+      "symbol": "?set_object_index@c_player_prediction_object@@QAAXJ@Z",
+      "rva": "0x82a62050",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "get_object_index@c_player_prediction_object",
+      "symbol": "?get_object_index@c_player_prediction_object@@QBAJXZ",
+      "rva": "0x82a620e0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "prepare_for_gameworld@c_player_prediction_object",
+      "symbol": "?prepare_for_gameworld@c_player_prediction_object@@QAAXXZ",
+      "rva": "0x82a62140",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "player_prediction_encode",
+      "symbol": "?player_prediction_encode@@YAXPAVc_bitstream@@PBUs_player_prediction@@_N@Z",
+      "rva": "0x82a62178",
+      "size_bytes": 1100,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "player_prediction_decode",
+      "symbol": "?player_prediction_decode@@YA_NPAVc_bitstream@@PAUs_player_prediction@@_N@Z",
+      "rva": "0x82a625c8",
+      "size_bytes": 1196,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "real_vector3d_compare_identical",
+      "symbol": "?real_vector3d_compare_identical@@YA_NPBTvector3d@@0@Z",
+      "rva": "0x82a62a78",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "player_prediction_compare_identical",
+      "symbol": "?player_prediction_compare_identical@@YA_NPBUs_player_prediction@@0@Z",
+      "rva": "0x82a62ba8",
+      "size_bytes": 1136,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "player_prediction_valid",
+      "symbol": "?player_prediction_valid@@YA_NPBUs_player_prediction@@@Z",
+      "rva": "0x82a63018",
+      "size_bytes": 1248,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_aim_assist_targeting_result_flags@@E$02Us_default_enum_string_resolver@@@@QAAXW4e_aim_assist_targeting_result_flags@@_N@Z",
+      "rva": "0x82a634f8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_weapon_set_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_weapon_set_flags@@_N@Z",
+      "rva": "0x82a635d0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "??8?$c_flags_no_init@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "symbol": "??8?$c_flags_no_init@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x82a636a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "??8?$c_flags_no_init@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "symbol": "??8?$c_flags_no_init@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x82a636d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "write_flags@V",
+      "symbol": "??$write_flags@V?$c_flags@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82a63708",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "write_flags@V",
+      "symbol": "??$write_flags@V?$c_flags@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82a63750",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "read_flags@V",
+      "symbol": "??$read_flags@V?$c_flags@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82a63798",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "read_flags@V",
+      "symbol": "??$read_flags@V?$c_flags@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82a637e0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x82a63828",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x82a63838",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x82a638c0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x82a638d0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_player_prediction_object_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82a63958",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_player_prediction_flag@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82a639c0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "valid_real_vector2d",
+      "symbol": "?valid_real_vector2d@@YA_NPBTvector2d@@@Z",
+      "rva": "0x82a63a28",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "valid_real_euler_angles3d",
+      "symbol": "?valid_real_euler_angles3d@@YA_NPBTeuler_angles3d@@@Z",
+      "rva": "0x82a63a90",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_full_circle",
+      "symbol": "??__Ek_full_circle@@YAXXZ",
+      "rva": "0x84f05110",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84f05128",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_quarter_circle",
+      "symbol": "??__Ek_quarter_circle@@YAXXZ",
+      "rva": "0x84f05140",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f05158",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f05188",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f051b8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f05320",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f05350",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f05380",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f053b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f053e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f05410",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/replication/replication_encoding.cpp"
+    }
+  ]
+}

@@ -5020,7 +5020,9 @@
         "source/foundation/baselib/",
         "source/foundation/threadlib/",
         "source/omaha/networking/",
-        "source/networkinglib/"
+        "source/networkinglib/",
+        "source/omaha/game/",
+        "source/omaha/simulation/"
       ]
     },
     "claude_remote_purview": {

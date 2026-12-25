@@ -287,6 +287,8 @@ extern char const * object_describe(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
+
+#define object_get(object_index) object_get_and_verify_type(object_index, NONE)
 extern void object_placement_data_new(s_object_placement_data * data, long definition_index, long owner_object_index, s_damage_owner const * damage_owner);
 extern long object_new(s_object_placement_data * data);
 extern void object_set_object_index_for_name_index(short name_index, long object_index);

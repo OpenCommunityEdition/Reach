@@ -95,6 +95,7 @@ public:
     bsp3d const * get_small_bsp(void) const;
     large_bsp3d const * get_large_bsp(void) const;
     long get_node_count(void) const;
+    plane3d const * get_plane(long plane_index) const;
 
     void const * m_bsp;
     long m_reference_type;

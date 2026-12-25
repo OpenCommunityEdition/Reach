@@ -1,8 +1,29 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\scenario\\scenario_zone_set_multi_bsp.cpp"
+
 /* ---------- headers */
 
 #include "omaha\scenario\scenario_zone_set_multi_bsp.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\physics\bsp3d.h"
+#include "omaha\physics\collision_bsp_references.h"
+#include "omaha\scenario\scenario.h"
+#include "omaha\scenario\scenario_sky.h"
+#include "omaha\structures\structure_bsp_definitions.h"
+#include "omaha\structures\structure_seams.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
+
+static float const k_log_complex_geometry_edge_length_cutoff = log10(0.2f);
+static float const k_log_complex_geometry_edge_length_max = log10(0.2f);
+static float const k_log_complex_geometry_edge_length_min = log10(0.05f);
+
+enum
+{
+	SCENARIO_TAG = 'scnr',
+};
 
 /* ---------- definitions */
 
@@ -12,776 +33,242 @@
 
 /* ---------- public code */
 
+real_point3d const & c_zone_set_portal::centroid(void) const
+{
+	return m_centroid;
+}
+
+plane3d const & c_zone_set_portal::plane(void) const
+{
+	return m_plane;
+}
+
+float const c_zone_set_portal::bounding_radius(void) const
+{
+	return m_bounding_radius;
+}
+
+c_wrapped_array<real_point3d const> const c_zone_set_portal::vertices(void) const
+{
+	return make_wrapped_array(static_cast<real_point3d *>(tag_block_get_range_with_size(&m_definition->vertices, 0, m_definition->vertices.count, sizeof(real_point3d))), m_definition->vertices.count);
+}
+
+long c_zone_set_portal::get_zone_set_cluster_index_count(void) const
+{
+	return m_zone_set_cluster_indices.get_count();
+}
+
+long c_zone_set_portal::get_zone_set_cluster_index(long index) const
+{
+	return m_zone_set_cluster_indices[index];
+}
+
+s_portal_reference c_zone_set_portal::get_portal_reference(void) const
+{
+	return m_actual_portal_reference;
+}
+
+void c_zone_set_portal::set_game_portal_index(long structure_bsp_index, long game_portal_index)
+{
+	assert_tag_debug_untracked_jul_11_2011(60, m_actual_portal_reference.bsp_index==structure_bsp_index);
+	assert_tag_debug_untracked_jul_11_2011(61, m_game_portal_index==NONE);
+	m_game_portal_index = game_portal_index;
+}
+
+long c_zone_set_portal::get_game_portal_index(void) const
+{
+	return m_game_portal_index;
+}
+
+bool c_zone_set_portal::is_game_portal(void) const
+{
+	return m_game_portal_index != NONE;
+}
+
+bool cluster_reference_less_than(s_cluster_reference a, s_cluster_reference b)
+{
+	return a.bsp_index < b.bsp_index || (a.bsp_index == b.bsp_index && a.cluster_index < b.cluster_index);
+}
+
+s_portal_reference c_zone_set_multi_bsp::get_portal_reference(long zone_set_portal_index) const
+{
+	long bsp_index = 0;
+	long bsp_portal_index = zone_set_portal_index;
+	while (bsp_portal_index >= m_structure_bsp_portal_counts[bsp_index])
+	{
+		bsp_portal_index -= m_structure_bsp_portal_counts[bsp_index];
+		bsp_index++;
+	}
+
+	s_portal_reference portal_reference;
+	portal_reference_set(&portal_reference, bsp_index, bsp_portal_index);
+	return portal_reference;
+}
+
+long c_zone_set_multi_bsp::get_zone_set_portal_index(s_portal_reference const & portal_reference) const
+{
+	assert_tag_debug_untracked_jul_11_2011(136, portal_reference_valid(portal_reference));
+
+	long zone_set_portal_index = 0;
+	for (long structure_bsp_index = 0; structure_bsp_index < portal_reference.bsp_index; structure_bsp_index++)
+	{
+		zone_set_portal_index += m_structure_bsp_portal_counts[structure_bsp_index];
+	}
+	zone_set_portal_index += portal_reference.portal_index;
+
+	return zone_set_portal_index;
+}
+
+long c_zone_set_multi_bsp::get_total_portal_count(void) const
+{
+	return m_total_portal_count;
+}
+
+c_zone_set_cluster const c_zone_set_multi_bsp::get_cluster(long zone_set_cluster_index) const
+{
+	s_cluster_reference cluster_reference = m_cluster_references[zone_set_cluster_index];
+	c_zone_set_cluster zone_set_cluster;
+	zone_set_cluster.m_portal_indices = m_zone_set_cluster_portals[zone_set_cluster_index];
+	zone_set_cluster.m_scenario_index = m_scenario_index;
+	zone_set_cluster.m_cluster_reference = cluster_reference;
+	return zone_set_cluster;
+}
+
+c_zone_set_cluster::c_zone_set_cluster(void)
+{
+}
+
+s_cluster_reference c_zone_set_multi_bsp::get_cluster_reference(long zone_set_cluster_index) const
+{
+	return m_cluster_references[zone_set_cluster_index];
+}
+
+long c_zone_set_multi_bsp::get_zone_set_cluster_index(s_cluster_reference const & cluster_reference) const
+{
+	assert_tag_debug_untracked_jul_11_2011(179, cluster_reference_valid(cluster_reference));
+	return m_cluster_to_zone_set_cluster_mapping[cluster_reference.bsp_index][cluster_reference.cluster_index];
+}
+
+long c_zone_set_multi_bsp::get_total_cluster_count(void) const
+{
+	return m_cluster_references.count();
+}
+
+c_zone_set_multi_bsp::c_zone_set_multi_bsp(long scenario_index, long zone_set_index) :
+	m_scenario_index(scenario_index),
+	m_zone_set_index(zone_set_index),
+	m_total_portal_count(0)
+{
+	m_structure_bsp_portal_counts.set_all(0);
+
+	scenario const * scenario = static_cast<struct scenario const *>(tag_get(SCENARIO_TAG, scenario_index));
+	s_scenario_zone_set const * zone_set = scenario_get_zone_set(scenario, m_zone_set_index);
+
+	for (long structure_bsp_index = 0; structure_bsp_index < scenario->structure_bsp_references.count; structure_bsp_index++)
+	{
+		if (TEST_BIT(zone_set->bsp_zone_flags, structure_bsp_index))
+		{
+			structure_bsp const * structure_bsp = get_structure_bsp(structure_bsp_index);
+			m_cluster_to_zone_set_cluster_mapping[structure_bsp_index].resize(structure_bsp->clusters.count);
+			m_cluster_to_zone_set_cluster_mapping[structure_bsp_index].set_all(NONE);
+			m_structure_bsp_portal_counts[structure_bsp_index] = structure_bsp->cluster_portals.count;
+			m_total_portal_count += structure_bsp->cluster_portals.count;
+
+			for (long cluster_index = 0; cluster_index < structure_bsp->clusters.count; cluster_index++)
+			{
+				bool is_master = true;
+				s_cluster_reference cluster_reference;
+				cluster_reference_set(&cluster_reference, structure_bsp_index, cluster_index);
+				s_cluster_reference master_cluster_reference = cluster_reference;
+
+				c_seam_connected_cluster_references_iterator cluster_iterator(global_structure_bsp_active_mask_get(), structure_seams_connected_cluster_references_get(m_scenario_index, cluster_reference, false));
+				long connected_cluster_reference_index = NONE;
+				while ((connected_cluster_reference_index = cluster_iterator.next(connected_cluster_reference_index)) != cluster_iterator.get_count())
+				{
+					s_cluster_reference connected_cluster_reference = cluster_iterator.get(connected_cluster_reference_index);
+					is_master = cluster_reference_less_than(cluster_reference, connected_cluster_reference) || cluster_references_equal(cluster_reference, connected_cluster_reference);
+					if (!is_master)
+					{
+						if (!cluster_reference_less_than(master_cluster_reference, connected_cluster_reference))
+						{
+							master_cluster_reference = connected_cluster_reference;
+						}
+					}
+				}
+
+				if (is_master)
+				{
+					assert_tag_debug_untracked_jul_11_2011(240, m_cluster_to_zone_set_cluster_mapping[structure_bsp_index][cluster_index]==NONE);
+					m_cluster_to_zone_set_cluster_mapping[structure_bsp_index][cluster_index] = static_cast<short>(m_cluster_references.count());
+					m_cluster_references.new_element() = cluster_reference;
+				}
+				else
+				{
+					assert_tag_debug_untracked_jul_11_2011(246, master_cluster_reference.bsp_index<=structure_bsp_index);
+					assert_tag_debug_untracked_jul_11_2011(247, m_cluster_to_zone_set_cluster_mapping[master_cluster_reference.bsp_index][master_cluster_reference.cluster_index]!=NONE);
+					m_cluster_to_zone_set_cluster_mapping[cluster_reference.bsp_index][cluster_reference.cluster_index] = m_cluster_to_zone_set_cluster_mapping[master_cluster_reference.bsp_index][master_cluster_reference.cluster_index];
+				}
+			}
+		}
+	}
+
+	for (long zone_set_cluster_index = 0; zone_set_cluster_index < m_cluster_references.count(); zone_set_cluster_index++)
+	{
+		s_cluster_reference cluster_reference = m_cluster_references[zone_set_cluster_index];
+		c_seam_connected_cluster_references_iterator cluster_iterator(global_structure_bsp_active_mask_get(), structure_seams_connected_cluster_references_get(m_scenario_index, cluster_reference, true));
+		c_fixed_sized_dynamic_array<short> portal_indices(m_zone_set_cluster_portal_indices.get_free_storage(), 0);
+
+		long connected_cluster_reference_index = NONE;
+		while ((connected_cluster_reference_index = cluster_iterator.next(connected_cluster_reference_index)) != cluster_iterator.get_count())
+		{
+			s_cluster_reference connected_cluster_reference = cluster_iterator.get(connected_cluster_reference_index);
+			structure_bsp const * structure_bsp = get_structure_bsp(connected_cluster_reference.bsp_index);
+			structure_cluster const * cluster = static_cast<structure_cluster const *>(tag_block_get_element_with_size(&structure_bsp->clusters, connected_cluster_reference.cluster_index, sizeof(structure_cluster)));
+			for (long cluster_portal_index = 0; cluster_portal_index < cluster->portal_indices.count; cluster_portal_index++)
+			{
+				long portal_index = *static_cast<short const *>(tag_block_get_element_with_size(&cluster->portal_indices, cluster_portal_index, sizeof(short)));
+				s_portal_reference portal_reference;
+				portal_reference_set(&portal_reference, connected_cluster_reference.bsp_index, portal_index);
+				portal_indices.new_element() = static_cast<short>(get_zone_set_portal_index(portal_reference));
+			}
+		}
+
+		assert_tag_debug_untracked_jul_11_2011(279, m_zone_set_cluster_portals.count()==zone_set_cluster_index);
+		m_zone_set_cluster_portals.new_element() = portal_indices;
+		m_zone_set_cluster_portal_indices.resize(m_zone_set_cluster_portal_indices.count() + portal_indices.count());
+	}
+
+	m_portals.resize(m_total_portal_count);
+	for (long zone_set_portal_index = 0; zone_set_portal_index < m_total_portal_count; zone_set_portal_index++)
+	{
+		s_portal_reference portal_reference = get_portal_reference(zone_set_portal_index);
+		structure_bsp const * structure_bsp = get_structure_bsp(portal_reference.bsp_index);
+		cluster_portal const * portal_definition = static_cast<cluster_portal const *>(tag_block_get_element_with_size(&structure_bsp->cluster_portals, portal_reference.portal_index, sizeof(cluster_portal)));
+		c_zone_set_portal & portal = m_portals[zone_set_portal_index];
+
+		portal.m_zone_set_cluster_indices[0] = static_cast<short>(get_zone_set_cluster_index(c_cluster_reference(portal_reference.bsp_index, portal_definition->cluster_indices[0])));
+		portal.m_zone_set_cluster_indices[1] = static_cast<short>(get_zone_set_cluster_index(c_cluster_reference(portal_reference.bsp_index, portal_definition->cluster_indices[1])));
+		portal.m_flags = portal_definition->flags;
+		portal.m_plane = *c_collision_bsp_reference(structure_bsp).get_bsp3d_reference().get_plane(portal_definition->plane_index);
+		portal.m_centroid = portal_definition->centroid;
+		portal.m_bounding_radius = portal_definition->bounding_radius;
+		portal.m_definition = portal_definition;
+		portal.m_scenario_index = m_scenario_index;
+		portal.m_actual_portal_reference = portal_reference;
+		portal.m_game_portal_index = NONE;
+	}
+}
+
+c_cluster_reference::c_cluster_reference(long bsp_index, long cluster_index)
+{
+	cluster_reference_set(this, bsp_index, cluster_index);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: union real_point3d const & c_zone_set_portal::centroid(void) const;
-// public: struct plane3d const & c_zone_set_portal::plane(void) const;
-// public: float const c_zone_set_portal::bounding_radius(void) const;
-// public: class c_wrapped_array<union real_point3d const> const c_zone_set_portal::vertices(void) const;
-// public: long c_zone_set_portal::get_zone_set_cluster_index_count(void) const;
-// public: long c_zone_set_portal::get_zone_set_cluster_index(long) const;
-// public: struct s_portal_reference c_zone_set_portal::get_portal_reference(void) const;
-// private: void c_zone_set_portal::set_game_portal_index(long, long);
-// public: long c_zone_set_portal::get_game_portal_index(void) const;
-// public: bool c_zone_set_portal::is_game_portal(void) const;
-// bool cluster_reference_less_than(struct s_cluster_reference, struct s_cluster_reference);
-// protected: struct s_portal_reference c_zone_set_multi_bsp::get_portal_reference(long) const;
-// protected: long c_zone_set_multi_bsp::get_zone_set_portal_index(struct s_portal_reference const &) const;
-// public: long c_zone_set_multi_bsp::get_total_portal_count(void) const;
-// public: struct c_zone_set_cluster const c_zone_set_multi_bsp::get_cluster(long) const;
-// public: c_zone_set_cluster::c_zone_set_cluster(void);
-// protected: struct s_cluster_reference c_zone_set_multi_bsp::get_cluster_reference(long) const;
-// protected: long c_zone_set_multi_bsp::get_zone_set_cluster_index(struct s_cluster_reference const &) const;
-// public: long c_zone_set_multi_bsp::get_total_cluster_count(void) const;
-// public: c_zone_set_multi_bsp::c_zone_set_multi_bsp(long, long);
-// public: c_cluster_reference::c_cluster_reference(long, long);
-// public: s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>(void);
-// protected: struct structure_bsp const * c_zone_set_multi_bsp::get_structure_bsp(long) const;
-// public: static long s_static_array<short, 2>::get_count(void);
-// public: c_wrapped_array<short>::c_wrapped_array<short>(void);
-// public: c_static_sized_dynamic_array<short, 255>::c_static_sized_dynamic_array<short, 255>(void);
-// public: void c_static_sized_dynamic_array<short, 255>::resize(long);
-// public: short & c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::operator[](long);
-// public: short const & c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::operator[](long) const;
-// public: void c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::set_all(short const &);
-// public: c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::c_static_sized_dynamic_array<struct s_cluster_reference, 4080>(void);
-// public: long c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::count(void) const;
-// public: struct s_cluster_reference & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::new_element(void);
-// public: struct s_cluster_reference & c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::operator[](long);
-// public: struct s_cluster_reference const & c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::operator[](long) const;
-// public: c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>(void);
-// public: long c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::count(void) const;
-// public: class c_wrapped_array<short> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::new_element(void);
-// public: class c_wrapped_array<short> const & c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::operator[](long) const;
-// public: c_static_sized_dynamic_array<short, 8192>::c_static_sized_dynamic_array<short, 8192>(void);
-// public: void c_static_sized_dynamic_array<short, 8192>::resize(long);
-// public: long c_static_sized_dynamic_array<short, 8192>::count(void) const;
-// public: class c_wrapped_array<short> c_static_sized_dynamic_array<short, 8192>::get_free_storage(void);
-// public: c_static_sized_dynamic_array<class c_zone_set_portal, 2048>::c_static_sized_dynamic_array<class c_zone_set_portal, 2048>(void);
-// public: void c_static_sized_dynamic_array<class c_zone_set_portal, 2048>::resize(long);
-// public: c_fixed_sized_dynamic_array<short>::c_fixed_sized_dynamic_array<short>(class c_wrapped_array<short> const &, long);
-// public: long c_fixed_sized_dynamic_array<short>::count(void) const;
-// public: short & c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::new_element(void);
-// public: s_static_array<class c_wrapped_array<short>, 1020>::s_static_array<class c_wrapped_array<short>, 1020>(void);
-// public: void c_wrapped_array_no_init<short>::set_elements(short *, long);
-// public: short * c_static_sized_dynamic_array<short, 255>::begin(void);
-// public: short const * c_static_sized_dynamic_array<short, 255>::begin(void) const;
-// public: short * c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::begin(void);
-// public: short * c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::end(void);
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::valid_index(long) const;
-// public: class c_static_sized_dynamic_array<short, 255> * c_recursive_template_pattern<class c_static_sized_dynamic_array<short, 255> >::get_super_class(void);
-// public: class c_static_sized_dynamic_array<short, 255> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<short, 255> >::get_super_class(void) const;
-// public: struct s_cluster_reference * c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::begin(void);
-// public: struct s_cluster_reference const * c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::begin(void) const;
-// public: struct s_cluster_reference & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::add_element(void);
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::valid_index(long) const;
-// public: class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> >::get_super_class(void);
-// public: class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> >::get_super_class(void) const;
-// public: class c_wrapped_array<short> const * c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::begin(void) const;
-// public: class c_wrapped_array<short> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::add_element(void);
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::valid_index(long) const;
-// public: class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> >::get_super_class(void) const;
-// public: short * s_static_array<short, 8192>::get_elements(void);
-// public: short * s_static_array<short, 8192>::end(void);
-// public: static long s_static_array<class c_zone_set_portal, 2048>::get_count(void);
-// public: short & c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::add_element(void);
-// public: short * c_static_sized_dynamic_array<short, 255>::end(void);
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::count(void) const;
-// public: short * s_static_array<short, 255>::begin(void);
-// public: short const * s_static_array<short, 255>::begin(void) const;
-// public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::new_element_index(void);
-// public: struct s_cluster_reference * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::get_element(long);
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::count(void) const;
-// public: struct s_cluster_reference * s_static_array<struct s_cluster_reference, 4080>::begin(void);
-// public: struct s_cluster_reference const * s_static_array<struct s_cluster_reference, 4080>::begin(void) const;
-// public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::new_element_index(void);
-// public: class c_wrapped_array<short> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::get_element(long);
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::count(void) const;
-// public: class c_wrapped_array<short> const * s_static_array<class c_wrapped_array<short>, 1020>::begin(void) const;
-// public: long c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::new_element_index(void);
-// public: short * c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::get_element(long);
-// public: bool c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::valid_index(long) const;
-// public: long c_static_sized_dynamic_array<short, 255>::count(void) const;
-// public: long c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::new_element_index(void);
-// private: class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::get_super_class(void);
-// public: struct s_cluster_reference * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::begin(void);
-// public: long c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::new_element_index(void);
-// private: class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::get_super_class(void);
-// public: class c_wrapped_array<short> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::begin(void);
-// public: long c_fixed_sized_dynamic_array<short>::new_element_index(void);
-// private: class c_fixed_sized_dynamic_array<short> * c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::get_super_class(void);
-// public: short * c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::begin(void);
-// public: long c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::count(void) const;
-// public: class c_wrapped_array<short> * c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::begin(void);
-// public: class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> >::get_super_class(void);
-// public: short * c_fixed_sized_dynamic_array<short>::begin(void);
-// public: class c_fixed_sized_dynamic_array<short> * c_recursive_template_pattern<class c_fixed_sized_dynamic_array<short> >::get_super_class(void);
-// public: class c_fixed_sized_dynamic_array<short> const * c_recursive_template_pattern<class c_fixed_sized_dynamic_array<short> >::get_super_class(void) const;
-// public: short * c_wrapped_array_no_init<short>::begin(void);
-// public: class c_wrapped_array<short> * s_static_array<class c_wrapped_array<short>, 1020>::begin(void);
-// class c_wrapped_array<union real_point3d> make_wrapped_array<union real_point3d>(union real_point3d *, long);
-// public: c_wrapped_array<union real_point3d const>::ctor<union real_point3d>(class c_wrapped_array<union real_point3d> const &);
-// public: class c_static_sized_dynamic_array<short, 255> const & s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::operator[]<char>(char) const;
-// public: class c_static_sized_dynamic_array<short, 255> & s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::operator[]<long>(long);
-// public: class c_static_sized_dynamic_array<short, 255> & s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::operator[]<char>(char);
-// public: c_wrapped_array<short>::ctor<class c_fixed_sized_dynamic_array<short>, short>(class c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short> &);
-// void std::fill<short *, short>(short *, short *, short const &);
-// class c_wrapped_array<short> make_wrapped_array<short>(short *, short *);
-// public: static bool s_static_array<struct s_cluster_reference, 4080>::valid<long>(long);
-// public: static bool s_static_array<class c_wrapped_array<short>, 1020>::valid<long>(long);
-// public: c_wrapped_array<short>::c_wrapped_array<short>(short *, long);
-// public: void c_wrapped_array_no_init<union real_point3d const>::set_elements(union real_point3d const *, long);
-// public: c_wrapped_array<union real_point3d>::c_wrapped_array<union real_point3d>(union real_point3d *, long);
-// public: long c_wrapped_array_no_init<union real_point3d>::count(void) const;
-// public: union real_point3d const * c_array_operator_interface<class c_wrapped_array_no_init<union real_point3d>, union real_point3d>::get_elements(void) const;
-// public: short * c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::get_elements(void);
-// public: void c_wrapped_array_no_init<union real_point3d>::set_elements(union real_point3d *, long);
-// public: union real_point3d const * c_array_operator_interface<class c_wrapped_array_no_init<union real_point3d>, union real_point3d>::begin(void) const;
-// public: union real_point3d const * c_wrapped_array_no_init<union real_point3d>::begin(void) const;
-// public: class c_wrapped_array_no_init<union real_point3d> const * c_recursive_template_pattern<class c_wrapped_array_no_init<union real_point3d> >::get_super_class(void) const;
-// public: static bool s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::valid<char>(char);
-// public: static bool s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::valid<long>(long);
-// void std::_Fill<short *, short>(short *, short *, short const &);
-
-//public: union real_point3d const & c_zone_set_portal::centroid(void) const
-//{
-//    mangled_ppc("?centroid@c_zone_set_portal@@QBAABTreal_point3d@@XZ");
-//};
-
-//public: struct plane3d const & c_zone_set_portal::plane(void) const
-//{
-//    mangled_ppc("?plane@c_zone_set_portal@@QBAABUplane3d@@XZ");
-//};
-
-//public: float const c_zone_set_portal::bounding_radius(void) const
-//{
-//    mangled_ppc("?bounding_radius@c_zone_set_portal@@QBA?BMXZ");
-//};
-
-//public: class c_wrapped_array<union real_point3d const> const c_zone_set_portal::vertices(void) const
-//{
-//    mangled_ppc("?vertices@c_zone_set_portal@@QBA?BV?$c_wrapped_array@$$CBTreal_point3d@@@@XZ");
-//};
-
-//public: long c_zone_set_portal::get_zone_set_cluster_index_count(void) const
-//{
-//    mangled_ppc("?get_zone_set_cluster_index_count@c_zone_set_portal@@QBAJXZ");
-//};
-
-//public: long c_zone_set_portal::get_zone_set_cluster_index(long) const
-//{
-//    mangled_ppc("?get_zone_set_cluster_index@c_zone_set_portal@@QBAJJ@Z");
-//};
-
-//public: struct s_portal_reference c_zone_set_portal::get_portal_reference(void) const
-//{
-//    mangled_ppc("?get_portal_reference@c_zone_set_portal@@QBA?AUs_portal_reference@@XZ");
-//};
-
-//private: void c_zone_set_portal::set_game_portal_index(long, long)
-//{
-//    mangled_ppc("?set_game_portal_index@c_zone_set_portal@@AAAXJJ@Z");
-//};
-
-//public: long c_zone_set_portal::get_game_portal_index(void) const
-//{
-//    mangled_ppc("?get_game_portal_index@c_zone_set_portal@@QBAJXZ");
-//};
-
-//public: bool c_zone_set_portal::is_game_portal(void) const
-//{
-//    mangled_ppc("?is_game_portal@c_zone_set_portal@@QBA_NXZ");
-//};
-
-//bool cluster_reference_less_than(struct s_cluster_reference, struct s_cluster_reference)
-//{
-//    mangled_ppc("?cluster_reference_less_than@@YA_NUs_cluster_reference@@0@Z");
-//};
-
-//protected: struct s_portal_reference c_zone_set_multi_bsp::get_portal_reference(long) const
-//{
-//    mangled_ppc("?get_portal_reference@c_zone_set_multi_bsp@@IBA?AUs_portal_reference@@J@Z");
-//};
-
-//protected: long c_zone_set_multi_bsp::get_zone_set_portal_index(struct s_portal_reference const &) const
-//{
-//    mangled_ppc("?get_zone_set_portal_index@c_zone_set_multi_bsp@@IBAJABUs_portal_reference@@@Z");
-//};
-
-//public: long c_zone_set_multi_bsp::get_total_portal_count(void) const
-//{
-//    mangled_ppc("?get_total_portal_count@c_zone_set_multi_bsp@@QBAJXZ");
-//};
-
-//public: struct c_zone_set_cluster const c_zone_set_multi_bsp::get_cluster(long) const
-//{
-//    mangled_ppc("?get_cluster@c_zone_set_multi_bsp@@QBA?BUc_zone_set_cluster@@J@Z");
-//};
-
-//public: c_zone_set_cluster::c_zone_set_cluster(void)
-//{
-//    mangled_ppc("??0c_zone_set_cluster@@QAA@XZ");
-//};
-
-//protected: struct s_cluster_reference c_zone_set_multi_bsp::get_cluster_reference(long) const
-//{
-//    mangled_ppc("?get_cluster_reference@c_zone_set_multi_bsp@@IBA?AUs_cluster_reference@@J@Z");
-//};
-
-//protected: long c_zone_set_multi_bsp::get_zone_set_cluster_index(struct s_cluster_reference const &) const
-//{
-//    mangled_ppc("?get_zone_set_cluster_index@c_zone_set_multi_bsp@@IBAJABUs_cluster_reference@@@Z");
-//};
-
-//public: long c_zone_set_multi_bsp::get_total_cluster_count(void) const
-//{
-//    mangled_ppc("?get_total_cluster_count@c_zone_set_multi_bsp@@QBAJXZ");
-//};
-
-//public: c_zone_set_multi_bsp::c_zone_set_multi_bsp(long, long)
-//{
-//    mangled_ppc("??0c_zone_set_multi_bsp@@QAA@JJ@Z");
-//};
-
-//public: c_cluster_reference::c_cluster_reference(long, long)
-//{
-//    mangled_ppc("??0c_cluster_reference@@QAA@JJ@Z");
-//};
-
-//public: s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_static_sized_dynamic_array@F$0PP@@@$0BA@@@QAA@XZ");
-//};
-
-//protected: struct structure_bsp const * c_zone_set_multi_bsp::get_structure_bsp(long) const
-//{
-//    mangled_ppc("?get_structure_bsp@c_zone_set_multi_bsp@@IBAPBUstructure_bsp@@J@Z");
-//};
-
-//public: static long s_static_array<short, 2>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@F$01@@SAJXZ");
-//};
-
-//public: c_wrapped_array<short>::c_wrapped_array<short>(void)
-//{
-//    mangled_ppc("??0?$c_wrapped_array@F@@QAA@XZ");
-//};
-
-//public: c_static_sized_dynamic_array<short, 255>::c_static_sized_dynamic_array<short, 255>(void)
-//{
-//    mangled_ppc("??0?$c_static_sized_dynamic_array@F$0PP@@@QAA@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<short, 255>::resize(long)
-//{
-//    mangled_ppc("?resize@?$c_static_sized_dynamic_array@F$0PP@@@QAAXJ@Z");
-//};
-
-//public: short & c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::operator[](long)
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@F$0PP@@@F@@QAAAAFJ@Z");
-//};
-
-//public: short const & c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@F$0PP@@@F@@QBAABFJ@Z");
-//};
-
-//public: void c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::set_all(short const &)
-//{
-//    mangled_ppc("?set_all@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@F$0PP@@@F@@QAAXABF@Z");
-//};
-
-//public: c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::c_static_sized_dynamic_array<struct s_cluster_reference, 4080>(void)
-//{
-//    mangled_ppc("??0?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@QAA@XZ");
-//};
-
-//public: long c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@QBAJXZ");
-//};
-
-//public: struct s_cluster_reference & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::new_element(void)
-//{
-//    mangled_ppc("?new_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QAAAAUs_cluster_reference@@XZ");
-//};
-
-//public: struct s_cluster_reference & c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::operator[](long)
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QAAAAUs_cluster_reference@@J@Z");
-//};
-
-//public: struct s_cluster_reference const & c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QBAABUs_cluster_reference@@J@Z");
-//};
-
-//public: c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>(void)
-//{
-//    mangled_ppc("??0?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@QAA@XZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@QBAJXZ");
-//};
-
-//public: class c_wrapped_array<short> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::new_element(void)
-//{
-//    mangled_ppc("?new_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QAAAAV?$c_wrapped_array@F@@XZ");
-//};
-
-//public: class c_wrapped_array<short> const & c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QBAABV?$c_wrapped_array@F@@J@Z");
-//};
-
-//public: c_static_sized_dynamic_array<short, 8192>::c_static_sized_dynamic_array<short, 8192>(void)
-//{
-//    mangled_ppc("??0?$c_static_sized_dynamic_array@F$0CAAA@@@QAA@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<short, 8192>::resize(long)
-//{
-//    mangled_ppc("?resize@?$c_static_sized_dynamic_array@F$0CAAA@@@QAAXJ@Z");
-//};
-
-//public: long c_static_sized_dynamic_array<short, 8192>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@F$0CAAA@@@QBAJXZ");
-//};
-
-//public: class c_wrapped_array<short> c_static_sized_dynamic_array<short, 8192>::get_free_storage(void)
-//{
-//    mangled_ppc("?get_free_storage@?$c_static_sized_dynamic_array@F$0CAAA@@@QAA?AV?$c_wrapped_array@F@@XZ");
-//};
-
-//public: c_static_sized_dynamic_array<class c_zone_set_portal, 2048>::c_static_sized_dynamic_array<class c_zone_set_portal, 2048>(void)
-//{
-//    mangled_ppc("??0?$c_static_sized_dynamic_array@Vc_zone_set_portal@@$0IAA@@@QAA@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<class c_zone_set_portal, 2048>::resize(long)
-//{
-//    mangled_ppc("?resize@?$c_static_sized_dynamic_array@Vc_zone_set_portal@@$0IAA@@@QAAXJ@Z");
-//};
-
-//public: c_fixed_sized_dynamic_array<short>::c_fixed_sized_dynamic_array<short>(class c_wrapped_array<short> const &, long)
-//{
-//    mangled_ppc("??0?$c_fixed_sized_dynamic_array@F@@QAA@ABV?$c_wrapped_array@F@@J@Z");
-//};
-
-//public: long c_fixed_sized_dynamic_array<short>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_fixed_sized_dynamic_array@F@@QBAJXZ");
-//};
-
-//public: short & c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::new_element(void)
-//{
-//    mangled_ppc("?new_element@?$c_resizeable_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QAAAAFXZ");
-//};
-
-//public: s_static_array<class c_wrapped_array<short>, 1020>::s_static_array<class c_wrapped_array<short>, 1020>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_wrapped_array@F@@$0DPM@@@QAA@XZ");
-//};
-
-//public: void c_wrapped_array_no_init<short>::set_elements(short *, long)
-//{
-//    mangled_ppc("?set_elements@?$c_wrapped_array_no_init@F@@QAAXPAFJ@Z");
-//};
-
-//public: short * c_static_sized_dynamic_array<short, 255>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@F$0PP@@@QAAPAFXZ");
-//};
-
-//public: short const * c_static_sized_dynamic_array<short, 255>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@F$0PP@@@QBAPBFXZ");
-//};
-
-//public: short * c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@F$0PP@@@F@@QAAPAFXZ");
-//};
-
-//public: short * c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::end(void)
-//{
-//    mangled_ppc("?end@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@F$0PP@@@F@@QAAPAFXZ");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@F$0PP@@@F@@QBA_NJ@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<short, 255> * c_recursive_template_pattern<class c_static_sized_dynamic_array<short, 255> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@F$0PP@@@@@QAAPAV?$c_static_sized_dynamic_array@F$0PP@@@XZ");
-//};
-
-//public: class c_static_sized_dynamic_array<short, 255> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<short, 255> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@F$0PP@@@@@QBAPBV?$c_static_sized_dynamic_array@F$0PP@@@XZ");
-//};
-
-//public: struct s_cluster_reference * c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@QAAPAUs_cluster_reference@@XZ");
-//};
-
-//public: struct s_cluster_reference const * c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@QBAPBUs_cluster_reference@@XZ");
-//};
-
-//public: struct s_cluster_reference & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::add_element(void)
-//{
-//    mangled_ppc("?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QAAAAUs_cluster_reference@@XZ");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QBA_NJ@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@@@QAAPAV?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@XZ");
-//};
-
-//public: class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@@@QBAPBV?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@XZ");
-//};
-
-//public: class c_wrapped_array<short> const * c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@QBAPBV?$c_wrapped_array@F@@XZ");
-//};
-
-//public: class c_wrapped_array<short> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::add_element(void)
-//{
-//    mangled_ppc("?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QAAAAV?$c_wrapped_array@F@@XZ");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QBA_NJ@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@@@QBAPBV?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@XZ");
-//};
-
-//public: short * s_static_array<short, 8192>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@F$0CAAA@@@QAAPAFXZ");
-//};
-
-//public: short * s_static_array<short, 8192>::end(void)
-//{
-//    mangled_ppc("?end@?$s_static_array@F$0CAAA@@@QAAPAFXZ");
-//};
-
-//public: static long s_static_array<class c_zone_set_portal, 2048>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Vc_zone_set_portal@@$0IAA@@@SAJXZ");
-//};
-
-//public: short & c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::add_element(void)
-//{
-//    mangled_ppc("?add_element@?$c_resizeable_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QAAAAFXZ");
-//};
-
-//public: short * c_static_sized_dynamic_array<short, 255>::end(void)
-//{
-//    mangled_ppc("?end@?$c_static_sized_dynamic_array@F$0PP@@@QAAPAFXZ");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<short, 255>, short>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@F$0PP@@@F@@QBAJXZ");
-//};
-
-//public: short * s_static_array<short, 255>::begin(void)
-//{
-//    mangled_ppc("?begin@?$s_static_array@F$0PP@@@QAAPAFXZ");
-//};
-
-//public: short const * s_static_array<short, 255>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$s_static_array@F$0PP@@@QBAPBFXZ");
-//};
-
-//public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QAAJXZ");
-//};
-
-//public: struct s_cluster_reference * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QAAPAUs_cluster_reference@@J@Z");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QBAJXZ");
-//};
-
-//public: struct s_cluster_reference * s_static_array<struct s_cluster_reference, 4080>::begin(void)
-//{
-//    mangled_ppc("?begin@?$s_static_array@Us_cluster_reference@@$0PPA@@@QAAPAUs_cluster_reference@@XZ");
-//};
-
-//public: struct s_cluster_reference const * s_static_array<struct s_cluster_reference, 4080>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$s_static_array@Us_cluster_reference@@$0PPA@@@QBAPBUs_cluster_reference@@XZ");
-//};
-
-//public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QAAJXZ");
-//};
-
-//public: class c_wrapped_array<short> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QAAPAV?$c_wrapped_array@F@@J@Z");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QBAJXZ");
-//};
-
-//public: class c_wrapped_array<short> const * s_static_array<class c_wrapped_array<short>, 1020>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$s_static_array@V?$c_wrapped_array@F@@$0DPM@@@QBAPBV?$c_wrapped_array@F@@XZ");
-//};
-
-//public: long c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_resizeable_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QAAJXZ");
-//};
-
-//public: short * c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QAAPAFJ@Z");
-//};
-
-//public: bool c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QBA_NJ@Z");
-//};
-
-//public: long c_static_sized_dynamic_array<short, 255>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@F$0PP@@@QBAJXZ");
-//};
-
-//public: long c_static_sized_dynamic_array<struct s_cluster_reference, 4080>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@QAAJXZ");
-//};
-
-//private: class c_static_sized_dynamic_array<struct s_cluster_reference, 4080> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@AAAPAV?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@XZ");
-//};
-
-//public: struct s_cluster_reference * c_array_operator_interface<class c_static_sized_dynamic_array<struct s_cluster_reference, 4080>, struct s_cluster_reference>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cluster_reference@@$0PPA@@@Us_cluster_reference@@@@QAAPAUs_cluster_reference@@XZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@QAAJXZ");
-//};
-
-//private: class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@AAAPAV?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@XZ");
-//};
-
-//public: class c_wrapped_array<short> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>, class c_wrapped_array<short> >::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@V?$c_wrapped_array@F@@@@QAAPAV?$c_wrapped_array@F@@XZ");
-//};
-
-//public: long c_fixed_sized_dynamic_array<short>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_fixed_sized_dynamic_array@F@@QAAJXZ");
-//};
-
-//private: class c_fixed_sized_dynamic_array<short> * c_resizeable_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_resizeable_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@AAAPAV?$c_fixed_sized_dynamic_array@F@@XZ");
-//};
-
-//public: short * c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QAAPAFXZ");
-//};
-
-//public: long c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QBAJXZ");
-//};
-
-//public: class c_wrapped_array<short> * c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@QAAPAV?$c_wrapped_array@F@@XZ");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_wrapped_array<short>, 1020> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@@@QAAPAV?$c_static_sized_dynamic_array@V?$c_wrapped_array@F@@$0DPM@@@XZ");
-//};
-
-//public: short * c_fixed_sized_dynamic_array<short>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_fixed_sized_dynamic_array@F@@QAAPAFXZ");
-//};
-
-//public: class c_fixed_sized_dynamic_array<short> * c_recursive_template_pattern<class c_fixed_sized_dynamic_array<short> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_fixed_sized_dynamic_array@F@@@@QAAPAV?$c_fixed_sized_dynamic_array@F@@XZ");
-//};
-
-//public: class c_fixed_sized_dynamic_array<short> const * c_recursive_template_pattern<class c_fixed_sized_dynamic_array<short> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_fixed_sized_dynamic_array@F@@@@QBAPBV?$c_fixed_sized_dynamic_array@F@@XZ");
-//};
-
-//public: short * c_wrapped_array_no_init<short>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_wrapped_array_no_init@F@@QAAPAFXZ");
-//};
-
-//public: class c_wrapped_array<short> * s_static_array<class c_wrapped_array<short>, 1020>::begin(void)
-//{
-//    mangled_ppc("?begin@?$s_static_array@V?$c_wrapped_array@F@@$0DPM@@@QAAPAV?$c_wrapped_array@F@@XZ");
-//};
-
-//class c_wrapped_array<union real_point3d> make_wrapped_array<union real_point3d>(union real_point3d *, long)
-//{
-//    mangled_ppc("??$make_wrapped_array@Treal_point3d@@@@YA?AV?$c_wrapped_array@Treal_point3d@@@@PATreal_point3d@@J@Z");
-//};
-
-//public: c_wrapped_array<union real_point3d const>::ctor<union real_point3d>(class c_wrapped_array<union real_point3d> const &)
-//{
-//    mangled_ppc("??$?0Treal_point3d@@@?$c_wrapped_array@$$CBTreal_point3d@@@@QAA@ABV?$c_wrapped_array@Treal_point3d@@@@@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<short, 255> const & s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::operator[]<char>(char) const
-//{
-//    mangled_ppc("??$?AD@?$s_static_array@V?$c_static_sized_dynamic_array@F$0PP@@@$0BA@@@QBAABV?$c_static_sized_dynamic_array@F$0PP@@@D@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<short, 255> & s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@V?$c_static_sized_dynamic_array@F$0PP@@@$0BA@@@QAAAAV?$c_static_sized_dynamic_array@F$0PP@@@J@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<short, 255> & s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::operator[]<char>(char)
-//{
-//    mangled_ppc("??$?AD@?$s_static_array@V?$c_static_sized_dynamic_array@F$0PP@@@$0BA@@@QAAAAV?$c_static_sized_dynamic_array@F$0PP@@@D@Z");
-//};
-
-//public: c_wrapped_array<short>::ctor<class c_fixed_sized_dynamic_array<short>, short>(class c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short> &)
-//{
-//    mangled_ppc("??$?0V?$c_fixed_sized_dynamic_array@F@@F@?$c_wrapped_array@F@@QAA@AAV?$c_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@@Z");
-//};
-
-//void std::fill<short *, short>(short *, short *, short const &)
-//{
-//    mangled_ppc("??$fill@PAFF@std@@YAXPAF0ABF@Z");
-//};
-
-//class c_wrapped_array<short> make_wrapped_array<short>(short *, short *)
-//{
-//    mangled_ppc("??$make_wrapped_array@F@@YA?AV?$c_wrapped_array@F@@PAF0@Z");
-//};
-
-//public: static bool s_static_array<struct s_cluster_reference, 4080>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_cluster_reference@@$0PPA@@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<class c_wrapped_array<short>, 1020>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@V?$c_wrapped_array@F@@$0DPM@@@SA_NJ@Z");
-//};
-
-//public: c_wrapped_array<short>::c_wrapped_array<short>(short *, long)
-//{
-//    mangled_ppc("??0?$c_wrapped_array@F@@QAA@PAFJ@Z");
-//};
-
-//public: void c_wrapped_array_no_init<union real_point3d const>::set_elements(union real_point3d const *, long)
-//{
-//    mangled_ppc("?set_elements@?$c_wrapped_array_no_init@$$CBTreal_point3d@@@@QAAXPBTreal_point3d@@J@Z");
-//};
-
-//public: c_wrapped_array<union real_point3d>::c_wrapped_array<union real_point3d>(union real_point3d *, long)
-//{
-//    mangled_ppc("??0?$c_wrapped_array@Treal_point3d@@@@QAA@PATreal_point3d@@J@Z");
-//};
-
-//public: long c_wrapped_array_no_init<union real_point3d>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_wrapped_array_no_init@Treal_point3d@@@@QBAJXZ");
-//};
-
-//public: union real_point3d const * c_array_operator_interface<class c_wrapped_array_no_init<union real_point3d>, union real_point3d>::get_elements(void) const
-//{
-//    mangled_ppc("?get_elements@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Treal_point3d@@@@Treal_point3d@@@@QBAPBTreal_point3d@@XZ");
-//};
-
-//public: short * c_array_operator_interface<class c_fixed_sized_dynamic_array<short>, short>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$c_array_operator_interface@V?$c_fixed_sized_dynamic_array@F@@F@@QAAPAFXZ");
-//};
-
-//public: void c_wrapped_array_no_init<union real_point3d>::set_elements(union real_point3d *, long)
-//{
-//    mangled_ppc("?set_elements@?$c_wrapped_array_no_init@Treal_point3d@@@@QAAXPATreal_point3d@@J@Z");
-//};
-
-//public: union real_point3d const * c_array_operator_interface<class c_wrapped_array_no_init<union real_point3d>, union real_point3d>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Treal_point3d@@@@Treal_point3d@@@@QBAPBTreal_point3d@@XZ");
-//};
-
-//public: union real_point3d const * c_wrapped_array_no_init<union real_point3d>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_wrapped_array_no_init@Treal_point3d@@@@QBAPBTreal_point3d@@XZ");
-//};
-
-//public: class c_wrapped_array_no_init<union real_point3d> const * c_recursive_template_pattern<class c_wrapped_array_no_init<union real_point3d> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@Treal_point3d@@@@@@QBAPBV?$c_wrapped_array_no_init@Treal_point3d@@@@XZ");
-//};
-
-//public: static bool s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::valid<char>(char)
-//{
-//    mangled_ppc("??$valid@D@?$s_static_array@V?$c_static_sized_dynamic_array@F$0PP@@@$0BA@@@SA_ND@Z");
-//};
-
-//public: static bool s_static_array<class c_static_sized_dynamic_array<short, 255>, 16>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@V?$c_static_sized_dynamic_array@F$0PP@@@$0BA@@@SA_NJ@Z");
-//};
-
-//void std::_Fill<short *, short>(short *, short *, short const &)
-//{
-//    mangled_ppc("??$_Fill@PAFF@std@@YAXPAF0ABF@Z");
-//};
-
+structure_bsp const * c_zone_set_multi_bsp::get_structure_bsp(long bsp_index) const
+{
+	scenario const * scenario = static_cast<struct scenario const *>(tag_get(SCENARIO_TAG, m_scenario_index));
+	assert_tag_debug_untracked_jul_11_2011(311, TEST_BIT(scenario_get_zone_set(scenario, m_zone_set_index)->bsp_zone_flags, bsp_index));
+	return scenario_structure_bsp_get(scenario, bsp_index);
+}

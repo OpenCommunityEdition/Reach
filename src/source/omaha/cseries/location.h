@@ -39,6 +39,7 @@ extern s_cluster_reference const * cluster_reference_set(s_cluster_reference * c
 extern bool cluster_reference_valid(s_cluster_reference cluster_reference);
 extern bool cluster_references_equal(s_cluster_reference a, s_cluster_reference b);
 extern bool portal_reference_valid(s_portal_reference reference);
+extern s_portal_reference const * portal_reference_set(s_portal_reference * portal_reference, long bsp_index, long portal_index);
 
 /* ---------- globals */
 

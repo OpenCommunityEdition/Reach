@@ -33,6 +33,7 @@
 
 struct utf8;
 struct s_transport_secure_address;
+union vector3d;
 
 template<long k_maximum_count>
 long required_encoding_bits_for_index(void)
@@ -151,6 +152,23 @@ public:
         assert_tag_debug_untracked_jul_11_2011(290, VALID_COUNT(value, k_maximum_count));
         write_integer(name, value - 1, BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count));
     }
+
+    template<unsigned long k_maximum_count, typename t_value>
+    void write_count(char const * name, t_value value)
+    {
+#line 277
+        assert_tag_debug_untracked_jul_11_2011(277, VALID_COUNT(value, k_maximum_count));
+        write_integer(name, value, BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count));
+    }
+
+    template<unsigned long k_maximum_count>
+    long read_count(char const * name);
+
+    template<long k_forward_bits, long k_up_bits>
+    void write_axes(char const * name, vector3d const * forward, vector3d const * up);
+
+    template<long k_forward_bits, long k_up_bits>
+    void read_axes(char const * name, vector3d * forward, vector3d * up);
 
     template<typename t_flags>
     void write_flags(char const * name, t_flags value)

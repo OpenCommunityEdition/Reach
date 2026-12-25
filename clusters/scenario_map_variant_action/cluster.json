@@ -1,0 +1,454 @@
+{
+  "cluster": "scenario_map_variant_action",
+  "description": "c_sandbox_action (Forge sandbox action payload): construct_*, execute/apply, extract/replace object index, bitstream encode/decode + object-variant helpers, enum/bitstream template instantiations and header dynamic initializers (62 functions, 9172 B)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_map_variant_action.h",
+    "src/source/omaha/scenario/scenario_map_variant.h",
+    "src/source/omaha/game/game_engine_sandbox.h",
+    "src/source/omaha/memory/bitstream.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/simulation/simulation_encoding.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_events.h"
+  ],
+  "functions": [
+    {
+      "name": "c_sandbox_action::execute",
+      "symbol": "?execute@c_sandbox_action@@QBAXXZ",
+      "rva": "0x83108260",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::apply_to_world",
+      "symbol": "?apply_to_world@c_sandbox_action@@QBAXXZ",
+      "rva": "0x831083E0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::applied_predictively",
+      "symbol": "?applied_predictively@c_sandbox_action@@QBA_NXZ",
+      "rva": "0x83108470",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::sends_request_to_host",
+      "symbol": "?sends_request_to_host@c_sandbox_action@@QBA_NXZ",
+      "rva": "0x83108508",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_create_object",
+      "symbol": "?construct_create_object@c_sandbox_action@@QAAXJJJJPBTreal_point3d@@@Z",
+      "rva": "0x83108568",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_delete_object",
+      "symbol": "?construct_delete_object@c_sandbox_action@@QAAXJJ@Z",
+      "rva": "0x83108610",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_switch_player_mode",
+      "symbol": "?construct_switch_player_mode@c_sandbox_action@@QAAXJ_N@Z",
+      "rva": "0x83108670",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_grab_object",
+      "symbol": "?construct_grab_object@c_sandbox_action@@QAAXJJ@Z",
+      "rva": "0x831086D0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_drop_object",
+      "symbol": "?construct_drop_object@c_sandbox_action@@QAAXJJ_N@Z",
+      "rva": "0x83108730",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_edit_object_properties",
+      "symbol": "?construct_edit_object_properties@c_sandbox_action@@QAAXJJPBUs_variant_multiplayer_object_properties_definition@@@Z",
+      "rva": "0x831087A0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_edit_object_quota",
+      "symbol": "?construct_edit_object_quota@c_sandbox_action@@QAAXJJJJ@Z",
+      "rva": "0x83108820",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_start_new_round",
+      "symbol": "?construct_start_new_round@c_sandbox_action@@QAAXJ@Z",
+      "rva": "0x831088A0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_delete_all_of_type",
+      "symbol": "?construct_delete_all_of_type@c_sandbox_action@@QAAXJJJJ@Z",
+      "rva": "0x831088F0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_set_desired_transform",
+      "symbol": "?construct_set_desired_transform@c_sandbox_action@@QAAXJJPBUreal_matrix4x3@@@Z",
+      "rva": "0x83108970",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_set_rotation_snap",
+      "symbol": "?construct_set_rotation_snap@c_sandbox_action@@QAAXJW4e_sandbox_rotation_snap@@@Z",
+      "rva": "0x831089E8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::construct_set_megalo_running",
+      "symbol": "?construct_set_megalo_running@c_sandbox_action@@QAAXJ_N@Z",
+      "rva": "0x83108A48",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::extract_object_index",
+      "symbol": "?extract_object_index@c_sandbox_action@@QBAJXZ",
+      "rva": "0x83108AA8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::replace_object_index",
+      "symbol": "?replace_object_index@c_sandbox_action@@QAAXJ@Z",
+      "rva": "0x83108B78",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::encode",
+      "symbol": "?encode@c_sandbox_action@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x83108C40",
+      "size_bytes": 620,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "encode_object_variant",
+      "symbol": "?encode_object_variant@@YAXPAVc_bitstream@@JJJ@Z",
+      "rva": "0x83108EB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "c_sandbox_action::decode",
+      "symbol": "?decode@c_sandbox_action@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x83108F18",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "decode_object_variant",
+      "symbol": "?decode_object_variant@@YAXPAVc_bitstream@@PAJ11@Z",
+      "rva": "0x831091B8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@QAAAAV0@W4e_sandbox_rotation_snap@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@QAAAAV0@W4e_sandbox_rotation_snap@@@Z",
+      "rva": "0x83109230",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??0?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@QAA@W4e_sandbox_action_type@@@Z",
+      "symbol": "??0?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@QAA@W4e_sandbox_action_type@@@Z",
+      "rva": "0x83109250",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "?get@?$c_opaque_data@Us_variant_multiplayer_object_properties_definition@@$0CA@$03@@QAAPAUs_variant_multiplayer_object_properties_definition@@XZ",
+      "symbol": "?get@?$c_opaque_data@Us_variant_multiplayer_object_properties_definition@@$0CA@$03@@QAAPAUs_variant_multiplayer_object_properties_definition@@XZ",
+      "rva": "0x83109270",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$write_valid_index@$0BAA@J@c_bitstream@@QAAXPBDJ@Z",
+      "symbol": "??$write_valid_index@$0BAA@J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x83109290",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$write_valid_index@$0CA@J@c_bitstream@@QAAXPBDJ@Z",
+      "symbol": "??$write_valid_index@$0CA@J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x83109388",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$write_enum@V?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??$write_enum@V?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83109480",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$write_count@$0PP@J@c_bitstream@@QAAXPBDJ@Z",
+      "symbol": "??$write_count@$0PP@J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x83109530",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$write_index@$0CA@J@c_bitstream@@QAAXPBDJ@Z",
+      "symbol": "??$write_index@$0CA@J@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x831095C8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$write_enum@V?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@Z",
+      "symbol": "??$write_enum@V?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@Z",
+      "rva": "0x831096D0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$read_enum@V?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??$read_enum@V?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83109780",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$read_enum@V?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@Z",
+      "symbol": "??$read_enum@V?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@Z",
+      "rva": "0x83109840",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "?in_range@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@QBA_NXZ",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83109900",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "?set_raw_value@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@QAAXE@Z",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@QAAXE@Z",
+      "rva": "0x83109948",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "?in_range@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x831099D0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "?set_raw_value@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@QAAXG@Z",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@QAAXG@Z",
+      "rva": "0x83109A18",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83109AA0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$required_encoding_bits_for_enum@V?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@@YAJV?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@Z",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@@YAJV?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@@Z",
+      "rva": "0x83109AB0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$cast_to_enum@H@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@SA?AW4e_sandbox_action_type@@H@Z",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@SA?AW4e_sandbox_action_type@@H@Z",
+      "rva": "0x83109AC0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$cast_to_storage@K@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@SAGK@Z",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_sandbox_action_type@@G$0A@$0M@Us_default_enum_string_resolver@@@@SAGK@Z",
+      "rva": "0x83109AD0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$cast_to_enum@H@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@SA?AW4e_sandbox_rotation_snap@@H@Z",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@SA?AW4e_sandbox_rotation_snap@@H@Z",
+      "rva": "0x83109AE0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "??$cast_to_storage@K@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@SAEK@Z",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_sandbox_rotation_snap@@E$0A@$05Us_sandbox_rotation_snap_string_resolver@@@@SAEK@Z",
+      "rva": "0x83109AF0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F7A850",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F7A8F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F7A920",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F7AB00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F7AB18",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F7AE98",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F7AFC8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F7AFE0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F7B050",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F7B118",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F7B148",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F7B178",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F7B2E0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F7B310",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F7B340",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F7B370",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F7B3A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F7B3D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F7B400",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant_action.cpp"
+    }
+  ]
+}

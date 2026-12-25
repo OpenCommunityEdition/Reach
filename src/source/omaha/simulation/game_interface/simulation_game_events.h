@@ -68,6 +68,8 @@ enum e_simulation_event_type
 
 /* ---------- prototypes */
 
+extern void simulation_event_generate_for_remote_peers(e_simulation_event_type event_type, long reference_count, long const * references, long block_simulation_view_index, long payload_size, void const * payload);
+
 /* ---------- globals */
 
 /* ---------- public code */

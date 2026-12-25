@@ -85,6 +85,9 @@ extern void simulation_update_encode(c_bitstream * bitstream, simulation_update 
 extern bool simulation_update_decode(c_bitstream * bitstream, simulation_update * update, bool a3);
 extern bool simulation_update_compare(simulation_update const * update1, simulation_update * update2);
 
+extern void simulation_write_position(c_bitstream * bitstream, real_point3d const * position, long axis_encoding_size_in_bits, real_rectangle3d const * world_bounds);
+extern void simulation_read_position(c_bitstream * bitstream, real_point3d * position, long axis_encoding_size_in_bits, bool exact_midpoints, bool exact_endpoints, real_rectangle3d const * world_bounds);
+
 /* ---------- globals */
 
 /* ---------- public code */

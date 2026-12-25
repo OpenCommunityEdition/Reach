@@ -122,6 +122,8 @@ extern void players_initialize_for_saved_game(long game_state_proc_flags);
 
 extern __declspec(thread) s_data_array * player_data;
 
+#define player_try_and_get_absolute(player_absolute_index) datum_try_and_get_absolute(player_data, player_absolute_index)
+
 /* ---------- public code */
 
 #endif // __PLAYERS_H__

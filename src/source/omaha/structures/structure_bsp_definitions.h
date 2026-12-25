@@ -65,9 +65,11 @@ struct cluster_portal
 {
     unsigned char unknown_00[0x28];
     s_static_array<short, 2> cluster_indices;
-    unsigned char unknown_2C[0x3C - 0x2C];
+    long plane_index;
+    real_point3d centroid;
     float bounding_radius;
-    unsigned char unknown_40[0x50 - 0x40];
+    unsigned long flags;
+    s_tag_block vertices;
 };
 
 struct s_structure_bsp_resources

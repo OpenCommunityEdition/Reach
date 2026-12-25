@@ -196,6 +196,12 @@ public:
 		set_elements(other.get_elements(), other.count());
 	}
 
+	template<typename t_interface, typename t_other_element>
+	c_wrapped_array(c_array_operator_interface<t_interface, t_other_element> & other)
+	{
+		set_elements(other.get_elements(), other.count());
+	}
+
 	template<typename t_other_element>
 	c_wrapped_array(c_wrapped_array<t_other_element> & other)
 	{
@@ -205,7 +211,7 @@ public:
 	template<typename t_other_element>
 	c_wrapped_array(c_wrapped_array<t_other_element> const & other)
 	{
-		set_elements(other.begin(), other.count());
+		set_elements(other.get_elements(), other.count());
 	}
 };
 
@@ -247,6 +253,12 @@ public:
 	c_fixed_sized_dynamic_array(void)
 	{
 		m_count = 0;
+	}
+
+	c_fixed_sized_dynamic_array(c_wrapped_array<t_element> const &storage, long initial_count) :
+		m_storage(storage),
+		m_count(initial_count)
+	{
 	}
 
 	void initialize(c_wrapped_array<t_element> const &storage, long initial_count)
@@ -603,6 +615,8 @@ public:
 		return m_storage.get_count() == m_count;
 	}
 
+	c_wrapped_array<t_element> get_free_storage(void);
+
 	long new_element_index(void)
 	{
 		long new_index = m_count;
@@ -761,6 +775,18 @@ template<typename t_element>
 c_wrapped_array<t_element> make_wrapped_array(t_element * elements, long element_count)
 {
 	return c_wrapped_array<t_element>(elements, element_count);
+}
+
+template<typename t_element>
+c_wrapped_array<t_element> make_wrapped_array(t_element * first_element, t_element * last_element)
+{
+	return c_wrapped_array<t_element>(first_element, last_element - first_element);
+}
+
+template<typename t_element, long k_maximum_count>
+c_wrapped_array<t_element> c_static_sized_dynamic_array<t_element, k_maximum_count>::get_free_storage(void)
+{
+	return make_wrapped_array(m_storage.get_elements() + m_count, m_storage.end());
 }
 
 template<typename t_element>

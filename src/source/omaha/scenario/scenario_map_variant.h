@@ -44,6 +44,15 @@ private:
     unsigned char m_data_2B2[0xD9AC - 0x2B2];
 };
 
+struct s_variant_multiplayer_object_properties_definition
+{
+    void encode(c_bitstream * bitstream) const;
+    void decode(c_bitstream * bitstream);
+
+    unsigned short flags; // 0x0
+    unsigned char data_02[0x1C - 0x2];
+};
+
 /* ---------- prototypes */
 
 extern c_map_variant * game_engine_get_runtime_map_variant(void);

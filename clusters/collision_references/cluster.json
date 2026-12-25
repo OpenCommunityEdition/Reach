@@ -1,0 +1,271 @@
+{
+  "cluster": "collision_references",
+  "description": "Collision surface, vertex and edge references over small and large collision BSPs (37 functions, 6232B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_references.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/collision_references.h"
+  ],
+  "functions": [
+    {
+      "name": "c_collision_surface_reference_ctor",
+      "symbol": "??0c_collision_surface_reference@@QAA@XZ",
+      "rva": "0x8300eee8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "c_collision_surface_reference_ctor",
+      "symbol": "??0c_collision_surface_reference@@QAA@Vc_collision_bsp_reference@@J@Z",
+      "rva": "0x8300ef20",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_plane@c_collision_surface_reference",
+      "symbol": "?get_plane@c_collision_surface_reference@@QBAPBUplane3d@@PA_N@Z",
+      "rva": "0x8300efc8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_plane@c_collision_surface_reference",
+      "symbol": "?get_plane@c_collision_surface_reference@@QBAPBUplane3d@@PAU2@@Z",
+      "rva": "0x8300f0c8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "is_plane_negated@c_collision_surface_reference",
+      "symbol": "?is_plane_negated@c_collision_surface_reference@@QBA_NXZ",
+      "rva": "0x8300f1c8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_plane_index@c_collision_surface_reference",
+      "symbol": "?get_plane_index@c_collision_surface_reference@@QBAJXZ",
+      "rva": "0x8300f2c0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_breakable_surface_index@c_collision_surface_reference",
+      "symbol": "?get_breakable_surface_index@c_collision_surface_reference@@QBAJXZ",
+      "rva": "0x8300f3b8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_breakable_surface_set_index@c_collision_surface_reference",
+      "symbol": "?get_breakable_surface_set_index@c_collision_surface_reference@@QBAJXZ",
+      "rva": "0x8300f498",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_material_index@c_collision_surface_reference",
+      "symbol": "?get_material_index@c_collision_surface_reference@@QBAJXZ",
+      "rva": "0x8300f578",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_flags@c_collision_surface_reference",
+      "symbol": "?get_flags@c_collision_surface_reference@@QBAEXZ",
+      "rva": "0x8300f658",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_best_plane_calculation_vertex_index@c_collision_surface_reference",
+      "symbol": "?get_best_plane_calculation_vertex_index@c_collision_surface_reference@@QBAEXZ",
+      "rva": "0x8300f730",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_first_edge_index@c_collision_surface_reference",
+      "symbol": "?get_first_edge_index@c_collision_surface_reference@@QBAJXZ",
+      "rva": "0x8300f808",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_surface_index@c_collision_surface_reference",
+      "symbol": "?get_surface_index@c_collision_surface_reference@@QBAJXZ",
+      "rva": "0x8300f8e0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "invalidate@c_collision_surface_reference",
+      "symbol": "?invalidate@c_collision_surface_reference@@QAAXXZ",
+      "rva": "0x8300f960",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "valid@c_collision_surface_reference",
+      "symbol": "?valid@c_collision_surface_reference@@QBA_NXZ",
+      "rva": "0x8300f998",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "set_best_plane_calculation_vertex_index@c_collision_surface_reference",
+      "symbol": "?set_best_plane_calculation_vertex_index@c_collision_surface_reference@@QAAXJ@Z",
+      "rva": "0x8300fa48",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "c_collision_vertex_reference_ctor",
+      "symbol": "??0c_collision_vertex_reference@@QAA@XZ",
+      "rva": "0x8300fba8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "c_collision_vertex_reference_ctor",
+      "symbol": "??0c_collision_vertex_reference@@QAA@Vc_collision_bsp_reference@@J@Z",
+      "rva": "0x8300fbe0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_position@c_collision_vertex_reference",
+      "symbol": "?get_position@c_collision_vertex_reference@@QBAPBTreal_point3d@@XZ",
+      "rva": "0x8300fc88",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_first_edge_index@c_collision_vertex_reference",
+      "symbol": "?get_first_edge_index@c_collision_vertex_reference@@QBAJXZ",
+      "rva": "0x8300fd58",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_sink@c_collision_vertex_reference",
+      "symbol": "?get_sink@c_collision_vertex_reference@@QBAFXZ",
+      "rva": "0x8300fe30",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_vertex_index@c_collision_vertex_reference",
+      "symbol": "?get_vertex_index@c_collision_vertex_reference@@QBAJXZ",
+      "rva": "0x8300feb8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "invalidate@c_collision_vertex_reference",
+      "symbol": "?invalidate@c_collision_vertex_reference@@QAAXXZ",
+      "rva": "0x8300ff38",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "valid@c_collision_vertex_reference",
+      "symbol": "?valid@c_collision_vertex_reference@@QBA_NXZ",
+      "rva": "0x8300ff70",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "c_collision_edge_reference_ctor",
+      "symbol": "??0c_collision_edge_reference@@QAA@XZ",
+      "rva": "0x83010020",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "c_collision_edge_reference_ctor",
+      "symbol": "??0c_collision_edge_reference@@QAA@Vc_collision_bsp_reference@@J@Z",
+      "rva": "0x83010058",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_vertex_index@c_collision_edge_reference",
+      "symbol": "?get_vertex_index@c_collision_edge_reference@@QBAJJ@Z",
+      "rva": "0x830100b0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_edge_index@c_collision_edge_reference",
+      "symbol": "?get_edge_index@c_collision_edge_reference@@QBAJJ@Z",
+      "rva": "0x830101b8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_surface_index@c_collision_edge_reference",
+      "symbol": "?get_surface_index@c_collision_edge_reference@@QBAJJ@Z",
+      "rva": "0x830102c8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "get_edge_index@c_collision_edge_reference",
+      "symbol": "?get_edge_index@c_collision_edge_reference@@QBAJXZ",
+      "rva": "0x830103d8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "invalidate@c_collision_edge_reference",
+      "symbol": "?invalidate@c_collision_edge_reference@@QAAXXZ",
+      "rva": "0x83010458",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "valid@c_collision_edge_reference",
+      "symbol": "?valid@c_collision_edge_reference@@QBA_NXZ",
+      "rva": "0x83010490",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "surface_get_plane@Us_small_bsp_types",
+      "symbol": "??$surface_get_plane@Us_small_bsp_types@@@@YAPBUplane3d@@PBUcollision_bsp@@JPA_NPAJPAU0@@Z",
+      "rva": "0x83010540",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "surface_get_plane@Us_large_bsp_types",
+      "symbol": "??$surface_get_plane@Us_large_bsp_types@@@@YAPBUplane3d@@PBUlarge_collision_bsp@@JPA_NPAJPAU0@@Z",
+      "rva": "0x83010618",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84f66b10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84f66b40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84f66b70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_references.cpp"
+    }
+  ]
+}

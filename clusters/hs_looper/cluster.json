@@ -1,0 +1,152 @@
+{
+  "cluster": "hs_looper",
+  "description": "Halo script looping expression thread (20 functions, 1484B .text)",
+  "tus": [
+    "src/source/omaha/hs/hs_looper.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/hs/hs_looper.h"
+  ],
+  "functions": [
+    {
+      "name": "c_hs_looper_ctor",
+      "symbol": "??0c_hs_looper@@QAA@XZ",
+      "rva": "0x833fc7d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "reinitialize@c_hs_looper",
+      "symbol": "?reinitialize@c_hs_looper@@QAAXXZ",
+      "rva": "0x833fc810",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "set_loop_expression@c_hs_looper",
+      "symbol": "?set_loop_expression@c_hs_looper@@QAAXPBD@Z",
+      "rva": "0x833fc830",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "clear@c_hs_looper",
+      "symbol": "?clear@c_hs_looper@@QAAXXZ",
+      "rva": "0x833fc888",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "game_tick@c_hs_looper",
+      "symbol": "?game_tick@c_hs_looper@@QAAXXZ",
+      "rva": "0x833fc8f0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "reboot_loop@c_hs_looper",
+      "symbol": "?reboot_loop@c_hs_looper@@QAAXXZ",
+      "rva": "0x833fc988",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "handle_thread_delete@c_hs_looper",
+      "symbol": "?handle_thread_delete@c_hs_looper@@QAAXJ@Z",
+      "rva": "0x833fc9a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "restore_from_saved_game@c_hs_looper",
+      "symbol": "?restore_from_saved_game@c_hs_looper@@QAAXXZ",
+      "rva": "0x833fc9d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "create_suspended_loop_thread@c_hs_looper",
+      "symbol": "?create_suspended_loop_thread@c_hs_looper@@AAAJXZ",
+      "rva": "0x833fc9e8",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "hs_looper_setup",
+      "symbol": "?hs_looper_setup@@YAXPBD@Z",
+      "rva": "0x833fcbd8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "hs_looper_clear",
+      "symbol": "?hs_looper_clear@@YAXXZ",
+      "rva": "0x833fcc08",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "hs_looper_handle_thread_delete",
+      "symbol": "?hs_looper_handle_thread_delete@@YAXJ@Z",
+      "rva": "0x833fcc30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "hs_looper_game_tick",
+      "symbol": "?hs_looper_game_tick@@YAXXZ",
+      "rva": "0x833fcc60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "hs_looper_reboot",
+      "symbol": "?hs_looper_reboot@@YAXXZ",
+      "rva": "0x833fcc88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "hs_looper_reinitialize",
+      "symbol": "?hs_looper_reinitialize@@YAXXZ",
+      "rva": "0x833fccb0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "hs_looper_restore_from_saved_game",
+      "symbol": "?hs_looper_restore_from_saved_game@@YAXXZ",
+      "rva": "0x833fccd8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "is_empty@s_static_string",
+      "symbol": "?is_empty@?$s_static_string@$0BAAA@@@QBA_NXZ",
+      "rva": "0x833fcd00",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0BAAA@@@QAA@PBD@Z",
+      "rva": "0x833fcd28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "set@s_static_string",
+      "symbol": "?set@?$s_static_string@$0BAAA@@@QAAXPBD@Z",
+      "rva": "0x833fcd60",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    },
+    {
+      "name": "__Eg_hs_looper",
+      "symbol": "??__Eg_hs_looper@@YAXXZ",
+      "rva": "0x84fc8438",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/hs/hs_looper.cpp"
+    }
+  ]
+}

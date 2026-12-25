@@ -1,0 +1,36 @@
+{
+  "cluster": "render_debug_commands",
+  "description": "Swarm Batch 1: source/omaha/render/render_debug_commands.cpp (3 funcs, 3248B .text)",
+  "tus": [
+    "src/source/omaha/render/render_debug_commands.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/main/main_time.h",
+    "src/source/omaha/rasterizer/rasterizer_globals.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/render/render_debug_commands.h"
+  ],
+  "functions": [
+    {
+      "name": "render_update_debug_commands",
+      "symbol": "?render_update_debug_commands@@YAXXZ",
+      "rva": "0x826D0628",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_debug_commands.cpp"
+    },
+    {
+      "name": "render_infinite_framerate_setup",
+      "symbol": "?render_infinite_framerate_setup@@YA_N_N0@Z",
+      "rva": "0x826D0660",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render/render_debug_commands.cpp"
+    },
+    {
+      "name": "D3DDevice_SetRenderState",
+      "symbol": "D3DDevice_SetRenderState",
+      "rva": "0x826D06E8",
+      "size_bytes": 3056,
+      "tu_file": "src/source/omaha/render/render_debug_commands.cpp"
+    }
+  ]
+}

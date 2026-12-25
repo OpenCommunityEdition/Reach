@@ -22,6 +22,7 @@ enum e_game_engine_type
 /* ---------- definitions */
 
 class c_bitstream;
+class c_game_engine_map_override_options;
 
 class c_game_engine_social_options
 {
@@ -43,6 +44,7 @@ class c_game_engine_base_variant
 {
 public:
     c_game_engine_social_options const * get_social_options(void) const;
+    c_game_engine_map_override_options const * get_map_override_options(void) const;
 };
 
 class c_game_variant

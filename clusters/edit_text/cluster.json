@@ -1,0 +1,55 @@
+{
+  "cluster": "edit_text",
+  "description": "Swarm Batch 1: source/omaha/dialogs/edit_text.cpp (6 funcs, 3196B .text)",
+  "tus": [
+    "src/source/omaha/dialogs/edit_text.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/dialogs/edit_text.h",
+    "src/source/omaha/input/input.h"
+  ],
+  "functions": [
+    {
+      "name": "edit_text_new",
+      "symbol": "?edit_text_new@@YAXPAUedit_text@@@Z",
+      "rva": "0x83375EE8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/dialogs/edit_text.cpp"
+    },
+    {
+      "name": "edit_text_handle_key",
+      "symbol": "?edit_text_handle_key@@YAXPAUedit_text@@PBUkey_stroke@@@Z",
+      "rva": "0x83375FA0",
+      "size_bytes": 1944,
+      "tu_file": "src/source/omaha/dialogs/edit_text.cpp"
+    },
+    {
+      "name": "character_is_whitespace",
+      "symbol": "?character_is_whitespace@@YA_ND@Z",
+      "rva": "0x83376738",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/dialogs/edit_text.cpp"
+    },
+    {
+      "name": "edit_text_selection_reset",
+      "symbol": "?edit_text_selection_reset@@YAXPAUedit_text@@@Z",
+      "rva": "0x83376758",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/dialogs/edit_text.cpp"
+    },
+    {
+      "name": "edit_text_get_selection_indices",
+      "symbol": "?edit_text_get_selection_indices@@YAEPAUedit_text@@PAF1@Z",
+      "rva": "0x83376838",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/dialogs/edit_text.cpp"
+    },
+    {
+      "name": "edit_text_fix_selection",
+      "symbol": "?edit_text_fix_selection@@YAXPAUedit_text@@@Z",
+      "rva": "0x833769C0",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/dialogs/edit_text.cpp"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "cluster": "reference_lists",
+  "description": "Swarm Batch 1: source/omaha/objects/reference_lists.cpp (9 funcs, 3360B .text)",
+  "tus": [
+    "src/source/omaha/objects/reference_lists.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/omaha/objects/reference_lists.h"
+  ],
+  "functions": [
+    {
+      "name": "reference_list_new",
+      "symbol": "?reference_list_new@@YAPAUs_data_array@@PBDJJPAVc_allocation_interface@@@Z",
+      "rva": "0x84C27980",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_get_next_datum_index",
+      "symbol": "?reference_list_get_next_datum_index@@YAJPAUs_data_array@@PAJ@Z",
+      "rva": "0x84C27B78",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_get_next_datum_and_payload",
+      "symbol": "?reference_list_get_next_datum_and_payload@@YAJPAUs_data_array@@PAJJPAPBX@Z",
+      "rva": "0x84C27C30",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_add",
+      "symbol": "?reference_list_add@@YAXPAUs_data_array@@PAJJJPBX@Z",
+      "rva": "0x84C27DF8",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_update_payload",
+      "symbol": "?reference_list_update_payload@@YAXPAUs_data_array@@PBJJJPBX@Z",
+      "rva": "0x84C28130",
+      "size_bytes": 716,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_remove",
+      "symbol": "?reference_list_remove@@YAXPAUs_data_array@@PAJJ@Z",
+      "rva": "0x84C28400",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_contains",
+      "symbol": "?reference_list_contains@@YA_NPAUs_data_array@@PBJJ@Z",
+      "rva": "0x84C28570",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_delete",
+      "symbol": "?reference_list_delete@@YAXPAUs_data_array@@J@Z",
+      "rva": "0x84C28608",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    },
+    {
+      "name": "reference_list_copy",
+      "symbol": "?reference_list_copy@@YAXPAUs_data_array@@PBU1@@Z",
+      "rva": "0x84C28680",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/reference_lists.cpp"
+    }
+  ]
+}

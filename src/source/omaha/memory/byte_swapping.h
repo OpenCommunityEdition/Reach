@@ -67,9 +67,14 @@ public:
     static byte_swap_definition * g_bs_definition;
 };
 
+template<typename t_type>
+void byte_swap_type(t_type * data, long count)
+{
+    byte_swap_data(c_byte_swap_traits<t_type>::g_bs_definition, data, count);
+}
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __BYTE_SWAPPING_H__
-

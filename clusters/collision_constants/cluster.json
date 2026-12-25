@@ -1,0 +1,250 @@
+{
+  "cluster": "collision_constants",
+  "description": "Swarm Batch 1: source/omaha/physics/collision_constants.cpp (34 funcs, 2676B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_constants.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/collision_constants.h"
+  ],
+  "functions": [
+    {
+      "name": "__E_collision_test_empty_flags",
+      "symbol": "??__E_collision_test_empty_flags@@YAXXZ",
+      "rva": "0x84F645C8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_structure_geometry_flags",
+      "symbol": "??__E_collision_test_structure_geometry_flags@@YAXXZ",
+      "rva": "0x84F64610",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_environment_flags",
+      "symbol": "??__E_collision_test_environment_flags@@YAXXZ",
+      "rva": "0x84F64658",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_objects_sight_blocking_flags",
+      "symbol": "??__E_collision_test_objects_sight_blocking_flags@@YAXXZ",
+      "rva": "0x84F64680",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_objects_all_types_flags",
+      "symbol": "??__E_collision_test_objects_all_types_flags@@YAXXZ",
+      "rva": "0x84F646C8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_projectiles_flags",
+      "symbol": "??__E_collision_test_for_projectiles_flags@@YAXXZ",
+      "rva": "0x84F64710",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_projectile_headshots_flags",
+      "symbol": "??__E_collision_test_for_projectile_headshots_flags@@YAXXZ",
+      "rva": "0x84F64770",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_melee_obstruction_flags",
+      "symbol": "??__E_collision_test_for_melee_obstruction_flags@@YAXXZ",
+      "rva": "0x84F647C8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_line_of_sight_flags",
+      "symbol": "??__E_collision_test_for_line_of_sight_flags@@YAXXZ",
+      "rva": "0x84F64820",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_line_of_sight_obstruction_flags",
+      "symbol": "??__E_collision_test_for_line_of_sight_obstruction_flags@@YAXXZ",
+      "rva": "0x84F64890",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_objects_structure_ignore_invisible_flags",
+      "symbol": "??__E_collision_test_for_objects_structure_ignore_invisible_flags@@YAXXZ",
+      "rva": "0x84F648E8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_editor_flags",
+      "symbol": "??__E_collision_test_for_editor_flags@@YAXXZ",
+      "rva": "0x84F64958",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_sound_transmission_flags",
+      "symbol": "??__E_collision_test_for_sound_transmission_flags@@YAXXZ",
+      "rva": "0x84F649C8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_sound_transmission_structure_only_flags",
+      "symbol": "??__E_collision_test_for_sound_transmission_structure_only_flags@@YAXXZ",
+      "rva": "0x84F64A10",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_damage_flags",
+      "symbol": "??__E_collision_test_for_damage_flags@@YAXXZ",
+      "rva": "0x84F64A58",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_damage_obstruction_flags",
+      "symbol": "??__E_collision_test_for_damage_obstruction_flags@@YAXXZ",
+      "rva": "0x84F64AB8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_vehicles_flags",
+      "symbol": "??__E_collision_test_for_vehicles_flags@@YAXXZ",
+      "rva": "0x84F64B10",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_unit_access_obstruction_flags",
+      "symbol": "??__E_collision_test_for_unit_access_obstruction_flags@@YAXXZ",
+      "rva": "0x84F64B58",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_biped_sight_position_offset_flags",
+      "symbol": "??__E_collision_test_for_biped_sight_position_offset_flags@@YAXXZ",
+      "rva": "0x84F64BC8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_ragdoll_bring_inside_world_flags",
+      "symbol": "??__E_collision_test_ragdoll_bring_inside_world_flags@@YAXXZ",
+      "rva": "0x84F64C20",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_unit_enter_seat_flags",
+      "symbol": "??__E_collision_test_unit_enter_seat_flags@@YAXXZ",
+      "rva": "0x84F64C78",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_pathfinding_flags",
+      "symbol": "??__E_collision_test_pathfinding_flags@@YAXXZ",
+      "rva": "0x84F64CD0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_pathfinding_editor_add_flags",
+      "symbol": "??__E_collision_test_pathfinding_editor_add_flags@@YAXXZ",
+      "rva": "0x84F64D18",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_pathfinding_editor_remove_flags",
+      "symbol": "??__E_collision_test_pathfinding_editor_remove_flags@@YAXXZ",
+      "rva": "0x84F64D60",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_pathfinding_structure_only_flags",
+      "symbol": "??__E_collision_test_pathfinding_structure_only_flags@@YAXXZ",
+      "rva": "0x84F64DA8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_footstep_effect_flags",
+      "symbol": "??__E_collision_test_footstep_effect_flags@@YAXXZ",
+      "rva": "0x84F64DF0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_fix_position_flags",
+      "symbol": "??__E_collision_test_fix_position_flags@@YAXXZ",
+      "rva": "0x84F64E18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__Ek_movement_collision_flags",
+      "symbol": "??__Ek_movement_collision_flags@@YAXXZ",
+      "rva": "0x84F64E60",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__Ek_movement_no_objects_collision_flags",
+      "symbol": "??__Ek_movement_no_objects_collision_flags@@YAXXZ",
+      "rva": "0x84F64EA8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__Ek_perception_collision_flags",
+      "symbol": "??__Ek_perception_collision_flags@@YAXXZ",
+      "rva": "0x84F64EF0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__Ek_perception_early_out_collision_flags",
+      "symbol": "??__Ek_perception_early_out_collision_flags@@YAXXZ",
+      "rva": "0x84F64F50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__Ek_communication_collision_flags",
+      "symbol": "??__Ek_communication_collision_flags@@YAXXZ",
+      "rva": "0x84F64FA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__Ek_trivial_obstruction_collision_flags",
+      "symbol": "??__Ek_trivial_obstruction_collision_flags@@YAXXZ",
+      "rva": "0x84F64FF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    },
+    {
+      "name": "__E_collision_test_for_laser_designation",
+      "symbol": "??__E_collision_test_for_laser_designation@@YAXXZ",
+      "rva": "0x84F65038",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_constants.cpp"
+    }
+  ]
+}

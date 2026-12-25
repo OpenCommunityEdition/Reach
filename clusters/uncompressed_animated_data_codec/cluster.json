@@ -1,0 +1,93 @@
+{
+  "cluster": "uncompressed_animated_data_codec",
+  "description": "Swarm Batch 1: source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp (11 funcs, 3112B .text)",
+  "tus": [
+    "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_compute_orientations_interface.h",
+    "src/source/omaha/animations/animation_debug.h",
+    "src/source/omaha/animations/codecs/compression_tools.h",
+    "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.h",
+    "src/source/omaha/memory/byte_swapping.h"
+  ],
+  "functions": [
+    {
+      "name": "decompress_rotation@c_uncompressed_animated_data_codec",
+      "symbol": "?decompress_rotation@c_uncompressed_animated_data_codec@@SAXPIBUs_animation_codec_header@@JJJMMPIAUreal_orientation@@@Z",
+      "rva": "0x83686CD8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "get_node_rotation_list",
+      "symbol": "?get_node_rotation_list@@YAPBUreal32_quaternion@@PBUs_animation_codec_header@@J@Z",
+      "rva": "0x83686E40",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "fast_decompress_rotation@c_uncompressed_animated_data_codec",
+      "symbol": "?fast_decompress_rotation@c_uncompressed_animated_data_codec@@SAXPIBUs_animation_codec_header@@JJJMMPIAUreal_orientation@@@Z",
+      "rva": "0x83686EE8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "decompress_translation@c_uncompressed_animated_data_codec",
+      "symbol": "?decompress_translation@c_uncompressed_animated_data_codec@@SAXPIBUs_animation_codec_header@@JJJMMPIAUreal_orientation@@@Z",
+      "rva": "0x83687050",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "get_node_translation_list",
+      "symbol": "?get_node_translation_list@@YAPBTreal_point3d@@PBUs_animation_codec_header@@J@Z",
+      "rva": "0x83687190",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "fast_decompress_translation@c_uncompressed_animated_data_codec",
+      "symbol": "?fast_decompress_translation@c_uncompressed_animated_data_codec@@SAXPIBUs_animation_codec_header@@JJJMMPIAUreal_orientation@@@Z",
+      "rva": "0x83687240",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "decompress_scale@c_uncompressed_animated_data_codec",
+      "symbol": "?decompress_scale@c_uncompressed_animated_data_codec@@SAXPIBUs_animation_codec_header@@JJJMMPIAUreal_orientation@@@Z",
+      "rva": "0x83687380",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "get_node_scale_list",
+      "symbol": "?get_node_scale_list@@YAPBMPBUs_animation_codec_header@@J@Z",
+      "rva": "0x836874A8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "fast_decompress_scale@c_uncompressed_animated_data_codec",
+      "symbol": "?fast_decompress_scale@c_uncompressed_animated_data_codec@@SAXPIBUs_animation_codec_header@@JJJMMPIAUreal_orientation@@@Z",
+      "rva": "0x83687558",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "byteswap_animation@c_uncompressed_animated_data_codec",
+      "symbol": "?byteswap_animation@c_uncompressed_animated_data_codec@@SAXPAUs_animation_codec_header@@J_N@Z",
+      "rva": "0x83687680",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    },
+    {
+      "name": "$byte_swap_type@Ureal32_quaternion",
+      "symbol": "??$byte_swap_type@Ureal32_quaternion@@@@YAXPAUreal32_quaternion@@J@Z",
+      "rva": "0x836878C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_animated_data_codec.cpp"
+    }
+  ]
+}

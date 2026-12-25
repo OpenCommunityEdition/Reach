@@ -10,9 +10,10 @@
 
 /* ---------- prototypes */
 
+extern bool is_debug_animation_solving_enabled(void);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __ANIMATION_DEBUG_H__
-

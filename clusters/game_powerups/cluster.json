@@ -1,0 +1,108 @@
+{
+  "cluster": "game_powerups",
+  "description": "Swarm Batch 1: source/omaha/game/game_powerups.cpp (13 funcs, 2936B .text)",
+  "tus": [
+    "src/source/omaha/game/game_powerups.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine.h",
+    "src/source/omaha/game/game_engine_player_traits_structures.h",
+    "src/source/omaha/game/game_engine_traits_structures.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/game/game_powerups.h",
+    "src/source/omaha/items/equipment_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "game_get_powerup_duration_seconds",
+      "symbol": "?game_get_powerup_duration_seconds@@YAMW4e_multiplayer_powerup_flavor@@@Z",
+      "rva": "0x8365FCE0",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "game_get_powerup_traits",
+      "symbol": "?game_get_powerup_traits@@YAXW4e_multiplayer_powerup_flavor@@PAVc_player_traits@@@Z",
+      "rva": "0x8365FE00",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FF2990",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FF2A30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FF2A60",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FF2C40",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FF2C58",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FF2FD8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FF3108",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FF3120",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FF3190",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FF3258",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FF3288",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_powerups.cpp"
+    }
+  ]
+}

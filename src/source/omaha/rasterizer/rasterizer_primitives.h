@@ -42,6 +42,18 @@ private:
 class c_rasterizer
 {
 public:
+    enum e_presentation_interval
+    {
+        _presentation_interval_default = 0,
+        _presentation_interval_one,
+        _presentation_interval_two,
+        _presentation_interval_three,
+        _presentation_interval_four,
+        _presentation_interval_immediate,
+        k_number_of_presentation_intervals,
+    };
+
+    static D3DDevice * get_device(void);
     static void draw_primitive(e_primitive_type type, long start_vertex, long primitive_count);
     static void draw_primitive_up(e_primitive_type type, unsigned long primitive_count, void const * vertex_data, unsigned long vertex_stride);
     static void draw_vertices(e_primitive_type type, long start_vertex, long vertex_count);
@@ -65,4 +77,3 @@ extern D3DTESSPRIMITIVETYPE g_tessellation_primitive_types[9];
 /* ---------- public code */
 
 #endif // __RASTERIZER_PRIMITIVES_H__
-

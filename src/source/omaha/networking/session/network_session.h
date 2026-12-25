@@ -85,6 +85,7 @@ struct s_network_message_player_add;
 struct s_network_message_player_refuse;
 struct s_network_message_player_remove;
 struct s_network_message_player_properties;
+struct s_transport_secure_key;
 class c_network_channel;
 
 enum e_network_session_boot_reason
@@ -313,6 +314,7 @@ public:
     bool established(void) const;
     bool established_or_electing(void) const;
     bool get_session_id(s_transport_secure_identifier * out_id) const;
+    bool get_secure_key(s_transport_secure_identifier * out_id, s_transport_secure_key * out_key, e_transport_platform * out_platform) const;
     c_network_channel_manager * get_channel_manager(void);
     long get_connection_identifier(void) const;
     bool disconnected(void) const;
@@ -333,6 +335,12 @@ public:
     bool has_potential_hosts_for_matchmaking(bool a1, bool a2) const;
     void process_find_host_results_to_detect_bridging(s_network_session_find_host_results const * results);
     bool does_peer_have_gamestate(long peer_index) const;
+
+    bool time_exists(void) const
+    {
+        return m_time_exists;
+    }
+    unsigned long time_get(void) const;
 
     bool channel_is_authoritative(c_network_channel * channel) const;
     bool handle_leave_internal(long peer_index);
@@ -459,7 +467,9 @@ private:
     } m_local_state_data;
     unsigned char m_pad_67B70[4];
     unsigned long m_time_synchronized_timestamp;
-    unsigned char m_pad_67B78[0x67B88 - 0x67B78];
+    unsigned char m_pad_67B78[4];
+    bool m_time_exists;
+    unsigned char m_pad_67B7D[0x67B88 - 0x67B7D];
     long m_managed_session_index;
     long m_disconnection_reason;
     unsigned char m_pad_67B90[0x67BA0 - 0x67B90];

@@ -4,17 +4,21 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
 #include "foundation\baselib\memory\allocation_interface.h"
+#include "omaha\cseries\cseries.h"
 
 /* ---------- constants */
 
 #define DATUM_INDEX_TO_ABSOLUTE_INDEX(datum_index) ((datum_index) & 0xFFFF)
+#define DATA_ARRAY_GET_DATA(data) (*static_cast<void * const *>(offset_pointer((data), 68)))
+#define DATUM_GET(DATA, TYPE, INDEX) (static_cast<TYPE *>(datum_get((DATA), (INDEX))))
 
 /* ---------- definitions */
 
 struct s_data_array
 {
-    unsigned char pad0[32];
+    s_static_string<32> name;
     long size;
     long alignment_bits;
     long maximum_count;
@@ -72,6 +76,7 @@ extern void data_initialize(s_data_array * data, char const * name, long maximum
 extern void data_make_valid(s_data_array * data);
 extern void data_make_invalid(s_data_array * data);
 extern void data_verify(s_data_array const * data);
+extern void data_copy(s_data_array const * source, s_data_array * destination);
 extern void data_delete_all(s_data_array * data);
 extern long datum_new(s_data_array * data);
 extern long datum_new_at_index(s_data_array * data, long index);

@@ -486,6 +486,34 @@
       "size_bytes": 1356,
       "oracle_verdict": "COFF extract failed for merged_* + ??_7 vtable reloc '??_E...' weak-external mismatch",
       "reason": "Frozen 9804af2 tools/ppc_coff_oracle.py lacks COFF weak-external (scl=105) + merged_* scalar-deleting-destructor resolution. Pre-screened and swapped cleanly to megalogamengine.cpp."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x826A7EA8",
+      "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent for D3DTag_SubsetMask @ 0x826a7ea8."
+    },
+    {
+      "tu_file": "src/source/omaha/objects/light_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?get_resoultion_from_surface@light_shadow_parameters@@SAJW4e_surface@@@Z",
+      "rva": "0x82B71D20",
+      "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent @ 0x82b71d20."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82784C88",
+      "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent for D3DTag_SubsetMask @ 0x82784c88."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/transport/transport_endpoint_set_winsock.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?winsock_error_to_string_no_default@@YAPBDH@Z",
+      "rva": "0x827EB300",
+      "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent @ 0x827eb300."
     }
   ],
   "sprint_clusters": [

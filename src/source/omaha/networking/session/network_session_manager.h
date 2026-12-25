@@ -15,6 +15,7 @@ class c_network_session_manager
 {
 public:
     c_network_session * get_session(s_transport_secure_identifier const * id) const;
+    c_network_session * get_session(long session_index) const;
 };
 
 /* ---------- prototypes */

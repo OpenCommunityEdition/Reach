@@ -12,7 +12,9 @@
 
 /* ---------- globals */
 
+extern bool debug_disable_frame_rate_throttle;
+extern bool display_framerate;
+
 /* ---------- public code */
 
 #endif // __MAIN_TIME_H__
-

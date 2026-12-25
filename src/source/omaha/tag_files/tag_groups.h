@@ -12,6 +12,9 @@ struct s_tag_block_definition;
 struct s_tag_data_definition;
 struct s_tag_group;
 struct s_tag_field;
+struct s_tag_struct_definition;
+class c_allocation_interface;
+class c_tag_identifier_unique_set;
 class c_string_builder;
 
 struct s_tag_block
@@ -101,6 +104,9 @@ extern void tag_name_free(char const * name);
 extern void * tag_memory_realloc(void * ptr, long size, long alignment_bits, char const * file, char const * type, unsigned long flags);
 extern void tag_memory_free(void * ptr, long alignment_bits);
 extern class c_tag_group_dictionary * tag_groups_get_default_dictionary(void);
+extern void build_byte_swap_codes_for_block_definition(s_tag_block_definition * block_definition, c_allocation_interface * allocator);
+extern void destroy_byte_swap_codes_for_struct_definition_nonrecursive(s_tag_struct_definition * struct_definition, c_allocation_interface * allocator);
+extern void verify_block_field_definitions(s_tag_block_definition * block_definition, c_tag_identifier_unique_set * unique_identifiers);
 
 /* ---------- globals */
 

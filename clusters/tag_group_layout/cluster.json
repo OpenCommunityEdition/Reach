@@ -1,0 +1,537 @@
+{
+  "cluster": "tag_group_layout",
+  "description": "Tag persist layout load, rebuild, verification and byte-swap definitions (75 functions, 6224B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_group_layout.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_group_layout.h"
+  ],
+  "functions": [
+    {
+      "name": "store_tag_persist_layout",
+      "symbol": "?store_tag_persist_layout@@YA_NKPAVc_persist_stream@@@Z",
+      "rva": "0x833e1728",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "calculate_layout_sizes",
+      "symbol": "?calculate_layout_sizes@@YA_NPAVc_tag_layout_rebuilder@@W4e_tag_persist_layout_version@@@Z",
+      "rva": "0x833e1770",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "initialize_layout_storage",
+      "symbol": "?initialize_layout_storage@@YA_NPAVc_tag_layout_rebuilder@@W4e_tag_persist_layout_version@@@Z",
+      "rva": "0x833e17b8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "load_pre_chunk_layout",
+      "symbol": "?load_pre_chunk_layout@@YA_NPAVc_tag_layout_rebuilder@@PAVc_persist_stream@@W4e_tag_persist_layout_version@@@Z",
+      "rva": "0x833e1800",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "c_pre_chunk_layout_load_visitor_ctor",
+      "symbol": "??0c_pre_chunk_layout_load_visitor@@QAA@PAVc_tag_layout_rebuilder@@PAVc_persist_stream@@@Z",
+      "rva": "0x833e18a0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse_leaf@c_pre_chunk_layout_load_visitor",
+      "symbol": "?traverse_leaf@c_pre_chunk_layout_load_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e1900",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse_node@c_pre_chunk_layout_load_visitor",
+      "symbol": "?traverse_node@c_pre_chunk_layout_load_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e1990",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse@c_pre_chunk_layout_load_visitor",
+      "symbol": "?traverse@c_pre_chunk_layout_load_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e19a0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "c_persist_archiver_visitor_ctor",
+      "symbol": "??0c_persist_archiver_visitor@@QAA@XZ",
+      "rva": "0x833e19e0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "load_chunked_layout",
+      "symbol": "?load_chunked_layout@@YA_NPAVc_tag_layout_rebuilder@@PAVc_persist_stream@@W4e_tag_persist_layout_version@@@Z",
+      "rva": "0x833e1a00",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "s_tag_persist_layout_rebuild_result_ctor",
+      "symbol": "??0s_tag_persist_layout_rebuild_result@@QAA@XZ",
+      "rva": "0x833e1aa0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "build_tag_persist_layout_from_stream",
+      "symbol": "?build_tag_persist_layout_from_stream@@YA_NPAVc_persist_stream@@PAVc_allocation_interface@@PAUs_tag_persist_layout_rebuild_result@@@Z",
+      "rva": "0x833e1ab8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "verify_tag_persist_layout",
+      "symbol": "?verify_tag_persist_layout@@YAXPAUs_tag_persist_layout_rebuild_result@@PAVc_allocation_interface@@@Z",
+      "rva": "0x833e1b68",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "c_tag_persist_layout_versioned_header_ctor",
+      "symbol": "??0c_tag_persist_layout_versioned_header@@QAA@W4e_tag_persist_layout_version@@@Z",
+      "rva": "0x833e1c48",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_header_prechunk@c_tag_persist_layout_versioned_header",
+      "symbol": "?get_header_prechunk@c_tag_persist_layout_versioned_header@@QBAPBUs_tag_persist_layout_header_prechunk@@XZ",
+      "rva": "0x833e1c68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_header_prechunk_mutable@c_tag_persist_layout_versioned_header",
+      "symbol": "?get_header_prechunk_mutable@c_tag_persist_layout_versioned_header@@AAAPAUs_tag_persist_layout_header_prechunk@@XZ",
+      "rva": "0x833e1ce0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_header_preinterop@c_tag_persist_layout_versioned_header",
+      "symbol": "?get_header_preinterop@c_tag_persist_layout_versioned_header@@QBAPBUs_tag_persist_layout_header_preinterop@@XZ",
+      "rva": "0x833e1d58",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_header_preinterop_mutable@c_tag_persist_layout_versioned_header",
+      "symbol": "?get_header_preinterop_mutable@c_tag_persist_layout_versioned_header@@AAAPAUs_tag_persist_layout_header_preinterop@@XZ",
+      "rva": "0x833e1dd0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_header_v3@c_tag_persist_layout_versioned_header",
+      "symbol": "?get_header_v3@c_tag_persist_layout_versioned_header@@QBAPBUs_tag_persist_layout_header_v3@@XZ",
+      "rva": "0x833e1e48",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_header_v3_mutable@c_tag_persist_layout_versioned_header",
+      "symbol": "?get_header_v3_mutable@c_tag_persist_layout_versioned_header@@AAAPAUs_tag_persist_layout_header_v3@@XZ",
+      "rva": "0x833e1ec0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "read_header@c_tag_persist_layout_versioned_header",
+      "symbol": "?read_header@c_tag_persist_layout_versioned_header@@QAA_NPAVc_persist_stream@@@Z",
+      "rva": "0x833e1f38",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "build_tag_persist_layout_from_stream_dont_verify",
+      "symbol": "?build_tag_persist_layout_from_stream_dont_verify@@YA_NPAVc_persist_stream@@PAVc_allocation_interface@@PAUs_tag_persist_layout_rebuild_result@@@Z",
+      "rva": "0x833e2070",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "dispose_tag_persist_layout",
+      "symbol": "?dispose_tag_persist_layout@@YAXPAVc_allocation_interface@@PAUs_tag_persist_layout_rebuild_result@@@Z",
+      "rva": "0x833e2340",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "count@c_wrapped_array_no_init",
+      "symbol": "?count@?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@QBAJXZ",
+      "rva": "0x833e2498",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@Us_tag_struct_definition@@@@QAAAAUs_tag_struct_definition@@J@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@Us_tag_struct_definition@@@@QAAAAUs_tag_struct_definition@@J@Z",
+      "rva": "0x833e24a8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "c_wrapped_array_ctor",
+      "symbol": "??0?$c_wrapped_array@E@@QAA@PAEJ@Z",
+      "rva": "0x833e2540",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@QAAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x833e2580",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "valid_index@c_array_operator_interface",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@Us_tag_struct_definition@@@@QBA_NJ@Z",
+      "rva": "0x833e2590",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@@@QAAPAV?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@XZ",
+      "rva": "0x833e25d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "set_elements@c_wrapped_array_no_init",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@E@@QAAXPAEJ@Z",
+      "rva": "0x833e25e0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "count@c_array_operator_interface",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@Us_tag_struct_definition@@@@QBAJXZ",
+      "rva": "0x833e2670",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@@@QBAPBV?$c_wrapped_array_no_init@Us_tag_struct_definition@@@@XZ",
+      "rva": "0x833e26a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??$?0Vc_tag_layout_rebuilder@@@c_simple_archiver_visitor@@QAA@PAVc_tag_layout_rebuilder@@@Z",
+      "symbol": "??$?0Vc_tag_layout_rebuilder@@@c_simple_archiver_visitor@@QAA@PAVc_tag_layout_rebuilder@@@Z",
+      "rva": "0x833e26b0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse_leaf@c_simple_archiver_visitor",
+      "symbol": "?traverse_leaf@c_simple_archiver_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e2700",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse_node@c_simple_archiver_visitor",
+      "symbol": "?traverse_node@c_simple_archiver_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e2748",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse@c_simple_archiver_visitor",
+      "symbol": "?traverse@c_simple_archiver_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e2790",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??$?0Vc_tag_layout_rebuilder@@@c_typed_pointer_holder@@QAA@PAVc_tag_layout_rebuilder@@@Z",
+      "symbol": "??$?0Vc_tag_layout_rebuilder@@@c_typed_pointer_holder@@QAA@PAVc_tag_layout_rebuilder@@@Z",
+      "rva": "0x833e27d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??$?0Vc_tag_layout_rebuilder@@@c_simple_restore_archiver_visitor@@QAA@PAVc_tag_layout_rebuilder@@PAVc_persist_stream@@@Z",
+      "symbol": "??$?0Vc_tag_layout_rebuilder@@@c_simple_restore_archiver_visitor@@QAA@PAVc_tag_layout_rebuilder@@PAVc_persist_stream@@@Z",
+      "rva": "0x833e2800",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse_leaf@c_simple_restore_archiver_visitor",
+      "symbol": "?traverse_leaf@c_simple_restore_archiver_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e2860",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse_node@c_simple_restore_archiver_visitor",
+      "symbol": "?traverse_node@c_simple_restore_archiver_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e28c8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "traverse@c_simple_restore_archiver_visitor",
+      "symbol": "?traverse@c_simple_restore_archiver_visitor@@UAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e2930",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "visit@c_simple_restore_archiver_visitor",
+      "symbol": "?visit@c_simple_restore_archiver_visitor@@AAA_NPBVc_persist_archiver@@@Z",
+      "rva": "0x833e2960",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "read_typed@Us_tag_persist_layout_header_prechunk",
+      "symbol": "??$read_typed@Us_tag_persist_layout_header_prechunk@@@c_persist_stream@@QAA_NPAUs_tag_persist_layout_header_prechunk@@J@Z",
+      "rva": "0x833e2a08",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "read_typed@Us_tag_persist_layout_header_preinterop",
+      "symbol": "??$read_typed@Us_tag_persist_layout_header_preinterop@@@c_persist_stream@@QAA_NPAUs_tag_persist_layout_header_preinterop@@J@Z",
+      "rva": "0x833e2a60",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "read_typed@Us_tag_persist_layout_header_v3",
+      "symbol": "??$read_typed@Us_tag_persist_layout_header_v3@@@c_persist_stream@@QAA_NPAUs_tag_persist_layout_header_v3@@J@Z",
+      "rva": "0x833e2ab8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_prechunk@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2b10",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_preinterop@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2b38",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_v3@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2b60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@U?$s_tag_persist_index@$0A@@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2b88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@U?$s_tag_persist_index@$00@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2bb0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_string_list@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2bd8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_field_type@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2c00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_field@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2c28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persistent_identifier@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2c50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_aggregate_prechunk@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2c78",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_struct_definition@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2ca0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_array_definition@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2cc8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_block_definition@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2cf0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_resource_definition@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2d18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_tag_persist_interop_definition@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833e2d40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_prechunk@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_prechunk@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5190",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_preinterop@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_preinterop@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc51b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_v3@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_layout_header_v3@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc51e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@U?$s_tag_persist_index@$0A@@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@U?$s_tag_persist_index@$0A@@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5208",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@U?$s_tag_persist_index@$00@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@U?$s_tag_persist_index@$00@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5230",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_string_list@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_string_list@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5258",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_field_type@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_field_type@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5280",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_field@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_field@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc52a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persistent_identifier@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persistent_identifier@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc52d0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_aggregate_prechunk@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_aggregate_prechunk@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc52f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_struct_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_struct_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5320",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_array_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_array_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5348",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_block_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_block_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5370",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_resource_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_resource_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc5398",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_interop_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_tag_persist_interop_definition@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84fc53c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp"
+    }
+  ]
+}

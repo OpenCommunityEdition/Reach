@@ -4,8 +4,12 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\memory\persist.h"
 #include "omaha\memory\wrapped_arrays.h"
+
+#include <string.h>
+#include <typeinfo>
 
 /* ---------- constants */
 
@@ -19,17 +23,31 @@ enum e_chunk_archive_action
 /* ---------- definitions */
 
 struct s_persist_chunk_header;
-class c_persist_archiver_visitor;
+class c_persist_archiver;
+class c_persist_chunk_iterator;
 
 class c_typed_pointer_holder
 {
 public:
-    template<typename t_type> c_typed_pointer_holder(t_type * pointer);
-    template<typename t_type> operator t_type *(void);
+    template<typename t_type> c_typed_pointer_holder(t_type * pointer) :
+        m_pointer(pointer),
+        m_type_info(typeid(t_type))
+    {
+    }
+
+    template<typename U> operator U *(void);
 
 private:
     void * m_pointer;
-    unsigned long m_type_size;
+    type_info const & m_type_info;
+};
+
+class c_persist_archiver_visitor
+{
+public:
+    virtual bool traverse_leaf(c_persist_archiver const * archiver) = 0;
+    virtual bool traverse_node(c_persist_archiver const * archiver) = 0;
+    virtual bool traverse(c_persist_archiver const * archiver) = 0;
 };
 
 class c_persist_archiver
@@ -76,14 +94,25 @@ private:
 
 struct s_persist_archiver_holder
 {
+    enum
+    {
+        k_archiver_storage_size = 64
+    };
+
     s_persist_archiver_holder(void);
     s_persist_archiver_holder(s_persist_archiver_holder const & other);
 
     template<typename t_archiver>
-    static s_persist_archiver_holder make(t_archiver archiver);
+    static s_persist_archiver_holder make(t_archiver source_archiver)
+    {
+        s_persist_archiver_holder holder;
+        memset(holder.archiver_storage, 0, sizeof(holder.archiver_storage));
+        memcpy(holder.archiver_storage, &source_archiver, sizeof(source_archiver));
+        return holder;
+    }
 
-    long archiver_size;
-    unsigned char archiver_storage[64];
+    c_persist_archiver * archiver;
+    unsigned char archiver_storage[k_archiver_storage_size];
 };
 
 class c_chunk_with_sections_archiver :
@@ -108,12 +137,27 @@ private:
 
 /* ---------- prototypes */
 
+extern bool restore_chunk_with_archiver(c_persist_archiver const * archiver, c_typed_pointer_holder & object, c_persist_chunk_iterator * chunk_iterator);
 extern c_raw_buffer_chunk_section_archiver make_raw_buffer_archiver(char const * description, unsigned long chunk_tag, long chunk_version, c_basic_buffer<void> buffer);
 extern bool save_or_restore_with_archiver(c_persist_archiver const * archiver, c_typed_pointer_holder & object, c_persist_stream * persist_stream, e_chunk_archive_action action);
 
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\toolbox\\chunk_persist_stream_helpers.h"
+
+template<typename U>
+c_typed_pointer_holder::operator U *(void)
+{
+#line 26
+    assert_tag_debug_untracked_jul_11_2011(26, &m_type_info==&typeid(U) || m_type_info==typeid(U));
+    return static_cast<U *>(m_pointer);
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 template<typename t_section>
 c_raw_buffer_chunk_section_archiver make_raw_section_archiver(char const * description, unsigned long chunk_tag, long chunk_version, t_section * section)

@@ -4,7 +4,9 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\wrapped_arrays.h"
 #include "omaha\tag_files\tag_group_series.h"
+#include "omaha\toolbox\chunk_persist_stream_helpers.h"
 
 /* ---------- constants */
 
@@ -31,6 +33,10 @@ enum e_tag_persist_index_type
 
 /* ---------- definitions */
 
+class c_allocation_interface;
+class c_persist_stream;
+class c_tag_layout_rebuilder;
+
 template<long k_index_type>
 struct s_tag_persist_index
 {
@@ -41,6 +47,9 @@ struct s_tag_persist_index
 
     long m_index;
 };
+
+typedef s_tag_persist_index<_tag_persist_index_string_character> s_tag_persist_string_character_index;
+typedef s_tag_persist_index<_tag_persist_index_string_list_entry> s_tag_persist_string_index;
 
 struct s_tag_persist_string_list
 {
@@ -152,8 +161,6 @@ struct s_tag_persist_layout_header_v3
     long interop_definition_count;
 };
 
-class c_persist_stream;
-
 class c_tag_persist_layout_versioned_header
 {
 public:
@@ -172,12 +179,91 @@ private:
     e_tag_persist_layout_version m_version;
     union
     {
-        s_tag_persist_layout_header_prechunk m_prechunk;
-        long m_storage[13];
+        s_tag_persist_layout_header_prechunk m_header_prechunk;
+        s_tag_persist_layout_header_preinterop m_header_preinterop;
+        s_tag_persist_layout_header_v3 m_header_v3;
     };
 };
 
+struct s_tag_persist_layout_rebuild_result
+{
+    s_tag_persist_layout_rebuild_result(void);
+
+    void * storage;
+    unsigned long storage_size;
+    unsigned long unknown8;
+    unsigned long layout_checksum;
+    c_wrapped_array_no_init<char const> character_storage;
+    c_wrapped_array_no_init<s_tag_struct_definition> struct_definitions;
+    c_wrapped_array_no_init<s_tag_field> fields;
+    s_tag_block_definition * definition;
+};
+
+class c_simple_archiver_visitor :
+    public c_persist_archiver_visitor
+{
+public:
+    template<typename t_type>
+    c_simple_archiver_visitor(t_type * object) :
+        m_object(object)
+    {
+    }
+
+    virtual bool traverse_leaf(c_persist_archiver const * archiver);
+    virtual bool traverse_node(c_persist_archiver const * archiver);
+    virtual bool traverse(c_persist_archiver const * archiver);
+
+private:
+    c_typed_pointer_holder m_object;
+};
+
+class c_simple_restore_archiver_visitor :
+    public c_persist_archiver_visitor
+{
+public:
+    template<typename t_type>
+    c_simple_restore_archiver_visitor(t_type * object, c_persist_stream * stream) :
+        m_object(object),
+        m_stream(stream)
+    {
+    }
+
+    virtual bool traverse_leaf(c_persist_archiver const * archiver);
+    virtual bool traverse_node(c_persist_archiver const * archiver);
+    virtual bool traverse(c_persist_archiver const * archiver);
+
+private:
+    bool visit(c_persist_archiver const * archiver);
+
+    c_typed_pointer_holder m_object;
+    c_persist_stream * m_stream;
+};
+
+class c_pre_chunk_layout_load_visitor :
+    public c_persist_archiver_visitor
+{
+public:
+    c_pre_chunk_layout_load_visitor(c_tag_layout_rebuilder * rebuilder, c_persist_stream * stream);
+    virtual bool traverse_leaf(c_persist_archiver const * archiver);
+    virtual bool traverse_node(c_persist_archiver const * archiver);
+    virtual bool traverse(c_persist_archiver const * archiver);
+
+private:
+    c_typed_pointer_holder m_rebuilder;
+    c_persist_stream * m_stream;
+};
+
 /* ---------- prototypes */
+
+extern bool store_tag_persist_layout(unsigned long group_tag, c_persist_stream * stream);
+extern bool calculate_layout_sizes(c_tag_layout_rebuilder * rebuilder, e_tag_persist_layout_version layout_version);
+extern bool initialize_layout_storage(c_tag_layout_rebuilder * rebuilder, e_tag_persist_layout_version layout_version);
+extern bool load_pre_chunk_layout(c_tag_layout_rebuilder * rebuilder, c_persist_stream * stream, e_tag_persist_layout_version layout_version);
+extern bool load_chunked_layout(c_tag_layout_rebuilder * rebuilder, c_persist_stream * stream, e_tag_persist_layout_version layout_version);
+extern bool build_tag_persist_layout_from_stream(c_persist_stream * stream, c_allocation_interface * allocator, s_tag_persist_layout_rebuild_result * result);
+extern bool build_tag_persist_layout_from_stream_dont_verify(c_persist_stream * stream, c_allocation_interface * allocator, s_tag_persist_layout_rebuild_result * result);
+extern void verify_tag_persist_layout(s_tag_persist_layout_rebuild_result * result, c_allocation_interface * allocator);
+extern void dispose_tag_persist_layout(c_allocation_interface * allocator, s_tag_persist_layout_rebuild_result * result);
 
 /* ---------- globals */
 

@@ -8,6 +8,7 @@
 #include "core/corelib/cseries/cseries_asserts.h"
 #include "core/corelib/cseries/cseries_macros.h"
 #include "foundation/baselib/datatypes/static_array.h"
+#include "omaha/memory/byte_swapping.h"
 #include "omaha/memory/wrapped_arrays.h"
 #include "omaha/tag_files/tag_group_definitions.h"
 #include "omaha/tag_files/tag_groups.h"

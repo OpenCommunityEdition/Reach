@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void * XMemAlloc_tracked(unsigned long size, unsigned long allocation_attributes);
+extern void XMemFree_tracked(void * address, unsigned long allocation_attributes);
+extern unsigned long XMemSize_tracked(void * address, unsigned long allocation_attributes);
+
 /* ---------- globals */
 
 /* ---------- public code */

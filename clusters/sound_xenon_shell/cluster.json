@@ -1,0 +1,75 @@
+{
+  "cluster": "sound_xenon_shell",
+  "description": "Xenon XAudio allocation override and shell sound memory setup (9 functions, 1168B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_xenon_shell.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_xenon_shell.h"
+  ],
+  "functions": [
+    {
+      "name": "shell_sound_memory_initialize",
+      "symbol": "?shell_sound_memory_initialize@@YAXXZ",
+      "rva": "0x835fceb8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "shell_sound_memory_dispose",
+      "symbol": "?shell_sound_memory_dispose@@YAXXZ",
+      "rva": "0x835fcee8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "xaudio_allocation_type_name",
+      "symbol": "?xaudio_allocation_type_name@@YAPBDK@Z",
+      "rva": "0x835fcf18",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "allocate@c_sound_allocation_override_xenon",
+      "symbol": "?allocate@c_sound_allocation_override_xenon@@UAAPAXIU_XALLOC_ATTRIBUTES@@@Z",
+      "rva": "0x835fd000",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "allocation_size@c_sound_allocation_override_xenon",
+      "symbol": "?allocation_size@c_sound_allocation_override_xenon@@UAAIPAXU_XALLOC_ATTRIBUTES@@@Z",
+      "rva": "0x835fd1f8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "deallocate@c_sound_allocation_override_xenon",
+      "symbol": "?deallocate@c_sound_allocation_override_xenon@@UAAXPAXU_XALLOC_ATTRIBUTES@@@Z",
+      "rva": "0x835fd270",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "c_sound_allocation_override_xenon_ctor",
+      "symbol": "??0c_sound_allocation_override_xenon@@QAA@XZ",
+      "rva": "0x835fd2d0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "c_allocation_override_xenon_ctor",
+      "symbol": "??0c_allocation_override_xenon@@QAA@XZ",
+      "rva": "0x835fd310",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    },
+    {
+      "name": "__Eg_sound_allocation_override_xenon",
+      "symbol": "??__Eg_sound_allocation_override_xenon@@YAXXZ",
+      "rva": "0x84ff0c50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/sound/sound_xenon_shell.cpp"
+    }
+  ]
+}

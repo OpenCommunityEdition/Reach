@@ -100,7 +100,8 @@ struct s_online_file_transfer_id :
     {
         c_enum_no_init<e_upload_source, char, 0, k_upload_source_count> source; // 0x0
         c_enum_no_init<e_upload_target, char, 0, k_upload_target_count> target; // 0x1
-        union __declspec(align(8))
+        unsigned char m_pad_2[6]; // 0x2
+        union
         {
             s_static_string<256> filename;
             s_static_string<k_online_file_transfer_container_name_length> container_name;
@@ -115,7 +116,8 @@ struct s_online_file_transfer_id :
         s_online_file_metadata metadata; // 0x8
         c_enum_no_init<e_download_target, char, 0, k_download_target_count> target; // 0x2A0
         c_flags_no_init<e_download_flag, unsigned char, k_download_flag_count> flags; // 0x2A1
-        __declspec(align(8)) s_static_string<256> filename; // 0x2A8
+        unsigned char m_pad_2A2[6]; // 0x2A2
+        s_static_string<256> filename; // 0x2A8
     };
 
     c_enum_no_init<e_type, char, _type_none, k_type_count> type; // 0x0

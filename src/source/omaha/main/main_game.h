@@ -30,6 +30,8 @@ enum e_network_join_queue_mode
 
 class c_network_session_parameters;
 
+enum e_map_memory_configuration;
+
 /* ---------- prototypes */
 
 extern void main_game_reload_map(char const * zone_set_name);
@@ -38,6 +40,7 @@ extern bool main_game_reset_in_progress(void);
 extern bool main_game_loaded_map(void);
 extern void main_game_change(s_game_options const * options);
 extern void main_save_and_exit_campaign_immediately(void);
+extern bool map_memory_configuration_is_main_menu(e_map_memory_configuration configuration);
 extern void main_menu_launch(void);
 
 extern bool game_in_progress(void);

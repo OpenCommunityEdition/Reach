@@ -14,6 +14,9 @@ enum
 
 /* ---------- definitions */
 
+// file_helpers.h needs the permission bits above, and c_aligned_stored_buffered_file_writer needs its writer
+#include "omaha\toolbox\file_helpers.h"
+
 struct s_file_reference;
 
 struct s_file_handle
@@ -33,8 +36,15 @@ public:
     bool set_position(unsigned long position);
 
 private:
-    unsigned char m_data[k_buffer_size_val + 16];
+    c_aligned_buffered_file_writer m_writer; // 0x0
+    char m_write_buffer[k_buffer_size_val]; // 0x10
 };
+
+template<long k_buffer_size_val>
+unsigned long c_aligned_stored_buffered_file_writer<k_buffer_size_val>::get_position(void)
+{
+    return m_writer.get_position();
+}
 
 /* ---------- prototypes */
 

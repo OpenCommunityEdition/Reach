@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\tag_files\files.h"
 
 /* ---------- constants */
@@ -42,6 +43,57 @@ private:
     long m_write_buffer_size;
     long m_write_buffer_count;
 };
+
+// permission bits for c_file_reference; files_windows.h needs c_aligned_buffered_file_writer above
+#include "omaha\tag_files\files_windows.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\toolbox/file_helpers.h"
+
+class c_file_reference :
+    public s_file_reference
+{
+public:
+    c_file_reference(char const * path, unsigned long flags)
+    {
+#line 20
+        assert_tag_debug_untracked_jul_11_2011(20, path);
+        file_reference_create_from_path(this, path, false);
+
+        unsigned long error_code;
+        m_is_open = find_or_create(flags) && file_open(this, flags, &error_code);
+    }
+
+    ~c_file_reference(void)
+    {
+        if (m_is_open)
+        {
+            file_close(this);
+            m_is_open = false;
+        }
+    }
+
+private:
+    bool find_or_create(unsigned long flags)
+    {
+        bool success = false;
+        if (file_exists(this))
+        {
+            success = true;
+        }
+        else if ((flags & _permission_write_bit) != 0)
+        {
+            file_create_parent_directories_if_not_present(this);
+            success = file_create(this);
+        }
+        return success;
+    }
+
+    bool m_is_open; // 0x110
+};
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */
 

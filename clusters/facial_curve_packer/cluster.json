@@ -1,0 +1,82 @@
+{
+  "cluster": "facial_curve_packer",
+  "description": "Facial animation curve stream packing and interpolation (10 functions, 3824B .text)",
+  "tus": [
+    "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/curve_codec/facial_curve_packer.h"
+  ],
+  "functions": [
+    {
+      "name": "byte_swap@s_facial_animation_stream_header",
+      "symbol": "?byte_swap@s_facial_animation_stream_header@@SA_NPAE_N@Z",
+      "rva": "0x835d6768",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "pack@s_facial_animation_stream_header",
+      "symbol": "?pack@s_facial_animation_stream_header@@SAJJPBUs_raw_facial_animation_key@@PAVs_animation_byte_pool@@@Z",
+      "rva": "0x835d6838",
+      "size_bytes": 1128,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "convert_time_to_frame",
+      "symbol": "?convert_time_to_frame@@YAJM@Z",
+      "rva": "0x835d6ca0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "add_one_key",
+      "symbol": "?add_one_key@@YAJJMPAVs_animation_byte_pool@@PAJ@Z",
+      "rva": "0x835d6cd0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "pack_time_and_weight",
+      "symbol": "?pack_time_and_weight@@YAJJMPAE@Z",
+      "rva": "0x835d6d70",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "pack_weight",
+      "symbol": "?pack_weight@@YAEM@Z",
+      "rva": "0x835d6f20",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "interpolate@s_facial_animation_stream_header",
+      "symbol": "?interpolate@s_facial_animation_stream_header@@SA_NPBEMPAM@Z",
+      "rva": "0x835d6fd0",
+      "size_bytes": 1212,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "unpack_time_and_weight",
+      "symbol": "?unpack_time_and_weight@@YAJPBEPAJPAM@Z",
+      "rva": "0x835d7490",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "unpack_weight",
+      "symbol": "?unpack_weight@@YAME@Z",
+      "rva": "0x835d7578",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    },
+    {
+      "name": "write@Us_facial_animation_stream_header",
+      "symbol": "??$write@Us_facial_animation_stream_header@@@s_animation_byte_pool@@QAAXJPBUs_facial_animation_stream_header@@J@Z",
+      "rva": "0x835d75a8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/animations/curve_codec/facial_curve_packer.cpp"
+    }
+  ]
+}

@@ -71,5 +71,18 @@ long dynamic_array_get_total_size(struct dynamic_array const * array);
 
 /* ---------- public code */
 
+template<typename t_type>
+struct array_template :
+    public dynamic_array
+{
+public:
+    array_template(void);
+    ~array_template(void);
+
+    unsigned int size(void) const;
+    t_type & operator[](long index);
+    t_type const & operator[](long index) const;
+};
+
 #endif // __ARRAY_H__
 

@@ -5,7 +5,7 @@
 class c_font_cache_base
 {
 public:
-    virtual void dummy_virtual(void) {}
+    virtual bool initialize(void) { return false; }
 };
 
 class c_font_cache_mt_safe : public c_font_cache_base

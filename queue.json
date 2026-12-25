@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:02:10Z",
+  "updated_at": "2026-12-25T11:06:49Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4111,6 +4111,96 @@
       "text_bytes": 120,
       "commit": "09d7525",
       "batch": "claude-remote-batch-01"
+    },
+    {
+      "cluster": "wrapped_arrays",
+      "tu_file": "src/source/omaha/memory/wrapped_arrays.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 1368,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "persist",
+      "tu_file": "src/source/omaha/memory/persist.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1540,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "structure_manifest_definitions",
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 1292,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "file_helpers",
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "text_bytes": 1884,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "periodic_functions",
+      "tu_file": "src/source/omaha/math/periodic_functions.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 1996,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "scenario_load_parameters",
+      "tu_file": "src/source/omaha/scenario/scenario_load_parameters.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 2068,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "data_packet_groups",
+      "tu_file": "src/source/omaha/memory/data_packet_groups.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 2492,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "structure_object_associations",
+      "tu_file": "src/source/omaha/structures/structure_object_associations.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 224,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "jpeg_error",
+      "tu_file": "src/source/interfacelib/jpeg_error.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 340,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
+    },
+    {
+      "cluster": "jpeg_memory",
+      "tu_file": "src/source/interfacelib/jpeg_memory.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 696,
+      "commit": "ac088ef",
+      "batch": "claude-remote-batch-02"
     }
   ]
 }

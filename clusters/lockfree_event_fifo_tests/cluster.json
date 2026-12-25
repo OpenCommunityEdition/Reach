@@ -1,0 +1,96 @@
+{
+  "cluster": "lockfree_event_fifo_tests",
+  "description": "Lock-free event FIFO template and its unit test (12 functions, 5008B .text)",
+  "tus": [
+    "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.h"
+  ],
+  "functions": [
+    {
+      "name": "lockfree_event_fifo_run_unit_test",
+      "symbol": "?lockfree_event_fifo_run_unit_test@@YAXXZ",
+      "rva": "0x84bf8be8",
+      "size_bytes": 2820,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "t_event_fifo_ctor",
+      "symbol": "??0?$t_event_fifo@Us_test_event@@$0CA@@@QAA@XZ",
+      "rva": "0x84bf96f0",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "t_event_fifo_dtor",
+      "symbol": "??1?$t_event_fifo@Us_test_event@@$0CA@@@QAA@XZ",
+      "rva": "0x84bf9708",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "initialize@t_event_fifo",
+      "symbol": "?initialize@?$t_event_fifo@Us_test_event@@$0CA@@@QAAXXZ",
+      "rva": "0x84bf9710",
+      "size_bytes": 360,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "dispose@t_event_fifo",
+      "symbol": "?dispose@?$t_event_fifo@Us_test_event@@$0CA@@@QAAXXZ",
+      "rva": "0x84bf9878",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "reset@t_event_fifo",
+      "symbol": "?reset@?$t_event_fifo@Us_test_event@@$0CA@@@QAAXXZ",
+      "rva": "0x84bf9900",
+      "size_bytes": 236,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "peek_pending_count@t_event_fifo",
+      "symbol": "?peek_pending_count@?$t_event_fifo@Us_test_event@@$0CA@@@QBAJXZ",
+      "rva": "0x84bf99f0",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "get_next_readable_event@t_event_fifo",
+      "symbol": "?get_next_readable_event@?$t_event_fifo@Us_test_event@@$0CA@@@QAAPAUs_test_event@@XZ",
+      "rva": "0x84bf9ab8",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "get_next_writable_event@t_event_fifo",
+      "symbol": "?get_next_writable_event@?$t_event_fifo@Us_test_event@@$0CA@@@QAAPAUs_test_event@@XZ",
+      "rva": "0x84bf9c58",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "queue_readable_event@t_event_fifo",
+      "symbol": "?queue_readable_event@?$t_event_fifo@Us_test_event@@$0CA@@@QAAXPAUs_test_event@@@Z",
+      "rva": "0x84bf9cf8",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "queue_writable_event@t_event_fifo",
+      "symbol": "?queue_writable_event@?$t_event_fifo@Us_test_event@@$0CA@@@QAAXPAUs_test_event@@@Z",
+      "rva": "0x84bf9d88",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    },
+    {
+      "name": "valid_event@t_event_fifo",
+      "symbol": "?valid_event@?$t_event_fifo@Us_test_event@@$0CA@@@QBA_NPBUs_test_event@@@Z",
+      "rva": "0x84bf9e18",
+      "size_bytes": 372,
+      "tu_file": "src/source/foundation/threadlib/multithreading/test/lockfree_event_fifo_tests.cpp"
+    }
+  ]
+}

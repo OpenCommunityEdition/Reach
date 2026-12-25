@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T12:05:16Z",
+  "updated_at": "2026-12-25T12:06:50Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4507,6 +4507,15 @@
       "text_bytes": 2220,
       "commit": "6b0bb6e",
       "batch": "claude-remote-batch-07"
+    },
+    {
+      "cluster": "scenario_zone_debugger_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_zone_debugger_definitions.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 40,
+      "commit": "609d3c2",
+      "batch": "claude-remote-batch-08"
     }
   ],
   "purviews": {

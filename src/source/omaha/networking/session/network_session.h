@@ -328,6 +328,7 @@ public:
         bool use_posse,
         s_network_session_find_host_results * results) const;
     bool has_potential_hosts_for_matchmaking(bool a1, bool a2) const;
+    bool host_assume_leadership(void);
     void process_find_host_results_to_detect_bridging(s_network_session_find_host_results const * results);
     bool does_peer_have_gamestate(long peer_index) const;
 

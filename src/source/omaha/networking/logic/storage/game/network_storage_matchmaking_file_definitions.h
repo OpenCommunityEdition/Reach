@@ -257,6 +257,7 @@ public:
     unsigned short get_hopper_identifier(void) const;
     long get_xlast_index(void) const;
     bool is_ranked(void) const;
+    bool require_hosts_on_multiple_teams(void) const;
     bool get_games_use_syncronous_networking(void) const;
     long roll_jackpot(void) const;
     bool is_team_matching_enabled(void) const;

@@ -42,7 +42,9 @@ struct scenario
     s_tag_data hs_string_constants;
     unsigned char pad_444[0x4D0 - 0x444];
     s_tag_block hs_unit_seats;
-    unsigned char pad_4DC[0x604 - 0x4DC];
+    unsigned char pad_4DC[0x548 - 0x4DC];
+    s_tag_block atmosphere;
+    unsigned char pad_554[0x604 - 0x554];
     s_tag_reference sound_effect_collection;
     unsigned char pad_614[0x760 - 0x614];
     s_tag_block objectives;
@@ -66,6 +68,12 @@ struct s_scenario_sky_reference
     unsigned char pad_010[0x2C - 0x10];
     short name_index;
     unsigned char pad_02E[0x30 - 0x2E];
+};
+
+struct s_scenario_atmosphere_palette_entry
+{
+    unsigned char pad_00[0x8];
+    s_tag_reference atmosphere_definition;
 };
 
 struct s_scenario_zone_set

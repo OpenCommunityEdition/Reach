@@ -1,0 +1,61 @@
+{
+  "cluster": "stateswitch",
+  "description": "Swarm Batch 7: source/omaha/eslib/stateswitch.cpp (7 funcs, 1204B .text)",
+  "tus": [
+    "src/source/omaha/eslib/stateswitch.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/eslib/stateswitch.h"
+  ],
+  "functions": [
+    {
+      "name": "0BStateSwitcher@ens",
+      "symbol": "??0BStateSwitcher@ens@@QAA@XZ",
+      "rva": "0x84BEC858",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/eslib/stateswitch.cpp"
+    },
+    {
+      "name": "0BStateSwitcher@ens",
+      "symbol": "??0BStateSwitcher@ens@@QAA@P6AXPAX@Z0_NHH0@Z",
+      "rva": "0x84BEC890",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/eslib/stateswitch.cpp"
+    },
+    {
+      "name": "1BStateSwitcher@ens",
+      "symbol": "??1BStateSwitcher@ens@@QAA@XZ",
+      "rva": "0x84BEC900",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/eslib/stateswitch.cpp"
+    },
+    {
+      "name": "init@BStateSwitcher@ens",
+      "symbol": "?init@BStateSwitcher@ens@@QAA_NP6AXPAX@Z0_NHH0@Z",
+      "rva": "0x84BEC928",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/eslib/stateswitch.cpp"
+    },
+    {
+      "name": "begin@BStateSwitcher@ens",
+      "symbol": "?begin@BStateSwitcher@ens@@QAAHXZ",
+      "rva": "0x84BECB40",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/eslib/stateswitch.cpp"
+    },
+    {
+      "name": "ret@BStateSwitcher@ens",
+      "symbol": "?ret@BStateSwitcher@ens@@QAAXXZ",
+      "rva": "0x84BECBD8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/eslib/stateswitch.cpp"
+    },
+    {
+      "name": "deinit@BStateSwitcher@ens",
+      "symbol": "?deinit@BStateSwitcher@ens@@QAAXXZ",
+      "rva": "0x84BECCB8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/eslib/stateswitch.cpp"
+    }
+  ]
+}

@@ -18,6 +18,9 @@ enum e_critical_sections
     _critical_section_tag_resource_thread_access = 54,
     _critical_section_tag_resource_cache_thread_lock_rw = 55,
     _critical_section_tag_resource_cache_thread_lock_publish = 56,
+    _critical_section_job_manager_0 = 79,
+    _critical_section_job_manager_1 = 80,
+    _critical_section_job_manager_2 = 81,
     k_critical_section_count = 84
 };
 
@@ -25,6 +28,8 @@ enum e_synchronization_semaphore
 {
     _synchronization_semaphore_tag_resource_thread_access = 4,
     _synchronization_semaphore_tag_resource_cache_thread_lock = 5,
+    _synchronization_semaphore_job_manager_0 = 9,
+    _synchronization_semaphore_job_manager_1 = 10,
     k_synchronization_semaphore_count = 11
 };
 

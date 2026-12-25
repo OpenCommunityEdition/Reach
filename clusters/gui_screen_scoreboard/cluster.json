@@ -1,0 +1,90 @@
+{
+  "cluster": "gui_screen_scoreboard",
+  "description": "Swarm Batch 7: source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp (10 funcs, 2048B .text)",
+  "tus": [
+    "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/input/controllers.h",
+    "src/source/omaha/interface/cui/animation/cui_animated_value.h",
+    "src/source/omaha/interface/cui/cui_component.h",
+    "src/source/omaha/interface/cui/cui_definitions.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/interface/cui/cui_screen_widget.h",
+    "src/source/omaha/interface/cui/cui_update_context.h",
+    "src/source/omaha/interface/cui/cui_widget.h",
+    "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.h"
+  ],
+  "functions": [
+    {
+      "name": "is_scoreboard_displayed@c_gui_screen_scoreboard",
+      "symbol": "?is_scoreboard_displayed@c_gui_screen_scoreboard@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x849A9E80",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "is_scoreboard_interactive@c_gui_screen_scoreboard",
+      "symbol": "?is_scoreboard_interactive@c_gui_screen_scoreboard@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x849A9EC8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "show_scoreboard@c_gui_screen_scoreboard",
+      "symbol": "?show_scoreboard@c_gui_screen_scoreboard@@SAXW4e_controller_index@@_N@Z",
+      "rva": "0x849A9F50",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "hide_scoreboard@c_gui_screen_scoreboard",
+      "symbol": "?hide_scoreboard@c_gui_screen_scoreboard@@SAXW4e_controller_index@@@Z",
+      "rva": "0x849AA0C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "update_scoreboard_alpha@c_gui_screen_scoreboard",
+      "symbol": "?update_scoreboard_alpha@c_gui_screen_scoreboard@@SAXW4e_controller_index@@@Z",
+      "rva": "0x849AA108",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "get_opacity@c_cui_widget",
+      "symbol": "?get_opacity@c_cui_widget@@QBAMXZ",
+      "rva": "0x849AA1F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "get_tint_color@c_cui_widget",
+      "symbol": "?get_tint_color@c_cui_widget@@QBAXPATargb_color@@@Z",
+      "rva": "0x849AA220",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "get_multiplicative@?$c_cui_animated_value@Targb_color",
+      "symbol": "?get_multiplicative@?$c_cui_animated_value@Targb_color@@@@QBAXPATargb_color@@@Z",
+      "rva": "0x849AA2A0",
+      "size_bytes": 772,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "get_scoreboard_alpha@c_gui_screen_scoreboard",
+      "symbol": "?get_scoreboard_alpha@c_gui_screen_scoreboard@@SAMW4e_controller_index@@@Z",
+      "rva": "0x849AA5A8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    },
+    {
+      "name": "get_multiplicative@?$c_cui_animated_value@M",
+      "symbol": "?get_multiplicative@?$c_cui_animated_value@M@@QBAMXZ",
+      "rva": "0x849AA670",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/gui_screens/scoreboard/gui_screen_scoreboard.cpp"
+    }
+  ]
+}

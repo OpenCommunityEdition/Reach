@@ -18,7 +18,8 @@ enum e_controller_index
 {
     k_no_controller = -1,
     _controller_0 = 0,
-    k_number_of_controllers = 4
+    k_number_of_controllers = 4,
+    k_any_controller = 255
 };
 
 enum e_output_user_index;

@@ -8,6 +8,26 @@
 
 /* ---------- definitions */
 
+class c_cui_update_context;
+
+class c_cui_component
+{
+public:
+    void initialize(c_cui_update_context * update_context);
+    void pre_update(c_cui_update_context * update_context);
+    void update(c_cui_update_context * update_context);
+
+protected:
+    c_cui_component * m_parent;
+    c_cui_component * m_prev_sibling;
+    c_cui_component * m_next_sibling;
+    long m_name;
+    void * m_description;
+    void * m_component_context;
+    void * m_children;
+    long m_mode;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -15,4 +35,3 @@
 /* ---------- public code */
 
 #endif // __CUI_COMPONENT_H__
-

@@ -1,0 +1,68 @@
+{
+  "cluster": "simulation_definition_table",
+  "description": "Swarm Batch 7: source/omaha/simulation/simulation_definition_table.cpp (8 funcs, 1520B .text)",
+  "tus": [
+    "src/source/omaha/simulation/simulation_definition_table.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/simulation/simulation_definition_table.h"
+  ],
+  "functions": [
+    {
+      "name": "simulation_definition_table_initialize_for_new_map",
+      "symbol": "?simulation_definition_table_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82825E00",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    },
+    {
+      "name": "simulation_definition_table_dispose_from_old_map",
+      "symbol": "?simulation_definition_table_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82825E48",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    },
+    {
+      "name": "simulation_write_definition_index",
+      "symbol": "?simulation_write_definition_index@@YAXPBDPAVc_bitstream@@JK@Z",
+      "rva": "0x82825EF8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    },
+    {
+      "name": "simulation_read_definition_index",
+      "symbol": "?simulation_read_definition_index@@YAJPBDPAVc_bitstream@@K@Z",
+      "rva": "0x82825F38",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    },
+    {
+      "name": "simulation_definition_index_required_bits",
+      "symbol": "?simulation_definition_index_required_bits@@YAJK@Z",
+      "rva": "0x82825F80",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    },
+    {
+      "name": "build_simulation_definition_table",
+      "symbol": "?build_simulation_definition_table@@YA_NPAUs_simulation_definition_table@@@Z",
+      "rva": "0x82825F90",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    },
+    {
+      "name": "simulation_definition_table_element_compare",
+      "symbol": "?simulation_definition_table_element_compare@@YA_NPBX00@Z",
+      "rva": "0x82826378",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84EA3D10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_definition_table.cpp"
+    }
+  ]
+}

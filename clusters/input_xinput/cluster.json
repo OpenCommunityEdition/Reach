@@ -1,0 +1,61 @@
+{
+  "cluster": "input_xinput",
+  "description": "Swarm Batch 7: source/omaha/input/input_xinput.cpp (7 funcs, 1556B .text)",
+  "tus": [
+    "src/source/omaha/input/input_xinput.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/input/input_xinput.h"
+  ],
+  "functions": [
+    {
+      "name": "input_xinput_update_gamepad",
+      "symbol": "?input_xinput_update_gamepad@@YA_NKKPAUgamepad_state@@PAUdebug_gamepad_data@@@Z",
+      "rva": "0x83333858",
+      "size_bytes": 732,
+      "tu_file": "src/source/omaha/input/input_xinput.cpp"
+    },
+    {
+      "name": "update_button",
+      "symbol": "?update_button@@YAXPAEPAG_NJ@Z",
+      "rva": "0x83333B38",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/input/input_xinput.cpp"
+    },
+    {
+      "name": "update_threshold",
+      "symbol": "?update_threshold@@YAXPAE_NE@Z",
+      "rva": "0x83333C20",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/input/input_xinput.cpp"
+    },
+    {
+      "name": "input_xinput_update_rumble_state",
+      "symbol": "?input_xinput_update_rumble_state@@YAXKPBUrumble_state@@_N@Z",
+      "rva": "0x83333CE0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/input/input_xinput.cpp"
+    },
+    {
+      "name": "input_xinput_available",
+      "symbol": "?input_xinput_available@@YA_NXZ",
+      "rva": "0x83333DD0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/input/input_xinput.cpp"
+    },
+    {
+      "name": "input_xinput_get_state",
+      "symbol": "?input_xinput_get_state@@YAKKPAU_XINPUT_STATE@@@Z",
+      "rva": "0x83333DD8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/input/input_xinput.cpp"
+    },
+    {
+      "name": "input_xinput_set_state",
+      "symbol": "?input_xinput_set_state@@YAKKPAU_XINPUT_VIBRATION@@@Z",
+      "rva": "0x83333E28",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/input/input_xinput.cpp"
+    }
+  ]
+}

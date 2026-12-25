@@ -1,0 +1,68 @@
+{
+  "cluster": "rasterizer_constant_table",
+  "description": "Swarm Batch 7: source/omaha/rasterizer/rasterizer_constant_table.cpp (8 funcs, 1028B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_constant_table.h"
+  ],
+  "functions": [
+    {
+      "name": "get_constant_by_name@c_rasterizer_constant_table_definition",
+      "symbol": "?get_constant_by_name@c_rasterizer_constant_table_definition@@QBAJJ@Z",
+      "rva": "0x8274E978",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    },
+    {
+      "name": "try_get_constant_by_name@c_rasterizer_constant_table_definition",
+      "symbol": "?try_get_constant_by_name@c_rasterizer_constant_table_definition@@QBAJJ@Z",
+      "rva": "0x8274EA10",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    },
+    {
+      "name": "try_get_constant_by_name_and_register_set@c_rasterizer_constant_table_definition",
+      "symbol": "?try_get_constant_by_name_and_register_set@c_rasterizer_constant_table_definition@@QBAJJJ@Z",
+      "rva": "0x8274EA98",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    },
+    {
+      "name": "generate@c_rasterizer_constant_table_definition",
+      "symbol": "?generate@c_rasterizer_constant_table_definition@@QAAXPAUID3DXConstantTable@@W4e_shader_type@1@@Z",
+      "rva": "0x8274EB38",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    },
+    {
+      "name": "get_constant_definition_modifiable@c_rasterizer_constant_table_definition",
+      "symbol": "?get_constant_definition_modifiable@c_rasterizer_constant_table_definition@@QBAPAVc_rasterizer_constant_definition@@J@Z",
+      "rva": "0x8274ECB8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    },
+    {
+      "name": "clear@c_rasterizer_constant_table_definition",
+      "symbol": "?clear@c_rasterizer_constant_table_definition@@QAAXXZ",
+      "rva": "0x8274ECF0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    },
+    {
+      "name": "__Erasterizer_constant_block_struct_definition_vtable_shim",
+      "symbol": "??__Erasterizer_constant_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84E908B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    },
+    {
+      "name": "__Eglobal_rasterizer_constant_table_struct_vtable_shim",
+      "symbol": "??__Eglobal_rasterizer_constant_table_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84E908E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_constant_table.cpp"
+    }
+  ]
+}

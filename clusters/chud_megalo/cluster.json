@@ -1,0 +1,96 @@
+{
+  "cluster": "chud_megalo",
+  "description": "Swarm Batch 7: source/omaha/interface/chud/chud_megalo.cpp (12 funcs, 1492B .text)",
+  "tus": [
+    "src/source/omaha/interface/chud/chud_megalo.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/chud/chud_megalo.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_chud_megalo_manager",
+      "symbol": "?initialize@c_chud_megalo_manager@@QAAXXZ",
+      "rva": "0x849CB1E8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "update@c_chud_megalo_manager",
+      "symbol": "?update@c_chud_megalo_manager@@QAAXXZ",
+      "rva": "0x849CB288",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "submit_omni_widget@c_chud_megalo_manager",
+      "symbol": "?submit_omni_widget@c_chud_megalo_manager@@QAAXW4e_megalo_widget_position@@JABV?$c_static_wchar_string@$0IA@@@1_NMJ@Z",
+      "rva": "0x849CB390",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "submit_progress_bar@c_chud_megalo_manager",
+      "symbol": "?submit_progress_bar@c_chud_megalo_manager@@QAAXABV?$c_static_wchar_string@$0IA@@@M@Z",
+      "rva": "0x849CB468",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "omni_widget_is_active@c_chud_megalo_manager",
+      "symbol": "?omni_widget_is_active@c_chud_megalo_manager@@QBA_NW4e_megalo_widget_position@@J@Z",
+      "rva": "0x849CB4C0",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "omni_widget_is_label_active@c_chud_megalo_manager",
+      "symbol": "?omni_widget_is_label_active@c_chud_megalo_manager@@QBA_NW4e_megalo_widget_position@@J@Z",
+      "rva": "0x849CB5B8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "omni_widget_is_value_active@c_chud_megalo_manager",
+      "symbol": "?omni_widget_is_value_active@c_chud_megalo_manager@@QBA_NW4e_megalo_widget_position@@J@Z",
+      "rva": "0x849CB610",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "omni_widget_is_meter_active@c_chud_megalo_manager",
+      "symbol": "?omni_widget_is_meter_active@c_chud_megalo_manager@@QBA_NW4e_megalo_widget_position@@J@Z",
+      "rva": "0x849CB668",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "progress_bar_is_active@c_chud_megalo_manager",
+      "symbol": "?progress_bar_is_active@c_chud_megalo_manager@@QAA_NXZ",
+      "rva": "0x849CB6A8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "chud_submit_megalo_omni_widget",
+      "symbol": "?chud_submit_megalo_omni_widget@@YAXW4e_output_user_index@@W4e_megalo_widget_position@@JABV?$c_static_wchar_string@$0IA@@@2_NMJ@Z",
+      "rva": "0x849CB6E8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "chud_submit_megalo_progress_bar",
+      "symbol": "?chud_submit_megalo_progress_bar@@YAXW4e_output_user_index@@ABV?$c_static_wchar_string@$0IA@@@M@Z",
+      "rva": "0x849CB768",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    },
+    {
+      "name": "__Ek_maximum_state_timer_msec",
+      "symbol": "??__Ek_maximum_state_timer_msec@@YAXXZ",
+      "rva": "0x85045B78",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_megalo.cpp"
+    }
+  ]
+}

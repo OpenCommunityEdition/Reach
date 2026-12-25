@@ -1,0 +1,562 @@
+{
+  "cluster": "vehicle_type_component",
+  "description": "Swarm Batch 7: source/omaha/units/vehicle_type_component.cpp (76 funcs, 14096B .text)",
+  "tus": [
+    "src/source/omaha/units/vehicle_type_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/units/vehicle_auto_turret.h",
+    "src/source/omaha/units/vehicle_type_alien_fighter.h",
+    "src/source/omaha/units/vehicle_type_alien_scout.h",
+    "src/source/omaha/units/vehicle_type_base.h",
+    "src/source/omaha/units/vehicle_type_boat.h",
+    "src/source/omaha/units/vehicle_type_chopper.h",
+    "src/source/omaha/units/vehicle_type_component.h",
+    "src/source/omaha/units/vehicle_type_guardian.h",
+    "src/source/omaha/units/vehicle_type_human_jeep.h",
+    "src/source/omaha/units/vehicle_type_human_plane.h",
+    "src/source/omaha/units/vehicle_type_human_tank.h",
+    "src/source/omaha/units/vehicle_type_jackal_glider.h",
+    "src/source/omaha/units/vehicle_type_mantis.h",
+    "src/source/omaha/units/vehicle_type_revenant.h",
+    "src/source/omaha/units/vehicle_type_space_fighter.h",
+    "src/source/omaha/units/vehicle_type_turret.h",
+    "src/source/omaha/units/vehicle_type_vtol.h",
+    "src/source/omaha/units/vehicle_type_wolverine.h",
+    "src/source/omaha/units/vehicles.h"
+  ],
+  "functions": [
+    {
+      "name": "reset@c_vehicle_type_component",
+      "symbol": "?reset@c_vehicle_type_component@@QAAXJ@Z",
+      "rva": "0x82C36428",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "handled_changed_vehicle_type@c_vehicle_type_component",
+      "symbol": "?handled_changed_vehicle_type@c_vehicle_type_component@@QAAXJ@Z",
+      "rva": "0x82C36690",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "handle_deleted_object@c_vehicle_type_component",
+      "symbol": "?handle_deleted_object@c_vehicle_type_component@@QAAXJJ@Z",
+      "rva": "0x82C366F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "accelerate_notify@c_vehicle_type_component",
+      "symbol": "?accelerate_notify@c_vehicle_type_component@@QAAXJPBTvector3d@@0@Z",
+      "rva": "0x82C36760",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "set_velocity_notify@c_vehicle_type_component",
+      "symbol": "?set_velocity_notify@c_vehicle_type_component@@QAAXJPBTvector3d@@0@Z",
+      "rva": "0x82C367C8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_camera_yaw_scale@c_vehicle_type_component",
+      "symbol": "?get_camera_yaw_scale@c_vehicle_type_component@@QAAMJ@Z",
+      "rva": "0x82C36830",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "offset_camera_focus_position@c_vehicle_type_component",
+      "symbol": "?offset_camera_focus_position@c_vehicle_type_component@@QAAXJPATreal_point3d@@@Z",
+      "rva": "0x82C368A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "apply_custom_camera@c_vehicle_type_component",
+      "symbol": "?apply_custom_camera@c_vehicle_type_component@@QAA_NJPBUs_unit_camera_info@@PAUs_observer_command@@@Z",
+      "rva": "0x82C368B0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "has_variable_camera_up@c_vehicle_type_component",
+      "symbol": "?has_variable_camera_up@c_vehicle_type_component@@QBA_NJ@Z",
+      "rva": "0x82C36928",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "move@c_vehicle_type_component",
+      "symbol": "?move@c_vehicle_type_component@@QAAXJ@Z",
+      "rva": "0x82C36968",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turret_power_fraction@c_vehicle_type_component",
+      "symbol": "?get_turret_power_fraction@c_vehicle_type_component@@QAAMJ@Z",
+      "rva": "0x82C36978",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "adjust_gravity@c_vehicle_type_component",
+      "symbol": "?adjust_gravity@c_vehicle_type_component@@QAAXJPAM@Z",
+      "rva": "0x82C369E8",
+      "size_bytes": 704,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "update_control@c_vehicle_type_component",
+      "symbol": "?update_control@c_vehicle_type_component@@QAAXJ@Z",
+      "rva": "0x82C36CA8",
+      "size_bytes": 580,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "should_override_deactivation@c_vehicle_type_component",
+      "symbol": "?should_override_deactivation@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C36EF0",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "deplete_function_variables@c_vehicle_type_component",
+      "symbol": "?deplete_function_variables@c_vehicle_type_component@@QAAXJ@Z",
+      "rva": "0x82C37180",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "update_physics@c_vehicle_type_component",
+      "symbol": "?update_physics@c_vehicle_type_component@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z",
+      "rva": "0x82C373B0",
+      "size_bytes": 724,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "kills_riders_at_terminal_velocity@c_vehicle_type_component",
+      "symbol": "?kills_riders_at_terminal_velocity@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C37688",
+      "size_bytes": 524,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "physics_disabled@c_vehicle_type_component",
+      "symbol": "?physics_disabled@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C37898",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "is_stopped@c_vehicle_type_component",
+      "symbol": "?is_stopped@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C37B28",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "create_effects@c_vehicle_type_component",
+      "symbol": "?create_effects@c_vehicle_type_component@@QAAXJ@Z",
+      "rva": "0x82C37DB8",
+      "size_bytes": 580,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "vector_is_upsides_down@c_vehicle_type_component",
+      "symbol": "?vector_is_upsides_down@c_vehicle_type_component@@QAA_NJPBTvector3d@@@Z",
+      "rva": "0x82C38000",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "compute_function_value@c_vehicle_type_component",
+      "symbol": "?compute_function_value@c_vehicle_type_component@@QAA_NJJPAMPA_N@Z",
+      "rva": "0x82C38310",
+      "size_bytes": 1008,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "start_trick@c_vehicle_type_component",
+      "symbol": "?start_trick@c_vehicle_type_component@@QAAXJJ@Z",
+      "rva": "0x82C38700",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "is_running_trick@c_vehicle_type_component",
+      "symbol": "?is_running_trick@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C387A0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_trick_reference_up@c_vehicle_type_component",
+      "symbol": "?get_trick_reference_up@c_vehicle_type_component@@QAAXJPATvector3d@@@Z",
+      "rva": "0x82C38838",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_trick_reference_frame@c_vehicle_type_component",
+      "symbol": "?get_trick_reference_frame@c_vehicle_type_component@@QBAXJPAUreal_matrix4x3@@@Z",
+      "rva": "0x82C38870",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_trick_desired_transform@c_vehicle_type_component",
+      "symbol": "?get_trick_desired_transform@c_vehicle_type_component@@QBAXJPAUreal_matrix4x3@@@Z",
+      "rva": "0x82C388A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "finished_trick@c_vehicle_type_component",
+      "symbol": "?finished_trick@c_vehicle_type_component@@QAAXJPBUmatrix3x3@@@Z",
+      "rva": "0x82C388E0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_current_trick_definition@c_vehicle_type_component",
+      "symbol": "?get_current_trick_definition@c_vehicle_type_component@@QBAPBUs_unit_trick_definition@@J@Z",
+      "rva": "0x82C38950",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_trick_ticks_left@c_vehicle_type_component",
+      "symbol": "?get_trick_ticks_left@c_vehicle_type_component@@QBAJJ@Z",
+      "rva": "0x82C38980",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_trick_ticks_left@c_vehicle_type_base",
+      "symbol": "?get_trick_ticks_left@c_vehicle_type_base@@QBAJJ@Z",
+      "rva": "0x82C389B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_auto_turret@c_vehicle_type_component",
+      "symbol": "?get_auto_turret@c_vehicle_type_component@@QAAPAVc_vehicle_auto_turret@@J@Z",
+      "rva": "0x82C389C8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_auto_turret@c_vehicle_type_turret",
+      "symbol": "?get_auto_turret@c_vehicle_type_turret@@QAAPAVc_vehicle_auto_turret@@XZ",
+      "rva": "0x82C38A48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_auto_turret@c_vehicle_type_guardian",
+      "symbol": "?get_auto_turret@c_vehicle_type_guardian@@QAAPAVc_vehicle_auto_turret@@XZ",
+      "rva": "0x82C38A58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "set_auto_turret_damage_owner@c_vehicle_type_component",
+      "symbol": "?set_auto_turret_damage_owner@c_vehicle_type_component@@QAAXJJ@Z",
+      "rva": "0x82C38A68",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "init_auto_turret@c_vehicle_type_component",
+      "symbol": "?init_auto_turret@c_vehicle_type_component@@QAA_NJJMMMJ@Z",
+      "rva": "0x82C38AB8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "auto_control@c_vehicle_type_component",
+      "symbol": "?auto_control@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C38B40",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_auto_turret_damage_owner@c_vehicle_type_component",
+      "symbol": "?get_auto_turret_damage_owner@c_vehicle_type_component@@QAA_NJPAUs_damage_owner@@@Z",
+      "rva": "0x82C38BA0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "is_e_braking@c_vehicle_type_component",
+      "symbol": "?is_e_braking@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C38C08",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "is_altitude_locked@c_vehicle_type_component",
+      "symbol": "?is_altitude_locked@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C38C78",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "is_altitude_locked@c_vehicle_type_vtol",
+      "symbol": "?is_altitude_locked@c_vehicle_type_vtol@@QAA_NJ@Z",
+      "rva": "0x82C38CD8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "force_alternate_state@c_vehicle_type_component",
+      "symbol": "?force_alternate_state@c_vehicle_type_component@@QAAXJ_N@Z",
+      "rva": "0x82C38D18",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "is_in_alternate_state@c_vehicle_type_component",
+      "symbol": "?is_in_alternate_state@c_vehicle_type_component@@QAA_NJ@Z",
+      "rva": "0x82C38D88",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_component",
+      "symbol": "?get_turn@c_vehicle_type_component@@QAAMJ@Z",
+      "rva": "0x82C38DF8",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_human_jeep",
+      "symbol": "?get_turn@c_vehicle_type_human_jeep@@QBAMXZ",
+      "rva": "0x82C38FC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_human_plane",
+      "symbol": "?get_turn@c_vehicle_type_human_plane@@QBAMXZ",
+      "rva": "0x82C38FD0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_wolverine",
+      "symbol": "?get_turn@c_vehicle_type_wolverine@@QBAMXZ",
+      "rva": "0x82C38FE0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_jackal_glider",
+      "symbol": "?get_turn@c_vehicle_type_jackal_glider@@QBAMXZ",
+      "rva": "0x82C38FF0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_alien_scout",
+      "symbol": "?get_turn@c_vehicle_type_alien_scout@@QBAMXZ",
+      "rva": "0x82C39000",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_alien_fighter",
+      "symbol": "?get_turn@c_vehicle_type_alien_fighter@@QBAMXZ",
+      "rva": "0x82C39010",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_chopper",
+      "symbol": "?get_turn@c_vehicle_type_chopper@@QBAMXZ",
+      "rva": "0x82C39020",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_turn@c_vehicle_type_space_fighter",
+      "symbol": "?get_turn@c_vehicle_type_space_fighter@@QBAMXZ",
+      "rva": "0x82C39030",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "force_flying@c_vehicle_type_component",
+      "symbol": "?force_flying@c_vehicle_type_component@@QAAXJ@Z",
+      "rva": "0x82C39040",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "notify_in_soft_ceiling@c_vehicle_type_component",
+      "symbol": "?notify_in_soft_ceiling@c_vehicle_type_component@@QAAXJPBTvector3d@@@Z",
+      "rva": "0x82C390A0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_active_soft_ceiling_normal@c_vehicle_type_component",
+      "symbol": "?get_active_soft_ceiling_normal@c_vehicle_type_component@@QAAJJPATvector3d@@@Z",
+      "rva": "0x82C39110",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_engine@c_vehicle_type_component",
+      "symbol": "?get_engine@c_vehicle_type_component@@QAAPBUs_vehicle_engine@@J@Z",
+      "rva": "0x82C39180",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_base@c_vehicle_type_component",
+      "symbol": "?get_type_base@c_vehicle_type_component@@QAAPAVc_vehicle_type_base@@XZ",
+      "rva": "0x82C392D0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_human_tank@c_vehicle_type_component",
+      "symbol": "?get_type_human_tank@c_vehicle_type_component@@QAAPAVc_vehicle_type_human_tank@@XZ",
+      "rva": "0x82C392E0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_human_jeep@c_vehicle_type_component",
+      "symbol": "?get_type_human_jeep@c_vehicle_type_component@@QAAPAVc_vehicle_type_human_jeep@@XZ",
+      "rva": "0x82C39358",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_human_plane@c_vehicle_type_component",
+      "symbol": "?get_type_human_plane@c_vehicle_type_component@@QAAPAVc_vehicle_type_human_plane@@XZ",
+      "rva": "0x82C393D0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_wolverine@c_vehicle_type_component",
+      "symbol": "?get_type_wolverine@c_vehicle_type_component@@QAAPAVc_vehicle_type_wolverine@@XZ",
+      "rva": "0x82C39448",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_alien_fighter@c_vehicle_type_component",
+      "symbol": "?get_type_alien_fighter@c_vehicle_type_component@@QAAPAVc_vehicle_type_alien_fighter@@XZ",
+      "rva": "0x82C394C0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_alien_scout@c_vehicle_type_component",
+      "symbol": "?get_type_alien_scout@c_vehicle_type_component@@QAAPAVc_vehicle_type_alien_scout@@XZ",
+      "rva": "0x82C39538",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_jackal_glider@c_vehicle_type_component",
+      "symbol": "?get_type_jackal_glider@c_vehicle_type_component@@QAAPAVc_vehicle_type_jackal_glider@@XZ",
+      "rva": "0x82C395B0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_turret@c_vehicle_type_component",
+      "symbol": "?get_type_turret@c_vehicle_type_component@@QAAPAVc_vehicle_type_turret@@XZ",
+      "rva": "0x82C39628",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_mantis@c_vehicle_type_component",
+      "symbol": "?get_type_mantis@c_vehicle_type_component@@QAAPAVc_vehicle_type_mantis@@XZ",
+      "rva": "0x82C396A0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_guardian@c_vehicle_type_component",
+      "symbol": "?get_type_guardian@c_vehicle_type_component@@QAAPAVc_vehicle_type_guardian@@XZ",
+      "rva": "0x82C39718",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_vtol@c_vehicle_type_component",
+      "symbol": "?get_type_vtol@c_vehicle_type_component@@QAAPAVc_vehicle_type_vtol@@XZ",
+      "rva": "0x82C39790",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_chopper@c_vehicle_type_component",
+      "symbol": "?get_type_chopper@c_vehicle_type_component@@QAAPAVc_vehicle_type_chopper@@XZ",
+      "rva": "0x82C39808",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_boat@c_vehicle_type_component",
+      "symbol": "?get_type_boat@c_vehicle_type_component@@QAAPAVc_vehicle_type_boat@@XZ",
+      "rva": "0x82C39880",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_space_fighter@c_vehicle_type_component",
+      "symbol": "?get_type_space_fighter@c_vehicle_type_component@@QAAPAVc_vehicle_type_space_fighter@@XZ",
+      "rva": "0x82C398F8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "get_type_revenant@c_vehicle_type_component",
+      "symbol": "?get_type_revenant@c_vehicle_type_component@@QAAPAVc_vehicle_type_revenant@@XZ",
+      "rva": "0x82C39970",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F2C880",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F2C8B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F2C8E0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84F2CA48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/vehicle_type_component.cpp"
+    }
+  ]
+}

@@ -1,10 +1,19 @@
-#pragma once
 #ifndef __CUI_DEFINITIONS_H__
 #define __CUI_DEFINITIONS_H__
+#pragma once
 
 /* ---------- headers */
 
 /* ---------- constants */
+
+enum e_cui_screen_category
+{
+    _cui_screen_category_none = -1,
+    _cui_screen_category_default = 0,
+    _cui_screen_category_scoreboard = 1,
+    _cui_screen_category_console = 6,
+    k_cui_screen_category_count = 18
+};
 
 /* ---------- definitions */
 
@@ -12,7 +21,9 @@
 
 /* ---------- globals */
 
+extern long const k_cui_default_resolution;
+extern long const k_cui_default_theme;
+
 /* ---------- public code */
 
 #endif // __CUI_DEFINITIONS_H__
-

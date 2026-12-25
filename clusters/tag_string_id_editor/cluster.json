@@ -1,0 +1,61 @@
+{
+  "cluster": "tag_string_id_editor",
+  "description": "Swarm Batch 7: source/blamlib/tag_string_id_editor.cpp (7 funcs, 1160B .text)",
+  "tus": [
+    "src/source/blamlib/tag_string_id_editor.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/tag_string_id_editor.h"
+  ],
+  "functions": [
+    {
+      "name": "get_default_tag_string_id_editor",
+      "symbol": "?get_default_tag_string_id_editor@@YAPAVc_tag_field_editor@@XZ",
+      "rva": "0x83648828",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/tag_string_id_editor.cpp"
+    },
+    {
+      "name": "0c_tag_string_id_editor",
+      "symbol": "??0c_tag_string_id_editor@@QAA@XZ",
+      "rva": "0x83648838",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/tag_string_id_editor.cpp"
+    },
+    {
+      "name": "write@c_tag_string_id_editor",
+      "symbol": "?write@c_tag_string_id_editor@@UAA_NPAX0PBXPAVc_persist_chunk_writer@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x83648878",
+      "size_bytes": 356,
+      "tu_file": "src/source/blamlib/tag_string_id_editor.cpp"
+    },
+    {
+      "name": "create@c_tag_string_id_editor",
+      "symbol": "?create@c_tag_string_id_editor@@UAA_NPAXPBXPAVc_tag_persist_context@@@Z",
+      "rva": "0x836489E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/tag_string_id_editor.cpp"
+    },
+    {
+      "name": "dispose@c_tag_string_id_editor",
+      "symbol": "?dispose@c_tag_string_id_editor@@UAAXPAXPBXPAVc_tag_persist_context@@@Z",
+      "rva": "0x83648A18",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/tag_string_id_editor.cpp"
+    },
+    {
+      "name": "read@c_tag_string_id_editor",
+      "symbol": "?read@c_tag_string_id_editor@@UAA_NPAXPBUs_tag_struct_definition@@0PBXPBUs_persist_chunk_header@@PAVc_persist_stream@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x83648A88",
+      "size_bytes": 528,
+      "tu_file": "src/source/blamlib/tag_string_id_editor.cpp"
+    },
+    {
+      "name": "__Eg_tag_string_id_editor",
+      "symbol": "??__Eg_tag_string_id_editor@@YAXXZ",
+      "rva": "0x84FF1588",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/tag_string_id_editor.cpp"
+    }
+  ]
+}

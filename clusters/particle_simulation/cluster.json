@@ -1,0 +1,58 @@
+{
+  "cluster": "particle_simulation",
+  "description": "Swarm Batch 7: source/omaha/effects/particle_simulation.cpp (6 funcs, 1148B .text)",
+  "tus": [
+    "src/source/omaha/effects/particle_simulation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/jetwash.h",
+    "src/source/omaha/effects/particle.h",
+    "src/source/omaha/effects/particle_emitter.h",
+    "src/source/omaha/effects/particle_simulation.h",
+    "src/source/omaha/effects/particle_system_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "particle_simulation_emitter_should_pulse",
+      "symbol": "?particle_simulation_emitter_should_pulse@@YA_NPBVc_particle_emitter@@PBVc_particle_system@@PBVc_particle_emitter_definition@@PBVc_particle_system_definition@@@Z",
+      "rva": "0x83424118",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/effects/particle_simulation.cpp"
+    },
+    {
+      "name": "particle_simulation_is_particle_spawn_valid",
+      "symbol": "?particle_simulation_is_particle_spawn_valid@@YA_NPBVc_particle_emitter@@PBVc_particle_system@@PBVc_particle_emitter_definition@@@Z",
+      "rva": "0x83424188",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/effects/particle_simulation.cpp"
+    },
+    {
+      "name": "particle_simulation_get_particle_state_values",
+      "symbol": "?particle_simulation_get_particle_state_values@@YAXPBVc_particle@@PBVc_particle_system_definition@@PAM@Z",
+      "rva": "0x83424210",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/effects/particle_simulation.cpp"
+    },
+    {
+      "name": "particle_simulation_initialize_particle",
+      "symbol": "?particle_simulation_initialize_particle@@YA_NPAVc_particle@@PBVc_particle_emitter@@PBVc_particle_system@@PBVc_particle_emitter_definition@@@Z",
+      "rva": "0x83424328",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/effects/particle_simulation.cpp"
+    },
+    {
+      "name": "get_property_values@c_particle_emitter",
+      "symbol": "?get_property_values@c_particle_emitter@@QBAPBUs_property_values@1@XZ",
+      "rva": "0x83424560",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle_simulation.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84FC9750",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/particle_simulation.cpp"
+    }
+  ]
+}

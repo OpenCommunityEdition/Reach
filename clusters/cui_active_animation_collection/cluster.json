@@ -1,0 +1,75 @@
+{
+  "cluster": "cui_active_animation_collection",
+  "description": "Swarm Batch 7: source/omaha/interface/cui/animation/cui_active_animation_collection.cpp (9 funcs, 1248B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/animation/cui_active_animation_collection.h"
+  ],
+  "functions": [
+    {
+      "name": "add@c_cui_active_animation_collection",
+      "symbol": "?add@c_cui_active_animation_collection@@QAA_NPBVc_cui_active_animation@@@Z",
+      "rva": "0x84BAAE68",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "sort@c_cui_active_animation_collection",
+      "symbol": "?sort@c_cui_active_animation_collection@@QAAXXZ",
+      "rva": "0x84BAAF70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "remove@c_cui_active_animation_collection",
+      "symbol": "?remove@c_cui_active_animation_collection@@QAAPAVc_cui_active_animation@@PAV2@@Z",
+      "rva": "0x84BAAFB0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "find@c_cui_active_animation_collection",
+      "symbol": "?find@c_cui_active_animation_collection@@QBAPBVc_cui_active_animation@@J@Z",
+      "rva": "0x84BAB0F0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "find@c_cui_active_animation_collection",
+      "symbol": "?find@c_cui_active_animation_collection@@QAAPAVc_cui_active_animation@@J@Z",
+      "rva": "0x84BAB178",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "$binary_search_elements_fast@Us_compare_active_animation_search",
+      "symbol": "??$binary_search_elements_fast@Us_compare_active_animation_search@@JVc_cui_active_animation@@@@YAJJPBVc_cui_active_animation@@J@Z",
+      "rva": "0x84BAB200",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "$binary_search_elements_fast_inlined@Us_compare_active_animation_search",
+      "symbol": "??$binary_search_elements_fast_inlined@Us_compare_active_animation_search@@JVc_cui_active_animation@@@@YAJJPBVc_cui_active_animation@@J@Z",
+      "rva": "0x84BAB238",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "compare@s_compare_active_animation_search",
+      "symbol": "?compare@s_compare_active_animation_search@@SAJJPBVc_cui_active_animation@@@Z",
+      "rva": "0x84BAB310",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    },
+    {
+      "name": "get_name@c_cui_active_animation",
+      "symbol": "?get_name@c_cui_active_animation@@QBAJXZ",
+      "rva": "0x84BAB348",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_active_animation_collection.cpp"
+    }
+  ]
+}

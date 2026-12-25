@@ -1,0 +1,26 @@
+{
+  "cluster": "simulation_profiler",
+  "description": "networkinglib simulation_profiler.cpp (2 functions, 8B .text)",
+  "tus": [
+    "src/source/networkinglib/simulation_profiler.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/simulation_profiler.h"
+  ],
+  "functions": [
+    {
+      "name": "simulation_profiler_initialize",
+      "symbol": "?simulation_profiler_initialize@@YAXXZ",
+      "rva": "0x827ec988",
+      "size_bytes": 4,
+      "tu_file": "src/source/networkinglib/simulation_profiler.cpp"
+    },
+    {
+      "name": "simulation_profiler_dispose",
+      "symbol": "?simulation_profiler_dispose@@YAXXZ",
+      "rva": "0x827ec990",
+      "size_bytes": 4,
+      "tu_file": "src/source/networkinglib/simulation_profiler.cpp"
+    }
+  ]
+}

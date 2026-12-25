@@ -31,6 +31,8 @@ class c_bitstream;
 
 /* ---------- prototypes */
 
+extern void simulation_profiler_initialize(void);
+extern void simulation_profiler_dispose(void);
 extern void simulation_profiler_recorder_record_start(c_bitstream * packet, e_simulation_profiler_bandwidth_use_context context, e_simulation_profiler_attribute_type_value attribute_type);
 extern void simulation_profiler_recorder_record_set_attribute(e_simulation_profiler_attribute attribute, unsigned char value);
 extern void simulation_profiler_recorder_record_stop(c_bitstream * packet);

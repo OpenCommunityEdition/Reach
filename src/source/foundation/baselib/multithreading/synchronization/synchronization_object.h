@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "baselib\synchronized_value_windows.h"
 #include "foundation\baselib\datatypes\flags.h"
 
 /* ---------- constants */
@@ -34,15 +35,6 @@ struct s_synchronization_handle
 {
     unsigned long m_group : 4;
     unsigned long m_rest : 28;
-};
-
-class c_interlocked_int32
-{
-public:
-    long set(long value);
-
-private:
-    long volatile m_value;
 };
 
 class c_synchronization_object

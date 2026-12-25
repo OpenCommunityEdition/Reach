@@ -298,8 +298,40 @@ public:
     };
 };
 
+struct s_havok_constants
+{
+    s_havok_constants(void);
+
+    float havok_collision_tolerance; // 0x0
+    float havok_iterative_linear_cast_early_out_distance; // 0x4
+    long havok_environment_type; // 0x8
+    float havok_shape_radius; // 0xC
+    bool havok_disable_deactivation; // 0x10
+    float havok_deactivation_reference_distance; // 0x14
+    bool havok_jumping_beans; // 0x18
+    bool havok_weld_environment; // 0x19
+    bool havok_shape_cache; // 0x1A
+    bool havok_shape_cache_debug; // 0x1B
+    bool havok_enable_back_stepping; // 0x1C
+    bool havok_enable_sweep_shapes; // 0x1D
+    bool havok_display_stats; // 0x1E
+    bool havok_initialize_profiling; // 0x1F
+    bool havok_render_impacts; // 0x20
+    bool havok_render_proxies; // 0x21
+    bool havok_render_collision_damage; // 0x22
+    bool havok_play_impact_effects; // 0x23
+    bool havok_play_biped_impact_effects; // 0x24
+    bool havok_render_shape_properties; // 0x25
+    bool havok_cleanup_inactive_agents; // 0x26
+    bool havok_batch_add_entities_disabled; // 0x27
+    float havok_maximum_linear_velocity; // 0x28
+    float havok_minimum_maximum_penetration_depth; // 0x2C
+    long havok_thread_count; // 0x30
+};
+
 /* ---------- prototypes */
 
+extern s_havok_constants const * get_havok_constants(void);
 extern void havok_prepare_fpu_for_update(void);
 extern void havok_restore_fpu_from_update(void);
 extern c_environment_surface_shape const * havok_get_environment_surface_shape(long structure_bsp_index);

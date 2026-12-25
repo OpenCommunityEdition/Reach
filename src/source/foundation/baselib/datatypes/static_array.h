@@ -117,6 +117,13 @@ public:
     }
 
     template<typename t_index>
+    t_type & element(t_index index)
+    {
+        assert_tag_debug_untracked_jul_11_2011(29, valid(index));
+        return m_elements[index];
+    }
+
+    template<typename t_index>
     static bool valid(t_index index)
     {
         return index >= 0 && index < k_element_count;

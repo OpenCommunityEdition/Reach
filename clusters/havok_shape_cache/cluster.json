@@ -1,0 +1,138 @@
+{
+  "cluster": "havok_shape_cache",
+  "description": "Havok collision surface shape cache (18 functions, 4396B .text)",
+  "tus": [
+    "src/source/omaha/physics/havok_shape_cache.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_shape_cache.h"
+  ],
+  "functions": [
+    {
+      "name": "havok_shape_cache_initialize",
+      "symbol": "?havok_shape_cache_initialize@@YAXXZ",
+      "rva": "0x83470c78",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "havok_shape_cache_dispose",
+      "symbol": "?havok_shape_cache_dispose@@YAXXZ",
+      "rva": "0x83470d68",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "havok_shape_cache_get",
+      "symbol": "?havok_shape_cache_get@@YA_NJIPAPAVc_collision_surface_shape@@@Z",
+      "rva": "0x83470df8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "havok_shape_cache_update",
+      "symbol": "?havok_shape_cache_update@@YAXXZ",
+      "rva": "0x83470fd8",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "havok_shape_cache_allocate",
+      "symbol": "?havok_shape_cache_allocate@@YAPAVc_collision_surface_shape@@JI@Z",
+      "rva": "0x834712b0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "havok_shape_cache_find_allocation_slot",
+      "symbol": "?havok_shape_cache_find_allocation_slot@@YAJXZ",
+      "rva": "0x83471500",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "havok_shape_cache_remove_element",
+      "symbol": "?havok_shape_cache_remove_element@@YAXJ@Z",
+      "rva": "0x83471710",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "havok_shape_cache_hash",
+      "symbol": "?havok_shape_cache_hash@@YAJJI@Z",
+      "rva": "0x834718f0",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "element@J",
+      "symbol": "??$element@J@?$s_static_array@F$0BAAA@@@QAAAAFJ@Z",
+      "rva": "0x83471a08",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_havok_shape_cache_header@@$0CAA@@@QAAAAUs_havok_shape_cache_header@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_havok_shape_cache_header@@$0CAA@@@QAAAAUs_havok_shape_cache_header@@J@Z",
+      "rva": "0x83471a90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_havok_shape_cache_element@@$0CAA@@@QAAAAUs_havok_shape_cache_element@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_havok_shape_cache_element@@$0CAA@@@QAAAAUs_havok_shape_cache_element@@J@Z",
+      "rva": "0x83471b18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "element@J",
+      "symbol": "??$element@J@?$s_static_array@Us_havok_shape_cache_header@@$0CAA@@@QAAAAUs_havok_shape_cache_header@@J@Z",
+      "rva": "0x83471ba0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "??$?AF@?$s_static_array@Us_havok_shape_cache_header@@$0CAA@@@QAAAAUs_havok_shape_cache_header@@F@Z",
+      "symbol": "??$?AF@?$s_static_array@Us_havok_shape_cache_header@@$0CAA@@@QAAAAUs_havok_shape_cache_header@@F@Z",
+      "rva": "0x83471c28",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_havok_shape_cache_header@@$0CAA@@@SA_NJ@Z",
+      "rva": "0x83471cb8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_havok_shape_cache_element@@$0CAA@@@SA_NJ@Z",
+      "rva": "0x83471cf8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "valid@F",
+      "symbol": "??$valid@F@?$s_static_array@Us_havok_shape_cache_header@@$0CAA@@@SA_NF@Z",
+      "rva": "0x83471d38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "s_havok_shape_cache_globals_ctor",
+      "symbol": "??0s_havok_shape_cache_globals@@QAA@XZ",
+      "rva": "0x83471d78",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    },
+    {
+      "name": "__Eg_havok_shape_cache_globals",
+      "symbol": "??__Eg_havok_shape_cache_globals@@YAXXZ",
+      "rva": "0x84fd5f48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/havok_shape_cache.cpp"
+    }
+  ]
+}

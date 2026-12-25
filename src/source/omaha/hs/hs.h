@@ -6,7 +6,15 @@
 
 /* ---------- constants */
 
-enum e_hs_type; // $todo define here
+enum e_hs_type
+{
+    _hs_unparsed = 0,
+    _hs_special_form = 1,
+    _hs_function_name = 2,
+    _hs_passthrough = 3,
+    _hs_type_void = 4,
+    // $todo define the remaining types here
+};
 
 /* ---------- definitions */
 
@@ -33,7 +41,7 @@ struct hs_global_external
 // long hs_seconds_to_ticks(float);
 // void hs_recompile(void);
 // void hs_update(void);
-// void hs_node_gc(void);
+extern void hs_node_gc(void);
 // struct hs_function_definition const * hs_function_get(short);
 // short hs_find_script_by_name(long, short);
 // short hs_find_tag_reference_by_index(long);
@@ -78,21 +86,21 @@ extern hs_global_external * hs_global_external_get(short global_index);
 // void hs_build_source_directory(char const *, char *, long, char *, long);
 // bool hs_compile_register_error_listener(class c_hs_compile_error_listener *);
 // void hs_compile_unregister_error_listener(class c_hs_compile_error_listener *);
-// void hs_compile_source_error(char const *, char const *, char const *, char const *);
+extern void hs_compile_source_error(char const * file_name, char const * error_message, char const * error_source, char const * source);
 // void hs_help(char const *);
 // void hs_doc(void);
 // void hs_get_function_parameters_string(short, char *, long);
 // void hs_get_function_documentation_string(short, char *, long);
 // bool char_is_delimiter(char, char const *);
-// void hs_validify_expression(char const *, char *, long);
+extern void hs_validify_expression(char const * expression, char * out_valid_expression, long expression_length);
 // bool hs_compile_and_evaluate(enum e_event_level, char const *, char const *, bool);
 extern bool hs_compile_and_evaluate_no_networking(enum e_event_level, char const *, char const *, bool);
 // void hs_make_interactive_scripts_deterministic(bool);
 // bool hs_get_interactive_scripts_deterministic(void);
 extern void hs_set_executing_determinized_script(bool);
 // bool hs_get_executing_determinized_script(void);
-// bool hs_compile_and_evaluate_result(enum e_event_level, char const *, char const *, bool, bool, long *, enum e_hs_type *);
-// void hs_result_coerce_to_native(long *, enum e_hs_type *);
+extern bool hs_compile_and_evaluate_result(enum e_event_level event_level, char const * source, char const * expression, bool interactive, bool deterministic, long * out_result, enum e_hs_type * out_result_type);
+extern void hs_result_coerce_to_native(long * result, enum e_hs_type * result_type);
 // void hs_rebuild_and_compile(char *, long, bool);
 // void resize_scenario_syntax_data(long);
 // public: c_wrapped_array<char>::ctor<4096>(char (&)[4096]);

@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool hs_process_remote_command(char const * command_string);
+
 /* ---------- globals */
 
 /* ---------- public code */

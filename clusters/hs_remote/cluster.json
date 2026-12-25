@@ -1,0 +1,22 @@
+{
+  "cluster": "hs_remote",
+  "description": "Halo script remote command execution (1 functions, 128B .text)",
+  "tus": [
+    "src/source/omaha/hs/remote/hs_remote.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/hs/remote/hs_remote.h"
+  ],
+  "functions": [
+    {
+      "name": "hs_process_remote_command",
+      "symbol": "?hs_process_remote_command@@YA_NPBD@Z",
+      "rva": "0x84c34480",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/hs/remote/hs_remote.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/hs/remote/hs_remote.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

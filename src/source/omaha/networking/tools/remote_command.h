@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void remote_command_send_hs_result(long result, long result_type);
+
 /* ---------- globals */
 
 /* ---------- public code */

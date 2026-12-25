@@ -4,11 +4,16 @@
 
 /* ---------- headers */
 
+#include "omaha\sound\sound_definitions.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern bool platform_sound_valid_sound_definition_pc(sound_definition const * definition);
+extern bool platform_sound_should_reimport_sound_definition_pc(sound_definition const * definition);
 
 /* ---------- globals */
 

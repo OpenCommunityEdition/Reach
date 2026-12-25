@@ -1,0 +1,33 @@
+{
+  "cluster": "sound_dsound_pc",
+  "description": "PC sound definition validity checks (3 functions, 168B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_dsound_pc.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_dsound_pc.h"
+  ],
+  "functions": [
+    {
+      "name": "platform_sound_valid_sound_definition_pc",
+      "symbol": "?platform_sound_valid_sound_definition_pc@@YA_NPBUsound_definition@@@Z",
+      "rva": "0x8332fed0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/sound/sound_dsound_pc.cpp"
+    },
+    {
+      "name": "platform_sound_should_reimport_sound_definition_pc",
+      "symbol": "?platform_sound_should_reimport_sound_definition_pc@@YA_NPBUsound_definition@@@Z",
+      "rva": "0x8332ff30",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/sound/sound_dsound_pc.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fb6400",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_dsound_pc.cpp"
+    }
+  ]
+}

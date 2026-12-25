@@ -16,10 +16,15 @@
 
 /* ---------- definitions */
 
+struct s_datum_header
+{
+    short identifier;
+};
+
 struct s_data_array
 {
     s_static_string<32> name;
-    long size;
+    unsigned int size;
     long alignment_bits;
     long maximum_count;
     bool m_unknown2C;

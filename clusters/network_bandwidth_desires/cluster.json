@@ -1,0 +1,61 @@
+{
+  "cluster": "network_bandwidth_desires",
+  "description": "Channel bandwidth desire accessors and quality queries (7 functions, 92B .text)",
+  "tus": [
+    "src/source/networkinglib/network_bandwidth_desires.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/network_bandwidth_desires.h"
+  ],
+  "functions": [
+    {
+      "name": "network_bandwidth_desires_set",
+      "symbol": "?network_bandwidth_desires_set@@YAXJPBUs_channel_bandwidth_desires@@@Z",
+      "rva": "0x82a8b580",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp"
+    },
+    {
+      "name": "network_bandwidth_desires_get",
+      "symbol": "?network_bandwidth_desires_get@@YAPBUs_channel_bandwidth_desires@@J@Z",
+      "rva": "0x82a8b590",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp"
+    },
+    {
+      "name": "network_bandwidth_desires_clear",
+      "symbol": "?network_bandwidth_desires_clear@@YAXJ@Z",
+      "rva": "0x82a8b5a0",
+      "size_bytes": 8,
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp"
+    },
+    {
+      "name": "add@s_channel_bandwidth_desires",
+      "symbol": "?add@s_channel_bandwidth_desires@@QAAXPBU1@@Z",
+      "rva": "0x82a8b5a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp"
+    },
+    {
+      "name": "scale@s_channel_bandwidth_desires",
+      "symbol": "?scale@s_channel_bandwidth_desires@@QAAXM@Z",
+      "rva": "0x82a8b5b8",
+      "size_bytes": 12,
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp"
+    },
+    {
+      "name": "get_approximate_quality@s_channel_bandwidth_desires",
+      "symbol": "?get_approximate_quality@s_channel_bandwidth_desires@@QBAMJ@Z",
+      "rva": "0x82a8b5c8",
+      "size_bytes": 20,
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp"
+    },
+    {
+      "name": "get_bits_required_to_reach_quality@s_channel_bandwidth_desires",
+      "symbol": "?get_bits_required_to_reach_quality@s_channel_bandwidth_desires@@QBAJM@Z",
+      "rva": "0x82a8b5e0",
+      "size_bytes": 16,
+      "tu_file": "src/source/networkinglib/network_bandwidth_desires.cpp"
+    }
+  ]
+}

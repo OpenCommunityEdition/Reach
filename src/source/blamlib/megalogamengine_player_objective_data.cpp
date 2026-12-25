@@ -1,6 +1,9 @@
 /* ---------- headers */
 
 #include "blamlib\megalogamengine_player_objective_data.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game_time.h"
+#include "omaha\memory\bitstream.h"
 
 /* ---------- constants */
 
@@ -12,44 +15,54 @@
 
 /* ---------- public code */
 
+void s_player_objective_data::initialize(void)
+{
+    m_title.initialize();
+    m_allegiance_icon_index = NONE;
+    m_description.initialize();
+    m_last_changed_time = NONE;
+}
+
+bool s_player_objective_data::build_update(s_player_objective_data *update) const
+{
+    bool changed = false;
+    if (update->m_title != m_title ||
+        update->m_allegiance_icon_index != m_allegiance_icon_index ||
+        update->m_description != m_description)
+    {
+        changed = true;
+        update->m_title = m_title;
+        update->m_allegiance_icon_index = m_allegiance_icon_index;
+        update->m_description = m_description;
+    }
+    return changed;
+}
+
+void s_player_objective_data::apply_update(s_player_objective_data const *update)
+{
+    if (update->m_title != m_title ||
+        update->m_allegiance_icon_index != m_allegiance_icon_index ||
+        update->m_description != m_description)
+    {
+        m_last_changed_time = game_time_get();
+        m_title = update->m_title;
+        m_allegiance_icon_index = update->m_allegiance_icon_index;
+        m_description = update->m_description;
+    }
+}
+
+void s_player_objective_data::encode(c_bitstream *packet) const
+{
+    m_title.encode(packet);
+    packet->write_index<128>("allegiance-icon-index", m_allegiance_icon_index);
+    m_description.encode(packet);
+}
+
+void s_player_objective_data::decode(c_bitstream *packet)
+{
+    m_title.decode(packet);
+    m_allegiance_icon_index = packet->read_index<128>("allegiance-icon-index");
+    m_description.decode(packet);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: void s_player_objective_data::initialize(void);
-// public: bool s_player_objective_data::build_update(struct s_player_objective_data *) const;
-// public: void s_player_objective_data::apply_update(struct s_player_objective_data const *);
-// public: void s_player_objective_data::encode(class c_bitstream *) const;
-// public: void s_player_objective_data::decode(class c_bitstream *);
-// public: void c_bitstream::write_index<128, long>(char const *, long);
-
-//public: void s_player_objective_data::initialize(void)
-//{
-//    mangled_ppc("?initialize@s_player_objective_data@@QAAXXZ");
-//};
-
-//public: bool s_player_objective_data::build_update(struct s_player_objective_data *) const
-//{
-//    mangled_ppc("?build_update@s_player_objective_data@@QBA_NPAU1@@Z");
-//};
-
-//public: void s_player_objective_data::apply_update(struct s_player_objective_data const *)
-//{
-//    mangled_ppc("?apply_update@s_player_objective_data@@QAAXPBU1@@Z");
-//};
-
-//public: void s_player_objective_data::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@s_player_objective_data@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void s_player_objective_data::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@s_player_objective_data@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_bitstream::write_index<128, long>(char const *, long)
-//{
-//    mangled_ppc("??$write_index@$0IA@J@c_bitstream@@QAAXPBDJ@Z");
-//};
-

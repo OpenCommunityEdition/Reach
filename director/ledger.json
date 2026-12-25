@@ -2616,5 +2616,41 @@
     "unique_bodies": 3041,
     "commit_sha": "a659d23b141e5155391c6df220dcdcc86329a12b",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu8-fire-teams-01",
+    "timestamp_utc": "2026-12-25T03:25:57.875852+00:00",
+    "worker": "agy",
+    "cluster": "fire_teams",
+    "clusters": [
+      "fire_teams"
+    ],
+    "allowed_files": [
+      "src/source/omaha/game/fire_teams.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "ANTI_CHEAT_GATE",
+    "reason": "Anti-cheat failed with 1 violation(s): dummy_fixture_hook @ src/source/omaha/text/font_cache.h:8 -> virtual void dummy_virtual(void) {}",
+    "touched_files": [
+      "src/source/omaha/game/fire_teams.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 161067,
+    "usage": {
+      "input_tokens": 116911,
+      "output_tokens": 25434,
+      "thinking_tokens": 1290,
+      "cache_read_tokens": 257471,
+      "total_tokens": 142345
+    },
+    "conversation_id": "30d3c4fe-6ebe-4f5b-9032-c866ac475fdf",
+    "baseline_verified_text_bytes": 1167160,
+    "after_verified_text_bytes": 1167160,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

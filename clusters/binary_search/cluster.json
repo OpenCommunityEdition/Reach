@@ -1,0 +1,26 @@
+{
+  "cluster": "binary_search",
+  "description": "foundation baselib binary_search (2 functions, 704B .text)",
+  "tus": [
+    "src/source/foundation/baselib/algorithms/binary_search.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/algorithms/binary_search.h"
+  ],
+  "functions": [
+    {
+      "name": "binary_search_4byte",
+      "symbol": "?binary_search_4byte@@YAJJPBJJQ6AJJJPBX@Z1@Z",
+      "rva": "0x8372fa08",
+      "size_bytes": 348,
+      "tu_file": "src/source/foundation/baselib/algorithms/binary_search.cpp"
+    },
+    {
+      "name": "binary_search_elements",
+      "symbol": "?binary_search_elements@@YAJPBX0JIQ6AJ000@Z0@Z",
+      "rva": "0x8372fb68",
+      "size_bytes": 356,
+      "tu_file": "src/source/foundation/baselib/algorithms/binary_search.cpp"
+    }
+  ]
+}

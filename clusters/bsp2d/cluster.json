@@ -1,0 +1,68 @@
+{
+  "cluster": "bsp2d",
+  "description": "2D BSP point tests (small and large) (8 functions, 1376B .text)",
+  "tus": [
+    "src/source/omaha/physics/bsp2d.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/bsp2d.h"
+  ],
+  "functions": [
+    {
+      "name": "bsp2d_test_point_node_offset",
+      "symbol": "?bsp2d_test_point_node_offset@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347b9a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    },
+    {
+      "name": "bsp2d_test_point_node_offset",
+      "symbol": "?bsp2d_test_point_node_offset@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347b9d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    },
+    {
+      "name": "bsp2d_test_point",
+      "symbol": "?bsp2d_test_point@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347ba10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    },
+    {
+      "name": "bsp2d_test_point",
+      "symbol": "?bsp2d_test_point@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347ba48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    },
+    {
+      "name": "bsp2d_test_point_node_offset_internal@Us_small_bsp2d_types",
+      "symbol": "??$bsp2d_test_point_node_offset_internal@Us_small_bsp2d_types@@@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347ba80",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    },
+    {
+      "name": "bsp2d_test_point_node_offset_internal@Us_large_bsp2d_types",
+      "symbol": "??$bsp2d_test_point_node_offset_internal@Us_large_bsp2d_types@@@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347bbe0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    },
+    {
+      "name": "bsp2d_test_point_internal@Us_small_bsp2d_types",
+      "symbol": "??$bsp2d_test_point_internal@Us_small_bsp2d_types@@@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347bd38",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    },
+    {
+      "name": "bsp2d_test_point_internal@Us_large_bsp2d_types",
+      "symbol": "??$bsp2d_test_point_internal@Us_large_bsp2d_types@@@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z",
+      "rva": "0x8347be20",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/physics/bsp2d.cpp"
+    }
+  ]
+}

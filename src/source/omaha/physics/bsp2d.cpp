@@ -1,5 +1,8 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\physics\\bsp2d.cpp"
+
 /* ---------- headers */
 
+#include "omaha\cseries\cseries.h"
 #include "omaha\physics\bsp2d.h"
 
 /* ---------- constants */
@@ -8,60 +11,75 @@
 
 /* ---------- prototypes */
 
+template<typename t_bsp2d_types>
+long bsp2d_test_point_node_offset_internal(typename t_bsp2d_types::t_bsp const * bsp, real_point2d const * point, long root_index);
+
+template<typename t_bsp2d_types>
+long bsp2d_test_point_internal(typename t_bsp2d_types::t_bsp const * bsp, real_point2d const * point, long child_index);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
+long bsp2d_test_point_node_offset(bsp2d const * bsp, real_point2d const * point, long root_index)
+{
+    return bsp2d_test_point_node_offset_internal<s_small_bsp2d_types>(bsp, point, root_index);
+}
+
+long bsp2d_test_point_node_offset(large_bsp2d const * bsp, real_point2d const * point, long root_index)
+{
+    return bsp2d_test_point_node_offset_internal<s_large_bsp2d_types>(bsp, point, root_index);
+}
+
+long bsp2d_test_point(bsp2d const * bsp, real_point2d const * point, long child_index)
+{
+    return bsp2d_test_point_internal<s_small_bsp2d_types>(bsp, point, child_index);
+}
+
+long bsp2d_test_point(large_bsp2d const * bsp, real_point2d const * point, long child_index)
+{
+    return bsp2d_test_point_internal<s_large_bsp2d_types>(bsp, point, child_index);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+template<typename t_bsp2d_types>
+long bsp2d_test_point_node_offset_internal(typename t_bsp2d_types::t_bsp const * bsp, real_point2d const * point, long root_index)
+{
+    if (t_bsp2d_types::bsp2d_child_index_is_node(root_index))
+    {
+        long root_node_index = t_bsp2d_types::bsp2d_node_index_from_child_index(root_index);
+        long child = 0;
 
-// long bsp2d_test_point_node_offset(struct bsp2d const *, union real_point2d const *, long);
-// long bsp2d_test_point_node_offset(struct large_bsp2d const *, union real_point2d const *, long);
-// long bsp2d_test_point(struct bsp2d const *, union real_point2d const *, long);
-// long bsp2d_test_point(struct large_bsp2d const *, union real_point2d const *, long);
-// long bsp2d_test_point_node_offset_internal<struct s_small_bsp2d_types>(struct bsp2d const *, union real_point2d const *, long);
-// long bsp2d_test_point_node_offset_internal<struct s_large_bsp2d_types>(struct large_bsp2d const *, union real_point2d const *, long);
-// long bsp2d_test_point_internal<struct s_small_bsp2d_types>(struct bsp2d const *, union real_point2d const *, long);
-// long bsp2d_test_point_internal<struct s_large_bsp2d_types>(struct large_bsp2d const *, union real_point2d const *, long);
+        do
+        {
+            root_node_index += t_bsp2d_types::bsp2d_node_index_from_child_index(child);
 
-//long bsp2d_test_point_node_offset(struct bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("?bsp2d_test_point_node_offset@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z");
-//};
+            typename t_bsp2d_types::t_node const * node = t_bsp2d_types::bsp2d_get_node(bsp, root_node_index);
+            float d = plane2d_distance_to_point(&node->plane, point);
 
-//long bsp2d_test_point_node_offset(struct large_bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("?bsp2d_test_point_node_offset@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z");
-//};
+            child = node->child_indices[d >= 0.0f ? 1 : 0];
+        }
+        while (t_bsp2d_types::bsp2d_child_index_is_node(child));
 
-//long bsp2d_test_point(struct bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("?bsp2d_test_point@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z");
-//};
+        return child != NONE ? t_bsp2d_types::bsp2d_leaf_index_from_child_index(child) : NONE;
+    }
+    else
+    {
+        return root_index != NONE ? t_bsp2d_types::bsp2d_leaf_index_from_child_index(root_index) : NONE;
+    }
+}
 
-//long bsp2d_test_point(struct large_bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("?bsp2d_test_point@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z");
-//};
+template<typename t_bsp2d_types>
+long bsp2d_test_point_internal(typename t_bsp2d_types::t_bsp const * bsp, real_point2d const * point, long child_index)
+{
+    while (t_bsp2d_types::bsp2d_child_index_is_node(child_index))
+    {
+        typename t_bsp2d_types::t_node const * node = t_bsp2d_types::bsp2d_get_node(bsp, t_bsp2d_types::bsp2d_node_index_from_child_index(child_index));
+        float d = plane2d_distance_to_point(&node->plane, point);
 
-//long bsp2d_test_point_node_offset_internal<struct s_small_bsp2d_types>(struct bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("??$bsp2d_test_point_node_offset_internal@Us_small_bsp2d_types@@@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z");
-//};
+        child_index = node->child_indices[d >= 0.0f ? 1 : 0];
+    }
 
-//long bsp2d_test_point_node_offset_internal<struct s_large_bsp2d_types>(struct large_bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("??$bsp2d_test_point_node_offset_internal@Us_large_bsp2d_types@@@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z");
-//};
-
-//long bsp2d_test_point_internal<struct s_small_bsp2d_types>(struct bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("??$bsp2d_test_point_internal@Us_small_bsp2d_types@@@@YAJPBUbsp2d@@PBTreal_point2d@@J@Z");
-//};
-
-//long bsp2d_test_point_internal<struct s_large_bsp2d_types>(struct large_bsp2d const *, union real_point2d const *, long)
-//{
-//    mangled_ppc("??$bsp2d_test_point_internal@Us_large_bsp2d_types@@@@YAJPBUlarge_bsp2d@@PBTreal_point2d@@J@Z");
-//};
-
+    return child_index != NONE ? t_bsp2d_types::bsp2d_leaf_index_from_child_index(child_index) : NONE;
+}

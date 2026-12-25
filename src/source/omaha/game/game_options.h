@@ -95,6 +95,9 @@ enum e_game_matchmaking_options_flags
 
 enum e_network_game_simulation_protocol
 {
+    _network_game_simulation_protocol_none = 0,
+    _network_game_simulation_protocol_synchronous = 1,
+    _network_game_simulation_protocol_distributed = 2,
     k_network_game_simulation_protocol_count = 3
 };
 

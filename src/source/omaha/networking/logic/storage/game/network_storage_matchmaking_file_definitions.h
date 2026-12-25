@@ -259,9 +259,14 @@ public:
     bool is_ranked(void) const;
     bool get_games_use_syncronous_networking(void) const;
     long roll_jackpot(void) const;
+    bool is_team_matching_enabled(void) const;
     long get_maximum_player_count(void) const;
     long get_team_matchmaking_team_size(void) const;
     long get_gather_give_up_seconds(void) const;
+    long get_jackpot_minimum_time_seconds(void) const
+    {
+        return unknown430;
+    }
 };
 
 struct s_hopper_category

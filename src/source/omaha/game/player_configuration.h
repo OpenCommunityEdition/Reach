@@ -6,6 +6,7 @@
 
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\network_banhammer.h"
+#include "omaha\networking\network_game_definitions.h"
 
 /* ---------- constants */
 
@@ -59,7 +60,9 @@ struct s_player_configuration_from_client
             unsigned __int64 player_xuid;
             unsigned char m_pad_28[0x50 - 0x28];
             c_flags_no_init<e_player_configuration_from_client_flags, unsigned short, k_player_configuration_from_client_flag_count> flags;
-            unsigned char m_pad_52[0x0C];
+            unsigned char m_pad_52[0x08];
+            c_flags_no_init<e_bungienet_user_flags, unsigned short, k_bungienet_user_flag_count> bungienet_user_flags; // 0x5A
+            unsigned char m_pad_5C[2];
             c_flags_no_init<e_network_banhammer_ban_flags, unsigned short, 16> ban_flags;
             unsigned char m_pad_60[0x58];
         };

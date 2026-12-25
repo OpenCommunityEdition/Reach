@@ -21,6 +21,7 @@ enum e_network_banhammer_cheat_flags
 
 /* ---------- prototypes */
 
+extern void network_banhammer_set_controller_repeated_play_coefficient(enum e_controller_index controller_index, long repeated_play_coefficient);
 extern void network_banhammer_local_box_caught_cheating(c_flags<e_network_banhammer_cheat_flags, unsigned char, k_network_banhammer_cheat_flag_count> flags);
 
 /* ---------- globals */

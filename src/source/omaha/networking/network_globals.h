@@ -22,7 +22,9 @@ struct s_network_globals
     bool m_security_challenges_never_timeout;
     unsigned char m_pad_61[366 - 97];
     bool m_bandwidth_tracking_minimum_duration_disabled;
-    unsigned char m_pad_16F[379 - 367];
+    unsigned char m_pad_16F[372 - 367];
+    long m_matchmaking_jackpot_override; // 0x174
+    unsigned char m_pad_178[379 - 376];
     bool m_send_logging_enabled;
 };
 

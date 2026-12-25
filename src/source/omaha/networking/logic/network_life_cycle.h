@@ -24,7 +24,10 @@ enum e_life_cycle_session_type
 enum e_life_cycle_state
 {
     _life_cycle_state_none = 0,
+    _life_cycle_state_pre_game = 1,
+    _life_cycle_state_start_game = 2,
     _life_cycle_state_in_game = 5,
+    _life_cycle_state_joining = 6,
     _life_cycle_state_matchmaking_start = 7,
     _life_cycle_state_matchmaking_recycle = 8,
     _life_cycle_state_matchmaking_find_and_assemble_team = 9,
@@ -57,6 +60,14 @@ enum e_life_cycle_disbanding_reason
     _life_cycle_disbanding_reason_cant_update_posse = 3,
     _life_cycle_disbanding_reason_cant_update_group = 4,
     _life_cycle_disbanding_reason_missing_session_parameters = 5,
+    _life_cycle_disbanding_reason_composition_invalid = 6,
+    _life_cycle_disbanding_reason_recycle_idle_controller = 7,
+    _life_cycle_disbanding_reason_recycle_cant_start_matchmaking = 8,
+    _life_cycle_disbanding_reason_recycle_failed_to_create_group = 9,
+    _life_cycle_disbanding_reason_recycle_failed_to_create_group_preconditions = 10,
+    _life_cycle_disbanding_reason_recycle_group_became_unestablished = 11,
+    _life_cycle_disbanding_reason_recycle_peers_failed_to_join_group = 12,
+    _life_cycle_disbanding_reason_recycle_waiting_for_sync = 13,
     k_life_cycle_disbanding_reason_count = 34
 };
 

@@ -33,6 +33,7 @@ class c_network_session_parameters;
 extern void main_game_reload_map(char const * zone_set_name);
 extern bool main_game_change_in_progress(void);
 extern bool main_game_reset_in_progress(void);
+extern bool main_game_loaded_map(void);
 extern void main_game_change(s_game_options const * options);
 extern void main_save_and_exit_campaign_immediately(void);
 extern void main_menu_launch(void);

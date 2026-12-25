@@ -43,20 +43,30 @@ public:
     static void session_host_abort_matchmaking(c_network_session * session);
     static void disband_session(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
     static void return_session_to_pre_game(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
+    static void return_session_to_matchmaking_start(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
     static void return_session_to_matchmaking_recycle(c_network_session * session, e_life_cycle_disbanding_reason disbanding_reason);
     static bool session_state_valid_for_current_hopper(c_network_session const * session);
     static bool session_composition_valid_for_current_hopper(c_network_session const * session, e_life_cycle_session_type session_type);
+    static bool session_peers_established_in_session(c_network_session const * session, c_network_session const * target_session);
     static bool session_has_full_team_for_team_matchmaking(c_network_session const * session);
     static void get_matchmaking_progress_for_search(c_network_session const * session, s_life_cycle_matchmaking_progress * progress);
     static void update_search_progress(c_network_session * session, c_life_cycle_component_search const * component_search, c_network_session const * group_session, s_life_cycle_qos_listener_data * qos_listener_data);
     static void update_gather_progress(c_network_session * session, long gather_start_time, c_network_session const * qos_session, s_life_cycle_qos_listener_data * qos_listener_data);
     static void update_matchmaking_search_criteria(c_network_session * session, e_life_cycle_session_type session_type, c_network_session * party_session, e_life_cycle_session_type party_session_type, bool a5);
+    static void matchmaking_update_required_files_for_hopper(c_network_session const * session);
     static e_life_cycle_state session_get_life_cycle_state(c_network_session const * session);
     static long session_get_life_cycle_state_token(c_network_session const * session);
     static e_life_cycle_mode session_get_life_cycle_mode(c_network_session const * session);
     static e_life_cycle_disbanding_reason session_get_life_cycle_disbanding_reason(c_network_session const * session);
     static e_life_cycle_state_transition_type update_sleeping_squad_for_state_transition(c_life_cycle_state_manager * manager);
     static e_life_cycle_state_transition_type update_sleeping_posse_for_state_transition(c_life_cycle_state_manager * manager);
+    static e_life_cycle_state_transition_type update_for_state_token_changes(
+        c_life_cycle_state_manager * manager,
+        long state_token,
+        c_network_session const * session,
+        e_life_cycle_state state,
+        long entry_data_size,
+        void const * entry_data);
     static void update_role_for_find_and_assemble(
         c_network_session * session,
         e_life_cycle_matchmaking_role * role,

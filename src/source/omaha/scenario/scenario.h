@@ -167,6 +167,15 @@ extern long global_scenario_index_get(void);
 // long global_scenario_game_globals_index_get(void);
 // struct scenario * global_scenario_get_internal(bool);
 // bool game_tag_defense_enabled(void);
+class c_game_tag_defense_push_scope
+{
+public:
+    c_game_tag_defense_push_scope(bool enabled);
+    ~c_game_tag_defense_push_scope(void);
+
+private:
+    bool m_enabled;
+};
 // struct scenario * global_scenario_get(void);
 // struct scenario * global_scenario_try_and_get(void);
 // struct s_game_globals * scenario_get_game_globals(void);

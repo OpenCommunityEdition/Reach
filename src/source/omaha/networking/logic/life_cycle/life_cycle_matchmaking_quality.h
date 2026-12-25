@@ -10,6 +10,7 @@
 
 /* ---------- definitions */
 
+struct s_machine_locality;
 struct s_matchmaking_session_properties;
 struct s_online_session_search_parameters;
 
@@ -19,6 +20,12 @@ public:
     void set_aborted(e_life_cycle_disbanding_reason disbanding_reason);
     void set_role_searching(void);
     void set_role_gathering(void);
+    void initialize(bool a1);
+    void set_posse_data(
+        s_matchmaking_session_properties const * session_properties,
+        s_online_session_search_parameters const * search_parameters,
+        long locality_count,
+        s_machine_locality * localities);
     void set_joined_group_data(
         s_matchmaking_session_properties const * session_properties,
         s_online_session_search_parameters const * search_parameters,

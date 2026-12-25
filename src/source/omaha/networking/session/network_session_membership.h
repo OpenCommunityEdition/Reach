@@ -10,6 +10,7 @@
 #include "omaha\input\controllers.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\game\players.h"
+#include "omaha\networking\logic\storage\game\network_storage_machine_file_definitions.h"
 #include "omaha\networking\transport\transport_security.h"
 
 /* ---------- constants */
@@ -27,6 +28,42 @@ enum e_network_session_peer_state
     k_network_session_peer_state_count
 };
 
+enum e_network_session_peer_properties_status_flags
+{
+    _network_session_peer_properties_status_game_stats_written_bit = 0,
+    _network_session_peer_properties_status_match_ready_to_start_bit = 1,
+    _network_session_peer_properties_status_match_ready_to_recycle_bit = 2,
+    _network_session_peer_properties_status_match_posse_started_bit = 3,
+    _network_session_peer_properties_status_match_posse_start_failed_bit = 4,
+    _network_session_peer_properties_status_match_arbitration_succeeded_bit = 5,
+    _network_session_peer_properties_status_match_arbitration_failed_bit = 6,
+    _network_session_peer_properties_status_match_teams_selected_bit = 7,
+    _network_session_peer_properties_status_match_repeated_play_set_bit = 8,
+    _network_session_peer_properties_status_match_started_bit = 9,
+    _network_session_peer_properties_status_match_start_failed_bit = 10,
+    _network_session_peer_properties_status_match_initial_stats_written_bit = 11,
+    _network_session_peer_properties_status_match_initial_stats_write_failed_bit = 12,
+    _network_session_peer_properties_status_match_stats_written_bit = 13,
+    _network_session_peer_properties_status_match_rematch_client_bit = 14,
+    _network_session_peer_properties_status_match_rematch_host_bit = 15,
+    _network_session_peer_properties_status_match_rematch_complete_bit = 16,
+    _network_session_peer_properties_status_match_host_selection_complete_bit = 17,
+    _network_session_peer_properties_status_match_post_match_countdown_bit = 18,
+    _network_session_peer_properties_status_match_idle_controller_bit = 19,
+    _network_session_peer_properties_status_match_ready_for_next_match_bit = 20,
+    _network_session_peer_properties_status_match_request_sync_bit = 21,
+    _network_session_peer_properties_status_match_acknowledge_sync_bit = 22,
+    _network_session_peer_properties_status_match_simulation_aborted_bit = 23,
+    k_network_session_peer_properties_status_flags_count = 24
+};
+
+enum e_peer_property_flag_test_type
+{
+    _peer_property_flag_test_all_peers = 0,
+    _peer_property_flag_test_host = 1,
+    _peer_property_flag_test_all_peers_but_host = 2
+};
+
 /* ---------- definitions */
 
 struct s_network_message_membership_update;
@@ -40,7 +77,9 @@ struct s_network_session_peer
     unsigned long m_creation_timestamp;
     unsigned char m_pad_30[0x04];
     wchar_t name[16];
-    unsigned char m_pad_54[0x140 - 0x54];
+    unsigned char m_pad_54[0x10C - 0x54];
+    s_machine_locality locality; // 0x10C
+    unsigned char m_pad_118[0x140 - 0x118];
     unsigned __int64 join_nonce;
     unsigned char m_pad_148[0x164 - 0x148];
     long user_player_indices[4];
@@ -108,6 +147,8 @@ public:
         return get_peer(peer_index)->connection_state == _network_session_peer_state_reestablishing;
     }
     bool is_remote_peer(long peer_index) const;
+    bool peer_property_flag_test(e_peer_property_flag_test_type test_type, e_network_session_peer_properties_status_flags flag) const;
+    bool peer_property_flag_test_any_peer(e_network_session_peer_properties_status_flags flag) const;
     long get_peer_count(void) const;
     long get_player_count(void) const;
     long get_established_peer_count(void) const;

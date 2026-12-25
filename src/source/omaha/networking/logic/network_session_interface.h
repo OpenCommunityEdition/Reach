@@ -15,8 +15,21 @@
 class c_game_variant;
 class c_map_variant;
 
+struct s_transport_qos_result;
+enum e_online_nat_type;
+
 /* ---------- prototypes */
 
+extern void network_session_interface_set_peer_status_flag(e_network_session_peer_properties_status_flags flag, bool enable);
+extern bool network_session_interface_test_peer_status_flag(e_network_session_peer_properties_status_flags flag);
+extern void network_session_interface_clear_peer_status_flags(void);
+extern void network_session_interface_clear_matchmaking_team_nonce(void);
+extern bool network_session_interface_get_live_connection_info(s_transport_qos_result * live_service_qos_out, e_online_nat_type * nat_type_out, long * a3);
+extern bool network_session_interface_get_local_user_properties(
+    e_output_user_index output_user_index,
+    e_controller_index * controller_index_out,
+    s_player_configuration * player_configuration_out,
+    s_player_voice_settings * player_voice_settings_out);
 extern bool network_squad_session_set_game_variant(c_game_variant const * game_variant);
 extern bool network_squad_session_set_map_variant(c_map_variant const * map_variant);
 extern e_gui_game_mode network_squad_session_get_ui_game_mode(void);

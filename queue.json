@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T08:41:21Z",
+  "updated_at": "2026-12-25T08:46:07Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -2976,6 +2976,132 @@
       "text_bytes": 5152,
       "commit": "e0e3a18",
       "batch": "claude-batch-03"
+    },
+    {
+      "cluster": "bitmap_tag_definition",
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tag_definition.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 984,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "file_self_track",
+      "tu_file": "src/source/omaha/tag_files/self_tracking/file_self_track.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "text_bytes": 68,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "hs_scenario_definitions",
+      "tu_file": "src/source/omaha/hs/hs_scenario_definitions.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 1276,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "single_tag_instance_reloader",
+      "tu_file": "src/source/omaha/tag_files/single_tag_instance_reloader.cpp",
+      "matched_functions": 64,
+      "total_functions": 64,
+      "text_bytes": 6808,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_dependency_definitions",
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_definitions.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "text_bytes": 1168,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_field_editor_defaults",
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_field_editor_defaults.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "text_bytes": 856,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_group_files",
+      "tu_file": "src/source/omaha/tag_files/tag_group_files.cpp",
+      "matched_functions": 91,
+      "total_functions": 91,
+      "text_bytes": 15456,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_group_layout",
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout.cpp",
+      "matched_functions": 75,
+      "total_functions": 75,
+      "text_bytes": 6224,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_group_layout_layout",
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout_layout.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "text_bytes": 4772,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_group_layout_reader",
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout_reader.cpp",
+      "matched_functions": 354,
+      "total_functions": 354,
+      "text_bytes": 31920,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_groups_sync",
+      "tu_file": "src/source/omaha/tag_files/tag_groups_sync.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "text_bytes": 5420,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_groups_tool",
+      "tu_file": "src/source/omaha/tag_files/tag_groups_tool.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 2904,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_import_definitions",
+      "tu_file": "src/source/omaha/tag_files/tag_import_definitions.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "text_bytes": 5544,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
+    },
+    {
+      "cluster": "tag_reference_editor",
+      "tu_file": "src/source/omaha/tag_files/tag_field_editors/tag_reference_editor.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 1916,
+      "commit": "1f45d8c",
+      "batch": "claude-batch-04"
     }
   ]
 }

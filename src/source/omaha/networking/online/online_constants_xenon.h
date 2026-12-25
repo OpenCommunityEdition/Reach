@@ -1441,6 +1441,9 @@ enum
     k_xlast_max_count = 32,
 };
 
+static float const k_online_minimum_mu = 0.0f;
+static float const k_online_maximum_mu = 10.0f;
+
 /* ---------- definitions */
 
 typedef c_enum<e_online_data_type, unsigned char, _online_data_context, _online_data_null> c_online_data_type;

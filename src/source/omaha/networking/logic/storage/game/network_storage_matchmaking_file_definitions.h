@@ -40,6 +40,37 @@ enum e_hopper_game_type
     k_hopper_game_type_count = 3,
 };
 
+enum e_hopper_query_type
+{
+    _hopper_query_type_team_best = 0,
+    _hopper_query_type_team_acceptible = 1,
+    _hopper_query_type_individual_best = 2,
+    _hopper_query_type_individual_acceptible = 3,
+    k_hopper_query_type_count = 4,
+};
+
+enum e_hopper_query_weight
+{
+    _hopper_query_weight_average_party_mu = 0,
+    _hopper_query_weight_min_party_skill = 1,
+    _hopper_query_weight_max_party_skill = 2,
+    _hopper_query_weight_average_party_skill = 3,
+    _hopper_query_weight_social_motivation = 4,
+    _hopper_query_weight_social_tone = 5,
+    _hopper_query_weight_social_chattiness = 6,
+    _hopper_query_weight_social_teamwork = 7,
+    _hopper_query_weight_locality_x = 8,
+    _hopper_query_weight_locality_y = 9,
+    _hopper_query_weight_locality_z = 10,
+    _hopper_query_weight_language = 11,
+    _hopper_query_weight_average_grade = 12,
+    _hopper_query_weight_dlc_1 = 13,
+    _hopper_query_weight_dlc_2 = 14,
+    _hopper_query_weight_dlc_3 = 15,
+    _hopper_query_weight_has_guests = 16,
+    k_hopper_query_weight_count = 17,
+};
+
 enum e_hopper_voting_configuration_flags
 {
     k_hopper_voting_configuration_flags_count = 3,
@@ -66,20 +97,62 @@ struct s_hopper_query_latency_desirability_configuration
 
 struct s_hopper_query_configuration
 {
-    unsigned long unknown0;
-    unsigned char unknown4[4];
-    unsigned long unknown8;
-    unsigned char unknownC[4];
-    unsigned long unknown10;
-    unsigned char unknown14[4];
-    unsigned long unknown18;
-    unsigned long unknown1C;
-    unsigned long unknown20;
-    unsigned char unknown24[4];
-    unsigned long unknown28;
-    unsigned long unknown2C;
-    unsigned long unknown30;
-    unsigned char unknown34[4];
+    union
+    {
+        unsigned long unknown0;
+        long desired_skill_range; // 0x00
+    };
+    bool average_skill_restricted; // 0x04
+    unsigned char unknown5[3];
+    union
+    {
+        unsigned long unknown8;
+        long average_skill_range; // 0x08
+    };
+    bool average_mu_restricted; // 0x0C
+    unsigned char unknownD[3];
+    union
+    {
+        unsigned long unknown10;
+        float average_mu_range; // 0x10
+    };
+    bool locality_restricted; // 0x14
+    unsigned char unknown15[3];
+    union
+    {
+        unsigned long unknown18;
+        float locality_range_x; // 0x18
+    };
+    union
+    {
+        unsigned long unknown1C;
+        float locality_range_y; // 0x1C
+    };
+    union
+    {
+        unsigned long unknown20;
+        float locality_range_z; // 0x20
+    };
+    bool language_restricted; // 0x24
+    bool language_preference_allowed; // 0x25
+    unsigned char unknown26[2];
+    union
+    {
+        unsigned long unknown28;
+        long initial_latency_threshold_ms; // 0x28
+    };
+    union
+    {
+        unsigned long unknown2C;
+        long latency_threshold_increment_ms; // 0x2C
+    };
+    union
+    {
+        unsigned long unknown30;
+        long latency_threshold_increment_queries; // 0x30
+    };
+    bool final_query_ignores_latency; // 0x34
+    unsigned char unknown35[3];
     s_static_array<s_hopper_query_latency_desirability_configuration, 2> latency_desirability; // 0x38
     s_static_array<float, 17> weights; // 0x50 (148B total)
 };
@@ -181,13 +254,13 @@ class c_hopper_configuration : public s_hopper_universal_configuration
 public:
     bool uses_arena_lsp_stats(void) const;
     bool is_active_for_current_arena_season(void) const;
-    long roll_jackpot(void) const;
-    long get_maximum_player_count(void) const;
-    long get_team_matchmaking_team_size(void) const;
     unsigned short get_hopper_identifier(void) const;
     long get_xlast_index(void) const;
     bool is_ranked(void) const;
     bool get_games_use_syncronous_networking(void) const;
+    long roll_jackpot(void) const;
+    long get_maximum_player_count(void) const;
+    long get_team_matchmaking_team_size(void) const;
 };
 
 struct s_hopper_category

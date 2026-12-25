@@ -1,0 +1,40 @@
+{
+  "cluster": "tag_groups_tool",
+  "description": "tag groups tool block/data resize helpers (4 functions, 2904B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_groups_tool.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_groups_tool.h"
+  ],
+  "functions": [
+    {
+      "name": "tool_tag_block_resize_internal",
+      "symbol": "?tool_tag_block_resize_internal@@YAXPAUs_tag_block@@JPBD1J@Z",
+      "rva": "0x835d5c08",
+      "size_bytes": 764,
+      "tu_file": "src/source/omaha/tag_files/tag_groups_tool.cpp"
+    },
+    {
+      "name": "tool_tag_block_add_element_internal",
+      "symbol": "?tool_tag_block_add_element_internal@@YAJPAUs_tag_block@@PBDJ@Z",
+      "rva": "0x835d5f08",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/tag_files/tag_groups_tool.cpp"
+    },
+    {
+      "name": "tool_duplicate_recursive_tag_block_elements_internal",
+      "symbol": "?tool_duplicate_recursive_tag_block_elements_internal@@YAXPBUs_tag_block@@PAU1@PBDJ@Z",
+      "rva": "0x835d6220",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/tag_files/tag_groups_tool.cpp"
+    },
+    {
+      "name": "tool_tag_data_resize_internal",
+      "symbol": "?tool_tag_data_resize_internal@@YAXPAUs_tag_data@@KPBD1J@Z",
+      "rva": "0x835d6468",
+      "size_bytes": 764,
+      "tu_file": "src/source/omaha/tag_files/tag_groups_tool.cpp"
+    }
+  ]
+}

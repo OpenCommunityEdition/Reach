@@ -55,6 +55,7 @@ extern void tag_block_initialize(s_tag_block * block, s_tag_block_definition con
 extern bool duplicate_recursive_tag_block_elements(s_tag_block const * source_block, s_tag_block * destination_block);
 extern bool tag_block_resize(s_tag_block * block, long new_count);
 extern long tag_block_add_element(s_tag_block * block);
+extern bool tag_data_resize(s_tag_data * data, long size);
 extern void tag_block_delete_all_elements(s_tag_block * block);
 extern void tag_block_delete_all_elements_internal(s_tag_block * block, bool unknown, char const * name);
 extern unsigned __int64 tag_groups_get_total_allocation_time(void);

@@ -1,0 +1,47 @@
+{
+  "cluster": "sound_identifier_generator",
+  "description": "Sound identifier type salt packing and unpacking (5 functions, 492B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_identifier_generator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_identifier_generator.h"
+  ],
+  "functions": [
+    {
+      "name": "create_sound_identifier",
+      "symbol": "?create_sound_identifier@@YAJJW4e_sound_identifier_type@@@Z",
+      "rva": "0x8347a208",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/sound/sound_identifier_generator.cpp"
+    },
+    {
+      "name": "generate_sound_identifier_salt",
+      "symbol": "?generate_sound_identifier_salt@@YAGW4e_sound_identifier_type@@@Z",
+      "rva": "0x8347a2f8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_identifier_generator.cpp"
+    },
+    {
+      "name": "sound_identifier_get_type",
+      "symbol": "?sound_identifier_get_type@@YA?AW4e_sound_identifier_type@@J@Z",
+      "rva": "0x8347a310",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_identifier_generator.cpp"
+    },
+    {
+      "name": "sound_identifier_get_datum_index",
+      "symbol": "?sound_identifier_get_datum_index@@YAJJW4e_sound_identifier_type@@@Z",
+      "rva": "0x8347a328",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/sound/sound_identifier_generator.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fd6750",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_identifier_generator.cpp"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "cluster": "network_session_parameters_chunked",
+  "description": "network_session_parameters_chunked session networking code (4 functions, 1224B .text)",
+  "tus": [
+    "src/source/omaha/networking/session/network_session_parameters_chunked.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/session/network_session_parameters_chunked.h"
+  ],
+  "functions": [
+    {
+      "name": "network_session_parameters_chunked_update_encode",
+      "symbol": "?network_session_parameters_chunked_update_encode@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x82ad8490",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_chunked.cpp"
+    },
+    {
+      "name": "network_session_parameters_chunked_update_decode",
+      "symbol": "?network_session_parameters_chunked_update_decode@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x82ad8600",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_chunked.cpp"
+    },
+    {
+      "name": "network_session_parameters_chunked_change_request_encode",
+      "symbol": "?network_session_parameters_chunked_change_request_encode@@YAXPAVc_bitstream@@PBXJ@Z",
+      "rva": "0x82ad8880",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_chunked.cpp"
+    },
+    {
+      "name": "network_session_parameters_chunked_change_request_decode",
+      "symbol": "?network_session_parameters_chunked_change_request_decode@@YA_NPAVc_bitstream@@PAXJ@Z",
+      "rva": "0x82ad88e8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/session/network_session_parameters_chunked.cpp"
+    }
+  ]
+}

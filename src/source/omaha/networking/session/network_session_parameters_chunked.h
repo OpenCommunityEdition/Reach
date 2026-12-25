@@ -26,7 +26,10 @@ enum
 {
     k_network_session_parameter_chunked_update_payload_size = 128,
     k_network_session_parameter_chunked_change_request_payload_size = 128,
-    k_network_session_parameter_chunked_update_chunk_count_bits = 9
+    k_network_session_parameter_chunked_update_chunk_count_bits = 9,
+    k_network_session_parameter_chunked_update_payload_size_bits = 8,
+    k_network_session_parameter_chunked_update_encoded_size_bits = 16,
+    k_network_session_parameter_chunked_update_encoded_checksum_bits = 32
 };
 
 /* ---------- definitions */
@@ -133,6 +136,11 @@ private:
 };
 
 /* ---------- prototypes */
+
+void network_session_parameters_chunked_update_encode(c_bitstream * bitstream, void const * update, long update_size);
+bool network_session_parameters_chunked_update_decode(c_bitstream * bitstream, void * update, long update_size);
+void network_session_parameters_chunked_change_request_encode(c_bitstream * bitstream, void const * change_request, long change_request_size);
+bool network_session_parameters_chunked_change_request_decode(c_bitstream * bitstream, void * change_request, long change_request_size);
 
 /* ---------- globals */
 

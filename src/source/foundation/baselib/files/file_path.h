@@ -16,6 +16,7 @@
 enum e_file_location
 {
     k_file_location_invalid = -1,
+    _file_location_development_relative = 0,
     k_file_location_count = 5,
 };
 

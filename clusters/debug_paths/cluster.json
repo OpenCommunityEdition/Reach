@@ -1,0 +1,96 @@
+{
+  "cluster": "debug_paths",
+  "description": "debug and crash report path builders (12 functions, 1292B .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/debug_paths.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/files/debug_paths.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_path_ctor",
+      "symbol": "??0c_debug_path@@QAA@XZ",
+      "rva": "0x8373e780",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_location@c_debug_path",
+      "symbol": "?get_location@c_debug_path@@QAA?AW4e_file_location@@XZ",
+      "rva": "0x8373e7c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_full_path@c_debug_path",
+      "symbol": "?get_full_path@c_debug_path@@QAAPBDPBD@Z",
+      "rva": "0x8373e7f8",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_path@c_debug_path",
+      "symbol": "?get_path@c_debug_path@@QAAXPBDPAVc_file_path@@@Z",
+      "rva": "0x8373e858",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_directory_path@c_debug_path",
+      "symbol": "?get_directory_path@c_debug_path@@QAAXPBDPAVc_file_path@@@Z",
+      "rva": "0x8373e8f0",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "build_output_location_if_necessary@c_debug_path",
+      "symbol": "?build_output_location_if_necessary@c_debug_path@@AAAXXZ",
+      "rva": "0x8373e988",
+      "size_bytes": 132,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "c_crash_report_path_ctor",
+      "symbol": "??0c_crash_report_path@@QAA@XZ",
+      "rva": "0x8373ea10",
+      "size_bytes": 84,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_location@c_crash_report_path",
+      "symbol": "?get_location@c_crash_report_path@@QAA?AW4e_file_location@@XZ",
+      "rva": "0x8373ea68",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_full_path@c_crash_report_path",
+      "symbol": "?get_full_path@c_crash_report_path@@QAAPBDPBD@Z",
+      "rva": "0x8373ea98",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_path@c_crash_report_path",
+      "symbol": "?get_path@c_crash_report_path@@QAAXPBDPAVc_file_path@@@Z",
+      "rva": "0x8373eae8",
+      "size_bytes": 176,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "get_directory_path@c_crash_report_path",
+      "symbol": "?get_directory_path@c_crash_report_path@@QAAXPBDPAVc_file_path@@@Z",
+      "rva": "0x8373eb98",
+      "size_bytes": 176,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    },
+    {
+      "name": "build_crash_report_location_if_necessary@c_crash_report_path",
+      "symbol": "?build_crash_report_location_if_necessary@c_crash_report_path@@AAAXXZ",
+      "rva": "0x8373ec48",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/files/debug_paths.cpp"
+    }
+  ]
+}

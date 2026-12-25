@@ -64,7 +64,8 @@ struct player_datum
     e_controller_index machine_controller_index;
     unsigned char pad_24[0x04];
     long unit_index;
-    unsigned char pad_2C[0xAC - 0x2C];
+    long dead_unit_index; // 0x2C
+    unsigned char pad_30[0xAC - 0x30];
     c_game_team team;
     unsigned char pad_AE[0x198 - 0xAE];
     s_player_configuration configuration;

@@ -1,0 +1,236 @@
+{
+  "cluster": "simulation_view_telemetry",
+  "description": "Simulation view telemetry provider: collects controlled units, positions and aiming for a remote client view and computes control stream relevance (32 functions, 5,940B .text)",
+  "tus": [
+    "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/simulation/simulation_view_telemetry.h"
+  ],
+  "functions": [
+    {
+      "name": "packet_send_begin@c_simulation_view_telemetry_provider",
+      "symbol": "?packet_send_begin@c_simulation_view_telemetry_provider@@QAAXXZ",
+      "rva": "0x829a3020",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "packet_send_end@c_simulation_view_telemetry_provider",
+      "symbol": "?packet_send_end@c_simulation_view_telemetry_provider@@QAAXXZ",
+      "rva": "0x829a3050",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "get_telemetry_for_for_view@c_simulation_view_telemetry_provider",
+      "symbol": "?get_telemetry_for_for_view@c_simulation_view_telemetry_provider@@QAAPBXXZ",
+      "rva": "0x829a3080",
+      "size_bytes": 1556,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "calculate_control_relevance@c_simulation_view_telemetry_provider",
+      "symbol": "?calculate_control_relevance@c_simulation_view_telemetry_provider@@QAAXJPBXPAMPAJ@Z",
+      "rva": "0x829a3698",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "entity_is_active@c_simulation_view_telemetry_provider",
+      "symbol": "?entity_is_active@c_simulation_view_telemetry_provider@@QBA_NJ@Z",
+      "rva": "0x829a3878",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "entity_is_marked_for_deletion@c_simulation_view_telemetry_provider",
+      "symbol": "?entity_is_marked_for_deletion@c_simulation_view_telemetry_provider@@QBA_NJ@Z",
+      "rva": "0x829a38c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "telemetry_of_client@c_simulation_view_telemetry_provider",
+      "symbol": "?telemetry_of_client@c_simulation_view_telemetry_provider@@QBA_NXZ",
+      "rva": "0x829a3908",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "get_machine_index@c_simulation_view_telemetry_provider",
+      "symbol": "?get_machine_index@c_simulation_view_telemetry_provider@@QBAJXZ",
+      "rva": "0x829a3938",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84edbe28",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84edbec8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84edbef8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84edc0d8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84edc0f0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84edc470",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84edc5a0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84edc5b8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84edc628",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84edc6f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84edc720",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84edc798",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84edc7b0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84edc888",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84edc8b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84edc8e8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84edca50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84edca80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84edcab0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84edcae0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84edcb10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84edcb40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84edcb70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84edcbb0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp"
+    }
+  ]
+}

@@ -195,12 +195,16 @@ struct s_unit_data_offsets
     unsigned char team[2];
     unsigned char pad1CA[0x02];
     long m_unknown_1CC;
-    unsigned char pad1D0[0x32E - 0x1D0];
+    unsigned char pad1D0[0x208 - 0x1D0];
+    vector3d desired_aiming_vector; // 0x208
+    unsigned char pad214[0x32E - 0x214];
     short m_unknown_32E;
     unsigned char pad330[0x338 - 0x330];
     float m_unknown_338;
     float m_unknown_33C;
-    unsigned char pad340[0x388 - 0x340];
+    unsigned char pad340[0x37E - 0x340];
+    char desired_zoom_level; // 0x37E
+    unsigned char pad37F[0x388 - 0x37F];
     long motion_control_unit_index;
     unsigned char pad38C[0x4E4 - 0x38C];
     s_unit_recent_damage recent_damage[4];

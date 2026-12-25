@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void simulation_priority_pass_begin(long machine_index);
+extern void simulation_priority_pass_end(long machine_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

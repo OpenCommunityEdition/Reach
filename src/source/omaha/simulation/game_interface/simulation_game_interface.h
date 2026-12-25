@@ -11,12 +11,15 @@
 struct s_player_action;
 struct s_player_motion;
 struct s_player_prediction;
+struct s_simulation_view_telemetry_data;
 
 /* ---------- prototypes */
 
 extern void simulation_game_build_motion_data_from_action(s_player_action const * action, long unit_index, s_player_motion * motion);
 extern void simulation_game_reconstruct_simulated_action(s_player_motion const * motion, s_player_action * action);
 extern bool simulation_game_build_player_prediction(long player_index, s_player_action const * action, s_player_prediction * prediction);
+
+extern void simulation_game_calculate_control_relevance(long unit_index, s_simulation_view_telemetry_data const * telemetry_data, float * relevance, long * transmission_period);
 
 /* ---------- globals */
 

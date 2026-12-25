@@ -1,0 +1,22 @@
+{
+  "cluster": "uncompressed_static_data_codec",
+  "description": "Uncompressed static animation data codec byte swapping (1 functions, 240B .text)",
+  "tus": [
+    "src/source/omaha/animations/codecs/uncompressed_static_data_codec.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/codecs/uncompressed_static_data_codec.h"
+  ],
+  "functions": [
+    {
+      "name": "byteswap_animation@c_uncompressed_static_data_codec",
+      "symbol": "?byteswap_animation@c_uncompressed_static_data_codec@@SAXPAUs_animation_codec_header@@J_N@Z",
+      "rva": "0x83687900",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/animations/codecs/uncompressed_static_data_codec.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/animations/codecs/uncompressed_static_data_codec.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cluster": "bitmap_group_old_tag_definition",
+  "description": "Tag struct vtable shim initializers (2 functions, 112B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/bitmap_group_old_tag_definition.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_group_old_tag_definition.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ebitmap_group_sprite_block_def_struct_definition_vtable_shim",
+      "symbol": "??__Ebitmap_group_sprite_block_def_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84ff14c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_group_old_tag_definition.cpp"
+    },
+    {
+      "name": "__Ebitmap_group_sequence_block_def_struct_definition_vtable_shim",
+      "symbol": "??__Ebitmap_group_sequence_block_def_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84ff1500",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_group_old_tag_definition.cpp"
+    }
+  ]
+}

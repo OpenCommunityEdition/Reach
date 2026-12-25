@@ -1,6 +1,7 @@
 /* ---------- headers */
 
 #include "omaha\physics\boat_physics_definitions.h"
+#include "omaha\tag_files\tag_group_definitions.h"
 
 /* ---------- constants */
 
@@ -10,11 +11,10 @@
 
 /* ---------- globals */
 
+static s_tag_struct_legacy_vtable boat_physics_definition_struct_legacy_vtable;
+static s_tag_struct_manual_fixup_definition boat_physics_definition_struct_manual_fixup;
+static c_legacy_tag_struct_vtable_shim boat_physics_definition_struct_vtable_shim(&boat_physics_definition_struct_legacy_vtable, &boat_physics_definition_struct_manual_fixup);
+
 /* ---------- public code */
 
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_tag_struct_definition boat_physics_definition_struct; // "?boat_physics_definition_struct@@3Us_tag_struct_definition@@A"
-

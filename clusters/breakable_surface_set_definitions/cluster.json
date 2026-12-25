@@ -1,0 +1,26 @@
+{
+  "cluster": "breakable_surface_set_definitions",
+  "description": "Tag struct vtable shim initializers (2 functions, 112B .text)",
+  "tus": [
+    "src/source/omaha/physics/breakable_surface_set_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/breakable_surface_set_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "__Esupported_bitfield_struct_definition_vtable_shim",
+      "symbol": "??__Esupported_bitfield_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3a18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/breakable_surface_set_definitions.cpp"
+    },
+    {
+      "name": "__Ebreakable_surface_set_block_struct_definition_vtable_shim",
+      "symbol": "??__Ebreakable_surface_set_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3a50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/breakable_surface_set_definitions.cpp"
+    }
+  ]
+}

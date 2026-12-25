@@ -1,0 +1,22 @@
+{
+  "cluster": "bitmap_tight_bounds_definitions",
+  "description": "Tag struct vtable shim initializers (1 functions, 56B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/bitmap_tight_bounds_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_tight_bounds_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ebitmap_tight_bounds_block_def_struct_definition_vtable_shim",
+      "symbol": "??__Ebitmap_tight_bounds_block_def_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84ff1490",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bitmaps/bitmap_tight_bounds_definitions.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/bitmaps/bitmap_tight_bounds_definitions.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

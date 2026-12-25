@@ -138,6 +138,10 @@ class c_legacy_tag_struct_vtable_shim :
     public c_tag_struct_vtable_interface
 {
 public:
+    c_legacy_tag_struct_vtable_shim(
+        s_tag_struct_legacy_vtable const * struct_vtable,
+        s_tag_struct_manual_fixup_definition const * manual_fixup);
+
     virtual bool has_byte_swap_proc(void)const;
     virtual void byte_swap_block_proc(void *)const;
     virtual bool has_postprocess_proc(void)const;

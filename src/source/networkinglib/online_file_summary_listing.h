@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+struct s_online_file_summary_listing_entry
+{
+    unsigned char pad_00[0x18];
+    unsigned __int64 timestamp; // 0x18
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

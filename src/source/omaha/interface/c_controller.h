@@ -32,6 +32,7 @@ public:
     unsigned __int64 const get_player_xuid(void) const;
     wchar_t const * get_display_name(void) const;
     c_player_profile_interface * get_player_profile_interface_writable(void);
+    c_player_profile_interface const * get_player_profile_interface(void) const;
 };
 
 class c_controller_monitor

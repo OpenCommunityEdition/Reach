@@ -47,6 +47,8 @@ static c_enum<e_remappable_button, char, 0, k_remappable_button_count> const k_r
 
 /* ---------- definitions */
 
+struct s_online_file_search_query;
+
 class c_player_profile_interface
 {
 public:
@@ -58,6 +60,18 @@ public:
 
     void set_new_user_loyalty_bonus(short bonus, bool dirty);
     void set_generic_bonus(short bonus, bool dirty);
+
+    unsigned __int64 get_file_share_timestamp(void) const;
+    void set_file_share_timestamp(unsigned __int64 timestamp, bool dirty);
+    unsigned __int64 get_recommendations_timestamp(void) const;
+    void set_recommendations_timestamp(unsigned __int64 timestamp, bool dirty);
+    unsigned __int64 get_predefined_search_timestamp(unsigned __int64 predefined_search_id) const;
+    void set_predefined_search_timestamp(unsigned __int64 predefined_search_id, unsigned __int64 timestamp, bool dirty);
+    unsigned __int64 get_saved_search_timestamp(long saved_search_index) const;
+    void set_saved_search_timestamp(long saved_search_index, unsigned __int64 timestamp, bool dirty);
+    unsigned __int64 get_saved_search_share_id(long saved_search_index) const;
+    s_online_file_search_query const * get_saved_search_query(long saved_search_index) const;
+    long get_saved_search_count(void) const;
 
 private:
     unsigned char m_pad_000[0xAF4];

@@ -1,0 +1,167 @@
+{
+  "cluster": "file_browser_new_item_data",
+  "description": "Tracks per-controller new-item flags for the file browser: file share, recommendations, 5 saved searches and 10 predefined searches (ctor, 4 getters, 4 viewed_* setters, update, inline c_player_marketplace getter) plus 10 header-static ??__E initializers (21 functions, 4268 B .text)",
+  "tus": [
+    "src/source/interfacelib/file_browser_new_item_data.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/file_browser_new_item_data.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/c_player_marketplace.h",
+    "src/source/omaha/interface/components/file_browser_catalog_data.h",
+    "src/source/omaha/interface/components/file_browser_remote_search_data.h",
+    "src/source/omaha/interface/components/file_browser_predefined_search_data.h",
+    "src/source/networkinglib/online_file_summary_listing.h",
+    "src/source/networkinglib/online_file_predefined_search_queries.h"
+  ],
+  "functions": [
+    {
+      "name": "c_file_browser_new_item_data_ctor",
+      "symbol": "??0c_file_browser_new_item_data@@QAA@XZ",
+      "rva": "0x84BCDB80",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::get_new_file_share",
+      "symbol": "?get_new_file_share@c_file_browser_new_item_data@@QAA_NXZ",
+      "rva": "0x84BCDBB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::get_new_recommended",
+      "symbol": "?get_new_recommended@c_file_browser_new_item_data@@QAA_NXZ",
+      "rva": "0x84BCDBC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::get_new_remote_search",
+      "symbol": "?get_new_remote_search@c_file_browser_new_item_data@@QAA_NJ@Z",
+      "rva": "0x84BCDBD8",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::get_new_predefined_search",
+      "symbol": "?get_new_predefined_search@c_file_browser_new_item_data@@QAA_NJ@Z",
+      "rva": "0x84BCDC20",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::viewed_file_share",
+      "symbol": "?viewed_file_share@c_file_browser_new_item_data@@QAAXW4e_controller_index@@@Z",
+      "rva": "0x84BCDC68",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::viewed_recommended",
+      "symbol": "?viewed_recommended@c_file_browser_new_item_data@@QAAXW4e_controller_index@@@Z",
+      "rva": "0x84BCDCD8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::viewed_remote_search",
+      "symbol": "?viewed_remote_search@c_file_browser_new_item_data@@QAAXW4e_controller_index@@J@Z",
+      "rva": "0x84BCDD48",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::viewed_predefined_search",
+      "symbol": "?viewed_predefined_search@c_file_browser_new_item_data@@QAAXW4e_controller_index@@_K@Z",
+      "rva": "0x84BCDDC0",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_file_browser_new_item_data::update",
+      "symbol": "?update@c_file_browser_new_item_data@@QAAXW4e_controller_index@@PAVc_file_browser_catalog_data@@PAVc_file_browser_remote_search_data@@PAVc_file_browser_predefined_search_data@@PAVc_file_browser_recommendation_data@@@Z",
+      "rva": "0x84BCDE38",
+      "size_bytes": 1128,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "c_player_marketplace::get_last_recommendation_timestamp",
+      "symbol": "?get_last_recommendation_timestamp@c_player_marketplace@@QBA_KXZ",
+      "rva": "0x84BCE2A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850FCD00",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850FCDA0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850FCDD0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850FCFB0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850FCFC8",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850FD348",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850FD478",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850FD490",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850FD500",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850FD5C8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/file_browser_new_item_data.cpp"
+    }
+  ]
+}

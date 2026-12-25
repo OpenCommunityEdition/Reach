@@ -29,6 +29,8 @@ private:
     bool m_needs_refresh; // 0x4
     e_marketplace_state m_state; // 0x8
     long m_subscription_details_cookie; // 0xC
+    unsigned char pad_10[0x1468 - 0x10];
+    unsigned __int64 m_last_recommendation_timestamp; // 0x1468
 
 public:
     static c_player_marketplace* get(e_controller_index controller_index);
@@ -36,6 +38,11 @@ public:
     long subscription_get_cookie(void) const
     {
         return m_subscription_details_cookie;
+    }
+
+    unsigned __int64 get_last_recommendation_timestamp(void) const
+    {
+        return m_last_recommendation_timestamp;
     }
 };
 

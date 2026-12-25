@@ -1,0 +1,274 @@
+{
+  "cluster": "cui_debug_test",
+  "description": "CUI debug property/binding watch add/remove/clear commands plus c_cui_static_vector template instantiations (37 functions, 3956 B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_debug_test.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_debug_test.h",
+    "src/source/omaha/interface/cui/cui_vector.h",
+    "src/source/omaha/interface/cui/debug/cui_debug.h",
+    "src/source/omaha/interface/cui/debug/cui_debug_path.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_debug_add_global_property_watch",
+      "symbol": "?cui_debug_add_global_property_watch@@YAXPBD@Z",
+      "rva": "0x84A01830",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "s_cui_debug_path_ctor",
+      "symbol": "??0s_cui_debug_path@@QAA@XZ",
+      "rva": "0x84A01890",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "parse_path",
+      "symbol": "?parse_path@@YA_NPBDPAUs_cui_debug_path@@@Z",
+      "rva": "0x84A018C0",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "add_state_property_watch",
+      "symbol": "?add_state_property_watch@@YAXPAUs_cui_debug_state@@ABUs_cui_debug_path@@@Z",
+      "rva": "0x84A01980",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_remove_global_property_watch",
+      "symbol": "?cui_debug_remove_global_property_watch@@YAXPBD@Z",
+      "rva": "0x84A01A48",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_add_property_watch",
+      "symbol": "?cui_debug_add_property_watch@@YAXPBD@Z",
+      "rva": "0x84A01AA8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_remove_property_watch",
+      "symbol": "?cui_debug_remove_property_watch@@YAXPBD@Z",
+      "rva": "0x84A01B08",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_clear_global_property_watches",
+      "symbol": "?cui_debug_clear_global_property_watches@@YAXXZ",
+      "rva": "0x84A01B68",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "clear_state_property_watches",
+      "symbol": "?clear_state_property_watches@@YAXPAUs_cui_debug_state@@@Z",
+      "rva": "0x84A01B90",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_clear_property_watches",
+      "symbol": "?cui_debug_clear_property_watches@@YAXXZ",
+      "rva": "0x84A01BC8",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_add_global_binding_watch",
+      "symbol": "?cui_debug_add_global_binding_watch@@YAXPBD@Z",
+      "rva": "0x84A01BF0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "add_state_binding_watch",
+      "symbol": "?add_state_binding_watch@@YAXPAUs_cui_debug_state@@ABUs_cui_debug_path@@@Z",
+      "rva": "0x84A01C50",
+      "size_bytes": 204,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_remove_global_binding_watch",
+      "symbol": "?cui_debug_remove_global_binding_watch@@YAXPBD@Z",
+      "rva": "0x84A01D20",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_add_binding_watch",
+      "symbol": "?cui_debug_add_binding_watch@@YAXPBD@Z",
+      "rva": "0x84A01D80",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_remove_binding_watch",
+      "symbol": "?cui_debug_remove_binding_watch@@YAXPBD@Z",
+      "rva": "0x84A01DE0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_clear_global_binding_watches",
+      "symbol": "?cui_debug_clear_global_binding_watches@@YAXXZ",
+      "rva": "0x84A01E40",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "clear_state_binding_watches",
+      "symbol": "?clear_state_binding_watches@@YAXPAUs_cui_debug_state@@@Z",
+      "rva": "0x84A01E68",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_clear_binding_watches",
+      "symbol": "?cui_debug_clear_binding_watches@@YAXXZ",
+      "rva": "0x84A01EA0",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_clear_global",
+      "symbol": "?cui_debug_clear_global@@YAXXZ",
+      "rva": "0x84A01EC8",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "clear_state",
+      "symbol": "?clear_state@@YAXPAUs_cui_debug_state@@@Z",
+      "rva": "0x84A01EF0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "cui_debug_clear",
+      "symbol": "?cui_debug_clear@@YAXXZ",
+      "rva": "0x84A01F30",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "remove_state_property_watch",
+      "symbol": "?remove_state_property_watch@@YAXPAUs_cui_debug_state@@ABUs_cui_debug_path@@@Z",
+      "rva": "0x84A01F58",
+      "size_bytes": 292,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "remove_state_binding_watch",
+      "symbol": "?remove_state_binding_watch@@YAXPAUs_cui_debug_state@@ABUs_cui_debug_path@@@Z",
+      "rva": "0x84A02080",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?begin@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAPAUs_cui_debug_path@@XZ",
+      "symbol": "?begin@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAPAUs_cui_debug_path@@XZ",
+      "rva": "0x84A021B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?end@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAPAUs_cui_debug_path@@XZ",
+      "symbol": "?end@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAPAUs_cui_debug_path@@XZ",
+      "rva": "0x84A021D8",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "??0?$c_cui_static_vector@Us_element@s_cui_debug_path@@$07@@QAA@XZ",
+      "symbol": "??0?$c_cui_static_vector@Us_element@s_cui_debug_path@@$07@@QAA@XZ",
+      "rva": "0x84A02220",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?erase@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAPAUs_cui_debug_path@@PBU2@@Z",
+      "symbol": "?erase@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAPAUs_cui_debug_path@@PBU2@@Z",
+      "rva": "0x84A02238",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "??$cui_static_vector_push_back@Us_cui_debug_path@@$0BA@@@YA_NAAV?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@ABUs_cui_debug_path@@@Z",
+      "symbol": "??$cui_static_vector_push_back@Us_cui_debug_path@@$0BA@@@YA_NAAV?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@ABUs_cui_debug_path@@@Z",
+      "rva": "0x84A022C8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "??$cui_find@PAUs_cui_debug_path@@U1@@@YAPAUs_cui_debug_path@@PAU0@0ABU0@@Z",
+      "symbol": "??$cui_find@PAUs_cui_debug_path@@U1@@@YAPAUs_cui_debug_path@@PAU0@0ABU0@@Z",
+      "rva": "0x84A02320",
+      "size_bytes": 116,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?full@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QBA_NXZ",
+      "symbol": "?full@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QBA_NXZ",
+      "rva": "0x84A02398",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?position_valid@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@ABA_NPBUs_cui_debug_path@@@Z",
+      "symbol": "?position_valid@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@ABA_NPBUs_cui_debug_path@@@Z",
+      "rva": "0x84A023D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?push_back@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAXABUs_cui_debug_path@@@Z",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@QAAXABUs_cui_debug_path@@@Z",
+      "rva": "0x84A02438",
+      "size_bytes": 220,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?collapse@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@AAAPAUs_cui_debug_path@@PBU2@0@Z",
+      "symbol": "?collapse@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@AAAPAUs_cui_debug_path@@PBU2@0@Z",
+      "rva": "0x84A02518",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "s_cui_debug_path_4",
+      "symbol": "??4s_cui_debug_path@@QAAAAU0@ABU0@@Z",
+      "rva": "0x84A025F0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?get_mutable_iterator@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@AAAPAUs_cui_debug_path@@PBU2@@Z",
+      "symbol": "?get_mutable_iterator@?$c_cui_static_vector@Us_cui_debug_path@@$0BA@@@AAAPAUs_cui_debug_path@@PBU2@@Z",
+      "rva": "0x84A02628",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "??4?$c_cui_static_vector@Us_element@s_cui_debug_path@@$07@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$c_cui_static_vector@Us_element@s_cui_debug_path@@$07@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84A02638",
+      "size_bytes": 280,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    },
+    {
+      "name": "?at@?$c_cui_static_vector@Us_element@s_cui_debug_path@@$07@@QAAAAUs_element@s_cui_debug_path@@I@Z",
+      "symbol": "?at@?$c_cui_static_vector@Us_element@s_cui_debug_path@@$07@@QAAAAUs_element@s_cui_debug_path@@I@Z",
+      "rva": "0x84A02750",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/cui_debug_test.cpp"
+    }
+  ]
+}

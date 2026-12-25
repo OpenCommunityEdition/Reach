@@ -4,9 +4,198 @@
 
 /* ---------- headers */
 
+#include <new>
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+template<typename t_element, unsigned int k_maximum_count>
+class c_cui_static_vector
+{
+public:
+    c_cui_static_vector(void)
+    {
+        m_count = 0;
+    }
+
+    c_cui_static_vector(c_cui_static_vector const & other)
+    {
+        m_count = 0;
+        *this = other;
+    }
+
+    ~c_cui_static_vector(void)
+    {
+        clear();
+    }
+
+    c_cui_static_vector & operator=(c_cui_static_vector const & other)
+    {
+        t_element const * element = other.begin();
+        unsigned int other_size = other.size();
+        unsigned int overlap_count = int_min(size(), other_size);
+        unsigned int copy_index;
+        for (copy_index = 0; copy_index < overlap_count; copy_index++)
+        {
+            at(copy_index) = *element;
+            element++;
+        }
+        for (; copy_index < other_size; copy_index++)
+        {
+            push_back(*element++);
+        }
+        while (size() > other_size)
+        {
+            pop_back();
+        }
+        return *this;
+    }
+
+    t_element * data(void)
+    {
+        return reinterpret_cast<t_element *>(m_storage);
+    }
+
+    t_element const * data(void) const
+    {
+        return reinterpret_cast<t_element const *>(m_storage);
+    }
+
+    unsigned int size(void) const
+    {
+        return m_count;
+    }
+
+    bool empty(void) const
+    {
+        return size() == 0;
+    }
+
+    bool full(void) const
+    {
+        return size() == k_maximum_count;
+    }
+
+    t_element * begin(void)
+    {
+        return data();
+    }
+
+    t_element const * begin(void) const
+    {
+        return data();
+    }
+
+    t_element * end(void)
+    {
+        return data() + size();
+    }
+
+    t_element const * end(void) const
+    {
+        return data() + size();
+    }
+
+    t_element & at(unsigned int index)
+    {
+        assert_decomp(index < size(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 700);
+        return data()[index];
+    }
+
+    void push_back(t_element const & value)
+    {
+        assert_decomp(!full(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 870);
+        new (get(m_count++)) t_element(value);
+    }
+
+    void pop_back(void)
+    {
+        assert_decomp(!empty(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 886);
+        get(--m_count)->~t_element();
+    }
+
+    void clear(void)
+    {
+        while (!empty())
+        {
+            pop_back();
+        }
+    }
+
+    t_element * erase(t_element const * position)
+    {
+        assert_decomp(position_valid(position), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 1026);
+        return collapse(position, position + 1);
+    }
+
+private:
+    t_element * get(unsigned int index)
+    {
+        return data() + index;
+    }
+
+    t_element * get_mutable_iterator(t_element const * position)
+    {
+        return const_cast<t_element *>(position);
+    }
+
+    bool position_valid(t_element const * position) const
+    {
+        return position >= begin() && position < end();
+    }
+
+    t_element * collapse(t_element const * first, t_element const * last)
+    {
+        unsigned int count = last - first;
+        t_element * destination = get_mutable_iterator(first);
+        t_element * result = destination;
+        if (count != 0)
+        {
+            while (last != end())
+            {
+                *destination++ = *last++;
+            }
+            while (count != 0)
+            {
+                pop_back();
+                count--;
+            }
+        }
+        return result;
+    }
+
+    char m_storage[sizeof(t_element) * k_maximum_count];
+    unsigned int m_count;
+};
+
+template<typename t_element, unsigned int k_maximum_count>
+bool cui_static_vector_push_back(c_cui_static_vector<t_element, k_maximum_count> & vector, t_element const & value)
+{
+    bool result = false;
+    if (!vector.full())
+    {
+        vector.push_back(value);
+        result = true;
+    }
+    return result;
+}
+
+template<typename t_iterator, typename t_value>
+t_iterator cui_find(t_iterator first, t_iterator last, t_value const & value)
+{
+    t_iterator iterator;
+    for (iterator = first; iterator != last; ++iterator)
+    {
+        if (*iterator == value)
+        {
+            break;
+        }
+    }
+    return iterator;
+}
 
 /* ---------- prototypes */
 
@@ -15,4 +204,3 @@
 /* ---------- public code */
 
 #endif // __CUI_VECTOR_H__
-

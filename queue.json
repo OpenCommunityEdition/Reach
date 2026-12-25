@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T20:07:01Z",
+  "updated_at": "2026-12-25T20:11:09Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4718,6 +4718,33 @@
       "text_bytes": 4872,
       "commit": "264e3402",
       "batch": "claude-batch-12"
+    },
+    {
+      "cluster": "network_globals",
+      "tu_file": "src/source/omaha/networking/network_globals.cpp",
+      "matched_functions": 180,
+      "total_functions": 180,
+      "text_bytes": 39440,
+      "commit": "af12bd62",
+      "batch": "claude-batch-13"
+    },
+    {
+      "cluster": "online_file_transfer",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer.cpp",
+      "matched_functions": 88,
+      "total_functions": 88,
+      "text_bytes": 15820,
+      "commit": "af12bd62",
+      "batch": "claude-batch-13"
+    },
+    {
+      "cluster": "online_url",
+      "tu_file": "src/source/omaha/networking/online/online_url.cpp",
+      "matched_functions": 148,
+      "total_functions": 148,
+      "text_bytes": 17740,
+      "commit": "af12bd62",
+      "batch": "claude-batch-13"
     }
   ],
   "purviews": {

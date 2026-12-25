@@ -1,0 +1,82 @@
+{
+  "cluster": "telnet_console",
+  "description": "telnet debug console: listening endpoint, client command buffers, script evaluation and console output (10 functions, 4164B .text)",
+  "tus": [
+    "src/source/omaha/networking/tools/telnet_console.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/tools/telnet_console.h"
+  ],
+  "functions": [
+    {
+      "name": "telnet_console_initialize",
+      "symbol": "?telnet_console_initialize@@YAXXZ",
+      "rva": "0x84c13810",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "telnet_console_transport_shutdown",
+      "symbol": "?telnet_console_transport_shutdown@@YAXPAX@Z",
+      "rva": "0x84c13870",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "c_telnet_console_scope_lock_ctor",
+      "symbol": "??0c_telnet_console_scope_lock@@QAA@XZ",
+      "rva": "0x84c13980",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "c_telnet_console_scope_lock_dtor",
+      "symbol": "??1c_telnet_console_scope_lock@@QAA@XZ",
+      "rva": "0x84c139c8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "telnet_console_dispose",
+      "symbol": "?telnet_console_dispose@@YAXXZ",
+      "rva": "0x84c13a10",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "telnet_console_update",
+      "symbol": "?telnet_console_update@@YAXXZ",
+      "rva": "0x84c13a70",
+      "size_bytes": 1276,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "telnet_console_print",
+      "symbol": "?telnet_console_print@@YAXPBD@Z",
+      "rva": "0x84c13f70",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "telnet_console_printf",
+      "symbol": "?telnet_console_printf@@YAXPBDZZ",
+      "rva": "0x84c141b0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "process_telnet_client_buffer",
+      "symbol": "?process_telnet_client_buffer@@YA_NPAUs_telnet_client@@PBDJ@Z",
+      "rva": "0x84c14220",
+      "size_bytes": 1036,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    },
+    {
+      "name": "try_to_open_for_business",
+      "symbol": "?try_to_open_for_business@@YAXXZ",
+      "rva": "0x84c14630",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/networking/tools/telnet_console.cpp"
+    }
+  ]
+}

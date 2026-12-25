@@ -35,6 +35,7 @@ enum e_badness_type
 
 enum e_bandwidth_measurement_type
 {
+    _bandwidth_measurement_type_none = -1,
     _bandwidth_measurement_type_constrained = 0,
     _bandwidth_measurement_type_unconstrained = 1,
     k_bandwidth_measurement_type_count = 2
@@ -115,7 +116,8 @@ struct s_latency_measurement
     bool valid(void);
 
     long m_unknown_00;
-    unsigned char m_pad_04[0x08];
+    long m_unknown_04;
+    long m_latency_variance_ms;
 }; // 0x0C (12 B)
 
 struct s_packet_loss_measurement

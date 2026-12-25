@@ -17,6 +17,7 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define CEILING(value, ceiling) ((value) > (ceiling) ? (ceiling) : (value))
+#define FLOOR(value, floor) ((value) < (floor) ? (floor) : (value))
 #ifndef SQR
 #define SQR(x) ((x) * (x))
 #endif

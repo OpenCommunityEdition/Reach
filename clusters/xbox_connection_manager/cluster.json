@@ -1,0 +1,47 @@
+{
+  "cluster": "xbox_connection_manager",
+  "description": "xbox connection manager and startup notification (5 functions, 88B .text)",
+  "tus": [
+    "src/source/omaha/networking/tools/xbox_connection_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/tools/xbox_connection_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "xbox_connection_initialize",
+      "symbol": "?xbox_connection_initialize@@YAXXZ",
+      "rva": "0x84c137a8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/tools/xbox_connection_manager.cpp"
+    },
+    {
+      "name": "xbox_connection_dispose",
+      "symbol": "?xbox_connection_dispose@@YAXXZ",
+      "rva": "0x84c137b0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/tools/xbox_connection_manager.cpp"
+    },
+    {
+      "name": "xbox_connection_reset",
+      "symbol": "?xbox_connection_reset@@YAXXZ",
+      "rva": "0x84c137b8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/networking/tools/xbox_connection_manager.cpp"
+    },
+    {
+      "name": "xbox_connection_update",
+      "symbol": "?xbox_connection_update@@YAXXZ",
+      "rva": "0x84c137c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/tools/xbox_connection_manager.cpp"
+    },
+    {
+      "name": "xbox_connection_set_xbox_name",
+      "symbol": "?xbox_connection_set_xbox_name@@YAXPBD@Z",
+      "rva": "0x84c13808",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/tools/xbox_connection_manager.cpp"
+    }
+  ]
+}

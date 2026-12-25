@@ -14,6 +14,16 @@ enum e_event_log_index
     k_maximum_event_logs = 32,
 };
 
+enum e_event_log_flags
+{
+    _event_log_append_bit = 0,
+    _event_log_use_root_directory_bit = 1,
+    _event_log_requires_subfolder_bit = 2,
+    _event_log_requires_no_subfolder_bit = 3,
+    _event_log_trim_bit = 4,
+    k_event_log_flags_count = 5,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

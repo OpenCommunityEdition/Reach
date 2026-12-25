@@ -44,6 +44,11 @@ public:
         assert_tag_debug_untracked_jul_11_2011(166, valid());
     }
 
+    bool operator==(s_flags const & other) const
+    {
+        return m_storage == other.m_storage;
+    }
+
     s_flags & operator|=(s_flags const & other)
     {
         m_storage |= other.m_storage;

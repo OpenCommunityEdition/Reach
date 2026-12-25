@@ -68,6 +68,12 @@ public:
     char * get_full_path(char * out_name, long name_length) const;
 
     template<long k_maximum_count>
+    char * get_full_path(char (&buffer)[k_maximum_count]) const
+    {
+        return get_full_path(buffer, k_maximum_count);
+    }
+
+    template<long k_maximum_count>
     char * get_name(unsigned long flags, s_static_string<k_maximum_count> * buffer) const
     {
         return get(flags, buffer->get_buffer(), s_static_string<k_maximum_count>::max_length());

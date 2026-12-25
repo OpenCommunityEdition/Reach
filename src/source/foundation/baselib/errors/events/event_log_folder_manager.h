@@ -12,6 +12,7 @@
 enum e_report_file_location
 {
     _report_file_location_reports_directory = 0,
+    _report_file_location_root = 1,
 };
 
 /* ---------- definitions */

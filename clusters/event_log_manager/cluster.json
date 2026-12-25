@@ -1,0 +1,215 @@
+{
+  "cluster": "event_log_manager",
+  "description": "Event log file creation, writing, flushing and lookup (29 functions, 3888B .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/events/event_log_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_event_log_manager",
+      "symbol": "?initialize@c_event_log_manager@@QAAXPAVc_event_log_folder_manager@@@Z",
+      "rva": "0x837521e0",
+      "size_bytes": 148,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "dispose@c_event_log_manager",
+      "symbol": "?dispose@c_event_log_manager@@QAAXXZ",
+      "rva": "0x83752278",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "create_log@c_event_log_manager",
+      "symbol": "?create_log@c_event_log_manager@@QAA?AW4e_event_log_index@@PBDV?$s_flags@W4e_event_log_flags@@K$04@@@Z",
+      "rva": "0x837522b0",
+      "size_bytes": 268,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "log_is_valid@c_event_log_manager",
+      "symbol": "?log_is_valid@c_event_log_manager@@QBA_NW4e_event_log_index@@@Z",
+      "rva": "0x837523c0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "begin_writing@c_event_log_manager",
+      "symbol": "?begin_writing@c_event_log_manager@@QAAXW4e_event_log_index@@@Z",
+      "rva": "0x837523f8",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "write_to_log@c_event_log_manager",
+      "symbol": "?write_to_log@c_event_log_manager@@QAAXW4e_event_log_index@@W4e_write_buffer_mode@1@PBD@Z",
+      "rva": "0x83752460",
+      "size_bytes": 236,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "flush_all_open_logs@c_event_log_manager",
+      "symbol": "?flush_all_open_logs@c_event_log_manager@@QAAXXZ",
+      "rva": "0x83752550",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "get_retain_open_files@c_event_log_manager",
+      "symbol": "?get_retain_open_files@c_event_log_manager@@QBA_NXZ",
+      "rva": "0x837525f0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "touch_all_logs@c_event_log_manager",
+      "symbol": "?touch_all_logs@c_event_log_manager@@QAAXXZ",
+      "rva": "0x83752600",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "close_all_logs@c_event_log_manager",
+      "symbol": "?close_all_logs@c_event_log_manager@@QAAXXZ",
+      "rva": "0x83752668",
+      "size_bytes": 128,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "reset_all_logs_for_redirect@c_event_log_manager",
+      "symbol": "?reset_all_logs_for_redirect@c_event_log_manager@@QAAXXZ",
+      "rva": "0x837526e8",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "get_log_paths@c_event_log_manager",
+      "symbol": "?get_log_paths@c_event_log_manager@@QAAJJPAVc_file_path@@@Z",
+      "rva": "0x83752778",
+      "size_bytes": 272,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "can_write_to_event_log@c_event_log_manager",
+      "symbol": "?can_write_to_event_log@c_event_log_manager@@CA_NPBUs_event_log@1@_N@Z",
+      "rva": "0x83752888",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "log_file_open@c_event_log_manager",
+      "symbol": "?log_file_open@c_event_log_manager@@AAA_NW4e_event_log_index@@@Z",
+      "rva": "0x83752908",
+      "size_bytes": 548,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "log_file_write_internal@c_event_log_manager",
+      "symbol": "?log_file_write_internal@c_event_log_manager@@AAAXW4e_event_log_index@@W4e_write_buffer_mode@1@PBD@Z",
+      "rva": "0x83752b30",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "log_file_close@c_event_log_manager",
+      "symbol": "?log_file_close@c_event_log_manager@@AAAXW4e_event_log_index@@@Z",
+      "rva": "0x83752bd0",
+      "size_bytes": 108,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "find_existing_event_log@c_event_log_manager",
+      "symbol": "?find_existing_event_log@c_event_log_manager@@AAA?AW4e_event_log_index@@PBDV?$s_flags@W4e_event_log_flags@@K$04@@@Z",
+      "rva": "0x83752c40",
+      "size_bytes": 268,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_event_log@c_event_log_manager@@$0CA@@@QBA_NJ@Z",
+      "rva": "0x83752d50",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@Us_event_log@c_event_log_manager@@$0CA@@@QBA_NXZ",
+      "rva": "0x83752e08",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Us_event_log@c_event_log_manager@@$0CA@@@QBAJXZ",
+      "rva": "0x83752e98",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "clear@c_static_stack",
+      "symbol": "?clear@?$c_static_stack@Us_event_log@c_event_log_manager@@$0CA@@@QAAXXZ",
+      "rva": "0x83752ea8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@Us_event_log@c_event_log_manager@@$0CA@@@QAAJXZ",
+      "rva": "0x83752ec0",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Us_event_log@c_event_log_manager@@$0CA@@@QAAPAUs_event_log@c_event_log_manager@@J@Z",
+      "rva": "0x83752f58",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@E$0BAAAA@@@QAAPAEXZ",
+      "rva": "0x83752fe8",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "get_total_element_size@s_static_array",
+      "symbol": "?get_total_element_size@?$s_static_array@E$0BAAAA@@@QBAIXZ",
+      "rva": "0x83752ff8",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_event_log@c_event_log_manager@@$0CA@@@QBA_NXZ",
+      "rva": "0x83753008",
+      "size_bytes": 68,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "test@s_flags",
+      "symbol": "?test@?$s_flags@W4e_event_log_flags@@K$04@@QBA_NW4e_event_log_flags@@@Z",
+      "rva": "0x83753050",
+      "size_bytes": 160,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "??8?$s_flags@W4e_event_log_flags@@K$04@@QBA_NABV0@@Z",
+      "symbol": "??8?$s_flags@W4e_event_log_flags@@K$04@@QBA_NABV0@@Z",
+      "rva": "0x837530f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    },
+    {
+      "name": "get_full_path",
+      "symbol": "??$get_full_path@$0BAA@@c_file_path@@QBAPADAAY0BAA@D@Z",
+      "rva": "0x83753120",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/events/event_log_manager.cpp"
+    }
+  ]
+}

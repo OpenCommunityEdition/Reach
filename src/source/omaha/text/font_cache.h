@@ -2,6 +2,24 @@
 #ifndef __FONT_CACHE_H__
 #define __FONT_CACHE_H__
 
+/* ---------- headers */
+
+#include "omaha\memory\static_arrays.h"
+
+/* ---------- constants */
+
+enum e_font_cache_flags
+{
+    _font_cache_block_bit = 0,
+    _font_cache_load_bit = 1,
+    _font_cache_predicted_bit = 2,
+    k_font_cache_flag_count = 3,
+};
+
+/* ---------- definitions */
+
+typedef c_flags<e_font_cache_flags, unsigned long, k_font_cache_flag_count> c_font_cache_flags;
+
 class c_font_cache_base
 {
 public:
@@ -14,5 +32,22 @@ public:
     c_font_cache_mt_safe(void);
     ~c_font_cache_mt_safe(void);
 };
+
+class c_font_cache_scope_lock
+{
+public:
+    c_font_cache_scope_lock(void);
+    ~c_font_cache_scope_lock(void);
+};
+
+/* ---------- prototypes */
+
+extern bool font_cache_locked(void);
+
+/* ---------- globals */
+
+extern bool g_font_cache_status;
+
+/* ---------- public code */
 
 #endif // __FONT_CACHE_H__

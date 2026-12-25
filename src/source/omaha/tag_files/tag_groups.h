@@ -53,6 +53,7 @@ extern void tag_block_delete_all_elements(s_tag_block * block);
 extern void tag_block_delete_all_elements_internal(s_tag_block * block, bool unknown, char const * name);
 extern unsigned __int64 tag_groups_get_total_allocation_time(void);
 extern char const * tag_get_name(long tag_index);
+extern char const * tag_name_strip_path(char const * name);
 extern char const * tag_group_get_name(unsigned long group_tag);
 
 /* ---------- globals */
@@ -60,4 +61,3 @@ extern char const * tag_group_get_name(unsigned long group_tag);
 /* ---------- public code */
 
 #endif // __TAG_GROUPS_H__
-

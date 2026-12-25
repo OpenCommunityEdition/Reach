@@ -4,9 +4,17 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
 #include "omaha\simulation\game_interface\simulation_game_entities.h"
 
 /* ---------- constants */
+
+enum e_simulation_entity_flag
+{
+    _simulation_entity_exists_in_gameworld = 0,
+    _simulation_entity_flag_1 = 1,
+    k_simulation_entity_flag_count = 2
+};
 
 /* ---------- definitions */
 
@@ -14,8 +22,20 @@ struct s_simulation_entity
 {
     long entity_index;
     e_simulation_entity_type entity_type;
-    long m_unknown_08;
+    c_flags_no_init<e_simulation_entity_flag, unsigned char, k_simulation_entity_flag_count, s_default_enum_string_resolver> flags;
+    unsigned char pad09[3];
     long simulation_object_glue_index;
+};
+
+class c_simulation_entity_database
+{
+public:
+    long entity_create(e_simulation_entity_type entity_type);
+    void entity_delete(long entity_index);
+    s_simulation_entity * entity_get(long entity_index);
+    s_simulation_entity * entity_try_and_get(long entity_index);
+    bool entity_is_local(long entity_index) const;
+    void entity_update(long entity_index, c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_flags, bool force_update);
 };
 
 /* ---------- prototypes */

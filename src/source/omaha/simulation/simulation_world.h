@@ -41,6 +41,7 @@ enum e_simulation_world_state
 
 /* ---------- definitions */
 
+class c_simulation_entity_database;
 struct s_game_results_game_engine_snapshot;
 struct s_game_statborg_game_results_snapshot;
 struct s_machine_identifier;
@@ -81,6 +82,7 @@ public:
     c_simulation_view * get_client_view_by_machine_identifier(s_machine_identifier const * machine_identifier);
     c_simulation_view * get_client_view_by_machine_index(long machine_index);
     c_simulation_view * get_view_by_observer(long observer_index);
+    c_simulation_entity_database * get_entity_database(void);
     static void iterator_begin(s_simulation_world_view_iterator * iterator, unsigned long flags);
     bool iterator_next(s_simulation_world_view_iterator * iterator, c_simulation_view ** out_view) const;
     bool claim_authority(void);

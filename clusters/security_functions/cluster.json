@@ -1,0 +1,209 @@
+{
+  "cluster": "security_functions",
+  "description": "Swarm Batch 5: source/omaha/cache/security_functions.cpp (28 funcs, 7472B .text)",
+  "tus": [
+    "src/source/omaha/cache/security_functions.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/algorithms/binary_search.h",
+    "src/source/omaha/cache/security_functions.h"
+  ],
+  "functions": [
+    {
+      "name": "security_obfuscate_strings",
+      "symbol": "?security_obfuscate_strings@@YAXPBXJJ@Z",
+      "rva": "0x82D53180",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_clarify_strings",
+      "symbol": "?security_clarify_strings@@YAXPBXJJ@Z",
+      "rva": "0x82D532D8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_initialize",
+      "symbol": "?security_initialize@@YAXXZ",
+      "rva": "0x82D53430",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_dispose",
+      "symbol": "?security_dispose@@YAXXZ",
+      "rva": "0x82D53438",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_get_working_memory",
+      "symbol": "?security_get_working_memory@@YAXW4e_secure_memory_region@@PAPAXPAJ@Z",
+      "rva": "0x82D53440",
+      "size_bytes": 832,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_calculate_hash",
+      "symbol": "?security_calculate_hash@@YA_NPBXK_NPAUs_network_http_request_hash@@@Z",
+      "rva": "0x82D53780",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_incremental_hash_begin",
+      "symbol": "?security_incremental_hash_begin@@YA_NPAXJ_N0J@Z",
+      "rva": "0x82D53808",
+      "size_bytes": 900,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_incremental_hash_update",
+      "symbol": "?security_incremental_hash_update@@YAXPAXJPBXK@Z",
+      "rva": "0x82D53B90",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_incremental_hash_finish",
+      "symbol": "?security_incremental_hash_finish@@YAXPAXJPAUs_network_http_request_hash@@@Z",
+      "rva": "0x82D53BD0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_validate_hash",
+      "symbol": "?security_validate_hash@@YA_NPBXK_NPBUs_network_http_request_hash@@PAU1@@Z",
+      "rva": "0x82D53C50",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_print_hash",
+      "symbol": "?security_print_hash@@YAPADPBUs_network_http_request_hash@@PADJ@Z",
+      "rva": "0x82D53D90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_hash_compare",
+      "symbol": "?security_hash_compare@@YA_NPBUs_network_http_request_hash@@0@Z",
+      "rva": "0x82D53E18",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_hash_manifest_find_hash",
+      "symbol": "?security_hash_manifest_find_hash@@YA_NPBUs_network_http_request_hash@@PBXK@Z",
+      "rva": "0x82D53E68",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "hash_compare_function",
+      "symbol": "?hash_compare_function@@YAJPBX00@Z",
+      "rva": "0x82D54020",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_rsa_compute_and_verify_signature",
+      "symbol": "?security_rsa_compute_and_verify_signature@@YA_NPBUs_network_http_request_hash@@PAUs_rsa_signature@@@Z",
+      "rva": "0x82D54058",
+      "size_bytes": 804,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_rsa_manifest_find_signature",
+      "symbol": "?security_rsa_manifest_find_signature@@YA_NPBUs_rsa_signature@@PBXK@Z",
+      "rva": "0x82D54380",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "rsa_signature_compare_function",
+      "symbol": "?rsa_signature_compare_function@@YAJPBX00@Z",
+      "rva": "0x82D54538",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "security_print_rsa_signature",
+      "symbol": "?security_print_rsa_signature@@YAPADPBUs_rsa_signature@@PADJ@Z",
+      "rva": "0x82D54570",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F43300",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F433A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F433D0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F435B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F435C8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F43948",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F43A78",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F43A90",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F43B00",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F43BC8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/security_functions.cpp"
+    }
+  ]
+}

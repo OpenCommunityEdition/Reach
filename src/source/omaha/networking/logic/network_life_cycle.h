@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\interface\user_interface_matchmaking.h"
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 enum e_life_cycle_session_type
@@ -22,6 +26,36 @@ enum e_life_cycle_state
     k_life_cycle_state_count
 };
 
+enum e_life_cycle_matchmaking_progress_type
+{
+    _life_cycle_matchmaking_progress_none = 0,
+    _life_cycle_matchmaking_progress_searching_for_match = 1,
+    _life_cycle_matchmaking_progress_assembling_match = 2,
+    _life_cycle_matchmaking_progress_setting_up_match = 3,
+    _life_cycle_matchmaking_progress_configuring_match = 4,
+    _life_cycle_matchmaking_progress_post_match = 5,
+    k_life_cycle_matchmaking_progress_type_count = 6
+};
+
+enum e_matchmaking_configuring_match_state
+{
+    _matchmaking_configuring_match_none = 0,
+    _matchmaking_configuring_match_1 = 1,
+    _matchmaking_configuring_match_2 = 2,
+    _matchmaking_configuring_match_3 = 3,
+    _matchmaking_configuring_match_4 = 4,
+    _matchmaking_configuring_match_5 = 5,
+    _matchmaking_configuring_match_6 = 6,
+    k_matchmaking_configuring_match_state_count = 7
+};
+
+enum e_life_cycle_matchmaking_progress_configuring_match_flags
+{
+    _life_cycle_matchmaking_progress_configuring_match_flag_0 = 0,
+    _life_cycle_matchmaking_progress_configuring_match_flag_1 = 1,
+    k_life_cycle_matchmaking_progress_configuring_match_flags_count = 5
+};
+
 /* ---------- definitions */
 
 class c_bitstream;
@@ -34,6 +68,121 @@ struct s_network_session_status_data
     unsigned char m_data[4720];
 };
 
+struct s_replicated_life_cycle_matchmaking_progress_search_criteria
+{
+    long searching_party_size_min;
+    long searching_party_size_max;
+    long field_08;
+    long hopper_required_player_count;
+    long hopper_preferred_player_count;
+};
+
+struct s_replicated_life_cycle_matchmaking_progress_searching
+{
+    t_matchmaking_preference_flags search_preference;
+    unsigned char m_pad_01[3];
+    s_replicated_life_cycle_matchmaking_progress_search_criteria search_criteria;
+    long search_stage;
+    long field_1C;
+    long contacted_session_count;
+    long potential_session_count;
+    long search_queries_submitted;
+    unsigned char m_pad_2C[0x20];
+};
+
+struct s_replicated_life_cycle_matchmaking_progress_assembling
+{
+    t_matchmaking_preference_flags search_preference;
+    unsigned char m_pad_01[3];
+    s_replicated_life_cycle_matchmaking_progress_search_criteria search_criteria;
+    long give_up_timer_seconds;
+    long field_1C;
+    long qos_listener_data_replies_sent;
+    unsigned char m_pad_24[4];
+};
+
+struct s_replicated_life_cycle_matchmaking_progress_setting_up_match
+{
+    s_replicated_life_cycle_matchmaking_progress_search_criteria search_criteria;
+};
+
+template<long k_maximum_count>
+class c_static_wchar_string
+{
+public:
+    c_static_wchar_string(void);
+    void clear(void);
+    void set(wchar_t const * string);
+    wchar_t const * get_string(void) const;
+    operator wchar_t const *(void) const;
+
+private:
+    wchar_t m_string[k_maximum_count];
+};
+
+struct s_network_session_parameter_matchmaking_voting_description
+{
+    unsigned char m_pad_00[8];
+    long map_id;
+    c_static_wchar_string<16> game_variant_name;
+    c_static_wchar_string<16> map_name;
+    unsigned char m_pad_4C[4];
+};
+
+struct s_network_session_parameter_matchmaking_peer_voting_results
+{
+    c_flags_no_init<unsigned long, unsigned char, 4> vote_flags;
+};
+
+struct s_replicated_life_cycle_matchmaking_progress_configuring_match
+{
+    c_enum_no_init<e_matchmaking_configuring_match_state, e_matchmaking_configuring_match_state, _matchmaking_configuring_match_none, k_matchmaking_configuring_match_state_count> state;
+    long field_04;
+    long give_up_timer_seconds;
+    long max_countdown;
+    long field_10;
+    long field_14;
+    long field_18;
+    s_static_array<s_network_session_parameter_matchmaking_voting_description, 3> voting_descriptions;
+    bool field_10C;
+    unsigned char m_pad_10D[3];
+    long field_110;
+    c_flags_no_init<unsigned long, unsigned long, 16> voting_results_valid_mask;
+    s_static_array<s_network_session_parameter_matchmaking_peer_voting_results, 16> peer_voting_results;
+    unsigned char m_pad_128[0x10];
+    c_flags_no_init<e_life_cycle_matchmaking_progress_configuring_match_flags, unsigned char, k_life_cycle_matchmaking_progress_configuring_match_flags_count> flags;
+    unsigned char m_pad_139[0x0F];
+};
+
+struct s_replicated_life_cycle_matchmaking_progress_post_match
+{
+    bool countdown_running;
+    unsigned char m_pad_01[3];
+    long countdown_timer;
+    unsigned char m_pad_08[4];
+};
+
+struct s_life_cycle_matchmaking_progress_common
+{
+    wchar_t hopper_name[32];
+    long current_squad_player_count;
+    long current_group_player_count;
+    unsigned char m_pad_48[4];
+};
+
+struct s_life_cycle_matchmaking_progress
+{
+    s_life_cycle_matchmaking_progress(void);
+
+    e_life_cycle_matchmaking_progress_type progress_type;
+    s_life_cycle_matchmaking_progress_common common;
+    s_replicated_life_cycle_matchmaking_progress_searching searching;
+    s_replicated_life_cycle_matchmaking_progress_assembling assembling;
+    s_replicated_life_cycle_matchmaking_progress_setting_up_match setting_up_match;
+    s_replicated_life_cycle_matchmaking_progress_configuring_match configuring_match;
+    s_replicated_life_cycle_matchmaking_progress_post_match post_match;
+};
+
 /* ---------- prototypes */
 
 extern bool network_initialized(void);
@@ -41,6 +190,7 @@ extern bool network_life_cycle_game_is_in_progress(void);
 extern bool network_life_cycle_in_game(void);
 extern bool network_life_cycle_in_group_session(c_network_session ** out_session);
 extern bool network_life_cycle_in_squad_session(c_network_session ** out_session);
+extern bool network_session_interface_get_squad_session(c_network_session ** out_session);
 extern bool network_life_cycle_get_channel_manager(c_network_channel_manager ** out_channel_manager);
 extern e_life_cycle_state network_life_cycle_get_state(void);
 extern e_life_cycle_session_type network_life_cycle_get_session_type(c_network_session const * session);
@@ -53,6 +203,16 @@ extern void network_force_host_by_machine_name_local_only(char const * machine_n
 extern void network_force_squad_host_by_machine_name_local_only(char const * machine_name);
 extern void network_force_posse_host_by_machine_name_local_only(char const * machine_name);
 extern void network_force_group_host_by_machine_name_local_only(char const * machine_name);
+extern void network_life_cycle_abort_matchmaking(void);
+extern void network_life_cycle_get_matchmaking_progress(s_life_cycle_matchmaking_progress * progress_out);
+extern bool network_squad_session_set_hopper(unsigned short hopper_identifier);
+extern unsigned short network_squad_session_get_hopper(void);
+extern bool network_squad_session_set_matchmaking_preferences(t_matchmaking_preference_flags preferences);
+extern t_matchmaking_preference_flags network_squad_session_get_matchmaking_search_preference(void);
+extern bool network_squad_session_get_hopper_statistics(unsigned short hopper_identifier, s_matchmaking_single_hopper_statistics * hopper_statistics);
+extern bool network_squad_session_get_current_hopper_statistics(s_matchmaking_single_hopper_statistics * hopper_statistics);
+extern bool network_squad_session_set_matchmaking_tip(long matchmaking_tip_index);
+extern long network_squad_session_get_matchmaking_tip(void);
 
 /* ---------- globals */
 

@@ -1,0 +1,54 @@
+{
+  "cluster": "data_packets",
+  "description": "Swarm Batch 5: source/omaha/memory/data_packets.cpp (6 funcs, 5364B .text)",
+  "tus": [
+    "src/source/omaha/memory/data_packets.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/data_packets.h"
+  ],
+  "functions": [
+    {
+      "name": "data_packet_verify",
+      "symbol": "?data_packet_verify@@YAXPAUdata_packet_definition@@@Z",
+      "rva": "0x84C377C0",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/memory/data_packets.cpp"
+    },
+    {
+      "name": "data_packet_encode",
+      "symbol": "?data_packet_encode@@YAEPAUdata_packet_definition@@FPAX1PAFF@Z",
+      "rva": "0x84C37A50",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/memory/data_packets.cpp"
+    },
+    {
+      "name": "data_packet_decode",
+      "symbol": "?data_packet_decode@@YAEPAUdata_packet_definition@@PAXF1PAF2@Z",
+      "rva": "0x84C37C30",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/memory/data_packets.cpp"
+    },
+    {
+      "name": "_data_packet_verify",
+      "symbol": "?_data_packet_verify@@YAXPAUdata_packet_definition@@PAFPAUdata_packet_field@@1@Z",
+      "rva": "0x84C37E30",
+      "size_bytes": 1140,
+      "tu_file": "src/source/omaha/memory/data_packets.cpp"
+    },
+    {
+      "name": "_data_packet_encode",
+      "symbol": "?_data_packet_encode@@YAXPAUdata_packet_definition@@PAUdata_encoding_state@@FPAXPAFPAUdata_packet_field@@3@Z",
+      "rva": "0x84C382A8",
+      "size_bytes": 1420,
+      "tu_file": "src/source/omaha/memory/data_packets.cpp"
+    },
+    {
+      "name": "_data_packet_decode",
+      "symbol": "?_data_packet_decode@@YAXPAUdata_packet_definition@@PAUdata_encoding_state@@FPAXPAFPAUdata_packet_field@@3@Z",
+      "rva": "0x84C38838",
+      "size_bytes": 1160,
+      "tu_file": "src/source/omaha/memory/data_packets.cpp"
+    }
+  ]
+}

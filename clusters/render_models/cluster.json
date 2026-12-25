@@ -1,0 +1,64 @@
+{
+  "cluster": "render_models",
+  "description": "Swarm Batch 5: source/omaha/models/render_models.cpp (7 funcs, 7860B .text)",
+  "tus": [
+    "src/source/omaha/models/render_models.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/models/models.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/models/render_models.h"
+  ],
+  "functions": [
+    {
+      "name": "render_model_find_marker_group_by_name",
+      "symbol": "?render_model_find_marker_group_by_name@@YAJJJ@Z",
+      "rva": "0x830686E0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/models/render_models.cpp"
+    },
+    {
+      "name": "render_model_get_markers_by_name",
+      "symbol": "?render_model_get_markers_by_name@@YAJJJPBDJPBJJPBUreal_matrix4x3@@_NPAUobject_marker@@J@Z",
+      "rva": "0x830687C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/models/render_models.cpp"
+    },
+    {
+      "name": "render_model_get_markers_by_group_index",
+      "symbol": "?render_model_get_markers_by_group_index@@YAJJJPBDJPBJJPBUreal_matrix4x3@@_NPAUobject_marker@@J@Z",
+      "rva": "0x83068850",
+      "size_bytes": 1632,
+      "tu_file": "src/source/omaha/models/render_models.cpp"
+    },
+    {
+      "name": "render_model_get_markers_with_direction_by_name",
+      "symbol": "?render_model_get_markers_with_direction_by_name@@YAJJJPBDJPBJJPBUreal_matrix4x3@@_NPAUobject_marker_with_direction@@J@Z",
+      "rva": "0x83068EB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/models/render_models.cpp"
+    },
+    {
+      "name": "render_model_get_markers_with_direction_by_group_index",
+      "symbol": "?render_model_get_markers_with_direction_by_group_index@@YAJJJPBDJPBJJPBUreal_matrix4x3@@_NPAUobject_marker_with_direction@@J@Z",
+      "rva": "0x83068F38",
+      "size_bytes": 1712,
+      "tu_file": "src/source/omaha/models/render_models.cpp"
+    },
+    {
+      "name": "render_model_apply_two_bone_ik",
+      "symbol": "?render_model_apply_two_bone_ik@@YAXJJPBUreal_matrix4x3@@0MJPAU1@PBTreal_point3d@@@Z",
+      "rva": "0x830695E8",
+      "size_bytes": 1540,
+      "tu_file": "src/source/omaha/models/render_models.cpp"
+    },
+    {
+      "name": "render_model_apply_three_bone_ik",
+      "symbol": "?render_model_apply_three_bone_ik@@YAXJJPBUreal_matrix4x3@@0MJPAU1@PBTreal_point3d@@@Z",
+      "rva": "0x83069BF0",
+      "size_bytes": 2476,
+      "tu_file": "src/source/omaha/models/render_models.cpp"
+    }
+  ]
+}

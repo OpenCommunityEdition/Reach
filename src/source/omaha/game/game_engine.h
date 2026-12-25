@@ -22,6 +22,7 @@ extern float game_engine_calculate_player_probability_of_winning(long player_ind
 extern bool incident_get_paused(void);
 extern bool game_engine_running(void);
 extern bool game_engine_has_teams(void);
+extern bool game_engine_is_sandbox(void);
 extern void game_engine_end_round_with_winner(long team_index, bool end_game, e_game_engine_end_condition end_condition);
 
 /* ---------- globals */

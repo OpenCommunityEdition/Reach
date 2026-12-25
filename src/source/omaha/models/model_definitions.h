@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\models\models.h"
+
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -61,6 +63,8 @@ struct s_model_instance_group
     s_tag_block member_list;            // 0x08
     unsigned char pad14[4];
 };
+
+
 
 /* ---------- prototypes */
 

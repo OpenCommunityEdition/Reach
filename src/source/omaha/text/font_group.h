@@ -6,13 +6,50 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_font_package_size = 32768,
+};
+
+enum e_font_index
+{
+};
+
 /* ---------- definitions */
 
+struct s_font_package
+{
+    unsigned short table_offset;
+    unsigned short table_count;
+    unsigned short data_offset;
+    unsigned short data_size;
+};
+
+struct s_font_package_character
+{
+    unsigned long character_code;
+    unsigned short offset;
+    unsigned short reserved;
+};
+
+struct s_font_character
+{
+    unsigned short reserved;
+    unsigned short packed_size;
+    unsigned char data[8];
+};
+
 /* ---------- prototypes */
+
+extern void font_package_header_byteswap(s_font_package * package);
+extern bool font_package_header_validate(s_font_package const * package);
+extern void font_package_character_byteswap(s_font_package_character * package_character);
+extern bool font_package_character_validate(s_font_package const * package, s_font_package_character const * package_character);
+extern void font_character_byteswap(s_font_character * character);
+extern bool font_character_validate(s_font_character const * character);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __FONT_GROUP_H__
-

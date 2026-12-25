@@ -1,0 +1,254 @@
+{
+  "cluster": "user_interface_matchmaking",
+  "description": "Swarm Batch 5: source/omaha/interface/user_interface_matchmaking.cpp (34 funcs, 8012B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_matchmaking.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/multiplayer_game_hopper.h",
+    "src/source/omaha/interface/user_interface_matchmaking.h",
+    "src/source/omaha/main/game_preferences.h",
+    "src/source/omaha/networking/logic/network_life_cycle.h",
+    "src/source/omaha/networking/session/network_session_parameters.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_matchmaking_abort",
+      "symbol": "?user_interface_matchmaking_abort@@YAXXZ",
+      "rva": "0x8497C8C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_hopper_description",
+      "symbol": "?user_interface_matchmaking_get_hopper_description@@YA_NGQA_W@Z",
+      "rva": "0x8497C8E0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_category_ids",
+      "symbol": "?user_interface_matchmaking_get_category_ids@@YAJAAY0BA@F@Z",
+      "rva": "0x8497C948",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_category_name",
+      "symbol": "?user_interface_matchmaking_get_category_name@@YA_NFQA_W@Z",
+      "rva": "0x8497CAC0",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_category_description",
+      "symbol": "?user_interface_matchmaking_get_category_description@@YA_NFQA_W@Z",
+      "rva": "0x8497CC50",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_category_image_index",
+      "symbol": "?user_interface_matchmaking_get_category_image_index@@YAJF@Z",
+      "rva": "0x8497CE10",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_hopper_ids",
+      "symbol": "?user_interface_matchmaking_get_hopper_ids@@YAJFAAY0CA@G@Z",
+      "rva": "0x8497CF88",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_hopper_catalog_load_status",
+      "symbol": "?user_interface_matchmaking_hopper_catalog_load_status@@YA?AW4e_network_file_load_status@@XZ",
+      "rva": "0x8497D108",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_hopper_information",
+      "symbol": "?user_interface_matchmaking_get_hopper_information@@YA_NGPAUs_hopper_information@@@Z",
+      "rva": "0x8497D1B8",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_set_hopper",
+      "symbol": "?user_interface_matchmaking_set_hopper@@YA_NG@Z",
+      "rva": "0x8497D3E8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_hopper",
+      "symbol": "?user_interface_matchmaking_get_hopper@@YAGXZ",
+      "rva": "0x8497D438",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_matchmaking_progress",
+      "symbol": "?user_interface_matchmaking_get_matchmaking_progress@@YAXPAUs_life_cycle_matchmaking_progress@@@Z",
+      "rva": "0x8497D458",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_test_get_fake_progress",
+      "symbol": "?user_interface_matchmaking_test_get_fake_progress@@YAXXZ",
+      "rva": "0x8497D4D8",
+      "size_bytes": 1780,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_get_search_criteria",
+      "symbol": "?user_interface_matchmaking_get_search_criteria@@YAPBUs_replicated_life_cycle_matchmaking_progress_search_criteria@@PBUs_life_cycle_matchmaking_progress@@@Z",
+      "rva": "0x8497DBD0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_squad_set_preferences",
+      "symbol": "?user_interface_matchmaking_squad_set_preferences@@YA_NV?$c_flags_no_init@W4e_matchmaking_preference_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8497DC50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_matchmaking_squad_get_preferences",
+      "symbol": "?user_interface_matchmaking_squad_get_preferences@@YA?AV?$c_flags_no_init@W4e_matchmaking_preference_flags@@E$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x8497DC78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_squad_get_hopper_statistics",
+      "symbol": "?user_interface_squad_get_hopper_statistics@@YA_NGPAUs_matchmaking_single_hopper_statistics@@@Z",
+      "rva": "0x8497DCA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_squad_get_current_hopper_statistics",
+      "symbol": "?user_interface_squad_get_current_hopper_statistics@@YA_NPAUs_matchmaking_single_hopper_statistics@@@Z",
+      "rva": "0x8497DCD8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_squad_set_matchmaking_tip",
+      "symbol": "?user_interface_squad_set_matchmaking_tip@@YA_NJ@Z",
+      "rva": "0x8497DD00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "user_interface_squad_get_matchmaking_tip",
+      "symbol": "?user_interface_squad_get_matchmaking_tip@@YAJXZ",
+      "rva": "0x8497DD28",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@EG$0BA@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@EG$0BA@Us_default_enum_string_resolver@@@@QBA_NE@Z",
+      "rva": "0x8497DD48",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85038728",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850387C8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850387F8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850389D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850389F0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85038D70",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85038EA0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85038EB8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85038F28",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x85038FF0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x85039068",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x85039080",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    },
+    {
+      "name": "__Eg_test_progress",
+      "symbol": "??__Eg_test_progress@@YAXXZ",
+      "rva": "0x85039158",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_matchmaking.cpp"
+    }
+  ]
+}

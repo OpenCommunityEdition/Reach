@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\game\game_options.h"
+#include "omaha\interface\user_interface_matchmaking.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\storage\game\network_storage_matchmaking_file_definitions.h"
 #include "omaha\networking\session\network_session_parameters_base.h"
@@ -133,16 +134,36 @@ struct s_network_session_parameter_matchmaking_game_configuration
     s_matchmaking_game_configuration_data game_configuration;
 };
 
+struct s_network_session_matchmaking_hopper_category
+{
+    unsigned short category_identifier;
+    unsigned short category_image_index;
+    utf8 name[32];
+};
+
 struct s_network_session_matchmaking_hopper_list_entry
 {
     unsigned short identifier;
-    unsigned char m_pad_02[16];
+    unsigned short category_identifier;
+    unsigned char m_pad_04[4];
+    long field_08;
+    unsigned char field_0C;
+    unsigned char field_0D;
+    unsigned char field_0E;
+    unsigned char field_0F;
+    bool field_10 : 8;
+    bool field_11 : 8;
     utf8 name[34];
 };
 
 struct s_network_session_matchmaking_hopper_list
 {
-    unsigned char m_pad_00[0x254];
+    e_network_file_load_status hopper_load_status;
+    unsigned char m_pad_04[0x08];
+    c_flags_no_init<unsigned char, unsigned short, 16> visible_category_mask;
+    unsigned char m_pad_0E[0x02];
+    long category_count;
+    s_network_session_matchmaking_hopper_category hopper_categories[16];
     long count;
     s_network_session_matchmaking_hopper_list_entry entries[16];
 };

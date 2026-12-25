@@ -24,6 +24,7 @@ extern long simulation_object_glue_create(void);
 extern long simulation_object_glue_create_at_index(long simulation_object_glue_index);
 extern void simulation_object_glue_delete(long simulation_object_glue_index);
 extern long simulation_object_glue_get_object_index(long simulation_object_glue_index);
+extern void simulation_object_glue_set_simulation_entity_index(long simulation_object_glue_index, long entity_index);
 extern void simulation_object_glue_index_decode(c_bitstream * bitstream, long * simulation_object_glue_index);
 extern void simulation_object_glue_index_encode(c_bitstream * bitstream, long simulation_object_glue_index);
 extern bool simulation_object_glue_index_valid(long simulation_object_glue_index);

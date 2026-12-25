@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
 
@@ -13,7 +14,9 @@ struct render_model_definition;
 
 struct s_model_definition
 {
-    unsigned char pad0[0x84];
+    unsigned char pad0[0x30];
+    s_tag_reference physics_model;      // index at 0x3C
+    unsigned char pad40[0x44];
     s_tag_block variants;               // 0x84 (132)
     unsigned char pad90[0x0C];
     s_tag_block instance_groups;        // 0x9C (156)
@@ -26,5 +29,6 @@ struct s_model_definition
 /* ---------- prototypes */
 
 extern render_model_definition * model_get_render_model(long model_index);
+extern void model_adjust_node_matrices_children_recursive(render_model_definition const * render_model, real_matrix4x3 const * change_matrix, long node_index, long node_matrices_count, real_matrix4x3 * node_matrices);
 
 #endif // __MODELS_H__

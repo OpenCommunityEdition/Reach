@@ -1,0 +1,94 @@
+{
+  "cluster": "activities",
+  "description": "Swarm Batch 5: source/omaha/ai/activities.cpp (11 funcs, 4752B .text)",
+  "tus": [
+    "src/source/omaha/ai/activities.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/activities.h",
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/behavior.h",
+    "src/source/omaha/ai/squad_definitions.h",
+    "src/source/omaha/ai/stimulus.h",
+    "src/source/omaha/motor/action_system.h"
+  ],
+  "functions": [
+    {
+      "name": "activities_initialize",
+      "symbol": "?activities_initialize@@YAXXZ",
+      "rva": "0x83802278",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "posture_info_get",
+      "symbol": "?posture_info_get@@YAPBUs_posture_info@@W4e_ai_posture@@@Z",
+      "rva": "0x83802408",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "posture_get_by_name",
+      "symbol": "?posture_get_by_name@@YA?AW4e_ai_posture@@J@Z",
+      "rva": "0x83802498",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "posture_info_get_by_name",
+      "symbol": "?posture_info_get_by_name@@YAPBUs_posture_info@@J@Z",
+      "rva": "0x83802510",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "activity_get_posture_name",
+      "symbol": "?activity_get_posture_name@@YAJJJ@Z",
+      "rva": "0x83802560",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "activity_index_get_by_name",
+      "symbol": "?activity_index_get_by_name@@YA_NJPAF0@Z",
+      "rva": "0x838026C0",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "actor_activity_set",
+      "symbol": "?actor_activity_set@@YA_NJJFW4e_patrol_definition_types@@@Z",
+      "rva": "0x838028E8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "actor_activity_set",
+      "symbol": "?actor_activity_set@@YA_NJFFFW4e_patrol_definition_types@@@Z",
+      "rva": "0x83802968",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "actor_activity_reset",
+      "symbol": "?actor_activity_reset@@YAXJ@Z",
+      "rva": "0x83802BC8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "actor_get_patrol_block",
+      "symbol": "?actor_get_patrol_block@@YAPBUs_tag_block@@JPAF@Z",
+      "rva": "0x83802C60",
+      "size_bytes": 740,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    },
+    {
+      "name": "activity_handle_spawn_point_change",
+      "symbol": "?activity_handle_spawn_point_change@@YAXFF@Z",
+      "rva": "0x83802F48",
+      "size_bytes": 1484,
+      "tu_file": "src/source/omaha/ai/activities.cpp"
+    }
+  ]
+}

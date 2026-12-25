@@ -542,4 +542,12 @@ extern float triple_product3d(vector3d const * v0, vector3d const * v1, vector3d
 extern vector3d * vector3d_from_euler_angles2d(vector3d * vector, euler_angles2d const * angles);
 extern real log10(real x);
 
+extern void matrix4x3_from_point_and_quaternion(real_matrix4x3 * matrix, real_point3d const * point, real32_quaternion const * quaternion);
+extern void matrix4x3_multiply(real_matrix4x3 const * __restrict left, real_matrix4x3 const * __restrict right, real_matrix4x3 * __restrict output);
+extern void matrix4x3_to_orientation(real_matrix4x3 const * __restrict matrix, real_orientation * __restrict orientation);
+extern void matrix4x3_from_orientation(real_matrix4x3 * __restrict matrix, real_orientation const * __restrict orientation);
+extern void quaternions_interpolate_and_normalize(real32_quaternion const * q1, real32_quaternion const * q2, float alpha, real32_quaternion * output);
+extern void matrix4x3_two_bone_ik_adjust_matrices(real_matrix4x3 * target_matrix, real_matrix4x3 * base_matrix, real_matrix4x3 * joint_matrix, real_matrix4x3 * effector_matrix, real_point3d const * bend_target);
+extern void matrix4x3_three_bone_ik_adjust_matrices(real_matrix4x3 * target_matrix, real_matrix4x3 * base_matrix, real_matrix4x3 * joint_1_matrix, real_matrix4x3 * joint_2_matrix, real_matrix4x3 * effector_matrix, real_point3d const * bend_target);
+
 #endif // __REAL_MATH_H__

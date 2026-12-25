@@ -1,0 +1,89 @@
+{
+  "cluster": "mutex_windows",
+  "description": "Mutex creation, locking and hierarchy dependencies (11 functions, 2940B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "mutex_declare",
+      "symbol": "?mutex_declare@@YA?AUs_mutex@@JPBUs_mutex_definition@@@Z",
+      "rva": "0x8373a638",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_dependency",
+      "symbol": "?mutex_dependency@@YAXUs_mutex@@0@Z",
+      "rva": "0x8373a770",
+      "size_bytes": 292,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_critical_section_dependency",
+      "symbol": "?mutex_critical_section_dependency@@YAXUs_mutex@@K@Z",
+      "rva": "0x8373a898",
+      "size_bytes": 292,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_create",
+      "symbol": "?mutex_create@@YAXPAVc_synchronization_handle@@KJPBUs_mutex_definition@@@Z",
+      "rva": "0x8373a9c0",
+      "size_bytes": 696,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "set_lock_count@c_synchronization_object",
+      "symbol": "?set_lock_count@c_synchronization_object@@QAAXJJ@Z",
+      "rva": "0x8373ac78",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_destroy",
+      "symbol": "?mutex_destroy@@YAXPAVc_synchronization_handle@@@Z",
+      "rva": "0x8373acc0",
+      "size_bytes": 308,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_take_internal",
+      "symbol": "?mutex_take_internal@@YAXUs_mutex@@W4e_mutex_recursive@@@Z",
+      "rva": "0x8373adf8",
+      "size_bytes": 356,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_take_timeout_internal",
+      "symbol": "?mutex_take_timeout_internal@@YA_NUs_mutex@@J@Z",
+      "rva": "0x8373af60",
+      "size_bytes": 196,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_release_internal",
+      "symbol": "?mutex_release_internal@@YAXUs_mutex@@W4e_mutex_recursive@@@Z",
+      "rva": "0x8373b028",
+      "size_bytes": 276,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "mutex_force_release_if_owned_by_thread",
+      "symbol": "?mutex_force_release_if_owned_by_thread@@YAXPAVc_synchronization_handle@@J@Z",
+      "rva": "0x8373b140",
+      "size_bytes": 100,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    },
+    {
+      "name": "get_lock_count@c_synchronization_object",
+      "symbol": "?get_lock_count@c_synchronization_object@@QBAJXZ",
+      "rva": "0x8373b1a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/mutex_windows.cpp"
+    }
+  ]
+}

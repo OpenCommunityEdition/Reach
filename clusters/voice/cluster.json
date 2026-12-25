@@ -1,0 +1,33 @@
+{
+  "cluster": "voice",
+  "description": "Player voice settings accessor and default voice settings (3 functions, 180B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/voice.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/voice.h"
+  ],
+  "functions": [
+    {
+      "name": "voice_get_controller_settings",
+      "symbol": "?voice_get_controller_settings@@YAPBUs_player_voice_settings@@W4e_controller_index@@@Z",
+      "rva": "0x84c15420",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/voice.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_voice_player_flag@@E$06Us_default_enum_string_resolver@@@@QAA@E@Z",
+      "rva": "0x84c15430",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/online/voice.cpp"
+    },
+    {
+      "name": "__Ek_dummy_player_voice_settings",
+      "symbol": "??__Ek_dummy_player_voice_settings@@YAXXZ",
+      "rva": "0x85109880",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/voice.cpp"
+    }
+  ]
+}

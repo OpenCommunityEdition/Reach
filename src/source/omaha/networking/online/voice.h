@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "omaha\game\player_configuration.h"
+#include "omaha\input\controllers.h"
+
 /* ---------- constants */
 
 enum e_voice_player_hud_configuration
@@ -27,6 +30,8 @@ enum e_voice_player_hud_status
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern s_player_voice_settings const * voice_get_controller_settings(e_controller_index controller_index);
 
 /* ---------- globals */
 

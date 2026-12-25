@@ -1,0 +1,103 @@
+{
+  "cluster": "file_helpers",
+  "description": "c_file_finder wrappers over find_files_* and c_aligned_buffered_file_writer (aligned block buffered file writes) (13 functions, 1884 B .text)",
+  "tus": [
+    "src/source/omaha/toolbox/file_helpers.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/toolbox/file_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "c_file_finder_ctor",
+      "symbol": "??0c_file_finder@@QAA@KPBUs_file_reference@@@Z",
+      "rva": "0x82DAF0A8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_file_finder_ctor",
+      "symbol": "??0c_file_finder@@QAA@KPBUs_file_reference@@PBD@Z",
+      "rva": "0x82DAF0E8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_file_finder_dtor",
+      "symbol": "??1c_file_finder@@QAA@XZ",
+      "rva": "0x82DAF130",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_file_finder::next",
+      "symbol": "?next@c_file_finder@@QAA_NPAUs_file_reference@@PAUs_file_last_modification_date@@@Z",
+      "rva": "0x82DAF158",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer_ctor",
+      "symbol": "??0c_aligned_buffered_file_writer@@QAA@XZ",
+      "rva": "0x82DAF190",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::initialize",
+      "symbol": "?initialize@c_aligned_buffered_file_writer@@QAAXPAUs_file_reference@@PADJ@Z",
+      "rva": "0x82DAF1C0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::get_physical_file_size",
+      "symbol": "?get_physical_file_size@c_aligned_buffered_file_writer@@AAAKXZ",
+      "rva": "0x82DAF208",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::get_is_at_end_of_phyisical_file",
+      "symbol": "?get_is_at_end_of_phyisical_file@c_aligned_buffered_file_writer@@AAA_NXZ",
+      "rva": "0x82DAF238",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::write",
+      "symbol": "?write@c_aligned_buffered_file_writer@@QAA_NPBDJ@Z",
+      "rva": "0x82DAF298",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::read_current_block_into_buffer",
+      "symbol": "?read_current_block_into_buffer@c_aligned_buffered_file_writer@@AAA_NXZ",
+      "rva": "0x82DAF408",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::flush",
+      "symbol": "?flush@c_aligned_buffered_file_writer@@QAA_NXZ",
+      "rva": "0x82DAF560",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::get_position",
+      "symbol": "?get_position@c_aligned_buffered_file_writer@@QAAKXZ",
+      "rva": "0x82DAF5C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    },
+    {
+      "name": "c_aligned_buffered_file_writer::set_position",
+      "symbol": "?set_position@c_aligned_buffered_file_writer@@QAA_NK@Z",
+      "rva": "0x82DAF600",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/toolbox/file_helpers.cpp"
+    }
+  ]
+}

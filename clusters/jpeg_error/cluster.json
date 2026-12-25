@@ -1,0 +1,34 @@
+{
+  "cluster": "jpeg_error",
+  "description": "libjpeg error-manager glue: jpeg_std_error + error_exit (output, jpeg_destroy, longjmp) + output_message via generate_event (3 functions, 340 B .text)",
+  "tus": [
+    "src/source/interfacelib/jpeg_error.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/jpeg_error.h",
+    "src/libjpeg/jpeglib.h"
+  ],
+  "functions": [
+    {
+      "name": "jpeg_error_manager_init",
+      "symbol": "jpeg_error_manager_init",
+      "rva": "0x84BE20F8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/jpeg_error.cpp"
+    },
+    {
+      "name": "jpeg_error_exit",
+      "symbol": "jpeg_error_exit",
+      "rva": "0x84BE2148",
+      "size_bytes": 92,
+      "tu_file": "src/source/interfacelib/jpeg_error.cpp"
+    },
+    {
+      "name": "jpeg_error_output",
+      "symbol": "jpeg_error_output",
+      "rva": "0x84BE21A8",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/jpeg_error.cpp"
+    }
+  ]
+}

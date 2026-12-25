@@ -1,0 +1,47 @@
+{
+  "cluster": "data_packet_groups",
+  "description": "data packet groups: typed packet header append/strip around data_packet encode/decode (5 functions, 2492 B .text)",
+  "tus": [
+    "src/source/omaha/memory/data_packet_groups.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/data_packet_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "data_packet_group_initialize",
+      "symbol": "?data_packet_group_initialize@@YAXPAUdata_packet_group_definition@@@Z",
+      "rva": "0x84C33638",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/memory/data_packet_groups.cpp"
+    },
+    {
+      "name": "data_packet_groups_get_error",
+      "symbol": "?data_packet_groups_get_error@@YAPADXZ",
+      "rva": "0x84C33810",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/memory/data_packet_groups.cpp"
+    },
+    {
+      "name": "data_packet_group_decode_packet",
+      "symbol": "?data_packet_group_decode_packet@@YAEPAUdata_packet_group_definition@@PAX1PAF22F@Z",
+      "rva": "0x84C33898",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/memory/data_packet_groups.cpp"
+    },
+    {
+      "name": "data_packet_group_encode_packet",
+      "symbol": "?data_packet_group_encode_packet@@YAEPAUdata_packet_group_definition@@PAX1PAFFF@Z",
+      "rva": "0x84C33B98",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/memory/data_packet_groups.cpp"
+    },
+    {
+      "name": "data_packet_group_append_packet_header",
+      "symbol": "?data_packet_group_append_packet_header@@YAEPBUdata_packet_group_definition@@PAXPAFF@Z",
+      "rva": "0x84C33DD8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/memory/data_packet_groups.cpp"
+    }
+  ]
+}

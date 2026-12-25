@@ -1,0 +1,40 @@
+{
+  "cluster": "structure_object_associations",
+  "description": "4 static c_legacy_tag_struct_vtable_shim dynamic initializers for the portal/device association block struct definitions (4 functions, 224 B .text)",
+  "tus": [
+    "src/source/omaha/structures/structure_object_associations.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/structures/structure_object_associations.h"
+  ],
+  "functions": [
+    {
+      "name": "__Estructure_device_portal_association_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_device_portal_association_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD3330",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_object_associations.cpp"
+    },
+    {
+      "name": "__Egame_portal_to_portal_mapping_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_portal_to_portal_mapping_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD3368",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_object_associations.cpp"
+    },
+    {
+      "name": "__Eoccluding_portal_to_portal_mapping_block_struct_definition_vtable_shim",
+      "symbol": "??__Eoccluding_portal_to_portal_mapping_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD33A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_object_associations.cpp"
+    },
+    {
+      "name": "__Estructure_portal_device_mapping_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_portal_device_mapping_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FD33D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_object_associations.cpp"
+    }
+  ]
+}

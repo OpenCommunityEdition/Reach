@@ -1,0 +1,47 @@
+{
+  "cluster": "periodic_functions",
+  "description": "Periodic/transition function table evaluation plus byte_table_writer dump helper (5 functions, 1996 B .text)",
+  "tus": [
+    "src/source/omaha/math/periodic_functions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/periodic_functions.h"
+  ],
+  "functions": [
+    {
+      "name": "byte_table_writer",
+      "symbol": "?byte_table_writer@@YAXPAU_iobuf@@PBXJJ@Z",
+      "rva": "0x82E9E850",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/math/periodic_functions.cpp"
+    },
+    {
+      "name": "periodic_functions_initialize",
+      "symbol": "?periodic_functions_initialize@@YAXXZ",
+      "rva": "0x82E9E9E8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/math/periodic_functions.cpp"
+    },
+    {
+      "name": "periodic_functions_dispose",
+      "symbol": "?periodic_functions_dispose@@YAXXZ",
+      "rva": "0x82E9E9F0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/math/periodic_functions.cpp"
+    },
+    {
+      "name": "periodic_function_evaluate",
+      "symbol": "?periodic_function_evaluate@@YAMFM@Z",
+      "rva": "0x82E9E9F8",
+      "size_bytes": 840,
+      "tu_file": "src/source/omaha/math/periodic_functions.cpp"
+    },
+    {
+      "name": "transition_function_evaluate",
+      "symbol": "?transition_function_evaluate@@YAMFM@Z",
+      "rva": "0x82E9ED40",
+      "size_bytes": 740,
+      "tu_file": "src/source/omaha/math/periodic_functions.cpp"
+    }
+  ]
+}

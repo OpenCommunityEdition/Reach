@@ -1,0 +1,103 @@
+{
+  "cluster": "structure_manifest_definitions",
+  "description": "Structure manifest helpers: find bsp manifest by name, build identifier init/match, content-source path builders (3 thin wrappers over the seam-path builder), plus 3 k_log_complex_geometry log10 initializers and 3 c_legacy_tag_struct_vtable_shim initializers (13 functions, 1292 B .text)",
+  "tus": [
+    "src/source/omaha/structures/structure_manifest_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/structures/structure_manifest_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "structure_manifest_find_bsp_manifest",
+      "symbol": "?structure_manifest_find_bsp_manifest@@YAPBUs_structure_manifest_bsp_definition@@PBUs_structure_manifest_definition@@PBD@Z",
+      "rva": "0x832F24C8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "structure_manifest_build_identifier_initialize",
+      "symbol": "?structure_manifest_build_identifier_initialize@@YAXPAUs_structure_manifest_build_identifier_definition@@@Z",
+      "rva": "0x832F25A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "structure_manifest_build_identifiers_match",
+      "symbol": "?structure_manifest_build_identifiers_match@@YA_NPBUs_structure_manifest_build_identifier_definition@@0@Z",
+      "rva": "0x832F25E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "structure_manifest_build_content_source_structure_seam_path",
+      "symbol": "?structure_manifest_build_content_source_structure_seam_path@@YAPBDW4e_scenario_content_source@@PBDPADJ@Z",
+      "rva": "0x832F2658",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "structure_manifest_build_content_source_bsp_path",
+      "symbol": "?structure_manifest_build_content_source_bsp_path@@YAPBDW4e_scenario_content_source@@PBDPADJ@Z",
+      "rva": "0x832F27E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "structure_manifest_build_content_source_structure_design_path",
+      "symbol": "?structure_manifest_build_content_source_structure_design_path@@YAPBDW4e_scenario_content_source@@PBDPADJ@Z",
+      "rva": "0x832F2820",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "structure_manifest_build_content_source_lighting_info_tag_path",
+      "symbol": "?structure_manifest_build_content_source_lighting_info_tag_path@@YAPBDW4e_scenario_content_source@@PBDPADJ@Z",
+      "rva": "0x832F2860",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84FA6730",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84FA6760",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84FA6790",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_manifest_build_identifier_struct_vtable_shim",
+      "symbol": "??__Estructure_manifest_build_identifier_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FA67C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_manifest_bsp_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_manifest_bsp_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA67F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_manifest_struct_vtable_shim",
+      "symbol": "??__Estructure_manifest_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FA6830",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_manifest_definitions.cpp"
+    }
+  ]
+}

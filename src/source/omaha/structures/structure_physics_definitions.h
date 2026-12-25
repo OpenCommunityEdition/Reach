@@ -36,6 +36,8 @@ struct s_structure_design_physics
 
 /* ---------- prototypes */
 
+extern void structure_physics_design_fixup(s_structure_design_physics * physics);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -43,6 +43,8 @@ struct s_model_node
     unsigned char padA[0x52];
 };
 
+extern long model_get_variant_name(long model_definition_index, long variant_index);
+
 /* ---------- prototypes */
 
 extern render_model_definition * model_get_render_model(long model_index);

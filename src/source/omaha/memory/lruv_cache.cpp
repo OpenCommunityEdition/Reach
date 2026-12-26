@@ -1446,16 +1446,16 @@ void lruv_debug_to_file(
     lruv_cache_verify(cache, true);
     if (output)
     {
-        output->printf("%s", cache->name.get_string());
-        output->printf("%s", version_get_full_string());
+        output->print_line("%s", cache->name.get_string());
+        output->print_line("%s", version_get_full_string());
         header_proc(cache->proc_context, output);
-        output->printf("#%d pages, each #%d bytes", cache->maximum_page_count, 1 << cache->page_size_bits);
-        output->printf("#%d blocks at frame index #%d", cache->blocks->actual_count, cache->frame_index);
+        output->print_line("#%d pages, each #%d bytes", cache->maximum_page_count, 1 << cache->page_size_bits);
+        output->print_line("#%d blocks at frame index #%d", cache->blocks->actual_count, cache->frame_index);
         if (failed_name)
         {
-            output->printf("failed allocation of \"%s\" was #%d bytes (#%d pages)", failed_name, failed_size, lruv_cache_bytes_to_pages(cache, failed_size));
+            output->print_line("failed allocation of \"%s\" was #%d bytes (#%d pages)", failed_name, failed_size, lruv_cache_bytes_to_pages(cache, failed_size));
         }
-        output->printf("");
+        output->print_line("");
         long block_index = cache->first_block_index;
         unsigned long page_index = 0;
         long free_pages = 0;
@@ -1469,7 +1469,7 @@ void lruv_debug_to_file(
             if (block_index == NONE)
             {
                 page_count = cache->maximum_page_count - page_index;
-                output->printf("%s % 6d% 6d% 6d %s", "U", page_count, page_index, NONE, "<unused>");
+                output->print_line("%s % 6d% 6d% 6d %s", "U", page_count, page_index, NONE, "<unused>");
                 free_pages += page_count;
                 page_index = cache->maximum_page_count;
             }
@@ -1491,7 +1491,7 @@ void lruv_debug_to_file(
                     }
                     page_index = block->first_page_index + block->page_count;
                     formatted_label = name_block_proc(cache->proc_context, context, name_string_buf, sizeof(name_string_buf), block_index);
-                    output->printf(
+                    output->print_line(
                         "%s % 6d% 6d% 6d %s",
                         locked ? "L" : " ",
                         page_count,
@@ -1505,15 +1505,15 @@ void lruv_debug_to_file(
                     page_count = block->first_page_index - page_index;
 #line 2293
                     assert_tag_debug_untracked_jul_11_2011(2293, page_count>0);
-                    output->printf("%s % 6d% 6d% 6d %s", "U", page_count, page_index, NONE, "<unused>");
+                    output->print_line("%s % 6d% 6d% 6d %s", "U", page_count, page_index, NONE, "<unused>");
                     free_pages += page_count;
                     page_index = block->first_page_index;
                 }
             }
         }
-        output->printf("");
-        output->printf("%d free pages (%d bytes)", free_pages, free_pages << cache->page_size_bits);
-        output->printf("");
+        output->print_line("");
+        output->print_line("%d free pages (%d bytes)", free_pages, free_pages << cache->page_size_bits);
+        output->print_line("");
     }
 }
 

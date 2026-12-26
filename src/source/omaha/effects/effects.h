@@ -68,6 +68,19 @@ struct effect_location_datum
 
 /* ---------- prototypes */
 
+extern long effect_new_unattached_from_markers_lite(c_tag_index definition_index, s_damage_owner const * owner, struct s_damage_reporting_info const & reporting, long vector_count, s_effect_vector const * vectors, plane3d const * plane, s_location const * location, e_effect_deterministic deterministic);
+
+extern long effect_new_from_object(
+    c_tag_index effect_definition_index,
+    struct s_damage_owner const * damage_owner,
+    struct s_damage_reporting_info const & damage_reporting_info,
+    long object_index,
+    float velocity,
+    float angular_velocity,
+    union rgb_color const * color,
+    effect_vector_field const * vector_field,
+    e_effect_deterministic deterministic);
+
 extern long effect_new_attached_from_marker_name(
     c_tag_index effect_definition_index,
     struct s_damage_owner const * damage_owner,

@@ -24,6 +24,7 @@ enum
 enum
 {
     _string_id_empty_string = 0x0,
+    _string_id_up = 0xED,
     _string_id_gear_position = 0x45A,
     _string_id_anti_gravity_engine_position = 0x2FB,
     _string_id_anti_gravity_strength = 0x2FA,

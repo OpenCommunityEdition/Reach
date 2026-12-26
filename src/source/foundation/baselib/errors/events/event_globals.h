@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void events_suppress_output(bool suppress);
+extern void events_set_output_level_by_name(char const * name, enum e_event_level level);
+
 extern void events_internal_error(char const * format, ...);
 extern void events_blocking_begin(void);
 extern void events_blocking_end(void);

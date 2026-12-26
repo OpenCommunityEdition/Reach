@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\location.h"
 #include "omaha\math\real_math.h"
 #include "omaha\objects\damage_owner.h"
 #include "omaha\objects\damage_reporting.h"
@@ -51,13 +52,39 @@ struct s_damage_aftermath_result_data
     long special_death_type; // 0x5C
 };
 
+enum e_predictability;
+
+struct s_damage_data
+{
+    s_damage_data(void);
+    unsigned char data_000[8];
+    s_damage_owner damage_owner;
+    unsigned char data_014[0x20 - 0x14];
+    s_location location;
+    unsigned char data_022[2];
+    real_point3d origin;
+    real_point3d epicenter;
+    vector3d direction;
+    unsigned char data_048[0x54 - 0x48];
+    float scale;
+    unsigned char data_058[0x6C - 0x58];
+    vector3d forward;
+    unsigned char data_078[0x84 - 0x78];
+    s_damage_reporting_info reporting;
+    unsigned char data_086[0x218 - 0x86];
+};
+
 /* ---------- prototypes */
+
+extern void damage_data_new(s_damage_data * data, long definition_index);
+extern long area_of_effect_cause_damage(s_damage_data * data, long object_index, e_predictability predictability);
 
 struct s_damage_owner;
 struct s_damage_reporting_info;
 
 extern void object_kill_instantly(long object_index, bool silent, bool no_statistics, bool act_of_god, s_damage_owner const * damage_owner, s_damage_reporting_info const & damage_reporting_info);
 extern void object_deplete_shield(long object_index, bool permanently, s_damage_owner const * damage_owner);
+extern void object_deplete_body(long object_index, s_damage_owner const * damage_owner, s_damage_reporting_info const & damage_reporting_info);
 extern void object_deplete_body_silent(long object_index, s_damage_owner const * damage_owner, s_damage_reporting_info const & damage_reporting_info);
 
 /* ---------- globals */

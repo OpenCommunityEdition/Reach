@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\game\game_allegiance.h"
+#include "omaha\objects\damage_owner.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\objects\damage_reporting.h"
@@ -18,6 +19,15 @@ enum e_weapon_addition_method
     _unit_add_weapon_as_only_weapon = 2,
     _unit_add_weapon_as_primary_weapon = 3,
     k_unit_add_weapon_modes_count = 8
+};
+
+enum e_unit_flags
+{
+    _unit_invincible_bit = 16,
+    _unit_armor_lock_bit = 28,
+    _unit_armor_lock_active_bit = 29,
+    _unit_armor_lock_releasing_bit = 30,
+    k_unit_flag_count = 32
 };
 
 enum e_unit_control_flags
@@ -150,7 +160,11 @@ struct s_unit_data
     unsigned char pad_1B8[0x1BC - 0x1B8];
     long actor_index; // 0x1BC
     long simulation_actor_index; // 0x1C0
+    union
+    {
     unsigned char pad_1C4[0x1C8 - 0x1C4];
+        c_flags_no_init<e_unit_flags, unsigned long, k_unit_flag_count, s_default_enum_string_resolver> flags; // 0x1C4
+    };
     c_game_team team; // 0x1C8
     unsigned char pad_1CA[0x1CC - 0x1CA];
     long player_index; // 0x1CC
@@ -224,6 +238,11 @@ struct unit_datum
 {
     union
     {
+        struct
+        {
+            unsigned char pad_000_to_F0[0xF0];
+            s_damage_owner damage_owner; // 0xF0
+        };
 #ifdef __OBJECTS_H__
         s_object_data object; // 0x0, for units that include objects.h before this header
 #endif
@@ -352,8 +371,12 @@ extern long unit_get_current_backpack_weapon(long unit_index);
 extern long unit_get_current_equipment(long unit_index);
 extern short unit_get_current_grenade_type(long unit_index);
 extern short unit_get_grenade_count(long unit_index, short grenade_type);
+extern void unit_set_hologram(long hologram_index, long unit_index, long equipment_definition_index, real_point3d const * destination);
+extern void unit_add_initial_loadout(long unit_index, bool add_weapons, bool add_equipment, struct s_player_loadout * loadout);
 extern long unit_inventory_get_weapon(long unit_index, short inventory_index);
 extern void unit_networking_handle_grenade_count_change(long unit_index);
 extern float unit_compute_boost_fraction(long unit_index);
+
+extern bool unit_does_not_show_readied_weapon(long unit_index);
 
 #endif // __UNITS_H__

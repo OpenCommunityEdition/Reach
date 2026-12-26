@@ -14,6 +14,7 @@ enum e_havok_group
     _havok_group_creatures = 10,
     _havok_group_water_ray = 15,
     _havok_group_sandbox_placement = 1,
+    _havok_group_environment_only = 2,
 };
 
 /* ---------- definitions */

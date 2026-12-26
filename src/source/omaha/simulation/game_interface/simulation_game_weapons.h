@@ -17,6 +17,7 @@
 enum e_simulation_weapon_update_flag
 {
     _simulation_weapon_update_first_bit = 19,
+    _simulation_weapon_update_magazines_bit = 22,
 };
 
 enum

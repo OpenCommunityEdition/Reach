@@ -7,6 +7,7 @@
 #include "foundation\baselib\datatypes\data_array.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\game\game_allegiance.h"
+#include "omaha\cseries\location.h"
 #include "omaha\math\real_math.h"
 #include "omaha\objects\model_customization.h"
 #include "omaha\objects\object_types.h"
@@ -26,6 +27,7 @@ enum e_object_data_flags
     _object_created_above_ground_bit = 0,
     _object_in_limbo_bit = 6,
     _object_connected_to_map_bit = 7,
+    _object_item_bit = 11,
     _object_static_pathfinding_bit = 21,
     _object_dynamic_pathfinding_disabled_bit = 22,
     _object_cinematic_lighting_bit = 23,
@@ -151,6 +153,7 @@ struct s_object_data
     union
     {
         unsigned char location[0x18];
+        s_location current_location;
         struct
         {
             unsigned char pad_08[0x04];
@@ -190,14 +193,30 @@ struct s_object_data
     };
     c_flags_no_init<e_object_physics_flags, unsigned long, k_object_physics_flag_count> physics_flags;
     unsigned char padE0[0xE4 - 0xE0];
+    union
+    {
+        struct
+        {
+            unsigned char pad_E4_F4[0xF4 - 0xE4];
+            long linked_object_index; // 0xF4
+        };
+        struct
+        {
     short water_ticks;
     union
     {
     unsigned char padE6[0x100 - 0xE6];
         struct
         {
+            unsigned char padE6_to_EA[0xEA - 0xE6];
+            char model_variant_index; // 0xEA
+        };
+        struct
+        {
             unsigned char padE6_to_EB[0xEB - 0xE6];
             c_flags_no_init<e_object_ai_flags, unsigned char, k_object_ai_flag_count> ai_flags;
+        };
+    };
         };
     };
     long simulation_object_glue_index; // 0x100
@@ -239,11 +258,44 @@ struct s_mover_datum_layout
     object_header_block_reference action_state_storage;
 };
 
+enum e_item_inventory_state
+{
+    _item_inventory_state_free,
+    _item_inventory_state_readied,
+    _item_inventory_state_hidden,
+    _item_inventory_state_stowed
+};
+
+enum e_item_datum_flags
+{
+    _item_has_been_in_inventory_bit,
+    _item_in_player_inventory_bit,
+    _item_does_not_accelerate_bit,
+    _item_fix_position_bit,
+    _item_garbage_override_bit,
+    k_item_datum_flag_count
+};
+
 struct s_item_datum_layout
 {
+    union
+    {
+        struct
+        {
+            unsigned char object_data[0x1A8];
+            c_flags_no_init<e_item_datum_flags, unsigned char, k_item_datum_flag_count> flags;
+            unsigned char inventory_state;
+            short detonation_ticks;
+            long ignore_object_index;
+            long last_relevant_time;
+        };
+        struct
+        {
     unsigned char pad0[0x1A9];
     bool in_unit_inventory; // 0x1A9
     unsigned char pad1AA[0x1B4 - 0x1AA];
+        };
+    };
     long inventory_unit_index; // 0x1B4
 };
 
@@ -410,6 +462,8 @@ struct s_object_definition
 
 enum e_object_placement_flags
 {
+    _object_placement_flag_unknown2_bit = 2,
+    _object_placement_flag_unknown3_bit = 3,
     _object_placement_flag_unknown6_bit = 6,
     _object_placement_flag_play_creation_effect_bit = 9,
     _object_placement_flag_unknown11_bit = 11,
@@ -431,7 +485,15 @@ struct s_object_placement_data
     real_point3d position; // 0x1C
     vector3d forward; // 0x28
     vector3d up; // 0x34
+    union
+    {
+        struct
+        {
+            unsigned char pad_40_to_64[0x64 - 0x40];
+            c_game_team team; // 0x64
+        };
     unsigned char pad_40[0xA8 - 0x40];
+    };
     long region_permutation_count; // 0xA8
     s_model_customization_region_permutation region_permutations[k_maximum_model_customization_region_permutations]; // 0xAC
     unsigned char pad_12C[0x148 - 0x12C];
@@ -448,6 +510,11 @@ struct object_cluster_iterator
     long storage[3];
 };
 
+extern s_location * object_get_location(long object_index, s_location * location);
+extern void object_enable_damage_section_by_name(long object_index, long section_name, float delay);
+extern void object_disable_damage_section_by_name(long object_index, long section_name);
+extern long object_get_root_object(long object_index);
+
 /* ---------- globals */
 
 extern bool debug_objects_sound_spheres;
@@ -463,7 +530,24 @@ extern bool debug_objects_vehicle_physics;
 extern long debug_object_index;
 extern long debug_objects_type_mask;
 
+enum e_object_garbage_type
+{
+    _object_garbage_none = -1,
+    _object_garbage_default,
+    _object_garbage_player_weapon,
+    _object_garbage_multiplayer_item
+};
+
 /* ---------- prototypes */
+extern void object_set_garbage(long object_index, e_object_garbage_type type);
+extern long object_garbage_time_get(e_object_garbage_type type);
+extern void object_adjust_garbage_timer(long object_index, long time);
+extern bool object_node_orientations_frozen(long object_index);
+extern void object_freeze_node_orientations(long object_index, bool frozen);
+extern void object_set_in_limbo(long object_index, bool in_limbo);
+extern bool object_definition_predict_low(long definition_index);
+extern void object_attach_to_marker(long parent_index, long parent_marker, long child_index, long child_marker);
+
 
 extern bool object_get_function_value(long object_index, long function_name, long object_definition_index, float * out_value);
 extern bool object_is_or_contains_player(long object_index);
@@ -492,6 +576,7 @@ extern void object_compute_node_matrices(long object_index);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
 
 #define object_get(object_index) object_get_and_verify_type(object_index, NONE)
+extern void object_placement_data_copy_change_colors(s_object_placement_data * data, long object_index);
 extern void object_placement_data_new(s_object_placement_data * data, long definition_index, long owner_object_index, s_damage_owner const * damage_owner);
 extern long object_new(s_object_placement_data * data);
 extern void object_set_object_index_for_name_index(short name_index, long object_index);
@@ -565,6 +650,7 @@ extern real_point3d * object_get_center_of_mass_interpolated(long object_index, 
 extern void object_get_orientation_interpolated(long object_index, vector3d * forward, vector3d * up);
 extern void object_set_invalid_for_recycling(long object_index, bool invalid_for_recycling);
 extern bool object_is_being_deleted(long object_index);
+extern void object_attach_to_node(long parent_object_index, long object_index, short node_index);
 extern void object_attach_to_node_immediate(long parent_object_index, long object_index, short node_index);
 extern void object_set_scale(long object_index, float scale, float interpolation_time);
 extern void object_scale_acceleration(long object_index, vector3d * linear_acceleration, vector3d * angular_acceleration);

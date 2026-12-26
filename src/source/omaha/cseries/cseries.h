@@ -51,6 +51,12 @@ bool operator!=(e_none_sentinel const & lhs, t_type const & rhs)
 
 /* ---------- definitions */
 
+template<typename t_type>
+bool operator==(e_none_sentinel const & lhs, t_type const & rhs)
+{
+    return static_cast<t_type>(NONE) == rhs;
+}
+
 /* ---------- prototypes */
 
 extern __int64 make_int64(long low, long high);

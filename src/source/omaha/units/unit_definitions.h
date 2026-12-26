@@ -94,6 +94,16 @@ struct _unit_definition
     unsigned char pad_000[0x488];
         struct
         {
+            unsigned char pad_to_item_scale[0x422];
+            unsigned short item_scale;
+        };
+        struct
+        {
+            unsigned char pad_to_hologram_unit[0x180];
+            s_tag_reference hologram_unit; // 0x180
+        };
+        struct
+        {
             unsigned char pad_to_camera_field_of_view[0x1E4];
             float camera_field_of_view; // 0x1E4
         };

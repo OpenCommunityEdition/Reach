@@ -127,6 +127,16 @@ struct s_render_geometry
 
 /* ---------- prototypes */
 
+class c_rasterizer_index_buffer;
+extern c_rasterizer_vertex_buffer * render_geometry_get_vertex_buffer(s_render_geometry const * geometry, long index);
+extern c_rasterizer_index_buffer * render_geometry_get_index_buffer(s_render_geometry const * geometry, long index);
+enum e_runtime_platform_type;
+extern unsigned long const k_render_geometry_xsync_version;
+extern bool render_geometry_process_for_sync(s_render_geometry * geometry, e_runtime_platform_type platform, unsigned long group_tag);
+extern void render_geometry_teardown(s_render_geometry * geometry);
+extern bool render_geometry_fixup(s_render_geometry * geometry);
+extern void render_geometry_commit(long tag_index, s_render_geometry * geometry);
+
 extern c_rasterizer_vertex_buffer const * mesh_get_vertex_buffer(
     s_render_geometry const * render_geometry,
     s_mesh const * mesh,

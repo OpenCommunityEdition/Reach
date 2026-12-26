@@ -29,7 +29,15 @@ struct structure_instanced_geometry_instance
     unsigned char unknown_00[0x34];
     short definition_index;
     unsigned short flags;
+    union
+    {
     unsigned char unknown_38[0x3C - 0x38];
+        struct
+        {
+            unsigned short mesh_index;
+            short compression_index;
+        };
+    };
     c_big_flags_typed_no_init<long, 128> seam_flags;
     real_rectangle3d bounds;
     real_point3d bounding_sphere_center;

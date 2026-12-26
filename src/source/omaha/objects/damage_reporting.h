@@ -18,8 +18,10 @@ enum e_damage_reporting_type
     _damage_reporting_type_energy_blade = 21,
     _damage_reporting_type_collision_damage = 42,
     _damage_reporting_type_melee = 43,
+    _damage_reporting_type_generic_explosion = 44,
     _damage_reporting_type_bomb_explosion = 48,
     _damage_reporting_type_teleporter = 50,
+    _damage_reporting_type_proximity_mine = 81,
     k_damage_reporting_type_count = 82
 };
 

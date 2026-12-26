@@ -10,6 +10,7 @@
 
 enum e_projectile_flags
 {
+    _projectile_attached_bit = 3,
     _projectile_created_by_simulation_action_bit = 23,
     k_projectile_flag_count = 27
 };
@@ -20,6 +21,8 @@ struct s_projectile_datum_layout
 {
     unsigned char pad0[0x1A8];
     c_flags_no_init<e_projectile_flags, unsigned long, k_projectile_flag_count> flags; // 0x1A8
+    unsigned char pad_1AC[0x1C4 - 0x1AC];
+    long ignore_object_index; // 0x1C4
 };
 
 struct projectile_datum
@@ -34,6 +37,7 @@ struct projectile_datum
 
 /* ---------- prototypes */
 
+extern void projectile_accelerate(long projectile_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
 extern long projectile_get_super_detonation_object_index(long projectile_index);
 
 /* ---------- globals */

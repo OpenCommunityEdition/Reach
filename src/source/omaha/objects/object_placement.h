@@ -21,6 +21,8 @@ struct scenario;
 
 /* ---------- prototypes */
 
+extern struct scenario_object_palette_entry * scenario_object_get_palette_entry(scenario * scenario, struct s_scenario_object const * object);
+
 extern void object_placement_restore(long game_state_proc_flags);
 extern void object_placement_handle_tag_changes(void);
 extern void object_placement_synchronize_for_designer_zone_debugger(bool);

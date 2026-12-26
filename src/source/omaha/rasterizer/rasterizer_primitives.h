@@ -43,6 +43,7 @@ public:
     unsigned short * write_lock(void);
     bool unlock(void);
     e_primitive_type get_primitive_type(void) const;
+    unsigned long get_index_count(void) const;
     D3DIndexBuffer * get_d3d_buffer(void) const;
 
     static void delete_proc(void * element);

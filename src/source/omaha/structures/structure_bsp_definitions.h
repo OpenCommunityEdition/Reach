@@ -159,4 +159,6 @@ struct structure_bsp
     c_structure_bsp_resource_interface resource_interface;
 };
 
+extern long structure_bsp_get_instance_name(structure_bsp const * bsp, long instance_index);
+
 #endif // __STRUCTURE_BSP_DEFINITIONS_H__

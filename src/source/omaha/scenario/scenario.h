@@ -348,6 +348,7 @@ struct scenario
         {
             unsigned char pad_694_to_724[0x724 - 0x694];
             s_tag_reference chocolate_mountain_settings; // 0x724
+            s_tag_reference lightmap; // 0x734
         };
         struct
         {

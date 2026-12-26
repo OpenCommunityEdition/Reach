@@ -1,0 +1,437 @@
+{
+  "cluster": "items",
+  "description": "source/omaha/items/items.cpp (57 functions, 15072B .text)",
+  "tus": [
+    "src/source/omaha/items/items.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai.h",
+    "src/source/omaha/effects/effects.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/interface/chud/chud_motion_sensor.h",
+    "src/source/omaha/items/equipment.h",
+    "src/source/omaha/items/equipment_definitions.h",
+    "src/source/omaha/items/equipment_types.h",
+    "src/source/omaha/items/item_definitions.h",
+    "src/source/omaha/items/items.h",
+    "src/source/omaha/items/projectile_definitions.h",
+    "src/source/omaha/items/projectiles.h",
+    "src/source/omaha/items/weapons.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/models/models.h",
+    "src/source/omaha/objects/damage.h",
+    "src/source/omaha/objects/damage_reporting.h",
+    "src/source/omaha/objects/object_placement.h",
+    "src/source/omaha/objects/object_types.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/physics/havok_component.h",
+    "src/source/omaha/physics/havok_utilities.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_items.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_weapons.h",
+    "src/source/omaha/tag_files/string_ids.h",
+    "src/source/omaha/units/bipeds.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "item_new",
+      "symbol": "?item_new@@YA_NJPAUs_object_placement_data@@PA_N@Z",
+      "rva": "0x82c52628",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_maintain_z_up",
+      "symbol": "?item_maintain_z_up@@YAXJ@Z",
+      "rva": "0x82c526c0",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_update",
+      "symbol": "?item_update@@YA_NJ@Z",
+      "rva": "0x82c52850",
+      "size_bytes": 1148,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_update_ignore_object_index",
+      "symbol": "?item_update_ignore_object_index@@YAXJ@Z",
+      "rva": "0x82c52cd0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_move",
+      "symbol": "?item_move@@YAXJ@Z",
+      "rva": "0x82c52d58",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_attach_to_marker",
+      "symbol": "?item_attach_to_marker@@YAXJJJJ@Z",
+      "rva": "0x82c52d90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_attach_to_node",
+      "symbol": "?item_attach_to_node@@YAXJJF@Z",
+      "rva": "0x82c52dc8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_detach",
+      "symbol": "?item_detach@@YAXJ@Z",
+      "rva": "0x82c52e00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "dangerous_items_near_player",
+      "symbol": "?dangerous_items_near_player@@YA_NPAJ@Z",
+      "rva": "0x82c52e30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_set_inventory_ownership",
+      "symbol": "?item_set_inventory_ownership@@YAXJJ@Z",
+      "rva": "0x82c52ec0",
+      "size_bytes": 1412,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_fix_position",
+      "symbol": "?item_fix_position@@YAXJ@Z",
+      "rva": "0x82c53448",
+      "size_bytes": 3640,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_get_grounded_friction_definition",
+      "symbol": "?item_get_grounded_friction_definition@@YAPAUs_grounded_friction_definition@@J@Z",
+      "rva": "0x82c54280",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_multiplayer_at_rest_state_initialize",
+      "symbol": "?item_multiplayer_at_rest_state_initialize@@YAXJ@Z",
+      "rva": "0x82c54340",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_update_player_inventory",
+      "symbol": "?item_update_player_inventory@@YAXJ@Z",
+      "rva": "0x82c54508",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_hide_inventory",
+      "symbol": "?item_hide_inventory@@YAXJ@Z",
+      "rva": "0x82c54598",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_stow_inventory",
+      "symbol": "?item_stow_inventory@@YAXJJJJ@Z",
+      "rva": "0x82c546f8",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_show_inventory_unattached",
+      "symbol": "?item_show_inventory_unattached@@YAXJJ@Z",
+      "rva": "0x82c54848",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_show_inventory",
+      "symbol": "?item_show_inventory@@YAXJJJJ@Z",
+      "rva": "0x82c549c0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_unstow_inventory",
+      "symbol": "?item_unstow_inventory@@YAXJJJJ@Z",
+      "rva": "0x82c54a40",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_in_hand",
+      "symbol": "?item_in_hand@@YA_NJ@Z",
+      "rva": "0x82c54ae8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_stowed",
+      "symbol": "?item_stowed@@YA_NJ@Z",
+      "rva": "0x82c54c18",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_accelerate",
+      "symbol": "?item_accelerate@@YAXJPBTvector3d@@_N@Z",
+      "rva": "0x82c54d30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_notify_acceleration",
+      "symbol": "?item_notify_acceleration@@YAXJPBTvector3d@@@Z",
+      "rva": "0x82c54dc0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_detonate",
+      "symbol": "?item_detonate@@YAXJ@Z",
+      "rva": "0x82c54e58",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_get_position_even_if_in_inventory",
+      "symbol": "?item_get_position_even_if_in_inventory@@YAXJPATreal_point3d@@@Z",
+      "rva": "0x82c54fe0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_mark_relevance",
+      "symbol": "?item_mark_relevance@@YAXJ@Z",
+      "rva": "0x82c55048",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "item_adjust_scale_and_variant",
+      "symbol": "?item_adjust_scale_and_variant@@YAXJJ@Z",
+      "rva": "0x82c550a8",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_item_definition_flags@@K$00Us_default_enum_string_resolver@@@@QBA_NW4e_item_definition_flags@@@Z",
+      "rva": "0x82c55330",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_item_definition_flags@@K$00Us_default_enum_string_resolver@@@@SA_NW4e_item_definition_flags@@@Z",
+      "rva": "0x82c553d8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_item_definition_flags@@K$00Us_default_enum_string_resolver@@@@CAKW4e_item_definition_flags@@@Z",
+      "rva": "0x82c55420",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_sine60",
+      "symbol": "??__Ek_sine60@@YAXXZ",
+      "rva": "0x84f2e670",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f2e688",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f2e6b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f2e6e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f2e718",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84f2e880",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84f2e8b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84f2e8e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f2e910",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f2e950",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f2e980",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f2e9b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f2e9e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f2ea10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f2ea40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f2ea70",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f2eaa0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f2eb40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f2eb70",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f2ed50",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f2ed68",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f2f0e8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f2f218",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f2f230",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f2f2a0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_maximum_damping_slope",
+      "symbol": "??__Ek_maximum_damping_slope@@YAXXZ",
+      "rva": "0x84f2f368",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    },
+    {
+      "name": "__Ek_does_not_accelerate_maximum_damping_slope",
+      "symbol": "??__Ek_does_not_accelerate_maximum_damping_slope@@YAXXZ",
+      "rva": "0x84f2f380",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/items/items.cpp"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 enum e_simulation_item_update_flag
 {
     _simulation_item_update_first_bit = 17,
+    _simulation_item_update_equipment_energy_bit = 21,
 };
 
 /* ---------- definitions */

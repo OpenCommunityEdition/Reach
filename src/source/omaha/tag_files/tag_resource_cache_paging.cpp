@@ -162,12 +162,12 @@ void c_tag_resource_page_table::remove_resource_page_control_reference(s_tag_res
 
 void c_tag_resource_page_table::report_memory_usage(c_formatted_output * output)
 {
-    output->printf("========== page table state ==========");
+    output->print_line("========== page table state ==========");
     if (m_resource_page_data && m_resource_page_data->valid)
     {
         c_data_iterator<void> iterator;
         iterator.begin(m_resource_page_data);
-        output->printf("% 12s\t% 5s\t%s", "size", "state", "description");
+        output->print_line("% 12s\t% 5s\t%s", "size", "state", "description");
         while (iterator.next())
         {
             c_tag_resource_page_datum resource_page = get_resource_page_from_page_iterator(iterator);
@@ -176,21 +176,21 @@ void c_tag_resource_page_table::report_memory_usage(c_formatted_output * output)
                 resource_page.is_pending() ||
                 resource_page.should_actually_prefetch())
             {
-                output->printf(
+                output->print_line(
                     "% 12d\t% 5d\t%s",
                     resource_page.get_used_memory_size(),
                     resource_page.get_state(),
                     resource_page.describe_page().get_string());
             }
         }
-        output->printf("");
-        output->printf("");
+        output->print_line("");
+        output->print_line("");
         { {
         struct c_lruv_debug_dump_procs
         {
             static void lruv_header_proc(void * context, c_formatted_output * dump_output)
             {
-                dump_output->printf("========== resource page table lruv cache ==========");
+                dump_output->print_line("========== resource page table lruv cache ==========");
             }
             static char const * lruv_name_block_proc(void * context, void * lruv_context, char * buffer, long buffer_size, long block_index)
             {
@@ -221,7 +221,7 @@ void c_tag_resource_page_table::report_memory_usage(c_formatted_output * output)
     }
     else
     {
-        output->printf("         >>>UNINITIALIZED<<<");
+        output->print_line("         >>>UNINITIALIZED<<<");
     }
 }
 

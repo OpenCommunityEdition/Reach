@@ -115,8 +115,8 @@ void c_visibility_collection::expand_sky_object_into_real_object(long player_win
         s_object_user_marking_data * marking_handle = object_marker_begin(&user_marking_data);
         long sky_object_index = c_visible_items::get_global_items().skies[0];
         s_cluster_reference cluster_reference;
-        cluster_reference.bsp_index = 0xFF;
         cluster_reference.cluster_index = NONE;
+        cluster_reference.bsp_index = 0xFF;
         c_flags<e_visible_object_heirarchy_flags, unsigned short, k_visible_object_heirarchy_flag_count, s_default_enum_string_resolver> flags;
         flags.clear();
         flags.set(_visible_object_heirarchy_visible_bit, true);

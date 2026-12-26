@@ -44,6 +44,8 @@ struct s_scenario_cluster_data
 
 /* ---------- prototypes */
 
+extern long scenario_structure_bsp_tag_index_get(struct scenario const * scenario, long structure_bsp_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

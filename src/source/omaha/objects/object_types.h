@@ -55,6 +55,7 @@ public:
     e_object_type get_type(void) const;
     long get_unique_id_direct(void) const;
     short get_origin_bsp(void) const;
+    void create_from_parent(e_object_type type);
     void create_from_structure(e_object_type type, short origin_bsp_index, long unique_id);
     void create_from_legacy_scenario(e_object_type type, long unique_id);
     bool is_equal(c_object_identifier const * other) const;

@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void chud_add_noisemaker_zone(long player_index, long object_index, union real_point3d const * center, float radius, float duration, long count);
+
 /* ---------- globals */
 
 /* ---------- public code */

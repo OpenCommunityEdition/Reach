@@ -197,8 +197,19 @@ struct player_datum
     unsigned char pad_4F9[0x4FC - 0x4F9];
     long primary_respawn_object_index; // 0x4FC
     long assassination_partner_unit_index; // 0x500
+    union
+    {
+        struct
+        {
     bool is_assassination_victim; // 0x504
     unsigned char pad_505[0x574 - 0x505];
+        };
+        struct
+        {
+            unsigned char pad_504[0x570 - 0x504];
+            long armor_lock_warmup_ticks; // 0x570
+        };
+    };
     long fireteam_index; // 0x574
 };
 
@@ -236,6 +247,7 @@ extern bool player_get_female_voice(long player_index);
 extern e_player_character_type player_get_character_type(long player_index);
 extern bool player_character_type_is_spartan(e_player_character_type character_type);
 extern bool player_character_type_is_elite(e_player_character_type character_type);
+extern bool player_must_drop_weapon_if_evade_or_armor_lock_active(long player_index, long weapon_index);
 extern bool player_is_elite(long player_index);
 extern bool player_is_local(long player_index);
 extern bool player_is_active_and_in_game(long player_index);

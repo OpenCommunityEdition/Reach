@@ -105,6 +105,8 @@ struct s_constraint_info
     unsigned char pad2D[3];
 };
 
+enum e_havok_group;
+
 class c_havok_component
 {
 public:
@@ -131,12 +133,14 @@ public:
     bool const has_phantom_shape_in_at_least_one_rigid_body(void) const;
     bool const using_rigid_body_no_phantom_power_version(void) const;
     long get_rigid_body_count(void) const;
+    bool fix_rigid_body_position_along_vector(long body_index, e_havok_group group, real_matrix4x3 const * transform, vector3d const * offset, long iterations, long * score, real_matrix4x3 * result) const;
     hkpRigidBody * DEBUG_get_rigid_body(long rigid_body_index);
     hkpRigidBody * get_havok_rigid_body(long rigid_body_index);
     void get_system_center_of_mass(real_point3d * center_of_mass) const;
     void rigid_body_apply_hard_keyframe(long rigid_body_index, real_matrix4x3 const * transform);
     void rigid_body_apply_soft_keyframe(long rigid_body_index, real_matrix4x3 const * transform, float strength);
     e_rigid_body_size get_maximum_rigid_body_size(void) const;
+    void wake_all_bodies_in_phantoms(void);
     long get_bodies_in_phantoms_count(void) const;
     long get_constraint_count(void) const;
     void get_rigid_body_center_of_mass(long rigid_body_index, real_point3d * center_of_mass) const;
@@ -201,12 +205,27 @@ public:
     }
 
 private:
+    union
+    {
     unsigned char m_data[0x1C];
+        struct
+        {
+            unsigned char m_data_00[0x14];
+            long m_object_index;
+        };
+    };
     long m_impact_array_index; // 0x1C
     unsigned char m_data_20[144 - 0x20];
 };
 
+inline long const c_havok_component::get_object_index(void) const
+{
+    return m_object_index;
+}
+
 /* ---------- prototypes */
+
+extern bool havok_object_has_contact_points(long object_index);
 
 extern c_havok_component * get_havok_component(long havok_component_index);
 extern s_data_array * havok_components_get_data_array(void);

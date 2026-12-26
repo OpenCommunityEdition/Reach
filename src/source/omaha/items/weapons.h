@@ -15,6 +15,13 @@ enum e_weapon_purchase_slot
     _weapon_purchase_slot_primary = 0,
 };
 
+enum e_weapon_set
+{
+    _weapon_set_primary,
+    _weapon_set_secondary,
+    k_weapon_set_count
+};
+
 /* ---------- definitions */
 
 struct weapon_interface_state
@@ -38,6 +45,19 @@ struct s_weapon_datum_target_tracking_layout
     c_opaque_data<c_target_tracking_system, 60, 4> target_tracking; // 0x1F8
 };
 
+struct s_weapon_magazine_state
+{
+    unsigned char pad0[6];
+    short rounds_inventory; // +0x06
+    unsigned char pad08[0x1A - 0x08];
+};
+
+struct s_weapon_datum_magazine_layout
+{
+    unsigned char pad0[0x2C0];
+    s_weapon_magazine_state magazines[2]; // +0x2C0
+};
+
 struct weapon_datum
 {
     union
@@ -46,10 +66,13 @@ struct weapon_datum
         s_object_data object;
         s_item_datum_layout item;
         s_weapon_datum_target_tracking_layout weapon;
+        s_weapon_datum_magazine_layout magazine_state;
     };
 };
 
 /* ---------- prototypes */
+
+extern void weapon_notify_inventory_ownership_changed(long weapon_index);
 
 extern void weapon_build_weapon_interface_state(long weapon_index, weapon_interface_state * state);
 
@@ -64,6 +87,8 @@ extern bool weapon_can_track(long weapon_index);
 extern long weapon_get_owner_unit_inventory_index(long weapon_index);
 
 extern float weapon_get_field_of_view_change_time(long weapon_index);
+
+extern void weapon_delay_predicted_state(long weapon_index);
 
 /* ---------- globals */
 

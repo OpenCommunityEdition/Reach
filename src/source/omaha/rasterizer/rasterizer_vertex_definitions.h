@@ -11,6 +11,23 @@
 
 /* ---------- definitions */
 
+struct rasterizer_vertex_register_mapping
+{
+    unsigned char attribute;
+    unsigned char format;
+    unsigned char usage;
+    unsigned char usage_index;
+};
+
+struct rasterizer_vertex_declaration
+{
+    unsigned char type;
+    rasterizer_vertex_register_mapping xenon_mappings[13];
+    rasterizer_vertex_register_mapping pc_mappings[13];
+};
+
+extern rasterizer_vertex_declaration const * rasterizer_vertex_get_declaration(long vertex_declaration_index);
+
 struct rasterizer_vertex_transparent
 {
     real_point3d position;

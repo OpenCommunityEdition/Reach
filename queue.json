@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T18:08:55Z",
+  "updated_at": "2026-12-26T18:40:53Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -7370,7 +7370,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "?weapon_barrel_accuracy_penalty_rotation@@YAXJPBTvector3d@@0@Z",
       "rva": "0x82B30300",
-      "reason": "The XDK 9328 /Od /Z7 probe emits __savefpr_28 at +0x14. The frozen verifier rejects this REL24 because the target at 0x839BD108 is labelled only as lbl_839BD108. Its special save/restore handling covers GPR helpers but not floating-point helpers."
+      "reason": "The XDK 9328 /Od /Z7 probe emits __savefpr_28 at +0x14. The frozen verifier rejects this REL24 because the target at 0x839BD108 is labelled only as lbl_839BD108. Its special save/restore handling covers GPR helpers but not floating-point helpers. XDK 9328 /Od /Z7 verified 335 of 382 functions in isolation."
     },
     {
       "tu_file": "src/source/omaha/memory/crc.cpp",
@@ -7433,7 +7433,7 @@
       "category": "set_flag_temp_spill",
       "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0HNA@@@QAAXJ_N@Z",
       "rva": "0x82F3B6C8",
-      "reason": "XDK 9328 /Od /Z7 verified 605 of 612 functions in isolation. The 2000-bit flag setter now matches 90 of 95 words and all 16 relocations. Offsets 84 and 88 for the shared result and clear branch are reversed. The trigger-volume and zone-set flag stores also differ in stack placement. Emitted 380 bytes for a 380-byte target."
+      "reason": "XDK 9328 /Od /Z7 verified 607 of 612 functions in isolation. The 2000-bit flag setter now matches 90 of 95 words and all 16 relocations. Offsets 84 and 88 for the shared result and clear branch are reversed. The trigger-volume and zone-set flag stores also differ in stack placement. Emitted 380 bytes for a 380-byte target. The direct datum layout restored the permutation constructor and destructor in the isolated trial. The five remaining functions still differ in stack offsets."
     }
   ],
   "sprint_clusters": [

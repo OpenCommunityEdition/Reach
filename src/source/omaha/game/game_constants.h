@@ -11,6 +11,8 @@
 enum e_multiplayer_team_designator
 {
     _multiplayer_team_designator_none = -1,
+    _multiplayer_team_designator_defender = 0,
+    _multiplayer_team_designator_attacker = 1,
     _multiplayer_team_designator_0 = 0,
     _multiplayer_team_designator_1 = 1,
     _multiplayer_team_designator_2 = 2,
@@ -32,6 +34,9 @@ struct s_multiplayer_team_designator_string_resolver
 };
 
 /* ---------- prototypes */
+
+extern e_multiplayer_team_designator & operator++(e_multiplayer_team_designator & team_designator);
+extern e_multiplayer_team_designator operator++(e_multiplayer_team_designator & team_designator, int);
 
 /* ---------- globals */
 

@@ -1,0 +1,89 @@
+{
+  "cluster": "game_engine_area_set",
+  "description": "Multiplayer area boundary tests and area set ordering (11 functions, 1292B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_area_set.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_area_set.h"
+  ],
+  "functions": [
+    {
+      "name": "c_area_ctor",
+      "symbol": "??0c_area@@QAA@XZ",
+      "rva": "0x835a5a98",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "get_center@c_area",
+      "symbol": "?get_center@c_area@@QBAXPATreal_point3d@@@Z",
+      "rva": "0x835a5b28",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "get_radius@c_area",
+      "symbol": "?get_radius@c_area@@QBAMXZ",
+      "rva": "0x835a5bc0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "get_height@c_area",
+      "symbol": "?get_height@c_area@@QBAMXZ",
+      "rva": "0x835a5bd0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "calculate_boundary_geometry@c_area",
+      "symbol": "?calculate_boundary_geometry@c_area@@QAAXXZ",
+      "rva": "0x835a5c50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "player_inside@c_area",
+      "symbol": "?player_inside@c_area@@QBA_NJ@Z",
+      "rva": "0x835a5ca8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "player_inside_radius@c_area",
+      "symbol": "?player_inside_radius@c_area@@QBA_NJM@Z",
+      "rva": "0x835a5cd8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "point_inside@c_area",
+      "symbol": "?point_inside@c_area@@QBA_NPBTreal_point3d@@@Z",
+      "rva": "0x835a5d80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "render@c_area",
+      "symbol": "?render@c_area@@QBAXXZ",
+      "rva": "0x835a5db0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "submit@c_area",
+      "symbol": "?submit@c_area@@QBAXXZ",
+      "rva": "0x835a5db8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    },
+    {
+      "name": "area_set_compare_by_order_index",
+      "symbol": "?area_set_compare_by_order_index@@YA_NPBX00@Z",
+      "rva": "0x835a5df8",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp"
+    }
+  ]
+}

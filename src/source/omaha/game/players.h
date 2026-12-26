@@ -84,6 +84,15 @@ struct s_machine_identifier
     unsigned char data[6];
 };
 
+struct s_player_map_editor_data
+{
+    bool player_locked_for_manipulation; // 0x0
+    float distance_amount; // 0x4
+    float roll_amount; // 0x8
+    float yaw; // 0xC
+    float pitch; // 0x10
+};
+
 struct player_datum
 {
     long m_identifier;
@@ -97,7 +106,8 @@ struct player_datum
     unsigned char pad_24[0x04];
     long unit_index;
     long dead_unit_index; // 0x2C
-    unsigned char pad_30[0xA4 - 0x30];
+    unsigned char pad_30[0x98 - 0x30];
+    vector3d soft_ceiling_normal; // 0x98
     c_game_engine_timer soft_kill_timer; // 0xA4
     unsigned char pad_A8[0xAC - 0xA8];
     c_game_team team;
@@ -130,7 +140,8 @@ struct player_datum
     bool last_death_was_friendly_fire; // 0x3C4
     unsigned char pad_3C5[0x3C8 - 0x3C5];
     long powerup_pickup_time[3]; // 0x3C8, by e_multiplayer_powerup_flavor
-    unsigned char pad_3D4[0x3EC - 0x3D4];
+    unsigned char pad_3D4[0x3D8 - 0x3D4];
+    s_player_map_editor_data map_editor_data; // 0x3D8
 #ifdef __WRAPPED_ARRAYS_H__
     c_opaque_data<c_player_traits, 0x40, 4> player_traits; // 0x3EC
 #else
@@ -191,6 +202,7 @@ extern long player_index_from_unit_index(long unit_index);
 
 extern long player_index_from_absolute_player_index(long absolute_player_index);
 extern long player_try_and_get_player_index_from_absolute_player_index(long absolute_player_index);
+extern void player_copy_object_appearance(long player_index, long object_index);
 extern long player_get_unit_index_even_if_dead(long player_index);
 extern bool player_identifier_compare(s_player_identifier const * a, s_player_identifier const * b);
 extern long players_find_by_player_xuid(unsigned __int64 * player_xuid);
@@ -211,6 +223,12 @@ extern void players_set_machines(unsigned long machine_valid_mask, s_machine_ide
 extern void players_initialize_for_saved_game(long game_state_proc_flags);
 extern long players_get_active_and_in_game_count(bool include_joined_in_progress);
 extern long get_player_action_control_context_identifier_bits(void);
+extern long player_index_from_unit_index(long unit_index);
+extern long player_try_and_get_player_index_from_absolute_player_index(long absolute_player_index);
+extern void player_increment_control_context(long player_index);
+extern bool player_is_local(long player_index);
+extern void player_set_facing(long player_index, vector3d const * facing);
+extern void player_set_unit_index(long player_index, long unit_index);
 
 /* ---------- globals */
 
@@ -218,6 +236,10 @@ extern __declspec(thread) s_data_array * player_data;
 
 #define player_get(player_index) DATUM_GET(player_data, player_datum, player_index)
 #define player_try_and_get_absolute(player_absolute_index) datum_try_and_get_absolute(player_data, player_absolute_index)
+
+extern bool g_player_can_buy_while_dead;
+extern bool g_persistent_respawn_equipment;
+extern float g_objective_dead_cam_respawning_respawn_time_on_player_seconds;
 
 /* ---------- public code */
 

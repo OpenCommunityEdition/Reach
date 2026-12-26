@@ -130,6 +130,10 @@ public:
     bool const using_rigid_body_no_phantom_power_version(void) const;
     long get_rigid_body_count(void) const;
     hkpRigidBody * DEBUG_get_rigid_body(long rigid_body_index);
+    hkpRigidBody * get_havok_rigid_body(long rigid_body_index);
+    void get_system_center_of_mass(real_point3d * center_of_mass) const;
+    void rigid_body_apply_hard_keyframe(long rigid_body_index, real_matrix4x3 const * transform);
+    void rigid_body_apply_soft_keyframe(long rigid_body_index, real_matrix4x3 const * transform, float strength);
     e_rigid_body_size get_maximum_rigid_body_size(void) const;
     long get_bodies_in_phantoms_count(void) const;
     long get_constraint_count(void) const;

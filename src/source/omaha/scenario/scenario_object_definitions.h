@@ -105,6 +105,8 @@ struct s_scenario_light
 
 /* ---------- globals */
 
+extern struct s_string_list_definition object_type_enum_definition;
+
 extern struct s_tag_block_definition scenario_light_block;
 
 /* ---------- public code */

@@ -143,6 +143,8 @@ struct s_global_material_definition
 extern c_global_material_type global_material_name_resolve(long material_name, e_material_usage_type usage_type);
 extern c_global_material_type global_material_name_resolve_internal(s_game_globals const * game_globals, long material_name, e_material_usage_type usage_type);
 
+extern e_global_material_sweetener_types operator++(e_global_material_sweetener_types & value, int);
+
 /* ---------- globals */
 
 extern c_global_material_type const k_global_material_type_default;

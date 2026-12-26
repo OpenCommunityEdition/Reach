@@ -29,6 +29,7 @@ public:
         return k_maximum_count;
     }
     void set(wchar_t const * string);
+    wchar_t const * append(wchar_t const * string);
     void set_char(char const * string);
     void set_utf8(utf8 const * string);
     wchar_t (&get_buffer(void))[k_maximum_count]
@@ -37,6 +38,7 @@ public:
     }
     bool is_empty(void) const;
     wchar_t const * print(wchar_t const * format, ...);
+    wchar_t const * append_print(wchar_t const * format, ...);
     void trim(void);
     void trim_start(void);
     void trim_end(void);
@@ -94,7 +96,8 @@ void c_static_wchar_string<k_maximum_count>::set_utf8(utf8 const * string)
 template<long k_maximum_count>
 bool c_static_wchar_string<k_maximum_count>::is_empty(void) const
 {
-    assert_tag_debug_untracked_jul_11_2011(__LINE__, k_maximum_count > 0);
+    // only the unreachable halt path of this constant assert is left in the target
+    assert_tag_debug_untracked_jul_11_2011(1650, k_maximum_count > 0);
     return m_string[0] == 0;
 }
 
@@ -107,6 +110,25 @@ wchar_t const * c_static_wchar_string<k_maximum_count>::print(wchar_t const * fo
     uvsnzprintf(m_string, k_maximum_count, format, arglist);
     va_end(arglist);
     return m_string;
+}
+
+template<long k_maximum_count>
+wchar_t const * c_static_wchar_string<k_maximum_count>::append_print(wchar_t const * format, ...)
+{
+    long current_length = length();
+    assert_tag_debug_untracked_jul_11_2011(1426, format);
+    assert_tag_debug_untracked_jul_11_2011(1427, current_length>=0 && current_length<NUMBEROF(m_string));
+    va_list arglist;
+    va_start(arglist, format);
+    uvsnzprintf(m_string + current_length, k_maximum_count - current_length, format, arglist);
+    va_end(arglist);
+    return m_string;
+}
+
+template<long k_maximum_count>
+void c_static_wchar_string<k_maximum_count>::set_char(char const * string)
+{
+    ascii_string_to_wchar_string(string, m_string, k_maximum_count, NULL);
 }
 
 template<long k_maximum_count>
@@ -154,6 +176,19 @@ template<long k_maximum_count>
 long c_static_wchar_string<k_maximum_count>::length(void) const
 {
     return ustrnlen(m_string, k_maximum_count);
+}
+
+template<long k_maximum_count>
+c_static_wchar_string<k_maximum_count>::operator wchar_t const *(void) const
+{
+    return m_string;
+}
+
+template<long k_maximum_count>
+wchar_t * c_static_wchar_string<k_maximum_count>::copy_to(wchar_t * buffer, unsigned int buffer_size) const
+{
+    buffer_size = buffer_size > k_maximum_count ? k_maximum_count : buffer_size;
+    return ustrnzcpy(buffer, m_string, buffer_size);
 }
 
 template<long k_maximum_count>

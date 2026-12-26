@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool game_engine_object_is_item_in_inventory(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

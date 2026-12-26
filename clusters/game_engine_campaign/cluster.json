@@ -1,0 +1,201 @@
+{
+  "cluster": "game_engine_campaign",
+  "description": "Campaign game engine: variant binding, engine property overrides and scenario object filtering (27 functions, 3020B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_campaign.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_campaign.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize_for_new_map@c_campaign_engine",
+      "symbol": "?initialize_for_new_map@c_campaign_engine@@UBA_NXZ",
+      "rva": "0x83532f98",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "s_campaign_globals_ctor",
+      "symbol": "??0s_campaign_globals@@QAA@XZ",
+      "rva": "0x835330c8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "dispose_from_old_map@c_campaign_engine",
+      "symbol": "?dispose_from_old_map@c_campaign_engine@@UBAXXZ",
+      "rva": "0x835330d8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "get_type@c_campaign_engine",
+      "symbol": "?get_type@c_campaign_engine@@UBA?AW4e_game_engine_type@@XZ",
+      "rva": "0x835330f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "get_simulation_protocol@c_campaign_engine",
+      "symbol": "?get_simulation_protocol@c_campaign_engine@@UBA?AW4e_network_game_simulation_protocol@@XZ",
+      "rva": "0x83533100",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "requires_valid_multiplayer_globals_in_scenario@c_campaign_engine",
+      "symbol": "?requires_valid_multiplayer_globals_in_scenario@c_campaign_engine@@UBA_NXZ",
+      "rva": "0x83533110",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "desires_round_based_fading@c_campaign_engine",
+      "symbol": "?desires_round_based_fading@c_campaign_engine@@UBA_NXZ",
+      "rva": "0x83533120",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "competitive_game_in_progress@c_campaign_engine",
+      "symbol": "?competitive_game_in_progress@c_campaign_engine@@UBA_NXZ",
+      "rva": "0x83533130",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "requires_scenario_object@c_campaign_engine",
+      "symbol": "?requires_scenario_object@c_campaign_engine@@UBA_NJW4e_object_type@@JPBUs_scenario_object@@PBUs_scenario_multiplayer_object_properties@@@Z",
+      "rva": "0x83533140",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "requires_unplaced_object@c_campaign_engine",
+      "symbol": "?requires_unplaced_object@c_campaign_engine@@UBA_NPBUs_object_placement_data@@@Z",
+      "rva": "0x835331b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "player_update@c_campaign_engine",
+      "symbol": "?player_update@c_campaign_engine@@UBAXJ@Z",
+      "rva": "0x835331d8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "desires_garbage_collection@c_campaign_engine",
+      "symbol": "?desires_garbage_collection@c_campaign_engine@@UBA_NXZ",
+      "rva": "0x835331e8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "desires_influence_based_spawning@c_campaign_engine",
+      "symbol": "?desires_influence_based_spawning@c_campaign_engine@@UBA_NXZ",
+      "rva": "0x835331f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "c_campaign_engine_ctor",
+      "symbol": "??0c_campaign_engine@@QAA@XZ",
+      "rva": "0x83533208",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "desires_teleporters@c_campaign_engine",
+      "symbol": "?desires_teleporters@c_campaign_engine@@UBA_NXZ",
+      "rva": "0x83533248",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fe39d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fe3a08",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fe3aa8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fe3ad8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fe3cb8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fe3cd0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fe4050",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fe4180",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fe4198",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fe4208",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fe42d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    },
+    {
+      "name": "__Einternal_campaign_engine",
+      "symbol": "??__Einternal_campaign_engine@@YAXXZ",
+      "rva": "0x84fe4310",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp"
+    }
+  ]
+}

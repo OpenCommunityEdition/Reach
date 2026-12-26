@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\text\static_wchar_string.h"
+
 /* ---------- constants */
 
 /* Absolute indices below zero stand for a choice instead of an entry of the global multiplayer object type list. */
@@ -45,6 +47,9 @@ struct s_incident_metadata;
 union real_point3d;
 
 template<long k_maximum_count>
+class c_static_string;
+
+template<long k_maximum_count>
 class c_static_wchar_string;
 
 /* ---------- prototypes */
@@ -73,10 +78,32 @@ extern bool game_engine_point_within_disc(real_point3d const * point, real_point
 extern long player_get_composite_score(long player_index);
 extern void get_living_or_connecting_team_count(long * out_living_player_index, long * out_living_or_connecting_team_count, long * out_total_team_count);
 
+template<long k_maximum_count>
+void print_timer_seconds_to_string(long seconds, c_static_string<k_maximum_count> * string);
+
 /* ---------- globals */
 
 extern bool g_debug_suppress_all_game_engine_player_names;
 
 /* ---------- public code */
+
+template<long k_maximum_count>
+void print_timer_seconds_to_wchar_string(long seconds, c_static_wchar_string<k_maximum_count> * string)
+{
+    long minutes = seconds / 60;
+    long hours = minutes / 60;
+    if (hours > 0)
+    {
+        string->append_print(L"%i:%02i:%02i", hours, minutes % 60, seconds % 60);
+    }
+    else if (minutes > 0)
+    {
+        string->append_print(L"%i:%02i", minutes, seconds % 60);
+    }
+    else
+    {
+        string->append_print(L"0:%02i", seconds);
+    }
+}
 
 #endif // __GAME_ENGINE_UTIL_H__

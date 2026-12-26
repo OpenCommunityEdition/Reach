@@ -46,6 +46,10 @@ extern void bandwidth_profiler_record_pop(e_bandwidth_usage_type type, e_bandwid
 
 extern void bandwidth_profiler_update(void);
 
+enum e_player_color_index;
+enum e_player_model_choice;
+extern void network_get_player_colors(e_player_model_choice player_model_choice, c_enum_no_init<e_player_color_index, char, -1, 32> const color_indices[], union rgb_color colors[]);
+
 /* ---------- globals */
 
 /* ---------- public code */

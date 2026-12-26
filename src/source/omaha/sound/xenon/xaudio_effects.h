@@ -354,7 +354,6 @@ struct __declspec(novtable) IXAudioEffect :
     virtual long SetParam(unsigned char ParamID, unsigned char ParamType, XAUDIOFXPARAM const * pParam) = 0;
     virtual long GetContext(void ** ppvContext) = 0;
     virtual long Process(IXAudioFrameBuffer * pInputBuffer, IXAudioFrameBuffer * pOutputBuffer) = 0;
-    virtual long Initialize(XAUDIOFXINIT const * pInit, IXAudioBatchAllocator * pAllocator) = 0;
 };
 
 struct IXAudioVoice

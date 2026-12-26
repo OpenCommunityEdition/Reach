@@ -64,6 +64,56 @@ class c_ai_traits
 public:
     void set(c_ai_traits const * traits, bool force);
 
+    c_enum<e_ai_trait_vision, unsigned char, _ai_trait_vision_unchanged, k_ai_trait_vision_count> const get_vision_traits_setting(void) const
+    {
+        return m_vision_traits;
+    }
+
+    c_enum<e_ai_trait_sound, unsigned char, _ai_trait_sound_unchanged, k_ai_trait_sound_count> const get_sound_traits_setting(void) const
+    {
+        return m_sound_traits;
+    }
+
+    c_enum<e_ai_trait_luck, unsigned char, _ai_trait_luck_unchanged, k_ai_trait_luck_count> const get_luck_traits_setting(void) const
+    {
+        return m_luck_traits;
+    }
+
+    c_enum<e_ai_trait_weapon, unsigned char, _ai_trait_weapon_unchanged, k_ai_trait_weapon_count> const get_weapon_traits_setting(void) const
+    {
+        return m_weapon_traits;
+    }
+
+    c_enum<e_ai_trait_grenade, unsigned char, _ai_trait_grenade_unchanged, k_ai_trait_grenade_count> const get_grenade_traits_setting(void) const
+    {
+        return m_grenade_traits;
+    }
+
+    c_enum<e_boolean_trait, unsigned char, _boolean_trait_unchanged, k_boolean_trait_count> const get_equipment_drop_setting(void) const
+    {
+        return m_equipment_drop;
+    }
+
+    c_enum<e_boolean_trait, unsigned char, _boolean_trait_unchanged, k_boolean_trait_count> const get_assassination_immunity_setting(void) const
+    {
+        return m_assassination_immunity;
+    }
+
+    c_enum<e_boolean_trait, unsigned char, _boolean_trait_unchanged, k_boolean_trait_count> const get_headshot_immunity_setting(void) const
+    {
+        return m_headshot_immunity;
+    }
+
+    e_damage_resistance_percentage_setting const get_damage_resistance_percentage_setting(void) const
+    {
+        return m_damage_resistance_percentage.get_value_direct();
+    }
+
+    e_damage_modifier_percentage_setting get_damage_modifier_percentage_setting(void) const
+    {
+        return m_damage_modifier_percentage.get_value_direct();
+    }
+
     void set_vision_traits_setting(c_enum<e_ai_trait_vision, unsigned char, _ai_trait_vision_unchanged, k_ai_trait_vision_count> setting)
     {
         m_vision_traits = setting;

@@ -1,0 +1,82 @@
+{
+  "cluster": "campaign_metagame_definitions",
+  "description": "Campaign metagame tag definitions: difficulty and skull element formatters, globals accessor and block struct vtable shim initializers (10 functions, 860B .text)",
+  "tus": [
+    "src/source/omaha/game/campaign_metagame_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/campaign_metagame_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "campaign_metagame_difficulty_format",
+      "symbol": "?campaign_metagame_difficulty_format@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x832348d0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "campaign_metagame_skull_format",
+      "symbol": "?campaign_metagame_skull_format@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83234988",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "campaign_metagame_globals_get",
+      "symbol": "?campaign_metagame_globals_get@@YAPAUs_campaign_metagame_globals@@XZ",
+      "rva": "0x83234a40",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "__Ecampaign_metagame_bucket_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecampaign_metagame_bucket_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f981d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "__Ecampaign_metagame_scenario_bonuses_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecampaign_metagame_scenario_bonuses_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98210",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "__Ecampaign_metagame_scenario_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecampaign_metagame_scenario_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98248",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "__Ecampaign_metagame_style_type_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecampaign_metagame_style_type_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98280",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "__Ecampaign_metagame_difficulty_scale_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecampaign_metagame_difficulty_scale_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f982b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "__Ecampaign_metagame_skull_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecampaign_metagame_skull_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f982f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    },
+    {
+      "name": "__Ecampaign_metagame_globals_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecampaign_metagame_globals_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98328",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp"
+    }
+  ]
+}

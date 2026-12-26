@@ -82,10 +82,55 @@ struct s_unit_speech
 
 typedef c_flags_no_init<e_unit_control_flags, unsigned __int64, k_unit_control_flag_count> t_unit_control_flags_no_init;
 
+enum e_unit_map_editor_helper_flags
+{
+    _unit_map_editor_detached_from_world = 0,
+    k_unit_map_editor_helper_flag_count
+};
+
 struct s_unit_weapon_set
 {
     char weapon_indices[k_unit_weapon_set_count];
 };
+
+struct s_unit_data
+{
+    unsigned char pad_1B8[0x1BC - 0x1B8];
+    long actor_index; // 0x1BC
+    long simulation_actor_index; // 0x1C0
+    unsigned char pad_1C4[0x1C8 - 0x1C4];
+    c_game_team team; // 0x1C8
+    unsigned char pad_1CA[0x1CC - 0x1CA];
+    long player_index; // 0x1CC
+    long last_player_index; // 0x1D0
+    unsigned char pad_1D4[0x1D8 - 0x1D4];
+    t_unit_control_flags_no_init control_flags; // 0x1D8
+    unsigned char pad_1E0[0x1E4 - 0x1E0];
+    vector3d throttle; // 0x1E4
+    unsigned char pad_1F0[0x208 - 0x1F0];
+    vector3d desired_aiming_vector; // 0x208
+    vector3d aiming_vector; // 0x214
+    unsigned char pad_220[0x260 - 0x220];
+    vector3d control_direction; // 0x260
+    unsigned char pad_26C[0x342 - 0x26C];
+    s_unit_weapon_set current_weapon_set; // 0x342
+    unsigned char pad_344[0x348 - 0x344];
+    long weapon_object_indices[4]; // 0x348
+    unsigned char pad_358[0x4AC - 0x358];
+    c_flags_no_init<e_unit_map_editor_helper_flags, unsigned char, k_unit_map_editor_helper_flag_count, s_default_enum_string_resolver> map_editor_helper_flags; // 0x4AC
+    unsigned char pad_4AD[0x4D8 - 0x4AD];
+    long time_of_death; // 0x4D8
+    unsigned char pad_4DC[0x544 - 0x4DC];
+    float boost; // 0x544
+};
+
+struct unit_datum
+{
+    unsigned char object_and_mover_data[0x1B8];
+    s_unit_data unit; // 0x1B8
+};
+
+struct biped_datum;
 
 struct unit_control_data
 {
@@ -104,25 +149,6 @@ struct unit_control_data
     vector3d aiming_vector;
     vector3d looking_vector;
     unsigned char pad54[0x3C];
-};
-
-struct s_unit_data
-{
-    unsigned char pad_1B8[0x1BC - 0x1B8];
-    long actor_index; // 0x1BC
-    long simulation_actor_index; // 0x1C0
-    unsigned char pad_1C4[0x1C8 - 0x1C4];
-    c_game_team team; // 0x1C8
-    unsigned char pad_1CA[0x1CC - 0x1CA];
-    long player_index; // 0x1CC
-    unsigned char pad_1D0[0x1D8 - 0x1D0];
-    t_unit_control_flags_no_init control_flags; // 0x1D8
-};
-
-struct unit_datum
-{
-    unsigned char object_and_mover_data[0x1B8];
-    s_unit_data unit; // 0x1B8
 };
 
 struct unit_seat;
@@ -155,6 +181,7 @@ extern void unit_control_verify(unit_control_data const * control);
 extern long unit_get_current_equipment(long unit_index);
 extern long unit_get_ultimate_weapon_control_unit_index(long unit_index);
 extern long unit_get_ultimate_motion_control_unit_index(long unit_index);
+extern bool unit_desires_blocked_tracking(long unit_index);
 extern bool unit_seat_filled(long unit_index, short seat_index);
 extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);
 extern bool unit_has_weapon_definition_index(long unit_index, long weapon_definition_index);
@@ -181,5 +208,12 @@ static t_unit_control_flags_no_init const k_unit_control_latch_mask =
 extern void unit_euler_aiming_update(real_matrix4x3 const * parent_matrix, float interpolation, vector3d * vector, vector3d const * desired_vector, float dt, vector3d * angular_velocity, real_rectangle2d const * bounds, float maximum_angular_velocity, float maximum_angular_acceleration, float * remaining_angle);
 extern bool unit_start_user_animation_relative(long unit_index, long animation_graph_index, long animation_name, bool interpolate, long relative_object_index);
 extern struct unit_datum * object_try_and_dynamic_cast_to_unit(long object_index);
+
+extern void unit_force_detach_from_parent_object(long unit_index);
+extern void unit_force_drop_weapon(long unit_index, long weapon_index, bool drop_ammunition, bool delete_weapon);
+extern void unit_get_aiming_vector(long unit_index, vector3d * aiming_vector);
+extern void unit_get_facing_vector(long unit_index, vector3d * facing_vector);
+extern bool unit_is_fancy_assassinating(long unit_index);
+extern void unit_set_aiming_vectors(long unit_index, vector3d const * facing_vector, vector3d const * aiming_vector);
 
 #endif // __UNITS_H__

@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern bool user_interface_in_matchmaking_pre_game_lobby(void);
+extern bool user_interface_squad_local_peer_is_leader(void);
 
 /* ---------- globals */
 

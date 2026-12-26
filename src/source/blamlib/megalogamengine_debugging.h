@@ -23,7 +23,12 @@ private:
 
 /* ---------- prototypes */
 
+extern void megalogamengine_debugging_initialize(void);
+extern void megalogamengine_debugging_update_before_engine(void);
+
 /* ---------- globals */
+
+extern bool g_debug_megalo_tracing;
 
 /* ---------- public code */
 

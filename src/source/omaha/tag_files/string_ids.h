@@ -25,10 +25,14 @@ enum
 {
     _string_id_empty_string = 0x0,
     _string_id_dry = 0x12F,
+    _string_id_mp_time = 0x151,
     _string_id_player0 = 0x29B,
     _string_id_player1 = 0x29C,
     _string_id_player2 = 0x29D,
     _string_id_player3 = 0x29E,
+    _string_id_sudden_death = 0x12000B,
+    _string_id_gui_forge_object_menu = 0x204B9,
+    _string_id_gui_forge_tools_menu = 0x204FD,
 };
 
 /* ---------- definitions */

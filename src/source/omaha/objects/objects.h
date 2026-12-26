@@ -8,7 +8,9 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\game\game_allegiance.h"
 #include "omaha\math\real_math.h"
+#include "omaha\objects\model_customization.h"
 #include "omaha\objects\object_types.h"
+#include "omaha\tag_files\tag_groups.h"
 #include "baselib\synchronized_value_windows.h"
 
 struct s_damage_owner;
@@ -21,7 +23,10 @@ enum e_object_data_flags
 {
     _object_created_above_ground_bit = 0,
     _object_static_pathfinding_bit = 21,
+    _object_attached_to_early_mover_bit = 25,
+    _object_hidden_bit = 0,
     _object_has_havok_component_bit = 29,
+    _object_can_be_laser_designated_bit = 31,
     k_object_data_flag_count = 32,
 };
 
@@ -35,6 +40,11 @@ enum e_object_damage_flags
 
 enum e_object_physics_flags
 {
+    _object_physics_frozen_bit = 6,
+    _object_connected_to_physics_bit = 8,
+    _object_physics_in_soft_ceiling_bit = 20,
+    _object_physics_manipulated_in_editor_bit = 21,
+    _object_physics_phased_in_editor_bit = 22,
     _object_physics_at_rest_bit = 10,
     _object_physics_in_water_bit = 11,
     k_object_physics_flag_count = 28,
@@ -197,20 +207,32 @@ struct s_unit_data_offsets
     unsigned char team[2];
     unsigned char pad1CA[0x02];
     long m_unknown_1CC;
-    unsigned char pad1D0[0x208 - 0x1D0];
+    long last_player_index; // 0x1D0
+    unsigned char pad1D4[0x1D8 - 0x1D4];
+    c_flags_no_init<enum e_unit_control_flags, unsigned __int64, 47> control_flags; // 0x1D8
+    unsigned char pad1E0[0x1E4 - 0x1E0];
+    vector3d throttle; // 0x1E4
+    unsigned char pad1F0[0x208 - 0x1F0];
     vector3d desired_aiming_vector; // 0x208
-    unsigned char pad214[0x32E - 0x214];
+    unsigned char pad214[0x260 - 0x214];
+    vector3d control_direction; // 0x260
+    unsigned char pad26C[0x32E - 0x26C];
     short m_unknown_32E;
     unsigned char pad330[0x338 - 0x330];
     float m_unknown_338;
     float m_unknown_33C;
-    unsigned char pad340[0x37E - 0x340];
+    unsigned char pad340[0x348 - 0x340];
+    long weapon_object_indices[4]; // 0x348
+    unsigned char pad358[0x37E - 0x358];
     char desired_zoom_level; // 0x37E
     unsigned char pad37F[0x388 - 0x37F];
     long motion_control_unit_index;
-    unsigned char pad38C[0x4E4 - 0x38C];
+    unsigned char pad38C[0x4AC - 0x38C];
+    c_flags_no_init<enum e_unit_map_editor_helper_flags, unsigned char, 1> map_editor_helper_flags; // 0x4AC
+    unsigned char pad4AD[0x4E4 - 0x4AD];
     s_unit_recent_damage recent_damage[4];
-    unsigned char pad544[0x560 - 0x544];
+    float boost; // 0x544
+    unsigned char pad548[0x560 - 0x548];
     object_header_block_reference animation_storage;
     object_header_block_reference speech_storage;
 };
@@ -231,6 +253,14 @@ struct s_vehicle_data_offsets
     object_header_block_reference vehicle_physics_cache;
 };
 
+struct s_item_datum_layout
+{
+    unsigned char pad0[0x1A9];
+    char inventory_state; // 0x1A9
+    unsigned char pad1AA[0x1B4 - 0x1AA];
+    long inventory_unit_index; // 0x1B4
+};
+
 struct object_datum
 {
     union
@@ -238,6 +268,7 @@ struct object_datum
         s_object_data object;
         s_mover_datum_layout mover;
         s_equipment_datum_layout equipment;
+        s_item_datum_layout item;
         s_weapon_datum_layout weapon;
         s_unit_data_offsets unit;
         s_biped_data_offsets biped;
@@ -248,8 +279,13 @@ struct object_datum
 
 struct s_object_definition
 {
-    unsigned char pad0[0x70];
+    short object_type; // 0x0
+    unsigned char pad2[0x08 - 0x02];
+    float bounding_radius; // 0x8
+    unsigned char pad0C[0x70 - 0x0C];
     long model_definition_index;
+    unsigned char pad74[0x150 - 0x74];
+    s_tag_block multiplayer_object; // 0x150
 };
 
 enum e_object_placement_flags
@@ -268,7 +304,13 @@ struct s_object_placement_data
     long variant_name; // 0xC
     unsigned char pad_10[0x18 - 0x10];
     c_flags_no_init<e_object_placement_flags, unsigned long, k_object_placement_flag_count> flags;
-    unsigned char pad_1C[0x1A4 - 0x1C];
+    real_point3d position; // 0x1C
+    vector3d forward; // 0x28
+    vector3d up; // 0x34
+    unsigned char pad_40[0xA8 - 0x40];
+    long region_permutation_count; // 0xA8
+    s_model_customization_region_permutation region_permutations[k_maximum_model_customization_region_permutations]; // 0xAC
+    unsigned char pad_12C[0x1A4 - 0x12C];
 };
 
 struct object_cluster_iterator
@@ -287,6 +329,9 @@ extern bool debug_objects;
 extern bool debug_objects_vehicle_effects;
 extern bool debug_objects_vehicle_physics;
 
+extern long debug_object_index;
+extern long debug_objects_type_mask;
+
 /* ---------- prototypes */
 
 extern void objects_handle_tag_changes(void);
@@ -295,10 +340,10 @@ extern void * object_header_block_get_with_count(long object_index, object_heade
 extern void object_get_region_information(long object_index, long * out_count, char ** out_permutations, object_region_information ** out_information);
 extern real_matrix4x3 const * object_get_node_matrices(long object_index, long * out_count);
 extern void object_delete_immediately(long object_index);
-extern void object_delete(long object_index);
 extern bool object_get_game_engine_event_name(long object_index, wchar_t * buffer, long buffer_size);
 extern char const * object_describe(long object_index);
 extern struct s_multiplayer_object_properties * object_get_multiplayer(long object_index);
+extern struct s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
@@ -308,9 +353,14 @@ extern void object_placement_data_new(s_object_placement_data * data, long defin
 extern long object_new(s_object_placement_data * data);
 extern void object_set_object_index_for_name_index(short name_index, long object_index);
 extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
+#define object_try_and_get(object_index) object_try_and_get_and_verify_type(object_index, NONE)
 extern void object_get_damage_owner(long object_index, s_damage_owner * damage_owner);
 extern e_object_source object_get_root_source(long object_index);
 extern void object_get_velocities(long object_index, vector3d * linear_velocity, vector3d * angular_velocity);
+extern void object_delete(long object_index);
+extern bool object_force_inside_bsp(long object_index, real_point3d const * known_valid_point, long owner_object_index);
+extern void object_override_set_shader(long object_index, long shader_definition_index);
+extern void object_set_region_permutation_direct(long object_index, long region_name, long permutation_name, bool recursive);
 extern void object_set_velocities(long object_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
 extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
 extern long unit_get_current_or_last_weak_player_index(long unit_index);
@@ -340,6 +390,29 @@ extern void object_set_shadowless(long object_index, bool shadowless);
 extern void object_cinematic_visibility(long object_index, bool visible);
 
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);
+struct s_multiplayer_object_properties;
+extern void object_activate(long object_index);
+extern void object_deactivate(long object_index);
+extern void object_delete(long object_index);
+extern void object_detach(long object_index);
+extern void object_disconnect_from_physics(long object_index);
+extern void object_reconnect_to_physics(long object_index);
+extern real_point3d * object_get_center_of_mass_interpolated(long object_index, real_point3d * center_of_mass);
+extern bool object_has_multiplayer_properties(long object_index);
+extern bool object_is_at_rest(long object_index);
+extern bool object_is_hidden(long object_index);
+extern long object_local_physics_object_get(long object_index);
+extern void object_set_at_rest(long object_index, bool at_rest);
+extern void object_set_damage_owner(long object_index, s_damage_owner const * damage_owner, bool recursive);
+extern void object_set_hidden(long object_index, bool hidden);
+extern void object_set_position_in_sandbox_editor(long object_index, real_point3d const * position, vector3d const * forward, vector3d const * up, s_location const * location);
+extern s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
+struct object_definition;
+extern bool object_definition_has_multiplayer_properties(object_definition const * definition);
+extern s_location object_get_location(long object_index);
+
+extern struct s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
+extern real_point3d * object_get_center_of_mass_interpolated(long object_index, real_point3d * center_of_mass);
 
 /* ---------- public code */
 

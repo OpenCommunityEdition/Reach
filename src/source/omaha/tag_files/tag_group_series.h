@@ -25,6 +25,7 @@ enum e_tag_field
     _field_byte_flags = 15,
     _field_point_2d = 16,
     _field_real = 20,
+    _field_real_fraction = 21,
     _field_tag_reference = 39,
     _field_block = 40,
     _field_char_block_index = 44,
@@ -62,6 +63,7 @@ class c_tag_memory_attributes;
 template<typename t_type> class c_wrapped_array;
 
 struct s_block_index_custom_search_definition;
+struct s_tag_data_definition;
 struct s_tag_resource_definition;
 
 struct s_string_list_definition_source
@@ -200,6 +202,7 @@ struct s_tag_field_type_traits;
 
 template<> struct s_tag_field_type_traits<_field_tag_reference> { typedef s_tag_reference_definition t_definition; };
 template<> struct s_tag_field_type_traits<_field_block> { typedef s_tag_block_definition t_definition; };
+template<> struct s_tag_field_type_traits<_field_data> { typedef s_tag_data_definition t_definition; };
 template<> struct s_tag_field_type_traits<_field_struct> { typedef s_tag_struct_definition t_definition; };
 template<> struct s_tag_field_type_traits<_field_array> { typedef s_tag_array_definition t_definition; };
 template<> struct s_tag_field_type_traits<_field_resource> { typedef s_tag_resource_definition t_definition; };
@@ -216,12 +219,14 @@ template<> struct s_tag_field_base_type_traits<_tag_field_base_type_long_block_f
 
 /* ---------- prototypes */
 
+extern bool tag_persistent_identifiers_equal(s_tag_persistent_identifier const &a, s_tag_persistent_identifier const &b);
 extern long tag_field_size(s_tag_field const *field);
 extern long tag_field_cache_size(s_tag_field const *field);
 extern char *append_tag_field_name(char *buffer, char const *name, long buffer_length);
 extern c_wrapped_array<char const> get_bounded_tag_field_name(char const *name);
 extern e_tag_field_base_type tag_field_get_base_type(s_tag_field const *field);
 extern e_tag_field_base_type tag_field_type_get_base_type(e_tag_field field_type);
+extern long tag_field_type_raw_size(e_tag_field field_type);
 
 template<e_tag_field k_field_type>
 extern typename s_tag_field_type_traits<k_field_type>::t_definition *get_field_definition(s_tag_field const *field);

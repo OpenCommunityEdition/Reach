@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 extern void multiplayer_sound_initialize_for_saved_game(long game_state_proc_flags);
+extern void game_engine_reset_multiplayer_sound(void);
 
 /* ---------- globals */
 

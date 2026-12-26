@@ -26,6 +26,7 @@ enum
 {
     SOUND_DEFINITION_TAG = 'snd!',
     LOOPING_SOUND_DEFINITION_TAG = 'lsnd',
+    SOUND_GLOBAL_PROPAGATION_DEFINITION_TAG = 'sgp!',
 };
 
 /* ---------- definitions */
@@ -43,9 +44,12 @@ struct s_platform_sound_playback_definition;
 
 struct s_sound_globals_definition
 {
-    unsigned char pad_00[0x10];
+    s_tag_reference sound_classes;
     s_tag_reference sound_effect_collection;
-    unsigned char pad_20[0x5C - 0x20];
+    s_tag_reference sound_mix;
+    s_tag_reference sound_combat_dialogue_constants;
+    s_tag_reference sound_propagation;
+    s_tag_block campaign_unspatialized_sounds;
 };
 
 struct s_facial_animation;

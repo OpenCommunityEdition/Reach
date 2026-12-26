@@ -1,0 +1,33 @@
+{
+  "cluster": "game_active_camo_globals",
+  "description": "Active camo globals: level name formatting and struct vtable shims (3 functions, 376B .text)",
+  "tus": [
+    "src/source/omaha/game/game_active_camo_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_active_camo_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "format_active_camo_level",
+      "symbol": "?format_active_camo_level@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x834d48c0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/game_active_camo_globals.cpp"
+    },
+    {
+      "name": "__Eactive_camo_level_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Eactive_camo_level_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf7b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_active_camo_globals.cpp"
+    },
+    {
+      "name": "__Eactive_camo_globals_block_struct_definition_vtable_shim",
+      "symbol": "??__Eactive_camo_globals_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf7e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_active_camo_globals.cpp"
+    }
+  ]
+}

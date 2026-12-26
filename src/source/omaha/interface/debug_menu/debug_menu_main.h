@@ -26,6 +26,7 @@ extern gamepad_state const & debug_menu_get_gamepad_state(void);
 extern gamepad_state const & debug_menu_get_last_gamepad_state(void);
 extern void debug_menu_set_caption(short caption_index, char const * caption);
 extern char const * debug_menu_get_caption(short caption_index);
+extern bool debug_menu_get_active(void);
 
 /* ---------- globals */
 

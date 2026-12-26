@@ -21,14 +21,16 @@ enum e_tag_persist_index_type
 {
     _tag_persist_index_string_character = 0,
     _tag_persist_index_string_list_entry = 1,
-    _tag_persist_index_string_list = 2,
     _tag_persist_index_field_type = 3,
+    _tag_persist_index_string_list = 4,
     _tag_persist_index_field = 5,
     _tag_persist_index_custom_search_definition = 6,
     _tag_persist_index_data_definition = 7,
     _tag_persist_index_array_definition = 8,
     _tag_persist_index_struct_definition = 9,
     _tag_persist_index_block_definition = 10,
+    _tag_persist_index_resource_definition = 11,
+    _tag_persist_index_interop_definition = 12,
 };
 
 /* ---------- definitions */
@@ -43,6 +45,16 @@ struct s_tag_persist_index
     long get_raw_index(void) const
     {
         return m_index;
+    }
+
+    void clear(void)
+    {
+        m_index = NONE;
+    }
+
+    bool operator==(s_tag_persist_index const & other) const
+    {
+        return m_index == other.m_index;
     }
 
     long m_index;
@@ -63,13 +75,25 @@ struct s_tag_persist_field_type
     s_tag_persist_index<_tag_persist_index_string_character> name;
     long size;
     bool needs_sub_chunk;
+    char pad[3];
 };
 
 struct s_tag_persist_field
 {
     s_tag_persist_index<_tag_persist_index_string_character> name;
     s_tag_persist_index<_tag_persist_index_field_type> type;
-    long definition;
+    union
+    {
+        long definition;
+        s_tag_persist_index<_tag_persist_index_string_list> string_list;
+        s_tag_persist_index<_tag_persist_index_custom_search_definition> custom_search_definition;
+        s_tag_persist_index<_tag_persist_index_data_definition> data_definition;
+        s_tag_persist_index<_tag_persist_index_array_definition> array_definition;
+        s_tag_persist_index<_tag_persist_index_struct_definition> struct_definition;
+        s_tag_persist_index<_tag_persist_index_block_definition> block_definition;
+        s_tag_persist_index<_tag_persist_index_resource_definition> resource_definition;
+        s_tag_persist_index<_tag_persist_index_interop_definition> interop_definition;
+    };
 };
 
 struct s_tag_persist_aggregate_prechunk
@@ -89,6 +113,11 @@ struct s_tag_persist_struct_definition
 
 struct s_tag_persist_array_definition
 {
+    bool operator==(s_tag_persist_array_definition const & other) const
+    {
+        return name == other.name && element_count == other.element_count && struct_definition == other.struct_definition;
+    }
+
     s_tag_persist_index<_tag_persist_index_string_character> name;
     long element_count;
     s_tag_persist_index<_tag_persist_index_struct_definition> struct_definition;
@@ -96,6 +125,11 @@ struct s_tag_persist_array_definition
 
 struct s_tag_persist_block_definition
 {
+    bool operator==(s_tag_persist_block_definition const & other) const
+    {
+        return name == other.name && maximum_element_count == other.maximum_element_count && struct_definition == other.struct_definition;
+    }
+
     s_tag_persist_index<_tag_persist_index_string_character> name;
     long maximum_element_count;
     s_tag_persist_index<_tag_persist_index_struct_definition> struct_definition;
@@ -103,6 +137,11 @@ struct s_tag_persist_block_definition
 
 struct s_tag_persist_resource_definition
 {
+    bool operator==(s_tag_persist_resource_definition const & other) const
+    {
+        return name == other.name && flags == other.flags && struct_definition == other.struct_definition;
+    }
+
     s_tag_persist_index<_tag_persist_index_string_character> name;
     unsigned long flags;
     s_tag_persist_index<_tag_persist_index_struct_definition> struct_definition;
@@ -110,6 +149,11 @@ struct s_tag_persist_resource_definition
 
 struct s_tag_persist_interop_definition
 {
+    bool operator==(s_tag_persist_interop_definition const & other) const
+    {
+        return name == other.name && struct_definition == other.struct_definition && tag_persistent_identifiers_equal(persistent_identifier, other.persistent_identifier);
+    }
+
     s_tag_persist_index<_tag_persist_index_string_character> name;
     s_tag_persist_index<_tag_persist_index_struct_definition> struct_definition;
     s_tag_persistent_identifier persistent_identifier;

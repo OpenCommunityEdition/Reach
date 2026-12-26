@@ -32,6 +32,7 @@ enum e_abstract_gamepad_button
 class c_abstract_button
 {
 public:
+    bool is_down(void) const;
     float down_amount(void);
     unsigned char down_frames(void) const;
     void latch(void);

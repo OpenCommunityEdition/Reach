@@ -40,7 +40,13 @@ enum e_machine_data_update_bit
 enum e_game_results_statistic
 {
     _game_results_statistic_games_played = 0,
-    _game_results_statistic_deaths = 10
+    _game_results_statistic_deaths = 10,
+    _game_results_statistic_custom_first = 15,
+    _game_results_statistic_custom_last = 18,
+    _game_results_statistic_spartan_kills_by_spartan = 15,
+    _game_results_statistic_elite_kills_by_spartan = 16,
+    _game_results_statistic_spartan_kills_by_elite = 17,
+    _game_results_statistic_elite_kills_by_elite = 18
 };
 
 /* ---------- definitions */
@@ -153,6 +159,7 @@ public:
 /* ---------- prototypes */
 
 extern c_game_results const * game_results_get_final_results(void);
+extern void game_results_statistic_set(long player_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);
 extern void game_results_notify_only_machine_with_full_connectivity(s_machine_identifier const * machine_identifier);
 extern void game_results_notify_machine_on_only_team_with_full_connectivity(s_machine_identifier const * machine_identifier);
@@ -175,7 +182,7 @@ extern void game_results_commendation_increment(long player_absolute_index, long
 extern void game_results_local_commendation_increment(e_controller_index controller_index, long commendation_index);
 extern long game_results_statistic_get_current(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic);
 extern void game_results_notify_active_teams_changed(void);
-extern void game_results_statistic_set(long player_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
+extern void game_results_statistic_increment(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long amount);
 
 /* ---------- globals */
 

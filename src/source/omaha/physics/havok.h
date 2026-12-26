@@ -71,9 +71,67 @@ public:
     bool m_forceCollideOntoPpu;
 };
 
+class hkRotation
+{
+public:
+    hkVector4 m_col0;
+    hkVector4 m_col1;
+    hkVector4 m_col2;
+};
+
+class hkTransform
+{
+public:
+    hkTransform(void);
+    hkVector4 const & getTranslation(void) const;
+
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+};
+
+class hkMotionState
+{
+public:
+    hkTransform const & getTransform(void) const
+    {
+        return m_transform;
+    }
+
+    hkTransform m_transform;
+};
+
+class hkpMotion : public hkReferencedObject
+{
+public:
+    hkVector4 const & getPosition(void) const
+    {
+        return m_motionState.getTransform().getTranslation();
+    }
+
+    hkTransform const & getTransform(void) const
+    {
+        return m_motionState.getTransform();
+    }
+
+    unsigned char m_type;
+    hkMotionState m_motionState; // 0x10
+};
+
 class hkpRigidBody : public hkpEntity
 {
 public:
+    hkpMotion * getRigidMotion(void) const;
+
+    hkVector4 const & getPosition(void) const
+    {
+        return getRigidMotion()->getPosition();
+    }
+
+    hkTransform const & getTransform(void) const
+    {
+        return getRigidMotion()->getTransform();
+    }
+
     void getCinfo(hkpRigidBodyCinfo & info) const;
     hkVector4 const & getLinearVelocity(void) const;
     hkVector4 const & getAngularVelocity(void) const;
@@ -349,6 +407,10 @@ extern bool havok_must_rebuild_environment_when_tag_of_this_group_changes(long t
 extern void havok_prepare_for_tag_reload(void);
 extern void havok_recover_from_tag_reload(bool rebuild_environment);
 extern long havok_last_state_reset_time_get(void);
+extern void havok_component_force_acquire(long object_index);
+extern void havok_object_rebuild_immediate(long object_index);
+extern void havok_can_modify_state_allow(void);
+extern void havok_can_modify_state_disallow(void);
 
 /* ---------- globals */
 

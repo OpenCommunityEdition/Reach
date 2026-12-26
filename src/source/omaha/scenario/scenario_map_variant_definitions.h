@@ -28,6 +28,8 @@ struct s_map_variant_palette_entry
 {
     long name;
     s_tag_block variants;
+    long maximum_allowed; // 0x10
+    long price_per_instance; // 0x14
 
     s_map_variant_object_variant const * get_variant(long variant_index) const;
 };

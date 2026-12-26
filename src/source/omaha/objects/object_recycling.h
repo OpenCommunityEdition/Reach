@@ -20,6 +20,8 @@ struct s_recycling_group
 
 /* ---------- prototypes */
 
+extern void postprocess_garbage_collection_globals(long game_globals_tag_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

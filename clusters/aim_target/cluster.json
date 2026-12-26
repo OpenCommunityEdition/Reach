@@ -1,0 +1,628 @@
+{
+  "cluster": "aim_target",
+  "description": "Aim target wrappers for objects, predicted entities and simulation entities, with encoding and conversion (88 functions, 12348B .text)",
+  "tus": [
+    "src/source/omaha/game/aim_target.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/aim_target.h"
+  ],
+  "functions": [
+    {
+      "name": "c_aim_target_base_ctor",
+      "symbol": "??0c_aim_target_base@@IAA@XZ",
+      "rva": "0x830def50",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_object@c_aim_target_base",
+      "symbol": "?is_object@c_aim_target_base@@QBA_NXZ",
+      "rva": "0x830def90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_laser_designation@c_aim_target_base",
+      "symbol": "?is_laser_designation@c_aim_target_base@@QBA_NXZ",
+      "rva": "0x830defc0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "has_model@c_aim_target_base",
+      "symbol": "?has_model@c_aim_target_base@@QBA_NXZ",
+      "rva": "0x830deff0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_object_model@c_aim_target_base",
+      "symbol": "?get_object_model@c_aim_target_base@@QBAJXZ",
+      "rva": "0x830df030",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_object_model@c_aim_target_base",
+      "symbol": "?set_object_model@c_aim_target_base@@QAAXJ@Z",
+      "rva": "0x830df080",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "c_aim_target_object_ctor",
+      "symbol": "??0c_aim_target_object@@QAA@XZ",
+      "rva": "0x830df098",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "reset@c_aim_target_object",
+      "symbol": "?reset@c_aim_target_object@@QAAXXZ",
+      "rva": "0x830df0d0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_valid_for_encoding@c_aim_target_object",
+      "symbol": "?is_valid_for_encoding@c_aim_target_object@@QBA_NXZ",
+      "rva": "0x830df130",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get@c_aim_target_object",
+      "symbol": "?get@c_aim_target_object@@ABAJW4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830df168",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_object_index@c_aim_target_object",
+      "symbol": "?get_object_index@c_aim_target_object@@QBAJXZ",
+      "rva": "0x830df1c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_laser_designation@c_aim_target_object",
+      "symbol": "?get_laser_designation@c_aim_target_object@@QBAJXZ",
+      "rva": "0x830df1f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "equals@c_aim_target_object",
+      "symbol": "?equals@c_aim_target_object@@QBA_NJ@Z",
+      "rva": "0x830df220",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "equals@c_aim_target_object",
+      "symbol": "?equals@c_aim_target_object@@QBA_NPBV1@@Z",
+      "rva": "0x830df288",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set@c_aim_target_object",
+      "symbol": "?set@c_aim_target_object@@AAAXJW4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830df2c0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_object_index@c_aim_target_object",
+      "symbol": "?set_object_index@c_aim_target_object@@QAAXJ@Z",
+      "rva": "0x830df338",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_laser_designation@c_aim_target_object",
+      "symbol": "?set_laser_designation@c_aim_target_object@@QAAXJ@Z",
+      "rva": "0x830df370",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_valid@c_aim_target_object",
+      "symbol": "?is_valid@c_aim_target_object@@QBA_NXZ",
+      "rva": "0x830df3a8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_trackable@c_aim_target_object",
+      "symbol": "?is_trackable@c_aim_target_object@@QBA_NXZ",
+      "rva": "0x830df430",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_model_target@c_aim_target_object",
+      "symbol": "?get_model_target@c_aim_target_object@@QBAPBUs_model_target@@XZ",
+      "rva": "0x830df4b8",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_target_point@c_aim_target_object",
+      "symbol": "?get_target_point@c_aim_target_object@@QBAXPATreal_point3d@@@Z",
+      "rva": "0x830df640",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "encode@c_aim_target_object",
+      "symbol": "?encode@c_aim_target_object@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x830df840",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "decode@c_aim_target_object",
+      "symbol": "?decode@c_aim_target_object@@QAA_NPAVc_bitstream@@@Z",
+      "rva": "0x830df9b0",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "setup@c_aim_target_object",
+      "symbol": "?setup@c_aim_target_object@@QBA_NPAVc_aim_target_predicted@@@Z",
+      "rva": "0x830dfb88",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "setup@c_aim_target_object",
+      "symbol": "?setup@c_aim_target_object@@QBA_NPAVc_aim_target_simulation_entity@@@Z",
+      "rva": "0x830dfcb0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "object_describe@c_aim_target_object",
+      "symbol": "?object_describe@c_aim_target_object@@QBAPBDXZ",
+      "rva": "0x830dfde8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "c_aim_target_predicted_ctor",
+      "symbol": "??0c_aim_target_predicted@@QAA@XZ",
+      "rva": "0x830dfe60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "reset@c_aim_target_predicted",
+      "symbol": "?reset@c_aim_target_predicted@@QAAXXZ",
+      "rva": "0x830dfe98",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_valid@c_aim_target_predicted",
+      "symbol": "?is_valid@c_aim_target_predicted@@QBA_NXZ",
+      "rva": "0x830dfee8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get@c_aim_target_predicted",
+      "symbol": "?get@c_aim_target_predicted@@ABAJW4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830dff20",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_entity_index@c_aim_target_predicted",
+      "symbol": "?get_entity_index@c_aim_target_predicted@@QBAJXZ",
+      "rva": "0x830dff78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_laser_designation@c_aim_target_predicted",
+      "symbol": "?get_laser_designation@c_aim_target_predicted@@QBAJXZ",
+      "rva": "0x830dffa8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set@c_aim_target_predicted",
+      "symbol": "?set@c_aim_target_predicted@@AAAXJW4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830dffd8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_entity_index@c_aim_target_predicted",
+      "symbol": "?set_entity_index@c_aim_target_predicted@@QAAXJ@Z",
+      "rva": "0x830e0050",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_laser_designation@c_aim_target_predicted",
+      "symbol": "?set_laser_designation@c_aim_target_predicted@@QAAXJ@Z",
+      "rva": "0x830e0088",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "encode@c_aim_target_predicted",
+      "symbol": "?encode@c_aim_target_predicted@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x830e00c0",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "decode@c_aim_target_predicted",
+      "symbol": "?decode@c_aim_target_predicted@@QAA_NPAVc_bitstream@@@Z",
+      "rva": "0x830e0250",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "setup@c_aim_target_predicted",
+      "symbol": "?setup@c_aim_target_predicted@@QBA_NPAVc_aim_target_object@@@Z",
+      "rva": "0x830e0420",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "c_aim_target_simulation_entity_ctor",
+      "symbol": "??0c_aim_target_simulation_entity@@QAA@XZ",
+      "rva": "0x830e0530",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_valid@c_aim_target_simulation_entity",
+      "symbol": "?is_valid@c_aim_target_simulation_entity@@QBA_NXZ",
+      "rva": "0x830e0580",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "is_active@c_aim_target_simulation_entity",
+      "symbol": "?is_active@c_aim_target_simulation_entity@@QBA_NPBUs_simulation_view_telemetry_data@@@Z",
+      "rva": "0x830e0590",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "reset@c_aim_target_simulation_entity",
+      "symbol": "?reset@c_aim_target_simulation_entity@@QAAXXZ",
+      "rva": "0x830e06c8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get@c_aim_target_simulation_entity",
+      "symbol": "?get@c_aim_target_simulation_entity@@ABAJW4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830e0730",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_entity_index@c_aim_target_simulation_entity",
+      "symbol": "?get_entity_index@c_aim_target_simulation_entity@@QBAJXZ",
+      "rva": "0x830e0788",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "get_laser_designation@c_aim_target_simulation_entity",
+      "symbol": "?get_laser_designation@c_aim_target_simulation_entity@@QBAJXZ",
+      "rva": "0x830e07b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set@c_aim_target_simulation_entity",
+      "symbol": "?set@c_aim_target_simulation_entity@@AAAXJW4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830e07e8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_entity_index@c_aim_target_simulation_entity",
+      "symbol": "?set_entity_index@c_aim_target_simulation_entity@@QAAXJ@Z",
+      "rva": "0x830e0868",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_laser_designation@c_aim_target_simulation_entity",
+      "symbol": "?set_laser_designation@c_aim_target_simulation_entity@@QAAXJ@Z",
+      "rva": "0x830e08a0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "prepare_for_gameworld@c_aim_target_simulation_entity",
+      "symbol": "?prepare_for_gameworld@c_aim_target_simulation_entity@@QAA_NXZ",
+      "rva": "0x830e08d8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "rotate_entity_index@c_aim_target_simulation_entity",
+      "symbol": "?rotate_entity_index@c_aim_target_simulation_entity@@QAAXXZ",
+      "rva": "0x830e0988",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "setup@c_aim_target_simulation_entity",
+      "symbol": "?setup@c_aim_target_simulation_entity@@QBA_NPAVc_aim_target_object@@@Z",
+      "rva": "0x830e09d0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "encode@c_aim_target_simulation_entity",
+      "symbol": "?encode@c_aim_target_simulation_entity@@QBAXPAVc_bitstream@@_N@Z",
+      "rva": "0x830e0af0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "decode@c_aim_target_simulation_entity",
+      "symbol": "?decode@c_aim_target_simulation_entity@@QAAXPAVc_bitstream@@_N@Z",
+      "rva": "0x830e0c30",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "aim_target_find_hud_aim_target",
+      "symbol": "?aim_target_find_hud_aim_target@@YAXPBVc_aim_target_object@@PAV1@@Z",
+      "rva": "0x830e0d70",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830e0f58",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_aim_target_type@c_aim_target_base@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_aim_target_type@c_aim_target_base@@XZ",
+      "rva": "0x830e0f78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_aim_target_type@c_aim_target_base@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_aim_target_type@c_aim_target_base@@@Z",
+      "rva": "0x830e0f88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830e0fb0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830e1060",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830e1120",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x830e1168",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830e11f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@SA?AW4e_aim_target_type@c_aim_target_base@@H@Z",
+      "rva": "0x830e1200",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_aim_target_type@c_aim_target_base@@E$0A@$02Us_default_enum_string_resolver@@@@SAEK@Z",
+      "rva": "0x830e1210",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f73b98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f73bc8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f73bf8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f73d60",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f73e00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f73e30",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f74010",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f74028",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f743a8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f744d8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f744f0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f74560",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f74628",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f74658",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f746d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84f746e8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f747c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f747f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f74820",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f74850",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f74880",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f748b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f748e0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84f74920",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/aim_target.cpp"
+    }
+  ]
+}

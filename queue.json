@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T01:25:39Z",
+  "updated_at": "2026-12-26T01:25:50Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5522,6 +5522,258 @@
       "text_bytes": 1592,
       "commit": "407d553e",
       "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "game_engine_area_set",
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 1292,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "game_engine_interface_state",
+      "tu_file": "src/source/omaha/game/game_engine_interface_state.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 7184,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_conditions",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_conditions.cpp",
+      "matched_functions": 85,
+      "total_functions": 85,
+      "text_bytes": 7168,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_custom_timer_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_custom_timer_reference.cpp",
+      "matched_functions": 44,
+      "total_functions": 44,
+      "text_bytes": 6672,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_custom_variable_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_custom_variable_reference.cpp",
+      "matched_functions": 55,
+      "total_functions": 55,
+      "text_bytes": 12228,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_hud_widgets",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_hud_widgets.cpp",
+      "matched_functions": 49,
+      "total_functions": 49,
+      "text_bytes": 6724,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "simulation_game_engine_sandbox",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_engine_sandbox.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 6236,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "aim_target",
+      "tu_file": "src/source/omaha/game/aim_target.cpp",
+      "matched_functions": 88,
+      "total_functions": 88,
+      "text_bytes": 12348,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "campaign_metagame_definitions",
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 860,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "cheats",
+      "tu_file": "src/source/omaha/game/cheats.cpp",
+      "matched_functions": 57,
+      "total_functions": 57,
+      "text_bytes": 11912,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_active_camo_globals",
+      "tu_file": "src/source/omaha/game/game_active_camo_globals.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 376,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_constants",
+      "tu_file": "src/source/omaha/game/game_constants.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 168,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_controller_globals",
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 420,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_damage_globals",
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 688,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_engine_campaign",
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 3020,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_engine_survival",
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp",
+      "matched_functions": 200,
+      "total_functions": 200,
+      "text_bytes": 22768,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_laser_designation",
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp",
+      "matched_functions": 70,
+      "total_functions": 70,
+      "text_bytes": 10280,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_player_globals",
+      "tu_file": "src/source/omaha/game/game_player_globals.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 532,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_ui_globals",
+      "tu_file": "src/source/omaha/game/game_ui_globals.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 56,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_variant_macro_hell_get",
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_get.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 146744,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_variant_macro_hell_set",
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp",
+      "matched_functions": 72,
+      "total_functions": 72,
+      "text_bytes": 156792,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "materials_definitions",
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 1792,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_actions",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions.cpp",
+      "matched_functions": 262,
+      "total_functions": 262,
+      "text_bytes": 28380,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_conditions_evaluation",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_conditions_evaluation.cpp",
+      "matched_functions": 50,
+      "total_functions": 50,
+      "text_bytes": 9236,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_text",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_text.cpp",
+      "matched_functions": 91,
+      "total_functions": 91,
+      "text_bytes": 13496,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_traits",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_traits.cpp",
+      "matched_functions": 162,
+      "total_functions": 162,
+      "text_bytes": 27392,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "player_loadout_utilities",
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp",
+      "matched_functions": 52,
+      "total_functions": 52,
+      "text_bytes": 7496,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "tag_group_layout_writer",
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout_writer.cpp",
+      "matched_functions": 523,
+      "total_functions": 523,
+      "text_bytes": 60016,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
     },
     {
       "cluster": "cseries",

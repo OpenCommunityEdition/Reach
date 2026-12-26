@@ -114,6 +114,9 @@ struct hs_global_external
 
 /* ---------- prototypes */
 
+extern void hs_initialize_for_new_map(void);
+extern void hs_dispose_from_old_map(void);
+
 // void hs_initialize(void);
 // bool hs_scenario_clean(struct scenario *);
 // bool hs_scenario_merge(struct scenario *, struct scenario const *);
@@ -186,6 +189,7 @@ extern bool hs_compile_and_evaluate_no_networking(enum e_event_level, char const
 // bool hs_get_interactive_scripts_deterministic(void);
 extern void hs_set_executing_determinized_script(bool);
 // bool hs_get_executing_determinized_script(void);
+extern bool hs_get_executing_determinized_script(void);
 extern bool hs_compile_and_evaluate_result(enum e_event_level event_level, char const * source, char const * expression, bool interactive, bool deterministic, long * out_result, enum e_hs_type * out_result_type);
 extern void hs_result_coerce_to_native(long * result, enum e_hs_type * result_type);
 extern void hs_rebuild_and_compile(char *, long, bool);

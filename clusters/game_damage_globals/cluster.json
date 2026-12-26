@@ -1,0 +1,82 @@
+{
+  "cluster": "game_damage_globals",
+  "description": "Damage globals: sorting of damage groups and armor modifiers, struct vtable shims (10 functions, 688B .text)",
+  "tus": [
+    "src/source/omaha/game/game_damage_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_damage_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "game_globals_damage_group_postprocess",
+      "symbol": "?game_globals_damage_group_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x834d49c8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "damage_armor_modifier_compare_proc",
+      "symbol": "?damage_armor_modifier_compare_proc@@YA_NPBX00@Z",
+      "rva": "0x834d4a38",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "game_globals_damage_globals_postprocess",
+      "symbol": "?game_globals_damage_globals_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x834d4a80",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "damage_group_compare_proc",
+      "symbol": "?damage_group_compare_proc@@YA_NPBX00@Z",
+      "rva": "0x834d4af0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "__Edamage_decay_struct_vtable_shim",
+      "symbol": "??__Edamage_decay_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf820",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "__Edamage_globals_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_globals_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf858",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "__Eshield_boost_block_struct_definition_vtable_shim",
+      "symbol": "??__Eshield_boost_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf890",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "__Earmor_modifier_block_struct_definition_vtable_shim",
+      "symbol": "??__Earmor_modifier_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf8c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "__Edamage_group_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_group_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf900",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    },
+    {
+      "name": "__Egame_globals_damage_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_globals_damage_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp"
+    }
+  ]
+}

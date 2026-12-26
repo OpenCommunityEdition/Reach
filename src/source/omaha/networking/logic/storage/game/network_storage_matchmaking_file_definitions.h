@@ -12,6 +12,7 @@
 #include <string.h>
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\text\unicode.h"
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\logic\\storage\\game\\network_storage_matchmaking_file_definitions.h"

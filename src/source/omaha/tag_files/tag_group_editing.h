@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern char const * tag_field_name_find_end(char const * name);
+
 /* ---------- globals */
 
 /* ---------- public code */

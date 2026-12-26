@@ -1,0 +1,22 @@
+{
+  "cluster": "game_ui_globals",
+  "description": "Interface tag references of the game globals tag: struct vtable shim (1 functions, 56B .text)",
+  "tus": [
+    "src/source/omaha/game/game_ui_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_ui_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "__Einterface_tag_references_struct_definition_vtable_shim",
+      "symbol": "??__Einterface_tag_references_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf970",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_ui_globals.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/game/game_ui_globals.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

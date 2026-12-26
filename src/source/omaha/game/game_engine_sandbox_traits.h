@@ -6,6 +6,7 @@
 
 #include "omaha\game\game_engine_player_traits_structures.h"
 #include "omaha\game\game_engine_variant.h"
+#include "omaha\game\megalogamengine\megalogamengine_traits.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -13,6 +14,7 @@
 enum e_sandbox_variant_flags
 {
     _sandbox_variant_open_channel_voice_bit = 0,
+    _sandbox_variant_requires_all_objects_bit = 1,
     k_sandbox_variant_flag_count = 2
 };
 
@@ -90,7 +92,16 @@ public:
     void set(c_game_engine_sandbox_variant const * variant);
     void set(s_game_engine_sandbox_variant_definition const * variant_definition);
 
+    bool get_open_channel_voice(void) const
+    {
+        return m_flags.test(_sandbox_variant_open_channel_voice_bit);
+    }
+
     void set_open_channel_voice(bool enabled);
+    bool get_requires_all_objects(void) const
+    {
+        return m_flags.test(_sandbox_variant_requires_all_objects_bit);
+    }
     e_sandbox_edit_mode_settings get_edit_mode(void) const;
     void set_edit_mode(e_sandbox_edit_mode_settings value);
     short get_respawn_time(void) const;

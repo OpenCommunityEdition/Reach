@@ -1,0 +1,22 @@
+{
+  "cluster": "game_constants",
+  "description": "Multiplayer team designator string resolver (1 functions, 168B .text)",
+  "tus": [
+    "src/source/omaha/game/game_constants.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_constants.h"
+  ],
+  "functions": [
+    {
+      "name": "to_string@s_multiplayer_team_designator_string_resolver",
+      "symbol": "?to_string@s_multiplayer_team_designator_string_resolver@@SAXW4e_multiplayer_team_designator@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x834946f8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_constants.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/game/game_constants.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

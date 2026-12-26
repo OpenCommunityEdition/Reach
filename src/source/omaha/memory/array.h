@@ -13,11 +13,13 @@
 #include "omaha\cseries\cseries_strings.h"
 #include <algorithm>
 #include <limits.h>
+#include <new>
 #include <string.h>
 
 /* ---------- constants */
 
 #define USING_INPLACE_POINTER pointer_from_address(NONE)
+#define MAXIMUM_ARRAY_SIZE 0x20000000
 
 /* ---------- definitions */
 
@@ -82,7 +84,190 @@ public:
     unsigned int size(void) const;
     t_type & operator[](long index);
     t_type const & operator[](long index) const;
+
+    t_type * begin(void);
+    t_type * end(void);
+    t_type * get_elements(void);
+    t_type * get_element(long index);
+    t_type & element(long index);
+
+    void resize(long new_count);
+    void resize_fill(long new_count, long fill);
+    long grow(long add_count);
+    long grow_fill(long add_count, long fill);
+    long new_element_index(void);
+    long append(t_type const & element);
+    void append(t_type const * source, long add_count);
+
+protected:
+    void signal_out_of_memory(void) const;
 };
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory\\array.h"
+
+template<typename t_type>
+array_template<t_type>::array_template(void)
+{
+    dynamic_array_new(this, sizeof(t_type));
+}
+
+template<typename t_type>
+array_template<t_type>::~array_template(void)
+{
+    resize(0);
+    dynamic_array_delete(this);
+}
+
+template<typename t_type>
+unsigned int array_template<t_type>::size(void) const
+{
+    return count;
+}
+
+template<typename t_type>
+t_type & array_template<t_type>::operator[](long index)
+{
+    return element(index);
+}
+
+template<typename t_type>
+t_type * array_template<t_type>::begin(void)
+{
+    return size() ? get_element(0) : NULL;
+}
+
+template<typename t_type>
+t_type * array_template<t_type>::end(void)
+{
+    return begin() + size();
+}
+
+template<typename t_type>
+t_type * array_template<t_type>::get_elements(void)
+{
+    return static_cast<t_type *>(dynamic_array_elements_get(this));
+}
+
+template<typename t_type>
+t_type * array_template<t_type>::get_element(long index)
+{
+    return static_cast<t_type *>(dynamic_array_get_element(this, index, sizeof(t_type)));
+}
+
+template<typename t_type>
+t_type & array_template<t_type>::element(long index)
+{
+    return *static_cast<t_type *>(dynamic_array_get_element(this, index, sizeof(t_type)));
+}
+
+template<typename t_type>
+void array_template<t_type>::resize(long new_count)
+{
+    resize_fill(new_count, 0);
+}
+
+template<typename t_type>
+void array_template<t_type>::resize_fill(long new_count, long fill)
+{
+    long old_count = count;
+    long index;
+
+    assert_tag_debug_untracked_jul_11_2011(372, (new_count >= 0) && (new_count < MAXIMUM_ARRAY_SIZE));
+
+    if (__is_class(t_type))
+    {
+        for (index = new_count; index < old_count; index++)
+        {
+            static_cast<t_type *>(dynamic_array_get_element(this, index, sizeof(t_type)))->~t_type();
+        }
+    }
+
+    if (!dynamic_array_resize_fill(this, new_count, fill))
+    {
+        signal_out_of_memory();
+    }
+
+    if (__is_class(t_type))
+    {
+        for (index = old_count; index < new_count; index++)
+        {
+            new (dynamic_array_get_element(this, index, sizeof(t_type))) t_type;
+        }
+    }
+}
+
+template<typename t_type>
+long array_template<t_type>::grow(long add_count)
+{
+    return grow_fill(add_count, 0);
+}
+
+template<typename t_type>
+long array_template<t_type>::grow_fill(long add_count, long fill)
+{
+    long old_count = count;
+
+    assert_tag_debug_untracked_jul_11_2011(419, add_count>=0);
+    resize_fill(count + add_count, fill);
+
+    return old_count;
+}
+
+template<typename t_type>
+long array_template<t_type>::new_element_index(void)
+{
+    long index = dynamic_array_add_element(this);
+
+    if (index == NONE)
+    {
+        signal_out_of_memory();
+    }
+    if (__is_class(t_type))
+    {
+        new (dynamic_array_get_element(this, index, sizeof(t_type))) t_type;
+    }
+
+    return index;
+}
+
+template<typename t_type>
+long array_template<t_type>::append(t_type const & element)
+{
+    long index = new_element_index();
+
+    if (index != NONE)
+    {
+        t_type * new_element = static_cast<t_type *>(dynamic_array_get_element(this, index, sizeof(t_type)));
+
+        *new_element = element;
+    }
+
+    return index;
+}
+
+template<typename t_type>
+void array_template<t_type>::append(t_type const * source, long add_count)
+{
+    if (add_count > 0)
+    {
+        long old_count = count;
+
+        assert_tag_debug_untracked_jul_11_2011(516, source);
+        grow(add_count);
+        memcpy(get_element(old_count), source, add_count * element_size);
+    }
+}
+
+template<typename t_type>
+void array_template<t_type>::signal_out_of_memory(void) const
+{
+    debug_notify_out_of_memory(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 163);
+    halt_tag_debug_untracked_jul_11_2011(163, "dyanamic array out of memory");
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __ARRAY_H__
 

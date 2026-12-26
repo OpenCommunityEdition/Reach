@@ -8,6 +8,8 @@
 
 enum e_simulation_object_update_flag
 {
+    _simulation_object_update_position_bit = 0,
+    _simulation_object_update_velocity_bit = 2,
     _simulation_object_update_megalo_low_priority_variables_bit = 15,
     _simulation_object_update_megalo_high_priority_variables_bit = 16
 };
@@ -18,6 +20,7 @@ enum e_simulation_object_update_flag
 
 extern long simulation_object_get_authoritative_entity(long object_index);
 extern long simulation_object_get_predictive_entity(long object_index);
+extern long simulation_object_get_authoritative_entity_safe(long object_index);
 extern long simulation_object_get_predictive_entity_safe(long object_index);
 extern long simulation_object_get_replicated_object_from_entity(long entity_index);
 

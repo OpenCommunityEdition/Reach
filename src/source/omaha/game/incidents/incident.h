@@ -6,6 +6,7 @@
 
 #include "omaha\game\incidents\incident_definitions.h"
 #include "omaha\game\player_configuration.h"
+#include "omaha\game\game_allegiance.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\objects\damage_reporting.h"
 
@@ -132,10 +133,15 @@ struct s_incident_metadata
 
 /* ---------- prototypes */
 
+extern void submit_incident_with_cause_player(long incident_name, long cause_player_index);
+extern void submit_incident(long incident_name);
 extern void incident_initialize_for_saved_game(long game_state_proc_flags);
 extern void incident_metadata_initialize(s_incident_metadata * metadata);
 extern void incident_metadata_set_cause_data_from_player(long player_index, s_incident_metadata * metadata);
 extern void submit_incident(long incident_name, s_incident_metadata const & metadata);
+extern void submit_incident_local_only(long incident_name, s_incident_metadata const & metadata);
+extern void incident_metadata_set_cause_data_from_object(long object_index, s_incident_metadata * metadata);
+extern void incident_metadata_set_effect_data_from_object(long object_index, s_incident_metadata * metadata);
 
 /* ---------- globals */
 

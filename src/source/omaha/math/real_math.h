@@ -229,6 +229,7 @@ typedef plane3d real_plane3d;
 
 extern bool real_rectangle3d_compute_intersection(real_rectangle3d const * a, real_rectangle3d const * b, real_rectangle3d * intersection);
 extern real_rectangle3d * set_real_rectangle3d(real_rectangle3d * rectangle, float x0, float x1, float y0, float y1, float z0, float z1);
+extern float real_max_with_0(float value);
 
 /* ---------- globals */
 
@@ -500,6 +501,8 @@ extern vector3d * scale_vector3d(vector3d const * v, real scale, vector3d * resu
 extern float distance_squared3d(real_point3d const * a, real_point3d const * b);
 extern real point_to_line_distance_squared3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction, real * out_t);
 extern bool fast_vector_intersects_sphere(real_point3d const * origin, vector3d const * ray, real_point3d const * point, real radius);
+extern real cosine(real angle);
+extern real sine(real angle);
 extern real arctangent(real y, real x);
 extern real cosine(real angle);
 extern bool point_in_cone3d(real_point3d const * point, real_point3d const * cone_origin, vector3d const * cone_axis, real cone_length, real cone_cos_angle);

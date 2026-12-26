@@ -78,6 +78,23 @@ enum e_campaign_metagame_scoring
 
 enum e_game_skulls
 {
+    _skull_iron = 0,
+    _skull_black_eye,
+    _skull_tough_luck,
+    _skull_catch,
+    _skull_fog,
+    _skull_famine,
+    _skull_thunderstorm,
+    _skull_tilt,
+    _skull_mythic,
+    _skull_assassin,
+    _skull_blind,
+    _skull_superman,
+    _skull_birthday_party,
+    _skull_daddy,
+    _skull_red,
+    _skull_yellow,
+    _skull_blue,
     k_game_skull_count = 17,
     k_game_skulls_count = 17
 };

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T01:01:33Z",
+  "updated_at": "2026-12-26T01:06:31Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5398,6 +5398,69 @@
       "text_bytes": 18328,
       "commit": "6fa19f1c",
       "batch": "claude-batch-22"
+    },
+    {
+      "cluster": "game_engine_area_set",
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 1292,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "game_engine_interface_state",
+      "tu_file": "src/source/omaha/game/game_engine_interface_state.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 7184,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_conditions",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_conditions.cpp",
+      "matched_functions": 85,
+      "total_functions": 85,
+      "text_bytes": 7168,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_custom_timer_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_custom_timer_reference.cpp",
+      "matched_functions": 44,
+      "total_functions": 44,
+      "text_bytes": 6672,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_custom_variable_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_custom_variable_reference.cpp",
+      "matched_functions": 55,
+      "total_functions": 55,
+      "text_bytes": 12228,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_hud_widgets",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_hud_widgets.cpp",
+      "matched_functions": 49,
+      "total_functions": 49,
+      "text_bytes": 6724,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "simulation_game_engine_sandbox",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_engine_sandbox.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 6236,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
     }
   ],
   "purviews": {

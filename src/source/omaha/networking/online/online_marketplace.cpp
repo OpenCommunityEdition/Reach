@@ -1,229 +1,381 @@
 /* ---------- headers */
 
 #include "omaha\networking\online\online_marketplace.h"
+#include "omaha\networking\online\online_error.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+
+#include <string.h>
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#ifndef VALID_HANDLE
+#define VALID_HANDLE(handle) (((handle) != NULL) && ((handle) != INVALID_HANDLE_VALUE))
+#endif
 
 /* ---------- public code */
 
-/* ---------- private code */
+#line 18 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+c_online_marketplace_enumerate_offers_task::c_online_marketplace_enumerate_offers_task() :
+    c_overlapped_task(__FILE__, __LINE__)
+{
+    m_controller_index = k_no_controller;
+    m_enumeration_handle = INVALID_HANDLE_VALUE;
+    m_overlapped_results_buffer = NULL;
+    m_result_count = 0;
+}
 
-/* ---------- reverse engineering */
+c_online_marketplace_enumerate_offers_task::~c_online_marketplace_enumerate_offers_task()
+{
+    cleanup();
+}
 
-// public: c_online_marketplace_enumerate_offers_task::c_online_marketplace_enumerate_offers_task(void);
-// merged_84C154E0;
-// public: virtual c_online_marketplace_enumerate_offers_task::~c_online_marketplace_enumerate_offers_task(void);
-// public: void c_online_marketplace_enumerate_offers_task::initialize(char const *, long, enum e_controller_index, unsigned long);
-// public: virtual char const * c_online_marketplace_enumerate_offers_task::get_context_string(void) const;
-// public: virtual unsigned long c_online_marketplace_enumerate_offers_task::start(void *);
-// public: virtual void c_online_marketplace_enumerate_offers_task::success(unsigned long);
-// private: void c_online_marketplace_enumerate_offers_task::cleanup(void);
-// public: virtual void c_online_marketplace_enumerate_offers_task::complete(void);
-// public: virtual void c_online_marketplace_enumerate_offers_task::reset(void);
-// public: virtual bool c_online_marketplace_enumerate_offers_task::is_result_successful(unsigned long, unsigned long, unsigned long);
-// public: c_online_marketplace_enumerate_assets_task::c_online_marketplace_enumerate_assets_task(void);
-// merged_84C15C88;
-// public: virtual c_online_marketplace_enumerate_assets_task::~c_online_marketplace_enumerate_assets_task(void);
-// public: void c_online_marketplace_enumerate_assets_task::initialize(char const *, long, enum e_controller_index);
-// public: virtual char const * c_online_marketplace_enumerate_assets_task::get_context_string(void) const;
-// public: virtual unsigned long c_online_marketplace_enumerate_assets_task::start(void *);
-// public: virtual void c_online_marketplace_enumerate_assets_task::success(unsigned long);
-// private: void c_online_marketplace_enumerate_assets_task::cleanup(void);
-// public: virtual void c_online_marketplace_enumerate_assets_task::complete(void);
-// public: virtual void c_online_marketplace_enumerate_assets_task::reset(void);
-// public: virtual bool c_online_marketplace_enumerate_assets_task::is_result_successful(unsigned long, unsigned long, unsigned long);
-// public: c_online_marketplace_consume_asset_task::c_online_marketplace_consume_asset_task(void);
-// merged_84C16460;
-// public: virtual c_online_marketplace_consume_asset_task::~c_online_marketplace_consume_asset_task(void);
-// public: void c_online_marketplace_consume_asset_task::initialize(char const *, long, enum e_controller_index, struct _XMARKETPLACE_ASSET const *);
-// public: virtual char const * c_online_marketplace_consume_asset_task::get_context_string(void) const;
-// public: virtual unsigned long c_online_marketplace_consume_asset_task::start(void *);
-// public: c_online_marketplace_purchase_task::c_online_marketplace_purchase_task(void);
-// merged_84C16698;
-// public: virtual c_online_marketplace_purchase_task::~c_online_marketplace_purchase_task(void);
-// public: void c_online_marketplace_purchase_task::initialize(char const *, long, enum e_controller_index, enum c_online_marketplace_purchase_task::e_entry_point, unsigned __int64const *, long);
-// public: virtual char const * c_online_marketplace_purchase_task::get_context_string(void) const;
-// public: virtual unsigned long c_online_marketplace_purchase_task::start(void *);
-// public: virtual void c_online_marketplace_purchase_task::success(unsigned long);
+void c_online_marketplace_enumerate_offers_task::initialize(char const * file, long line, e_controller_index controller_index, unsigned long offer_filter_flags)
+{
+#line 42 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(!busy());
 
-//public: c_online_marketplace_enumerate_offers_task::c_online_marketplace_enumerate_offers_task(void)
-//{
-//    mangled_ppc("??0c_online_marketplace_enumerate_offers_task@@QAA@XZ");
-//};
+    set_file(file);
+    set_line(line);
+    m_controller_index = controller_index;
+    m_offer_filter_flags = offer_filter_flags;
+    m_enumeration_handle = INVALID_HANDLE_VALUE;
+    m_result_count = 0;
+}
 
-//merged_84C154E0
-//{
-//    mangled_ppc("merged_84C154E0");
-//};
+char const * c_online_marketplace_enumerate_offers_task::get_context_string() const
+{
+    return "XMarketplaceCreateOfferEnumerator";
+}
 
-//public: virtual c_online_marketplace_enumerate_offers_task::~c_online_marketplace_enumerate_offers_task(void)
-//{
-//    mangled_ppc("??1c_online_marketplace_enumerate_offers_task@@UAA@XZ");
-//};
+unsigned long c_online_marketplace_enumerate_offers_task::start(void * platform_handle)
+{
+#line 64 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(m_enumeration_handle == INVALID_HANDLE_VALUE);
 
-//public: void c_online_marketplace_enumerate_offers_task::initialize(char const *, long, enum e_controller_index, unsigned long)
-//{
-//    mangled_ppc("?initialize@c_online_marketplace_enumerate_offers_task@@QAAXPBDJW4e_controller_index@@K@Z");
-//};
+    unsigned long result = static_cast<unsigned long>(E_FAIL);
+    m_result_count = 0;
 
-//public: virtual char const * c_online_marketplace_enumerate_offers_task::get_context_string(void) const
-//{
-//    mangled_ppc("?get_context_string@c_online_marketplace_enumerate_offers_task@@UBAPBDXZ");
-//};
+    if (controller_get(m_controller_index)->is_signed_in_to_live())
+    {
+        unsigned long buffer_size = 0;
+        result = XMarketplaceCreateOfferEnumerator(
+            m_controller_index,
+            0xFFFFFFFF,
+            m_offer_filter_flags,
+            k_maximum_number_of_offers_to_enumerate,
+            &buffer_size,
+            &m_enumeration_handle);
+        if (result == ERROR_SUCCESS)
+        {
+#line 79 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+            assert(VALID_HANDLE(m_enumeration_handle));
+            result = ERROR_CANCELLED;
+            generate_event(_event_message, "networking:online:marketplace: XMarketplaceCreateOfferEnumerator succeeded and wants %d bytes", buffer_size);
+#line 85 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+            m_overlapped_results_buffer = overlapped_malloc_tracked(buffer_size, __FILE__, __LINE__);
+            memset(m_overlapped_results_buffer, 0, buffer_size);
+            if (m_overlapped_results_buffer != NULL)
+            {
+                result = XEnumerate(
+                    m_enumeration_handle,
+                    m_overlapped_results_buffer,
+                    buffer_size,
+                    NULL,
+                    reinterpret_cast<XOVERLAPPED *>(platform_handle));
+            }
+        }
+        if (result != ERROR_IO_PENDING)
+        {
+            cleanup();
+        }
+    }
 
-//public: virtual unsigned long c_online_marketplace_enumerate_offers_task::start(void *)
-//{
-//    mangled_ppc("?start@c_online_marketplace_enumerate_offers_task@@UAAKPAX@Z");
-//};
+    return result;
+}
 
-//public: virtual void c_online_marketplace_enumerate_offers_task::success(unsigned long)
-//{
-//    mangled_ppc("?success@c_online_marketplace_enumerate_offers_task@@UAAXK@Z");
-//};
+void c_online_marketplace_enumerate_offers_task::success(unsigned long return_result)
+{
+    generate_event(_event_message, "networking:online:marketplace: marketplace enumerate completed with %d results", return_result);
+#line 113 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(m_result_count == 0);
 
-//private: void c_online_marketplace_enumerate_offers_task::cleanup(void)
-//{
-//    mangled_ppc("?cleanup@c_online_marketplace_enumerate_offers_task@@AAAXXZ");
-//};
+    XMARKETPLACE_CONTENTOFFER_INFO * offers = reinterpret_cast<XMARKETPLACE_CONTENTOFFER_INFO *>(m_overlapped_results_buffer);
+    for (unsigned long offer_index = 0; offer_index < return_result; offer_index++)
+    {
+        XMARKETPLACE_CONTENTOFFER_INFO * offer = &offers[offer_index];
+        generate_event(_event_status, "networking:online:marketplace: offer_id=%I64x, name=%S", offer->qwOfferID, offer->wszOfferName);
+        m_results[m_result_count].offer_id = offer->qwOfferID;
+        m_result_count++;
+    }
+}
 
-//public: virtual void c_online_marketplace_enumerate_offers_task::complete(void)
-//{
-//    mangled_ppc("?complete@c_online_marketplace_enumerate_offers_task@@UAAXXZ");
-//};
+void c_online_marketplace_enumerate_offers_task::cleanup()
+{
+    if (VALID_HANDLE(m_enumeration_handle))
+    {
+        CloseHandle(m_enumeration_handle);
+        m_enumeration_handle = INVALID_HANDLE_VALUE;
+    }
+}
 
-//public: virtual void c_online_marketplace_enumerate_offers_task::reset(void)
-//{
-//    mangled_ppc("?reset@c_online_marketplace_enumerate_offers_task@@UAAXXZ");
-//};
+void c_online_marketplace_enumerate_offers_task::complete()
+{
+    cleanup();
+    if (m_overlapped_results_buffer != NULL)
+    {
+        overlapped_free(m_overlapped_results_buffer);
+        m_overlapped_results_buffer = NULL;
+    }
+}
 
-//public: virtual bool c_online_marketplace_enumerate_offers_task::is_result_successful(unsigned long, unsigned long, unsigned long)
-//{
-//    mangled_ppc("?is_result_successful@c_online_marketplace_enumerate_offers_task@@UAA_NKKK@Z");
-//};
+void c_online_marketplace_enumerate_offers_task::reset()
+{
+    c_overlapped_task::reset();
+    cleanup();
+#line 163 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(m_enumeration_handle == INVALID_HANDLE_VALUE);
+}
 
-//public: c_online_marketplace_enumerate_assets_task::c_online_marketplace_enumerate_assets_task(void)
-//{
-//    mangled_ppc("??0c_online_marketplace_enumerate_assets_task@@QAA@XZ");
-//};
+bool c_online_marketplace_enumerate_offers_task::is_result_successful(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error)
+{
+    return
+        (calling_result == ERROR_SUCCESS || calling_result == ERROR_IO_PENDING) &&
+        ((overlapped_error == ERROR_SUCCESS && overlapped_extended_error == ERROR_SUCCESS) ||
+         (overlapped_error == ERROR_FUNCTION_FAILED && overlapped_extended_error == static_cast<unsigned long>(__HRESULT_FROM_WIN32(ERROR_NO_MORE_FILES))));
+}
 
-//merged_84C15C88
-//{
-//    mangled_ppc("merged_84C15C88");
-//};
+#line 184 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+c_online_marketplace_enumerate_assets_task::c_online_marketplace_enumerate_assets_task() :
+    c_overlapped_task(__FILE__, __LINE__)
+{
+    m_controller_index = k_no_controller;
+    m_enumeration_handle = INVALID_HANDLE_VALUE;
+    m_overlapped_results_buffer = NULL;
+    m_result_count = 0;
+}
 
-//public: virtual c_online_marketplace_enumerate_assets_task::~c_online_marketplace_enumerate_assets_task(void)
-//{
-//    mangled_ppc("??1c_online_marketplace_enumerate_assets_task@@UAA@XZ");
-//};
+c_online_marketplace_enumerate_assets_task::~c_online_marketplace_enumerate_assets_task()
+{
+    cleanup();
+}
 
-//public: void c_online_marketplace_enumerate_assets_task::initialize(char const *, long, enum e_controller_index)
-//{
-//    mangled_ppc("?initialize@c_online_marketplace_enumerate_assets_task@@QAAXPBDJW4e_controller_index@@@Z");
-//};
+void c_online_marketplace_enumerate_assets_task::initialize(char const * file, long line, e_controller_index controller_index)
+{
+#line 207 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(!busy());
 
-//public: virtual char const * c_online_marketplace_enumerate_assets_task::get_context_string(void) const
-//{
-//    mangled_ppc("?get_context_string@c_online_marketplace_enumerate_assets_task@@UBAPBDXZ");
-//};
+    set_file(file);
+    set_line(line);
+    m_controller_index = controller_index;
+    m_enumeration_handle = INVALID_HANDLE_VALUE;
+    m_result_count = 0;
+}
 
-//public: virtual unsigned long c_online_marketplace_enumerate_assets_task::start(void *)
-//{
-//    mangled_ppc("?start@c_online_marketplace_enumerate_assets_task@@UAAKPAX@Z");
-//};
+char const * c_online_marketplace_enumerate_assets_task::get_context_string() const
+{
+    return "XMarketplaceCreateAssetEnumerator";
+}
 
-//public: virtual void c_online_marketplace_enumerate_assets_task::success(unsigned long)
-//{
-//    mangled_ppc("?success@c_online_marketplace_enumerate_assets_task@@UAAXK@Z");
-//};
+unsigned long c_online_marketplace_enumerate_assets_task::start(void * platform_handle)
+{
+#line 228 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(m_enumeration_handle == INVALID_HANDLE_VALUE);
 
-//private: void c_online_marketplace_enumerate_assets_task::cleanup(void)
-//{
-//    mangled_ppc("?cleanup@c_online_marketplace_enumerate_assets_task@@AAAXXZ");
-//};
+    unsigned long result = static_cast<unsigned long>(E_FAIL);
+    m_result_count = 0;
 
-//public: virtual void c_online_marketplace_enumerate_assets_task::complete(void)
-//{
-//    mangled_ppc("?complete@c_online_marketplace_enumerate_assets_task@@UAAXXZ");
-//};
+    if (controller_get(m_controller_index)->is_signed_in_to_live())
+    {
+        unsigned long buffer_size = 0;
+        result = XMarketplaceCreateAssetEnumerator(
+            m_controller_index,
+            k_maximum_number_of_assets_to_enumerate,
+            &buffer_size,
+            &m_enumeration_handle);
+        if (result == ERROR_SUCCESS)
+        {
+#line 243 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+            assert(VALID_HANDLE(m_enumeration_handle));
+            result = ERROR_CANCELLED;
+            generate_event(_event_message, "networking:online:marketplace: XMarketplaceCreateAssetEnumerator succeeded and wants %d bytes", buffer_size);
+#line 249 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+            m_overlapped_results_buffer = overlapped_malloc_tracked(buffer_size, __FILE__, __LINE__);
+            memset(m_overlapped_results_buffer, 0, buffer_size);
+            if (m_overlapped_results_buffer != NULL)
+            {
+                result = XEnumerate(
+                    m_enumeration_handle,
+                    m_overlapped_results_buffer,
+                    buffer_size,
+                    NULL,
+                    reinterpret_cast<XOVERLAPPED *>(platform_handle));
+            }
+        }
+        if (result != ERROR_IO_PENDING)
+        {
+            cleanup();
+        }
+    }
 
-//public: virtual void c_online_marketplace_enumerate_assets_task::reset(void)
-//{
-//    mangled_ppc("?reset@c_online_marketplace_enumerate_assets_task@@UAAXXZ");
-//};
+    return result;
+}
 
-//public: virtual bool c_online_marketplace_enumerate_assets_task::is_result_successful(unsigned long, unsigned long, unsigned long)
-//{
-//    mangled_ppc("?is_result_successful@c_online_marketplace_enumerate_assets_task@@UAA_NKKK@Z");
-//};
+void c_online_marketplace_enumerate_assets_task::success(unsigned long return_result)
+{
+    generate_event(_event_message, "networking:online:marketplace: marketplace enumerate completed with %d results", return_result);
+#line 278 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(return_result == 0 || return_result == 1);
+#line 279 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(m_result_count == 0);
 
-//public: c_online_marketplace_consume_asset_task::c_online_marketplace_consume_asset_task(void)
-//{
-//    mangled_ppc("??0c_online_marketplace_consume_asset_task@@QAA@XZ");
-//};
+    if (return_result == 1)
+    {
+        XMARKETPLACE_ASSET_PACKAGE * package = &reinterpret_cast<XMARKETPLACE_ASSET_ENUMERATE_REPLY *>(m_overlapped_results_buffer)->assetPackage;
+        for (unsigned long asset_index = 0; asset_index < package->cAssets; asset_index++)
+        {
+            XMARKETPLACE_ASSET * asset = &package->aAssets[asset_index];
+            generate_event(_event_status, "networking:online:marketplace: asset_id=%08X, quantity=%d", asset->dwAssetID, asset->dwQuantity);
+            m_results[m_result_count] = *asset;
+            m_result_count++;
+        }
+    }
+}
 
-//merged_84C16460
-//{
-//    mangled_ppc("merged_84C16460");
-//};
+void c_online_marketplace_enumerate_assets_task::cleanup()
+{
+    if (VALID_HANDLE(m_enumeration_handle))
+    {
+        CloseHandle(m_enumeration_handle);
+        m_enumeration_handle = INVALID_HANDLE_VALUE;
+    }
+}
 
-//public: virtual c_online_marketplace_consume_asset_task::~c_online_marketplace_consume_asset_task(void)
-//{
-//    mangled_ppc("??1c_online_marketplace_consume_asset_task@@UAA@XZ");
-//};
+void c_online_marketplace_enumerate_assets_task::complete()
+{
+    cleanup();
+    if (m_overlapped_results_buffer != NULL)
+    {
+        overlapped_free(m_overlapped_results_buffer);
+        m_overlapped_results_buffer = NULL;
+    }
+}
 
-//public: void c_online_marketplace_consume_asset_task::initialize(char const *, long, enum e_controller_index, struct _XMARKETPLACE_ASSET const *)
-//{
-//    mangled_ppc("?initialize@c_online_marketplace_consume_asset_task@@QAAXPBDJW4e_controller_index@@PBU_XMARKETPLACE_ASSET@@@Z");
-//};
+void c_online_marketplace_enumerate_assets_task::reset()
+{
+    c_overlapped_task::reset();
+    cleanup();
+#line 333 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(m_enumeration_handle == INVALID_HANDLE_VALUE);
+}
 
-//public: virtual char const * c_online_marketplace_consume_asset_task::get_context_string(void) const
-//{
-//    mangled_ppc("?get_context_string@c_online_marketplace_consume_asset_task@@UBAPBDXZ");
-//};
+bool c_online_marketplace_enumerate_assets_task::is_result_successful(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error)
+{
+    return
+        (calling_result == ERROR_SUCCESS || calling_result == ERROR_IO_PENDING) &&
+        ((overlapped_error == ERROR_SUCCESS && overlapped_extended_error == ERROR_SUCCESS) ||
+         (overlapped_error == ERROR_FUNCTION_FAILED && overlapped_extended_error == static_cast<unsigned long>(__HRESULT_FROM_WIN32(ERROR_NO_MORE_FILES))));
+}
 
-//public: virtual unsigned long c_online_marketplace_consume_asset_task::start(void *)
-//{
-//    mangled_ppc("?start@c_online_marketplace_consume_asset_task@@UAAKPAX@Z");
-//};
+#line 354 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+c_online_marketplace_consume_asset_task::c_online_marketplace_consume_asset_task() :
+    c_overlapped_task(__FILE__, __LINE__)
+{
+    m_controller_index = k_no_controller;
+}
 
-//public: c_online_marketplace_purchase_task::c_online_marketplace_purchase_task(void)
-//{
-//    mangled_ppc("??0c_online_marketplace_purchase_task@@QAA@XZ");
-//};
+c_online_marketplace_consume_asset_task::~c_online_marketplace_consume_asset_task()
+{
+}
 
-//merged_84C16698
-//{
-//    mangled_ppc("merged_84C16698");
-//};
+void c_online_marketplace_consume_asset_task::initialize(char const * file, long line, e_controller_index controller_index, XMARKETPLACE_ASSET const * asset)
+{
+#line 373 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(!busy());
 
-//public: virtual c_online_marketplace_purchase_task::~c_online_marketplace_purchase_task(void)
-//{
-//    mangled_ppc("??1c_online_marketplace_purchase_task@@UAA@XZ");
-//};
+    set_file(file);
+    set_line(line);
+    m_controller_index = controller_index;
+    m_asset = *asset;
+}
 
-//public: void c_online_marketplace_purchase_task::initialize(char const *, long, enum e_controller_index, enum c_online_marketplace_purchase_task::e_entry_point, unsigned __int64const *, long)
-//{
-//    mangled_ppc("?initialize@c_online_marketplace_purchase_task@@QAAXPBDJW4e_controller_index@@W4e_entry_point@1@PB_KJ@Z");
-//};
+char const * c_online_marketplace_consume_asset_task::get_context_string() const
+{
+    return "XMarketplaceConsumeAssets";
+}
 
-//public: virtual char const * c_online_marketplace_purchase_task::get_context_string(void) const
-//{
-//    mangled_ppc("?get_context_string@c_online_marketplace_purchase_task@@UBAPBDXZ");
-//};
+unsigned long c_online_marketplace_consume_asset_task::start(void * platform_handle)
+{
+    unsigned long result = static_cast<unsigned long>(E_FAIL);
+    if (controller_get(m_controller_index)->is_signed_in_to_live())
+    {
+        result = XMarketplaceConsumeAssets(
+            m_controller_index,
+            1,
+            &m_asset,
+            reinterpret_cast<XOVERLAPPED *>(platform_handle));
+    }
+    return result;
+}
 
-//public: virtual unsigned long c_online_marketplace_purchase_task::start(void *)
-//{
-//    mangled_ppc("?start@c_online_marketplace_purchase_task@@UAAKPAX@Z");
-//};
+#line 409 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+c_online_marketplace_purchase_task::c_online_marketplace_purchase_task() :
+    c_overlapped_task(__FILE__, __LINE__)
+{
+    m_controller_index = k_no_controller;
+    m_entry_point = _entry_point_paid;
+    m_offer_id_count = 0;
+    m_purchase_result = E_FAIL;
+}
 
-//public: virtual void c_online_marketplace_purchase_task::success(unsigned long)
-//{
-//    mangled_ppc("?success@c_online_marketplace_purchase_task@@UAAXK@Z");
-//};
+c_online_marketplace_purchase_task::~c_online_marketplace_purchase_task()
+{
+}
 
+void c_online_marketplace_purchase_task::initialize(char const * file, long line, e_controller_index controller_index, e_entry_point entry_point, unsigned __int64 const * offer_ids, long offer_id_count)
+{
+#line 433 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(offer_ids);
+#line 434 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\online\\online_marketplace.cpp"
+    assert(!busy());
+
+    set_file(file);
+    set_line(line);
+    m_controller_index = controller_index;
+    m_entry_point = entry_point;
+    for (m_offer_id_count = 0; m_offer_id_count < offer_id_count && m_offer_id_count < k_max_offer_count; m_offer_id_count++)
+    {
+        m_offer_ids[m_offer_id_count] = offer_ids[m_offer_id_count];
+    }
+    m_purchase_result = E_FAIL;
+}
+
+char const * c_online_marketplace_purchase_task::get_context_string() const
+{
+    return "XShowMarketplaceDownloadItemsUI";
+}
+
+unsigned long c_online_marketplace_purchase_task::start(void * platform_handle)
+{
+    unsigned long result = static_cast<unsigned long>(E_FAIL);
+    if (controller_get(m_controller_index)->is_signed_in_to_live())
+    {
+        result = XShowMarketplaceDownloadItemsUI(
+            m_controller_index,
+            m_entry_point == _entry_point_paid ? XSHOWMARKETPLACEDOWNLOADITEMS_ENTRYPOINT_PAIDITEMS : XSHOWMARKETPLACEDOWNLOADITEMS_ENTRYPOINT_FREEITEMS,
+            m_offer_ids,
+            m_offer_id_count,
+            &m_purchase_result,
+            reinterpret_cast<XOVERLAPPED *>(platform_handle));
+    }
+    return result;
+}
+
+void c_online_marketplace_purchase_task::success(unsigned long return_result)
+{
+    generate_event(_event_message, "networking:online:marketplace: XShowMarketplaceDownloadItemsUI result: %s", online_error_get_string(static_cast<unsigned long>(m_purchase_result)).get_string());
+}

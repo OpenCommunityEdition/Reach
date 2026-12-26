@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T03:29:02Z",
+  "updated_at": "2026-12-26T04:24:04Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5166,6 +5166,97 @@
       "blocked_function": "?actor_ready_to_flip@@YAXJ_NPAVc_vehicle_flip_data@@PAUjoint_vehicle_flip_data@@@Z",
       "rva": "0x8386A960",
       "reason": "The reference resolver could not determine the exact extents of actor_ready_to_flip and c_motor_request_force_heavy::cast_to (0x838710C8). The next symbols at 0x8386AA98 and 0x838710F0 provide only upper bounds."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp",
+      "category": "shared_header_layout",
+      "blocked_function": "?change_location@c_gui_location_manager@@AAAXW4e_gui_location@@J@Z",
+      "rva": "0x849F6E08",
+      "reason": "The same 664-byte change_location source produces a 176-byte stack frame with a 12-byte c_cui_update_context, matching retail at +0x10. The shared six-field, 24-byte type produces a 192-byte frame. All 22 differing words between the two probes involve stack offsets."
+    },
+    {
+      "tu_file": "src/source/baselib/thread_manipulation.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?thread_set_current_thread_user_index@@YAXK@Z",
+      "rva": "0x83739418",
+      "reason": "Locked XDK /Od /Z7 produced 24/16/80/52 bytes as expected, but all four functions fail on six SECRELLO fixups. At +0x8 the setter emits 0x39400000 targeting the thread-local user index, while retail is 0x394004C8. With _tls_start at 0x86DC5000, the index (+0x4C8), 128-byte name (+0x4D0) and flag (+0x550) lack anchors at 0x86DC54C8, 0x86DC54D0 and 0x86DC5550 in frozen symbols.txt. Adjacent anchors 0x86DC54C0 and 0x86DC5558 belong to unrelated globals. The split owns only .text and .pdata. The oracle cannot resolve these TLS variables."
+    },
+    {
+      "tu_file": "src/source/omaha/debugger_addin/exposed_variable.cpp",
+      "category": "split_boundary",
+      "blocked_function": "?add@s_exposed_variable@@SAXW4e_var@1@PAX@Z",
+      "rva": "0x833C1C38",
+      "reason": "XDK 9328 /Od /Z7 matches 2/3 (92 B). add is 96/96 B with 8 verified relocations. Only +0x10/+0x14 fails REFHI/REFLO: stw r10,-4440(r9) stores x_global_array at 0x8647EEA8. No symbols.txt anchor exists there. PE .data zero-fill starts at 0x853A0000. The target belongs to tag_group_stream_runtime.cpp [0x8647EE9C,0x8647EEB0), eight bytes before this TU's [0x8647EEB0,0x8647F6B0), fully occupied by x_global_array (256 x 8 B). The frozen verifier rejects this unanchored writable BSS pointer outside the TU."
+    },
+    {
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?set@c_interlocked_int32@@QAAJJ@Z",
+      "rva": "0x8371B630",
+      "reason": "Frozen resolve_reference_extent reports Cannot establish exact leaf extent for ?set@c_interlocked_int32@@QAAJJ@Z at 0x8371b630. No positive symbol or PE .pdata size, and bounded_leaf_extent failed. Next function at 0x8371b668 gives only a 56-byte upper bound. The supplied oracle findings record 34 of 40 functions with no extent, leaving only 6 measured (448 bytes). Full TU parity cannot be certified."
+    },
+    {
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?xenon_allocator_type@@YAPBDKK@Z",
+      "rva": "0x83721540",
+      "reason": "Frozen resolve_reference_extent cannot establish exact leaf extent at VA 0x83721540 (image RVA 0x01721540). Neither symbols nor PE .pdata supplies a positive size. Retail mtctr at +0x48 leads to bctr at +0x4C (0x8372158C, word 0x4E800420), followed by a 24-entry jump table at 0x83721590. Frozen bounded_leaf_extent rejects opcode 19 XO 528, so function 7 of 7 is unmeasurable. The split end at 0x83721718 cannot substitute for an exact function length."
+    },
+    {
+      "tu_file": "src/source/root/headers.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?what@exception@std@@UBAPBDXZ",
+      "rva": "0x82643440",
+      "reason": "At VA 0x82643440, the frozen resolve_reference_extent reports Cannot establish exact leaf extent for std::exception::what(). Neither symbols.txt nor PE .pdata supplies a positive length. The bounded leaf CFG cannot establish a padding-free extent before merged_82643470 at 0x82643470. The 0x30-byte gap is only an upper bound, so the verifier cannot grade all 27 functions."
+    },
+    {
+      "tu_file": "src/source/threadlib/test_job.cpp",
+      "category": "split_boundary",
+      "blocked_function": "?test_entry_point4@@YAXKKKKKVc_job_handle@@Vc_jm_work_unit_handle@@@Z",
+      "rva": "0x84BFF598",
+      "reason": "XDK 9328 /Od /Z7 probe reproduced the 288-byte test_entry_point4 body with two scope-local profiler indices. At +0x34 the frozen oracle rejects REFHI/REFLO for the shared compiler guard ?$S1 at 0x86D9FC44, outside test_job.cpp .data [0x86D9FC48,0x86D9FED8). The target tests and sets guard bits 1 and 2 and stores profiler_get_index results at 0x86D9FC40 and 0x86D9FC3C. All three addresses have only lbl_ labels and lie within job_manager.cpp .data [0x86D4FB28,0x86D9FC48), renamed .bss. These writable local statics have no matching symbol anchors. delay matched 204/204 bytes."
+    },
+    {
+      "tu_file": "src/source/omaha/shell/shell.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?shell_get_current_branch_root_directory@@YAPBDXZ",
+      "rva": "0x82640C80",
+      "reason": "At VA 0x82640C80 (image-relative 0x640C80), no symbol or .pdata length is available. Retail beq at +0x0C reaches +0x20 or falls through to the path branching at +0x18 directly to blr at +0x24. Both paths skip the second branch at +0x1C (0x48000008). The frozen bounded_leaf_extent visits 9 words over 40 bytes, failing its contiguous coverage check. Two further leaf extents fail on unsupported op 31 shifts at 0x826414B8 (sld, XO 27) and 0x82641514 (srd, XO 539)."
+    },
+    {
+      "tu_file": "src/source/omaha/shell/shell_xenon.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "??0c_async_completion_flag@@QAA@XZ",
+      "rva": "0x82643190",
+      "reason": "XDK 9328 locked /Od /Z7, both implicit and explicit member construction/destruction. The two c_synchronized_int32 members at +0 and +4 call exact 24B and 8B ctor/dtor bodies. c_async_completion_flag ctor emits 56B vs retail 68B and dtor 0x82643258 emits 52B vs 64B. Both first differ at +0x8 (9421FFA0 vs FBE1FFF0), using 116(r1) without the retail r31 frame save, setup and restore. Both required 40B cleanup funclets __unwind$97031 at 0x826431D4 and __unwind$97084 at 0x82643298 call the first member destructor via 116(r31). Frozen oracle found zero definitions for either in the compiled object."
+    },
+    {
+      "tu_file": "src/source/omaha/test/test_functions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?get_property_type_name@@YAPBDW4e_cui_property_type@@@Z",
+      "rva": "0x83439878",
+      "reason": "Frozen resolve_reference_extent reports \"Cannot establish exact leaf extent\" at VA 0x83439878 (image-relative 0x01439878). No usable symbol or .pdata size. The PE dispatches via bctr at +0x38 (0x834398B0, word 0x4E800420) to a 14-entry jump table at 0x834398B4. Frozen bounded_leaf_extent rejects opcode 19 XO 528, so the reference cannot be graded."
+    },
+    {
+      "tu_file": "src/source/omaha/motor/motor_animation.cpp",
+      "category": "additive_header_layout",
+      "blocked_function": "?get_state_animation_id@c_animation_manager@@QBA?AVc_animation_id@@XZ",
+      "rva": "0x82C4BD30",
+      "reason": "Retail +0x18 loads this into r4 without an offset, then +0x1C calls c_channel_base::get_animation_id at 0x82B5CC38. In beeb9af3 animations/animation_manager.h the only c_animation_manager field is unsigned char m_data[548]. Preserving that field and adding a typed c_animation_channel m_state_channel at offset zero in an anonymous union fails on locked XDK 9328 /Od /Z7 with C2621 (union member has copy constructor)."
+    },
+    {
+      "tu_file": "src/source/omaha/creatures/creatures.cpp",
+      "category": "codegen_predecrement_value_spill",
+      "blocked_function": "?creature_update@@YA_NJ@Z",
+      "rva": "0x82CA5250",
+      "reason": "XDK 9328 /Od /Z7 on beeb9af3 matches 37/38 functions (10,704/11,572 bytes) with additive canonical headers. At +0x2BC retail stores the decremented short to 108(r1), reloads it to write field +646, and reloads 108(r1) for the signed comparison. Prefix --destroy_after_death_timer writes and rereads field +646 directly (864 bytes). Explicit short const remaining_ticks = static_cast<short>(timer - 1) uses 92(r1), shifts the sentinel and initializer slots, and emits two extra extsh instructions (876 bytes)."
+    },
+    {
+      "tu_file": "src/source/omaha/motor/biped_ground_motor_program.cpp",
+      "category": "canonical_header_callback_type_conflict",
+      "blocked_function": "?biped_ground_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z",
+      "rva": "0x82D09998",
+      "reason": "At beeb9af3, s_motor_task_definition in omaha/motor/motor_programs.h:63-64 declares void-returning motor_event and interrupted pointers. The supplied PE default task slot 0x8525D1B8 holds 0x82D09998 (bool biped_ground_default_event), and jump slot 0x8525D1DC holds 0x82D09DA0 (bool biped_ground_jump_interrupted). Locked XDK 9328 /Od /Z7 emits C2440 twice at probe lines 110 and 116 initializing those slots. Correcting the signatures requires edits to existing header lines outside the additive-only scope. No incompatible pointer casts used."
     }
   ],
   "sprint_clusters": [
@@ -11666,6 +11757,736 @@
       "text_bytes": 3504,
       "commit": "665fdc1b",
       "batch": "codex-33"
+    },
+    {
+      "cluster": "vehicle_type_boat",
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "unique_bodies": 12,
+      "text_bytes": 3208,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_component_collection",
+      "tu_file": "src/source/omaha/interface/cui/cui_component_collection.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 12,
+      "text_bytes": 2340,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_input_event",
+      "tu_file": "src/source/omaha/interface/cui/cui_input_event.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "unique_bodies": 5,
+      "text_bytes": 1804,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_component_animation",
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_component_animation.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "unique_bodies": 10,
+      "text_bytes": 4148,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_screen_collection",
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_collection.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "unique_bodies": 25,
+      "text_bytes": 4496,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "render_bbsquad",
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "unique_bodies": 8,
+      "text_bytes": 3424,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "first_person_animation",
+      "tu_file": "src/source/omaha/interface/first_person_animation.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 4448,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "wave_template_definitions",
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "unique_bodies": 10,
+      "text_bytes": 3832,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "boat_engine",
+      "tu_file": "src/source/blamlib/boat_engine.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "unique_bodies": 9,
+      "text_bytes": 3748,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "vehicle_auto_turret",
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "unique_bodies": 20,
+      "text_bytes": 4024,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "render_fur",
+      "tu_file": "src/source/omaha/render/render_fur.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "unique_bodies": 5,
+      "text_bytes": 1700,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "user_interface_controller",
+      "tu_file": "src/source/omaha/interface/user_interface_controller.cpp",
+      "matched_functions": 98,
+      "total_functions": 98,
+      "unique_bodies": 92,
+      "text_bytes": 20800,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "multiplayer_game_objects",
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp",
+      "matched_functions": 63,
+      "total_functions": 63,
+      "unique_bodies": 53,
+      "text_bytes": 13436,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "models",
+      "tu_file": "src/source/omaha/models/models.cpp",
+      "matched_functions": 28,
+      "total_functions": 28,
+      "unique_bodies": 28,
+      "text_bytes": 13372,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "ai_directive_enter_vehicle",
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "unique_bodies": 12,
+      "text_bytes": 4216,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "user_interface_sound",
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "unique_bodies": 8,
+      "text_bytes": 1120,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "actor_moving_hints",
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "unique_bodies": 9,
+      "text_bytes": 1332,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_update_context",
+      "tu_file": "src/source/omaha/interface/cui/cui_update_context.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "unique_bodies": 11,
+      "text_bytes": 1356,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cache_file_tag_resource_helpers",
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "unique_bodies": 12,
+      "text_bytes": 1920,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "crates",
+      "tu_file": "src/source/omaha/objects/crates.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 11,
+      "text_bytes": 1924,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "render_2d_screen_view",
+      "tu_file": "src/source/omaha/render/views/render_2d_screen_view.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 12,
+      "text_bytes": 2064,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "render_sprite",
+      "tu_file": "src/source/omaha/render/render_sprite.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 2520,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "closed_caption",
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "unique_bodies": 10,
+      "text_bytes": 2636,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "particle_states",
+      "tu_file": "src/source/omaha/effects/particle_states.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 11,
+      "text_bytes": 2784,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "interface",
+      "tu_file": "src/source/omaha/interface/interface.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "unique_bodies": 17,
+      "text_bytes": 3264,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "vehicle_type_alien_scout",
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "unique_bodies": 15,
+      "text_bytes": 3812,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "interface_constants",
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp",
+      "matched_functions": 23,
+      "total_functions": 23,
+      "unique_bodies": 23,
+      "text_bytes": 4132,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "user_interface_main_menu_music",
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "unique_bodies": 21,
+      "text_bytes": 4372,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "vehicle_engine",
+      "tu_file": "src/source/omaha/units/vehicle_engine.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 14,
+      "text_bytes": 6840,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "debug_menu_main",
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp",
+      "matched_functions": 55,
+      "total_functions": 55,
+      "unique_bodies": 48,
+      "text_bytes": 7188,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cache_file_builder_reports",
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "unique_bodies": 17,
+      "text_bytes": 10688,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "muffins",
+      "tu_file": "src/source/omaha/objects/widgets/muffins.cpp",
+      "matched_functions": 83,
+      "total_functions": 83,
+      "unique_bodies": 61,
+      "text_bytes": 11148,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "model_skinning",
+      "tu_file": "src/source/omaha/models/model_skinning.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "unique_bodies": 20,
+      "text_bytes": 11604,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "chud_messaging",
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp",
+      "matched_functions": 83,
+      "total_functions": 83,
+      "unique_bodies": 79,
+      "text_bytes": 18908,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "debug_menu_item_hs_command",
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_hs_command.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 436,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_player_select",
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 7,
+      "text_bytes": 712,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "hs_dump",
+      "tu_file": "src/source/blamlib/hs_dump.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "unique_bodies": 6,
+      "text_bytes": 812,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "fallback_optional_cache_backend",
+      "tu_file": "src/source/omaha/cache/fallback_optional_cache_backend.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "unique_bodies": 5,
+      "text_bytes": 824,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_binding_scope",
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_scope.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "unique_bodies": 8,
+      "text_bytes": 824,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "actor_type_bugger",
+      "tu_file": "src/source/omaha/ai/actor_type_bugger.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 992,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "damage_info_definitions",
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp",
+      "matched_functions": 38,
+      "total_functions": 38,
+      "unique_bodies": 18,
+      "text_bytes": 5412,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "player_grades",
+      "tu_file": "src/source/blamlib/player_grades.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "unique_bodies": 30,
+      "text_bytes": 6268,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cache_file_eslib_codec",
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp",
+      "matched_functions": 54,
+      "total_functions": 54,
+      "unique_bodies": 47,
+      "text_bytes": 7076,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "death_program_selection_definitions",
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp",
+      "matched_functions": 20,
+      "total_functions": 20,
+      "unique_bodies": 13,
+      "text_bytes": 2848,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "main_game",
+      "tu_file": "src/source/omaha/main/main_game.cpp",
+      "matched_functions": 89,
+      "total_functions": 89,
+      "unique_bodies": 80,
+      "text_bytes": 17504,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "collision_damage_definitions",
+      "tu_file": "src/source/omaha/objects/collision_damage_definitions.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 2,
+      "text_bytes": 176,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "vehicle_definitions",
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp",
+      "matched_functions": 72,
+      "total_functions": 72,
+      "unique_bodies": 40,
+      "text_bytes": 5664,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "game_engine_survival_traits",
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp",
+      "matched_functions": 177,
+      "total_functions": 177,
+      "unique_bodies": 114,
+      "text_bytes": 23600,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "ai_atom_scripting",
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp",
+      "matched_functions": 127,
+      "total_functions": 127,
+      "unique_bodies": 117,
+      "text_bytes": 24972,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cui_definitions",
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp",
+      "matched_functions": 129,
+      "total_functions": 129,
+      "unique_bodies": 55,
+      "text_bytes": 29628,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "system_processor_xenon",
+      "tu_file": "src/source/baselib/system_processor_xenon.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 16,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "editor_render_stubs",
+      "tu_file": "src/source/omaha/editor/editor_render_stubs.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 24,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "system_os_interface",
+      "tu_file": "src/source/baselib/system_os_interface.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 32,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "thread_execution_windows",
+      "tu_file": "src/source/baselib/thread_execution_windows.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 100,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "system_time_windows",
+      "tu_file": "src/source/baselib/system_time_windows.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 2,
+      "text_bytes": 156,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "file_interface",
+      "tu_file": "src/source/baselib/file_interface.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 184,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "job_signature",
+      "tu_file": "src/source/threadlib/job_signature.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 192,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "scheduler",
+      "tu_file": "src/source/threadlib/scheduler.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "unique_bodies": 6,
+      "text_bytes": 256,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "fx_test_tag",
+      "tu_file": "src/source/omaha/fx/fx_test_tag.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "unique_bodies": 3,
+      "text_bytes": 304,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "system_exception_windows",
+      "tu_file": "src/source/baselib/system_exception_windows.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 328,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "lightmapper_globals",
+      "tu_file": "src/source/omaha/lightmapper/lightmapper_globals.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "unique_bodies": 4,
+      "text_bytes": 336,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "system_identity",
+      "tu_file": "src/source/baselib/system_identity.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 7,
+      "text_bytes": 432,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "job",
+      "tu_file": "src/source/threadlib/job.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "unique_bodies": 6,
+      "text_bytes": 680,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "error_report_definitions",
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "unique_bodies": 2,
+      "text_bytes": 876,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "work_unit_handle",
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "unique_bodies": 10,
+      "text_bytes": 900,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "kernel",
+      "tu_file": "src/source/threadlib/kernel.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "unique_bodies": 8,
+      "text_bytes": 924,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "blam_zlib_memory",
+      "tu_file": "src/source/omaha/zlib/blam_zlib_memory.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "unique_bodies": 5,
+      "text_bytes": 1208,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "editor_scenario_definitions",
+      "tu_file": "src/source/omaha/editor/editor_scenario_definitions.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "unique_bodies": 4,
+      "text_bytes": 1340,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "job_manager_spasm",
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "unique_bodies": 13,
+      "text_bytes": 1576,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "cubemap_sample",
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "unique_bodies": 7,
+      "text_bytes": 1928,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "editor_flags",
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "unique_bodies": 29,
+      "text_bytes": 4360,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "memory_profiling",
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 14,
+      "text_bytes": 5800,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
+    },
+    {
+      "cluster": "error_report_render",
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "unique_bodies": 24,
+      "text_bytes": 9820,
+      "commit": "1a3c3d75",
+      "batch": "codex-34"
     }
   ],
   "purviews": {

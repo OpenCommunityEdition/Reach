@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:39:15Z",
+  "updated_at": "2026-12-26T00:55:23Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5254,6 +5254,132 @@
       "text_bytes": 7380,
       "commit": "c62b0c8e",
       "batch": "claude-batch-20"
+    },
+    {
+      "cluster": "game_engine_list",
+      "tu_file": "src/source/omaha/game/game_engine_list.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 556,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_loadout_traits",
+      "tu_file": "src/source/omaha/game/game_engine_loadout_traits.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "text_bytes": 3972,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_rating_parameters",
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "text_bytes": 1872,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_traits",
+      "tu_file": "src/source/omaha/game/game_engine_player_traits.cpp",
+      "matched_functions": 53,
+      "total_functions": 53,
+      "text_bytes": 8620,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_traits_definitions",
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 3516,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_traits_structures",
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_structures.cpp",
+      "matched_functions": 357,
+      "total_functions": 357,
+      "text_bytes": 46304,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_timer",
+      "tu_file": "src/source/omaha/game/game_engine_timer.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 6936,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_traits_metadata",
+      "tu_file": "src/source/omaha/game/game_engine_traits_metadata.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 2956,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_traits_structures",
+      "tu_file": "src/source/omaha/game/game_engine_traits_structures.cpp",
+      "matched_functions": 187,
+      "total_functions": 187,
+      "text_bytes": 23784,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_util",
+      "tu_file": "src/source/omaha/game/game_engine_util.cpp",
+      "matched_functions": 54,
+      "total_functions": 54,
+      "text_bytes": 14028,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_variant",
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 6852,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_mode_definitions",
+      "tu_file": "src/source/omaha/game/game_mode_definitions.cpp",
+      "matched_functions": 53,
+      "total_functions": 53,
+      "text_bytes": 8640,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_variant",
+      "tu_file": "src/source/omaha/game/game_variant.cpp",
+      "matched_functions": 187,
+      "total_functions": 187,
+      "text_bytes": 18864,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "hs_globals_external",
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 3640,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
     }
   ],
   "purviews": {

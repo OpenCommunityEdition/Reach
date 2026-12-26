@@ -1,0 +1,518 @@
+{
+  "cluster": "vehicle_definitions",
+  "description": "source/omaha/units/vehicle_definitions.cpp (72 functions, 5664B .text)",
+  "tus": [
+    "src/source/omaha/units/vehicle_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_group_series.h",
+    "src/source/omaha/units/vehicle_boat_definitions.h",
+    "src/source/omaha/units/vehicle_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "vtol_speed_interpolated_blockl_format",
+      "symbol": "?vtol_speed_interpolated_blockl_format@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82cabe10",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_postprocess",
+      "symbol": "?vehicle_postprocess@@YA_NJ_N@Z",
+      "rva": "0x82cabe80",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_human_tank_block_postprocess",
+      "symbol": "?vehicle_human_tank_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cabfd0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_human_jeep_block_postprocess",
+      "symbol": "?vehicle_human_jeep_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cabfe8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_human_plane_block_postprocess",
+      "symbol": "?vehicle_human_plane_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac000",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_wolverine_block_postprocess",
+      "symbol": "?vehicle_wolverine_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac0e8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_alien_scout_block_postprocess",
+      "symbol": "?vehicle_alien_scout_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac178",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_jackal_glider_block_postprocess",
+      "symbol": "?vehicle_jackal_glider_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac1c8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_alien_fighter_block_postprocess",
+      "symbol": "?vehicle_alien_fighter_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac218",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_turret_block_postprocess",
+      "symbol": "?vehicle_turret_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac268",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_mantis_block_postprocess",
+      "symbol": "?vehicle_mantis_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac280",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_guardian_block_postprocess",
+      "symbol": "?vehicle_guardian_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac2c8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_vtol_block_postprocess",
+      "symbol": "?vehicle_vtol_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac318",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_chopper_block_postprocess",
+      "symbol": "?vehicle_chopper_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac360",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_boat_block_postprocess",
+      "symbol": "?vehicle_boat_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac3a8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_space_fighter_postprocess",
+      "symbol": "?vehicle_space_fighter_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac3c0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_revenant_block_postprocess",
+      "symbol": "?vehicle_revenant_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac3d8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_control_steering_postprocess",
+      "symbol": "?vehicle_control_steering_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac3f0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_control_turning_postprocess",
+      "symbol": "?vehicle_control_turning_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82cac488",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_definition_fixup",
+      "symbol": "?vehicle_definition_fixup@@YAXJ@Z",
+      "rva": "0x82cac530",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_definition_teardown",
+      "symbol": "?vehicle_definition_teardown@@YAXJ@Z",
+      "rva": "0x82cac570",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_definition_get_default_type",
+      "symbol": "?vehicle_definition_get_default_type@@YA?AW4e_vehicle_type@@J@Z",
+      "rva": "0x82cac5b0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_human_tank_definition",
+      "symbol": "?vehicle_get_human_tank_definition@@YAPBUs_vehicle_human_tank_definition@@J@Z",
+      "rva": "0x82cac640",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_human_jeep_definition",
+      "symbol": "?vehicle_get_human_jeep_definition@@YAPBUs_vehicle_human_jeep_definition@@J@Z",
+      "rva": "0x82cac690",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_human_plane_definition",
+      "symbol": "?vehicle_get_human_plane_definition@@YAPBUs_vehicle_human_plane_definition@@J@Z",
+      "rva": "0x82cac6e0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_wolverine_definition",
+      "symbol": "?vehicle_get_wolverine_definition@@YAPBUs_vehicle_wolverine_definition@@J@Z",
+      "rva": "0x82cac730",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_jackal_glider_definition",
+      "symbol": "?vehicle_get_jackal_glider_definition@@YAPBUs_vehicle_jackal_glider_definition@@J@Z",
+      "rva": "0x82cac780",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_alien_scout_definition",
+      "symbol": "?vehicle_get_alien_scout_definition@@YAPBUs_vehicle_alien_scout_definition@@J@Z",
+      "rva": "0x82cac7d0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_alien_fighter_definition",
+      "symbol": "?vehicle_get_alien_fighter_definition@@YAPBUs_vehicle_alien_fighter_definition@@J@Z",
+      "rva": "0x82cac820",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_turret_definition",
+      "symbol": "?vehicle_get_turret_definition@@YAPBUs_vehicle_turret_definition@@J@Z",
+      "rva": "0x82cac870",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_mantis_definition",
+      "symbol": "?vehicle_get_mantis_definition@@YAPBUs_vehicle_mantis_definition@@J@Z",
+      "rva": "0x82cac8c0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_guardian_definition",
+      "symbol": "?vehicle_get_guardian_definition@@YAPBUs_vehicle_guardian_definition@@J@Z",
+      "rva": "0x82cac910",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_vtol_definition",
+      "symbol": "?vehicle_get_vtol_definition@@YAPBUs_vehicle_vtol_definition@@J@Z",
+      "rva": "0x82cac960",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_chopper_definition",
+      "symbol": "?vehicle_get_chopper_definition@@YAPBUs_vehicle_chopper_definition@@J@Z",
+      "rva": "0x82cac9b0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_boat_definition",
+      "symbol": "?vehicle_get_boat_definition@@YAPBUs_vehicle_boat_definition@@J@Z",
+      "rva": "0x82caca00",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "pegs_throttle@s_vehicle_boat_definition",
+      "symbol": "?pegs_throttle@s_vehicle_boat_definition@@QBA_NXZ",
+      "rva": "0x82caca50",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "use_tank_controls@s_vehicle_boat_definition",
+      "symbol": "?use_tank_controls@s_vehicle_boat_definition@@QBA_NXZ",
+      "rva": "0x82caca78",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_space_fighter_definition",
+      "symbol": "?vehicle_get_space_fighter_definition@@YAPBUs_vehicle_space_fighter_definition@@J@Z",
+      "rva": "0x82cacaa0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "vehicle_get_revenant_definition",
+      "symbol": "?vehicle_get_revenant_definition@@YAPBUs_vehicle_revenant_definition@@J@Z",
+      "rva": "0x82cacaf0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "??$?AW4e_vehicle_type@@@?$s_static_array@Us_tag_block@@$0P@@@QAAAAUs_tag_block@@W4e_vehicle_type@@@Z",
+      "symbol": "??$?AW4e_vehicle_type@@@?$s_static_array@Us_tag_block@@$0P@@@QAAAAUs_tag_block@@W4e_vehicle_type@@@Z",
+      "rva": "0x82cacb40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_tag_block@@$0P@@@QAAAAUs_tag_block@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_tag_block@@$0P@@@QAAAAUs_tag_block@@J@Z",
+      "rva": "0x82cacbc8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "valid@W4e_vehicle_type",
+      "symbol": "??$valid@W4e_vehicle_type@@@?$s_static_array@Us_tag_block@@$0P@@@SA_NW4e_vehicle_type@@@Z",
+      "rva": "0x82cacc50",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_tag_block@@$0P@@@SA_NJ@Z",
+      "rva": "0x82cacc90",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f356d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Esteering_animation_struct_vtable_shim",
+      "symbol": "??__Esteering_animation_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f35700",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Eengine_function_struct_vtable_shim",
+      "symbol": "??__Eengine_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f35738",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evehicle_steering_control_struct_vtable_shim",
+      "symbol": "??__Evehicle_steering_control_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f35770",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evehicle_turning_control_struct_vtable_shim",
+      "symbol": "??__Evehicle_turning_control_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f357a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ehuman_tank_struct_vtable_shim",
+      "symbol": "??__Ehuman_tank_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f357e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ehuman_jeep_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehuman_jeep_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35818",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ewolverine_block_struct_definition_vtable_shim",
+      "symbol": "??__Ewolverine_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35850",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ehuman_plane_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehuman_plane_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35888",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ealien_scout_block_struct_definition_vtable_shim",
+      "symbol": "??__Ealien_scout_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f358c0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Eflight_surface_struct_vtable_shim",
+      "symbol": "??__Eflight_surface_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f358f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ejackal_glider_drag_struct_vtable_shim",
+      "symbol": "??__Ejackal_glider_drag_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f35930",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ejackal_glider_block_struct_definition_vtable_shim",
+      "symbol": "??__Ejackal_glider_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35968",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Ealien_fighter_block_struct_definition_vtable_shim",
+      "symbol": "??__Ealien_fighter_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f359a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Eturret_block_struct_definition_vtable_shim",
+      "symbol": "??__Eturret_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f359d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Emantis_block_struct_definition_vtable_shim",
+      "symbol": "??__Emantis_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35a10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Eguardian_block_struct_definition_vtable_shim",
+      "symbol": "??__Eguardian_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35a48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evtol_descent_function_struct_vtable_shim",
+      "symbol": "??__Evtol_descent_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f35a80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evtol_speed_interpolated_block_struct_definition_vtable_shim",
+      "symbol": "??__Evtol_speed_interpolated_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35ab8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evtol_block_struct_definition_vtable_shim",
+      "symbol": "??__Evtol_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35af0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Echopper_block_struct_definition_vtable_shim",
+      "symbol": "??__Echopper_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35b28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Eboat_block_struct_definition_vtable_shim",
+      "symbol": "??__Eboat_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35b60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Espace_fighter_block_struct_definition_vtable_shim",
+      "symbol": "??__Espace_fighter_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35b98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Erevenant_block_struct_definition_vtable_shim",
+      "symbol": "??__Erevenant_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35bd0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evehicle_physics_types_struct_vtable_shim",
+      "symbol": "??__Evehicle_physics_types_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f35c08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evehicle_definition_field_set",
+      "symbol": "??__Evehicle_definition_field_set@@YAXXZ",
+      "rva": "0x84f35c40",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_vehicle_vtable_shim",
+      "symbol": "??__Elegacy_vehicle_vtable_shim@@YAXXZ",
+      "rva": "0x84f35cc0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evehicle_block_struct_definition_vtable_shim",
+      "symbol": "??__Evehicle_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f35d00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    },
+    {
+      "name": "__Evehicle_block_struct_definition",
+      "symbol": "??__Evehicle_block_struct_definition@@YAXXZ",
+      "rva": "0x84f35d38",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/units/vehicle_definitions.cpp"
+    }
+  ]
+}

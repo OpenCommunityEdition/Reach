@@ -46,6 +46,7 @@ struct hs_source_file
     char name[32];
     s_tag_data source;
     s_tag_block external_references;
+    unsigned char unknown_40[4]; // hs_source_file stride is 0x44
 };
 
 struct hs_syntax_node
@@ -95,5 +96,7 @@ extern void write_hs_syntax_data_to_cache_file(
 /* ---------- globals */
 
 /* ---------- public code */
+
+extern char const * script_get_name(hs_script const * script);
 
 #endif // __HS_SCENARIO_DEFINITIONS_H__

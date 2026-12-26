@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\files\file_synchronous_io.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */

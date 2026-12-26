@@ -1,0 +1,83 @@
+{
+  "cluster": "cubemap_sample",
+  "description": "source/omaha/cubemaps/cubemap_sample.cpp (10 functions, 1928B .text)",
+  "tus": [
+    "src/source/omaha/cubemaps/cubemap_sample.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cubemaps/cubemap_sample.h",
+    "src/source/omaha/scenario/scenario_cubemap_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "get_cluster_cubemap_index@c_dynamic_cubemap_sample",
+      "symbol": "?get_cluster_cubemap_index@c_dynamic_cubemap_sample@@SAJUs_cluster_reference@@@Z",
+      "rva": "0x827629d8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "search_for_cubemap_sample_in_cluster@c_dynamic_cubemap_sample",
+      "symbol": "?search_for_cubemap_sample_in_cluster@c_dynamic_cubemap_sample@@QAA_NUs_cluster_reference@@PBTreal_point3d@@M@Z",
+      "rva": "0x82762a78",
+      "size_bytes": 956,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "get_reference@s_structure_cluster_cubemap_info",
+      "symbol": "?get_reference@s_structure_cluster_cubemap_info@@QAAPAUs_cubemap_reference_point@@J@Z",
+      "rva": "0x82762e38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "get_reference@s_structure_cluster_cubemap_info",
+      "symbol": "?get_reference@s_structure_cluster_cubemap_info@@QBAPBUs_cubemap_reference_point@@J@Z",
+      "rva": "0x82762e70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "search_for_cubemap_sample@c_dynamic_cubemap_sample",
+      "symbol": "?search_for_cubemap_sample@c_dynamic_cubemap_sample@@QAA_NPBTreal_point3d@@M@Z",
+      "rva": "0x82762ea8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "update_cubemap_sample@c_dynamic_cubemap_sample",
+      "symbol": "?update_cubemap_sample@c_dynamic_cubemap_sample@@QAAXM@Z",
+      "rva": "0x82763000",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "set_defaults@c_dynamic_cubemap_sample",
+      "symbol": "?set_defaults@c_dynamic_cubemap_sample@@QAAXXZ",
+      "rva": "0x82763050",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84e915e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84e91618",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84e91648",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cubemaps/cubemap_sample.cpp"
+    }
+  ]
+}

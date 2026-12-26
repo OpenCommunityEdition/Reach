@@ -11,6 +11,8 @@
 enum e_network_banhammer_ban_flags
 {
     _network_banhammer_ban_flag_cookie_earning = 9,
+    _network_banhammer_voice_banned_bit = 7,
+    _network_banhammer_voice_automuted_bit = 10,
     k_network_banhammer_ban_flags_count = 16
 };
 
@@ -36,6 +38,7 @@ class c_game_results;
 extern s_machine_locality const * network_banhammer_get_machine_locality(void);
 
 extern bool network_banhammer_controller_is_xuid(enum e_controller_index controller_index, unsigned __int64 player_xuid);
+extern c_flags<e_network_banhammer_cheat_flags, unsigned char, k_network_banhammer_cheat_flag_count> network_banhammer_get_controller_cheat_flags(enum e_controller_index controller_index);
 extern long network_banhammer_get_controller_repeated_play_coefficient(enum e_controller_index controller_index);
 extern void network_banhammer_modify_repeated_play_list(enum e_controller_index controller_index, unsigned short hopper_identifier, unsigned __int64 const * opponent_xuids, long opponent_count);
 extern void network_banhammer_compute_repeated_play_adjustment_weight(

@@ -30,6 +30,15 @@ enum e_waypoint_integration_flags
     k_waypoint_integration_flags_count = 1
 };
 
+enum e_new_user_experience
+{
+    _new_user_experience_0 = 0,
+    _new_user_experience_1 = 1,
+    _new_user_experience_2 = 2,
+    _new_user_experience_3 = 3,
+    k_new_user_experience_count = 4
+};
+
 // indexed by button action: jump, switch grenade, switch weapon, context primary, melee attack,
 // equipment, throw grenade, fire primary, crouch, scope zoom
 static c_enum<e_remappable_button, char, 0, k_remappable_button_count> const k_remappable_action_defaults[] =
@@ -51,6 +60,14 @@ static c_enum<e_remappable_button, char, 0, k_remappable_button_count> const k_r
 enum e_campaign_game_mode;
 enum e_campaign_difficulty_level;
 
+enum e_campaign_game_mode
+{
+    _campaign_game_mode_solo = 0,
+    _campaign_game_mode_coop = 1,
+    k_campaign_game_mode_count = 2
+};
+
+struct s_player_appearance;
 struct s_online_file_search_query;
 
 struct s_network_social_preferences;
@@ -94,10 +111,34 @@ public:
     void get_social_preferences(s_network_social_preferences * out_preferences) const;
     void set_social_preferences(s_network_social_preferences const * preferences, bool save);
 
+    bool get_controller_look_inverted(void) const;
+    void set_controller_look_inverted(bool inverted, bool mark_dirty);
+    bool get_controller_auto_center_look(void) const;
+    bool get_controller_southpaw(void) const;
+    bool get_controller_clench_protection(void) const;
+    void get_player_appearance(s_player_appearance * out_appearance) const;
+    void set_new_user_experience_flag(e_new_user_experience flag, bool value, bool mark_dirty);
+
+    bool get_recently_advanced_grades(void) const;
+    bool get_recently_advanced_sub_grades(void) const;
+    bool test_new_user_experience_flag(e_new_user_experience flag) const;
+
 private:
     unsigned char m_pad_000[0x00C];
     e_controller_index m_controller_index; // 0x00C
+    union
+    {
     unsigned char m_pad_010[0xAF4 - 0x010];
+        struct
+        {
+            unsigned char m_data_010[0x1BB - 0x010];
+            c_flags_no_init<e_new_user_experience, unsigned char, k_new_user_experience_count> m_new_user_experience_flags; // 0x1BB
+            unsigned char m_data_1BC[0xAE0 - 0x1BC];
+            bool m_recently_advanced_grades; // 0xAE0
+            bool m_recently_advanced_sub_grades; // 0xAE1
+            unsigned char m_pad_AE2[0xAF4 - 0xAE2];
+        };
+    };
     c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> m_waypoint_integration_flags; // 0xAF4
 };
 

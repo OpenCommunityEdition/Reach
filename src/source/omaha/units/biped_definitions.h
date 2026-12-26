@@ -31,7 +31,11 @@ struct _biped_definition
     float moving_turning_speed; // 0x000 (0x518)
     c_flags_no_init<e_biped_definition_flags, unsigned long, k_biped_definition_flags_count> flags; // 0x004 (0x51C)
     float stationary_turning_threshold; // 0x008 (0x520)
+    union
+    {
     unsigned char m_pad_00C[0x024 - 0x00C];
+        s_tag_reference death_program_selector; // 0x00C (0x524)
+    };
     float jump_velocity; // 0x024 (0x53C)
     unsigned char m_pad_028[0x034 - 0x028];
     float maximum_soft_landing_time; // 0x034 (0x54C)

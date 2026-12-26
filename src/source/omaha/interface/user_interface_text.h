@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+enum e_controller_index;
+extern bool user_interface_parse_string(e_controller_index controller_index, wchar_t * buffer, long buffer_length);
+
 /* ---------- globals */
 
 /* ---------- public code */

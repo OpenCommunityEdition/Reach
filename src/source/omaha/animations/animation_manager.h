@@ -19,6 +19,7 @@ struct s_animation_state_change_settings
     unsigned char m_unknown_08[0xB4];
 };
 class c_model_animation;
+class c_animation_channel;
 class c_facial_animation_channel;
 
 class c_animation_manager
@@ -35,6 +36,7 @@ public:
     long get_node_count(void) const;
     void get_current_settings(s_animation_state_change_settings * settings) const;
     c_model_animation const * get_active_animation(void) const;
+    c_animation_channel const * get_state_channel(void) const;
     c_facial_animation_channel * get_mixing_board_facial_animation_channel(void) const;
 
 private:

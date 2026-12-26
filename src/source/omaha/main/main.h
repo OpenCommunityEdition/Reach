@@ -8,6 +8,7 @@
 
 enum e_single_threaded_request_flags
 {
+    _single_threaded_for_user_request = 1,
     _single_threaded_request_fire_teams = 6
 };
 

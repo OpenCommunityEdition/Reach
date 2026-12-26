@@ -9,6 +9,7 @@
 #include "omaha\game\campaign_metagame_definitions.h"
 #include "omaha\tag_files\tag_group_definitions.h"
 
+#include "omaha\math\real_math.h"
 #include "omaha\math\color_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
@@ -84,6 +85,7 @@ struct s_user_interface_shared_globals
             s_tag_reference ui_string_list;
             unsigned char pad_20[0x50 - 0x20];
             s_tag_reference main_menu_music;
+            long main_menu_music_fade_time;
         };
     };
     s_tag_block color_presets;
@@ -93,9 +95,15 @@ struct s_user_interface_shared_globals
     unsigned char pad_9C[0xE0 - 0x9C];
         struct
         {
+            unsigned char reserved_9C[0xA0 - 0x9C];
+            s_tag_reference default_sounds;
+        };
+        struct
+        {
             unsigned char pad_before_alerts[0xB0 - 0x9C];
             s_tag_block alert_descriptions;
             s_tag_block dialog_descriptions;
+            vector2d aspect_ratio_content_scale_factor[2];
         };
     };
     long spartan_appearance_biped_name_id;

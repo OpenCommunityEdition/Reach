@@ -1,0 +1,86 @@
+{
+  "cluster": "render_bbsquad",
+  "description": "Big battle squad vertex buffers, visibility, lighting and Xenon rendering",
+  "tus": [
+    "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/big_battle_squad/big_battle_squad.h",
+    "src/source/omaha/big_battle_squad/render_bbsquad.h",
+    "src/source/omaha/game/game_time.h",
+    "src/source/omaha/geometry/geometry_definitions.h",
+    "src/source/omaha/geometry/geometry_sampling.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_shaders.h",
+    "src/source/omaha/render/imposters/render_imposter.h",
+    "src/source/omaha/render/lighting_interface.h",
+    "src/source/omaha/render/lightmap_sample.h",
+    "src/source/omaha/render/render_information.h",
+    "src/source/omaha/visibility/visibility_collection.h"
+  ],
+  "functions": [
+    {
+      "name": "clear@c_bbsquad_renderer",
+      "symbol": "?clear@c_bbsquad_renderer@@CAXXZ",
+      "rva": "0x8277cad0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "initialize@c_bbsquad_renderer",
+      "symbol": "?initialize@c_bbsquad_renderer@@SAXXZ",
+      "rva": "0x8277cb48",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "dispose@c_bbsquad_renderer",
+      "symbol": "?dispose@c_bbsquad_renderer@@SAXXZ",
+      "rva": "0x8277cc18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "initialize_for_new_map@c_bbsquad_renderer",
+      "symbol": "?initialize_for_new_map@c_bbsquad_renderer@@SAXXZ",
+      "rva": "0x8277cca0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "dispose_from_old_map@c_bbsquad_renderer",
+      "symbol": "?dispose_from_old_map@c_bbsquad_renderer@@SAXXZ",
+      "rva": "0x8277ccc0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "render_one_squad_for_xenon@c_bbsquad_renderer",
+      "symbol": "?render_one_squad_for_xenon@c_bbsquad_renderer@@CA_NPBUs_bbsquad@@PAUs_lightmap_sample@@@Z",
+      "rva": "0x8277cce0",
+      "size_bytes": 940,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "render_for_xenon@c_bbsquad_renderer",
+      "symbol": "?render_for_xenon@c_bbsquad_renderer@@CA_NJJPBUs_bbsquad@@PBVc_rasterizer_vertex_buffer@@@Z",
+      "rva": "0x8277d090",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "frame_advance@c_bbsquad_renderer",
+      "symbol": "?frame_advance@c_bbsquad_renderer@@SA_NXZ",
+      "rva": "0x8277d1f8",
+      "size_bytes": 1320,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    },
+    {
+      "name": "render@c_bbsquad_renderer",
+      "symbol": "?render@c_bbsquad_renderer@@SA_NJ@Z",
+      "rva": "0x8277d720",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/big_battle_squad/render_bbsquad.cpp"
+    }
+  ]
+}

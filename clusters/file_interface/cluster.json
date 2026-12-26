@@ -1,0 +1,26 @@
+{
+  "cluster": "file_interface",
+  "description": "source/baselib/file_interface.cpp (2 functions, 184B .text)",
+  "tus": [
+    "src/source/baselib/file_interface.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/file_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "file_invalidate",
+      "symbol": "?file_invalidate@@YAXPAUs_file_accessor@@@Z",
+      "rva": "0x83755210",
+      "size_bytes": 72,
+      "tu_file": "src/source/baselib/file_interface.cpp"
+    },
+    {
+      "name": "file_valid",
+      "symbol": "?file_valid@@YA_NPBUs_file_accessor@@@Z",
+      "rva": "0x83755258",
+      "size_bytes": 112,
+      "tu_file": "src/source/baselib/file_interface.cpp"
+    }
+  ]
+}

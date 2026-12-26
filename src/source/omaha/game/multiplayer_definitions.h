@@ -120,7 +120,15 @@ struct s_multiplayer_runtime_globals_definition
     };
     s_tag_block multiplayer_constants; // 0xBC
     s_tag_block state_responses; // 0xC8
+    union
+    {
     unsigned char pad_0D4[0x104 - 0xD4];
+        struct
+        {
+            unsigned char pad_0D4_to_0F4[0xF4 - 0xD4];
+            s_tag_reference default_boundary_shader; // 0xF4
+        };
+    };
     s_tag_reference multiplayer_intro_message[5]; // 0x104, by e_game_engine_type
     unsigned char pad_154[0x1B4 - 0x154];
     s_tag_reference coop_spawning_globals; // 0x1B4

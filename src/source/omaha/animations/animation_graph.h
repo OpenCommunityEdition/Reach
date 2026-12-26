@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\animations\animation_constants.h"
 #include "omaha\animations\animation_id.h"
 #include "omaha\math\real_math.h"
 
@@ -11,6 +12,21 @@
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
+
+enum e_animation_node_usage
+{
+    _animation_node_usage_damage_root_gut = 11,
+    _animation_node_usage_damage_root_chest,
+    _animation_node_usage_damage_root_head,
+    _animation_node_usage_damage_root_left_shoulder,
+    _animation_node_usage_damage_root_left_arm,
+    _animation_node_usage_damage_root_left_leg,
+    _animation_node_usage_damage_root_left_foot,
+    _animation_node_usage_damage_root_right_shoulder,
+    _animation_node_usage_damage_root_right_arm,
+    _animation_node_usage_damage_root_right_leg,
+    _animation_node_usage_damage_root_right_foot,
+};
 
 enum e_animation_function_overlay_flags
 {
@@ -33,9 +49,21 @@ struct s_new_animation_blend_screen
     float weight;
     float interpolation_rate;
     unsigned char pad_10[2];
+    union
+    {
     short yaw_source;
+        c_enum_no_init<e_animation_blend_screen_variable_source, short, _animation_blend_screen_variable_source_none, k_animation_blend_screen_variable_source_count> blend_yaw_source;
+    };
+    union
+    {
     short pitch_source;
+        c_enum_no_init<e_animation_blend_screen_variable_source, short, _animation_blend_screen_variable_source_none, k_animation_blend_screen_variable_source_count> blend_pitch_source;
+    };
+    union
+    {
     short weight_source;
+        c_enum_no_init<e_animation_blend_screen_weight_source, short, _animation_blend_screen_weight_source_none, k_animation_blend_screen_weight_source_count> blend_weight_source;
+    };
     long yaw_source_object_function;
     long pitch_source_object_function;
     long weight_source_object_function;
@@ -86,6 +114,7 @@ class c_model_animation_graph
 public:
     static c_model_animation_graph * get_writable(long graph_index);
     c_model_animation * get_local_writable_animation(long animation_index);
+    long find_node_by_usage(e_animation_node_usage usage) const;
     short get_node_count(void) const;
     s_animation_graph_node * get_node(long node_index) const;
     s_additional_node_data const * get_additional_node_data(long node_index) const;

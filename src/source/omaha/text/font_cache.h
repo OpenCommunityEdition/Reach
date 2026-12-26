@@ -31,6 +31,10 @@ class c_font_cache_mt_safe : public c_font_cache_base
 public:
     c_font_cache_mt_safe(void);
     ~c_font_cache_mt_safe(void);
+
+private:
+    // The constructor and destructor manage the embedded scope lock at offset 4.
+    bool m_scope_locked;
 };
 
 class c_font_cache_scope_lock

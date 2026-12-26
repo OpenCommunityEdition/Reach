@@ -64,9 +64,16 @@ struct s_rasterizer_render_globals
     long m_unknown_10;
 };
 
+union short_rectangle2d;
+union vector4d;
+
 class c_rasterizer
 {
 public:
+    static void begin(short_rectangle2d window_bounds, short_rectangle2d render_bounds);
+    static void end(void);
+    static void clear(unsigned long flags, unsigned long color, float z, unsigned char stencil);
+    static void clearf(unsigned long flags, vector4d const * color, float z, unsigned long stencil);
     enum e_presentation_interval
     {
         _presentation_interval_default = 0,
@@ -92,6 +99,8 @@ public:
     static void block_on_last_fence(void);
     static unsigned long get_managed_pool_type(void);
     static unsigned long get_managed_usage(void);
+    static bool get_is_high_definition(void);
+    static void get_fullscreen_render_pixel_bounds(union short_rectangle2d * bounds);
     static void get_fullscreen_render_title_safe_pixel_bounds(union short_rectangle2d * bounds);
     static void draw_primitive(e_primitive_type type, long start_vertex, long primitive_count);
     static void draw_primitive_up(e_primitive_type type, unsigned long primitive_count, void const * vertex_data, unsigned long vertex_stride);

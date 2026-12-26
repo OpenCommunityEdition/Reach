@@ -1,0 +1,108 @@
+{
+  "cluster": "memory_profiling",
+  "description": "source/omaha/test/memory_profiling.cpp (14 functions, 5800B .text)",
+  "tus": [
+    "src/source/omaha/test/memory_profiling.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "test_memory_allocators",
+      "symbol": "?test_memory_allocators@@YAXJFFFJ@Z",
+      "rva": "0x83682570",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "test_memory_allocators_dump_to_file",
+      "symbol": "?test_memory_allocators_dump_to_file@@YAXJFFFJPBD@Z",
+      "rva": "0x836825c0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "test_memory_allocators_internal",
+      "symbol": "?test_memory_allocators_internal@@YAXJFFFJPBD@Z",
+      "rva": "0x83682610",
+      "size_bytes": 2472,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "performance_test_for_allocator",
+      "symbol": "?performance_test_for_allocator@@YAMPAVc_allocation_interface@@JFFFJ@Z",
+      "rva": "0x83682fb8",
+      "size_bytes": 2032,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@PAX$0BJAAA@@@QBAJXZ",
+      "rva": "0x836837a8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@PAX$0BJAAA@@@QBAJXZ",
+      "rva": "0x83683828",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@PAX$0BJAAA@@@QAAJXZ",
+      "rva": "0x83683838",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "pop@c_static_stack",
+      "symbol": "?pop@?$c_static_stack@PAX$0BJAAA@@@QAAXXZ",
+      "rva": "0x836838d0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@PAX$0BJAAA@@@QAAPAPAXJ@Z",
+      "rva": "0x83683958",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@PAX$0BJAAA@@@QAA@XZ",
+      "rva": "0x836839e8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@PAX$0BJAAA@@@QBA_NJ@Z",
+      "rva": "0x83683a00",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@PAX$0BJAAA@@@QBA_NXZ",
+      "rva": "0x83683ab8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@PAX$0BJAAA@@@QBA_NXZ",
+      "rva": "0x83683b40",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@PAX$0BJAAA@@@QBA_NXZ",
+      "rva": "0x83683bd8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/test/memory_profiling.cpp"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\input\controllers.h"
+#include "omaha\input\input_xinput.h"
 #include "omaha\interface\c_player_profile.h"
 
 /* ---------- constants */
@@ -35,6 +36,7 @@ public:
     bool is_down(void) const;
     float down_amount(void);
     unsigned char down_frames(void) const;
+    unsigned short down_msec(void);
     void latch(void);
 
 private:
@@ -44,7 +46,15 @@ private:
 struct s_game_input_state
 {
     c_abstract_button abstract_gamepad_buttons[k_abstract_gamepad_button_count];
+    union
+    {
     unsigned char m_pad_100[0x98];
+        struct
+        {
+            unsigned char m_data_100[0x190 - 0x100];
+            int16_point2d abstract_sticks[NUMBER_OF_GAMEPAD_STICKS];
+        };
+    };
     float forward_movement;
     float strafe;
     float yaw;

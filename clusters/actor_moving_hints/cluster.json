@@ -1,0 +1,77 @@
+{
+  "cluster": "actor_moving_hints",
+  "description": "AI hint reservations and interaction failure handling (9 functions, 1332B .text)",
+  "tus": [
+    "src/source/omaha/ai/actor_moving_hints.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actor_moving_hints.h",
+    "src/source/omaha/ai/actor_moving_objects.h",
+    "src/source/omaha/ai/clump.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_hint_reserved",
+      "symbol": "?ai_hint_reserved@@YA_NJVc_hint_ref@@@Z",
+      "rva": "0x8382c4b8",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "actor_hint_reserve",
+      "symbol": "?actor_hint_reserve@@YA_NJVc_hint_ref@@_N@Z",
+      "rva": "0x8382c618",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "ai_handle_interation_finished",
+      "symbol": "?ai_handle_interation_finished@@YAXJPBVc_interaction_target@@@Z",
+      "rva": "0x8382c6c8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "ai_handle_interaction_failure",
+      "symbol": "?ai_handle_interaction_failure@@YAXJPBVc_interaction_target@@@Z",
+      "rva": "0x8382c718",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_recent_obstacle_flags@@G$01Us_default_enum_string_resolver@@@@QAAXW4e_recent_obstacle_flags@@_N@Z",
+      "rva": "0x8382c818",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_recent_obstacle_flags@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_recent_obstacle_flags@@@Z",
+      "rva": "0x8382c8f0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_recent_obstacle_flags@@G$01Us_default_enum_string_resolver@@@@CAGW4e_recent_obstacle_flags@@@Z",
+      "rva": "0x8382c938",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "8c_hint_ref",
+      "symbol": "??8c_hint_ref@@QBA_NABV0@@Z",
+      "rva": "0x8382c958",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    },
+    {
+      "name": "set_hint@c_interaction_target",
+      "symbol": "?set_hint@c_interaction_target@@QAAXVc_hint_ref@@@Z",
+      "rva": "0x8382c9b0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/ai/actor_moving_hints.cpp"
+    }
+  ]
+}

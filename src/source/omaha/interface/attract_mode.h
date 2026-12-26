@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool attract_mode_should_music_be_playing(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

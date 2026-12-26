@@ -38,6 +38,7 @@ struct s_file_last_modification_date
 /* ---------- prototypes */
 
 extern bool file_references_equal(s_file_reference const * first, s_file_reference const * second);
+extern s_file_reference * file_reference_create(s_file_reference * reference, short location);
 extern s_file_reference * file_reference_create_from_path(s_file_reference * reference, char const * path, bool is_directory);
 extern s_file_reference * file_reference_add_directory(s_file_reference * reference, char const * directory);
 extern s_file_reference * file_reference_set_name(s_file_reference * reference, char const * name);

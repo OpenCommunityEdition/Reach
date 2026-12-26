@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\game\game_options.h"
+#include "omaha\interface\gui_location_manager.h"
 
 /* ---------- constants */
 
@@ -26,6 +27,8 @@ extern c_game_results const * user_interface_networking_get_final_game_results(v
 
 extern void user_interface_networking_notify_booted_from_session(e_network_session_boot_reason boot_reason);
 
+extern e_gui_location user_interface_networking_get_current_location(void);
+extern bool user_interface_networking_get_start_game_when_ready(void);
 extern bool user_interface_networking_enter_pregame_location(e_gui_game_mode game_mode);
 extern void user_interface_networking_clear_last_game_started(void);
 

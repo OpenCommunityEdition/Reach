@@ -34,6 +34,7 @@ enum e_vertex_type
 	_vertex_type_ripple = 19,
 	_vertex_type_implicit_geometry = 20,
 	_vertex_type_beam = 21,
+	_vertex_type_rigid_compressed = 28,
 	k_number_of_vertex_types = 31,
 };
 

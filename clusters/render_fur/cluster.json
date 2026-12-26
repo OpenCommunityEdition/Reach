@@ -1,0 +1,54 @@
+{
+  "cluster": "render_fur",
+  "description": "source/omaha/render/render_fur.cpp (5 functions, 1700B .text)",
+  "tus": [
+    "src/source/omaha/render/render_fur.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/geometry/geometry_definitions.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_states.h",
+    "src/source/omaha/render/render_fur.h",
+    "src/source/omaha/render/render_mesh.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/visibility/visibility_collection_items.h",
+    "src/source/omaha/visibility/visibility_iterators.h"
+  ],
+  "functions": [
+    {
+      "name": "render_object@c_render_fur",
+      "symbol": "?render_object@c_render_fur@@SAXPBUs_visible_object_render_visibility@@V?$c_flags@W4e_object_entry_point_flags@@K$07Us_default_enum_string_resolver@@@@W4e_pass@@K@Z",
+      "rva": "0x82792350",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/render/render_fur.cpp"
+    },
+    {
+      "name": "setup@s_render_fur_parts",
+      "symbol": "?setup@s_render_fur_parts@@QAAXW4e_pass@@W4e_specialized_render@@@Z",
+      "rva": "0x827924c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/render_fur.cpp"
+    },
+    {
+      "name": "iterate_all_parts@s_visible_object_part_iterator",
+      "symbol": "?iterate_all_parts@?$s_visible_object_part_iterator@Us_render_fur_parts@@@@QAAXPBUs_visible_object_render_visibility@@K@Z",
+      "rva": "0x827924e8",
+      "size_bytes": 732,
+      "tu_file": "src/source/omaha/render/render_fur.cpp"
+    },
+    {
+      "name": "handle_object_mesh@s_render_fur_parts",
+      "symbol": "?handle_object_mesh@s_render_fur_parts@@QBA_NPBUs_mesh@@@Z",
+      "rva": "0x827927c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/render_fur.cpp"
+    },
+    {
+      "name": "handle_object_part@s_render_fur_parts",
+      "symbol": "?handle_object_part@s_render_fur_parts@@QBAXPBUs_part@@@Z",
+      "rva": "0x827927f0",
+      "size_bytes": 524,
+      "tu_file": "src/source/omaha/render/render_fur.cpp"
+    }
+  ]
+}

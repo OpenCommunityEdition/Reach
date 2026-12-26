@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_start_menu_screen_widget
+{
+public:
+    static void close_start_menu(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

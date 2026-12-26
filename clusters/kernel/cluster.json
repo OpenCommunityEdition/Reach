@@ -1,0 +1,69 @@
+{
+  "cluster": "kernel",
+  "description": "source/threadlib/kernel.cpp (8 functions, 924B .text)",
+  "tus": [
+    "src/source/threadlib/kernel.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h",
+    "src/source/threadlib/job.h"
+  ],
+  "functions": [
+    {
+      "name": "execute_jobs",
+      "symbol": "?execute_jobs@@YA_NPAVc_scheduler_fifo@@KKPAVc_job_pre_post@@@Z",
+      "rva": "0x84bf3ea0",
+      "size_bytes": 576,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    },
+    {
+      "name": "get_pre_post@c_job",
+      "symbol": "?get_pre_post@c_job@@QAAABVc_job_pre_post@@XZ",
+      "rva": "0x84bf40e0",
+      "size_bytes": 16,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    },
+    {
+      "name": "execute_one_job",
+      "symbol": "?execute_one_job@@YA_NPAVc_scheduler_fifo@@K@Z",
+      "rva": "0x84bf40f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    },
+    {
+      "name": "c_kernel_ctor",
+      "symbol": "??0c_kernel@@QAA@XZ",
+      "rva": "0x84bf4130",
+      "size_bytes": 36,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    },
+    {
+      "name": "do_work@c_kernel",
+      "symbol": "?do_work@c_kernel@@QAAKK@Z",
+      "rva": "0x84bf4158",
+      "size_bytes": 144,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    },
+    {
+      "name": "should_exit@c_kernel",
+      "symbol": "?should_exit@c_kernel@@QAA_NXZ",
+      "rva": "0x84bf41e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    },
+    {
+      "name": "signal_exit@c_kernel",
+      "symbol": "?signal_exit@c_kernel@@QAAXXZ",
+      "rva": "0x84bf4210",
+      "size_bytes": 28,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    },
+    {
+      "name": "reset@c_kernel",
+      "symbol": "?reset@c_kernel@@QAAXXZ",
+      "rva": "0x84bf4230",
+      "size_bytes": 20,
+      "tu_file": "src/source/threadlib/kernel.cpp"
+    }
+  ]
+}

@@ -2,6 +2,16 @@
 
 #include "omaha\render\render_fur.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\profiler\profiler.h"
+#include "omaha\rasterizer\rasterizer_states.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\render\\render_fur.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,41 +22,100 @@
 
 /* ---------- public code */
 
+void c_render_fur::render_object(
+    s_visible_object_render_visibility const * visibility_object,
+    c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count, s_default_enum_string_resolver> entry_point_flags,
+    e_pass pass,
+    unsigned long part_ignore_flags)
+{
+    s_render_fur_parts parts;
+
+    switch (pass)
+    {
+    case _pass_albedo:
+    {
+        e_stencil_mode previous_stencil_mode;
+        unsigned char previous_stencil_value;
+        previous_stencil_mode = c_rasterizer_states::g_current_stencil_mode;
+        previous_stencil_value = c_rasterizer_states::g_current_stencil_value;
+        c_rasterizer_states::set_stencil_mode(_stencil_mode_fur_mask);
+        c_rasterizer_states::set_z_buffer_mode(_z_buffer_mode_normal);
+        parts.setup(_pass_z_only, _specialized_render_fur_mask);
+        parts.iterate_all_parts(visibility_object, part_ignore_flags);
+
+        c_rasterizer_states::set_stencil_mode(_stencil_mode_fur_apply);
+        c_rasterizer_states::set_z_buffer_mode(_z_buffer_mode_normal);
+        parts.setup(pass, _specialized_render_fur_base);
+        parts.iterate_all_parts(visibility_object, part_ignore_flags);
+
+        c_rasterizer_states::set_stencil_mode_with_value(
+            VALID_INDEX(previous_stencil_mode, k_stencil_mode_count) ? previous_stencil_mode : _stencil_mode_invalid,
+            previous_stencil_value);
+        break;
+    }
+    case _pass_static_lighting:
+    case _pass_first_person_lights:
+        c_rasterizer_states::set_z_buffer_mode(_z_buffer_mode_fur);
+        parts.setup(pass, _specialized_render_fur_base);
+        parts.iterate_all_parts(visibility_object, part_ignore_flags);
+        c_rasterizer_states::set_z_buffer_mode(_z_buffer_mode_normal);
+        break;
+    case _pass_z_only:
+        parts.setup(_pass_z_only, _specialized_render_fur_mask);
+        parts.iterate_all_parts(visibility_object, part_ignore_flags);
+        break;
+    default:
+        break;
+    }
+}
+
+void s_render_fur_parts::setup(e_pass pass, e_specialized_render specialized_render)
+{
+    m_pass = pass;
+    m_specialized_render = specialized_render;
+}
+
+bool s_render_fur_parts::handle_object_mesh(s_mesh const * mesh) const
+{
+    return TEST_BIT(mesh->flags, _mesh_flag_has_fur_bit) != 0;
+}
+
+void s_render_fur_parts::handle_object_part(s_part const * part) const
+{
+    if (part->specialized_render == m_specialized_render)
+    {
+        assert_tag_debug_untracked_jul_11_2011(48, VALID_INDEX(part->render_method_index, m_render_model->materials.count) && (m_materials[part->render_method_index].render_method.index != NONE));
+        c_object_renderer::setup_shared_state_for_mesh_part(
+            m_visibility_object,
+            m_render_geometry,
+            m_mesh,
+            m_region_index,
+            false,
+            false);
+        {
+            static long _unique_profile_definition_render_object_mesh_part = profiler_add_new_definition("render_object_mesh_part", 5, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 53);
+            c_profile_instance profile_instance(_unique_profile_definition_render_object_mesh_part);
+            if (g_profiler_collection_enabled)
+            {
+                profile_instance.begin();
+            }
+            render_mesh_part(
+                m_render_geometry,
+                m_mesh,
+                m_part,
+                m_pass,
+                0,
+                &m_materials[part->render_method_index].render_method,
+                _lightmap_availability_default,
+                _lighting_policy_modifier_default,
+                false,
+                false,
+                NONE);
+        }
+        c_object_renderer::setup_shared_state_after_mesh_part(m_render_geometry, m_mesh);
+    }
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// long `public: void __cdecl s_render_fur_parts::handle_object_part(struct s_part const *) const'::`18'::_unique_profile_definition_render_object_mesh_part; // "?_unique_profile_definition_render_object_mesh_part@?BC@??handle_object_part@s_render_fur_parts@@QBAXPBUs_part@@@Z@4JA"
-// `public: void __cdecl s_render_fur_parts::handle_object_part(struct s_part const *) const'::`18'::`local static guard'{18}; // "??_B?BC@??handle_object_part@s_render_fur_parts@@QBAXPBUs_part@@@Z@5BC@"
-
-// public: static void c_render_fur::render_object(struct s_visible_object_render_visibility const *, class c_flags<enum e_object_entry_point_flags, unsigned long, 8, struct s_default_enum_string_resolver>, enum e_pass, unsigned long);
-// public: void s_render_fur_parts::setup(enum e_pass, enum e_specialized_render);
-// public: void s_visible_object_part_iterator<struct s_render_fur_parts>::iterate_all_parts(struct s_visible_object_render_visibility const *, unsigned long);
-// public: bool s_render_fur_parts::handle_object_mesh(struct s_mesh const *) const;
-// public: void s_render_fur_parts::handle_object_part(struct s_part const *) const;
-
-//public: static void c_render_fur::render_object(struct s_visible_object_render_visibility const *, class c_flags<enum e_object_entry_point_flags, unsigned long, 8, struct s_default_enum_string_resolver>, enum e_pass, unsigned long)
-//{
-//    mangled_ppc("?render_object@c_render_fur@@SAXPBUs_visible_object_render_visibility@@V?$c_flags@W4e_object_entry_point_flags@@K$07Us_default_enum_string_resolver@@@@W4e_pass@@K@Z");
-//};
-
-//public: void s_render_fur_parts::setup(enum e_pass, enum e_specialized_render)
-//{
-//    mangled_ppc("?setup@s_render_fur_parts@@QAAXW4e_pass@@W4e_specialized_render@@@Z");
-//};
-
-//public: void s_visible_object_part_iterator<struct s_render_fur_parts>::iterate_all_parts(struct s_visible_object_render_visibility const *, unsigned long)
-//{
-//    mangled_ppc("?iterate_all_parts@?$s_visible_object_part_iterator@Us_render_fur_parts@@@@QAAXPBUs_visible_object_render_visibility@@K@Z");
-//};
-
-//public: bool s_render_fur_parts::handle_object_mesh(struct s_mesh const *) const
-//{
-//    mangled_ppc("?handle_object_mesh@s_render_fur_parts@@QBA_NPBUs_mesh@@@Z");
-//};
-
-//public: void s_render_fur_parts::handle_object_part(struct s_part const *) const
-//{
-//    mangled_ppc("?handle_object_part@s_render_fur_parts@@QBAXPBUs_part@@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

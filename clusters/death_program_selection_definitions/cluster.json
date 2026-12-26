@@ -1,0 +1,156 @@
+{
+  "cluster": "death_program_selection_definitions",
+  "description": "source/omaha/units/death_program_selection_definitions.cpp (20 functions, 2848B .text)",
+  "tus": [
+    "src/source/omaha/units/death_program_selection_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/damage.h",
+    "src/source/omaha/objects/damage_reporting.h",
+    "src/source/omaha/units/biped_definitions.h",
+    "src/source/omaha/units/death_program_selection_definitions.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "biped_dead_find_death_program",
+      "symbol": "?biped_dead_find_death_program@@YAPAUs_death_program_selector_velocity_gate@@JPAW4e_object_damage_aftermath_special_damage_type@@PAW4e_damage_reporting_type@@@Z",
+      "rva": "0x82cf7d18",
+      "size_bytes": 764,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "begin@s_death_program_selector_iterator",
+      "symbol": "?begin@?$s_death_program_selector_iterator@Us_death_program_selector_special@@@@QAAXPBUs_tag_block@@J@Z",
+      "rva": "0x82cf8018",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "next@s_death_program_selector_iterator",
+      "symbol": "?next@?$s_death_program_selector_iterator@Us_death_program_selector_special@@@@QAA_NXZ",
+      "rva": "0x82cf8050",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "matches_filter@s_death_program_selector_iterator",
+      "symbol": "?matches_filter@?$s_death_program_selector_iterator@Us_death_program_selector_special@@@@AAA_NXZ",
+      "rva": "0x82cf8110",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "increment_filter@s_death_program_selector_iterator",
+      "symbol": "?increment_filter@?$s_death_program_selector_iterator@Us_death_program_selector_special@@@@AAA_NXZ",
+      "rva": "0x82cf8158",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "current@s_death_program_selector_iterator",
+      "symbol": "?current@?$s_death_program_selector_iterator@Us_death_program_selector_special@@@@QAAPBUs_death_program_selector_special@@XZ",
+      "rva": "0x82cf8190",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "begin@s_death_program_selector_iterator",
+      "symbol": "?begin@?$s_death_program_selector_iterator@Us_death_program_selector_damage_type@@@@QAAXPBUs_tag_block@@J@Z",
+      "rva": "0x82cf8208",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "next@s_death_program_selector_iterator",
+      "symbol": "?next@?$s_death_program_selector_iterator@Us_death_program_selector_damage_type@@@@QAA_NXZ",
+      "rva": "0x82cf8240",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "matches_filter@s_death_program_selector_iterator",
+      "symbol": "?matches_filter@?$s_death_program_selector_iterator@Us_death_program_selector_damage_type@@@@AAA_NXZ",
+      "rva": "0x82cf8300",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "increment_filter@s_death_program_selector_iterator",
+      "symbol": "?increment_filter@?$s_death_program_selector_iterator@Us_death_program_selector_damage_type@@@@AAA_NXZ",
+      "rva": "0x82cf8348",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "current@s_death_program_selector_iterator",
+      "symbol": "?current@?$s_death_program_selector_iterator@Us_death_program_selector_damage_type@@@@QAAPBUs_death_program_selector_damage_type@@XZ",
+      "rva": "0x82cf8390",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f3b358",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f3b388",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f3b3b8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Edeath_program_velocity_gate_block_struct_definition_vtable_shim",
+      "symbol": "??__Edeath_program_velocity_gate_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b520",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Edeath_program_damage_reporting_block_struct_definition_vtable_shim",
+      "symbol": "??__Edeath_program_damage_reporting_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b558",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Edeath_program_special_block_struct_definition_vtable_shim",
+      "symbol": "??__Edeath_program_special_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b590",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Edeath_program_selector_struct_definition_vtable_shim",
+      "symbol": "??__Edeath_program_selector_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b5c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_death_program_selector_vtable_shim",
+      "symbol": "??__Elegacy_death_program_selector_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b600",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    },
+    {
+      "name": "__Edeath_program_selector_fields",
+      "symbol": "??__Edeath_program_selector_fields@@YAXXZ",
+      "rva": "0x84f3b640",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/units/death_program_selection_definitions.cpp"
+    }
+  ]
+}

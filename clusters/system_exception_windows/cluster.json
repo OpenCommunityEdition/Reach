@@ -1,0 +1,26 @@
+{
+  "cluster": "system_exception_windows",
+  "description": "source/baselib/system_exception_windows.cpp (2 functions, 328B .text)",
+  "tus": [
+    "src/source/baselib/system_exception_windows.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_exception_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "system_build_exception_information",
+      "symbol": "?system_build_exception_information@@YAXPAUs_exception_pointers@@PAUs_exception_information@@@Z",
+      "rva": "0x8373b360",
+      "size_bytes": 272,
+      "tu_file": "src/source/baselib/system_exception_windows.cpp"
+    },
+    {
+      "name": "int_min",
+      "symbol": "?int_min@@YAKHK@Z",
+      "rva": "0x8373b470",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/system_exception_windows.cpp"
+    }
+  ]
+}

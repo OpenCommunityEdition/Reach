@@ -28,9 +28,26 @@ struct s_cui_property_value;
 class c_cui_component_context;
 class c_cui_update_context;
 
+class c_cui_component_context
+{
+public:
+    unsigned long get_milliseconds(void) const;
+    long get_resolution_name(void) const;
+    long get_theme_name(void) const;
+
+protected:
+    unsigned long m_milliseconds;
+    long m_resolution_name;
+    long m_theme_name;
+};
+
+template<typename t_element> class c_cui_list;
+
 class c_cui_component
 {
 public:
+    friend class c_cui_list<c_cui_component>;
+
     c_cui_component(s_cui_component_description const * description);
     virtual ~c_cui_component();
 

@@ -1,0 +1,1251 @@
+{
+  "cluster": "game_engine_survival_traits",
+  "description": "source/blamlib/game_engine_survival_traits.cpp (177 functions, 23600B .text)",
+  "tus": [
+    "src/source/blamlib/game_engine_survival_traits.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/game_engine_survival_traits.h"
+  ],
+  "functions": [
+    {
+      "name": "survival_wave_get_round",
+      "symbol": "?survival_wave_get_round@@YAJJ@Z",
+      "rva": "0x8343ce70",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "survival_wave_is_bonus",
+      "symbol": "?survival_wave_is_bonus@@YA_NJ@Z",
+      "rva": "0x8343ce88",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "survival_wave_is_initial",
+      "symbol": "?survival_wave_is_initial@@YA_NJ@Z",
+      "rva": "0x8343cea8",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "survival_wave_is_boss",
+      "symbol": "?survival_wave_is_boss@@YA_NJ@Z",
+      "rva": "0x8343cf10",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_wave_properties@c_game_engine_survival_variant",
+      "symbol": "?set_wave_properties@c_game_engine_survival_variant@@IAAXPBUs_survival_wave_properties_definition@@PAUs_survival_wave_properties@@@Z",
+      "rva": "0x8343cf40",
+      "size_bytes": 204,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "initialize@c_game_engine_survival_variant",
+      "symbol": "?initialize@c_game_engine_survival_variant@@UAAXXZ",
+      "rva": "0x8343d010",
+      "size_bytes": 952,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_bonus_lives_awarded@c_game_engine_survival_variant",
+      "symbol": "?set_bonus_lives_awarded@c_game_engine_survival_variant@@QAAXD@Z",
+      "rva": "0x8343d3c8",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_bonus_target@c_game_engine_survival_variant",
+      "symbol": "?set_bonus_target@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8343d400",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_shared_team_life_count@c_game_engine_survival_variant",
+      "symbol": "?set_shared_team_life_count@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8343d438",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_bonus_lives_on_elite_player_death@c_game_engine_survival_variant",
+      "symbol": "?set_bonus_lives_on_elite_player_death@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8343d470",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_enable_scenario_hazards@c_game_engine_survival_variant",
+      "symbol": "?set_enable_scenario_hazards@c_game_engine_survival_variant@@QAAX_N@Z",
+      "rva": "0x8343d4a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_enable_weapon_drops@c_game_engine_survival_variant",
+      "symbol": "?set_enable_weapon_drops@c_game_engine_survival_variant@@QAAX_N@Z",
+      "rva": "0x8343d4e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_enable_ammo_crates@c_game_engine_survival_variant",
+      "symbol": "?set_enable_ammo_crates@c_game_engine_survival_variant@@QAAX_N@Z",
+      "rva": "0x8343d518",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set@c_game_engine_survival_variant",
+      "symbol": "?set@c_game_engine_survival_variant@@QAAXPBUs_game_engine_survival_variant_definition@@@Z",
+      "rva": "0x8343d550",
+      "size_bytes": 912,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_spartan_traits@c_game_engine_survival_variant",
+      "symbol": "?set_spartan_traits@c_game_engine_survival_variant@@QAAXPBUs_game_engine_player_traits@@@Z",
+      "rva": "0x8343d8e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_elite_traits@c_game_engine_survival_variant",
+      "symbol": "?set_elite_traits@c_game_engine_survival_variant@@QAAXPBUs_game_engine_player_traits@@@Z",
+      "rva": "0x8343d918",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_ai_traits@c_game_engine_survival_variant",
+      "symbol": "?set_ai_traits@c_game_engine_survival_variant@@QAAXPBUs_game_engine_ai_traits@@@Z",
+      "rva": "0x8343d950",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_survival_variant",
+      "symbol": "?encode@c_game_engine_survival_variant@@UBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343d988",
+      "size_bytes": 456,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_survival_variant",
+      "symbol": "?decode@c_game_engine_survival_variant@@UAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343db50",
+      "size_bytes": 456,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_team_respawn_options@c_game_engine_survival_variant",
+      "symbol": "?get_team_respawn_options@c_game_engine_survival_variant@@UBAPBVc_game_engine_respawn_options@@W4e_multiplayer_team@@@Z",
+      "rva": "0x8343dd18",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_team_respawn_options@c_game_engine_survival_variant",
+      "symbol": "?get_team_respawn_options@c_game_engine_survival_variant@@QBAPBVc_game_engine_respawn_options@@W4e_campaign_team@@@Z",
+      "rva": "0x8343dd70",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_wave_properties@c_game_engine_survival_variant",
+      "symbol": "?get_wave_properties@c_game_engine_survival_variant@@IBAPBUs_survival_wave_properties@@J@Z",
+      "rva": "0x8343dda8",
+      "size_bytes": 228,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_wave_properties_writeable@c_game_engine_survival_variant",
+      "symbol": "?get_wave_properties_writeable@c_game_engine_survival_variant@@IAAPAUs_survival_wave_properties@@J@Z",
+      "rva": "0x8343de90",
+      "size_bytes": 228,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "initialize@s_custom_skull",
+      "symbol": "?initialize@s_custom_skull@@QAAXXZ",
+      "rva": "0x8343df78",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set@s_custom_skull",
+      "symbol": "?set@s_custom_skull@@QAAXPBUs_custom_skull_definition@@@Z",
+      "rva": "0x8343dfb8",
+      "size_bytes": 128,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@s_custom_skull",
+      "symbol": "?encode@s_custom_skull@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e038",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@s_custom_skull",
+      "symbol": "?decode@s_custom_skull@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e088",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "initialize@s_survival_wave_properties",
+      "symbol": "?initialize@s_survival_wave_properties@@QAAXXZ",
+      "rva": "0x8343e0d8",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@s_survival_wave_properties",
+      "symbol": "?encode@s_survival_wave_properties@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e168",
+      "size_bytes": 164,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@s_survival_wave_properties",
+      "symbol": "?decode@s_survival_wave_properties@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e210",
+      "size_bytes": 160,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "initialize@s_survival_round_properties",
+      "symbol": "?initialize@s_survival_round_properties@@QAAXXZ",
+      "rva": "0x8343e2b0",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@s_survival_round_properties",
+      "symbol": "?encode@s_survival_round_properties@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e300",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@s_survival_round_properties",
+      "symbol": "?decode@s_survival_round_properties@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e360",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "initialize@s_survival_bonus_round_properties",
+      "symbol": "?initialize@s_survival_bonus_round_properties@@QAAXXZ",
+      "rva": "0x8343e3c0",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@s_survival_bonus_round_properties",
+      "symbol": "?encode@s_survival_bonus_round_properties@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e408",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@s_survival_bonus_round_properties",
+      "symbol": "?decode@s_survival_bonus_round_properties@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e458",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "initialize@s_survival_set_properties",
+      "symbol": "?initialize@s_survival_set_properties@@QAAXXZ",
+      "rva": "0x8343e4a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@s_survival_set_properties",
+      "symbol": "?encode@s_survival_set_properties@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e4d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@s_survival_set_properties",
+      "symbol": "?decode@s_survival_set_properties@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e508",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_wave_squad_advance_type@@@Z",
+      "rva": "0x8343e538",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@QBA?AW4e_campaign_difficulty_level@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@QBA?AW4e_campaign_difficulty_level@@XZ",
+      "rva": "0x8343e558",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QAAXW4e_survival_variant_flags@@_N@Z",
+      "rva": "0x8343e570",
+      "size_bytes": 216,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e648",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e6a0",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@@@QAAXD@Z",
+      "rva": "0x8343e6f0",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e780",
+      "size_bytes": 92,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e7e0",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@@@QAAXD@Z",
+      "rva": "0x8343e830",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e8c0",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e918",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QAAXK@Z",
+      "rva": "0x8343e960",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343e9f0",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343ea48",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@@@QAAXF@Z",
+      "rva": "0x8343ea98",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_campaign_difficulty_level_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343eb28",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_campaign_difficulty_level_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343eb80",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_campaign_difficulty_level_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXW4e_campaign_difficulty_level@@@Z",
+      "rva": "0x8343ebc8",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343ec58",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343ecb0",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXE@Z",
+      "rva": "0x8343ed00",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343ed90",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343ede8",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXD@Z",
+      "rva": "0x8343ee38",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343eec8",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343ef20",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXF@Z",
+      "rva": "0x8343ef70",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f000",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f058",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXF@Z",
+      "rva": "0x8343f0a8",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f138",
+      "size_bytes": 92,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f198",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXF@Z",
+      "rva": "0x8343f1e8",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f278",
+      "size_bytes": 92,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f2d8",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXF@Z",
+      "rva": "0x8343f328",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_extra_life_score_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f3b8",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_extra_life_score_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f410",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_extra_life_score_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXF@Z",
+      "rva": "0x8343f460",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f4f0",
+      "size_bytes": 92,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f550",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXF@Z",
+      "rva": "0x8343f5a0",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "encode@c_game_engine_option",
+      "symbol": "?encode@?$c_game_engine_option@Uc_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f630",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "decode@c_game_engine_option",
+      "symbol": "?decode@?$c_game_engine_option@Uc_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343f688",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_value@c_game_engine_option",
+      "symbol": "?set_value@?$c_game_engine_option@Uc_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAAXF@Z",
+      "rva": "0x8343f6d8",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_survival_round_properties@@$02@@QAAAAUs_survival_round_properties@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_survival_round_properties@@$02@@QAAAAUs_survival_round_properties@@J@Z",
+      "rva": "0x8343f768",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_custom_skull@@$02@@QAAAAUs_custom_skull@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_custom_skull@@$02@@QAAAAUs_custom_skull@@J@Z",
+      "rva": "0x8343f7f0",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@Vc_game_engine_team_options_team@@$07@@QAAAAVc_game_engine_team_options_team@@H@Z",
+      "symbol": "??$?AH@?$s_static_array@Vc_game_engine_team_options_team@@$07@@QAAAAVc_game_engine_team_options_team@@H@Z",
+      "rva": "0x8343f878",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_flags@V",
+      "symbol": "??$write_flags@V?$c_flags@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343f900",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_flags@V",
+      "symbol": "??$read_flags@V?$c_flags@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343f948",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_flags@V",
+      "symbol": "??$write_flags@V?$c_flags@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343f990",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343f9d8",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_flags@V",
+      "symbol": "??$read_flags@V?$c_flags@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343fa88",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343fad0",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8343fb90",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x8343fbd8",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x8343fc60",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x8343fc70",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x8343fcf8",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x8343fd08",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@@@QBAPBDXZ",
+      "rva": "0x8343fd90",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_wave_squad_count_game_engine_option_metadata",
+      "symbol": "?get_name@c_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@SAPBDXZ",
+      "rva": "0x8343fdc0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@@@QAA_NXZ",
+      "rva": "0x8343fdd0",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@@@QBAPBDXZ",
+      "rva": "0x8343fed8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_possible_wave_squad_game_engine_option_metadata",
+      "symbol": "?get_name@c_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@SAPBDXZ",
+      "rva": "0x8343ff08",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@@@QAA_NXZ",
+      "rva": "0x8343ff18",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0IC@H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x83440028",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0IC@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83440120",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QBAPBDXZ",
+      "rva": "0x83440218",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_skull_flags_game_engine_option_metadata",
+      "symbol": "?get_name@c_skull_flags_game_engine_option_metadata@@SAPBDXZ",
+      "rva": "0x83440248",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QAA_NXZ",
+      "rva": "0x83440258",
+      "size_bytes": 272,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0CAAAB@K@c_bitstream@@QAAXPBDK@Z",
+      "rva": "0x83440368",
+      "size_bytes": 252,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0CAAAB@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83440468",
+      "size_bytes": 252,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@@@QBAPBDXZ",
+      "rva": "0x83440568",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_duration_seconds_game_engine_option_metadata",
+      "symbol": "?get_name@c_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@SAPBDXZ",
+      "rva": "0x83440598",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@@@QAA_NXZ",
+      "rva": "0x834405a8",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0OBB@H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x834406b0",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0OBB@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x834407a8",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_campaign_difficulty_level_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x834408a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_campaign_difficulty_level_game_engine_option_metadata",
+      "symbol": "?get_name@c_campaign_difficulty_level_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x834408d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_campaign_difficulty_level_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x834408e0",
+      "size_bytes": 256,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_campaign_difficulty_level_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x834409e0",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$04H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x834409e8",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$04@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83440ae0",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83440bd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_set_count_game_engine_option_metadata",
+      "symbol": "?get_name@c_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x83440c08",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83440c18",
+      "size_bytes": 260,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0MJ@H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x83440d20",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0MJ@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83440e18",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83440f10",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_bonus_lives_awarded_game_engine_option_metadata",
+      "symbol": "?get_name@c_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x83440f40",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83440f50",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0L@H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x83441058",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0L@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83441150",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83441248",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_bonus_target_game_engine_option_metadata",
+      "symbol": "?get_name@c_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x83441278",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83441288",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0IAAA@H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x83441390",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0IAAA@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83441488",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83441580",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_bonus_lives_on_elite_player_death_game_engine_option_metadata",
+      "symbol": "?get_name@c_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x834415b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x834415c0",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x834416c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_shared_team_life_count_game_engine_option_metadata",
+      "symbol": "?get_name@c_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x834416f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83441708",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0GG@H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x83441818",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0GG@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83441910",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83441a08",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_elite_life_count_game_engine_option_metadata",
+      "symbol": "?get_name@c_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x83441a38",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83441a48",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_extra_life_score_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83441b58",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_extra_life_score_target_game_engine_option_metadata",
+      "symbol": "?get_name@c_extra_life_score_target_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x83441b88",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_extra_life_score_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83441b98",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_extra_life_score_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83441ca0",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83441ca8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_maximum_lives_game_engine_option_metadata",
+      "symbol": "?get_name@c_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x83441cd8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83441ce8",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$0GF@H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x83441df8",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "read_valid_index",
+      "symbol": "??$read_valid_index@$0GF@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x83441ef0",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_game_engine_option",
+      "symbol": "?get_name@?$c_game_engine_option@Uc_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAPBDXZ",
+      "rva": "0x83441fe8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "get_name@c_generator_count_game_engine_option_metadata",
+      "symbol": "?get_name@c_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@SAPBDXZ",
+      "rva": "0x83442018",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "validate@c_game_engine_option",
+      "symbol": "?validate@?$c_game_engine_option@Uc_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QAA_NXZ",
+      "rva": "0x83442028",
+      "size_bytes": 264,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "write_valid_index",
+      "symbol": "??$write_valid_index@$03H@c_bitstream@@QAAXPBDH@Z",
+      "rva": "0x83442130",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@Vc_game_engine_team_options_team@@$07@@SA_NH@Z",
+      "rva": "0x83442228",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83442268",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@SA?AW4e_wave_squad_advance_type@@H@Z",
+      "rva": "0x83442278",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@SAEK@Z",
+      "rva": "0x83442288",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83442298",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83442300",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fd0a90",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fd0b30",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fd0b60",
+      "size_bytes": 476,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fd0d40",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fd0d58",
+      "size_bytes": 892,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fd10d8",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fd1208",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fd1220",
+      "size_bytes": 108,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fd1290",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/game_engine_survival_traits.cpp"
+    }
+  ]
+}

@@ -59,6 +59,7 @@ enum e_campaign_id
 
 enum e_map_id
 {
+    _map_id_campaign_epilogue = 5075,
     _map_id_use_scenario_path = -2,
     _map_id_none = -1,
     k_map_id_none = -1
@@ -66,7 +67,10 @@ enum e_map_id
 
 enum e_campaign_difficulty_level
 {
+    _campaign_difficulty_level_easy = 0,
     _campaign_difficulty_level_normal = 1,
+    _campaign_difficulty_level_hard = 2,
+    _campaign_difficulty_level_impossible = 3,
     k_campaign_difficulty_levels_count = 4
 };
 
@@ -217,7 +221,11 @@ struct s_game_options
     e_map_id map_id;
     char scenario_path[260];
     char campaign_insertion_zone_set_name[128];
+    union
+    {
     unsigned char m_pad_F9B8[4];
+        bool load_level_only;
+    };
     long field_F9BC;
     bool record_saved_film;
     unsigned char m_pad_F9C1[3];
@@ -256,6 +264,7 @@ struct s_game_options
 extern c_flags_no_init<e_multiplayer_team, unsigned long, 16> const & matchmaking_valid_teams_mask(void); // placeholder if needed
 extern e_multiplayer_team operator++(e_multiplayer_team & value, int);
 extern e_multiplayer_team & operator++(e_multiplayer_team & value);
+extern void assert_game_options_verify(s_game_options const * options);
 extern void game_options_new(s_game_options * options);
 extern bool game_options_verify(s_game_options const * options, char * error_string, long error_string_length);
 extern s_game_options const * game_options_get(void);

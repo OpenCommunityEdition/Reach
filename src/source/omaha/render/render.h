@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "graphicslib\render_globals.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */

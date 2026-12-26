@@ -10,6 +10,12 @@
 
 /* ---------- constants */
 
+enum e_mesh_flags
+{
+    _mesh_flag_unindexed_bit = 4,
+    _mesh_flag_has_fur_bit = 6,
+};
+
 /* ---------- definitions */
 
 struct geometry_block_info
@@ -41,6 +47,36 @@ struct s_compression_info
     unsigned char unknown_2C[0x34 - 0x2C];
 };
 
+struct geometry_material
+{
+    s_tag_reference render_method;
+    unsigned char unknown_10[0x1C];
+};
+
+struct s_part
+{
+    short render_method_index;
+    short transparent_sorting_index;
+    long index_start;
+    long index_count;
+    short subpart_start;
+    short subpart_count;
+    char part_type;
+    char specialized_render;
+    unsigned short flags;
+    unsigned short budget_vertex_count;
+    short tessellation;
+};
+
+struct s_subpart
+{
+    long index_start;
+    long index_count;
+    unsigned short part_index;
+    unsigned short budget_vertex_count;
+    long analytical_light_index;
+};
+
 struct s_mesh
 {
     union
@@ -50,6 +86,15 @@ struct s_mesh
             s_tag_block parts;
             s_tag_block subparts;
             unsigned short vertex_buffer_indices[k_number_of_vertex_buffer_usages];
+            short index_buffer_index;
+            short index_buffer_tessellation;
+            unsigned short flags;
+            unsigned char rigid_node_index;
+            unsigned char vertex_type;
+            unsigned char prt_vertex_type;
+            unsigned char lighting_policy;
+            unsigned char index_buffer_type;
+            unsigned char pad_33;
         };
     unsigned char unknown_00[0x34];
     };
@@ -57,11 +102,27 @@ struct s_mesh
     unsigned char unknown_40[0x5C - 0x40];
 };
 
+struct s_per_mesh_node_map
+{
+    s_tag_block node_map;
+};
+
 struct s_render_geometry
 {
     unsigned long runtime_flags;
     s_tag_block meshes;
     s_tag_block compression_infos;
+    s_tag_block part_sorting_positions;
+    s_tag_block user_data;
+    s_tag_block per_mesh_temporary;
+    unsigned char pad_40[0x0C];
+    s_tag_block per_mesh_node_map;
+    s_tag_block per_mesh_subpart_visibility;
+    s_tag_block per_mesh_prt_data;
+    s_tag_block per_instance_lightmap_texcoords;
+    s_tag_block per_instance_lightmap_texcoords_vertex_buffer;
+    s_tag_block water_bounding_boxes;
+    unsigned char api_resource[8];
 };
 
 /* ---------- prototypes */

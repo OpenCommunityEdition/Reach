@@ -20,7 +20,11 @@ private:
 
 /* ---------- prototypes */
 
+extern void render_debug_frame_render(void);
+
 /* ---------- globals */
+
+extern bool render_debug_pix_events;
 
 /* ---------- public code */
 

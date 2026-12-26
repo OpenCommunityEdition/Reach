@@ -12,6 +12,8 @@
 enum e_rigid_body_size
 {
     k_rigid_body_size_count = 0,
+    _rigid_body_size_tiny = 1,
+    _rigid_body_size_small = 2,
 };
 
 /* ---------- definitions */
@@ -176,6 +178,8 @@ public:
     bool make_space_for_new_impact(float score, long object_index);
     void add_impact(long impact_index);
     long find_impact_which_includes_contact(c_impact::s_contact_description const * description, bool exact) const;
+
+    void update_phantoms(bool active);
 
     long get_impact_count(void) const
     {

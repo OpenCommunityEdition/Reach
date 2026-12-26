@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\ai\activities.h"
+#include "omaha\ai\ai_actions.h"
 #include "omaha\ai\ai_object_interaction.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
@@ -57,6 +58,13 @@ struct actor_datum
             unsigned char clump_data_00[0x7C];
             long clump_index;
         };
+        struct
+        {
+            unsigned char pad_000_to_004[0x4];
+            unsigned short actor_type;
+            unsigned char pad_006[0x2A0 - 0x6];
+            short current_behavior_layer;
+        };
         s_actor_obstacles_data obstacles;
         s_actor_meta_data meta;
         struct
@@ -69,6 +77,19 @@ struct actor_datum
             union
             {
             unsigned char pad_40[0x454 - 0x40];
+                struct
+                {
+                    unsigned char m_data_40[0x32A - 0x40];
+                    short combat_status;
+                    unsigned char m_data_32C[0x345 - 0x32C];
+                    bool flying;
+                    unsigned char m_data_346[0x38C - 0x346];
+                    real_point3d head_position;
+                    unsigned char m_data_398[0x3D0 - 0x398];
+                    bool vehicle_driver;
+                    unsigned char m_data_3D1[0x3DC - 0x3D1];
+                    unsigned short vehicle_type;
+                };
                 struct
                 {
                     unsigned char pad_40_to_398[0x398 - 0x40];
@@ -99,6 +120,17 @@ struct actor_datum
     union
     {
     unsigned char pad_57C[0xCE0 - 0x57C];
+        struct
+        {
+            unsigned char m_data_57C[0x794 - 0x57C];
+            c_ai_action action;
+            unsigned char m_data_7CC[0x98C - 0x7CC];
+            float ground_vehicle_throttle;
+            unsigned char m_data_990[0x9A8 - 0x990];
+            float flying_vehicle_throttle;
+            unsigned char m_data_9AC[0xCC4 - 0x9AC];
+            long command_script_index;
+        };
         struct
         {
             unsigned char pad_57C_to_5C0[0x5C0 - 0x57C];

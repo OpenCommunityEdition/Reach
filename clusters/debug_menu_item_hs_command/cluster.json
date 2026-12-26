@@ -1,0 +1,33 @@
+{
+  "cluster": "debug_menu_item_hs_command",
+  "description": "source/omaha/interface/debug_menu/debug_menu_item_hs_command.cpp (3 functions, 436B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_item_hs_command.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/debug_menu/debug_menu_item_hs_command.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_item_hs_command_ctor",
+      "symbol": "??0c_debug_menu_item_hs_command@@QAA@PAVc_debug_menu@@PBD1@Z",
+      "rva": "0x84bb4d90",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_hs_command.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_item_hs_command",
+      "symbol": "?notify_selected@c_debug_menu_item_hs_command@@UAAXXZ",
+      "rva": "0x84bb4ee0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_hs_command.cpp"
+    },
+    {
+      "name": "get_enabled_color@c_debug_menu_item_hs_command",
+      "symbol": "?get_enabled_color@c_debug_menu_item_hs_command@@UAAPBTargb_color@@XZ",
+      "rva": "0x84bb4f38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_hs_command.cpp"
+    }
+  ]
+}

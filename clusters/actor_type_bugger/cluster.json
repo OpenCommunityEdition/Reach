@@ -1,0 +1,43 @@
+{
+  "cluster": "actor_type_bugger",
+  "description": "Group uncover behavior selection, activation, timing and registration (4 functions, 992B .text)",
+  "tus": [
+    "src/source/omaha/ai/actor_type_bugger.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actor_type_bugger.h",
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/behavior.h",
+    "src/source/omaha/ai/clump.h"
+  ],
+  "functions": [
+    {
+      "name": "behavior_bugger_group_uncover_get_desire",
+      "symbol": "?behavior_bugger_group_uncover_get_desire@@YAFJPBUs_behavior_input@@PBUs_behavior_arguments@@@Z",
+      "rva": "0x839a9820",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/ai/actor_type_bugger.cpp"
+    },
+    {
+      "name": "behavior_bugger_group_uncover_activate",
+      "symbol": "?behavior_bugger_group_uncover_activate@@YA_NJPAVc_behavior_state@@@Z",
+      "rva": "0x839a99d0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/ai/actor_type_bugger.cpp"
+    },
+    {
+      "name": "behavior_bugger_group_uncover_next",
+      "symbol": "?behavior_bugger_group_uncover_next@@YAFJPAVc_behavior_state@@0@Z",
+      "rva": "0x839a9b10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/ai/actor_type_bugger.cpp"
+    },
+    {
+      "name": "__Ebugger_group_uncover_behavior",
+      "symbol": "??__Ebugger_group_uncover_behavior@@YAXXZ",
+      "rva": "0x8500d608",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/actor_type_bugger.cpp"
+    }
+  ]
+}

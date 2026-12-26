@@ -16,6 +16,39 @@ enum
     k_max_object_space_offset_node_count = 16,
 };
 
+enum e_animation_blend_screen_variable_source
+{
+    _animation_blend_screen_variable_source_none = 0,
+    _animation_blend_screen_variable_source_object_function,
+    _animation_blend_screen_variable_source_horizontal_test,
+    _animation_blend_screen_variable_source_vertical_test,
+    _animation_blend_screen_variable_source_aim_yaw,
+    _animation_blend_screen_variable_source_aim_pitch,
+    _animation_blend_screen_variable_source_look_yaw,
+    _animation_blend_screen_variable_source_look_pitch,
+    _animation_blend_screen_variable_source_object_yaw,
+    _animation_blend_screen_variable_source_object_pitch,
+    _animation_blend_screen_variable_source_acceleration_yaw,
+    _animation_blend_screen_variable_source_acceleration_pitch,
+    _animation_blend_screen_variable_source_fp_pitch = 39,
+    _animation_blend_screen_variable_source_fp_turn,
+    _animation_blend_screen_variable_source_owner_variable_41,
+    _animation_blend_screen_variable_source_owner_variable_42,
+    k_animation_blend_screen_variable_source_count,
+};
+
+enum e_animation_blend_screen_weight_source
+{
+    _animation_blend_screen_weight_source_none = 0,
+    _animation_blend_screen_weight_source_object_function,
+    _animation_blend_screen_weight_source_acceleration_magnitude,
+    _animation_blend_screen_weight_source_animation_function_0 = 4,
+    _animation_blend_screen_weight_source_animation_function_1,
+    _animation_blend_screen_weight_source_animation_function_2,
+    _animation_blend_screen_weight_source_animation_function_3,
+    k_animation_blend_screen_weight_source_count = 20,
+};
+
 enum e_animation_frame_info_types
 {
     _animation_frame_info_type_none = 0,

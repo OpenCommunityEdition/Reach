@@ -1,0 +1,152 @@
+{
+  "cluster": "interface",
+  "description": "source/omaha/interface/interface.cpp (19 functions, 3264B .text)",
+  "tus": [
+    "src/source/omaha/interface/interface.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/color_table_group.h",
+    "src/source/omaha/cutscene/cinematics.h",
+    "src/source/omaha/interface/first_person_weapons.h",
+    "src/source/omaha/interface/interface.h",
+    "src/source/omaha/interface/interface_constants.h",
+    "src/source/omaha/interface/user_interface_objectives.h",
+    "src/source/omaha/main/console.h",
+    "src/source/omaha/text/draw_string.h"
+  ],
+  "functions": [
+    {
+      "name": "interface_initialize",
+      "symbol": "?interface_initialize@@YAXXZ",
+      "rva": "0x8492c280",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_initialize_for_new_map",
+      "symbol": "?interface_initialize_for_new_map@@YAXXZ",
+      "rva": "0x8492c2a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_dispose_from_old_map",
+      "symbol": "?interface_dispose_from_old_map@@YAXXZ",
+      "rva": "0x8492c2d0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_dispose",
+      "symbol": "?interface_dispose@@YAXXZ",
+      "rva": "0x8492c2f8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_get_tag_index",
+      "symbol": "?interface_get_tag_index@@YAJF@Z",
+      "rva": "0x8492c320",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_get_rgb_color",
+      "symbol": "?interface_get_rgb_color@@YAPATargb_color@@FFPAT1@@Z",
+      "rva": "0x8492c3f8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_get_real_argb_color",
+      "symbol": "?interface_get_real_argb_color@@YAPATargb_color@@FFPAT1@@Z",
+      "rva": "0x8492c498",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_set_bitmap_text_draw_mode",
+      "symbol": "?interface_set_bitmap_text_draw_mode@@YAXPAVc_draw_string@@W4e_font_id@@W4e_text_style@@W4e_text_justification@@KFF@Z",
+      "rva": "0x8492c618",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_draw_fullscreen_overlays",
+      "symbol": "?interface_draw_fullscreen_overlays@@YAXXZ",
+      "rva": "0x8492c6c8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "interface_splitscreen_render",
+      "symbol": "?interface_splitscreen_render@@YAXXZ",
+      "rva": "0x8492c7d8",
+      "size_bytes": 1200,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8502e990",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8502e9c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8502e9f0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8502eb58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8502eb88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8502ebb8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8502ebe8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8502ec18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8502ec48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/interface.cpp"
+    }
+  ]
+}

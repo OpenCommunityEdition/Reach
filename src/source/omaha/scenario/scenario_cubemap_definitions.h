@@ -33,6 +33,9 @@ struct s_scenario_cubemap
 
 struct s_structure_cluster_cubemap_info
 {
+    s_cubemap_reference_point * get_reference(long reference_index);
+    s_cubemap_reference_point const * get_reference(long reference_index) const;
+
     short scenario_cubemap_index;
     short cubemap_bitmap_index;
     s_tag_block reference_points;

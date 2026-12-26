@@ -21,6 +21,7 @@ enum e_window_index
 enum e_surface;
 enum e_output_user_index;
 union short_rectangle2d;
+struct s_event_record;
 
 class c_window_manager
 {
@@ -39,6 +40,7 @@ public:
     void prepare_for_tag_reload(void);
     bool get_fading(void) const;
 
+    void handle_global_controller_event(s_event_record const * event);
     bool controller_input_should_be_suppressed(e_controller_index controller_index);
 };
 
@@ -50,8 +52,16 @@ extern e_window_index user_interface_get_window_for_local_output_user(e_output_u
 extern e_window_index user_interface_get_window_for_controller(e_controller_index controller_index);
 extern c_window_manager * window_manager_get(void);
 
+extern e_window_index operator++(e_window_index & window_index, int);
+
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline e_window_index & operator++(e_window_index & value)
+{
+    value = static_cast<e_window_index>(value + 1);
+    return value;
+}
 
 #endif // __USER_INTERFACE_WINDOW_MANAGER_H__

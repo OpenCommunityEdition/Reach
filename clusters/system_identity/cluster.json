@@ -1,0 +1,62 @@
+{
+  "cluster": "system_identity",
+  "description": "source/baselib/system_identity.cpp (7 functions, 432B .text)",
+  "tus": [
+    "src/source/baselib/system_identity.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_identity.h",
+    "src/source/foundation/baselib/multithreading/datatypes/initialization_lock.h"
+  ],
+  "functions": [
+    {
+      "name": "system_get_system_identifier",
+      "symbol": "?system_get_system_identifier@@YAXPADJ@Z",
+      "rva": "0x837290c0",
+      "size_bytes": 148,
+      "tu_file": "src/source/baselib/system_identity.cpp"
+    },
+    {
+      "name": "system_set_console_user_name",
+      "symbol": "?system_set_console_user_name@@YAXPBD@Z",
+      "rva": "0x83729158",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/system_identity.cpp"
+    },
+    {
+      "name": "system_get_console_user_name",
+      "symbol": "?system_get_console_user_name@@YA_NPADJ@Z",
+      "rva": "0x83729198",
+      "size_bytes": 128,
+      "tu_file": "src/source/baselib/system_identity.cpp"
+    },
+    {
+      "name": "is_empty@s_static_string",
+      "symbol": "?is_empty@?$s_static_string@$0BAE@@@QBA_NXZ",
+      "rva": "0x83729218",
+      "size_bytes": 36,
+      "tu_file": "src/source/baselib/system_identity.cpp"
+    },
+    {
+      "name": "max_length@s_static_string",
+      "symbol": "?max_length@?$s_static_string@$0BAE@@@SAJXZ",
+      "rva": "0x83729240",
+      "size_bytes": 8,
+      "tu_file": "src/source/baselib/system_identity.cpp"
+    },
+    {
+      "name": "get_const@t_initialization_lock",
+      "symbol": "?get_const@?$t_initialization_lock@Us_system_identity_globals@@@@QBAPBUs_system_identity_globals@@XZ",
+      "rva": "0x83729248",
+      "size_bytes": 40,
+      "tu_file": "src/source/baselib/system_identity.cpp"
+    },
+    {
+      "name": "get_writable_UNSAFE@t_initialization_lock",
+      "symbol": "?get_writable_UNSAFE@?$t_initialization_lock@Us_system_identity_globals@@@@QAAPAUs_system_identity_globals@@XZ",
+      "rva": "0x83729270",
+      "size_bytes": 12,
+      "tu_file": "src/source/baselib/system_identity.cpp"
+    }
+  ]
+}

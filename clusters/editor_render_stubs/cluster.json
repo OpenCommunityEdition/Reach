@@ -1,0 +1,33 @@
+{
+  "cluster": "editor_render_stubs",
+  "description": "source/omaha/editor/editor_render_stubs.cpp (3 functions, 24B .text)",
+  "tus": [
+    "src/source/omaha/editor/editor_render_stubs.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/editor/editor_render_stubs.h"
+  ],
+  "functions": [
+    {
+      "name": "editor_render_debug",
+      "symbol": "?editor_render_debug@@YAXXZ",
+      "rva": "0x82640000",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_render_stubs.cpp"
+    },
+    {
+      "name": "editor_render_scene",
+      "symbol": "?editor_render_scene@@YAXJ@Z",
+      "rva": "0x82640008",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_render_stubs.cpp"
+    },
+    {
+      "name": "editor_render_ui",
+      "symbol": "?editor_render_ui@@YAXW4e_window_index@@PBTshort_rectangle2d@@@Z",
+      "rva": "0x82640010",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/editor/editor_render_stubs.cpp"
+    }
+  ]
+}

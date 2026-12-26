@@ -1,0 +1,98 @@
+{
+  "cluster": "vehicle_type_boat",
+  "description": "Boat steering, throttle, engine physics and object functions (12 functions, 3208B .text)",
+  "tus": [
+    "src/source/objectslib/vehicle_type_boat.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/boat_engine_definitions.h",
+    "src/source/omaha/units/vehicle_boat_definitions.h",
+    "src/source/omaha/units/vehicle_type_boat.h"
+  ],
+  "functions": [
+    {
+      "name": "reset@c_vehicle_type_boat",
+      "symbol": "?reset@c_vehicle_type_boat@@QAAXJ@Z",
+      "rva": "0x82ce0e60",
+      "size_bytes": 92,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "adjust_gravity@c_vehicle_type_boat",
+      "symbol": "?adjust_gravity@c_vehicle_type_boat@@QAAXJPAM@Z",
+      "rva": "0x82ce0ec0",
+      "size_bytes": 100,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "update_control@c_vehicle_type_boat",
+      "symbol": "?update_control@c_vehicle_type_boat@@QAAXJ@Z",
+      "rva": "0x82ce0f28",
+      "size_bytes": 676,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "calculate_throttle",
+      "symbol": "?calculate_throttle@@YAPBTvector3d@@JPAT1@@Z",
+      "rva": "0x82ce11d0",
+      "size_bytes": 80,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "update_physics@c_vehicle_type_boat",
+      "symbol": "?update_physics@c_vehicle_type_boat@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z",
+      "rva": "0x82ce1220",
+      "size_bytes": 696,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "should_override_deactivation@c_vehicle_type_boat",
+      "symbol": "?should_override_deactivation@c_vehicle_type_boat@@QAA_NJ@Z",
+      "rva": "0x82ce14d8",
+      "size_bytes": 104,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "compute_function_value@c_vehicle_type_boat",
+      "symbol": "?compute_function_value@c_vehicle_type_boat@@QAA_NJJPAMPA_N@Z",
+      "rva": "0x82ce1540",
+      "size_bytes": 952,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "get_engine@c_vehicle_type_boat",
+      "symbol": "?get_engine@c_vehicle_type_boat@@QBAPBUs_vehicle_engine@@J@Z",
+      "rva": "0x82ce18f8",
+      "size_bytes": 20,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f39390",
+      "size_bytes": 48,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f393c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f393f0",
+      "size_bytes": 360,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84f39558",
+      "size_bytes": 32,
+      "tu_file": "src/source/objectslib/vehicle_type_boat.cpp"
+    }
+  ]
+}

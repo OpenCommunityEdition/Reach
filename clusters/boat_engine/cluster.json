@@ -1,0 +1,76 @@
+{
+  "cluster": "boat_engine",
+  "description": "source/blamlib/boat_engine.cpp (9 functions, 3748B .text)",
+  "tus": [
+    "src/source/blamlib/boat_engine.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/boat_engine_definitions.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "boat_engine_update",
+      "symbol": "?boat_engine_update@@YAXJMMMPBUmatrix3x3@@PBTreal_point3d@@PBUreal_matrix4x3@@PBUs_boat_engine_definition@@PAM@Z",
+      "rva": "0x832c1d20",
+      "size_bytes": 2960,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_boat_flags@s_boat_engine_definition@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_boat_flags@s_boat_engine_definition@@@Z",
+      "rva": "0x832c28b0",
+      "size_bytes": 180,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_boat_flags@s_boat_engine_definition@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_boat_flags@s_boat_engine_definition@@@Z",
+      "rva": "0x832c2968",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_boat_flags@s_boat_engine_definition@@E$00Us_default_enum_string_resolver@@@@CAEW4e_boat_flags@s_boat_engine_definition@@@Z",
+      "rva": "0x832c29b0",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "__Ek_quarter_circle",
+      "symbol": "??__Ek_quarter_circle@@YAXXZ",
+      "rva": "0x84fa5398",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fa53b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fa53e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fa5410",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84fa5578",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/boat_engine.cpp"
+    }
+  ]
+}

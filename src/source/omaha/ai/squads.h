@@ -43,6 +43,16 @@ struct squad_actor_iterator
     bool living_only;
 };
 
+struct squad_create_options
+{
+    long squad_template_index;
+    short initial_objective_index;
+    short initial_task_index;
+    short initial_state;
+    short flags;
+    bool unknown_0C;
+};
+
 struct scenario;
 struct s_squad_definition;
 struct s_spawn_point_definition;
@@ -54,6 +64,8 @@ extern long squad_get_by_name(scenario const * scenario_ptr, char const * name);
 extern __declspec(thread) struct s_data_array * squad_data;
 
 extern bool squad_datum_available_to_current_thread(void);
+extern void squad_clear_create_options(squad_create_options * options);
+extern void squad_create(long squad_index, squad_create_options const * options);
 extern bool squad_activate(long squad_index);
 extern void squad_actor_iterator_new(squad_actor_iterator * iterator, long squad_index, bool living_only);
 extern struct actor_datum * squad_actor_iterator_next(squad_actor_iterator * iterator);

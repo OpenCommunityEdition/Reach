@@ -1,0 +1,48 @@
+{
+  "cluster": "first_person_animation",
+  "description": "source/omaha/interface/first_person_animation.cpp (4 functions, 4448B .text)",
+  "tus": [
+    "src/source/omaha/interface/first_person_animation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation.h",
+    "src/source/omaha/animations/animation_constants.h",
+    "src/source/omaha/animations/animation_graph.h",
+    "src/source/omaha/animations/animation_manager.h",
+    "src/source/omaha/animations/mixing_board/channels/animation_channel.h",
+    "src/source/omaha/interface/first_person_animation.h",
+    "src/source/omaha/interface/first_person_weapons.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/units/unit_animation.h"
+  ],
+  "functions": [
+    {
+      "name": "first_person_animation_update_data_driven_mixing_board",
+      "symbol": "?first_person_animation_update_data_driven_mixing_board@@YAXJW4e_output_user_index@@JPBVc_animation_manager@@V?$c_enum@W4e_mixing_board_indices@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84a0a9a8",
+      "size_bytes": 956,
+      "tu_file": "src/source/omaha/interface/first_person_animation.cpp"
+    },
+    {
+      "name": "first_person_animation_update_data_driven_blend_screen",
+      "symbol": "?first_person_animation_update_data_driven_blend_screen@@YAXJW4e_output_user_index@@JPBVc_animation_manager@@PAVc_pose_blend_channel@@@Z",
+      "rva": "0x84a0ad68",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/interface/first_person_animation.cpp"
+    },
+    {
+      "name": "first_person_animation_get_variable_value",
+      "symbol": "?first_person_animation_get_variable_value@@YAMJW4e_output_user_index@@JJW4e_animation_blend_screen_variable_source@@J@Z",
+      "rva": "0x84a0b150",
+      "size_bytes": 996,
+      "tu_file": "src/source/omaha/interface/first_person_animation.cpp"
+    },
+    {
+      "name": "first_person_animation_get_weight_value",
+      "symbol": "?first_person_animation_get_weight_value@@YAMJW4e_output_user_index@@JPBVc_animation_manager@@JW4e_animation_blend_screen_weight_source@@J@Z",
+      "rva": "0x84a0b538",
+      "size_bytes": 1496,
+      "tu_file": "src/source/omaha/interface/first_person_animation.cpp"
+    }
+  ]
+}

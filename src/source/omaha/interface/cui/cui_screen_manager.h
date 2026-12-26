@@ -27,6 +27,7 @@ public:
     void close_in_category(e_window_index window_index, e_cui_screen_category category);
     void close_all_in_category(e_cui_screen_category category);
     c_cui_screen_widget * get_active_in_category(e_window_index window_index, e_cui_screen_category category);
+    c_cui_screen_widget * get_topmost(e_window_index window_index) const;
     unsigned long get_milliseconds(void) const;
 };
 

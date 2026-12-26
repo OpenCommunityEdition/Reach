@@ -26,5 +26,7 @@ extern void unit_scripting_limit_lipsync_to_mouth_only(long unit_index, bool lim
 
 /* ---------- public code */
 
+extern bool unit_scripting_has_any_equipment(long unit_index);
+
 #endif // __UNIT_SCRIPTING_H__
 

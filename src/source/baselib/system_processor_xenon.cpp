@@ -1,31 +1,11 @@
-/* ---------- headers */
-
 #include "baselib\system_processor_xenon.h"
 
-/* ---------- constants */
+long system_processor_get_physical_count(void)
+{
+    return 3;
+}
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// long system_processor_get_physical_count(void);
-// long system_processor_get_logical_count(void);
-
-//long system_processor_get_physical_count(void)
-//{
-//    mangled_ppc("?system_processor_get_physical_count@@YAJXZ");
-//};
-
-//long system_processor_get_logical_count(void)
-//{
-//    mangled_ppc("?system_processor_get_logical_count@@YAJXZ");
-//};
-
+long system_processor_get_logical_count(void)
+{
+    return 6;
+}

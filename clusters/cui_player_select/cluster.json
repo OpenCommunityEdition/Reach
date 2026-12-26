@@ -1,0 +1,65 @@
+{
+  "cluster": "cui_player_select",
+  "description": "source/omaha/interface/cui/cui_player_select.cpp (7 functions, 712B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_player_select.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/player_select_pipe_component.h",
+    "src/source/omaha/interface/cui/cui_input_event.h",
+    "src/source/omaha/interface/cui/cui_player_select.h",
+    "src/source/omaha/interface/cui/cui_screen_reference.h",
+    "src/source/omaha/interface/user_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "c_cui_player_select_parameters_ctor",
+      "symbol": "??0c_cui_player_select_parameters@@QAA@XZ",
+      "rva": "0x84956b90",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp"
+    },
+    {
+      "name": "s_cui_player_select_parameters_ctor",
+      "symbol": "??0s_cui_player_select_parameters@@QAA@XZ",
+      "rva": "0x84956be0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp"
+    },
+    {
+      "name": "c_cui_player_select_parameters_ctor",
+      "symbol": "??0c_cui_player_select_parameters@@QAA@Us_player_identifier@@PBUs_player_configuration@@@Z",
+      "rva": "0x84956c10",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp"
+    },
+    {
+      "name": "create_by_tag_index@c_cui_player_select_reference",
+      "symbol": "?create_by_tag_index@c_cui_player_select_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_player_select_parameters@@@Z",
+      "rva": "0x84956c68",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_player_select_reference",
+      "symbol": "?create_by_name@c_cui_player_select_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_player_select_parameters@@@Z",
+      "rva": "0x84956d10",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp"
+    },
+    {
+      "name": "get_pipe@c_cui_player_select_reference",
+      "symbol": "?get_pipe@c_cui_player_select_reference@@IBAPAVc_player_select_pipe@@XZ",
+      "rva": "0x84956db8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_cui_player_select_reference",
+      "symbol": "?do_create_pipe@c_cui_player_select_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z",
+      "rva": "0x84956de0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/cui/cui_player_select.cpp"
+    }
+  ]
+}

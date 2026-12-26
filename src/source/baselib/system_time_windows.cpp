@@ -1,43 +1,29 @@
-/* ---------- headers */
-
 #include "baselib\system_time_windows.h"
+#include <time.h>
+#include <xtl.h>
 
-/* ---------- constants */
+__int64 system_seconds_since_1970(void)
+{
+    __time64_t seconds;
+    _time64(&seconds);
+    return seconds;
+}
 
-/* ---------- definitions */
+unsigned long system_seconds_since_1970_UNSAFE(void)
+{
+    return static_cast<unsigned long>(system_seconds_since_1970());
+}
 
-/* ---------- prototypes */
+__int64 system_performance_timer_get(void)
+{
+    LARGE_INTEGER counter;
+    QueryPerformanceCounter(&counter);
+    return counter.QuadPart;
+}
 
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// __int64 system_seconds_since_1970(void);
-// unsigned long system_seconds_since_1970_UNSAFE(void);
-// __int64 system_performance_timer_get(void);
-// __int64 system_performance_timer_frequency(void);
-
-//__int64 system_seconds_since_1970(void)
-//{
-//    mangled_ppc("?system_seconds_since_1970@@YA_JXZ");
-//};
-
-//unsigned long system_seconds_since_1970_UNSAFE(void)
-//{
-//    mangled_ppc("?system_seconds_since_1970_UNSAFE@@YAKXZ");
-//};
-
-//__int64 system_performance_timer_get(void)
-//{
-//    mangled_ppc("?system_performance_timer_get@@YA_JXZ");
-//};
-
-//__int64 system_performance_timer_frequency(void)
-//{
-//    mangled_ppc("?system_performance_timer_frequency@@YA_JXZ");
-//};
-
+__int64 system_performance_timer_frequency(void)
+{
+    LARGE_INTEGER frequency;
+    QueryPerformanceFrequency(&frequency);
+    return frequency.QuadPart;
+}

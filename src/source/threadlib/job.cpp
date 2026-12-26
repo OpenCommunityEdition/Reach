@@ -1,55 +1,54 @@
-/* ---------- headers */
-
 #include "threadlib\job.h"
+#include "foundation\threadlib\jobmanager\work_unit\work_unit.h"
+#include "foundation\threadlib\multithreading\profiler\mt_profiler_context.h"
 
-/* ---------- constants */
+void c_job::setup(c_job_signature & signature, unsigned long p0, unsigned long p1, unsigned long p2, unsigned long p3)
+{
+    m_entry_point = reinterpret_cast<unsigned long>(signature.get_entry_point());
+    if (signature.get_pre_post())
+        m_parameters.m_pre_post = *signature.get_pre_post();
 
-/* ---------- definitions */
+    m_unknown4 = p0;
+    m_unknown8 = p1;
+    m_unknownC = p2;
+    m_unknown10 = p3;
+}
 
-/* ---------- prototypes */
+job_entry_point c_job_signature::get_entry_point(void)
+{
+    return m_entry_point;
+}
 
-/* ---------- globals */
+c_job_pre_post const * c_job_signature::get_pre_post(void) const
+{
+    return m_pre_post;
+}
 
-/* ---------- public code */
+void c_job::execute(unsigned long flags, c_job_handle handle, c_jm_work_unit_handle & work_unit)
+{
+    static unsigned short const profiler_index = profiler_get_index("job", "job2", static_cast<e_mt_color>(6));
+    c_mtp_profiler_context context(profiler_index);
 
-/* ---------- private code */
+    if (m_entry_point)
+        reinterpret_cast<job_entry_point>(m_entry_point)(m_unknown4, m_unknown8, m_unknownC, m_unknown10, flags, handle, work_unit);
+}
 
-/* ---------- reverse engineering */
+unsigned long c_job::execute_pre(unsigned long previous_context)
+{
+    if (m_parameters.m_pre_post.m_context && previous_context != m_parameters.m_pre_post.m_context)
+        m_parameters.m_pre_post.m_pre();
 
-// public: void c_job::setup(class c_job_signature &, unsigned long, unsigned long, unsigned long, unsigned long);
-// public: void (* c_job_signature::get_entry_point(void))(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, class c_job_handle, class c_jm_work_unit_handle);
-// public: class c_job_pre_post const * c_job_signature::get_pre_post(void) const;
-// public: void c_job::execute(unsigned long, class c_job_handle, class c_jm_work_unit_handle &);
-// public: unsigned long c_job::execute_pre(unsigned long);
-// public: unsigned long c_job::execute_post(unsigned long);
+    return m_parameters.m_pre_post.m_context;
+}
 
-//public: void c_job::setup(class c_job_signature &, unsigned long, unsigned long, unsigned long, unsigned long)
-//{
-//    mangled_ppc("?setup@c_job@@QAAXAAVc_job_signature@@KKKK@Z");
-//};
+unsigned long c_job::execute_post(unsigned long next_context)
+{
+    unsigned long context = m_parameters.m_pre_post.m_context;
+    if (m_parameters.m_pre_post.m_context && m_parameters.m_pre_post.m_context != next_context)
+    {
+        m_parameters.m_pre_post.m_post();
+        context = 0;
+    }
 
-//public: void (* c_job_signature::get_entry_point(void))(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, class c_job_handle, class c_jm_work_unit_handle)
-//{
-//    mangled_ppc("?get_entry_point@c_job_signature@@QAAP6AXKKKKKVc_job_handle@@Vc_jm_work_unit_handle@@@ZXZ");
-//};
-
-//public: class c_job_pre_post const * c_job_signature::get_pre_post(void) const
-//{
-//    mangled_ppc("?get_pre_post@c_job_signature@@QBAPBVc_job_pre_post@@XZ");
-//};
-
-//public: void c_job::execute(unsigned long, class c_job_handle, class c_jm_work_unit_handle &)
-//{
-//    mangled_ppc("?execute@c_job@@QAAXKVc_job_handle@@AAVc_jm_work_unit_handle@@@Z");
-//};
-
-//public: unsigned long c_job::execute_pre(unsigned long)
-//{
-//    mangled_ppc("?execute_pre@c_job@@QAAKK@Z");
-//};
-
-//public: unsigned long c_job::execute_post(unsigned long)
-//{
-//    mangled_ppc("?execute_post@c_job@@QAAKK@Z");
-//};
-
+    return context;
+}

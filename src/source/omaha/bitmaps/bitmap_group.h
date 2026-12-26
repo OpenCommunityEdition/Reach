@@ -50,6 +50,8 @@ struct bitmap_group
 
 extern bitmap_data * bitmap_group_try_and_get_bitmap(long bitmap_group_index, short bitmap_index);
 
+extern bool bitmap_group_get_bitmap_hardware_format(long bitmap_group_index, long bitmap_index, c_rasterizer_texture_ref * out_hardware_format);
+
 /* ---------- globals */
 
 /* ---------- public code */

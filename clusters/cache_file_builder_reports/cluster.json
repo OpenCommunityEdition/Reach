@@ -1,0 +1,158 @@
+{
+  "cluster": "cache_file_builder_reports",
+  "description": "source/omaha/cache/cache_file_builder_reports.cpp (19 functions, 10688B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_builder_reports.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_builder_reports.h",
+    "src/source/omaha/geometry/geometry_definitions.h",
+    "src/source/omaha/models/model_definitions.h",
+    "src/source/omaha/models/models.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/physics/collision_bsp_references.h",
+    "src/source/omaha/rasterizer/rasterizer_global_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_vertex_definitions.h",
+    "src/source/omaha/render_methods/render_method_definitions.h",
+    "src/source/omaha/render_methods/render_method_types.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/structures/instanced_geometry_definitions.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "clear_substring",
+      "symbol": "?clear_substring@@YAXPBDPAD@Z",
+      "rva": "0x8306b860",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "print_bitmap_usage_information",
+      "symbol": "?print_bitmap_usage_information@@YAXJPAV?$s_static_array@J$0IAA@@@0_N@Z",
+      "rva": "0x8306b8c0",
+      "size_bytes": 756,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "calculate_model_resource_usage",
+      "symbol": "?calculate_model_resource_usage@@YAXJJJPAJPAV?$s_static_array@J$0IAA@@@10000@Z",
+      "rva": "0x8306bbb8",
+      "size_bytes": 2844,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "get_mesh_texture_usage",
+      "symbol": "?get_mesh_texture_usage@@YAJPBUs_render_geometry@@JPBUs_tag_block@@PAJPAV?$s_static_array@J$0IAA@@@3@Z",
+      "rva": "0x8306c6d8",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "get_default_texture_ref_count@c_rasterizer_globals",
+      "symbol": "?get_default_texture_ref_count@c_rasterizer_globals@@QBA?BJXZ",
+      "rva": "0x8306ca98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "get_mesh_subpart_vertex_usage",
+      "symbol": "?get_mesh_subpart_vertex_usage@@YAXPBUs_render_geometry@@JJPAJ1@Z",
+      "rva": "0x8306caa8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "get_mesh_vertex_usage",
+      "symbol": "?get_mesh_vertex_usage@@YAXPBUs_render_geometry@@JPAJ11@Z",
+      "rva": "0x8306cb78",
+      "size_bytes": 612,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "output_model_report",
+      "symbol": "?output_model_report@@YAXJJ@Z",
+      "rva": "0x8306cde0",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "render_debug_query_object_bitmap_usage",
+      "symbol": "?render_debug_query_object_bitmap_usage@@YAXPBD@Z",
+      "rva": "0x8306d048",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "render_debug_query_bsp_resource_usage",
+      "symbol": "?render_debug_query_bsp_resource_usage@@YAXJ_N@Z",
+      "rva": "0x8306d088",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "calculate_bsp_resource_usage",
+      "symbol": "?calculate_bsp_resource_usage@@YAXJ_N0PAUs_structure_geometry_resources@@1PAJ22PAV?$s_static_array@J$0IAA@@@30@Z",
+      "rva": "0x8306d1a0",
+      "size_bytes": 2280,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "get_mesh_collision_usage",
+      "symbol": "?get_mesh_collision_usage@@YAXVc_collision_bsp_reference@@PAJ11@Z",
+      "rva": "0x8306da88",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "calculate_loaded_object_resource_usage",
+      "symbol": "?calculate_loaded_object_resource_usage@@YAXPAJ0@Z",
+      "rva": "0x8306db38",
+      "size_bytes": 1520,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "render_debug_calculate_object_resource_usage",
+      "symbol": "?render_debug_calculate_object_resource_usage@@YAXXZ",
+      "rva": "0x8306e128",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@J$0PP@@@QAAPAJXZ",
+      "rva": "0x8306e150",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@J$0PP@@@QAAXABJ@Z",
+      "rva": "0x8306e160",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84f6aaa0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84f6aad0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84f6ab00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cache/cache_file_builder_reports.cpp"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "cluster": "crates",
+  "description": "source/omaha/objects/crates.cpp (11 functions, 1924B .text)",
+  "tus": [
+    "src/source/omaha/objects/crates.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/crate_definitions.h",
+    "src/source/omaha/objects/crate_scenario_definitions.h",
+    "src/source/omaha/objects/crates.h",
+    "src/source/omaha/objects/object_early_movers.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/physics/havok_component.h",
+    "src/source/omaha/physics/physics_model_definitions.h",
+    "src/source/omaha/render/views/render_texture_camera_view.h"
+  ],
+  "functions": [
+    {
+      "name": "crate_new",
+      "symbol": "?crate_new@@YA_NJPAUs_object_placement_data@@PA_N@Z",
+      "rva": "0x82ca8f70",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "crate_place",
+      "symbol": "?crate_place@@YAXJPAUs_scenario_crate@@@Z",
+      "rva": "0x82ca9190",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "crate_update",
+      "symbol": "?crate_update@@YA_NJ@Z",
+      "rva": "0x82ca9278",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "crate_move",
+      "symbol": "?crate_move@@YAXJ@Z",
+      "rva": "0x82ca94a0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "crate_pathfinding_policy",
+      "symbol": "?crate_pathfinding_policy@@YAFJPBUs_scenario_crate@@@Z",
+      "rva": "0x82ca94d8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "crate_compute_function_value",
+      "symbol": "?crate_compute_function_value@@YA_NJJJPAMPA_N1@Z",
+      "rva": "0x82ca9558",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "crate_will_self_destruct",
+      "symbol": "?crate_will_self_destruct@@YA_NJ@Z",
+      "rva": "0x82ca9578",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_crate_flag@@K$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82ca95c0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_crate_flag@@K$01Us_default_enum_string_resolver@@@@QAAXW4e_crate_flag@@_N@Z",
+      "rva": "0x82ca95d8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_crate_flag@@K$01Us_default_enum_string_resolver@@@@SA_NW4e_crate_flag@@@Z",
+      "rva": "0x82ca96a0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_crate_flag@@K$01Us_default_enum_string_resolver@@@@CAKW4e_crate_flag@@@Z",
+      "rva": "0x82ca96e8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/objects/crates.cpp"
+    }
+  ]
+}

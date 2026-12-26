@@ -1,31 +1,20 @@
 /* ---------- headers */
 
 #include "baselib\file_interface.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "omaha\cseries\cseries.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+void file_invalidate(s_file_accessor *file)
+{
+    csmemset(file, 0, sizeof(*file));
+    file->location = k_file_location_invalid;
+    file->handle = (void *)-1;
+}
 
-/* ---------- reverse engineering */
-
-// void file_invalidate(struct s_file_accessor *);
-// bool file_valid(struct s_file_accessor const *);
-
-//void file_invalidate(struct s_file_accessor *)
-//{
-//    mangled_ppc("?file_invalidate@@YAXPAUs_file_accessor@@@Z");
-//};
-
-//bool file_valid(struct s_file_accessor const *)
-//{
-//    mangled_ppc("?file_valid@@YA_NPBUs_file_accessor@@@Z");
-//};
-
+bool file_valid(s_file_accessor const *file)
+{
+    bool valid = file != 0;
+    valid = valid && file->handle != 0 && file->handle != (void *)-1;
+    return valid;
+}

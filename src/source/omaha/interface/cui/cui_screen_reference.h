@@ -38,6 +38,7 @@ protected:
         long pipe_name,
         long pipe_type_name,
         void const * pipe_data);
+    c_cui_screen_pipe * get_pipe(void) const;
 
 private:
     virtual c_cui_screen_pipe * do_create_pipe(void const * data);

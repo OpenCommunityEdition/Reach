@@ -52,7 +52,15 @@ struct s_physics_model_node_edge
 
 struct s_physics_model_rigid_body
 {
+    union
+    {
     unsigned char m_pad_00[0x44];
+        struct
+        {
+            unsigned char m_pad_00_to_size[0x1E];
+            unsigned short rigid_body_size; // 0x1E
+        };
+    };
     real_rectangle3d water_physics_bounds;
     unsigned char m_pad_5C[0xA0 - 0x5C];
     unsigned long flags;

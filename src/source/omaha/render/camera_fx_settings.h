@@ -12,6 +12,9 @@ class c_camera_fx_values
 {
 public:
     float get_render_exposure(void);
+
+private:
+    unsigned long m_storage[0x15C / sizeof(unsigned long)];
 };
 
 /* ---------- prototypes */

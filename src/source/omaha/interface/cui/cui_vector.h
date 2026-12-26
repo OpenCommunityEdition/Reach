@@ -12,10 +12,20 @@
 
 /* ---------- definitions */
 
+template<typename t_element>
+class c_cui_placement_allocator
+{
+private:
+    t_element * m_storage;
+    unsigned int m_capacity;
+};
+
 template<typename t_element, typename t_allocator>
 class c_cui_vector
 {
 public:
+    ~c_cui_vector();
+
     unsigned int capacity() const;
     unsigned int size() const;
     t_element * data();
@@ -50,6 +60,12 @@ public:
             pop_back();
         }
     }
+
+private:
+    t_allocator m_allocator;
+    t_element * m_data;
+    unsigned int m_capacity;
+    unsigned int m_count;
 };
 
 template<typename t_element, unsigned int k_maximum_count>
@@ -139,6 +155,12 @@ public:
         return data() + size();
     }
 
+    t_element const & operator[](unsigned int index) const
+    {
+        assert_decomp(index < size(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 698);
+        return data()[index];
+    }
+
     t_element & at(unsigned int index)
     {
         assert_decomp(index < size(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 700);
@@ -165,6 +187,38 @@ public:
         get(last_index)->~t_element();
     }
 
+    t_element * insert(t_element const * position, t_element const & value)
+    {
+        assert_decomp(iterator_valid(position), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 898);
+        assert_decomp(!full(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 899);
+
+        t_element * mutable_position = get_mutable_iterator(position);
+        t_element * destination = end();
+        for (t_element * source = end() - 1; source >= mutable_position; --source)
+        {
+            if (destination >= end())
+            {
+                new (destination--) t_element(*source);
+            }
+            else
+            {
+                *destination-- = *source;
+            }
+        }
+
+        if (destination >= end())
+        {
+            new (destination) t_element(value);
+        }
+        else
+        {
+            *destination = value;
+        }
+
+        m_count++;
+        return mutable_position;
+    }
+
     void clear(void)
     {
         while (!empty())
@@ -188,6 +242,11 @@ private:
     t_element * get_mutable_iterator(t_element const * position)
     {
         return const_cast<t_element *>(position);
+    }
+
+    bool iterator_valid(t_element const * position) const
+    {
+        return position >= begin() && position <= end();
     }
 
     bool position_valid(t_element const * position) const

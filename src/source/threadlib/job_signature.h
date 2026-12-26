@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "foundation\threadlib\jobmanager\work_unit\work_unit.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+unsigned long context_string_hash(char const * context);
 
 /* ---------- globals */
 

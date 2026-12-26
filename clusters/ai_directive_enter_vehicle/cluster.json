@@ -1,0 +1,98 @@
+{
+  "cluster": "ai_directive_enter_vehicle",
+  "description": "source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp (12 functions, 4216B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.h",
+    "src/source/omaha/ai/ai_vehicles.h",
+    "src/source/omaha/game/fire_teams.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_directive_enter_vehicle_evaluate",
+      "symbol": "?ai_directive_enter_vehicle_evaluate@@YAXJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839b1b88",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "ai_directive_score_actors_for_seat",
+      "symbol": "?ai_directive_score_actors_for_seat@@YAXJFJ@Z",
+      "rva": "0x839b1da8",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "ai_directive_enter_vehicle_activate",
+      "symbol": "?ai_directive_enter_vehicle_activate@@YAXJ@Z",
+      "rva": "0x839b1f78",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "ai_directive_enter_vehicle_deactivate",
+      "symbol": "?ai_directive_enter_vehicle_deactivate@@YAXJW4e_ai_directive_types@@@Z",
+      "rva": "0x839b22d0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "ai_directive_enter_vehicle_directive_match",
+      "symbol": "?ai_directive_enter_vehicle_directive_match@@YA_NJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839b2480",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "ai_directive_enter_vehicle_handle_deleted_object",
+      "symbol": "?ai_directive_enter_vehicle_handle_deleted_object@@YAXJJ@Z",
+      "rva": "0x839b25c0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "ai_directive_enter_vehicle_handle_deleted_actor",
+      "symbol": "?ai_directive_enter_vehicle_handle_deleted_actor@@YAXJJ@Z",
+      "rva": "0x839b2688",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "ai_directive_enter_vehicle_finished",
+      "symbol": "?ai_directive_enter_vehicle_finished@@YA_NJ@Z",
+      "rva": "0x839b2760",
+      "size_bytes": 704,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8500dff0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8500e020",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8500e050",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x8500e1b8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_enter_vehicle.cpp"
+    }
+  ]
+}

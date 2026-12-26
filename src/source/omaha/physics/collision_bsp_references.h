@@ -14,6 +14,13 @@ union real_point3d;
 class c_collision_bsp_reference
 {
 public:
+    enum e_collision_bsp_reference_type
+    {
+        _collision_bsp_reference_type_collision = 0,
+        _collision_bsp_reference_type_render = 1,
+    };
+
+    c_collision_bsp_reference(structure_bsp const * bsp, long instance_index, e_collision_bsp_reference_type reference_type);
     c_collision_bsp_reference(void);
     c_collision_bsp_reference(structure_bsp const * bsp);
     c_collision_bsp_reference(collision_model_bsp const * bsp);
@@ -87,5 +94,8 @@ public:
     c_collision_bsp_reference m_bsp;
     long m_vertex_index;
 };
+
+extern long collision_geometry_size_calculate(c_collision_bsp_reference bsp_reference, long * out_mopp_size);
+extern long collision_bsp_size_calculate(c_collision_bsp_reference bsp_reference, long * out_mopp_size);
 
 #endif // __COLLISION_BSP_REFERENCES_H__

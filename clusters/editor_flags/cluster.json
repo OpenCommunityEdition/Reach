@@ -1,0 +1,250 @@
+{
+  "cluster": "editor_flags",
+  "description": "source/omaha/editor/editor_flags.cpp (34 functions, 4360B .text)",
+  "tus": [
+    "src/source/omaha/editor/editor_flags.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/editor/editor_flags.h"
+  ],
+  "functions": [
+    {
+      "name": "editor_set_default_flag_name",
+      "symbol": "?editor_set_default_flag_name@@YAXPBD@Z",
+      "rva": "0x82fa8dd8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_set_default_flag_description",
+      "symbol": "?editor_set_default_flag_description@@YAXPBD@Z",
+      "rva": "0x82fa8e08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_set_flag_filter_string",
+      "symbol": "?editor_set_flag_filter_string@@YAXPBD@Z",
+      "rva": "0x82fa8e38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flags_clear",
+      "symbol": "?editor_flags_clear@@YAXXZ",
+      "rva": "0x82fa8e68",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flag_new_at_camera",
+      "symbol": "?editor_flag_new_at_camera@@YAXXZ",
+      "rva": "0x82fa8eb8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flag_find_next_camera_flag",
+      "symbol": "?editor_flag_find_next_camera_flag@@YAJJPATreal_point3d@@@Z",
+      "rva": "0x82fa8f10",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "find_next_flag_with_substring",
+      "symbol": "?find_next_flag_with_substring@@YAJJPBD@Z",
+      "rva": "0x82fa9000",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flag_new_at_look_at_point",
+      "symbol": "?editor_flag_new_at_look_at_point@@YAXXZ",
+      "rva": "0x82fa9150",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_scripted_flag_new_at_camera",
+      "symbol": "?editor_scripted_flag_new_at_camera@@YAXPBD0@Z",
+      "rva": "0x82fa91a8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_scripted_flag_new_at_look_at_point",
+      "symbol": "?editor_scripted_flag_new_at_look_at_point@@YAXPBD0@Z",
+      "rva": "0x82fa9208",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flag_new_internal",
+      "symbol": "?editor_flag_new_internal@@YAXPBD0PBTreal_point3d@@@Z",
+      "rva": "0x82fa9260",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flag_create",
+      "symbol": "?editor_flag_create@@YAPAUeditor_comment_definition@@XZ",
+      "rva": "0x82fa9308",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flags_get",
+      "symbol": "?editor_flags_get@@YAPBUeditor_comment_definition@@PAJ@Z",
+      "rva": "0x82fa9390",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flag_render",
+      "symbol": "?editor_flag_render@@YAXPBD0PBTreal_point3d@@PBTargb_color@@2@Z",
+      "rva": "0x82fa9470",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_render_flag_internal",
+      "symbol": "?editor_render_flag_internal@@YAXPBD0PBTreal_point3d@@PBTargb_color@@2@Z",
+      "rva": "0x82fa94d8",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flag_render_look_at_point",
+      "symbol": "?editor_flag_render_look_at_point@@YAXXZ",
+      "rva": "0x82fa9610",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "editor_flags_import",
+      "symbol": "?editor_flags_import@@YAXPBD@Z",
+      "rva": "0x82fa9688",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "render_debug_scenario_comments",
+      "symbol": "?render_debug_scenario_comments@@YAXXZ",
+      "rva": "0x82fa99a8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "print@s_static_string",
+      "symbol": "?print@?$s_static_string@$0BAD@@@QAAPBDPBDZZ",
+      "rva": "0x82fa9a90",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0BAD@@@QAA@XZ",
+      "rva": "0x82fa9b48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "clear@s_static_string",
+      "symbol": "?clear@?$s_static_string@$0BAD@@@QAAXXZ",
+      "rva": "0x82fa9b78",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f61f98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f61fc8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f61ff8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f62160",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f62190",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f621c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f621f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f62220",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f62250",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f62280",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Eg_default_flag_name",
+      "symbol": "??__Eg_default_flag_name@@YAXXZ",
+      "rva": "0x84f622b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Eg_default_flag_description",
+      "symbol": "??__Eg_default_flag_description@@YAXXZ",
+      "rva": "0x84f622d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    },
+    {
+      "name": "__Eg_valid_flag_substring",
+      "symbol": "??__Eg_valid_flag_substring@@YAXXZ",
+      "rva": "0x84f62300",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/editor/editor_flags.cpp"
+    }
+  ]
+}

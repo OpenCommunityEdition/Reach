@@ -49,10 +49,67 @@ enum e_wave_squad_advance_type
 
 /* ---------- definitions */
 
+struct s_survival_wave_properties_definition
+{
+    c_flags_no_init<e_survival_wave_flags, unsigned char, k_survival_wave_flag_count> flags;
+    c_enum_no_init<e_wave_squad_advance_type, unsigned char, 0, k_wave_squad_advance_type_count> squad_advance_type;
+    s_tag_block possible_squads;
+};
+
+struct s_survival_round_properties_definition
+{
+    c_flags<e_game_skulls, unsigned long, k_game_skulls_count> skull_flags;
+    s_survival_wave_properties_definition initial_wave;
+    s_survival_wave_properties_definition primary_wave;
+    s_survival_wave_properties_definition boss_wave;
+};
+
+struct s_survival_bonus_round_properties_definition
+{
+    c_flags_no_init<e_game_skulls, unsigned long, k_game_skulls_count> skull_flags;
+    short duration_seconds;
+    s_survival_wave_properties_definition wave;
+};
+
+struct s_custom_skull_definition
+{
+    long spartan_traits_name;
+    long elite_traits_name;
+    long ai_traits_name;
+};
+
+struct s_survival_variant_settings
+{
+    c_flags_no_init<e_survival_variant_flags, unsigned char, k_survival_variant_flag_count> flags; // 0x50
+    c_enum_no_init<e_campaign_difficulty_level, char, -1, k_campaign_difficulty_levels_count> campaign_difficulty_level;
+    unsigned char unused[2];
+    unsigned char set_count; // 0x54
+    char bonus_lives_awarded;
+    short bonus_target;
+    short bonus_lives_on_elite_player_death;
+    short extra_life_score_target;
+    short shared_team_life_count;
+    short elite_life_count;
+    short maximum_lives;
+    short generator_count;
+    long spartan_traits_name; // 0x64
+    long elite_traits_name;
+    long ai_traits_name;
+    s_tag_block elite_respawn_options; // 0x70
+    s_tag_block sets;
+    s_tag_block rounds;
+    s_survival_bonus_round_properties_definition bonus_round; // 0x94
+    s_tag_block custom_skulls; // 0xAC
+};
+
 struct s_game_engine_survival_variant_definition :
     s_game_engine_base_variant_definition
 {
+    union
+    {
+        s_survival_variant_settings survival;
     unsigned char m_survival_data[0xB8 - 0x50]; // 0x50
+    };
 };
 
 struct c_skull_flags_game_engine_option_metadata
@@ -70,8 +127,21 @@ struct c_skull_flags_game_engine_option_metadata
     static char const * get_name(void);
 };
 
+struct s_survival_set_properties
+{
+    void initialize(void);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+
+    c_game_engine_option<c_skull_flags_game_engine_option_metadata> skull_flags;
+};
+
 struct s_survival_wave_properties
 {
+    void initialize(void);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+
     struct c_wave_squad_count_game_engine_option_metadata
     {
         typedef char t_storage_type;
@@ -110,6 +180,10 @@ struct s_survival_wave_properties
 
 struct s_survival_round_properties
 {
+    void initialize(void);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+
     c_game_engine_option<c_skull_flags_game_engine_option_metadata> skull_flags; // 0x0
     s_survival_wave_properties initial_wave; // 0x4
     s_survival_wave_properties primary_wave; // 0x13
@@ -118,6 +192,10 @@ struct s_survival_round_properties
 
 struct s_survival_bonus_round_properties
 {
+    void initialize(void);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+
     struct c_duration_seconds_game_engine_option_metadata
     {
         typedef short t_storage_type;
@@ -140,6 +218,11 @@ struct s_survival_bonus_round_properties
 
 struct s_custom_skull
 {
+    void initialize(void);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+    void set(s_custom_skull_definition const * definition);
+
     c_player_traits const * get_spartan_traits(void) const
     {
         return &m_spartan_traits;
@@ -485,6 +568,10 @@ public:
         return get_wave_properties(wave_index)->flags.test(_survival_wave_delivered_via_dropship_bit);
     }
 
+    void set(s_game_engine_survival_variant_definition const * definition);
+    void set_spartan_traits(s_game_engine_player_traits const * traits);
+    void set_elite_traits(s_game_engine_player_traits const * traits);
+    void set_ai_traits(s_game_engine_ai_traits const * traits);
     void set_bonus_lives_awarded(char lives);
     void set_bonus_target(short target);
     void set_bonus_lives_on_elite_player_death(short lives);
@@ -589,6 +676,7 @@ public:
     }
 
 protected:
+    void set_wave_properties(s_survival_wave_properties_definition const * definition, s_survival_wave_properties * properties);
     s_survival_wave_properties const * get_wave_properties(long wave_index) const;
     s_survival_wave_properties * get_wave_properties_writeable(long wave_index);
 

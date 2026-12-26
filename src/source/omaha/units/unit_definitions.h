@@ -34,7 +34,20 @@ struct unit_seat
 {
     c_flags_no_init<e_unit_seat_flags, unsigned long, k_unit_seat_flag_count> flags; // 0x0
     c_old_string_id label; // 0x4
+    union
+    {
+        struct
+        {
+            unsigned char pad_08_10[0x10 - 0x08];
+            long boarding_grenade_marker; // 0x10
+            long boarding_grenade_string_id; // 0x14
+            long boarding_melee_string_id; // 0x18
+            long in_seat_string_id; // 0x1C
+            unsigned char pad_20[0xF4 - 0x20];
+            long enter_seat_string_id; // 0xF4
+        };
     unsigned char pad_08[0x13C - 0x08];
+    };
 };
 
 struct _unit_definition

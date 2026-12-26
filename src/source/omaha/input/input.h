@@ -94,6 +94,8 @@ extern bool input_get_key(key_stroke * key);
 extern unsigned char input_key_frames_down(short key_code);
 extern void input_suppress(void);
 
+extern bool input_has_gamepad(short gamepad_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

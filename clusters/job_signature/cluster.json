@@ -1,0 +1,27 @@
+{
+  "cluster": "job_signature",
+  "description": "source/threadlib/job_signature.cpp (2 functions, 192B .text)",
+  "tus": [
+    "src/source/threadlib/job_signature.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h",
+    "src/source/threadlib/job_signature.h"
+  ],
+  "functions": [
+    {
+      "name": "c_job_pre_post_ctor",
+      "symbol": "??0c_job_pre_post@@QAA@P6AXXZ0PBD@Z",
+      "rva": "0x84bf0eb8",
+      "size_bytes": 100,
+      "tu_file": "src/source/threadlib/job_signature.cpp"
+    },
+    {
+      "name": "context_string_hash",
+      "symbol": "?context_string_hash@@YAKPBD@Z",
+      "rva": "0x84bf0f20",
+      "size_bytes": 92,
+      "tu_file": "src/source/threadlib/job_signature.cpp"
+    }
+  ]
+}

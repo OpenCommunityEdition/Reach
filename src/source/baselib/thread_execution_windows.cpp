@@ -2,30 +2,22 @@
 
 #include "baselib\thread_execution_windows.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
 /* ---------- prototypes */
 
-/* ---------- globals */
+extern "C" int __stdcall SwitchToThread(void);
+extern "C" void __stdcall Sleep(unsigned long milliseconds);
 
 /* ---------- public code */
 
-/* ---------- private code */
+bool thread_switch(void)
+{
+    bool switched = false;
+    if (SwitchToThread())
+        switched = true;
+    return switched;
+}
 
-/* ---------- reverse engineering */
-
-// bool thread_switch(void);
-// void thread_sleep(unsigned long);
-
-//bool thread_switch(void)
-//{
-//    mangled_ppc("?thread_switch@@YA_NXZ");
-//};
-
-//void thread_sleep(unsigned long)
-//{
-//    mangled_ppc("?thread_sleep@@YAXK@Z");
-//};
-
+void thread_sleep(unsigned long milliseconds)
+{
+    Sleep(milliseconds);
+}

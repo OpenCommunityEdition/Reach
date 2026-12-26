@@ -1,0 +1,280 @@
+{
+  "cluster": "damage_info_definitions",
+  "description": "source/omaha/models/damage_info_definitions.cpp (38 functions, 5412B .text)",
+  "tus": [
+    "src/source/omaha/models/damage_info_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_graph.h",
+    "src/source/omaha/models/damage_info_legacy.h",
+    "src/source/omaha/models/damage_info_nodes.h"
+  ],
+  "functions": [
+    {
+      "name": "instantaneous_damage_repsonse_format_block_proc",
+      "symbol": "?instantaneous_damage_repsonse_format_block_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83233da0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "damage_section_recharge_fraction_format_proc",
+      "symbol": "?damage_section_recharge_fraction_format_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83233e50",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "damage_section_recharge_speed_multiplier_on_new_proc",
+      "symbol": "?damage_section_recharge_speed_multiplier_on_new_proc@@YA_NPAX@Z",
+      "rva": "0x83233ec8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "damage_response_region_transition_format_proc",
+      "symbol": "?damage_response_region_transition_format_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83233f70",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "fixup_damage_parts_for_chain@build_map_helper",
+      "symbol": "?fixup_damage_parts_for_chain@build_map_helper@?9??build_damage_root_node_map@@YAXPBUs_model_definition@@QAF@Z@SAJF10@Z",
+      "rva": "0x83234010",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "damage_info_build_nodes",
+      "symbol": "?damage_info_build_nodes@@YA_NPBUs_model_definition@@PAUs_tag_block@@@Z",
+      "rva": "0x832340f0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "damage_part_name_match",
+      "symbol": "?damage_part_name_match@@YAFPBD@Z",
+      "rva": "0x832342e0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "build_damage_root_node_map",
+      "symbol": "?build_damage_root_node_map@@YAXPBUs_model_definition@@QAF@Z",
+      "rva": "0x832343c8",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "get_damage_part_for_node_usage_flag",
+      "symbol": "?get_damage_part_for_node_usage_flag@@YAFW4e_animation_node_usage@@@Z",
+      "rva": "0x83234530",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "damage_info_conversion_func",
+      "symbol": "?damage_info_conversion_func@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x83234688",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f977c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_body_parameters_struct_vtable_shim",
+      "symbol": "??__Edamage_body_parameters_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f977f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_shield_parameters_struct_vtable_shim",
+      "symbol": "??__Edamage_shield_parameters_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f97830",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_info_field_set",
+      "symbol": "??__Edamage_info_field_set@@YAXXZ",
+      "rva": "0x84f97868",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_damage_info_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_damage_info_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f978e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_damage_info_block_struct_definition",
+      "symbol": "??__Eglobal_damage_info_block_struct_definition@@YAXXZ",
+      "rva": "0x84f97920",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_damage_section_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_damage_section_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f97a68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Einstantaneous_response_damage_effect_field_set",
+      "symbol": "??__Einstantaneous_response_damage_effect_field_set@@YAXXZ",
+      "rva": "0x84f97aa0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Einstantaneous_response_damage_effect_struct_vtable_shim",
+      "symbol": "??__Einstantaneous_response_damage_effect_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f97b18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Einstantaneous_response_damage_effect_struct",
+      "symbol": "??__Einstantaneous_response_damage_effect_struct@@YAXXZ",
+      "rva": "0x84f97b50",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Einstantaneous_response_damage_effect_marker_field_set",
+      "symbol": "??__Einstantaneous_response_damage_effect_marker_field_set@@YAXXZ",
+      "rva": "0x84f97c98",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Einstantaneous_response_damage_effect_marker_struct_vtable_shim",
+      "symbol": "??__Einstantaneous_response_damage_effect_marker_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f97d10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Einstantaneous_response_damage_effect_marker_struct",
+      "symbol": "??__Einstantaneous_response_damage_effect_marker_struct@@YAXXZ",
+      "rva": "0x84f97d48",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Einstantaneous_damage_repsonse_block_struct_definition_vtable_shim",
+      "symbol": "??__Einstantaneous_damage_repsonse_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f97e90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Econtinuous_damage_repsonse_block_struct_definition_vtable_shim",
+      "symbol": "??__Econtinuous_damage_repsonse_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f97ec8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_seat_region_setting_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_seat_region_setting_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f97f00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_seat_info_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_seat_info_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f97f38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_constraint_info_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_constraint_info_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f97f70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_damage_nodes_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_damage_nodes_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f97fa8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Emodel_damage_info_struct_vtable_shim",
+      "symbol": "??__Emodel_damage_info_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f97fe0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_section_segmented_recharge_fraction_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_section_segmented_recharge_fraction_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98018",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_section_recharge_speed_curve_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_section_recharge_speed_curve_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98050",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_section_rendering_paramters_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_section_rendering_paramters_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98088",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Enew_global_damage_section_block_struct_definition_vtable_shim",
+      "symbol": "??__Enew_global_damage_section_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f980c0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_response_region_transition_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_response_region_transition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f980f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Eseat_ejection_block_struct_definition_vtable_shim",
+      "symbol": "??__Eseat_ejection_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98130",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Enew_instantaneous_damage_response_block_struct_definition_vtable_shim",
+      "symbol": "??__Enew_instantaneous_damage_response_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f98168",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_transfer_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_transfer_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f981a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/damage_info_definitions.cpp"
+    }
+  ]
+}

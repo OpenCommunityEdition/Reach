@@ -77,6 +77,12 @@ enum
 
 /* ---------- definitions */
 
+class c_player_loadout_menu
+{
+public:
+    static bool is_showing_loadout_menu(e_controller_index controller_index);
+};
+
 class c_player_traits;
 
 struct game_player_options;
@@ -223,6 +229,8 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern bool loadout_player_loadout_menu_is_available(long player_index);
 
 extern bool player_get_female_voice(long player_index);
 extern e_player_character_type player_get_character_type(long player_index);

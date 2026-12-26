@@ -1,0 +1,26 @@
+{
+  "cluster": "system_processor_xenon",
+  "description": "source/baselib/system_processor_xenon.cpp (2 functions, 16B .text)",
+  "tus": [
+    "src/source/baselib/system_processor_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_processor_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "system_processor_get_physical_count",
+      "symbol": "?system_processor_get_physical_count@@YAJXZ",
+      "rva": "0x83739fd0",
+      "size_bytes": 8,
+      "tu_file": "src/source/baselib/system_processor_xenon.cpp"
+    },
+    {
+      "name": "system_processor_get_logical_count",
+      "symbol": "?system_processor_get_logical_count@@YAJXZ",
+      "rva": "0x83739fd8",
+      "size_bytes": 8,
+      "tu_file": "src/source/baselib/system_processor_xenon.cpp"
+    }
+  ]
+}

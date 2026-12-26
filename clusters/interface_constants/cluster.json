@@ -1,0 +1,179 @@
+{
+  "cluster": "interface_constants",
+  "description": "source/omaha/interface/interface_constants.cpp (23 functions, 4132B .text)",
+  "tus": [
+    "src/source/omaha/interface/interface_constants.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/interface_constants.h",
+    "src/source/omaha/interface/user_interface_controller.h",
+    "src/source/omaha/interface/user_interface_widget_group.h",
+    "src/source/omaha/rasterizer/rasterizer_globals.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/rasterizer/rasterizer_vertex_definitions.h",
+    "src/source/omaha/render/views/render_view_stack.h"
+  ],
+  "functions": [
+    {
+      "name": "interface_get_current_display_or_window_settings",
+      "symbol": "?interface_get_current_display_or_window_settings@@YAXPATshort_rectangle2d@@000@Z",
+      "rva": "0x848f6d88",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_current_display_settings",
+      "symbol": "?interface_get_current_display_settings@@YAXPATshort_rectangle2d@@000@Z",
+      "rva": "0x848f6df0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_current_window_settings",
+      "symbol": "?interface_get_current_window_settings@@YAXPATshort_rectangle2d@@000@Z",
+      "rva": "0x848f6ef0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_closest_authored_ui_aspect_ratio",
+      "symbol": "?interface_get_closest_authored_ui_aspect_ratio@@YA?AW4e_authored_ui_aspect_ratio@@XZ",
+      "rva": "0x848f7058",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_closest_authoring_screen_dimensions",
+      "symbol": "?interface_get_closest_authoring_screen_dimensions@@YA?ATint16_point2d@@XZ",
+      "rva": "0x848f70f8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_content_authoring_screen_dimensions",
+      "symbol": "?interface_get_content_authoring_screen_dimensions@@YA?ATint16_point2d@@XZ",
+      "rva": "0x848f7188",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_aspect_ratio_scaling",
+      "symbol": "?interface_get_aspect_ratio_scaling@@YA?ATvector2d@@XZ",
+      "rva": "0x848f7198",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_authoring_to_target_dimensions_scaling",
+      "symbol": "?interface_get_authoring_to_target_dimensions_scaling@@YA?ATvector2d@@XZ",
+      "rva": "0x848f71c0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_authoring_aspect_conversion_scaling",
+      "symbol": "?interface_get_authoring_aspect_conversion_scaling@@YA?ATvector2d@@W4e_authored_ui_aspect_ratio@@@Z",
+      "rva": "0x848f7200",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_scale_screenspace_vertices_for_xenon_scaler",
+      "symbol": "?interface_scale_screenspace_vertices_for_xenon_scaler@@YAXPAUrasterizer_vertex_screen@@JPBTvector2d@@@Z",
+      "rva": "0x848f72c0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_scale_points_for_xenon_scaler",
+      "symbol": "?interface_scale_points_for_xenon_scaler@@YAXPATint16_point2d@@JPBTvector2d@@@Z",
+      "rva": "0x848f7350",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_scale_points_for_xenon_scaler",
+      "symbol": "?interface_scale_points_for_xenon_scaler@@YAXPATreal_point2d@@JPBTvector2d@@@Z",
+      "rva": "0x848f7428",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_scale_rectangle2d_for_xenon_scaler",
+      "symbol": "?interface_scale_rectangle2d_for_xenon_scaler@@YAXPATshort_rectangle2d@@PBTvector2d@@@Z",
+      "rva": "0x848f74b8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_scale_real_rectangle2d_for_xenon_scaler",
+      "symbol": "?interface_scale_real_rectangle2d_for_xenon_scaler@@YAXPATreal_rectangle2d@@PBTvector2d@@@Z",
+      "rva": "0x848f75c8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_render_camera_position",
+      "symbol": "?interface_get_render_camera_position@@YAPATreal_point3d@@PAT1@@Z",
+      "rva": "0x848f7648",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "get_render_camera",
+      "symbol": "?get_render_camera@@YAPBUrender_camera@@XZ",
+      "rva": "0x848f7700",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_render_camera_forward",
+      "symbol": "?interface_get_render_camera_forward@@YAPATvector3d@@PAT1@@Z",
+      "rva": "0x848f7758",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_get_render_camera_up",
+      "symbol": "?interface_get_render_camera_up@@YAPATvector3d@@PAT1@@Z",
+      "rva": "0x848f7818",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_is_split_screen",
+      "symbol": "?interface_is_split_screen@@YA_NXZ",
+      "rva": "0x848f78d8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "interface_is_hi_rez_split_screen",
+      "symbol": "?interface_is_hi_rez_split_screen@@YA_NXZ",
+      "rva": "0x848f7928",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "calculate_aspect_ratio_scaling",
+      "symbol": "?calculate_aspect_ratio_scaling@@YAXXZ",
+      "rva": "0x848f7938",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "calculate_authoring_to_target_dimensions_scaling",
+      "symbol": "?calculate_authoring_to_target_dimensions_scaling@@YAXXZ",
+      "rva": "0x848f7b60",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    },
+    {
+      "name": "__Eauthored_bounds_table",
+      "symbol": "??__Eauthored_bounds_table@@YAXXZ",
+      "rva": "0x8502c670",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/interface_constants.cpp"
+    }
+  ]
+}

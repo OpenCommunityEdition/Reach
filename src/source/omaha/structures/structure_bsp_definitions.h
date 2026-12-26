@@ -118,7 +118,11 @@ struct structure_bsp
     s_tag_block cluster_portals;
     unsigned char unknown_128[0x134 - 0x128];
     s_tag_block clusters;
+    union
+    {
+        s_tag_block render_materials;       // 0x140
     unsigned char unknown_140[0x254 - 0x140];
+    };
     s_tag_block instanced_geometry_instances;
     unsigned char unknown_260[0x44C - 0x260];
     s_tag_block meshes;

@@ -42,6 +42,9 @@ extern unsigned short profiler_get_index(char const * group, char const * name, 
 extern void profiler_notify_gpu_stall_time(long stall_type, float stall_time_ms);
 extern void profiler_pause_reporting(void);
 
+extern void profiler_render_display(void);
+extern void profiler_gather_sampled_performance_data(void);
+
 /* ---------- globals */
 
 extern bool g_profiler_collection_enabled;

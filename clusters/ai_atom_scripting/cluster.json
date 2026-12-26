@@ -1,0 +1,920 @@
+{
+  "cluster": "ai_atom_scripting",
+  "description": "AI command script movement, targeting, animation, sound, and actor actions (127 functions, 24972B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_atom_scripting.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actor_combat.h",
+    "src/source/omaha/ai/actor_moving.h",
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/ai_actions.h",
+    "src/source/omaha/ai/ai_atom_scripting.h",
+    "src/source/omaha/ai/ai_atoms.h",
+    "src/source/omaha/ai/ai_hint_definitions.h",
+    "src/source/omaha/ai/ai_mission_dialogue.h",
+    "src/source/omaha/ai/ai_script.h",
+    "src/source/omaha/ai/cl_engine.h",
+    "src/source/omaha/ai/clump.h",
+    "src/source/omaha/ai/cs_scenario_definitions.h",
+    "src/source/omaha/ai/props.h",
+    "src/source/omaha/hs/hs_scenario_definitions.h",
+    "src/source/omaha/motor/action_system.h",
+    "src/source/omaha/motor/mover.h",
+    "src/source/omaha/objects/object_scripting.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/sound/game_sound.h",
+    "src/source/omaha/units/unit_scripting.h"
+  ],
+  "functions": [
+    {
+      "name": "cs_moving",
+      "symbol": "?cs_moving@@YA_NJJ@Z",
+      "rva": "0x8393a1f0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_running_atom",
+      "symbol": "?cs_running_atom@@YA_NJ@Z",
+      "rva": "0x8393a250",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_running_atom_internal",
+      "symbol": "?cs_running_atom_internal@@YA_NJF@Z",
+      "rva": "0x8393a280",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_running_atom_movement",
+      "symbol": "?cs_running_atom_movement@@YA_NJ@Z",
+      "rva": "0x8393a328",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_running_atom_action",
+      "symbol": "?cs_running_atom_action@@YA_NJ@Z",
+      "rva": "0x8393a358",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_running_atom_dialogue",
+      "symbol": "?cs_running_atom_dialogue@@YA_NJ@Z",
+      "rva": "0x8393a388",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_running_atom_type",
+      "symbol": "?cs_running_atom_type@@YA_NJF@Z",
+      "rva": "0x8393a3b8",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_fly_to",
+      "symbol": "?cs_fly_to@@YAXJJ_NJ@Z",
+      "rva": "0x8393a548",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_fly_to2",
+      "symbol": "?cs_fly_to2@@YAXJJ_NJM@Z",
+      "rva": "0x8393a590",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_fly_to_and_face",
+      "symbol": "?cs_fly_to_and_face@@YAXJJ_NJJ@Z",
+      "rva": "0x8393a610",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_fly_to_and_face2",
+      "symbol": "?cs_fly_to_and_face2@@YAXJJ_NJJM@Z",
+      "rva": "0x8393a660",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_fly_by",
+      "symbol": "?cs_fly_by@@YAXJJ_NJ@Z",
+      "rva": "0x8393a6f0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_fly_by2",
+      "symbol": "?cs_fly_by2@@YAXJJ_NJM@Z",
+      "rva": "0x8393a738",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to",
+      "symbol": "?cs_go_to@@YAXJJ_NJ@Z",
+      "rva": "0x8393a7b8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to2",
+      "symbol": "?cs_go_to2@@YAXJJ_NJM@Z",
+      "rva": "0x8393a800",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_position",
+      "symbol": "?cs_go_to_position@@YAXJJ_NPBTreal_point3d@@@Z",
+      "rva": "0x8393a880",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_position2",
+      "symbol": "?cs_go_to_position2@@YAXJJ_NPBTreal_point3d@@M@Z",
+      "rva": "0x8393a8c8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_by",
+      "symbol": "?cs_go_by@@YAXJJ_NJJ@Z",
+      "rva": "0x8393a968",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_by2",
+      "symbol": "?cs_go_by2@@YAXJJ_NJJM@Z",
+      "rva": "0x8393a9b8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_by_position",
+      "symbol": "?cs_go_by_position@@YAXJJ_NPBTreal_point3d@@1@Z",
+      "rva": "0x8393aa48",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_by_position2",
+      "symbol": "?cs_go_by_position2@@YAXJJ_NPBTreal_point3d@@1M@Z",
+      "rva": "0x8393aa98",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_and_face",
+      "symbol": "?cs_go_to_and_face@@YAXJJ_NJJ@Z",
+      "rva": "0x8393ab70",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_position_and_face_position",
+      "symbol": "?cs_go_to_position_and_face_position@@YAXJJ_NPBTreal_point3d@@1@Z",
+      "rva": "0x8393abf0",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_and_posture",
+      "symbol": "?cs_go_to_and_posture@@YAXJJ_NJJ@Z",
+      "rva": "0x8393acb8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_nearest",
+      "symbol": "?cs_go_to_nearest@@YAXJJ_NJ@Z",
+      "rva": "0x8393ad38",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_approach",
+      "symbol": "?cs_approach@@YAXJJ_NJMMM@Z",
+      "rva": "0x8393af00",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_approach_player",
+      "symbol": "?cs_approach_player@@YAXJJ_NMMM@Z",
+      "rva": "0x8393b010",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_move_in_direction",
+      "symbol": "?cs_move_in_direction@@YAXJJ_NMMM@Z",
+      "rva": "0x8393b068",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_move_towards",
+      "symbol": "?cs_move_towards@@YAXJJ_NJ@Z",
+      "rva": "0x8393b1b0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_move_towards2",
+      "symbol": "?cs_move_towards2@@YAXJJ_NJ0@Z",
+      "rva": "0x8393b1f8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_move_towards_point",
+      "symbol": "?cs_move_towards_point@@YAXJJ_NJM@Z",
+      "rva": "0x8393b278",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_swarm_to",
+      "symbol": "?cs_swarm_to@@YAXJJ_NJM@Z",
+      "rva": "0x8393b308",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_swarm_from",
+      "symbol": "?cs_swarm_from@@YAXJJ_NJM@Z",
+      "rva": "0x8393b398",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_pause",
+      "symbol": "?cs_pause@@YAXJJ_NM@Z",
+      "rva": "0x8393b428",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_grenade",
+      "symbol": "?cs_grenade@@YAXJJ_NJF@Z",
+      "rva": "0x8393b4b0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_use_equipment",
+      "symbol": "?cs_use_equipment@@YAXJJ_NM@Z",
+      "rva": "0x8393b530",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_jump",
+      "symbol": "?cs_jump@@YAXJJ_NMM@Z",
+      "rva": "0x8393b618",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_jump_to_point",
+      "symbol": "?cs_jump_to_point@@YAXJJ_NMM@Z",
+      "rva": "0x8393b698",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_action",
+      "symbol": "?cs_action@@YAXJJ_NJF@Z",
+      "rva": "0x8393b718",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_action_internal",
+      "symbol": "?cs_action_internal@@YAXJJ_NPAVc_ai_direction@@F@Z",
+      "rva": "0x8393b948",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_action_at_object",
+      "symbol": "?cs_action_at_object@@YAXJJ_NJF@Z",
+      "rva": "0x8393bb80",
+      "size_bytes": 524,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_action_at_player",
+      "symbol": "?cs_action_at_player@@YAXJJ_NF@Z",
+      "rva": "0x8393bd90",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_vocalize",
+      "symbol": "?cs_vocalize@@YAXJJ_NF@Z",
+      "rva": "0x8393bf18",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_die",
+      "symbol": "?cs_die@@YAXJJ_NF@Z",
+      "rva": "0x8393bf88",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_deploy_turret",
+      "symbol": "?cs_deploy_turret@@YAXJJ_NJ@Z",
+      "rva": "0x8393bff8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_vehicle",
+      "symbol": "?cs_go_to_vehicle@@YAXJJ_NJ@Z",
+      "rva": "0x8393c068",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_go_to_vehicle2",
+      "symbol": "?cs_go_to_vehicle2@@YAXJJ_NJJ@Z",
+      "rva": "0x8393c0e0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "ai_scripting_play_sound_internal",
+      "symbol": "?ai_scripting_play_sound_internal@@YAMJJ_NJJMM@Z",
+      "rva": "0x8393c160",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_play_sound",
+      "symbol": "?cs_play_sound@@YAXJJ_NJ@Z",
+      "rva": "0x8393c278",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_play_sound2",
+      "symbol": "?cs_play_sound2@@YAXJJ_NJM@Z",
+      "rva": "0x8393c2c8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_play_sound3",
+      "symbol": "?cs_play_sound3@@YAXJJ_NJMM@Z",
+      "rva": "0x8393c318",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_flying_attach_to_spline",
+      "symbol": "?cs_flying_attach_to_spline@@YAXJJ_NJ@Z",
+      "rva": "0x8393c3b0",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_start_custom_animation",
+      "symbol": "?cs_start_custom_animation@@YAXJJ_NJJ0@Z",
+      "rva": "0x8393c658",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_start_custom_animation_internal",
+      "symbol": "?cs_start_custom_animation_internal@@YAXJJ_N0JJ0J0MM@Z",
+      "rva": "0x8393c6c8",
+      "size_bytes": 968,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_start_custom_animation_death",
+      "symbol": "?cs_start_custom_animation_death@@YAXJJ_NJJ0@Z",
+      "rva": "0x8393ca90",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_start_custom_animation2",
+      "symbol": "?cs_start_custom_animation2@@YAXJJ_NJJ0J@Z",
+      "rva": "0x8393cb00",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_start_custom_animation_death2",
+      "symbol": "?cs_start_custom_animation_death2@@YAXJJ_NJJ0J@Z",
+      "rva": "0x8393cb78",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_start_looping_custom_animation",
+      "symbol": "?cs_start_looping_custom_animation@@YAXJJJJ_N@Z",
+      "rva": "0x8393cbf0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_start_looping_custom_animation2",
+      "symbol": "?cs_start_looping_custom_animation2@@YAXJJJJ_NJ@Z",
+      "rva": "0x8393cc60",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_play_line",
+      "symbol": "?cs_play_line@@YAXJJ_NJ@Z",
+      "rva": "0x8393ccd0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_set_style",
+      "symbol": "?cs_set_style@@YAXJJJ@Z",
+      "rva": "0x8393cd58",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_force_combat_status",
+      "symbol": "?cs_force_combat_status@@YAXJJF@Z",
+      "rva": "0x8393cdd0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_enable_targeting",
+      "symbol": "?cs_enable_targeting@@YAXJJ_N@Z",
+      "rva": "0x8393ced0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_enable_looking",
+      "symbol": "?cs_enable_looking@@YAXJJ_N@Z",
+      "rva": "0x8393cf58",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_enable_moving",
+      "symbol": "?cs_enable_moving@@YAXJJ_N@Z",
+      "rva": "0x8393cfc8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_enable_dialogue",
+      "symbol": "?cs_enable_dialogue@@YAXJJ_N@Z",
+      "rva": "0x8393d038",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_suppress_activity_termination",
+      "symbol": "?cs_suppress_activity_termination@@YAXJJ_N@Z",
+      "rva": "0x8393d0a8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_suppress_dialogue_global",
+      "symbol": "?cs_suppress_dialogue_global@@YAXJJ_N@Z",
+      "rva": "0x8393d118",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_look",
+      "symbol": "?cs_look@@YAXJJ_NJ@Z",
+      "rva": "0x8393d188",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_look_position",
+      "symbol": "?cs_look_position@@YAXJJ_NPBTreal_point3d@@@Z",
+      "rva": "0x8393d220",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_look_player",
+      "symbol": "?cs_look_player@@YAXJJ_N@Z",
+      "rva": "0x8393d2d0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_find_player_unit",
+      "symbol": "?cs_find_player_unit@@YAJJ@Z",
+      "rva": "0x8393d3d0",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_look_object",
+      "symbol": "?cs_look_object@@YAXJJ_NJ@Z",
+      "rva": "0x8393d580",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_aim",
+      "symbol": "?cs_aim@@YAXJJ_NJ@Z",
+      "rva": "0x8393d618",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_aim_position",
+      "symbol": "?cs_aim_position@@YAXJJ_NPBTreal_point3d@@@Z",
+      "rva": "0x8393d6e8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_aim_player",
+      "symbol": "?cs_aim_player@@YAXJJ_N@Z",
+      "rva": "0x8393d7d0",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_aim_object",
+      "symbol": "?cs_aim_object@@YAXJJ_NJ@Z",
+      "rva": "0x8393d930",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_face",
+      "symbol": "?cs_face@@YAXJJ_NJ@Z",
+      "rva": "0x8393da98",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_face_position",
+      "symbol": "?cs_face_position@@YAXJJ_NPBTreal_point3d@@@Z",
+      "rva": "0x8393db68",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_face_object",
+      "symbol": "?cs_face_object@@YAXJJ_NJ@Z",
+      "rva": "0x8393dc38",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_face_player",
+      "symbol": "?cs_face_player@@YAXJJ_N@Z",
+      "rva": "0x8393dcf0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_stationary_face",
+      "symbol": "?cs_stationary_face@@YAXJJ_N0J@Z",
+      "rva": "0x8393dda0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_stationary_face_position",
+      "symbol": "?cs_stationary_face_position@@YAXJJ_N0PBTreal_point3d@@@Z",
+      "rva": "0x8393de18",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_stationary_face_object",
+      "symbol": "?cs_stationary_face_object@@YAXJJ_N0J@Z",
+      "rva": "0x8393de90",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_stationary_face_player",
+      "symbol": "?cs_stationary_face_player@@YAXJJ_N0@Z",
+      "rva": "0x8393df08",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_shoot_at_target",
+      "symbol": "?cs_shoot_at_target@@YAXJJ_N@Z",
+      "rva": "0x8393df78",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_shoot_at_target2",
+      "symbol": "?cs_shoot_at_target2@@YAXJJ_NJ@Z",
+      "rva": "0x8393dfb8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_shoot_at_point",
+      "symbol": "?cs_shoot_at_point@@YAXJJ_NJ@Z",
+      "rva": "0x8393e0c0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_shoot_at_position",
+      "symbol": "?cs_shoot_at_position@@YAXJJ_NPBTreal_point3d@@@Z",
+      "rva": "0x8393e1c8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_shoot_secondary_trigger",
+      "symbol": "?cs_shoot_secondary_trigger@@YAXJJ_N@Z",
+      "rva": "0x8393e2d8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_lower_weapon",
+      "symbol": "?cs_lower_weapon@@YAXJJ_N@Z",
+      "rva": "0x8393e348",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_vehicle_speed",
+      "symbol": "?cs_vehicle_speed@@YAXJJM@Z",
+      "rva": "0x8393e3b8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_vehicle_speed_instantaneous",
+      "symbol": "?cs_vehicle_speed_instantaneous@@YAXJJM@Z",
+      "rva": "0x8393e458",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_boost",
+      "symbol": "?cs_boost@@YAXJJ_N@Z",
+      "rva": "0x8393e698",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_turn_sharpness",
+      "symbol": "?cs_turn_sharpness@@YAXJJ_NM@Z",
+      "rva": "0x8393e708",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_enable_pathfinding_failsafe",
+      "symbol": "?cs_enable_pathfinding_failsafe@@YAXJJ_N@Z",
+      "rva": "0x8393e8a0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_set_pathfinding_radius",
+      "symbol": "?cs_set_pathfinding_radius@@YAXJJM@Z",
+      "rva": "0x8393e910",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_ignore_obstacles",
+      "symbol": "?cs_ignore_obstacles@@YAXJJ_N@Z",
+      "rva": "0x8393e9a8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_approach_stop",
+      "symbol": "?cs_approach_stop@@YAXJJ@Z",
+      "rva": "0x8393ea18",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_push_stance",
+      "symbol": "?cs_push_stance@@YAXJJJ@Z",
+      "rva": "0x8393ea68",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_crouch",
+      "symbol": "?cs_crouch@@YAXJJ_N@Z",
+      "rva": "0x8393ead8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_crouch2",
+      "symbol": "?cs_crouch2@@YAXJJ_NM@Z",
+      "rva": "0x8393eb18",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_walk",
+      "symbol": "?cs_walk@@YAXJJ_N@Z",
+      "rva": "0x8393ebb8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_posture_set",
+      "symbol": "?cs_posture_set@@YAXJJJ_N@Z",
+      "rva": "0x8393ec28",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_posture_exit",
+      "symbol": "?cs_posture_exit@@YAXJJ@Z",
+      "rva": "0x8393ed60",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_stow",
+      "symbol": "?cs_stow@@YAXJJ_N@Z",
+      "rva": "0x8393ee40",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_teleport_position",
+      "symbol": "?cs_teleport_position@@YAXJJPBTreal_point3d@@0@Z",
+      "rva": "0x8393ee98",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_teleport",
+      "symbol": "?cs_teleport@@YAXJJJJ@Z",
+      "rva": "0x8393f198",
+      "size_bytes": 1288,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_stop_custom_animation",
+      "symbol": "?cs_stop_custom_animation@@YAXJJ@Z",
+      "rva": "0x8393f6a0",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_stop_sound",
+      "symbol": "?cs_stop_sound@@YAXJJJ@Z",
+      "rva": "0x8393f8b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_melee_direction",
+      "symbol": "?cs_melee_direction@@YAXJJ_NJ@Z",
+      "rva": "0x8393f8e8",
+      "size_bytes": 924,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_player_melee",
+      "symbol": "?cs_player_melee@@YAXJJ_NJ@Z",
+      "rva": "0x8393fc88",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "cs_smash_direction",
+      "symbol": "?cs_smash_direction@@YAXJJ_NJ@Z",
+      "rva": "0x8393ff60",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x85008b90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x85008bc0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x85008bf0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85008c20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x85008c50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x85008c80",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x85008de8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x85008e18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x85008e48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x85008e78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x85008ea8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x85008ed8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x85008f08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x85008f38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/ai/ai_atom_scripting.cpp"
+    }
+  ]
+}

@@ -18,9 +18,21 @@ enum e_cache_file_shared_file_type
 
 /* ---------- definitions */
 
+struct s_cache_file_loaded_tags_header;
+
+struct s_cache_file_tag_instance_bounds
+{
+	long first_tag_instance_index;
+	long tag_instance_count;
+};
+
 /* ---------- prototypes */
 
 extern c_static_string<256> cache_file_get_path(char const * map_name);
+
+extern void cache_file_get_instance_bounds_from_header(
+	s_cache_file_loaded_tags_header const * header,
+	s_cache_file_tag_instance_bounds * bounds);
 
 /* ---------- globals */
 

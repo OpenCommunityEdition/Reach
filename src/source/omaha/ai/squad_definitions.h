@@ -14,6 +14,7 @@
 enum e_squad_flags
 {
     _squad_is_runtime_bit = 7,
+    _squad_flag_bit_8 = 8,
     k_squad_flags_count = 9
 };
 

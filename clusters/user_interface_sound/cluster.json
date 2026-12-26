@@ -1,0 +1,72 @@
+{
+  "cluster": "user_interface_sound",
+  "description": "source/omaha/interface/user_interface_sound.cpp (8 functions, 1120B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_sound.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_input_event.h",
+    "src/source/omaha/interface/user_interface.h",
+    "src/source/omaha/interface/user_interface_sound.h",
+    "src/source/omaha/interface/user_interface_widget_group.h",
+    "src/source/omaha/sound/game_sound.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_play_sound",
+      "symbol": "?user_interface_play_sound@@YAXJ@Z",
+      "rva": "0x849a9a10",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    },
+    {
+      "name": "user_interface_play_sound",
+      "symbol": "?user_interface_play_sound@@YA_NW4e_user_interface_sound@@J@Z",
+      "rva": "0x849a9ad8",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    },
+    {
+      "name": "user_interface_play_input_event_sound",
+      "symbol": "?user_interface_play_input_event_sound@@YA_NPBUs_event_record@@J@Z",
+      "rva": "0x849a9c68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    },
+    {
+      "name": "user_interface_play_input_event_sound",
+      "symbol": "?user_interface_play_input_event_sound@@YA_NPBVc_cui_input_event@@J@Z",
+      "rva": "0x849a9d20",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    },
+    {
+      "name": "get_event_record@c_cui_input_event",
+      "symbol": "?get_event_record@c_cui_input_event@@QBAPBUs_event_record@@XZ",
+      "rva": "0x849a9db0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    },
+    {
+      "name": "user_interface_play_input_event_sound",
+      "symbol": "?user_interface_play_input_event_sound@@YA_NW4e_event_type@@W4e_controller_component@@J@Z",
+      "rva": "0x849a9dc0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    },
+    {
+      "name": "user_interface_play_looping_sound",
+      "symbol": "?user_interface_play_looping_sound@@YAJJ@Z",
+      "rva": "0x849a9e18",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    },
+    {
+      "name": "user_interface_stop_looping_sound",
+      "symbol": "?user_interface_stop_looping_sound@@YAXJ@Z",
+      "rva": "0x849a9e58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_sound.cpp"
+    }
+  ]
+}

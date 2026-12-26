@@ -1,61 +1,33 @@
-/* ---------- headers */
-
 #include "baselib\system_identity.h"
 
-/* ---------- constants */
+#include "foundation\baselib\multithreading\datatypes\initialization_lock.h"
+#include "foundation\baselib\system\system_identity_xenon.h"
 
-/* ---------- definitions */
+static t_initialization_lock<s_system_identity_globals> system_identity_globals;
 
-/* ---------- prototypes */
+void system_get_system_identifier(char * buffer, long maximum_length)
+{
+    s_static_string<260> user_name;
+    s_static_string<32> machine_name;
+    system_get_user_name(user_name.get_buffer(), user_name.max_length());
+    system_get_machine_name(machine_name.get_buffer(), machine_name.max_length());
+    csnzprintf(buffer, maximum_length, "%s@%s@%s", "xe", user_name.get_string(), machine_name.get_string());
+}
 
-/* ---------- globals */
+void system_set_console_user_name(char const * name)
+{
+    s_system_identity_globals * globals = system_identity_globals.get_writable_UNSAFE();
+    globals->console_user_name.set(name);
+}
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// void system_get_system_identifier(char *, long);
-// void system_set_console_user_name(char const *);
-// bool system_get_console_user_name(char *, long);
-// public: bool s_static_string<260>::is_empty(void) const;
-// public: static long s_static_string<260>::max_length(void);
-// public: struct s_system_identity_globals const * t_initialization_lock<struct s_system_identity_globals>::get_const(void) const;
-// public: struct s_system_identity_globals * t_initialization_lock<struct s_system_identity_globals>::get_writable_UNSAFE(void);
-
-//void system_get_system_identifier(char *, long)
-//{
-//    mangled_ppc("?system_get_system_identifier@@YAXPADJ@Z");
-//};
-
-//void system_set_console_user_name(char const *)
-//{
-//    mangled_ppc("?system_set_console_user_name@@YAXPBD@Z");
-//};
-
-//bool system_get_console_user_name(char *, long)
-//{
-//    mangled_ppc("?system_get_console_user_name@@YA_NPADJ@Z");
-//};
-
-//public: bool s_static_string<260>::is_empty(void) const
-//{
-//    mangled_ppc("?is_empty@?$s_static_string@$0BAE@@@QBA_NXZ");
-//};
-
-//public: static long s_static_string<260>::max_length(void)
-//{
-//    mangled_ppc("?max_length@?$s_static_string@$0BAE@@@SAJXZ");
-//};
-
-//public: struct s_system_identity_globals const * t_initialization_lock<struct s_system_identity_globals>::get_const(void) const
-//{
-//    mangled_ppc("?get_const@?$t_initialization_lock@Us_system_identity_globals@@@@QBAPBUs_system_identity_globals@@XZ");
-//};
-
-//public: struct s_system_identity_globals * t_initialization_lock<struct s_system_identity_globals>::get_writable_UNSAFE(void)
-//{
-//    mangled_ppc("?get_writable_UNSAFE@?$t_initialization_lock@Us_system_identity_globals@@@@QAAPAUs_system_identity_globals@@XZ");
-//};
-
+bool system_get_console_user_name(char * buffer, long maximum_length)
+{
+    bool result = false;
+    s_system_identity_globals const * globals = system_identity_globals.get_const();
+    if (!globals->console_user_name.is_empty())
+    {
+        csstrnzcpy(buffer, globals->console_user_name.get_string(), maximum_length);
+        result = true;
+    }
+    return result;
+}

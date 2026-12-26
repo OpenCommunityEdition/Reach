@@ -1,0 +1,98 @@
+{
+  "cluster": "cache_file_tag_resource_helpers",
+  "description": "source/omaha/cache/cache_file_tag_resource_helpers.cpp (12 functions, 1920B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_tag_resource_helpers.h",
+    "src/source/omaha/cache/cache_files.h",
+    "src/source/omaha/memory/wrapped_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "c_cache_file_zone_resource_collector_ctor",
+      "symbol": "??0c_cache_file_zone_resource_collector@@QAA@Vc_wrapped_flags@@0_NPBUs_cache_file_loaded_tags_header@@@Z",
+      "rva": "0x836e5578",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "c_cache_file_zone_resource_collector_ctor",
+      "symbol": "??0c_cache_file_zone_resource_collector@@QAA@Vc_wrapped_flags@@0_N@Z",
+      "rva": "0x836e5668",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "add_zone_mask@c_cache_file_zone_resource_collector",
+      "symbol": "?add_zone_mask@c_cache_file_zone_resource_collector@@QAAXPBV?$c_typed_tag_block@Us_cache_file_zone_manifest@@@@K@Z",
+      "rva": "0x836e5758",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "add_all_zones@c_cache_file_zone_resource_collector",
+      "symbol": "?add_all_zones@c_cache_file_zone_resource_collector@@QAAXPBV?$c_typed_tag_block@Us_cache_file_zone_manifest@@@@@Z",
+      "rva": "0x836e57e8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "add_single_zone@c_cache_file_zone_resource_collector",
+      "symbol": "?add_single_zone@c_cache_file_zone_resource_collector@@AAAXPBUs_cache_file_zone_manifest@@@Z",
+      "rva": "0x836e5858",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "add_all_resources@c_cache_file_zone_resource_collector",
+      "symbol": "?add_all_resources@c_cache_file_zone_resource_collector@@QAAXXZ",
+      "rva": "0x836e5a70",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "set_all@c_bit_vector_operator_interface",
+      "symbol": "?set_all@?$c_bit_vector_operator_interface@Vc_wrapped_flags@@@@QAAXXZ",
+      "rva": "0x836e5b10",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_wrapped_flags@@$07$03@@QAA@XZ",
+      "rva": "0x836e5b68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_wrapped_flags@@$07$03@@QAAPAVc_wrapped_flags@@XZ",
+      "rva": "0x836e5b80",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_wrapped_flags@@$07$03@@QBA_NXZ",
+      "rva": "0x836e5bf8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "construct@Vc_wrapped_flags",
+      "symbol": "??$construct@Vc_wrapped_flags@@@?$c_typed_opaque_data@Vc_wrapped_flags@@$07$03@@QAAPAVc_wrapped_flags@@V1@@Z",
+      "rva": "0x836e5c18",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_wrapped_flags@@$07$03@@QAAPAVc_wrapped_flags@@XZ",
+      "rva": "0x836e5cf0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_helpers.cpp"
+    }
+  ]
+}

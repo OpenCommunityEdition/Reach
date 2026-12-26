@@ -36,6 +36,7 @@ struct s_game_cluster_bit_vectors
 
 /* ---------- prototypes */
 
+extern bool game_is_campaign(void);
 extern bool game_in_editor(void);
 
 extern void game_finish(void);

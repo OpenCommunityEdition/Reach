@@ -53,6 +53,8 @@ extern short cs_point_set_index_by_name(char const * name);
 extern short cs_point_index_by_name(cs_point_set const * point_set, char const * name);
 extern bool valid_point_ref(long point_ref);
 
+extern float ai_distance_squared3d(c_ai_point3d const * point, real_point3d const * position);
+
 /* ---------- globals */
 
 /* ---------- public code */

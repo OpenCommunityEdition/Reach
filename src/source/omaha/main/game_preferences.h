@@ -6,7 +6,43 @@
 
 /* ---------- constants */
 
+enum e_campaign_id;
+enum e_map_id;
+
 /* ---------- definitions */
+
+struct s_gui_game_setup_storage
+{
+    struct s_campaign_settings
+    {
+        e_campaign_id campaign_id;
+        e_map_id map_id;
+        bool is_valid(void) const;
+    };
+
+    s_gui_game_setup_storage(void);
+    s_campaign_settings campaign;
+    unsigned char m_data[0x59D2C - 0x08];
+};
+
+class c_global_preferences_accessor
+{
+public:
+    c_global_preferences_accessor(void);
+    ~c_global_preferences_accessor(void);
+    s_gui_game_setup_storage * get_last_game_setup(void);
+
+private:
+    unsigned char m_data[4];
+};
+
+struct s_global_preferences_campaign_state
+{
+    s_global_preferences_campaign_state(void);
+
+    e_campaign_id campaign_id;
+    e_map_id map_id;
+};
 
 /* ---------- prototypes */
 
@@ -16,6 +52,13 @@ extern void global_preferences_set_betrayal_penalty(float penalty);
 extern float global_preferences_get_eviction_penalty(void);
 extern void global_preferences_set_eviction_penalty(float penalty);
 extern bool global_preferences_set_matchmaking_hopper_id(unsigned short hopper_id);
+
+extern bool global_preferences_get_last_game_setup(s_gui_game_setup_storage * out_setup);
+extern void global_preferences_set_last_game_setup(s_gui_game_setup_storage const * setup);
+
+extern void global_preferences_flush(void);
+extern bool global_preferences_get_campaign_state(s_global_preferences_campaign_state * out_state);
+extern bool global_preferences_set_campaign_state(s_global_preferences_campaign_state const & state);
 
 /* ---------- globals */
 

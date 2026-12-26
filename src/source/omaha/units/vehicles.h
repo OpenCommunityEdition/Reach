@@ -2,6 +2,7 @@
 #ifndef __VEHICLES_H__
 #define __VEHICLES_H__
 
+#include "omaha\cseries\location.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 
@@ -38,6 +39,9 @@ enum e_vehicle_flags
 {
     _vehicle_control_jump_bit = 4,
     _vehicle_boosting_bit = 5,
+    _vehicle_auto_turret_active_bit = 8,
+    _vehicle_auto_turret_fire_primary_bit = 9,
+    _vehicle_auto_turret_fire_secondary_bit = 10,
     k_vehicle_flag_count = 11,
 };
 
@@ -46,7 +50,15 @@ struct vehicle_datum;
 struct vehicle_datum
 {
     long definition_index;                                  // 0x000
+    union
+    {
     unsigned char m_pad_004[0x50 - 0x04];                   // 0x004
+        struct
+        {
+            unsigned char m_pad_004_to_location[4];
+            s_location location; // 0x008
+        };
+    };
     vector3d forward;                                       // 0x050
     vector3d up;                                            // 0x05C
     vector3d linear_velocity;                               // 0x068
@@ -61,8 +73,19 @@ struct vehicle_datum
     unsigned char m_pad_3A0[0x544 - 0x3A0];                 // 0x3A0
     float boost;                                    // 0x544
     unsigned char m_pad_548[0x9B8 - 0x548];                 // 0x548
+    union
+    {
+        struct
+        {
     c_flags_no_init<e_vehicle_flags, unsigned short, k_vehicle_flag_count> flags; // 0x9B8
     unsigned char m_pad_9BA[0x9C8 - 0x9BA];
+        };
+        struct
+        {
+            unsigned char m_data_9B8[0x9C4 - 0x9B8];
+            float mean_antigrav_fraction;                        // 0x9C4
+        };
+    };
     c_vehicle_type_component type_component;                 // 0x9C8
 };
 

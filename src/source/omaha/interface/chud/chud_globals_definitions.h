@@ -51,7 +51,17 @@ struct s_chud_skin_info
     float unknown_2D0;
     float unknown_2D4;
     float min_height_offset;
+    union
+    {
+        struct
+        {
+            unsigned char pad2DC_to_440[0x440 - 0x2DC];
+            s_tag_reference chud_text; // 0x440
+            unsigned char pad450_to_46C[0x46C - 0x450];
+            long medal_animation_index; // 0x46C
+        };
     unsigned char pad2DC[0x584 - 0x2DC];
+    };
 };
 
 struct s_chud_minimap_ping_definition

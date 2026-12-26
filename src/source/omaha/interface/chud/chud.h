@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\chud\chud_definitions.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -13,6 +15,11 @@
 enum e_output_user_index;
 struct c_chud_navpoint;
 
+extern void chud_scripting_show_messages(bool show);
+extern float chud_scripting_class_get_alpha(long player_index, e_chud_scripting_class scripting_class);
+extern long chud_get_active_skin_index(e_output_user_index output_user_index);
+extern long chud_find_active_skin_index(long player_index);
+extern long chud_compute_unit_backpack_weapon_index(long unit_index);
 extern void chud_submit_navpoint(e_output_user_index user_index, c_chud_navpoint const * navpoint);
 extern void chud_picked_up_grenade(long player_index, long equipment_definition_index);
 

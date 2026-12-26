@@ -1,0 +1,402 @@
+{
+  "cluster": "debug_menu_main",
+  "description": "source/omaha/interface/debug_menu/debug_menu_main.cpp (55 functions, 7188B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/debug_menu/debug_menu_main.h",
+    "src/source/omaha/interface/gui_screens/start_menu/gui_screen_start_menu.h",
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.h",
+    "src/source/omaha/text/font_cache.h"
+  ],
+  "functions": [
+    {
+      "name": "debug_menu_draw_rect",
+      "symbol": "?debug_menu_draw_rect@@YAXFFFFMPBTargb_color@@@Z",
+      "rva": "0x848ffb48",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_get_active",
+      "symbol": "?debug_menu_get_active@@YA_NXZ",
+      "rva": "0x848ffbe8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_initialize",
+      "symbol": "?debug_menu_initialize@@YAXXZ",
+      "rva": "0x848ffc08",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_dispose",
+      "symbol": "?debug_menu_dispose@@YAXXZ",
+      "rva": "0x848ffc10",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_initialize_for_new_map_parse_task",
+      "symbol": "?debug_menu_initialize_for_new_map_parse_task@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x848ffc18",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "c_main_menu_ctor",
+      "symbol": "??0c_main_menu@@QAA@XZ",
+      "rva": "0x848ffd08",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "game_render@c_debug_menu",
+      "symbol": "?game_render@c_debug_menu@@UAAXXZ",
+      "rva": "0x848ffd58",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "notify_closed@c_debug_menu",
+      "symbol": "?notify_closed@c_debug_menu@@UAAXXZ",
+      "rva": "0x848ffd60",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "notify_activated@c_debug_menu",
+      "symbol": "?notify_activated@c_debug_menu@@UAAXXZ",
+      "rva": "0x848ffd68",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "get_value_width@c_debug_menu",
+      "symbol": "?get_value_width@c_debug_menu@@MAAFXZ",
+      "rva": "0x848ffd70",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "notify_selection_closed@c_debug_menu",
+      "symbol": "?notify_selection_closed@c_debug_menu@@MAAXXZ",
+      "rva": "0x848ffd80",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "notify_selection_exited@c_debug_menu",
+      "symbol": "?notify_selection_exited@c_debug_menu@@MAAXXZ",
+      "rva": "0x848ffd88",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu",
+      "symbol": "?notify_left@c_debug_menu@@MAAXXZ",
+      "rva": "0x848ffd90",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu",
+      "symbol": "?notify_right@c_debug_menu@@MAAXXZ",
+      "rva": "0x848ffd98",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "get_num_items_to_render@c_debug_menu_scroll",
+      "symbol": "?get_num_items_to_render@c_debug_menu_scroll@@MAAFXZ",
+      "rva": "0x848ffda0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_initialize_for_new_map",
+      "symbol": "?debug_menu_initialize_for_new_map@@YAXXZ",
+      "rva": "0x848ffe08",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_dispose_from_old_map",
+      "symbol": "?debug_menu_dispose_from_old_map@@YAXXZ",
+      "rva": "0x848fffa8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_update",
+      "symbol": "?debug_menu_update@@YAXXZ",
+      "rva": "0x84900000",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_open",
+      "symbol": "?debug_menu_open@@YAXXZ",
+      "rva": "0x84900258",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_close",
+      "symbol": "?debug_menu_close@@YAXXZ",
+      "rva": "0x849002b0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_seek_to_menu",
+      "symbol": "?debug_menu_seek_to_menu@@YAXPBD@Z",
+      "rva": "0x84900310",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "render_debug_debug_menu_game",
+      "symbol": "?render_debug_debug_menu_game@@YAXXZ",
+      "rva": "0x849004f8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "render_debug_debug_menu",
+      "symbol": "?render_debug_debug_menu@@YAXXZ",
+      "rva": "0x84900548",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_update_current_gamepad_state",
+      "symbol": "?debug_menu_update_current_gamepad_state@@YAXXZ",
+      "rva": "0x84900670",
+      "size_bytes": 1608,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "xor_buffers",
+      "symbol": "?xor_buffers@@YAXPAXPBXJ@Z",
+      "rva": "0x84900cb8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_get_gamepad_state",
+      "symbol": "?debug_menu_get_gamepad_state@@YAABUgamepad_state@@XZ",
+      "rva": "0x84900d20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_get_last_gamepad_state",
+      "symbol": "?debug_menu_get_last_gamepad_state@@YAABUgamepad_state@@XZ",
+      "rva": "0x84900d30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_get_active_menu",
+      "symbol": "?debug_menu_get_active_menu@@YAPAVc_debug_menu@@XZ",
+      "rva": "0x84900d40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_set_active_menu",
+      "symbol": "?debug_menu_set_active_menu@@YAXPAVc_debug_menu@@_N@Z",
+      "rva": "0x84900d50",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "get_parent@c_debug_menu",
+      "symbol": "?get_parent@c_debug_menu@@QAAPAV1@XZ",
+      "rva": "0x84900ee8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_set_caption",
+      "symbol": "?debug_menu_set_caption@@YAXFPBD@Z",
+      "rva": "0x84900ef8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_get_caption",
+      "symbol": "?debug_menu_get_caption@@YAPBDF@Z",
+      "rva": "0x84900fa0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_get_time",
+      "symbol": "?debug_menu_get_time@@YAJXZ",
+      "rva": "0x84901038",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_get_main_menu",
+      "symbol": "?debug_menu_get_main_menu@@YAPAVc_debug_menu@@XZ",
+      "rva": "0x849010e0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_malloc",
+      "symbol": "?debug_menu_malloc@@YAPAXJ@Z",
+      "rva": "0x849010f0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "debug_menu_memory_available",
+      "symbol": "?debug_menu_memory_available@@YAJXZ",
+      "rva": "0x84901160",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "is_debug_menu_address",
+      "symbol": "?is_debug_menu_address@@YA_NPAX@Z",
+      "rva": "0x84901198",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@J$0BCMAA@@@QBAJXZ",
+      "rva": "0x84901218",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "resize@c_static_stack",
+      "symbol": "?resize@?$c_static_stack@J$0BCMAA@@@QAAXJ@Z",
+      "rva": "0x84901228",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@J$0BCMAA@@@QAAPAJJ@Z",
+      "rva": "0x849012b0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "begin@c_static_stack",
+      "symbol": "?begin@?$c_static_stack@J$0BCMAA@@@QAAPAJXZ",
+      "rva": "0x84901340",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "end@c_static_stack",
+      "symbol": "?end@?$c_static_stack@J$0BCMAA@@@QAAPAJXZ",
+      "rva": "0x84901350",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@J$0BCMAA@@@QBA_NXZ",
+      "rva": "0x84901370",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@J$0BCMAA@@@QBA_NJ@Z",
+      "rva": "0x849013c0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@J$0BCMAA@@@QAA@XZ",
+      "rva": "0x84901478",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8502d388",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8502d3b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8502d3e8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8502d550",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8502d580",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8502d5b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8502d5e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8502d610",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8502d640",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    },
+    {
+      "name": "__Eg_debug_menu_stack",
+      "symbol": "??__Eg_debug_menu_stack@@YAXXZ",
+      "rva": "0x8502d670",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_main.cpp"
+    }
+  ]
+}

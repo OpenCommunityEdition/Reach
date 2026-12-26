@@ -10,6 +10,7 @@
 
 /* ---------- definitions */
 
+struct s_engine_function_definition;
 struct physics_variable_speed;
 struct s_havok_vehicle_physics_instance;
 struct s_havok_vehicle_physics_definition;
@@ -40,6 +41,21 @@ extern void scout_build_anti_gravity_points(
     s_havok_vehicle_physics_definition const * physics,
     float antigrav_fraction,
     s_havok_vehicle_physics_instance * instance);
+
+extern void scout_update_engine_functions(
+    long vehicle_index,
+    s_engine_function_definition const * engine_function_definition,
+    s_engine_function_definition const * contrail_function_definition,
+    float gear_cycle_rate_max,
+    float gear_cycle_rate_min,
+    vector3d const * throttle,
+    vector3d const * transform_forward,
+    vector3d const * forward,
+    float hover,
+    float * engine_function_velocity,
+    float * engine_function_position,
+    float * boost_function_velocity,
+    float * gear_position);
 
 /* ---------- globals */
 

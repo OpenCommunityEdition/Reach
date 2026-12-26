@@ -24,6 +24,17 @@ public:
     virtual void terminate(void const *) = 0;
 };
 
+class c_optional_cache_backend
+{
+public:
+    c_optional_cache_backend(void);
+
+    virtual void initialize(e_map_memory_configuration memory_configuration, s_static_array<s_optional_cache_user_memory_configuration, k_optional_cache_user_count> const * configurations) = 0;
+    virtual void dispose(void) = 0;
+    virtual void * try_to_allocate(e_optional_cache_user user, e_optional_cache_user_priority priority, char const * file, long line, long size, c_optional_cache_user_callback * callback) = 0;
+    virtual void deallocate(e_optional_cache_user user, char const * file, long line, void * memory) = 0;
+};
+
 /* ---------- prototypes */
 
 char const * optional_cache_user_get_name(enum e_optional_cache_user user);

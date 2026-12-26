@@ -1,0 +1,393 @@
+{
+  "cluster": "cache_file_eslib_codec",
+  "description": "ESlib cache compression, decompression, and codec services (54 functions, 7076B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_eslib_codec.h",
+    "src/source/omaha/eslib/deflate.h",
+    "src/source/omaha/eslib/inflate.h",
+    "src/source/omaha/memory/wrapped_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "get_eslib_cache_file_builder_codec",
+      "symbol": "?get_eslib_cache_file_builder_codec@@YAPAVc_cache_file_builder_codec@@XZ",
+      "rva": "0x836dd6a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get_eslib_cache_file_runtime_decompressor_service",
+      "symbol": "?get_eslib_cache_file_runtime_decompressor_service@@YAPAVc_cache_file_decompressor_service@@XZ",
+      "rva": "0x836dd6b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_builder_codec_ctor",
+      "symbol": "??0c_eslib_cache_file_builder_codec@@QAA@ABUs_tag_persistent_identifier@@@Z",
+      "rva": "0x836dd6c0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_decompressor_service_ctor",
+      "symbol": "??0c_eslib_cache_file_decompressor_service@@QAA@XZ",
+      "rva": "0x836dd778",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "initialize_decompressor@c_eslib_cache_file_decompressor_service",
+      "symbol": "?initialize_decompressor@c_eslib_cache_file_decompressor_service@@MAAXPAV?$c_typed_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@@Z",
+      "rva": "0x836dd7b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_decompressor_service_ctor",
+      "symbol": "??0?$c_single_instance_cache_file_decompressor_service@Vc_eslib_cache_file_decompressor@@@@QAA@XZ",
+      "rva": "0x836dd7e8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_compressor_service_ctor",
+      "symbol": "??0c_eslib_cache_file_compressor_service@@QAA@XZ",
+      "rva": "0x836dd830",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "initialize_compressor@c_eslib_cache_file_compressor_service",
+      "symbol": "?initialize_compressor@c_eslib_cache_file_compressor_service@@MAAXPAV?$c_typed_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@PAVc_persist_stream@@@Z",
+      "rva": "0x836dd870",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_compressor_service_ctor",
+      "symbol": "??0?$c_single_instance_cache_file_compressor_service@Vc_eslib_cache_file_compressor@@@@QAA@XZ",
+      "rva": "0x836dd8a8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get_name@c_eslib_cache_file_builder_codec",
+      "symbol": "?get_name@c_eslib_cache_file_builder_codec@@UAAPBDXZ",
+      "rva": "0x836dd8f0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get_identifier@c_eslib_cache_file_builder_codec",
+      "symbol": "?get_identifier@c_eslib_cache_file_builder_codec@@UAA?AUs_tag_persistent_identifier@@XZ",
+      "rva": "0x836dd900",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get_decompressor_service@c_eslib_cache_file_builder_codec",
+      "symbol": "?get_decompressor_service@c_eslib_cache_file_builder_codec@@UAAPAVc_cache_file_decompressor_service@@XZ",
+      "rva": "0x836dd968",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get_compressor_service@c_eslib_cache_file_builder_codec",
+      "symbol": "?get_compressor_service@c_eslib_cache_file_builder_codec@@UAAPAVc_cache_file_compressor_service@@XZ",
+      "rva": "0x836dd978",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "decompressor_available@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?decompressor_available@?$c_single_instance_cache_file_decompressor_service@Vc_eslib_cache_file_decompressor@@@@UAA_NXZ",
+      "rva": "0x836dd990",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "create_decompressor@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?create_decompressor@?$c_single_instance_cache_file_decompressor_service@Vc_eslib_cache_file_decompressor@@@@UAAPAVc_cache_file_decompressor@@XZ",
+      "rva": "0x836dd9d0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "begin_decompression@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?begin_decompression@?$c_single_instance_cache_file_decompressor_service@Vc_eslib_cache_file_decompressor@@@@UAAPAVc_cache_file_decompressor@@V?$c_basic_buffer@X@@@Z",
+      "rva": "0x836ddad0",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "dispose_decompressor@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?dispose_decompressor@?$c_single_instance_cache_file_decompressor_service@Vc_eslib_cache_file_decompressor@@@@UAAXPAVc_cache_file_decompressor@@@Z",
+      "rva": "0x836ddc50",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@QAA@XZ",
+      "rva": "0x836ddd88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@QAAPAVc_eslib_cache_file_decompressor@@XZ",
+      "rva": "0x836ddda8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_decompressor_ctor",
+      "symbol": "??0c_eslib_cache_file_decompressor@@QAA@XZ",
+      "rva": "0x836dde88",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "begin@c_eslib_cache_file_decompressor",
+      "symbol": "?begin@c_eslib_cache_file_decompressor@@UAA_NV?$c_basic_buffer@X@@@Z",
+      "rva": "0x836ddf00",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "decompress_buffer@c_eslib_cache_file_decompressor",
+      "symbol": "?decompress_buffer@c_eslib_cache_file_decompressor@@UAA_NV?$c_basic_buffer@$$CBX@@PAV2@@Z",
+      "rva": "0x836de018",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "finish@c_eslib_cache_file_decompressor",
+      "symbol": "?finish@c_eslib_cache_file_decompressor@@UAA_NPAV?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x836de260",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "set_buffer@c_basic_buffer",
+      "symbol": "?set_buffer@?$c_basic_buffer@$$CBX@@QAAXPBX0@Z",
+      "rva": "0x836de468",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "begin_compression@c_single_instance_cache_file_compressor_service",
+      "symbol": "?begin_compression@?$c_single_instance_cache_file_compressor_service@Vc_eslib_cache_file_compressor@@@@UAAPAVc_cache_file_compressor@@PAVc_persist_stream@@@Z",
+      "rva": "0x836de500",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "dispose_compressor@c_single_instance_cache_file_compressor_service",
+      "symbol": "?dispose_compressor@?$c_single_instance_cache_file_compressor_service@Vc_eslib_cache_file_compressor@@@@UAAXPAVc_cache_file_compressor@@@Z",
+      "rva": "0x836de608",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@QAA@XZ",
+      "rva": "0x836de740",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@QAAXXZ",
+      "rva": "0x836de760",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@QAAPAVc_eslib_cache_file_decompressor@@XZ",
+      "rva": "0x836de808",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@QBA_NXZ",
+      "rva": "0x836de890",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@QAAXXZ",
+      "rva": "0x836de8b8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@QAAPAVc_eslib_cache_file_compressor@@XZ",
+      "rva": "0x836de960",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@QBA_NXZ",
+      "rva": "0x836de9e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "_Gc_eslib_cache_file_decompressor",
+      "symbol": "??_Gc_eslib_cache_file_decompressor@@QAAPAXI@Z",
+      "rva": "0x836dea10",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "_Gc_eslib_cache_file_compressor",
+      "symbol": "??_Gc_eslib_cache_file_compressor@@QAAPAXI@Z",
+      "rva": "0x836dea58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_decompressor_dtor",
+      "symbol": "??1c_eslib_cache_file_decompressor@@QAA@XZ",
+      "rva": "0x836deaa0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_compressor_dtor",
+      "symbol": "??1c_eslib_cache_file_compressor@@QAA@XZ",
+      "rva": "0x836dead0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@QAAPAVc_eslib_cache_file_decompressor@@XZ",
+      "rva": "0x836deb08",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "construct@PAVc_persist_stream",
+      "symbol": "??$construct@PAVc_persist_stream@@@?$c_typed_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@QAAPAVc_eslib_cache_file_compressor@@PAVc_persist_stream@@@Z",
+      "rva": "0x836deb28",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_compressor_ctor",
+      "symbol": "??0c_eslib_cache_file_compressor@@QAA@PAVc_persist_stream@@@Z",
+      "rva": "0x836dec10",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "compress_buffer@c_eslib_cache_file_compressor",
+      "symbol": "?compress_buffer@c_eslib_cache_file_compressor@@UAA_NV?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x836dec78",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "finish@c_eslib_cache_file_compressor",
+      "symbol": "?finish@c_eslib_cache_file_compressor@@UAA_NXZ",
+      "rva": "0x836dee20",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@QAAPAVc_eslib_cache_file_compressor@@XZ",
+      "rva": "0x836df058",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_builder_codec_dtor",
+      "symbol": "??1c_eslib_cache_file_builder_codec@@QAA@XZ",
+      "rva": "0x836df078",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_decompressor_service_dtor",
+      "symbol": "??1c_eslib_cache_file_decompressor_service@@QAA@XZ",
+      "rva": "0x836df0b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_decompressor_service_dtor",
+      "symbol": "??1?$c_single_instance_cache_file_decompressor_service@Vc_eslib_cache_file_decompressor@@@@QAA@XZ",
+      "rva": "0x836df0e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_eslib_cache_file_compressor_service_dtor",
+      "symbol": "??1c_eslib_cache_file_compressor_service@@QAA@XZ",
+      "rva": "0x836df110",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_compressor_service_dtor",
+      "symbol": "??1?$c_single_instance_cache_file_compressor_service@Vc_eslib_cache_file_compressor@@@@QAA@XZ",
+      "rva": "0x836df138",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_eslib_cache_file_decompressor@@$0JIFA@$07@@QAA@XZ",
+      "rva": "0x836df168",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_eslib_cache_file_compressor@@$0DNEMA@$07@@QAA@XZ",
+      "rva": "0x836df1a8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "__Eg_eslib_cache_file_builder_codec",
+      "symbol": "??__Eg_eslib_cache_file_builder_codec@@YAXXZ",
+      "rva": "0x84ff77a0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "__Eg_eslib_cache_file_runtime_decompressor_service",
+      "symbol": "??__Eg_eslib_cache_file_runtime_decompressor_service@@YAXXZ",
+      "rva": "0x84ff77e0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "__Fg_eslib_cache_file_builder_codec",
+      "symbol": "??__Fg_eslib_cache_file_builder_codec@@YAXXZ",
+      "rva": "0x851808a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    },
+    {
+      "name": "__Fg_eslib_cache_file_runtime_decompressor_service",
+      "symbol": "??__Fg_eslib_cache_file_runtime_decompressor_service@@YAXXZ",
+      "rva": "0x851808d0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_eslib_codec.cpp"
+    }
+  ]
+}

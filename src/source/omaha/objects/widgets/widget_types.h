@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum e_widget_type
+{
+    _widget_type_muffin = 3,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

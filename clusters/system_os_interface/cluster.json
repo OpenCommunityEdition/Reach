@@ -1,0 +1,26 @@
+{
+  "cluster": "system_os_interface",
+  "description": "source/baselib/system_os_interface.cpp (2 functions, 32B .text)",
+  "tus": [
+    "src/source/baselib/system_os_interface.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_os_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "system_register_halt_function",
+      "symbol": "?system_register_halt_function@@YAXQ6AXXZ@Z",
+      "rva": "0x83739040",
+      "size_bytes": 20,
+      "tu_file": "src/source/baselib/system_os_interface.cpp"
+    },
+    {
+      "name": "system_get_halt_function",
+      "symbol": "?system_get_halt_function@@YAP6AXXZXZ",
+      "rva": "0x83739058",
+      "size_bytes": 12,
+      "tu_file": "src/source/baselib/system_os_interface.cpp"
+    }
+  ]
+}

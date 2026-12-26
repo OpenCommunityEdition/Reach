@@ -8,7 +8,14 @@
 
 /* ---------- definitions */
 
+enum e_window_index;
+union short_rectangle2d;
+
 /* ---------- prototypes */
+
+extern void editor_render_debug(void);
+extern void editor_render_scene(long user_index);
+extern void editor_render_ui(e_window_index window_index, short_rectangle2d const *bounds);
 
 /* ---------- globals */
 

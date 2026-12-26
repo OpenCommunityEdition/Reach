@@ -45,6 +45,8 @@ struct s_render_fullscreen_text_context
 class c_render_information
 {
 public:
+    static void add_index_count(long count);
+    static void add_vertex_count(long count);
     static void clear_frame(void);
 };
 

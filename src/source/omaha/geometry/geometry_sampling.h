@@ -4,13 +4,23 @@
 
 /* ---------- headers */
 
+#include "omaha\render\lightmap_sample.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 struct s_geometry_sample
 {
+    union
+    {
     unsigned char data[0xD4];
+        struct
+        {
+            unsigned char unknown_00[0x0C];
+            s_lightmap_sample lightmap_sample;
+        };
+    };
 };
 
 class c_geometry_sampler

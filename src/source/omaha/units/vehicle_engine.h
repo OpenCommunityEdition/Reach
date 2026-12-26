@@ -23,7 +23,11 @@ struct s_vehicle_engine
     unsigned char ticks_in_gear;              // 0x10
     unsigned char ticks_above_shift_threshold;// 0x11
     unsigned char ticks_below_shift_threshold;// 0x12
+    union
+    {
     unsigned char m_pad_13;                   // 0x13
+        bool in_reverse;
+    };
 };
 
 /* ---------- prototypes */
@@ -36,6 +40,8 @@ extern short vehicle_engine_get_desired_gear(s_vehicle_engine const * engine, s_
 extern void vehicle_engine_update(long object_index, s_vehicle_engine * engine, s_vehicle_engine_definition const * engine_definition, float input_throttle, short desired_gear, bool is_braking);
 extern void vehicle_engine_post_physics_update(s_vehicle_engine * engine, s_vehicle_engine_definition const * engine_definition, s_havok_vehicle_physics_instance const * instance);
 extern float vehicle_engine_get_wheel_ground_speed(s_vehicle_engine const * engine, s_vehicle_engine_definition const * engine_definition);
+
+extern void vehicle_engine_debug(long object_index, s_vehicle_engine const * engine, s_vehicle_engine_definition const * engine_definition, float throttle, float angular_velocity);
 
 /* ---------- globals */
 

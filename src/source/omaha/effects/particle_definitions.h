@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+class c_particle_definition
+{
+public:
+    long get_used_particle_states() const;
+
+private:
+    long m_definition_fields[115]; // 0x000..0x1CB
+    long m_used_particle_states; // 0x1CC
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

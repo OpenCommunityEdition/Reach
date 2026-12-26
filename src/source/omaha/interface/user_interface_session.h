@@ -29,6 +29,16 @@ enum e_user_interface_session_leave_reason
 enum e_gui_game_mode;
 
 enum e_life_cycle_session_type;
+enum e_network_session_class;
+
+enum e_squad_join_permission
+{
+    _squad_join_permission_open = 0,
+    _squad_join_permission_friends = 1,
+    _squad_join_permission_invite = 2,
+    _squad_join_permission_closed = 3,
+    k_squad_join_permission_count = 4,
+};
 
 /* ---------- definitions */
 
@@ -46,6 +56,15 @@ extern bool user_interface_in_matchmaking_pre_game_lobby(void);
 extern void user_interface_leave_sessions(e_user_interface_session_leave_type leave_type, e_user_interface_session_leave_reason leave_reason);
 extern e_gui_game_mode user_interface_squad_get_ui_game_mode(void);
 extern bool user_interface_squad_local_peer_is_leader(void);
+
+extern bool user_interface_squad_exists(void);
+extern long user_interface_squad_get_player_count(void);
+extern long user_interface_squad_get_local_player_count(void);
+extern bool user_interface_squad_in_or_after_countdown(void);
+extern long user_interface_squad_get_maximum_player_count(void);
+extern e_network_session_class user_interface_squad_get_session_class(void);
+extern bool user_interface_squad_get_closed(void);
+extern e_squad_join_permission user_interface_squad_get_join_permission(void);
 
 /* ---------- globals */
 

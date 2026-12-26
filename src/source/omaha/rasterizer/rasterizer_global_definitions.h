@@ -40,6 +40,12 @@ public:
     static char const * get_explicit_shader_name(long shader_index);
     static bool rasterizer_globals_postprocess(long tag_index, bool new_tag);
 
+    long const get_default_texture_ref_count(void) const
+    {
+        return m_default_bitmaps.count;
+    }
+
+    s_tag_reference const * get_default_texture_ref(long index) const;
     s_tag_reference const * get_default_performance_throttles_ref(void) const;
 
 private:

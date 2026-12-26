@@ -1,0 +1,94 @@
+{
+  "cluster": "particle_states",
+  "description": "source/omaha/effects/particle_states.cpp (11 functions, 2784B .text)",
+  "tus": [
+    "src/source/omaha/effects/particle_states.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/particle_definitions.h",
+    "src/source/omaha/effects/particle_emitter.h",
+    "src/source/omaha/effects/particle_location.h",
+    "src/source/omaha/effects/particle_states.h",
+    "src/source/omaha/effects/particle_system.h",
+    "src/source/omaha/effects/particle_system_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "update_states_internal@c_particle_state_list",
+      "symbol": "?update_states_internal@c_particle_state_list@@AAAXK@Z",
+      "rva": "0x82ed14a0",
+      "size_bytes": 1268,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "get_age@c_particle_system",
+      "symbol": "?get_age@c_particle_system@@QBAMXZ",
+      "rva": "0x82ed1998",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "get_random_seed@c_particle_system",
+      "symbol": "?get_random_seed@c_particle_system@@QBAMK@Z",
+      "rva": "0x82ed19a8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "get_lod_amount@c_particle_location",
+      "symbol": "?get_lod_amount@c_particle_location@@QBAMXZ",
+      "rva": "0x82ed1a30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "get_random_seed@c_particle_location",
+      "symbol": "?get_random_seed@c_particle_location@@QBAMXZ",
+      "rva": "0x82ed1a40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "get_particle_system_used_states@c_particle_state_list",
+      "symbol": "?get_particle_system_used_states@c_particle_state_list@@QBAKXZ",
+      "rva": "0x82ed1a70",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "get_used_particle_states@c_particle_definition",
+      "symbol": "?get_used_particle_states@c_particle_definition@@QBAJXZ",
+      "rva": "0x82ed1b30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "set_particle_system@c_particle_state_list",
+      "symbol": "?set_particle_system@c_particle_state_list@@QAAXPBVc_particle_system@@@Z",
+      "rva": "0x82ed1b40",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "update_states@c_particle_state_list",
+      "symbol": "?update_states@c_particle_state_list@@QAAXK@Z",
+      "rva": "0x82ed1c08",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "set_particle_location@c_particle_state_list",
+      "symbol": "?set_particle_location@c_particle_state_list@@QAAXPBVc_particle_location@@@Z",
+      "rva": "0x82ed1c88",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    },
+    {
+      "name": "allocate_random_seed@c_particle_state_list",
+      "symbol": "?allocate_random_seed@c_particle_state_list@@SAXPAKPAE@Z",
+      "rva": "0x82ed1cf8",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/effects/particle_states.cpp"
+    }
+  ]
+}

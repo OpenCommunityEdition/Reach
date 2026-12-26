@@ -20,6 +20,8 @@ enum e_vertex_buffer_usage
 };
 
 enum e_vertex_buffer_declaration;
+enum e_vertex_type;
+enum e_transfer_vector_vertex_types;
 
 enum e_entry_point
 {
@@ -52,6 +54,7 @@ enum e_entry_point
 /* ---------- definitions */
 
 class c_rasterizer_vertex_buffer;
+union vector4d;
 
 class c_rasterizer_shaders
 {
@@ -61,6 +64,8 @@ public:
     static bool set_vertex_stream(c_rasterizer_vertex_buffer const * stream);
     static bool clear_vertex_stream(c_rasterizer_vertex_buffer const * stream);
     static bool set_vertex_stream_with_offset(c_rasterizer_vertex_buffer const * stream, unsigned long offset_in_bytes);
+    static bool set_explicit_shaders(long shader_index, e_vertex_type vertex_type, e_transfer_vector_vertex_types transfer_type, e_entry_point entry_point);
+    static void set_vertex_shader_constant(long start_register, long vector_count, vector4d const * constants);
 };
 
 /* ---------- prototypes */

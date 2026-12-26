@@ -1,0 +1,158 @@
+{
+  "cluster": "model_skinning",
+  "description": "source/omaha/models/model_skinning.cpp (20 functions, 11604B .text)",
+  "tus": [
+    "src/source/omaha/models/model_skinning.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/geometry/geometry_definitions.h",
+    "src/source/omaha/math/matrix_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/models/model_skinning.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/rasterizer/rasterizer_resource_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "render_model_get_skinning_matrix_count",
+      "symbol": "?render_model_get_skinning_matrix_count@@YAJJPBE@Z",
+      "rva": "0x83046668",
+      "size_bytes": 588,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "imposter_model_get_skinning_matrix_count",
+      "symbol": "?imposter_model_get_skinning_matrix_count@@YAJJ@Z",
+      "rva": "0x830468b8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "render_model_get_skinning_size_in_bytes",
+      "symbol": "?render_model_get_skinning_size_in_bytes@@YAJJ@Z",
+      "rva": "0x83046950",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "render_model_build_skinning_for_base_nodes",
+      "symbol": "?render_model_build_skinning_for_base_nodes@@YAJJPBUreal_matrix4x3@@PAUs_model_skinning_matrix@@@Z",
+      "rva": "0x830469c8",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "render_model_build_skinning_for_node_map",
+      "symbol": "?render_model_build_skinning_for_node_map@@YAXJPBUreal_matrix4x3@@PBUs_model_node_map_node@@JPAUs_model_skinning@@@Z",
+      "rva": "0x83046b60",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "render_model_build_skinning",
+      "symbol": "?render_model_build_skinning@@YAXJJPBUreal_matrix4x3@@PBE_N2JPAUs_model_skinning@@@Z",
+      "rva": "0x83046d20",
+      "size_bytes": 2556,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_get_region_matrices",
+      "symbol": "?model_skinning_get_region_matrices@@YAPBUs_model_skinning_matrix@@PBUs_model_skinning@@JPAJ@Z",
+      "rva": "0x83047720",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_get_rigid_region_matrix",
+      "symbol": "?model_skinning_get_rigid_region_matrix@@YAPBUs_model_skinning_matrix@@PBUs_model_skinning@@J@Z",
+      "rva": "0x83047880",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_get_region_node_matrix",
+      "symbol": "?model_skinning_get_region_node_matrix@@YAPBUs_model_skinning_matrix@@PBUs_model_skinning@@JJPAUreal_matrix4x3@@@Z",
+      "rva": "0x830479d0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_get_instance_node_matrix",
+      "symbol": "?model_skinning_get_instance_node_matrix@@YAPBUs_model_skinning_matrix@@PBUs_model_skinning@@JPAUreal_matrix4x3@@@Z",
+      "rva": "0x83047b10",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_get_node_matrix",
+      "symbol": "?model_skinning_get_node_matrix@@YAPBUs_model_skinning_matrix@@PBUs_model_skinning@@JPAUreal_matrix4x3@@@Z",
+      "rva": "0x83047c58",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_get_node_matrix_modifiable",
+      "symbol": "?model_skinning_get_node_matrix_modifiable@@YAPAUs_model_skinning_matrix@@PAUs_model_skinning@@JPAUreal_matrix4x3@@@Z",
+      "rva": "0x83047d68",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_inverse_transform_normal",
+      "symbol": "?model_skinning_inverse_transform_normal@@YAXPBUs_model_skinning@@JPBTvector3d@@PAT2@@Z",
+      "rva": "0x83047e78",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_inverse_transform_point",
+      "symbol": "?model_skinning_inverse_transform_point@@YAXPBUs_model_skinning@@JPBTreal_point3d@@PAT2@@Z",
+      "rva": "0x83048008",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_transform_normal",
+      "symbol": "?model_skinning_transform_normal@@YAXPBUs_model_skinning@@JPBTvector3d@@PAT2@@Z",
+      "rva": "0x83048198",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_transform_point",
+      "symbol": "?model_skinning_transform_point@@YAXPBUs_model_skinning@@JPBTreal_point3d@@PAT2@@Z",
+      "rva": "0x83048328",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_build_blended_matrix",
+      "symbol": "?model_skinning_build_blended_matrix@@YAXPBUs_model_skinning@@PBEPBMJPAUreal_matrix4x3@@@Z",
+      "rva": "0x830484b8",
+      "size_bytes": 872,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_matrix_from_real_matrix4x3s",
+      "symbol": "?model_skinning_matrix_from_real_matrix4x3s@@YAXPIBUreal_matrix4x3@@0PIAUs_model_skinning_matrix@@@Z",
+      "rva": "0x83048820",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "model_skinning_matrix_from_real_matrix4x3s_vmx",
+      "symbol": "?model_skinning_matrix_from_real_matrix4x3s_vmx@@YAXPIBUreal_matrix4x3@@0PIAUs_model_skinning_matrix@@@Z",
+      "rva": "0x83048858",
+      "size_bytes": 2540,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    },
+    {
+      "name": "real_matrix4x3_from_model_skinning_matrix",
+      "symbol": "?real_matrix4x3_from_model_skinning_matrix@@YAXPAUreal_matrix4x3@@PBUs_model_skinning_matrix@@@Z",
+      "rva": "0x83049248",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/models/model_skinning.cpp"
+    }
+  ]
+}

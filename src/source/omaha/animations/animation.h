@@ -6,6 +6,7 @@
 
 #include "omaha\animations\animation_constants.h"
 #include "omaha\cseries\cseries.h"
+#include "omaha\math\function_definitions.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
@@ -123,6 +124,15 @@ struct s_dialogue_event
     short frame_index; // 0x2
 };
 
+struct s_animation_object_function
+{
+    long name; // 0x0
+    long function_type; // 0x4
+    short start_frame; // 0x8
+    short frame_count; // 0xA
+    c_function_definition function; // 0xC
+};
+
 struct s_shared_animation_reference
 {
     s_tag_reference graph_reference; // 0x0
@@ -197,6 +207,7 @@ public:
     s_tag_block const & get_sound_events(void) const;
     s_tag_block const & get_effect_events(void) const;
     s_tag_block const & get_dialogue_events(void) const;
+    s_tag_block const & get_object_functions(void) const;
     long get_total_keyframe_events(void) const;
     s_frame_event const * get_keyframe_event(long index) const;
     long get_total_sound_events(void) const;

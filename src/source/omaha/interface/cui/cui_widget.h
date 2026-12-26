@@ -14,6 +14,8 @@
 
 /* ---------- definitions */
 
+class c_cui_animation_manager;
+
 class c_cui_widget :
     public c_cui_object_component
 {
@@ -22,6 +24,9 @@ public:
     void set_enabled(bool enabled);
     float get_opacity(void) const;
     void get_tint_color(argb_color * out_tint_color) const;
+    c_cui_animation_manager * get_animation_manager(void);
+    c_cui_widget * get_first_child_widget(void) const;
+    c_cui_widget * get_next_child_widget(c_cui_widget const * child) const;
 
 protected:
     long m_widget_flags;

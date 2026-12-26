@@ -1,55 +1,37 @@
 /* ---------- headers */
 
+#include <stddef.h>
 #include "threadlib\scheduler.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "foundation\threadlib\jobmanager\scheduler\job_list.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+void c_scheduler_fifo::initialize(c_job_list * job_list)
+{
+    m_job_list = job_list;
+}
 
-/* ---------- reverse engineering */
+void c_scheduler_fifo::dispose(void)
+{
+    // The job list is owned by the work unit.
+}
 
-// public: void c_scheduler_fifo::initialize(class c_job_list *);
-// public: void c_scheduler_fifo::dispose(void);
-// public: unsigned long c_scheduler_fifo::request_jobs(class c_job **, class c_job_handle *, unsigned long);
-// public: void c_scheduler_fifo::report_jobs_complete(class c_job **, unsigned long);
-// public: void c_scheduler_fifo::kick_semaphore(void);
-// public: void c_scheduler_fifo::block_until_work_available(bool);
+unsigned long c_scheduler_fifo::request_jobs(c_job ** out_jobs, c_job_handle * out_handles, unsigned long max_jobs)
+{
+    return m_job_list->get_executable_jobs(out_jobs, out_handles, max_jobs);
+}
 
-//public: void c_scheduler_fifo::initialize(class c_job_list *)
-//{
-//    mangled_ppc("?initialize@c_scheduler_fifo@@QAAXPAVc_job_list@@@Z");
-//};
+void c_scheduler_fifo::report_jobs_complete(c_job ** jobs, unsigned long count)
+{
+    m_job_list->return_to_free_list(jobs, count);
+}
 
-//public: void c_scheduler_fifo::dispose(void)
-//{
-//    mangled_ppc("?dispose@c_scheduler_fifo@@QAAXXZ");
-//};
+void c_scheduler_fifo::kick_semaphore(void)
+{
+    m_job_list->kick_semaphore();
+}
 
-//public: unsigned long c_scheduler_fifo::request_jobs(class c_job **, class c_job_handle *, unsigned long)
-//{
-//    mangled_ppc("?request_jobs@c_scheduler_fifo@@QAAKPAPAVc_job@@PAVc_job_handle@@K@Z");
-//};
-
-//public: void c_scheduler_fifo::report_jobs_complete(class c_job **, unsigned long)
-//{
-//    mangled_ppc("?report_jobs_complete@c_scheduler_fifo@@QAAXPAPAVc_job@@K@Z");
-//};
-
-//public: void c_scheduler_fifo::kick_semaphore(void)
-//{
-//    mangled_ppc("?kick_semaphore@c_scheduler_fifo@@QAAXXZ");
-//};
-
-//public: void c_scheduler_fifo::block_until_work_available(bool)
-//{
-//    mangled_ppc("?block_until_work_available@c_scheduler_fifo@@QAAX_N@Z");
-//};
-
+void c_scheduler_fifo::block_until_work_available(bool wait)
+{
+    m_job_list->block_until_work_available(wait);
+}

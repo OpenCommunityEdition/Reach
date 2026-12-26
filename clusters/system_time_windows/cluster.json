@@ -1,0 +1,38 @@
+{
+  "cluster": "system_time_windows",
+  "description": "source/baselib/system_time_windows.cpp (4 functions, 156B .text)",
+  "tus": [
+    "src/source/baselib/system_time_windows.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "system_seconds_since_1970",
+      "symbol": "?system_seconds_since_1970@@YA_JXZ",
+      "rva": "0x8372f398",
+      "size_bytes": 40,
+      "tu_file": "src/source/baselib/system_time_windows.cpp"
+    },
+    {
+      "name": "system_seconds_since_1970_UNSAFE",
+      "symbol": "?system_seconds_since_1970_UNSAFE@@YAKXZ",
+      "rva": "0x8372f3c0",
+      "size_bytes": 36,
+      "tu_file": "src/source/baselib/system_time_windows.cpp"
+    },
+    {
+      "name": "system_performance_timer_get",
+      "symbol": "?system_performance_timer_get@@YA_JXZ",
+      "rva": "0x8372f3e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/baselib/system_time_windows.cpp"
+    },
+    {
+      "name": "system_performance_timer_frequency",
+      "symbol": "?system_performance_timer_frequency@@YA_JXZ",
+      "rva": "0x8372f410",
+      "size_bytes": 40,
+      "tu_file": "src/source/baselib/system_time_windows.cpp"
+    }
+  ]
+}

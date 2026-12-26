@@ -17,6 +17,14 @@ enum
     k_number_of_build_sprite_orientations,
 };
 
+enum
+{
+    _build_sprite_viewer_space_bit = 0,
+    _build_sprite_u_mirror_bit,
+    _build_sprite_v_mirror_bit,
+    k_number_of_build_sprite_flags,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

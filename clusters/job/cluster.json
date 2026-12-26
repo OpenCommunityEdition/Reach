@@ -1,0 +1,55 @@
+{
+  "cluster": "job",
+  "description": "source/threadlib/job.cpp (6 functions, 680B .text)",
+  "tus": [
+    "src/source/threadlib/job.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h",
+    "src/source/threadlib/job.h"
+  ],
+  "functions": [
+    {
+      "name": "setup@c_job",
+      "symbol": "?setup@c_job@@QAAXAAVc_job_signature@@KKKK@Z",
+      "rva": "0x84bf06f8",
+      "size_bytes": 220,
+      "tu_file": "src/source/threadlib/job.cpp"
+    },
+    {
+      "name": "get_entry_point@c_job_signature",
+      "symbol": "?get_entry_point@c_job_signature@@QAAP6AXKKKKKVc_job_handle@@Vc_jm_work_unit_handle@@@ZXZ",
+      "rva": "0x84bf07d8",
+      "size_bytes": 16,
+      "tu_file": "src/source/threadlib/job.cpp"
+    },
+    {
+      "name": "get_pre_post@c_job_signature",
+      "symbol": "?get_pre_post@c_job_signature@@QBAPBVc_job_pre_post@@XZ",
+      "rva": "0x84bf07e8",
+      "size_bytes": 16,
+      "tu_file": "src/source/threadlib/job.cpp"
+    },
+    {
+      "name": "execute@c_job",
+      "symbol": "?execute@c_job@@QAAXKVc_job_handle@@AAVc_jm_work_unit_handle@@@Z",
+      "rva": "0x84bf07f8",
+      "size_bytes": 220,
+      "tu_file": "src/source/threadlib/job.cpp"
+    },
+    {
+      "name": "execute_pre@c_job",
+      "symbol": "?execute_pre@c_job@@QAAKK@Z",
+      "rva": "0x84bf08d8",
+      "size_bytes": 96,
+      "tu_file": "src/source/threadlib/job.cpp"
+    },
+    {
+      "name": "execute_post@c_job",
+      "symbol": "?execute_post@c_job@@QAAKK@Z",
+      "rva": "0x84bf0938",
+      "size_bytes": 112,
+      "tu_file": "src/source/threadlib/job.cpp"
+    }
+  ]
+}

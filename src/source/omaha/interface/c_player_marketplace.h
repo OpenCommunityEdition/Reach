@@ -34,6 +34,7 @@ private:
 
 public:
     static c_player_marketplace* get(e_controller_index controller_index);
+    void refresh(void);
 
     long subscription_get_cookie(void) const
     {

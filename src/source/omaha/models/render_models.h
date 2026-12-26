@@ -31,6 +31,7 @@ struct object_marker_with_direction
 
 /* ---------- prototypes */
 
+extern short object_get_local_markers_by_string_id(long object_index, long marker_id, object_marker * markers, short maximum_marker_count);
 extern short object_get_markers_by_string_id(long object_index, long marker_id, object_marker * markers, short maximum_marker_count);
 extern long render_model_find_marker_group_by_name(long render_model_index, long name);
 extern long render_model_get_markers_by_name(long render_model_index, long name, char const * region_permutation_indices, long node_remap_count, long const * node_remapping_table, long node_count, real_matrix4x3 const * node_matrices, bool mirrored_flag, object_marker * markers, long maximum_marker_count);

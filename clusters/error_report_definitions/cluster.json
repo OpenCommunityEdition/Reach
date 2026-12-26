@@ -1,0 +1,117 @@
+{
+  "cluster": "error_report_definitions",
+  "description": "source/omaha/errors/error_report_definitions.cpp (15 functions, 876B .text)",
+  "tus": [
+    "src/source/omaha/errors/error_report_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/errors/error_report_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_error_report",
+      "symbol": "?postprocess_error_report@@YA_NJPAX_N@Z",
+      "rva": "0x83454508",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_error_report_categories_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_error_report_categories_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3680",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_reports_block_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_reports_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd36b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_point_node_index_array_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_point_node_index_array_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd36f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_point_node_weight_array_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_point_node_weight_array_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3728",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_point_definition_vtable_shim",
+      "symbol": "??__Eerror_report_point_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3760",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_vertices_block_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_vertices_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3798",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_vectors_block_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_vectors_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd37d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_line_point_array_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_line_point_array_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3808",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_lines_block_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_lines_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3840",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_triangle_point_array_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_triangle_point_array_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3878",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_triangles_block_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_triangles_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd38b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_quad_point_array_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_quad_point_array_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd38e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_quads_block_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_quads_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3920",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    },
+    {
+      "name": "__Eerror_report_comments_block_struct_definition_vtable_shim",
+      "symbol": "??__Eerror_report_comments_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3958",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/errors/error_report_definitions.cpp"
+    }
+  ]
+}

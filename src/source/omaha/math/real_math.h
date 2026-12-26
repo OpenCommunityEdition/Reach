@@ -438,6 +438,7 @@ extern float cross_product2d(vector2d const * a, vector2d const * b);
 //};
 
 extern float magnitude_squared4d(union vector4d const * v);
+extern vector4d * offset_vector4d(vector4d const * v0, vector4d const * v1, float scale, vector4d * result);
 extern float magnitude4d(union vector4d const * v);
 
 extern double abs(double d);
@@ -558,6 +559,7 @@ extern real real_max(real a, real b);
 extern real real_min(real a, real b);
 extern bool sphere_intersects_cone3d(real_point3d const * center, real radius, real_point3d const * cone_origin, vector3d const * cone_axis, real cone_length, real cone_sine_angle, real cone_cosine_angle);
 extern real_rectangle3d * real_rectangle3d_expand(real_rectangle3d const * rectangle, real amount, real_rectangle3d * result);
+extern void matrix4x3_apply_orientation(real_matrix4x3 const * __restrict parent_matrix, real_orientation const * __restrict orientation, real_matrix4x3 * __restrict output);
 extern void matrix4x3_from_point_and_vectors(real_matrix4x3 * matrix, real_point3d const * point, vector3d const * forward, vector3d const * up);
 extern real real_pin_0_1(real value);
 extern vector3d * generate_up_vector3d(vector3d const * forward, vector3d * up);

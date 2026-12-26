@@ -50,6 +50,7 @@ struct fire_team_directive_data
     {
     unsigned char m_unknown_08[4];
         long interact_mode;
+        short seat_index;
     };
 };
 
@@ -179,6 +180,7 @@ extern void fire_team_player_iterator_new(fire_team_player_iterator * iterator, 
 extern struct player_datum * fire_team_player_iterator_next(fire_team_player_iterator * iterator);
 extern void fire_teams_debug_render(void);
 extern void fire_team_debug_render(long fire_team_index);
+extern bool g_player_can_issue_fireteam_directives;
 extern void fire_teams_debug_add_status_line(char const * line);
 
 #endif // __FIRE_TEAMS_H__

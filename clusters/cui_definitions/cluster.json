@@ -1,0 +1,916 @@
+{
+  "cluster": "cui_definitions",
+  "description": "source/omaha/interface/cui/cui_definitions.cpp (129 functions, 29628B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_definitions.h",
+    "src/source/omaha/interface/cui/cui_tag_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_definitions_overlay_format_proc",
+      "symbol": "?cui_definitions_overlay_format_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x8499ee28",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_overlay_editor_only_format_proc",
+      "symbol": "?cui_definitions_overlay_editor_only_format_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x8499ef08",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_property_binding_format_proc",
+      "symbol": "?cui_definitions_property_binding_format_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x8499efe8",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_postprocess_screen_tag",
+      "symbol": "?cui_definitions_postprocess_screen_tag@@YA_NJ_N@Z",
+      "rva": "0x8499f150",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_postprocess_screen",
+      "symbol": "?cui_definitions_postprocess_screen@@YA_NPAUs_cui_component_screen_definition@@_N@Z",
+      "rva": "0x8499f198",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_postprocess_overlay",
+      "symbol": "?cui_definitions_postprocess_overlay@@YA_NPAUs_cui_overlay_definition@@PBU1@_N@Z",
+      "rva": "0x8499f518",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_postprocess_component_properties",
+      "symbol": "?cui_definitions_postprocess_component_properties@@YA_NPAUs_cui_component_properties_definition@@_N@Z",
+      "rva": "0x8499f738",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_postprocess_animation",
+      "symbol": "?cui_definitions_postprocess_animation@@YA_NPAUs_cui_animation_definition@@PBU1@_N@Z",
+      "rva": "0x8499f7b8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_postprocess_animation_component",
+      "symbol": "?cui_definitions_postprocess_animation_component@@YA_NPAUs_cui_animation_component_definition@@PBU1@_N@Z",
+      "rva": "0x8499f920",
+      "size_bytes": 1564,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_postprocess_overlay_cameras_block",
+      "symbol": "?cui_definitions_postprocess_overlay_cameras_block@@YA_NPAUs_tag_block@@_N@Z",
+      "rva": "0x8499ff40",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_component",
+      "symbol": "?cui_definitions_find_component@@YAPBUs_cui_component_definition@@PBUs_cui_component_screen_definition@@J@Z",
+      "rva": "0x8499ffd8",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_get_component_template",
+      "symbol": "?cui_definitions_get_component_template@@YA_NPBUs_cui_component_screen_definition@@PBUs_cui_component_definition@@PAPBU1@PAPBU2@@Z",
+      "rva": "0x849a00e0",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_overlay",
+      "symbol": "?cui_definitions_find_overlay@@YAPBUs_cui_overlay_definition@@PBUs_tag_block@@JJ@Z",
+      "rva": "0x849a0368",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_overlay",
+      "symbol": "?cui_definitions_find_overlay@@YAPAUs_cui_overlay_definition@@PAUs_tag_block@@JJ@Z",
+      "rva": "0x849a0418",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_component_properties",
+      "symbol": "?cui_definitions_find_component_properties@@YAPBUs_cui_component_properties_definition@@PBUs_tag_block@@J@Z",
+      "rva": "0x849a04c8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_animation",
+      "symbol": "?cui_definitions_find_animation@@YAPBUs_cui_animation_definition@@PBUs_tag_block@@J@Z",
+      "rva": "0x849a0560",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_animation_component",
+      "symbol": "?cui_definitions_find_animation_component@@YAPBUs_cui_animation_component_definition@@PBUs_tag_block@@J@Z",
+      "rva": "0x849a05f8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_overlay_animation_component",
+      "symbol": "?cui_definitions_find_overlay_animation_component@@YAPBUs_cui_animation_component_definition@@PBUs_tag_block@@JJJJ@Z",
+      "rva": "0x849a0690",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_animation_component_property_real",
+      "symbol": "?cui_definitions_find_animation_component_property_real@@YAPBUs_cui_animation_component_property_real_definition@@PBUs_tag_block@@J@Z",
+      "rva": "0x849a0788",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_animation_component_property_argb_color",
+      "symbol": "?cui_definitions_find_animation_component_property_argb_color@@YAPBUs_cui_animation_component_property_argb_color_definition@@PBUs_tag_block@@J@Z",
+      "rva": "0x849a0820",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_property_binding",
+      "symbol": "?cui_definitions_find_property_binding@@YAPBUs_cui_property_binding_definition@@PBUs_tag_block@@JJPAJ@Z",
+      "rva": "0x849a08b8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_binding_conversion_long_comparison",
+      "symbol": "?cui_definitions_find_binding_conversion_long_comparison@@YAPBUs_cui_binding_conversion_long_comparison_definition@@PBUs_tag_block@@JJ@Z",
+      "rva": "0x849a0968",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_definitions_find_overlay_camera",
+      "symbol": "?cui_definitions_find_overlay_camera@@YAPBUs_cui_overlay_camera_definition@@PBUs_tag_block@@J@Z",
+      "rva": "0x849a0a18",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "find_overlay_animation_component",
+      "symbol": "?find_overlay_animation_component@@YAPBUs_cui_animation_component_definition@@PBUs_tag_block@@JJJJ@Z",
+      "rva": "0x849a0ab0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@Us_component_index_definition_comparator",
+      "symbol": "??$cui_tag_block_sort@Us_component_index_definition_comparator@@@@YAXPAUs_tag_block@@Us_component_index_definition_comparator@@@Z",
+      "rva": "0x849a0b40",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@Us_overlay_definition_comparator",
+      "symbol": "??$cui_tag_block_sort@Us_overlay_definition_comparator@@@@YAXPAUs_tag_block@@Us_overlay_definition_comparator@@@Z",
+      "rva": "0x849a0be0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@Us_property_binding_definition_comparator",
+      "symbol": "??$cui_tag_block_sort@Us_property_binding_definition_comparator@@@@YAXPAUs_tag_block@@Us_property_binding_definition_comparator@@@Z",
+      "rva": "0x849a0c80",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@U",
+      "symbol": "??$cui_tag_block_sort@U?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@@@YAXPAUs_tag_block@@U?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@@Z",
+      "rva": "0x849a0d20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@Us_component_properties_definition_comparator",
+      "symbol": "??$cui_tag_block_sort@Us_component_properties_definition_comparator@@@@YAXPAUs_tag_block@@Us_component_properties_definition_comparator@@@Z",
+      "rva": "0x849a0dc0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@Us_animation_definition_comparator",
+      "symbol": "??$cui_tag_block_sort@Us_animation_definition_comparator@@@@YAXPAUs_tag_block@@Us_animation_definition_comparator@@@Z",
+      "rva": "0x849a0e60",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "delete_pseudo_properties@Us_cui_property_value_long_definition",
+      "symbol": "??$delete_pseudo_properties@Us_cui_property_value_long_definition@@@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x849a0f00",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "delete_pseudo_properties@Us_cui_property_value_real_definition",
+      "symbol": "??$delete_pseudo_properties@Us_cui_property_value_real_definition@@@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x849a0fa0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "delete_pseudo_properties@Us_cui_property_value_string_id_definition",
+      "symbol": "??$delete_pseudo_properties@Us_cui_property_value_string_id_definition@@@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x849a1040",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "delete_pseudo_properties@Us_cui_property_value_tag_reference_definition",
+      "symbol": "??$delete_pseudo_properties@Us_cui_property_value_tag_reference_definition@@@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x849a10e0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "delete_pseudo_properties@Us_cui_property_value_text_definition",
+      "symbol": "??$delete_pseudo_properties@Us_cui_property_value_text_definition@@@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x849a1180",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "delete_pseudo_properties@Us_cui_property_value_argb_color_definition",
+      "symbol": "??$delete_pseudo_properties@Us_cui_property_value_argb_color_definition@@@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x849a1220",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@Us_animation_component_definition_comparator",
+      "symbol": "??$cui_tag_block_sort@Us_animation_component_definition_comparator@@@@YAXPAUs_tag_block@@Us_animation_component_definition_comparator@@@Z",
+      "rva": "0x849a12c0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@U",
+      "symbol": "??$cui_tag_block_sort@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@@@YAXPAUs_tag_block@@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@@Z",
+      "rva": "0x849a1360",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@U",
+      "symbol": "??$cui_tag_block_sort@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@@@YAXPAUs_tag_block@@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@@Z",
+      "rva": "0x849a1400",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "find_animation_component_property_linear@Us_cui_animation_component_property_real_definition",
+      "symbol": "??$find_animation_component_property_linear@Us_cui_animation_component_property_real_definition@@@@YAJPBUs_tag_block@@J@Z",
+      "rva": "0x849a14a0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "find_animation_component_property_linear@Us_cui_animation_component_property_argb_color_definition",
+      "symbol": "??$find_animation_component_property_linear@Us_cui_animation_component_property_argb_color_definition@@@@YAJPBUs_tag_block@@J@Z",
+      "rva": "0x849a1538",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "get_keyframes_block_total_milliseconds@Us_cui_animation_property_keyframe_value_real_definition",
+      "symbol": "??$get_keyframes_block_total_milliseconds@Us_cui_animation_property_keyframe_value_real_definition@@@@YAJPBUs_tag_block@@@Z",
+      "rva": "0x849a15d0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "get_keyframes_block_total_milliseconds@Us_cui_animation_property_keyframe_value_argb_color_definition",
+      "symbol": "??$get_keyframes_block_total_milliseconds@Us_cui_animation_property_keyframe_value_argb_color_definition@@@@YAJPBUs_tag_block@@@Z",
+      "rva": "0x849a16a0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_sort@Us_overlay_camera_definition_comparator",
+      "symbol": "??$cui_tag_block_sort@Us_overlay_camera_definition_comparator@@@@YAXPAUs_tag_block@@Us_overlay_camera_definition_comparator@@@Z",
+      "rva": "0x849a1770",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@JUs_component_index_definition_comparator",
+      "symbol": "??$cui_tag_block_binary_search@JUs_component_index_definition_comparator@@@@YAPBUs_cui_component_index_definition@@PBUs_tag_block@@ABJUs_component_index_definition_comparator@@PAJ@Z",
+      "rva": "0x849a1810",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_component_index_definition_comparator",
+      "symbol": "??Rs_component_index_definition_comparator@@QBAJJPBUs_cui_component_index_definition@@@Z",
+      "rva": "0x849a1960",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@Us_key",
+      "symbol": "??$cui_tag_block_binary_search@Us_key@s_overlay_definition_comparator@@U2@@@YAPBUs_cui_overlay_definition@@PBUs_tag_block@@ABUs_key@s_overlay_definition_comparator@@U3@PAJ@Z",
+      "rva": "0x849a1980",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_overlay_definition_comparator",
+      "symbol": "??Rs_overlay_definition_comparator@@QBAJABUs_key@0@PBUs_cui_overlay_definition@@@Z",
+      "rva": "0x849a1ad0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@Us_key",
+      "symbol": "??$cui_tag_block_binary_search@Us_key@s_overlay_definition_comparator@@U2@@@YAPAUs_cui_overlay_definition@@PAUs_tag_block@@ABUs_key@s_overlay_definition_comparator@@U3@PAJ@Z",
+      "rva": "0x849a1b30",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@JUs_component_properties_definition_comparator",
+      "symbol": "??$cui_tag_block_binary_search@JUs_component_properties_definition_comparator@@@@YAPBUs_cui_component_properties_definition@@PBUs_tag_block@@ABJUs_component_properties_definition_comparator@@PAJ@Z",
+      "rva": "0x849a1c80",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_component_properties_definition_comparator",
+      "symbol": "??Rs_component_properties_definition_comparator@@QBAJJPBUs_cui_component_properties_definition@@@Z",
+      "rva": "0x849a1dd0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@JUs_animation_definition_comparator",
+      "symbol": "??$cui_tag_block_binary_search@JUs_animation_definition_comparator@@@@YAPBUs_cui_animation_definition@@PBUs_tag_block@@ABJUs_animation_definition_comparator@@PAJ@Z",
+      "rva": "0x849a1df0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_animation_definition_comparator",
+      "symbol": "??Rs_animation_definition_comparator@@QBAJJPBUs_cui_animation_definition@@@Z",
+      "rva": "0x849a1f40",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@JUs_animation_component_definition_comparator",
+      "symbol": "??$cui_tag_block_binary_search@JUs_animation_component_definition_comparator@@@@YAPBUs_cui_animation_component_definition@@PBUs_tag_block@@ABJUs_animation_component_definition_comparator@@PAJ@Z",
+      "rva": "0x849a1f60",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_animation_component_definition_comparator",
+      "symbol": "??Rs_animation_component_definition_comparator@@QBAJJPBUs_cui_animation_component_definition@@@Z",
+      "rva": "0x849a20b0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@JU",
+      "symbol": "??$cui_tag_block_binary_search@JU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@@@YAPBUs_cui_animation_component_property_real_definition@@PBUs_tag_block@@ABJU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@PAJ@Z",
+      "rva": "0x849a20d0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@JU",
+      "symbol": "??$cui_tag_block_binary_search@JU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@@@YAPBUs_cui_animation_component_property_argb_color_definition@@PBUs_tag_block@@ABJU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@PAJ@Z",
+      "rva": "0x849a2220",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@Us_key",
+      "symbol": "??$cui_tag_block_binary_search@Us_key@s_property_binding_definition_comparator@@U2@@@YAPBUs_cui_property_binding_definition@@PBUs_tag_block@@ABUs_key@s_property_binding_definition_comparator@@U3@PAJ@Z",
+      "rva": "0x849a2370",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_property_binding_definition_comparator",
+      "symbol": "??Rs_property_binding_definition_comparator@@QBAJABUs_key@0@PBUs_cui_property_binding_definition@@@Z",
+      "rva": "0x849a24c0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@Us_key",
+      "symbol": "??$cui_tag_block_binary_search@Us_key@?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@U2@@@YAPBUs_cui_binding_conversion_long_comparison_definition@@PBUs_tag_block@@ABUs_key@?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@U3@PAJ@Z",
+      "rva": "0x849a2520",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_binary_search@JUs_overlay_camera_definition_comparator",
+      "symbol": "??$cui_tag_block_binary_search@JUs_overlay_camera_definition_comparator@@@@YAPBUs_cui_overlay_camera_definition@@PBUs_tag_block@@ABJUs_overlay_camera_definition_comparator@@PAJ@Z",
+      "rva": "0x849a2670",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_overlay_camera_definition_comparator",
+      "symbol": "??Rs_overlay_camera_definition_comparator@@QBAJJPBUs_cui_overlay_camera_definition@@@Z",
+      "rva": "0x849a27c0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "??R?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@QBAJABUs_key@0@PBUs_cui_binding_conversion_long_comparison_definition@@@Z",
+      "symbol": "??R?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@QBAJABUs_key@0@PBUs_cui_binding_conversion_long_comparison_definition@@@Z",
+      "rva": "0x849a27e0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@QBAJJPBUs_cui_animation_component_property_real_definition@@@Z",
+      "symbol": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@QBAJJPBUs_cui_animation_component_property_real_definition@@@Z",
+      "rva": "0x849a2840",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@QBAJJPBUs_cui_animation_component_property_argb_color_definition@@@Z",
+      "symbol": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@QBAJJPBUs_cui_animation_component_property_argb_color_definition@@@Z",
+      "rva": "0x849a2860",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@Us_component_index_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort@Us_component_index_definition_comparator@@@@YAXPAUs_tag_block@@JJUs_component_index_definition_comparator@@@Z",
+      "rva": "0x849a2880",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@Us_overlay_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort@Us_overlay_definition_comparator@@@@YAXPAUs_tag_block@@JJUs_overlay_definition_comparator@@@Z",
+      "rva": "0x849a2ab0",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@Us_property_binding_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort@Us_property_binding_definition_comparator@@@@YAXPAUs_tag_block@@JJUs_property_binding_definition_comparator@@@Z",
+      "rva": "0x849a2ce0",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@U",
+      "symbol": "??$cui_tag_block_qsort@U?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@@@YAXPAUs_tag_block@@JJU?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@@Z",
+      "rva": "0x849a2f10",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@Us_component_properties_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort@Us_component_properties_definition_comparator@@@@YAXPAUs_tag_block@@JJUs_component_properties_definition_comparator@@@Z",
+      "rva": "0x849a3140",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@Us_animation_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort@Us_animation_definition_comparator@@@@YAXPAUs_tag_block@@JJUs_animation_definition_comparator@@@Z",
+      "rva": "0x849a3370",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@Us_animation_component_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort@Us_animation_component_definition_comparator@@@@YAXPAUs_tag_block@@JJUs_animation_component_definition_comparator@@@Z",
+      "rva": "0x849a35a0",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@U",
+      "symbol": "??$cui_tag_block_qsort@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@@@YAXPAUs_tag_block@@JJU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@@Z",
+      "rva": "0x849a37d0",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@U",
+      "symbol": "??$cui_tag_block_qsort@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@@@YAXPAUs_tag_block@@JJU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@@Z",
+      "rva": "0x849a3a00",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort@Us_overlay_camera_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort@Us_overlay_camera_definition_comparator@@@@YAXPAUs_tag_block@@JJUs_overlay_camera_definition_comparator@@@Z",
+      "rva": "0x849a3c30",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@Us_component_index_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort_partition@Us_component_index_definition_comparator@@@@YAJPAUs_tag_block@@JJJUs_component_index_definition_comparator@@@Z",
+      "rva": "0x849a3e60",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_component_index_definition_comparator",
+      "symbol": "??Rs_component_index_definition_comparator@@QBA_NPBUs_cui_component_index_definition@@0@Z",
+      "rva": "0x849a40f0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@Us_overlay_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort_partition@Us_overlay_definition_comparator@@@@YAJPAUs_tag_block@@JJJUs_overlay_definition_comparator@@@Z",
+      "rva": "0x849a4138",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_overlay_definition_comparator",
+      "symbol": "??Rs_overlay_definition_comparator@@QBA_NPBUs_cui_overlay_definition@@0@Z",
+      "rva": "0x849a43c8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@Us_property_binding_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort_partition@Us_property_binding_definition_comparator@@@@YAJPAUs_tag_block@@JJJUs_property_binding_definition_comparator@@@Z",
+      "rva": "0x849a4440",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_property_binding_definition_comparator",
+      "symbol": "??Rs_property_binding_definition_comparator@@QBA_NPBUs_cui_property_binding_definition@@0@Z",
+      "rva": "0x849a46d0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@U",
+      "symbol": "??$cui_tag_block_qsort_partition@U?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@@@YAJPAUs_tag_block@@JJJU?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@@Z",
+      "rva": "0x849a4748",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@Us_component_properties_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort_partition@Us_component_properties_definition_comparator@@@@YAJPAUs_tag_block@@JJJUs_component_properties_definition_comparator@@@Z",
+      "rva": "0x849a49d8",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_component_properties_definition_comparator",
+      "symbol": "??Rs_component_properties_definition_comparator@@QBA_NPBUs_cui_component_properties_definition@@0@Z",
+      "rva": "0x849a4c68",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@Us_animation_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort_partition@Us_animation_definition_comparator@@@@YAJPAUs_tag_block@@JJJUs_animation_definition_comparator@@@Z",
+      "rva": "0x849a4cb0",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_animation_definition_comparator",
+      "symbol": "??Rs_animation_definition_comparator@@QBA_NPBUs_cui_animation_definition@@0@Z",
+      "rva": "0x849a4f40",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@Us_animation_component_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort_partition@Us_animation_component_definition_comparator@@@@YAJPAUs_tag_block@@JJJUs_animation_component_definition_comparator@@@Z",
+      "rva": "0x849a4f88",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_animation_component_definition_comparator",
+      "symbol": "??Rs_animation_component_definition_comparator@@QBA_NPBUs_cui_animation_component_definition@@0@Z",
+      "rva": "0x849a5218",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@U",
+      "symbol": "??$cui_tag_block_qsort_partition@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@@@YAJPAUs_tag_block@@JJJU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@@Z",
+      "rva": "0x849a5260",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@U",
+      "symbol": "??$cui_tag_block_qsort_partition@U?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@@@YAJPAUs_tag_block@@JJJU?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@@Z",
+      "rva": "0x849a54f0",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "cui_tag_block_qsort_partition@Us_overlay_camera_definition_comparator",
+      "symbol": "??$cui_tag_block_qsort_partition@Us_overlay_camera_definition_comparator@@@@YAJPAUs_tag_block@@JJJUs_overlay_camera_definition_comparator@@@Z",
+      "rva": "0x849a5780",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "Rs_overlay_camera_definition_comparator",
+      "symbol": "??Rs_overlay_camera_definition_comparator@@QBA_NPBUs_cui_overlay_camera_definition@@0@Z",
+      "rva": "0x849a5a10",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "??R?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@QBA_NPBUs_cui_binding_conversion_long_comparison_definition@@0@Z",
+      "symbol": "??R?$s_binding_conversion_definition_comparator@Us_cui_binding_conversion_long_comparison_definition@@@@QBA_NPBUs_cui_binding_conversion_long_comparison_definition@@0@Z",
+      "rva": "0x849a5a58",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@QBA_NPBUs_cui_animation_component_property_real_definition@@0@Z",
+      "symbol": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_real_definition@@@@QBA_NPBUs_cui_animation_component_property_real_definition@@0@Z",
+      "rva": "0x849a5ad0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@QBA_NPBUs_cui_animation_component_property_argb_color_definition@@0@Z",
+      "symbol": "??R?$s_animation_component_property_definition_comparator@Us_cui_animation_component_property_argb_color_definition@@@@QBA_NPBUs_cui_animation_component_property_argb_color_definition@@0@Z",
+      "rva": "0x849a5b18",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_long_value_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_long_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x850407b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_real_value_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_real_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x850407e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_string_id_value_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_string_id_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040820",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_tag_reference_value_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_tag_reference_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040858",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_text_value_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_text_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040890",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_argb_color_value_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_argb_color_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x850408c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperties_struct_vtable_shim",
+      "symbol": "??__Eproperties_struct_vtable_shim@@YAXXZ",
+      "rva": "0x85040900",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_binding_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_binding_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Ebinding_conversion_long_comparison_block_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ebinding_conversion_long_comparison_block_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040970",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_scalar_function_vtable_shim",
+      "symbol": "??__Eanimation_scalar_function_vtable_shim@@YAXXZ",
+      "rva": "0x850409a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_property_keyframe_real_value_struct_definition_vtable_shim",
+      "symbol": "??__Eanimation_property_keyframe_real_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x850409e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_property_keyframe_argb_color_value_struct_definition_vtable_shim",
+      "symbol": "??__Eanimation_property_keyframe_argb_color_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040a18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_component_real_property_struct_definition_vtable_shim",
+      "symbol": "??__Eanimation_component_real_property_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040a50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_component_argb_color_property_struct_definition_vtable_shim",
+      "symbol": "??__Eanimation_component_argb_color_property_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040a88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_component_definition_struct_definition_vtable_shim",
+      "symbol": "??__Eanimation_component_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040ac0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_definition_struct_definition_vtable_shim",
+      "symbol": "??__Eanimation_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040af8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Estatic_data_column_struct_definition_vtable_shim",
+      "symbol": "??__Estatic_data_column_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040b30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Estatic_data_struct_vtable_shim",
+      "symbol": "??__Estatic_data_struct_vtable_shim@@YAXXZ",
+      "rva": "0x85040b68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Ecui_static_data_struct_definition_vtable_shim",
+      "symbol": "??__Ecui_static_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040ba0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cui_static_data_vtable_shim",
+      "symbol": "??__Elegacy_cui_static_data_vtable_shim@@YAXXZ",
+      "rva": "0x85040bd8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Estatic_data_table_struct_definition_vtable_shim",
+      "symbol": "??__Estatic_data_table_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040c18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eexpression_step_struct_definition_vtable_shim",
+      "symbol": "??__Eexpression_step_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040c50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eexpression_struct_definition_vtable_shim",
+      "symbol": "??__Eexpression_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040c88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Etemplate_instantiation_block_definition_struct_definition_vtable_shim",
+      "symbol": "??__Etemplate_instantiation_block_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040cc0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Ecomponent_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ecomponent_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040cf8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Ecomponent_index_block_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ecomponent_index_block_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040d30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Ecomponent_properties_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ecomponent_properties_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040d68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eoverlay_definition_struct_definition_vtable_shim",
+      "symbol": "??__Eoverlay_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040da0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eproperty_editor_only_definition_struct_definition_vtable_shim",
+      "symbol": "??__Eproperty_editor_only_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040dd8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Ecomponent_editor_only_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ecomponent_editor_only_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040e10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eanimation_editor_only_definition_struct_definition_vtable_shim",
+      "symbol": "??__Eanimation_editor_only_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040e48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Eoverlay_editor_only_definition_struct_definition_vtable_shim",
+      "symbol": "??__Eoverlay_editor_only_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040e80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Ecui_screen_struct_definition_vtable_shim",
+      "symbol": "??__Ecui_screen_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85040eb8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cui_screen_vtable_shim",
+      "symbol": "??__Elegacy_cui_screen_vtable_shim@@YAXXZ",
+      "rva": "0x85040ef0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/cui_definitions.cpp"
+    }
+  ]
+}

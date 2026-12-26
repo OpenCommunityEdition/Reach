@@ -15,6 +15,16 @@ enum e_block_detection_type
 
 /* ---------- definitions */
 
+class c_block_detection_suspend_scope
+{
+public:
+    c_block_detection_suspend_scope(e_block_detection_type type);
+    ~c_block_detection_suspend_scope(void);
+
+private:
+    e_block_detection_type m_type;
+};
+
 /* ---------- prototypes */
 
 extern void block_detection_suspend(e_block_detection_type type);

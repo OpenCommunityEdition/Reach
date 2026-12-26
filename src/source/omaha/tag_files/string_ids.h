@@ -24,6 +24,14 @@ enum
 enum
 {
     _string_id_empty_string = 0x0,
+    _string_id_gear_position = 0x45A,
+    _string_id_anti_gravity_engine_position = 0x2FB,
+    _string_id_anti_gravity_strength = 0x2FA,
+    _string_id_hover = 0x208,
+    _string_id_wingtip_contrail = 0x206,
+    _string_id_hover_thrusters = 0xE0,
+    _string_id_midpoint = 0xDF,
+    _string_id_steering = 0x9D,
     _string_id_dry = 0x12F,
     _string_id_mp_time = 0x151,
     _string_id_left_tread_position = 0x1FA,

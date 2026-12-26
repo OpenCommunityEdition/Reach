@@ -8,7 +8,12 @@
 
 /* ---------- definitions */
 
+typedef void (*system_halt_function)(void);
+
 /* ---------- prototypes */
+
+void system_register_halt_function(system_halt_function const halt_function);
+system_halt_function system_get_halt_function(void);
 
 /* ---------- globals */
 

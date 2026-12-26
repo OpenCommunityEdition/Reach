@@ -6,10 +6,12 @@
 
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\math\function_definitions.h"
 #include "omaha\objects\object_definitions.h"
 #include "omaha\physics\havok_vehicle_physics_definitions.h"
 #include "omaha\physics\physics_variables.h"
 #include "omaha\tag_files\tag_groups.h"
+#include "omaha\physics\walker_physics_definitions.h"
 #include "omaha\units\vehicle_engine_definitions.h"
 #include "omaha\units\vehicles.h"
 
@@ -144,9 +146,31 @@ struct s_vehicle_alien_scout_definition
     s_vehicle_steering_control_definition steering;
     physics_variable_speed speed;
     physics_variable_speed slide;
+    union
+    {
     unsigned char m_data_28[0x2C - 0x28];
+        float slide_speed_at_top_speed; // 0x28
+    };
+    union
+    {
+        struct
+        {
     char specific_type;
     unsigned char m_data_2D[0x74 - 0x2D];
+        };
+        struct
+        {
+            unsigned char m_pad_2C[0x30 - 0x2C];
+            float drag_coeficient;                                      // 0x30
+            float constant_deceleration;                                // 0x34
+            float torque_scale;                                         // 0x38
+            s_engine_function_definition engine_function_definition;    // 0x3C
+            s_engine_function_definition contrail_function_definition;  // 0x50
+            float gear_cycle_rate_min;                                  // 0x64
+            float gear_cycle_rate_max;                                  // 0x68
+            s_vehicle_steering_animation_definition steering_animation; // 0x6C
+        };
+    };
 };
 
 struct s_vehicle_alien_fighter_definition
@@ -186,6 +210,147 @@ struct s_vehicle_turret_definition
     long pitch_node_name;
     long elevate_node_name;
     float operating_elevation_angle;
+};
+
+struct s_flight_surface_definition
+{
+    char offset_axis;
+    char pivot_axis;
+    char rotation_axis;
+    char normal_axis;
+    float offset_distance;
+    float pivot_distance;
+    float q;
+    float k;
+    float function_ceiling;
+    float maximum_angle;
+    float render_debug_radius;
+};
+
+struct s_vehicle_jackal_glider_drag_definition
+{
+    float q;
+    float k;
+    float constant_deceleration;
+};
+
+struct s_vtol_descent_function
+{
+    c_function_definition descent_to_boost;
+    float maximum_downward_speed;
+};
+
+struct s_vehicle_vtol_interpolated_parameters
+{
+    float rotor_damping;
+    float maximum_left_acceleration;
+    float maximum_forward_acceleration;
+    float drag_coefficient;
+    float constant_deceleration;
+    float angular_acceleration_exponent;
+    float angular_acceleration_scale;
+    float angular_acceleration_k;
+};
+
+struct s_vehicle_wolverine_definition
+{
+    s_vehicle_steering_control_definition steering;
+    s_vehicle_turning_control_definition turning;
+    s_vehicle_engine_definition engine;
+    float wheel_circumference;
+    float off_axis_gravity_scale;
+    float turret_deployment_time;
+    float turret_holster_time;
+    float runtime_inverse_turret_deployment_time;
+    float runtime_inverse_turret_holster_time;
+    float deployed_camera_yaw_scale;
+};
+
+struct s_vehicle_jackal_glider_definition
+{
+    s_vehicle_steering_control_definition steering;
+    physics_variable_speed speed;
+    physics_variable_speed slide;
+    float torque_scale;
+    unsigned char m_data_2C[0x170 - 0x2C];
+};
+
+struct s_vehicle_mantis_definition
+{
+    s_vehicle_steering_control_definition steering;
+    s_vehicle_turning_control_definition turning;
+    physics_variable_speed speed;
+    physics_variable_speed slide;
+    s_walker_physics_definition walker_physics;
+    float walk_cycle_pause;
+    short stable_planted_legs;
+    short m_pad_6E;
+    float time_without_plant_buffer;
+    float not_along_up_gravity_scale;
+    float speed_acceleration_limit;
+    float speed_acceleration_match_scale;
+    float slide_acceleration_limit;
+    float slide_acceleration_match_scale;
+    float turn_acceleration_limit;
+    float turn_acceleration_match_scale;
+    float jump_set_time;
+    float jump_set_interpolation_fraction;
+    float jump_leap_time;
+    float jump_recovery_time;
+    float jump_recovery_fraction;
+    float jump_leg_set_distance;
+    float jump_leg_distance;
+};
+
+struct s_vehicle_vtol_definition
+{
+    s_vehicle_turning_control_definition turning;
+    unsigned char m_data_0C[0x9C - 0x0C];
+    s_tag_block speed_interpolated_parameters;
+    float lift_angles_acceleration;
+    float render_lift_angles_acceleration;
+    float altitude_lock_offset_coefficient;
+    float altitude_lock_velocity_coefficient;
+    unsigned char m_data_B8[0xC0 - 0xB8];
+    float landing_time;
+    float takeoff_time;
+    float landing_linear_velocity;
+    float landing_angular_velocity;
+};
+
+struct s_vehicle_chopper_definition
+{
+    s_vehicle_steering_control_definition steering;
+    s_vehicle_turning_control_definition turning;
+    s_vehicle_engine_definition engine;
+    float wheel_circumference;
+    long rotation_marker;
+    float magic_turning_scale;
+    float magic_turning_acceleration;
+    float magic_turning_maximum_velocity;
+    float magic_turning_exponent;
+    float bank_to_slide_ratio;
+    float bank_slide_exponent;
+    float bank_to_turn_ratio;
+    float bank_turn_exponent;
+    float bank_fraction;
+    float bank_rate;
+    float wheel_acceleration;
+    float gyroscopic_damping;
+};
+
+struct s_vehicle_space_fighter_definition
+{
+    s_vehicle_steering_control_definition steering;
+    s_vehicle_turning_control_definition turning;
+    float full_throttle_speed;
+    float neutral_throttle_speed;
+    float reverse_throttle_speed;
+    float acceleration;
+    float deceleration;
+    physics_variable_speed slide;
+    float torque_scale;
+    unsigned char m_data_3C[0xC4 - 0x3C];
 };
 
 struct s_vehicle_physics_types
@@ -234,6 +399,19 @@ struct vehicle_definition
 
 /* ---------- prototypes */
 
+extern void vehicle_definition_fixup(long vehicle_index);
+extern void vehicle_definition_teardown(long vehicle_index);
+extern s_vehicle_human_tank_definition const * vehicle_get_human_tank_definition(long vehicle_definition_index);
+extern s_vehicle_human_jeep_definition const * vehicle_get_human_jeep_definition(long vehicle_definition_index);
+extern s_vehicle_human_plane_definition const * vehicle_get_human_plane_definition(long vehicle_definition_index);
+extern s_vehicle_wolverine_definition const * vehicle_get_wolverine_definition(long vehicle_definition_index);
+extern s_vehicle_jackal_glider_definition const * vehicle_get_jackal_glider_definition(long vehicle_definition_index);
+extern s_vehicle_alien_scout_definition const * vehicle_get_alien_scout_definition(long vehicle_definition_index);
+extern s_vehicle_alien_fighter_definition const * vehicle_get_alien_fighter_definition(long vehicle_definition_index);
+extern s_vehicle_mantis_definition const * vehicle_get_mantis_definition(long vehicle_definition_index);
+extern s_vehicle_vtol_definition const * vehicle_get_vtol_definition(long vehicle_definition_index);
+extern s_vehicle_chopper_definition const * vehicle_get_chopper_definition(long vehicle_definition_index);
+extern s_vehicle_space_fighter_definition const * vehicle_get_space_fighter_definition(long vehicle_definition_index);
 extern s_vehicle_guardian_definition const * vehicle_get_guardian_definition(long vehicle_definition_index);
 
 extern s_vehicle_revenant_definition const * vehicle_get_revenant_definition(long vehicle_definition_index);

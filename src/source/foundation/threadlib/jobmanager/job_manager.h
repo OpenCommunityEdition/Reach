@@ -30,6 +30,7 @@ public:
 
     void initialize(s_work_unit_params const & params);
     void execute(unsigned long kernel_index);
+    bool is_done(c_job_handle const & handle);
     void dispose(void);
 
     bool is_used(void)
@@ -53,6 +54,8 @@ public:
     }
 
 private:
+    friend class c_jm_work_unit_handle;
+
     unsigned long m_flags;
     unsigned long m_num_workers;
     c_kernel m_kernels[k_jm_max_num_workers];
@@ -61,7 +64,35 @@ private:
     c_scheduler_fifo m_scheduler;
 };
 
+class c_job_manager
+{
+public:
+    s_critical_section const & get_cs(unsigned long index) const
+    {
+        return m_critical_sections[index];
+    }
+
+    s_semaphore const & get_semaphore(unsigned long index) const
+    {
+        return m_semaphores[index];
+    }
+
+    void invoke_block_callback(void);
+    void register_block_callback(void (*callback)(void));
+    static c_jm_work_unit_handle create_work_unit(s_work_unit_params const & params);
+    static void destroy_work_unit(c_jm_work_unit_handle & handle);
+
+private:
+    s_critical_section m_critical_sections[3];
+    s_semaphore m_semaphores[2];
+};
+
 /* ---------- prototypes */
+
+extern c_job_manager & get_job_manager(void);
+extern void job_manager_initialize(s_critical_section const &, s_critical_section const &, s_critical_section const &, s_semaphore const &, s_semaphore const &);
+extern void job_manager_dispose(void);
+extern void job_manager_set_default_work_unit(c_jm_work_unit_handle const & handle);
 
 extern c_jm_work_unit_handle & job_manager_get_default_work_unit(void);
 

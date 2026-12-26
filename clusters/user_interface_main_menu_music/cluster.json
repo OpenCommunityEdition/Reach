@@ -1,0 +1,175 @@
+{
+  "cluster": "user_interface_main_menu_music",
+  "description": "source/omaha/interface/user_interface_main_menu_music.cpp (22 functions, 4372B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/attract_mode.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/interface/cui/cui_screen_widget.h",
+    "src/source/omaha/interface/user_interface_main_menu_music.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/interface/user_interface_session.h",
+    "src/source/omaha/interface/user_interface_widget_group.h",
+    "src/source/omaha/interface/user_interface_window_manager.h",
+    "src/source/omaha/rasterizer/rasterizer_loading_screen.h",
+    "src/source/omaha/sound/game_sound.h"
+  ],
+  "functions": [
+    {
+      "name": "get_default_music_index@c_user_interface_main_menu_music",
+      "symbol": "?get_default_music_index@c_user_interface_main_menu_music@@CAJXZ",
+      "rva": "0x84a0c4a0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "c_user_interface_main_menu_music_ctor",
+      "symbol": "??0c_user_interface_main_menu_music@@QAA@XZ",
+      "rva": "0x84a0c4f0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "get_desired_music_index@c_user_interface_main_menu_music",
+      "symbol": "?get_desired_music_index@c_user_interface_main_menu_music@@ABAJPA_N@Z",
+      "rva": "0x84a0c578",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "start@c_user_interface_main_menu_music",
+      "symbol": "?start@c_user_interface_main_menu_music@@AAAXJ@Z",
+      "rva": "0x84a0c660",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "stop@c_user_interface_main_menu_music",
+      "symbol": "?stop@c_user_interface_main_menu_music@@AAAXXZ",
+      "rva": "0x84a0c728",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "update_state@c_user_interface_main_menu_music",
+      "symbol": "?update_state@c_user_interface_main_menu_music@@AAAXXZ",
+      "rva": "0x84a0c790",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "update@c_user_interface_main_menu_music",
+      "symbol": "?update@c_user_interface_main_menu_music@@QAAXXZ",
+      "rva": "0x84a0c898",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "render@c_user_interface_main_menu_music",
+      "symbol": "?render@c_user_interface_main_menu_music@@QAAXXZ",
+      "rva": "0x84a0c938",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "reset@c_user_interface_main_menu_music",
+      "symbol": "?reset@c_user_interface_main_menu_music@@QAAXXZ",
+      "rva": "0x84a0c9b0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "get_desired_state@c_user_interface_main_menu_music",
+      "symbol": "?get_desired_state@c_user_interface_main_menu_music@@AAA?AW4e_state@1@_N@Z",
+      "rva": "0x84a0ca28",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "get_fade_time@c_user_interface_main_menu_music",
+      "symbol": "?get_fade_time@c_user_interface_main_menu_music@@SAJXZ",
+      "rva": "0x84a0cb98",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "find_music_override_index",
+      "symbol": "?find_music_override_index@@YA_NPBVc_cui_screen_widget@@PAJPA_N@Z",
+      "rva": "0x84a0cc28",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "E@YAAAW4e_window_index",
+      "symbol": "??E@YAAAW4e_window_index@@AAW40@@Z",
+      "rva": "0x84a0cd08",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85050548",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850505e8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85050618",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850507f8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85050810",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85050b90",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85050cc0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85050cd8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85050d48",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_main_menu_music.cpp"
+    }
+  ]
+}

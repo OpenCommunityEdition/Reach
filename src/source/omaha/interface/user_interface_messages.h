@@ -4,9 +4,28 @@
 
 /* ---------- headers */
 
+#include "omaha\input\controllers.h"
+
 /* ---------- constants */
 
+enum e_gui_dialog_choice
+{
+    _gui_dialog_choice_first = 0
+};
+
 /* ---------- definitions */
+
+class c_message
+{
+public:
+    e_controller_index get_controller(void) const;
+};
+
+class c_dialog_result_message : public c_message
+{
+public:
+    e_gui_dialog_choice get_dialog_result(void) const;
+};
 
 /* ---------- prototypes */
 

@@ -6,6 +6,13 @@
 
 /* ---------- constants */
 
+enum e_gui_location
+{
+    _gui_location_none = -1,
+    _gui_location_main_menu = 0,
+    _gui_location_pregame_lobby = 1,
+};
+
 /* ---------- definitions */
 
 class c_gui_location_manager

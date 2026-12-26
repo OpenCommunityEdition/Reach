@@ -124,6 +124,7 @@ public:
     static void setup_object_visibility(long visibility_object_index, long object_index, s_render_object_info * info);
 
     static bool object_visible_no_portals(long object_index);
+    static bool sphere_visible_no_portals(real_point3d const * center, float radius, bool * fully_contained);
     static bool camera_inside_instance_bounding_box(real_point3d const * center, float radius);
 
 private:

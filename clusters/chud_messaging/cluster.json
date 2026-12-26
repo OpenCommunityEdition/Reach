@@ -1,0 +1,613 @@
+{
+  "cluster": "chud_messaging",
+  "description": "source/omaha/interface/chud/chud_messaging.cpp (83 functions, 18908B .text)",
+  "tus": [
+    "src/source/omaha/interface/chud/chud_messaging.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/devices/devices.h",
+    "src/source/omaha/game/fire_teams.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/game/game_currency.h",
+    "src/source/omaha/game/game_engine_display.h",
+    "src/source/omaha/game/player_control.h",
+    "src/source/omaha/game/player_mapping.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/interface/chud/chud.h",
+    "src/source/omaha/interface/chud/chud_globals_definitions.h",
+    "src/source/omaha/interface/chud/chud_messaging.h",
+    "src/source/omaha/interface/user_interface_text.h",
+    "src/source/omaha/items/item_definitions.h",
+    "src/source/omaha/items/weapon_definitions.h",
+    "src/source/omaha/items/weapons.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/rasterizer/rasterizer_text.h",
+    "src/source/omaha/text/draw_string.h",
+    "src/source/omaha/text/font_cache.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "chud_messaging_clear",
+      "symbol": "?chud_messaging_clear@@YAXJ@Z",
+      "rva": "0x8497de00",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_post",
+      "symbol": "?chud_messaging_post@@YAXJJW4e_chud_message_context@@@Z",
+      "rva": "0x8497de50",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_post",
+      "symbol": "?chud_messaging_post@@YAXJPB_WW4e_chud_message_context@@@Z",
+      "rva": "0x8497ded8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_post_medal",
+      "symbol": "?chud_messaging_post_medal@@YAXJJ@Z",
+      "rva": "0x8497df50",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_post_primary",
+      "symbol": "?chud_messaging_post_primary@@YAXJPB_WJW4e_chud_message_context@@@Z",
+      "rva": "0x8497dfb0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_post_progression_toast",
+      "symbol": "?chud_messaging_post_progression_toast@@YAXJJM@Z",
+      "rva": "0x8497e030",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_post_commendation_callout",
+      "symbol": "?chud_messaging_post_commendation_callout@@YAXJJMW4e_commendation_progression_level@@@Z",
+      "rva": "0x8497e0a8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_special_load",
+      "symbol": "?chud_messaging_special_load@@YAX_N@Z",
+      "rva": "0x8497e130",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_special_saving",
+      "symbol": "?chud_messaging_special_saving@@YAX_N@Z",
+      "rva": "0x8497e1c0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_special_autosave",
+      "symbol": "?chud_messaging_special_autosave@@YAX_N@Z",
+      "rva": "0x8497e250",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_picked_up_weapon",
+      "symbol": "?chud_messaging_picked_up_weapon@@YAXJJ@Z",
+      "rva": "0x8497e2e0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_picked_up_powerup",
+      "symbol": "?chud_messaging_picked_up_powerup@@YAXJJ@Z",
+      "rva": "0x8497e358",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_messaging_enable",
+      "symbol": "?chud_messaging_enable@@YAXJ_N@Z",
+      "rva": "0x8497e3d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "update@c_chud_messaging_manager",
+      "symbol": "?update@c_chud_messaging_manager@@QAAXXZ",
+      "rva": "0x8497e408",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "update_state_messages@c_chud_messaging_manager",
+      "symbol": "?update_state_messages@c_chud_messaging_manager@@AAAXXZ",
+      "rva": "0x8497e470",
+      "size_bytes": 804,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "update_progression_toasts@c_chud_messaging_manager",
+      "symbol": "?update_progression_toasts@c_chud_messaging_manager@@AAAXXZ",
+      "rva": "0x8497e798",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "update_commendation_callouts@c_chud_messaging_manager",
+      "symbol": "?update_commendation_callouts@c_chud_messaging_manager@@AAAXXZ",
+      "rva": "0x8497e880",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "update_messages@c_chud_messaging_manager",
+      "symbol": "?update_messages@c_chud_messaging_manager@@AAAXXZ",
+      "rva": "0x8497e9b0",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "update_medals@c_chud_messaging_manager",
+      "symbol": "?update_medals@c_chud_messaging_manager@@AAAXXZ",
+      "rva": "0x8497ed98",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "initialize@c_chud_messaging_manager",
+      "symbol": "?initialize@c_chud_messaging_manager@@QAAXJ@Z",
+      "rva": "0x8497efb0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "reset@c_chud_messaging_manager",
+      "symbol": "?reset@c_chud_messaging_manager@@QAAXXZ",
+      "rva": "0x8497efe8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "delete_message@c_chud_messaging_manager",
+      "symbol": "?delete_message@c_chud_messaging_manager@@AAAXJ@Z",
+      "rva": "0x8497f028",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_new_message_index@c_chud_messaging_manager",
+      "symbol": "?get_new_message_index@c_chud_messaging_manager@@AAAJXZ",
+      "rva": "0x8497f158",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "delete_medal@c_chud_messaging_manager",
+      "symbol": "?delete_medal@c_chud_messaging_manager@@AAAXJ@Z",
+      "rva": "0x8497f208",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_new_medal_index@c_chud_messaging_manager",
+      "symbol": "?get_new_medal_index@c_chud_messaging_manager@@AAAJXZ",
+      "rva": "0x8497f2c0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "post@c_chud_messaging_manager",
+      "symbol": "?post@c_chud_messaging_manager@@QAAXPB_WW4e_chud_message_context@@@Z",
+      "rva": "0x8497f378",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "post_medal@c_chud_messaging_manager",
+      "symbol": "?post_medal@c_chud_messaging_manager@@QAAXJ@Z",
+      "rva": "0x8497f448",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "post_progression_toast@c_chud_messaging_manager",
+      "symbol": "?post_progression_toast@c_chud_messaging_manager@@QAAXJM@Z",
+      "rva": "0x8497f4d8",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "post_commendation_callout@c_chud_messaging_manager",
+      "symbol": "?post_commendation_callout@c_chud_messaging_manager@@QAAXJMW4e_commendation_progression_level@@@Z",
+      "rva": "0x8497f730",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "set_state_text_from_buffer@c_chud_messaging_manager",
+      "symbol": "?set_state_text_from_buffer@c_chud_messaging_manager@@QAAXPB_WJJW4e_chud_state_text_placement@1@@Z",
+      "rva": "0x8497f890",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_strings_equal",
+      "symbol": "?chud_strings_equal@@YA_NPB_W0@Z",
+      "rva": "0x8497fa10",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_chars_equal",
+      "symbol": "?chud_chars_equal@@YA_N_W0@Z",
+      "rva": "0x8497fae8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "clear_messages@c_chud_messaging_manager",
+      "symbol": "?clear_messages@c_chud_messaging_manager@@QAAXXZ",
+      "rva": "0x8497fbc8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "clear_medals@c_chud_messaging_manager",
+      "symbol": "?clear_medals@c_chud_messaging_manager@@QAAXXZ",
+      "rva": "0x8497fc70",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "clear_progression_toasts@c_chud_messaging_manager",
+      "symbol": "?clear_progression_toasts@c_chud_messaging_manager@@QAAXXZ",
+      "rva": "0x8497fcc0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "clear_commendation_callouts@c_chud_messaging_manager",
+      "symbol": "?clear_commendation_callouts@c_chud_messaging_manager@@QAAXXZ",
+      "rva": "0x8497fd08",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "enable@c_chud_messaging_manager",
+      "symbol": "?enable@c_chud_messaging_manager@@SAX_N@Z",
+      "rva": "0x8497fd50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "is_enabled@c_chud_messaging_manager",
+      "symbol": "?is_enabled@c_chud_messaging_manager@@QAA_NJ@Z",
+      "rva": "0x8497fd78",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_messaging_font_id@c_chud_messaging_manager",
+      "symbol": "?get_messaging_font_id@c_chud_messaging_manager@@CA?AW4e_font_id@@XZ",
+      "rva": "0x8497fe30",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "medal_is_valid@c_chud_messaging_manager",
+      "symbol": "?medal_is_valid@c_chud_messaging_manager@@QAA_NJ@Z",
+      "rva": "0x8497fe38",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_medal_count@c_chud_messaging_manager",
+      "symbol": "?get_medal_count@c_chud_messaging_manager@@QAAJXZ",
+      "rva": "0x8497fe58",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_medal_definition@c_chud_messaging_manager",
+      "symbol": "?get_medal_definition@c_chud_messaging_manager@@QAAPBUs_game_medal_definition@@J@Z",
+      "rva": "0x8497fe68",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_medal_animation_index@c_chud_messaging_manager",
+      "symbol": "?get_medal_animation_index@c_chud_messaging_manager@@QAAJJ@Z",
+      "rva": "0x8497feb0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_progression_toast_active@c_chud_messaging_manager",
+      "symbol": "?get_progression_toast_active@c_chud_messaging_manager@@QAA_NJ@Z",
+      "rva": "0x8497fef8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_progression_toast_name@c_chud_messaging_manager",
+      "symbol": "?get_progression_toast_name@c_chud_messaging_manager@@QAAJJ@Z",
+      "rva": "0x8497ff88",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_progression_toast_current@c_chud_messaging_manager",
+      "symbol": "?get_progression_toast_current@c_chud_messaging_manager@@QAAJJ@Z",
+      "rva": "0x84980018",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_progression_toast_goal@c_chud_messaging_manager",
+      "symbol": "?get_progression_toast_goal@c_chud_messaging_manager@@QAAJJ@Z",
+      "rva": "0x84980070",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_progression_toast_sequence_offset@c_chud_messaging_manager",
+      "symbol": "?get_progression_toast_sequence_offset@c_chud_messaging_manager@@QAAJJ@Z",
+      "rva": "0x849800c8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_commendation_callout_active@c_chud_messaging_manager",
+      "symbol": "?get_commendation_callout_active@c_chud_messaging_manager@@QAA_NJ@Z",
+      "rva": "0x84980188",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_commendation_callout_name@c_chud_messaging_manager",
+      "symbol": "?get_commendation_callout_name@c_chud_messaging_manager@@QAAJJ@Z",
+      "rva": "0x849802a0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_commendation_callout_new_level@c_chud_messaging_manager",
+      "symbol": "?get_commendation_callout_new_level@c_chud_messaging_manager@@QAA?AW4e_commendation_progression_level@@J@Z",
+      "rva": "0x84980338",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_commendation_callout_sequence_offset@c_chud_messaging_manager",
+      "symbol": "?get_commendation_callout_sequence_offset@c_chud_messaging_manager@@QAAJJ@Z",
+      "rva": "0x849803d0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_get_string",
+      "symbol": "?chud_get_string@@YA_NW4e_output_user_index@@JPAV?$c_static_wchar_string@$0BAA@@@@Z",
+      "rva": "0x84980460",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_get_string_for_player",
+      "symbol": "?chud_get_string_for_player@@YA_NJJPAV?$c_static_wchar_string@$0BAA@@@@Z",
+      "rva": "0x849805c0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_post_action_response",
+      "symbol": "?chud_post_action_response@@YAXJ@Z",
+      "rva": "0x84980710",
+      "size_bytes": 4228,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_set_state_text_from_buffer",
+      "symbol": "?chud_set_state_text_from_buffer@@YAXJPB_WJW4e_chud_state_text_placement@c_chud_messaging_manager@@@Z",
+      "rva": "0x84981798",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_set_state_text",
+      "symbol": "?chud_set_state_text@@YAXJJJW4e_chud_state_text_placement@c_chud_messaging_manager@@@Z",
+      "rva": "0x849817e8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_post_directive_response",
+      "symbol": "?chud_post_directive_response@@YAXJ@Z",
+      "rva": "0x84981860",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "chud_weapon_state_is_depleted",
+      "symbol": "?chud_weapon_state_is_depleted@@YA_NPBUweapon_interface_state@@@Z",
+      "rva": "0x84981ae8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "set@c_static_wchar_string",
+      "symbol": "?set@?$c_static_wchar_string@$0GA@@@QAAXPB_W@Z",
+      "rva": "0x84981b68",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "get_string@c_static_wchar_string",
+      "symbol": "?get_string@?$c_static_wchar_string@$0GA@@@QBAPB_WXZ",
+      "rva": "0x84981ba0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85039180",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850391b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850391e0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x85039348",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x85039378",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850393a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850393d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x85039408",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x85039438",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x85039468",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x85039480",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_maximum_state_timer_msec",
+      "symbol": "??__Ek_maximum_state_timer_msec@@YAXXZ",
+      "rva": "0x850394a0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850394c0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85039560",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85039590",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85039770",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85039788",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85039b08",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85039c38",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85039c50",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85039cc0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85039d88",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/chud/chud_messaging.cpp"
+    }
+  ]
+}

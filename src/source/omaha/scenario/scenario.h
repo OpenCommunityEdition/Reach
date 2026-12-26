@@ -198,7 +198,11 @@ struct scenario
     s_tag_block starting_profiles; // 0x270
     union
     {
+        struct
+        {
         s_tag_block starting_locations; // 0x27C
+            s_tag_block trigger_volumes; // 0x288
+        };
     unsigned char pad_27C[0x2AC - 0x27C];
     };
     s_tag_block atmosphere_dumplings;
@@ -531,6 +535,7 @@ extern unsigned long global_designer_zone_active_mask_get(void);
 extern s_tag_reference const * global_structure_bsp_tag_reference_get(scenario const * scenario, long structure_bsp_index);
 // struct s_tag_reference * global_structure_bsp_tag_reference_get_writable(struct scenario *, long);
 // long global_structure_bsp_tag_index_get(struct scenario const *, long);
+extern struct s_render_geometry const * scenario_structure_bsp_get_render_geometry(long scenario_index, long bsp_index);
 struct structure_bsp const * global_structure_bsp_get(long);
 // struct structure_bsp const * global_structure_bsp_get(struct scenario const *, long);
 // struct structure_bsp const * global_structure_bsp_try_and_get(long);

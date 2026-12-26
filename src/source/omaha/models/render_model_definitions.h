@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\geometry\geometry_definitions.h"
 #include "omaha\math\real_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
@@ -12,9 +13,17 @@
 enum
 {
     RENDER_MODEL_DEFINITION_TAG = 'mode',
+    IMPOSTER_MODEL_DEFINITION_TAG = 'impo',
+    k_render_model_section_invalid = 255,
     k_render_model_instance_bitfield_bit_count = 128,
+    k_render_model_instance_bitfield_dword_count = k_render_model_instance_bitfield_bit_count / 32,
     MAXIMUM_NODES_PER_MODEL = 255,
     MAXIMUM_REGIONS_PER_MODEL = 16,
+};
+
+enum e_render_model_flags
+{
+    _render_model_has_node_maps_bit = 2,
 };
 
 /* ---------- definitions */
@@ -62,7 +71,11 @@ struct render_model_node
     unsigned char padA[2];              // 0x0A
     real_point3d default_translation;   // 0x0C
     real32_quaternion default_rotation; // 0x18
+    union
+    {
     unsigned char pad28[0x38];          // 0x28
+        real_matrix4x3 default_inverse_matrix;
+    };
 };
 
 struct render_model_marker
@@ -85,7 +98,17 @@ struct render_model_marker_group
 
 struct render_model_definition
 {
+    union
+    {
     unsigned char pad0[12];
+        struct
+        {
+            long name;
+            unsigned short flags;
+            short version;
+            long runtime_import_info_checksum;
+        };
+    };
     s_tag_block regions;                // 0x0C (12)
     unsigned char pad18[4];
     long instance_starting_mesh_index;  // 0x1C (28)
@@ -94,8 +117,32 @@ struct render_model_definition
     s_tag_block nodes;                  // 0x30 (48)
     s_tag_block marker_groups;          // 0x3C (60)
     s_tag_block materials;              // 0x48 (72)
+    union
+    {
+        struct
+        {
     unsigned char pad54[20];
     s_tag_block meshes;                 // 0x68 (104)
+        };
+        struct
+        {
+            unsigned char unknown_54[0x10];
+            s_render_geometry render_geometry; // 0x64
+        };
+    };
+    unsigned char unknown_100[0x24C - 0x100];
+    s_tag_block default_node_orientations;
+};
+
+struct s_imposter_model_definition
+{
+    long name;
+    short quality;
+    unsigned char pad_06[2];
+    float brightness_adjustment;
+    s_tag_block node_maps;
+    s_tag_block regions;
+    s_render_geometry render_geometry;
 };
 
 /* ---------- prototypes */

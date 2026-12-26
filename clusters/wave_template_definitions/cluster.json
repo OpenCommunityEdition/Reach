@@ -1,0 +1,102 @@
+{
+  "cluster": "wave_template_definitions",
+  "description": "source/omaha/ai/wave_template_definitions.cpp (12 functions, 3832B .text)",
+  "tus": [
+    "src/source/omaha/ai/wave_template_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai.h",
+    "src/source/omaha/ai/ai_globals.h",
+    "src/source/omaha/ai/ai_script.h",
+    "src/source/omaha/ai/squad_definitions.h",
+    "src/source/omaha/ai/squads.h",
+    "src/source/omaha/ai/wave_template_definitions.h",
+    "src/source/omaha/memory/static_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_place_wave",
+      "symbol": "?ai_place_wave@@YAXJJ@Z",
+      "rva": "0x838add00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "ai_place_wave2",
+      "symbol": "?ai_place_wave2@@YAXJJJ@Z",
+      "rva": "0x838add38",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "ai_place_wave_in_limbo",
+      "symbol": "?ai_place_wave_in_limbo@@YAXJJ@Z",
+      "rva": "0x838add78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "ai_place_wave_in_limbo2",
+      "symbol": "?ai_place_wave_in_limbo2@@YAXJJJ@Z",
+      "rva": "0x838addb0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "ai_place_wave_internal",
+      "symbol": "?ai_place_wave_internal@@YAXJJJ_N@Z",
+      "rva": "0x838addf0",
+      "size_bytes": 3004,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "wave_template_squad_specification_valid",
+      "symbol": "?wave_template_squad_specification_valid@@YA_NPBUs_ai_wave_squad_definition@@_N1F@Z",
+      "rva": "0x838ae9b0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "wave_template_squad_spawn_valid",
+      "symbol": "?wave_template_squad_spawn_valid@@YA_NPBUs_ai_wave_squad_definition@@J@Z",
+      "rva": "0x838aeaf8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "begin@c_static_stack",
+      "symbol": "?begin@?$c_static_stack@J$0BAA@@@QAAPAJXZ",
+      "rva": "0x838aeb60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "end@c_static_stack",
+      "symbol": "?end@?$c_static_stack@J$0BAA@@@QAAPAJXZ",
+      "rva": "0x838aeb70",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "__Ewave_squad_specification_struct_struct_struct_vtable",
+      "symbol": "??__Ewave_squad_specification_struct_struct_struct_vtable@@YAXXZ",
+      "rva": "0x85003d48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "__Ewave_template_vtable",
+      "symbol": "??__Ewave_template_vtable@@YAXXZ",
+      "rva": "0x85003d70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    },
+    {
+      "name": "__Ewave_template_block_struct_struct_vtable",
+      "symbol": "??__Ewave_template_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x85003d98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/wave_template_definitions.cpp"
+    }
+  ]
+}

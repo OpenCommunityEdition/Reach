@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\memory\static_arrays.h"
+#include "omaha\render_methods\render_method_submit.h"
 
 /* ---------- constants */
 
@@ -19,12 +20,27 @@ enum e_object_entry_point_flags
 
 enum e_pass
 {
+    _pass_albedo = 0,
+    _pass_static_lighting = 2,
+    _pass_z_only = 3,
     _pass_first_person_lights = 5,
 };
 
 enum e_output_user_index;
 
 /* ---------- definitions */
+
+struct s_visible_object_render_visibility;
+struct s_mesh;
+struct s_render_geometry;
+
+struct s_data_array;
+
+struct object_render_state
+{
+    unsigned char pad0[0x118];
+    s_shader_extern_info render_info;   // 0x118 (280)
+};
 
 class c_object_renderer
 {
@@ -35,6 +51,20 @@ public:
     static void render_albedo(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_z_prepass(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_lights(e_pass pass, c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
+
+protected:
+    static void setup_shared_state_for_mesh_part(
+        s_visible_object_render_visibility const * visibility_object,
+        s_render_geometry const * render_geometry,
+        s_mesh const * mesh,
+        long region_index,
+        bool is_instance,
+        bool is_transparent);
+    static void setup_shared_state_after_mesh_part(
+        s_render_geometry const * render_geometry,
+        s_mesh const * mesh);
+
+    friend struct s_render_fur_parts;
 };
 
 /* ---------- prototypes */
@@ -44,9 +74,12 @@ extern void render_objects_initialize_for_new_map(void);
 extern void render_objects_dispose_from_old_map(void);
 extern void render_objects_dispose(void);
 extern void render_objects_prepare_for_window(e_output_user_index user_index);
+extern long object_get_cached_render_state(long object_index);
 extern void render_object_invalidate_render_state(long object_index);
 
 /* ---------- globals */
+
+extern __declspec(thread) s_data_array * cached_object_render_states;
 
 /* ---------- public code */
 

@@ -10,6 +10,11 @@
 
 /* ---------- constants */
 
+enum e_object_damage_aftermath_special_damage_type
+{
+    _object_damage_aftermath_special_damage_none = 0,
+};
+
 enum e_damage_aftermath_result_flags
 {
     _damage_aftermath_body_depleted_bit = 0,
@@ -56,6 +61,8 @@ extern void object_deplete_shield(long object_index, bool permanently, s_damage_
 extern void object_deplete_body_silent(long object_index, s_damage_owner const * damage_owner, s_damage_reporting_info const & damage_reporting_info);
 
 /* ---------- globals */
+
+extern s_string_list_definition object_damage_aftermath_special_damage_type_enum;
 
 /* ---------- public code */
 

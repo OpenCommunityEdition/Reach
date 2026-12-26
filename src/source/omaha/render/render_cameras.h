@@ -11,6 +11,9 @@
 
 /* ---------- definitions */
 
+struct s_observer_result;
+class c_view_stack;
+
 struct render_camera
 {
     real_point3d position; // 0x00
@@ -43,6 +46,7 @@ struct render_projection
     real_rectangle2d projection_bounds; // 0x68
     float projection_matrix[4][4]; // 0x78
     vector2d world_to_screen_size; // 0xB8
+    float inverse_scale; // 0xC0
 };
 
 struct s_window_game_state
@@ -56,6 +60,8 @@ class c_player_view
 public:
     static unsigned long last_static_instance_bsp_mask;
     static c_player_view * get_global_player_view(long player_window_index);
+    static c_view_stack * get_view_stack_element(void);
+    void restore_to_display_surface(void);
 
     union
     {
@@ -68,9 +74,15 @@ public:
         };
     };
     float m_camera_move_distance;
+    unsigned char m_reserved_A28[0x8];
+
+    static c_player_view x_global_player_views[4];
 };
 
 /* ---------- prototypes */
+
+extern void render_view_compute_fullscreen_bounds(render_camera * camera);
+extern void render_camera_build(render_camera * camera, s_observer_result const * observer);
 
 extern bool render_camera_build_viewport_frustum_bounds(render_camera const * camera, real_rectangle2d * frustum_bounds);
 extern void render_camera_build_projection(render_camera const * camera, real_rectangle2d const * frustum_bounds, render_projection * projection, float desired_aspect_ratio);

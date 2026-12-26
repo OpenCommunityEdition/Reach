@@ -12,6 +12,11 @@
 
 /* ---------- definitions */
 
+enum e_splitscreen_res
+{
+    _splitscreen_res_default = 0,
+};
+
 struct D3DTexture;
 
 struct s_surface_description
@@ -80,6 +85,9 @@ public:
 class c_surface
 {
 public:
+    static void set_current_splitscreen_res(e_splitscreen_res res);
+    static e_surface get(long target_index);
+    static void set_all(e_surface depth_stencil, e_surface color0, e_surface color1, e_surface color2, e_surface color3);
     static long get_surface_width(e_surface surface);
     static void set(long target_index, e_surface surface);
     static long get_surface_height(e_surface surface);

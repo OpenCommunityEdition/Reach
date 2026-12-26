@@ -10,6 +10,12 @@ enum e_map_memory_configuration
 {
     _map_memory_configuration_none = 0,
     _map_memory_configuration_main_menu = 1,
+    _map_memory_configuration_multiplayer = 2,
+    _map_memory_configuration_multiplayer_saved_film = 3,
+    _map_memory_configuration_campaign = 4,
+    _map_memory_configuration_campaign_saved_film = 5,
+    _map_memory_configuration_campaign_epilogue = 6,
+    k_map_memory_configuration_count = 7
 };
 
 enum e_optional_cache_user_priority

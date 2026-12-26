@@ -115,6 +115,68 @@ void cui_tag_block_sort(
     }
 }
 
+template<typename t_key, typename t_comparator>
+typename t_comparator::t_element_type const * cui_tag_block_binary_search(
+    s_tag_block const * tag_block, t_key const & key, t_comparator comparator, long * out_index = 0)
+{
+    typedef typename t_comparator::t_element_type t_definition;
+#line 122
+    assert_tag_debug_untracked_jul_11_2011(122, tag_block);
+    long low_index = 0;
+    long last_index = tag_block->count - 1;
+    t_definition const * result = 0;
+    while (low_index <= last_index)
+    {
+        long middle_index = (low_index + last_index) / 2;
+        t_definition const * element = static_cast<t_definition const *>(
+            tag_block_get_element_with_size(tag_block, middle_index, sizeof(t_definition)));
+        long comparison = comparator(key, element);
+        if (comparison < 0)
+            last_index = middle_index - 1;
+        else if (comparison > 0)
+            low_index = middle_index + 1;
+        else
+        {
+            result = element;
+            if (out_index)
+                *out_index = middle_index;
+            break;
+        }
+    }
+    return result;
+}
+
+template<typename t_key, typename t_comparator>
+typename t_comparator::t_element_type * cui_tag_block_binary_search(
+    s_tag_block * tag_block, t_key const & key, t_comparator comparator, long * out_index = 0)
+{
+    typedef typename t_comparator::t_element_type t_definition;
+#line 167
+    assert_tag_debug_untracked_jul_11_2011(167, tag_block);
+    long low_index = 0;
+    long last_index = tag_block->count - 1;
+    t_definition * result = 0;
+    while (low_index <= last_index)
+    {
+        long middle_index = (low_index + last_index) / 2;
+        t_definition * element = static_cast<t_definition *>(
+            tag_block_get_element_with_size(tag_block, middle_index, sizeof(t_definition)));
+        long comparison = comparator(key, element);
+        if (comparison < 0)
+            last_index = middle_index - 1;
+        else if (comparison > 0)
+            low_index = middle_index + 1;
+        else
+        {
+            result = element;
+            if (out_index)
+                *out_index = middle_index;
+            break;
+        }
+    }
+    return result;
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_TAG_UTILITIES_H__

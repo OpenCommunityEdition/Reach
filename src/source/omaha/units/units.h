@@ -31,6 +31,7 @@ enum e_unit_control_flags
     _unit_control_bit_18 = 18,
     _unit_control_bit_24 = 24,
     _unit_control_bit_30 = 30,
+    _unit_control_bit_31 = 31,
     _unit_control_bit_34 = 34,
     _unit_control_bit_39 = 39,
     _unit_control_bit_40 = 40,
@@ -152,7 +153,16 @@ struct s_unit_data
     vector3d looking_vector; // 0x238
     unsigned char pad_244[0x260 - 0x244];
     vector3d control_direction; // 0x260
+    union
+    {
     unsigned char pad_26C[0x2B4 - 0x26C];
+        struct
+        {
+            unsigned char pad_26C_before_damage[0x291 - 0x26C];
+            s_damage_reporting_info damage_reporting_info; // 0x291
+            char special_damage_type; // 0x293
+        };
+    };
 #ifdef __WRAPPED_ARRAYS_H__
     c_opaque_data<s_aim_assist_targeting_result, 40, 4> aim_assist_targeting_result; // 0x2B4
 #else
@@ -305,6 +315,7 @@ extern short unit_get_driver_seat(long unit_index);
 
 extern void unit_force_detach_from_parent_object(long unit_index);
 extern void unit_force_drop_weapon(long unit_index, long weapon_index, bool drop_ammunition, bool delete_weapon);
+extern bool unit_get_aim_position(long unit_index, real_point3d * position);
 extern void unit_get_aiming_vector(long unit_index, vector3d * aiming_vector);
 extern void unit_set_actively_controlled(long unit_index, bool actively_controlled);
 extern void unit_inventory_weapon_simulation_update(long unit_index, long unit_inventory_index);
@@ -315,7 +326,10 @@ extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_w
 extern void unit_drop_weapon(long unit_index, long weapon_index, e_unit_drop_type drop_type);
 extern long unit_get_current_backpack_weapon(long unit_index);
 extern long unit_get_current_equipment(long unit_index);
+extern short unit_get_current_grenade_type(long unit_index);
+extern short unit_get_grenade_count(long unit_index, short grenade_type);
 extern long unit_inventory_get_weapon(long unit_index, short inventory_index);
 extern void unit_networking_handle_grenade_count_change(long unit_index);
+extern float unit_compute_boost_fraction(long unit_index);
 
 #endif // __UNITS_H__

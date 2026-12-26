@@ -24,6 +24,25 @@ enum e_effect_deterministic
 
 /* ---------- definitions */
 
+struct s_damage_owner;
+union rgb_color;
+
+enum { k_common_effect_vector_count = 7 };
+
+struct effect_vector_field
+{
+    void * identifier;
+    void (* translational)(vector3d *, real_point3d const *, void *);
+    void (* angular)(vector3d *, real_point3d const *, void *);
+};
+
+struct s_effect_vector
+{
+    real_point3d position;
+    vector3d forward;
+    long name;
+};
+
 struct effect_datum
 {
     unsigned short identifier;
@@ -49,10 +68,42 @@ struct effect_location_datum
 
 /* ---------- prototypes */
 
+extern long effect_new_attached_from_marker_name(
+    c_tag_index effect_definition_index,
+    struct s_damage_owner const * damage_owner,
+    struct s_damage_reporting_info const & damage_reporting_info,
+    long object_index,
+    short node_index,
+    long marker_name,
+    float velocity,
+    float angular_velocity,
+    union rgb_color const * color,
+    struct effect_vector_field const * vector_field,
+    long flags,
+    e_effect_deterministic deterministic,
+    bool force_local);
+
 extern void effects_handle_game_state_after_load(long game_state_proc_flags);
 extern void effects_globals_initialize_from_tags(void);
 extern void effects_handle_tag_changes(void);
 extern long effect_new_from_point_vector(class c_tag_index effect_definition_index, union real_point3d const * point, union vector3d const * up, union vector3d const * forward, e_match_all_markers match_all_markers, e_effect_deterministic deterministic, struct plane3d const * plane, struct s_location const * location);
+
+extern void build_common_effect_vectors(real_point3d const * position, vector3d const * direction, vector3d const * normal, s_effect_vector * effect_vectors);
+extern long effect_new_unattached_from_markers_ex(
+    c_tag_index definition_index,
+    s_damage_owner const * damage_owner,
+    long marker_name,
+    vector3d const * velocity,
+    long effect_vector_count,
+    s_effect_vector const * effect_vectors,
+    plane3d const * location_constraint_plane,
+    s_location const * location,
+    float scale_a,
+    float scale_b,
+    rgb_color const * color,
+    effect_vector_field const * impulse_field,
+    long unknown,
+    e_effect_deterministic deterministic);
 
 /* ---------- globals */
 

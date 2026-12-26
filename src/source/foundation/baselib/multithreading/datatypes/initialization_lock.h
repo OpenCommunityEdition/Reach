@@ -51,6 +51,11 @@ public:
         return &m_data;
     }
 
+    t_type * get_writable_UNSAFE(void)
+    {
+        return &m_data;
+    }
+
 private:
     t_type m_data; // 0x0
 };

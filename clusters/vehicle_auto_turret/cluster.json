@@ -1,0 +1,159 @@
+{
+  "cluster": "vehicle_auto_turret",
+  "description": "source/omaha/units/vehicle_auto_turret.cpp (20 functions, 4024B .text)",
+  "tus": [
+    "src/source/omaha/units/vehicle_auto_turret.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/items/weapons.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/scenario/scenario_trigger_volumes.h",
+    "src/source/omaha/simulation/game_interface/simulation_game_vehicles.h",
+    "src/source/omaha/units/units.h",
+    "src/source/omaha/units/vehicle_auto_turret.h",
+    "src/source/omaha/units/vehicles.h"
+  ],
+  "functions": [
+    {
+      "name": "reset@c_vehicle_auto_turret",
+      "symbol": "?reset@c_vehicle_auto_turret@@QAAXXZ",
+      "rva": "0x82cf60b8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "init@c_vehicle_auto_turret",
+      "symbol": "?init@c_vehicle_auto_turret@@QAA_NJJMMMJ@Z",
+      "rva": "0x82cf6160",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "set_damage_owner@c_vehicle_auto_turret",
+      "symbol": "?set_damage_owner@c_vehicle_auto_turret@@QAAXJ@Z",
+      "rva": "0x82cf6288",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "score_target@c_vehicle_auto_turret",
+      "symbol": "?score_target@c_vehicle_auto_turret@@AAAMJJ@Z",
+      "rva": "0x82cf62c8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "update_auto_target@c_vehicle_auto_turret",
+      "symbol": "?update_auto_target@c_vehicle_auto_turret@@AAAXJ@Z",
+      "rva": "0x82cf63c8",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "track_auto_target@c_vehicle_auto_turret",
+      "symbol": "?track_auto_target@c_vehicle_auto_turret@@AAAXJ@Z",
+      "rva": "0x82cf6630",
+      "size_bytes": 952,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "control@c_vehicle_auto_turret",
+      "symbol": "?control@c_vehicle_auto_turret@@QAA_NJ@Z",
+      "rva": "0x82cf69e8",
+      "size_bytes": 676,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "get_damage_owner@c_vehicle_auto_turret",
+      "symbol": "?get_damage_owner@c_vehicle_auto_turret@@QAA_NJPAUs_damage_owner@@@Z",
+      "rva": "0x82cf6c90",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "handle_deleted_object@c_vehicle_auto_turret",
+      "symbol": "?handle_deleted_object@c_vehicle_auto_turret@@QAAXJJ@Z",
+      "rva": "0x82cf6ce8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f3ae68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f3ae98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f3aec8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84f3b030",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f3b050",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f3b080",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f3b0b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f3b0e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f3b110",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f3b140",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f3b170",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_auto_turret.cpp"
+    }
+  ]
+}

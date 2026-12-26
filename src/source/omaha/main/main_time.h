@@ -16,6 +16,8 @@ extern __int64 main_time_get_absolute(void);
 extern long main_time_get_absolute_rate(void);
 extern float main_time_compute_frame_rate_average(void);
 
+extern void main_time_frame_rate_display(void);
+
 /* ---------- globals */
 
 extern bool debug_disable_frame_rate_throttle;

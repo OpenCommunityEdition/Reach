@@ -34,6 +34,7 @@ public:
     void reset(void);
     t_animation_state_flags const & get_state_flags(void) const;
     long get_function_overlay_index(void) const;
+    float get_frame_position(void) const;
     float get_playback_ratio(void) const;
     bool update_to_playback_ratio(float ratio, c_animation_manager const * manager, void (*callback)(s_animation_event_data const *, long), long user_data);
     void set_playback_speed(float speed);

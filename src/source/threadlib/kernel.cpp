@@ -1,67 +1,95 @@
 /* ---------- headers */
 
+#include <stddef.h>
 #include "threadlib\kernel.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "threadlib\job.h"
+#include "threadlib\scheduler.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+bool execute_jobs(c_scheduler_fifo * scheduler, unsigned long worker_index,
+    unsigned long max_jobs, c_job_pre_post * previous)
+{
+    c_job_handle handle_array[8];
+    c_job * job_array[8];
+    unsigned long count = scheduler->request_jobs(job_array, handle_array, max_jobs);
 
-/* ---------- reverse engineering */
+    if (count != 0)
+    {
+        if (previous->m_context != 0 && previous->m_context != job_array[0]->get_pre_post().m_context)
+            previous->m_post();
 
-// bool execute_jobs(class c_scheduler_fifo *, unsigned long, unsigned long, class c_job_pre_post *);
-// public: class c_job_pre_post const & c_job::get_pre_post(void);
-// bool execute_one_job(class c_scheduler_fifo *, unsigned long);
-// public: c_kernel::c_kernel(void);
-// public: unsigned long c_kernel::do_work(unsigned long);
-// public: bool c_kernel::should_exit(void);
-// public: void c_kernel::signal_exit(void);
-// public: void c_kernel::reset(void);
+        for (unsigned long i = 0; i < count - 1; ++i)
+        {
+            previous->m_context = job_array[i]->execute_pre(previous->m_context);
+            job_array[i]->execute(worker_index, handle_array[i], job_manager_get_default_work_unit());
+            previous->m_context = job_array[i]->execute_post(job_array[i + 1]->get_pre_post().m_context);
+        }
 
-//bool execute_jobs(class c_scheduler_fifo *, unsigned long, unsigned long, class c_job_pre_post *)
-//{
-//    mangled_ppc("?execute_jobs@@YA_NPAVc_scheduler_fifo@@KKPAVc_job_pre_post@@@Z");
-//};
+        {
+            // Defer the final post callback until the next batch's context is known.
+            unsigned long index = count - 1;
+            job_array[index]->execute_pre(previous->m_context);
+            job_array[index]->execute(worker_index, handle_array[index], job_manager_get_default_work_unit());
+            previous->m_context = job_array[index]->get_pre_post().m_context;
+            previous->m_post = job_array[index]->get_pre_post().m_post;
+        }
 
-//public: class c_job_pre_post const & c_job::get_pre_post(void)
-//{
-//    mangled_ppc("?get_pre_post@c_job@@QAAABVc_job_pre_post@@XZ");
-//};
+        scheduler->report_jobs_complete(job_array, count);
+        return true;
+    }
+    else
+    {
+        if (previous->m_context != 0)
+            previous->m_post();
+        return false;
+    }
+}
 
-//bool execute_one_job(class c_scheduler_fifo *, unsigned long)
-//{
-//    mangled_ppc("?execute_one_job@@YA_NPAVc_scheduler_fifo@@K@Z");
-//};
+c_job_pre_post const & c_job::get_pre_post(void)
+{
+    return m_parameters.m_pre_post;
+}
 
-//public: c_kernel::c_kernel(void)
-//{
-//    mangled_ppc("??0c_kernel@@QAA@XZ");
-//};
+bool execute_one_job(c_scheduler_fifo * scheduler, unsigned long worker_index)
+{
+    c_job_pre_post previous;
+    return execute_jobs(scheduler, worker_index, 1, &previous);
+}
 
-//public: unsigned long c_kernel::do_work(unsigned long)
-//{
-//    mangled_ppc("?do_work@c_kernel@@QAAKK@Z");
-//};
+c_kernel::c_kernel(void) :
+    m_flags(0),
+    m_scheduler(NULL)
+{
+}
 
-//public: bool c_kernel::should_exit(void)
-//{
-//    mangled_ppc("?should_exit@c_kernel@@QAA_NXZ");
-//};
+unsigned long c_kernel::do_work(unsigned long worker_index)
+{
+    while (!should_exit())
+    {
+        m_scheduler->block_until_work_available(worker_index == 0);
 
-//public: void c_kernel::signal_exit(void)
-//{
-//    mangled_ppc("?signal_exit@c_kernel@@QAAXXZ");
-//};
+        c_job_pre_post previous;
+        c_job_pre_post * context = &previous;
+        while (execute_jobs(m_scheduler, worker_index, 4, context))
+        {
+            // Drain the ready jobs before waiting again.
+        }
+    }
+    return 1;
+}
 
-//public: void c_kernel::reset(void)
-//{
-//    mangled_ppc("?reset@c_kernel@@QAAXXZ");
-//};
+bool c_kernel::should_exit(void)
+{
+    return 0 != (m_flags & 1);
+}
 
+void c_kernel::signal_exit(void)
+{
+    m_flags |= 1;
+}
+
+void c_kernel::reset(void)
+{
+    m_flags = 0;
+}

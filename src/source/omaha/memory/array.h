@@ -91,6 +91,7 @@ public:
     t_type * get_element(long index);
     t_type & element(long index);
 
+    void fill(t_type value);
     void resize(long new_count);
     void resize_fill(long new_count, long fill);
     long grow(long add_count);

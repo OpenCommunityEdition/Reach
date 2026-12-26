@@ -11,6 +11,7 @@
 /* ---------- definitions */
 
 struct s_vehicle_steering_control_definition;
+struct s_vehicle_steering_animation_definition;
 struct s_vehicle_turning_control_definition;
 struct physics_variable_speed;
 struct s_havok_vehicle_physics_instance;
@@ -51,6 +52,9 @@ extern float normalize_and_clamp_linear(float min_value, float max_value, float 
 extern void vehicle_degrade_variable(float * variable);
 extern void vehicle_scale_gravity_for_friction_point_vehicle(long vehicle_index, vector3d const * up, float * gravity_acceleration, float scale);
 extern void vehicle_update_antigravity_hover(s_havok_vehicle_physics_instance const * instance, float * hover);
+
+extern void vehicle_compute_relative_throttle(long vehicle_index, vector3d * throttle);
+extern void vehicle_animation_steering_position_update(long vehicle_index, s_vehicle_steering_animation_definition const * definition, float steering, float * turn_animation_position, bool force);
 
 /* ---------- globals */
 

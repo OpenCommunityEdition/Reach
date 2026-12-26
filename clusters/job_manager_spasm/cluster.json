@@ -1,0 +1,104 @@
+{
+  "cluster": "job_manager_spasm",
+  "description": "source/omaha/job_manager/job_manager_spasm.cpp (13 functions, 1576B .text)",
+  "tus": [
+    "src/source/omaha/job_manager/job_manager_spasm.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/job_manager.h",
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h"
+  ],
+  "functions": [
+    {
+      "name": "job_main_thread",
+      "symbol": "?job_main_thread@@YAKPAX@Z",
+      "rva": "0x82d6d4e8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "job_manager_omaha_initialize",
+      "symbol": "?job_manager_omaha_initialize@@YAXXZ",
+      "rva": "0x82d6d548",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "get_cs@c_job_manager",
+      "symbol": "?get_cs@c_job_manager@@QBAABUs_critical_section@@K@Z",
+      "rva": "0x82d6d7e8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "get_semaphore@c_job_manager",
+      "symbol": "?get_semaphore@c_job_manager@@QBAABUs_semaphore@@K@Z",
+      "rva": "0x82d6d808",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "E@YA",
+      "symbol": "??E@YA?AW4e_registered_threads@@AAW40@H@Z",
+      "rva": "0x82d6d828",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "job_manager_omaha_dispose",
+      "symbol": "?job_manager_omaha_dispose@@YAXXZ",
+      "rva": "0x82d6d858",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "c_jm_work_unit_handle_ctor",
+      "symbol": "??0c_jm_work_unit_handle@@QAA@XZ",
+      "rva": "0x82d6d8f0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "job_manager_block_callback",
+      "symbol": "?job_manager_block_callback@@YAXXZ",
+      "rva": "0x82d6d918",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "job_manager_has_any_job_thread_crashed",
+      "symbol": "?job_manager_has_any_job_thread_crashed@@YA_NXZ",
+      "rva": "0x82d6d968",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "??$?AW4e_synchronization_semaphore@@@?$s_static_array@Us_semaphore@@$0L@@@QAAAAUs_semaphore@@W4e_synchronization_semaphore@@@Z",
+      "symbol": "??$?AW4e_synchronization_semaphore@@@?$s_static_array@Us_semaphore@@$0L@@@QAAAAUs_semaphore@@W4e_synchronization_semaphore@@@Z",
+      "rva": "0x82d6da00",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "valid@W4e_synchronization_semaphore",
+      "symbol": "??$valid@W4e_synchronization_semaphore@@@?$s_static_array@Us_semaphore@@$0L@@@SA_NW4e_synchronization_semaphore@@@Z",
+      "rva": "0x82d6da88",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "__Eg_work_unit_handle",
+      "symbol": "??__Eg_work_unit_handle@@YAXXZ",
+      "rva": "0x84f43fc8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    },
+    {
+      "name": "__Fg_work_unit_handle",
+      "symbol": "??__Fg_work_unit_handle@@YAXXZ",
+      "rva": "0x8517e8c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/job_manager/job_manager_spasm.cpp"
+    }
+  ]
+}

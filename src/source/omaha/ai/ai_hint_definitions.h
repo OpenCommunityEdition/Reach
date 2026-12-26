@@ -41,11 +41,25 @@ public:
     virtual bool set_sector_position_value(s_tag_block * block, long point_index, real_point3d const & position);
 };
 
+struct s_user_hint_spline
+{
+    long name;
+    unsigned char m_data_04[0x28 - 0x04];
+};
+
 struct user_hint_data
 {
     unsigned char pad_00[0x18];
     s_tag_block jump_hints;
+    union
+    {
     unsigned char pad_24[0x84 - 0x24];
+        struct
+        {
+            unsigned char m_data_24[0x54 - 0x24];
+            s_tag_block splines;
+        };
+    };
 };
 
 /* ---------- prototypes */

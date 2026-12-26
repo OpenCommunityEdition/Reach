@@ -8,11 +8,20 @@
 
 /* ---------- definitions */
 
+struct s_ai_spawn_conditions
+{
+    unsigned char data[0x0C];
+};
+
 /* ---------- prototypes */
 
+extern bool ai_test_spawn_conditions(s_ai_spawn_conditions const * conditions);
 extern void ai_initialize_for_saved_game(long game_state_proc_flags);
 
 /* ---------- globals */
+
+struct s_tag_struct_definition;
+extern s_tag_struct_definition ai_spawn_conditions_struct;
 
 /* ---------- public code */
 

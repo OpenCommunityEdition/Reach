@@ -1,0 +1,48 @@
+{
+  "cluster": "cui_input_event",
+  "description": "source/omaha/interface/cui/cui_input_event.cpp (5 functions, 1804B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_input_event.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_input_event.h",
+    "src/source/omaha/interface/user_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_input_event_get_id",
+      "symbol": "?cui_input_event_get_id@@YA?AW4e_cui_input_event_id@@PBUs_event_record@@@Z",
+      "rva": "0x84a23b88",
+      "size_bytes": 1316,
+      "tu_file": "src/source/omaha/interface/cui/cui_input_event.cpp"
+    },
+    {
+      "name": "cui_input_event_get_name",
+      "symbol": "?cui_input_event_get_name@@YAJW4e_cui_input_event_id@@@Z",
+      "rva": "0x84a240b0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui/cui_input_event.cpp"
+    },
+    {
+      "name": "cui_input_event_to_string",
+      "symbol": "?cui_input_event_to_string@@YA?AV?$c_static_string@$0IA@@@ABVc_cui_input_event@@@Z",
+      "rva": "0x84a24110",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_input_event.cpp"
+    },
+    {
+      "name": "cui_input_event_get_name",
+      "symbol": "?cui_input_event_get_name@@YAJPBVc_cui_input_event@@@Z",
+      "rva": "0x84a241a0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/cui/cui_input_event.cpp"
+    },
+    {
+      "name": "cui_input_event_get_name",
+      "symbol": "?cui_input_event_get_name@@YAJPBUs_event_record@@@Z",
+      "rva": "0x84a24218",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/cui/cui_input_event.cpp"
+    }
+  ]
+}

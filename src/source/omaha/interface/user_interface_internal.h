@@ -93,10 +93,19 @@ struct s_owned_content_item
     s_content_item_platform_handle platform_handle;
 };
 
+union argb_color;
+struct real_matrix4x3;
+struct rasterizer_vertex_transparent;
+enum e_alpha_blend_mode;
+
 class c_rasterizer_dynamic_geometry
 {
 public:
     static void draw_debug_linestrip2d(int16_point2d const * points, long point_count, unsigned long color);
+    static void draw_textured_transparent_quad(rasterizer_vertex_transparent const * vertices, e_alpha_blend_mode alpha_blend_mode);
+    static void submit_implicit_sphere_transparent(long shader_index, argb_color const * color, real_matrix4x3 const * transform, float radius, long flags);
+    static void submit_implicit_cylinder_transparent(long shader_index, argb_color const * color, real_matrix4x3 const * transform, float radius, float positive_height, float negative_height, long flags);
+    static void submit_implicit_box_transparent(long shader_index, argb_color const * color, real_matrix4x3 const * transform, float width, float length, float positive_height, float negative_height, long flags);
 };
 
 /* ---------- prototypes */

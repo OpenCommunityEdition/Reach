@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+class c_imposter_renderer
+{
+public:
+    static void render_object_imposters_begin(long render_mode, long flags);
+    static void render_object_imposters_end(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

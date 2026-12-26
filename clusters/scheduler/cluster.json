@@ -1,0 +1,54 @@
+{
+  "cluster": "scheduler",
+  "description": "source/threadlib/scheduler.cpp (6 functions, 256B .text)",
+  "tus": [
+    "src/source/threadlib/scheduler.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_scheduler_fifo",
+      "symbol": "?initialize@c_scheduler_fifo@@QAAXPAVc_job_list@@@Z",
+      "rva": "0x84bfef30",
+      "size_bytes": 24,
+      "tu_file": "src/source/threadlib/scheduler.cpp"
+    },
+    {
+      "name": "dispose@c_scheduler_fifo",
+      "symbol": "?dispose@c_scheduler_fifo@@QAAXXZ",
+      "rva": "0x84bfef48",
+      "size_bytes": 8,
+      "tu_file": "src/source/threadlib/scheduler.cpp"
+    },
+    {
+      "name": "request_jobs@c_scheduler_fifo",
+      "symbol": "?request_jobs@c_scheduler_fifo@@QAAKPAPAVc_job@@PAVc_job_handle@@K@Z",
+      "rva": "0x84bfef50",
+      "size_bytes": 68,
+      "tu_file": "src/source/threadlib/scheduler.cpp"
+    },
+    {
+      "name": "report_jobs_complete@c_scheduler_fifo",
+      "symbol": "?report_jobs_complete@c_scheduler_fifo@@QAAXPAPAVc_job@@K@Z",
+      "rva": "0x84bfef98",
+      "size_bytes": 60,
+      "tu_file": "src/source/threadlib/scheduler.cpp"
+    },
+    {
+      "name": "kick_semaphore@c_scheduler_fifo",
+      "symbol": "?kick_semaphore@c_scheduler_fifo@@QAAXXZ",
+      "rva": "0x84bfefd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/threadlib/scheduler.cpp"
+    },
+    {
+      "name": "block_until_work_available@c_scheduler_fifo",
+      "symbol": "?block_until_work_available@c_scheduler_fifo@@QAAX_N@Z",
+      "rva": "0x84bff008",
+      "size_bytes": 52,
+      "tu_file": "src/source/threadlib/scheduler.cpp"
+    }
+  ]
+}

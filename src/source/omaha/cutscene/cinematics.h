@@ -39,6 +39,9 @@ extern void hs_subtitle(long subtitle, float duration, long character);
 
 extern void cinematic_render_prepare_for_window(void);
 
+extern void cinematic_render(bool render_chud, bool render_ui);
+extern void draw_quad(union short_rectangle2d const * bounds, unsigned long color);
+
 /* ---------- globals */
 
 /* ---------- public code */

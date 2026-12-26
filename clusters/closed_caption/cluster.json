@@ -1,0 +1,107 @@
+{
+  "cluster": "closed_caption",
+  "description": "source/omaha/interface/closed_caption.cpp (13 functions, 2636B .text)",
+  "tus": [
+    "src/source/omaha/interface/closed_caption.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/closed_caption.h",
+    "src/source/omaha/rasterizer/rasterizer_text.h",
+    "src/source/omaha/render/views/render_view.h",
+    "src/source/omaha/text/draw_string.h",
+    "src/source/omaha/text/font_cache.h"
+  ],
+  "functions": [
+    {
+      "name": "closed_caption_initialize",
+      "symbol": "?closed_caption_initialize@@YAXXZ",
+      "rva": "0x84950800",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_initialize_for_new_map",
+      "symbol": "?closed_caption_initialize_for_new_map@@YAXXZ",
+      "rva": "0x84950820",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_dispose_from_old_map",
+      "symbol": "?closed_caption_dispose_from_old_map@@YAXXZ",
+      "rva": "0x84950840",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_dispose",
+      "symbol": "?closed_caption_dispose@@YAXXZ",
+      "rva": "0x84950860",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_enable",
+      "symbol": "?closed_caption_enable@@YAX_N@Z",
+      "rva": "0x84950880",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_enabled",
+      "symbol": "?closed_caption_enabled@@YA_NXZ",
+      "rva": "0x84950900",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_add_caption",
+      "symbol": "?closed_caption_add_caption@@YAXJ_N@Z",
+      "rva": "0x84950920",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_reset",
+      "symbol": "?closed_caption_reset@@YAXXZ",
+      "rva": "0x84950b08",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_update",
+      "symbol": "?closed_caption_update@@YAXXZ",
+      "rva": "0x84950b60",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_render",
+      "symbol": "?closed_caption_render@@YAXXZ",
+      "rva": "0x84950c10",
+      "size_bytes": 1320,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_test_add_line",
+      "symbol": "?closed_caption_test_add_line@@YAX_N@Z",
+      "rva": "0x84951138",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_scroll_one_entry",
+      "symbol": "?closed_caption_scroll_one_entry@@YAXXZ",
+      "rva": "0x84951168",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    },
+    {
+      "name": "closed_caption_get_text",
+      "symbol": "?closed_caption_get_text@@YAPB_WPBUs_caption_entry@@@Z",
+      "rva": "0x84951210",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/closed_caption.cpp"
+    }
+  ]
+}

@@ -20,6 +20,13 @@ struct s_anti_gravity_vehicle_physics_point_datum
     float antigrav_height_fraction;
 };
 
+struct s_friction_vehicle_physics_point_datum
+{
+    unsigned char pad0[0xD8];
+    bool on_ground;
+    unsigned char padD9[3];
+};
+
 struct s_havok_vehicle_physics_instance
 {
     unsigned char m_pad_000[0x04];                       // 0x000
@@ -28,7 +35,11 @@ struct s_havok_vehicle_physics_instance
     matrix3x3 inertia_tensor;                            // 0x03C
     real_point3d center_of_mass;                         // 0x060
     float inverse_mass;                                  // 0x06C
+    union
+    {
     unsigned char m_pad_070[0x80 - 0x70];                // 0x070
+        float wheel_total_frictional_torque;
+    };
     union
     {
     real_matrix4x3 transform;                            // 0x080
@@ -36,6 +47,7 @@ struct s_havok_vehicle_physics_instance
     };
     unsigned char m_pad_0B4[0xC4 - 0xB4];
     s_anti_gravity_vehicle_physics_point_datum anti_gravity_points[16]; // 0xC4
+    s_friction_vehicle_physics_point_datum friction_points[16]; // 0x744
 };
 
 /* ---------- prototypes */

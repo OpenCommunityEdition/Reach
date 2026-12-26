@@ -1,0 +1,126 @@
+{
+  "cluster": "vehicle_type_alien_scout",
+  "description": "source/omaha/units/vehicle_type_alien_scout.cpp (15 functions, 3812B .text)",
+  "tus": [
+    "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/effects.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/tag_files/string_ids.h",
+    "src/source/omaha/units/units.h",
+    "src/source/omaha/units/vehicle_definitions.h",
+    "src/source/omaha/units/vehicle_engine_definitions.h",
+    "src/source/omaha/units/vehicle_scout_utilities.h",
+    "src/source/omaha/units/vehicle_type_alien_scout.h",
+    "src/source/omaha/units/vehicle_utilities.h",
+    "src/source/omaha/units/vehicles.h"
+  ],
+  "functions": [
+    {
+      "name": "reset@c_vehicle_type_alien_scout",
+      "symbol": "?reset@c_vehicle_type_alien_scout@@QAAXJ@Z",
+      "rva": "0x82ceeca0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "adjust_gravity@c_vehicle_type_alien_scout",
+      "symbol": "?adjust_gravity@c_vehicle_type_alien_scout@@SAXJPAM@Z",
+      "rva": "0x82ceed00",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "update_control@c_vehicle_type_alien_scout",
+      "symbol": "?update_control@c_vehicle_type_alien_scout@@QAAXJ@Z",
+      "rva": "0x82ceed10",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "should_override_deactivation@c_vehicle_type_alien_scout",
+      "symbol": "?should_override_deactivation@c_vehicle_type_alien_scout@@QAA_NJ@Z",
+      "rva": "0x82ceee58",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "deplete_function_variables@c_vehicle_type_alien_scout",
+      "symbol": "?deplete_function_variables@c_vehicle_type_alien_scout@@QAAXJ@Z",
+      "rva": "0x82ceeec0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "update_physics@c_vehicle_type_alien_scout",
+      "symbol": "?update_physics@c_vehicle_type_alien_scout@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z",
+      "rva": "0x82ceef18",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "physics_disabled@c_vehicle_type_alien_scout",
+      "symbol": "?physics_disabled@c_vehicle_type_alien_scout@@QAA_NJ@Z",
+      "rva": "0x82cef1a8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "create_effects@c_vehicle_type_alien_scout",
+      "symbol": "?create_effects@c_vehicle_type_alien_scout@@QAAXJ@Z",
+      "rva": "0x82cef1f0",
+      "size_bytes": 1176,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "compute_function_value@c_vehicle_type_alien_scout",
+      "symbol": "?compute_function_value@c_vehicle_type_alien_scout@@QAA_NJJPAMPA_N@Z",
+      "rva": "0x82cef688",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "compute_throttle@c_vehicle_type_alien_scout",
+      "symbol": "?compute_throttle@c_vehicle_type_alien_scout@@CAXJPATvector3d@@@Z",
+      "rva": "0x82cef8e8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f3a148",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f3a178",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f3a1a8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84f3a310",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f3a330",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_type_alien_scout.cpp"
+    }
+  ]
+}

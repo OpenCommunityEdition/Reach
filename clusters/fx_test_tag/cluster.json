@@ -1,0 +1,54 @@
+{
+  "cluster": "fx_test_tag",
+  "description": "source/omaha/fx/fx_test_tag.cpp (6 functions, 304B .text)",
+  "tus": [
+    "src/source/omaha/fx/fx_test_tag.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/fx/fx_test_tag.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_proc@s_fx_test",
+      "symbol": "?postprocess_proc@s_fx_test@@SA_NJ_N@Z",
+      "rva": "0x833b3258",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/fx/fx_test_tag.cpp"
+    },
+    {
+      "name": "__Efx_test_scalar_function_struct_vtable_shim",
+      "symbol": "??__Efx_test_scalar_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2ef8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/fx/fx_test_tag.cpp"
+    },
+    {
+      "name": "__Efx_property_default_block_struct_definition_vtable_shim",
+      "symbol": "??__Efx_property_default_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2f30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/fx/fx_test_tag.cpp"
+    },
+    {
+      "name": "__Efx_property_block_struct_definition_vtable_shim",
+      "symbol": "??__Efx_property_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2f68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/fx/fx_test_tag.cpp"
+    },
+    {
+      "name": "__Efx_test_struct_definition_vtable_shim",
+      "symbol": "??__Efx_test_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2fa0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/fx/fx_test_tag.cpp"
+    },
+    {
+      "name": "__Elegacy_fx_test_vtable_shim",
+      "symbol": "??__Elegacy_fx_test_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2fd8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/fx/fx_test_tag.cpp"
+    }
+  ]
+}

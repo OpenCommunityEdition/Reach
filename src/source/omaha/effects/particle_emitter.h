@@ -21,6 +21,7 @@ class c_particle_emitter_definition
 {
 public:
     long get_emission_shape(void) const;
+    unsigned long get_used_particle_states() const;
 
     unsigned char pad0[0x1C];
     s_tag_reference m_custom_shape;

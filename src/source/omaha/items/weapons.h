@@ -17,6 +17,21 @@ enum e_weapon_purchase_slot
 
 /* ---------- definitions */
 
+struct weapon_interface_state
+{
+    long unknown_00;                // +0x00
+    float battery;                  // +0x04
+    unsigned char state_data_08[0x10 - 0x08];
+    bool has_second_flag;           // +0x10
+    unsigned char state_data_11[0x30 - 0x11];
+    short magazine_count;           // +0x30
+    unsigned char state_data_32[0x36 - 0x32];
+    unsigned short rounds_loaded;           // +0x36
+    unsigned short rounds_loaded_maximum;   // +0x38
+    unsigned short rounds_inventory;        // +0x3A
+    unsigned char state_data_3C[0x50 - 0x3C];
+};
+
 struct s_weapon_datum_target_tracking_layout
 {
     unsigned char pad0[0x1F8];
@@ -36,8 +51,11 @@ struct weapon_datum
 
 /* ---------- prototypes */
 
+extern void weapon_build_weapon_interface_state(long weapon_index, weapon_interface_state * state);
+
 extern long weapon_get_owner_unit_index(long weapon_index);
 extern bool weapon_get_trigger_position(long weapon_index, short trigger_index, union real_point3d * position);
+extern float weapon_estimate_time_to_target(long weapon_index, short barrel_index, float distance, bool use_primary_speed);
 extern bool weapon_can_be_fired(long weapon_index);
 
 extern struct weapon_datum * object_try_and_dynamic_cast_to_weapon(long object_index);

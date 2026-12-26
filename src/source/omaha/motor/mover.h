@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+enum e_motor_program;
+extern e_motor_program mover_get_motor_program(long mover_index);
 extern bool mover_has_variable_camera_up(long mover_index);
 
 /* ---------- globals */

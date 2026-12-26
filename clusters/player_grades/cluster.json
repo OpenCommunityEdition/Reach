@@ -1,0 +1,237 @@
+{
+  "cluster": "player_grades",
+  "description": "source/blamlib/player_grades.cpp (32 functions, 6268B .text)",
+  "tus": [
+    "src/source/blamlib/player_grades.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/player_grades.h",
+    "src/source/omaha/interface/c_player_profile.h"
+  ],
+  "functions": [
+    {
+      "name": "player_rewards_grade_and_subgrade_available",
+      "symbol": "?player_rewards_grade_and_subgrade_available@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x83135db0",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_grade",
+      "symbol": "?player_rewards_get_controller_grade@@YA?AW4e_player_grade@@W4e_controller_index@@@Z",
+      "rva": "0x83135e08",
+      "size_bytes": 204,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_sub_grade",
+      "symbol": "?player_rewards_get_controller_sub_grade@@YA?AW4e_player_sub_grade@@W4e_controller_index@@@Z",
+      "rva": "0x83135ed8",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_current_grade_name",
+      "symbol": "?player_rewards_get_controller_current_grade_name@@YAJW4e_controller_index@@@Z",
+      "rva": "0x83135f18",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_next_grade_name",
+      "symbol": "?player_rewards_get_controller_next_grade_name@@YAJW4e_controller_index@@@Z",
+      "rva": "0x83135f80",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_current_grade_cookie_threshold",
+      "symbol": "?player_rewards_get_controller_current_grade_cookie_threshold@@YAJW4e_controller_index@@@Z",
+      "rva": "0x83135fe8",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_next_grade_cookie_threshold",
+      "symbol": "?player_rewards_get_controller_next_grade_cookie_threshold@@YAJW4e_controller_index@@@Z",
+      "rva": "0x83136050",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_grade",
+      "symbol": "?player_rewards_get_grade@@YA?AW4e_player_grade@@J@Z",
+      "rva": "0x831360b8",
+      "size_bytes": 460,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_sub_grade",
+      "symbol": "?player_rewards_get_sub_grade@@YA?AW4e_player_sub_grade@@J@Z",
+      "rva": "0x83136288",
+      "size_bytes": 400,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_grade_cookie_definition",
+      "symbol": "?player_rewards_get_grade_cookie_definition@@YA_NW4e_player_grade@@W4e_player_sub_grade@@PAUs_player_sub_grade_definition@@@Z",
+      "rva": "0x83136418",
+      "size_bytes": 736,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_grade_is_or_exceeds_max_grade",
+      "symbol": "?player_rewards_grade_is_or_exceeds_max_grade@@YA_NW4e_player_grade@@W4e_player_sub_grade@@@Z",
+      "rva": "0x831366f8",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_next_grade_cookie_definition",
+      "symbol": "?player_rewards_get_next_grade_cookie_definition@@YA_NW4e_player_grade@@W4e_player_sub_grade@@PAUs_player_sub_grade_definition@@@Z",
+      "rva": "0x83136768",
+      "size_bytes": 328,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_grade_hs",
+      "symbol": "?player_rewards_get_controller_grade_hs@@YAJW4e_controller_index@@@Z",
+      "rva": "0x831368b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_get_controller_sub_grade_hs",
+      "symbol": "?player_rewards_get_controller_sub_grade_hs@@YAJW4e_controller_index@@@Z",
+      "rva": "0x831368d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "player_rewards_notify_game_starting",
+      "symbol": "?player_rewards_notify_game_starting@@YAXXZ",
+      "rva": "0x83136900",
+      "size_bytes": 148,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "set_recently_advanced_grades@c_player_profile_interface",
+      "symbol": "?set_recently_advanced_grades@c_player_profile_interface@@QAAX_N@Z",
+      "rva": "0x83136998",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "set_recently_advanced_sub_grades@c_player_profile_interface",
+      "symbol": "?set_recently_advanced_sub_grades@c_player_profile_interface@@QAAX_N@Z",
+      "rva": "0x831369b0",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "get_highest_achievable_grade",
+      "symbol": "?get_highest_achievable_grade@@YA?AW4e_player_grade@@XZ",
+      "rva": "0x831369c8",
+      "size_bytes": 216,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "get_highest_achievable_sub_grade",
+      "symbol": "?get_highest_achievable_sub_grade@@YA?AW4e_player_sub_grade@@XZ",
+      "rva": "0x83136aa0",
+      "size_bytes": 216,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "??$?AW4e_player_grade@@@?$s_static_array@V?$s_static_array@J$04@@$0BF@@@QBAABV?$s_static_array@J$04@@W4e_player_grade@@@Z",
+      "symbol": "??$?AW4e_player_grade@@@?$s_static_array@V?$s_static_array@J$04@@$0BF@@@QBAABV?$s_static_array@J$04@@W4e_player_grade@@@Z",
+      "rva": "0x83136b78",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "??$?AW4e_player_sub_grade@@@?$s_static_array@J$04@@QBAABJW4e_player_sub_grade@@@Z",
+      "symbol": "??$?AW4e_player_sub_grade@@@?$s_static_array@J$04@@QBAABJW4e_player_sub_grade@@@Z",
+      "rva": "0x83136c00",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f85730",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f85760",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f85800",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f85830",
+      "size_bytes": 476,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f85a10",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f85a28",
+      "size_bytes": 892,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f85da8",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f85ed8",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f85ef0",
+      "size_bytes": 108,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f85f60",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f86028",
+      "size_bytes": 224,
+      "tu_file": "src/source/blamlib/player_grades.cpp"
+    }
+  ]
+}

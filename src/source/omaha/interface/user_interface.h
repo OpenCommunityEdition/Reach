@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\interface\user_interface_messages.h"
+#include "omaha\input\controllers.h"
 
 #include "omaha\tag_files\tag_groups.h"
 
@@ -27,6 +28,63 @@ enum e_alpha_configuration_ui_level
 enum e_controller_component;
 enum e_event_type;
 
+enum e_event_type
+{
+    _event_type_none = 0,
+    _event_type_tab_up,
+    _event_type_tab_left,
+    _event_type_tab_down,
+    _event_type_tab_right,
+    _event_type_alt_stick_up,
+    _event_type_alt_stick_left,
+    _event_type_alt_stick_down,
+    _event_type_alt_stick_right,
+    _event_type_alt_tab_up,
+    _event_type_alt_tab_left,
+    _event_type_alt_tab_down,
+    _event_type_alt_tab_right,
+    _event_type_button_press,
+    _event_type_button_release,
+    _event_type_stick_magnitude,
+    _event_type_automation,
+    k_number_of_event_types,
+};
+
+enum e_controller_component
+{
+    _controller_component_button_a = 0,
+    _controller_component_button_b,
+    _controller_component_button_x,
+    _controller_component_button_y,
+    _controller_component_button_right_shoulder,
+    _controller_component_button_left_shoulder,
+    _controller_component_button_left_trigger,
+    _controller_component_button_right_trigger,
+    _controller_component_button_dpad_up,
+    _controller_component_button_dpad_down,
+    _controller_component_button_dpad_left,
+    _controller_component_button_dpad_right,
+    _controller_component_button_start,
+    _controller_component_button_back,
+    _controller_component_button_left_stick,
+    _controller_component_button_right_stick,
+    _controller_component_stick_left_thumb,
+    _controller_component_stick_right_thumb,
+    _controller_component_stick_left_stick_left,
+    _controller_component_stick_left_stick_right,
+    _controller_component_stick_left_stick_up,
+    _controller_component_stick_left_stick_down,
+    _controller_component_stick_right_stick_left,
+    _controller_component_stick_right_stick_right,
+    _controller_component_stick_right_stick_up,
+    _controller_component_stick_right_stick_down,
+    _controller_component_stick_left_x,
+    _controller_component_stick_left_y,
+    _controller_component_stick_right_x,
+    _controller_component_stick_right_y,
+    k_number_of_controller_components,
+};
+
 /* ---------- definitions */
 
 union short_rectangle2d;
@@ -35,6 +93,14 @@ struct s_content_cross_title_enumeration_result;
 struct s_cui_pgcr_incident;
 
 struct s_event_record;
+
+struct s_event_record
+{
+    e_event_type type;
+    e_controller_index controller;
+    e_controller_component component;
+    short event_value;
+};
 
 struct s_user_interface_tag_globals
 {
@@ -119,6 +185,7 @@ extern void user_interface_show_campaign_custom_music_warning_if_needed(bool * o
 extern long user_interface_find_pgcr_incident(long incident_id);
 extern s_cui_pgcr_incident const * user_interface_get_pgcr_incident(long index);
 
+extern bool user_interface_automation_is_active(void);
 extern void user_interface_main_menu_music_initialize_for_saved_game(long game_state_proc_flags);
 extern void user_interface_prepare_for_tag_reload(void);
 extern bool get_alpha_is_locked_down(void);
@@ -129,6 +196,9 @@ extern bool user_interface_play_input_event_sound(s_event_record const * event, 
 extern bool user_interface_play_input_event_sound(e_event_type event_type, e_controller_component component, long sound_override);
 
 extern s_user_interface_tag_globals const * user_interface_tag_globals_try_and_get(void);
+
+extern void interface_draw_fullscreen_overlays(void);
+extern void closed_caption_render(void);
 
 /* ---------- globals */
 

@@ -11,6 +11,34 @@
 
 /* ---------- constants */
 
+enum e_player_interaction
+{
+    _player_interaction_none = 0,
+    _player_interaction_pick_up_equipment = 1,
+    _player_interaction_pick_up_weapon = 2,
+    _player_interaction_pick_up_equipment_secondary = 3,
+    _player_interaction_touch_device = 4,
+    _player_interaction_evict_from_vehicle = 5,
+    _player_interaction_enter_vehicle = 6,
+    _player_interaction_7 = 7,
+    _player_interaction_trade_weapon = 8,
+    _player_interaction_board_vehicle = 9,
+    _player_interaction_pick_up_multiplayer_weapon = 10,
+    _player_interaction_flip_vehicle = 11,
+    _player_interaction_12 = 12,
+    _player_interaction_13 = 13,
+    _player_interaction_14 = 14,
+    k_player_interaction_count = 15,
+};
+
+enum e_player_pick_up_weapon_bits
+{
+    _player_pick_up_weapon_primary_add_bit = 0,
+    _player_pick_up_weapon_primary_swap_bit = 1,
+    _player_pick_up_weapon_secondary_add_bit = 2,
+    _player_pick_up_weapon_secondary_swap_bit = 3,
+};
+
 enum e_player_action_flags
 {
     k_player_action_flag_count = 24
@@ -71,6 +99,26 @@ enum e_player_prediction_object_flags
 };
 
 /* ---------- definitions */
+
+struct s_player_interaction
+{
+    c_enum_no_init<e_player_interaction, unsigned short, 0, k_player_interaction_count> type; // 0x00
+    unsigned char pad_02[2];
+    union
+    {
+        unsigned char pick_up_flags;
+        short seat_index;
+    } data; // 0x04
+    unsigned char pad_06[2];
+    long object_index; // 0x08
+    unsigned char pad_0C[0x18 - 0x0C];
+};
+
+struct s_player_action_context
+{
+    s_player_interaction interaction;           // 0x00
+    s_player_interaction directive_interaction; // 0x18
+};
 
 class c_bitstream;
 
@@ -155,6 +203,8 @@ extern bool player_motion_valid(s_player_motion const * motion);
 extern bool player_prediction_valid(s_player_prediction const * prediction);
 
 enum e_output_user_index;
+extern s_player_action_context const * player_control_get_action_context(e_output_user_index output_user_index);
+extern bool player_interaction_exists(long player_index, unsigned long type_mask, s_player_interaction const * interaction);
 union vector3d;
 extern void player_control_get_aiming_vector(e_output_user_index user_index, vector3d * aiming_vector);
 

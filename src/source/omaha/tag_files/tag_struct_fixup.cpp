@@ -128,7 +128,7 @@ c_tag_struct_fixup_iterator::~c_tag_struct_fixup_iterator(void)
         if (!m_temp_buffers[index].empty())
         {
             m_allocator->deallocate_temporary(m_temp_buffers[index].begin(), m_maximum_alignment_bits);
-            m_temp_buffers[index].set_buffer(NULL, 0);
+            m_temp_buffers[index].set_buffer(NULL, 0UL);
         }
     }
 }

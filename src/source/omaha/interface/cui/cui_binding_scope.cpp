@@ -1,67 +1,76 @@
 /* ---------- headers */
 
 #include "omaha\interface\cui\cui_binding_scope.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "omaha\interface\cui\cui_binding_context.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\interface\cui\cui_component.h"
+#include <string.h>
 
 /* ---------- public code */
 
-/* ---------- private code */
+c_cui_binding_scope::c_cui_binding_scope(void) :
+    m_replicator(NULL),
+    m_root(NULL),
+    m_binding_context(NULL),
+    m_component_index(NONE)
+{
+}
 
-/* ---------- reverse engineering */
+c_cui_binding_scope::c_cui_binding_scope(c_cui_binding_scope const & other) :
+    m_replicator(other.m_replicator),
+    m_root(NULL),
+    m_binding_context(NULL),
+    m_component_index(other.m_component_index)
+{
+}
 
-// public: c_cui_binding_scope::c_cui_binding_scope(void);
-// public: c_cui_binding_scope::c_cui_binding_scope(class c_cui_binding_scope const &);
-// public: c_cui_binding_scope::~c_cui_binding_scope(void);
-// public: void c_cui_binding_scope::begin_update(void);
-// public: void c_cui_binding_context::clear_updated_components(void);
-// public: void c_cui_binding_scope::end_update(class c_cui_update_context *);
-// long cui_binding_scope_compare(class c_cui_binding_scope const *, class c_cui_binding_scope const *);
-// bool cui_binding_scope_compare_sort(class c_cui_binding_scope const *, class c_cui_binding_scope const *);
+c_cui_binding_scope::~c_cui_binding_scope(void)
+{
+    if (m_binding_context)
+    {
+        ui_track_delete(m_binding_context);
+    }
+}
 
-//public: c_cui_binding_scope::c_cui_binding_scope(void)
-//{
-//    mangled_ppc("??0c_cui_binding_scope@@QAA@XZ");
-//};
+void c_cui_binding_scope::begin_update(void)
+{
+    if (m_binding_context)
+    {
+        m_binding_context->clear_updated_components();
+        if (m_component_index != NONE)
+        {
+            m_binding_context->set_component_updated(m_component_index, true);
+        }
+    }
+}
 
-//public: c_cui_binding_scope::c_cui_binding_scope(class c_cui_binding_scope const &)
-//{
-//    mangled_ppc("??0c_cui_binding_scope@@QAA@ABV0@@Z");
-//};
+void c_cui_binding_context::clear_updated_components(void)
+{
+    memset(m_updated_components, 0, ((m_components.size() + 31) >> 5) * sizeof(unsigned long));
+}
 
-//public: c_cui_binding_scope::~c_cui_binding_scope(void)
-//{
-//    mangled_ppc("??1c_cui_binding_scope@@QAA@XZ");
-//};
+void c_cui_binding_scope::end_update(c_cui_update_context * update_context)
+{
+    if (m_binding_context)
+    {
+        m_binding_context->update(update_context, NULL);
+    }
+}
 
-//public: void c_cui_binding_scope::begin_update(void)
-//{
-//    mangled_ppc("?begin_update@c_cui_binding_scope@@QAAXXZ");
-//};
+long cui_binding_scope_compare(c_cui_binding_scope const * left, c_cui_binding_scope const * right)
+{
+    assert_decomp(left, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_binding_scope.cpp", 67);
+    assert_decomp(right, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_binding_scope.cpp", 68);
 
-//public: void c_cui_binding_context::clear_updated_components(void)
-//{
-//    mangled_ppc("?clear_updated_components@c_cui_binding_context@@QAAXXZ");
-//};
+    long result = left->get_replicator() - right->get_replicator();
+    if (!result)
+    {
+        result = left->get_root() - right->get_root();
+    }
+    return result;
+}
 
-//public: void c_cui_binding_scope::end_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?end_update@c_cui_binding_scope@@QAAXPAVc_cui_update_context@@@Z");
-//};
-
-//long cui_binding_scope_compare(class c_cui_binding_scope const *, class c_cui_binding_scope const *)
-//{
-//    mangled_ppc("?cui_binding_scope_compare@@YAJPBVc_cui_binding_scope@@0@Z");
-//};
-
-//bool cui_binding_scope_compare_sort(class c_cui_binding_scope const *, class c_cui_binding_scope const *)
-//{
-//    mangled_ppc("?cui_binding_scope_compare_sort@@YA_NPBVc_cui_binding_scope@@0@Z");
-//};
-
+bool cui_binding_scope_compare_sort(c_cui_binding_scope const * left, c_cui_binding_scope const * right)
+{
+    return cui_binding_scope_compare(left, right) > 0;
+}

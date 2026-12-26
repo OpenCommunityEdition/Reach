@@ -1,0 +1,459 @@
+{
+  "cluster": "multiplayer_game_objects",
+  "description": "source/omaha/objects/multiplayer_game_objects.cpp (63 functions, 13436B .text)",
+  "tus": [
+    "src/source/omaha/objects/multiplayer_game_objects.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/multiplayer_definitions.h",
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/models/render_models.h",
+    "src/source/omaha/objects/multiplayer_game_objects.h",
+    "src/source/omaha/rasterizer/rasterizer_dynamic_geometry.h",
+    "src/source/omaha/scenario/scenario_object_definitions.h",
+    "src/source/omaha/units/bipeds.h"
+  ],
+  "functions": [
+    {
+      "name": "set_team_designator@s_multiplayer_object_properties",
+      "symbol": "?set_team_designator@s_multiplayer_object_properties@@QAAXJW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x82c73718",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "initialize_from_object_definition_and_scenario_placement@s_multiplayer_object_properties",
+      "symbol": "?initialize_from_object_definition_and_scenario_placement@s_multiplayer_object_properties@@QAAXJPBUs_multiplayer_object_properties_definition@@PBUs_scenario_multiplayer_object_properties@@@Z",
+      "rva": "0x82c737e0",
+      "size_bytes": 1664,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "validate_and_report@s_multiplayer_object_properties",
+      "symbol": "?validate_and_report@s_multiplayer_object_properties@@QAAXJ@Z",
+      "rva": "0x82c73e60",
+      "size_bytes": 1912,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_get_spawn_object_position_and_facing",
+      "symbol": "?multiplayer_get_spawn_object_position_and_facing@@YAXJPATreal_point3d@@PAM@Z",
+      "rva": "0x82c745d8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_get_spawn_object_position_and_facing_vectors",
+      "symbol": "?multiplayer_get_spawn_object_position_and_facing_vectors@@YAXJPATreal_point3d@@PATvector3d@@1@Z",
+      "rva": "0x82c746d8",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "point_in_multiplayer_object_boundary",
+      "symbol": "?point_in_multiplayer_object_boundary@@YA_NPBTreal_point3d@@PBUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c748d0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "player_in_multiplayer_object_boundary",
+      "symbol": "?player_in_multiplayer_object_boundary@@YA_NJPBUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c74970",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_render_debug_boundary",
+      "symbol": "?multiplayer_object_render_debug_boundary@@YAXPBUs_multiplayer_object_boundary_geometry_data@@PBTargb_color@@@Z",
+      "rva": "0x82c74b38",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_submit_boundary",
+      "symbol": "?multiplayer_object_submit_boundary@@YAXPBUs_multiplayer_object_boundary_geometry_data@@PBTargb_color@@JK@Z",
+      "rva": "0x82c74e60",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_calculate_boundary_geometry",
+      "symbol": "?multiplayer_object_calculate_boundary_geometry@@YAXJPAUs_multiplayer_object_boundary_geometry_data@@_N@Z",
+      "rva": "0x82c75080",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_calculate_boundary_geometry_from_properties",
+      "symbol": "?multiplayer_object_calculate_boundary_geometry_from_properties@@YAXJPBUs_multiplayer_object_properties@@PAUs_multiplayer_object_boundary_geometry_data@@_N@Z",
+      "rva": "0x82c751b8",
+      "size_bytes": 740,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_boundary_get_root_object",
+      "symbol": "?multiplayer_object_boundary_get_root_object@@YAJJ@Z",
+      "rva": "0x82c754a0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "debug_multiplayer_object_boundary_geometry",
+      "symbol": "?debug_multiplayer_object_boundary_geometry@@YAX_N@Z",
+      "rva": "0x82c75528",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_can_be_used_by_designator",
+      "symbol": "?multiplayer_object_can_be_used_by_designator@@YA_NW4e_multiplayer_team_designator@@0@Z",
+      "rva": "0x82c75540",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_can_be_used_by_team",
+      "symbol": "?multiplayer_object_can_be_used_by_team@@YA_NW4e_multiplayer_team_designator@@DW4e_multiplayer_team@@J@Z",
+      "rva": "0x82c75598",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_calculate_sphere_boundary_geometry",
+      "symbol": "?multiplayer_object_calculate_sphere_boundary_geometry@@YAXPBUs_multiplayer_object_boundary@@PAUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c75630",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_calculate_cylinder_boundary_geometry",
+      "symbol": "?multiplayer_object_calculate_cylinder_boundary_geometry@@YAXPBUs_multiplayer_object_boundary@@PAUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c75658",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "multiplayer_object_calculate_box_boundary_geometry",
+      "symbol": "?multiplayer_object_calculate_box_boundary_geometry@@YAXPBUs_multiplayer_object_boundary@@PAUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c75790",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "point_in_multiplayer_object_sphere_boundary",
+      "symbol": "?point_in_multiplayer_object_sphere_boundary@@YA_NPBTreal_point3d@@PBUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c75900",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "point_in_multiplayer_object_cylinder_boundary",
+      "symbol": "?point_in_multiplayer_object_cylinder_boundary@@YA_NPBTreal_point3d@@PBUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c75940",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "point_in_multiplayer_object_box_boundary",
+      "symbol": "?point_in_multiplayer_object_box_boundary@@YA_NPBTreal_point3d@@PBUs_multiplayer_object_boundary_geometry_data@@@Z",
+      "rva": "0x82c759f0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_multiplayer_object_type@@D$0A@$0BM@Us_multiplayer_object_type_string_resolver@@@@QAA@W4e_multiplayer_object_type@@@Z",
+      "rva": "0x82c75ab0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_multiplayer_object_spawn_timer_type@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_multiplayer_object_spawn_timer_type@@@Z",
+      "rva": "0x82c75ad0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_multiplayer_object_spawn_timer_type@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_object_spawn_timer_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_multiplayer_object_spawn_timer_type@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_object_spawn_timer_type@@XZ",
+      "rva": "0x82c75af0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_multiplayer_object_remapping_policy@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_multiplayer_object_remapping_policy@@@Z",
+      "rva": "0x82c75b08",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_multiplayer_object_remapping_policy@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_object_remapping_policy@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_multiplayer_object_remapping_policy@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_object_remapping_policy@@XZ",
+      "rva": "0x82c75b28",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_teleporter_channel@@E$0A@$0BK@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_teleporter_channel@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_teleporter_channel@@E$0A@$0BK@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_teleporter_channel@@@Z",
+      "rva": "0x82c75b40",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_teleporter_channel@@E$0A@$0BK@Us_default_enum_string_resolver@@@@QBA?AW4e_teleporter_channel@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_teleporter_channel@@E$0A@$0BK@Us_default_enum_string_resolver@@@@QBA?AW4e_teleporter_channel@@XZ",
+      "rva": "0x82c75b60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_game_engine_symmetric_placement@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_game_engine_symmetric_placement@@@Z",
+      "rva": "0x82c75b70",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_game_engine_symmetric_placement@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_game_engine_symmetric_placement@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_game_engine_symmetric_placement@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_game_engine_symmetric_placement@@XZ",
+      "rva": "0x82c75b90",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_game_engine_type@@E$04Us_game_engine_type_string_resolver@@@@QAAXXZ",
+      "rva": "0x82c75ba0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "set_all@c_flags_no_init",
+      "symbol": "?set_all@?$c_flags_no_init@W4e_game_engine_type@@E$04Us_game_engine_type_string_resolver@@@@QAAXXZ",
+      "rva": "0x82c75bb8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_game_engine_type@@E$04Us_game_engine_type_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82c75bf8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_game_engine_type@@E$04Us_game_engine_type_string_resolver@@@@QBAEXZ",
+      "rva": "0x82c75c60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_teleporter_passability@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82c75c70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_teleporter_passability@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82c75c88",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_teleporter_passability@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82c75cd8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_teleporter_passability@@E$04Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x82c75d40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_multiplayer_object_data_flags@@G$0P@Us_default_enum_string_resolver@@@@QAAXW4e_multiplayer_object_data_flags@@_N@Z",
+      "rva": "0x82c75d50",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "make_mask_from_range@c_flags_no_init",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@W4e_game_engine_type@@E$04Us_game_engine_type_string_resolver@@@@SA?AV1@W4e_game_engine_type@@0@Z",
+      "rva": "0x82c75e28",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_teleporter_passability@@E$04Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x82c75f10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_game_engine_type@@E$04Us_game_engine_type_string_resolver@@@@QAAXE@Z",
+      "rva": "0x82c75f40",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_teleporter_passability@@E$04Us_default_enum_string_resolver@@@@CAEW4e_teleporter_passability@@@Z",
+      "rva": "0x82c75fc8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f309c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f309f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f30a28",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f30b90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f30bc0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f30bf0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f30c20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f30c50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f30c80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f30cb0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f30ce0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f30d80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f30db0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f30f90",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f30fa8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f31328",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f31458",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f31470",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f314e0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f315a8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects.cpp"
+    }
+  ]
+}

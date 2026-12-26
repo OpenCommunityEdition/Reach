@@ -616,6 +616,7 @@ public:
     void set(t_enum bit_index, bool value);
     bool test(t_enum bit_index) const;
     bool is_clear(void) const;
+    t_enum get_lowest_bit_set(void) const;
     long count_set(void) const;
     static bool valid_bit(t_enum bit);
     bool valid(void) const;

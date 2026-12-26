@@ -1,0 +1,48 @@
+{
+  "cluster": "render_sprite",
+  "description": "source/omaha/render/render_sprite.cpp (4 functions, 2520B .text)",
+  "tus": [
+    "src/source/omaha/render/render_sprite.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_group.h",
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/math/matrix_math.h",
+    "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.h",
+    "src/source/omaha/rasterizer/rasterizer_samplers.h",
+    "src/source/omaha/rasterizer/rasterizer_states.h",
+    "src/source/omaha/rasterizer/rasterizer_vertex_definitions.h",
+    "src/source/omaha/render/render_sprite.h",
+    "src/source/omaha/render/views/render_view_stack.h"
+  ],
+  "functions": [
+    {
+      "name": "build_sprite",
+      "symbol": "?build_sprite@@YAXJFFFPBTreal_point3d@@PBTvector3d@@MTvector2d@@KPBTargb_color@@@Z",
+      "rva": "0x84bff6b8",
+      "size_bytes": 1044,
+      "tu_file": "src/source/omaha/render/render_sprite.cpp"
+    },
+    {
+      "name": "build_sprite_transform_origin_and_direction",
+      "symbol": "?build_sprite_transform_origin_and_direction@@YAXKPBTreal_point3d@@PBTvector3d@@PAT1@PAT2@3@Z",
+      "rva": "0x84bffad0",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/render/render_sprite.cpp"
+    },
+    {
+      "name": "build_sprite_compute_basis",
+      "symbol": "?build_sprite_compute_basis@@YAXFKPBTreal_point3d@@PBTvector3d@@PAUreal_matrix4x3@@@Z",
+      "rva": "0x84bffcc8",
+      "size_bytes": 756,
+      "tu_file": "src/source/omaha/render/render_sprite.cpp"
+    },
+    {
+      "name": "build_sprite_compute_scale",
+      "symbol": "?build_sprite_compute_scale@@YAXFKPBTreal_point3d@@PBUbitmap_data@@PATvector2d@@@Z",
+      "rva": "0x84bfffc0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/render/render_sprite.cpp"
+    }
+  ]
+}

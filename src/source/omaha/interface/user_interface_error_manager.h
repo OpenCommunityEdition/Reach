@@ -36,6 +36,8 @@ public:
     void dispose_from_old_map(void);
     void update(unsigned long current_milliseconds);
     bool post_toast(long toast_name);
+    bool post_controller_toast(long alert_name, e_controller_index controller_index);
+    void clear_error(long alert_name, e_controller_index controller_index);
     bool post_error(long error_name, e_controller_index controller_index, bool a3);
 };
 

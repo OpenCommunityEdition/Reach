@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern long device_get_action_string(long device_index);
+
 struct s_scenario_device;
 
 extern void device_place(long device_index, s_scenario_device const * scenario_device);

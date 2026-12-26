@@ -79,12 +79,21 @@ struct s_lod_alphas
     unsigned char pad1[0x14 - 0x01];
 };
 
+struct s_render_object_geometry_info
+{
+    long region_count;                      // 0x00
+    long render_model_index;                // 0x04
+    unsigned char unknown_08[0x06];         // 0x08
+    unsigned char region_mesh_indices[16];  // 0x0E
+};
+
 struct s_render_object_info
 {
     s_render_object_info(void);
 
     union
     {
+        s_render_object_geometry_info geometry;
         struct
         {
     unsigned char pad0[0x4C];

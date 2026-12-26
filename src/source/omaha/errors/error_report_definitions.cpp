@@ -1,29 +1,108 @@
 /* ---------- headers */
 
 #include "omaha\errors\error_report_definitions.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\cseries\cseries.h"
+#include "omaha\tag_files\tag_group_definitions.h"
 
 /* ---------- globals */
 
+bool prune_error_geometry;
+
+static s_tag_struct_legacy_vtable global_error_report_categories_block_struct_definition_legacy_vtable =
+{
+    0,
+    postprocess_error_report,
+};
+static s_tag_struct_manual_fixup_definition global_error_report_categories_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim global_error_report_categories_block_struct_definition_vtable_shim(
+    &global_error_report_categories_block_struct_definition_legacy_vtable,
+    &global_error_report_categories_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_reports_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_reports_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_reports_block_struct_definition_vtable_shim(
+    &error_reports_block_struct_definition_legacy_vtable,
+    &error_reports_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_point_node_index_array_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_point_node_index_array_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_point_node_index_array_struct_definition_vtable_shim(
+    &error_point_node_index_array_struct_definition_legacy_vtable,
+    &error_point_node_index_array_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_point_node_weight_array_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_point_node_weight_array_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_point_node_weight_array_struct_definition_vtable_shim(
+    &error_point_node_weight_array_struct_definition_legacy_vtable,
+    &error_point_node_weight_array_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_point_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_point_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_point_definition_vtable_shim(
+    &error_report_point_definition_legacy_vtable,
+    &error_report_point_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_vertices_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_vertices_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_vertices_block_struct_definition_vtable_shim(
+    &error_report_vertices_block_struct_definition_legacy_vtable,
+    &error_report_vertices_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_vectors_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_vectors_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_vectors_block_struct_definition_vtable_shim(
+    &error_report_vectors_block_struct_definition_legacy_vtable,
+    &error_report_vectors_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_line_point_array_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_line_point_array_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_line_point_array_struct_definition_vtable_shim(
+    &error_report_line_point_array_struct_definition_legacy_vtable,
+    &error_report_line_point_array_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_lines_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_lines_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_lines_block_struct_definition_vtable_shim(
+    &error_report_lines_block_struct_definition_legacy_vtable,
+    &error_report_lines_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_triangle_point_array_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_triangle_point_array_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_triangle_point_array_struct_definition_vtable_shim(
+    &error_report_triangle_point_array_struct_definition_legacy_vtable,
+    &error_report_triangle_point_array_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_triangles_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_triangles_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_triangles_block_struct_definition_vtable_shim(
+    &error_report_triangles_block_struct_definition_legacy_vtable,
+    &error_report_triangles_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_quad_point_array_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_quad_point_array_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_quad_point_array_struct_definition_vtable_shim(
+    &error_report_quad_point_array_struct_definition_legacy_vtable,
+    &error_report_quad_point_array_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_quads_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_quads_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_quads_block_struct_definition_vtable_shim(
+    &error_report_quads_block_struct_definition_legacy_vtable,
+    &error_report_quads_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable error_report_comments_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition error_report_comments_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim error_report_comments_block_struct_definition_vtable_shim(
+    &error_report_comments_block_struct_definition_legacy_vtable,
+    &error_report_comments_block_struct_definition_manual_fixup);
+
 /* ---------- public code */
 
-/* ---------- private code */
+bool postprocess_error_report(long tag_index, void * element, bool for_editor)
+{
+    error_report_category * category = static_cast<error_report_category *>(element);
+    if (!for_editor && prune_error_geometry)
+        tag_block_delete_all_elements(&category->reports);
 
-/* ---------- reverse engineering */
-
-// struct s_tag_block_definition global_error_report_categories_block; // "?global_error_report_categories_block@@3Us_tag_block_definition@@A"
-// struct s_tag_struct_definition global_error_report_categories_block_struct_definition; // "?global_error_report_categories_block_struct_definition@@3Us_tag_struct_definition@@A"
-// bool prune_error_geometry; // "?prune_error_geometry@@3_NA"
-
-// bool postprocess_error_report(long, void *, bool);
-
-//bool postprocess_error_report(long, void *, bool)
-//{
-//    mangled_ppc("?postprocess_error_report@@YA_NJPAX_N@Z");
-//};
-
+    return true;
+}

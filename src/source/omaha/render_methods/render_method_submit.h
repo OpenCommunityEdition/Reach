@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\render\render_information.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern void render_method_submit_data(long bsp_index, s_shader_extern_info const * extern_info);
 
 /* ---------- globals */
 

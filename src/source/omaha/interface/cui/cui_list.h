@@ -23,6 +23,7 @@ public:
     t_element *get_tail(void) const;
     long get_size(void) const;
     void append(t_element *element);
+    void insert(long index, t_element *element);
     void remove(t_element *element);
     bool contains(t_element const *element) const;
 
@@ -33,6 +34,13 @@ protected:
 };
 
 /* ---------- prototypes */
+
+// Components link through their sibling pointers.
+class c_cui_component;
+
+template<> void c_cui_list<c_cui_component>::append(c_cui_component *element);
+template<> void c_cui_list<c_cui_component>::insert(long index, c_cui_component *element);
+template<> void c_cui_list<c_cui_component>::remove(c_cui_component *element);
 
 /* ---------- globals */
 

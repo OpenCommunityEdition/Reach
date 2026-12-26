@@ -18,6 +18,15 @@ enum e_vehicle_gear
 
 /* ---------- definitions */
 
+struct s_engine_function_definition
+{
+    long object_function_damage_region;
+    float minimum_function_speed;
+    float maximum_function_speed;
+    float engine_function_acceleration;
+    float maximum_vehicle_speed;
+};
+
 struct s_toruqe_curve_definition
 {
     float min_torque;
@@ -70,7 +79,11 @@ struct s_vehicle_engine_definition
     float engine_max_angular_velocity;
     s_tag_block gears;
     s_tag_reference gear_shift_sound;
+    union
+    {
     unsigned char m_data_24[0x30 - 0x24];
+        s_tag_block load_and_cruise_sound;
+    };
 };
 
 struct s_load_and_cruise_block

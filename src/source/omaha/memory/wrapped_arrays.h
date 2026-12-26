@@ -376,6 +376,12 @@ public:
 	template<typename t_other_type> c_basic_buffer(c_basic_buffer<t_other_type> const & other, unsigned long offset, unsigned long size);
 	c_basic_buffer_checked_caster checked_cast(void);
 	c_basic_buffer_checked_caster_const checked_cast(void) const;
+	void set_buffer(t_type * start, t_type * end)
+	{
+		assert_tag_debug_untracked_jul_11_2011(622, start<=end);
+		m_data = start;
+		m_size = pointer_distance32(start, end);
+	}
 	void set_buffer(t_type * buffer, unsigned long size);
 	void clear(void);
 	void advance_start(unsigned long bytes);
@@ -528,6 +534,7 @@ class c_bit_vector_operator_interface :
 {
 public:
 	void clear(void);
+	void set_all(void);
 	void set(long index, bool value);
 	bool test(long index) const;
 	long bit_count(void) const;
@@ -536,6 +543,7 @@ public:
 
 private:
 	bool verify_index(unsigned long index) const;
+	unsigned long * get_bit_storage(void);
 	unsigned long const * get_bit_storage(void) const { return get_super_class()->get_bit_storage(); }
 };
 

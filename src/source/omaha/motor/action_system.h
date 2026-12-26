@@ -6,13 +6,21 @@
 
 #include "omaha\ai\ai_sector_structures.h"
 
+#include "omaha\memory\static_arrays.h"
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 enum e_action
 {
     _action_none = -1,
+    _action_custom_animation = 1,
+    _action_stop_custom_animation = 2,
     _action_vehicle_exit = 12,
     _action_vehicle_exit_immediate = 21,
+    _action_smash = 41,
+    _action_melee = 45,
+    _action_player_melee = 62,
     _action_primary_weapon_overheat_enter = 83,
     _action_primary_weapon_overheat_loop = 84,
     _action_primary_weapon_overheat_exit = 85,
@@ -60,14 +68,60 @@ struct s_posture_action_request
     unsigned char pad_0A[0x02];
 };
 
+enum e_unit_melee_player_types
+{
+    _unit_melee_player_none = 0,
+    k_unit_melee_player_type_count = 4
+};
+
+typedef c_enum_no_init<e_unit_melee_player_types, char, 0, k_unit_melee_player_type_count> t_unit_melee_player_type;
+
+struct s_custom_animation_action_request
+{
+    long animation_graph_index;
+    long animation_name;
+    bool interpolate;
+    bool scripted;
+    long object_index;
+    bool loop;
+    bool use_point;
+    real_point3d position;
+    vector3d forward;
+    bool death;
+    float playback_rate;
+    float blend_time;
+};
+
 struct action_request
 {
     action_request(void);
 
     long type;
+    union
+    {
+        s_custom_animation_action_request custom_animation;
+        struct
+        {
+    union
+    {
     unsigned char pad_04[0x18];
+        short melee_direction;
+        struct
+        {
+            short direction;
+            short flags;
+            long object_index;
+        } smash;
+        struct
+        {
+            t_unit_melee_player_type type;
+            long object_index;
+        } player_melee;
+    };
     s_posture_action_request posture;
     unsigned char pad_28[0x20];
+        };
+    };
 };
 
 struct s_action_state

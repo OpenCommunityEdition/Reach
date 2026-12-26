@@ -30,6 +30,8 @@ struct s_model_definition
     s_tag_block runtime_nodes;          // 0x12C (300)
     unsigned char pad138[0x2C];
     c_big_flags_typed_no_init<long, 256> active_nodes; // 0x164 (356)
+    unsigned char pad184[0x1C8 - 0x184];
+    unsigned char prt_shadow_detail;     // 0x1C8
 };
 
 struct s_model_node

@@ -52,10 +52,17 @@ extern void game_sound_clear(long game_state_proc_flags);
 extern void game_sound_cleanup(long game_state_proc_flags);
 extern void game_sound_restore(long game_state_proc_flags);
 extern void game_sound_handle_tag_reloads(void);
+extern void unspatialized_untracked_impulse_sound_new(long sound_definition_index, float scale);
+extern long unattached_looping_sound_start(long looping_sound_definition_index, long source_object_index, float scale);
+extern void unattached_looping_sound_stop(long looping_sound_index);
 
 extern float game_sound_get_door_occlusion(long structure_bsp_index, long game_portal_index);
 extern float game_sound_get_cluster_distance(s_cluster_reference start_cluster_reference, s_cluster_reference end_cluster_reference);
 extern s_portal_reference game_sound_find_closest_portal(real_point3d const * point, s_cluster_reference cluster_reference, float * out_portal_distance);
+
+extern long object_impulse_sound_new(long object_index, long sound_definition_index, short node_index, real_point3d const * position, vector3d const * direction, float scale);
+extern void game_looping_sound_set_alternate(long looping_sound_index, bool alternate);
+extern bool game_looping_sound_get_alternate(long looping_sound_index);
 
 /* ---------- globals */
 
@@ -75,5 +82,9 @@ extern void scripted_sound_new(long sound_index, long object_index, float scale)
 extern void scripted_looping_sound_start(long looping_sound_index, long object_index, float scale);
 extern void scripted_looping_sound_stop(long looping_sound_index);
 extern void untracked_scripted_sound_new_with_effect_id(long sound_index, long object_index, float scale, long effect_id, float * out_duration);
+
+extern void scripted_sound_stop(long sound_index);
+
+extern void scripted_sound_new_with_effect_id(long sound_index, long object_index, float scale, long effect_id, float * out_duration);
 
 #endif // __GAME_SOUND_H__

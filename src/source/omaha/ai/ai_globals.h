@@ -12,7 +12,15 @@
 
 struct s_ai_global_state
 {
+    union
+    {
     unsigned char pad_00[0x7D8];
+        struct
+        {
+            unsigned char pad_000[0x424];
+            long last_placed_squad_index;
+        };
+    };
 };
 
 struct s_ai_globals_definition;
@@ -51,6 +59,8 @@ struct s_ai_globals_data
 extern s_ai_globals_data * ai_globals_try_and_get_data(s_ai_globals_definition const * definition);
 
 /* ---------- globals */
+
+extern __declspec(thread) s_ai_global_state * ai_global_state;
 
 /* ---------- public code */
 

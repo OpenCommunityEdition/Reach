@@ -1,0 +1,104 @@
+{
+  "cluster": "work_unit_handle",
+  "description": "source/threadlib/work_unit_handle.cpp (13 functions, 900B .text)",
+  "tus": [
+    "src/source/threadlib/work_unit_handle.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/jobmanager/job_manager.h",
+    "src/source/foundation/threadlib/jobmanager/work_unit/work_unit.h"
+  ],
+  "functions": [
+    {
+      "name": "allocate_inactive@c_jm_work_unit_handle",
+      "symbol": "?allocate_inactive@c_jm_work_unit_handle@@QAA_NKPAVc_job_handle@@PAPAVc_job@@@Z",
+      "rva": "0x84befa98",
+      "size_bytes": 72,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "free_unused_job@c_jm_work_unit_handle",
+      "symbol": "?free_unused_job@c_jm_work_unit_handle@@QAAXPAVc_job@@@Z",
+      "rva": "0x84befae0",
+      "size_bytes": 68,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "add_job@c_jm_work_unit_handle",
+      "symbol": "?add_job@c_jm_work_unit_handle@@QAA?AVc_job_handle@@ABVc_job@@K@Z",
+      "rva": "0x84befb28",
+      "size_bytes": 76,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "activate@c_jm_work_unit_handle",
+      "symbol": "?activate@c_jm_work_unit_handle@@QAAXAAVc_job_handle@@@Z",
+      "rva": "0x84befb78",
+      "size_bytes": 60,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "activate_array@c_jm_work_unit_handle",
+      "symbol": "?activate_array@c_jm_work_unit_handle@@QAAXPAVc_job_handle@@K@Z",
+      "rva": "0x84befbb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "add_to_active@c_jm_work_unit_handle",
+      "symbol": "?add_to_active@c_jm_work_unit_handle@@QAAXPAVc_job_handle@@K@Z",
+      "rva": "0x84befbf8",
+      "size_bytes": 64,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "do_not_use_wait_until_all_work_done@c_jm_work_unit_handle",
+      "symbol": "?do_not_use_wait_until_all_work_done@c_jm_work_unit_handle@@QAAXXZ",
+      "rva": "0x84befc38",
+      "size_bytes": 80,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "block_wait_until_done@c_jm_work_unit_handle",
+      "symbol": "?block_wait_until_done@c_jm_work_unit_handle@@QAAXABVc_job_handle@@@Z",
+      "rva": "0x84befc88",
+      "size_bytes": 84,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "is_done@c_work_unit",
+      "symbol": "?is_done@c_work_unit@@QAA_NABVc_job_handle@@@Z",
+      "rva": "0x84befce0",
+      "size_bytes": 52,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "job_is_done@c_jm_work_unit_handle",
+      "symbol": "?job_is_done@c_jm_work_unit_handle@@QAA_NABVc_job_handle@@@Z",
+      "rva": "0x84befd18",
+      "size_bytes": 52,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "relinquish_until_done@c_jm_work_unit_handle",
+      "symbol": "?relinquish_until_done@c_jm_work_unit_handle@@QAAXABVc_job_handle@@@Z",
+      "rva": "0x84befd50",
+      "size_bytes": 112,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "a_depends_on_b@c_jm_work_unit_handle",
+      "symbol": "?a_depends_on_b@c_jm_work_unit_handle@@QAA_NABVc_job_handle@@0@Z",
+      "rva": "0x84befdc0",
+      "size_bytes": 64,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    },
+    {
+      "name": "thread_entry_point@c_jm_work_unit_handle",
+      "symbol": "?thread_entry_point@c_jm_work_unit_handle@@QAAXK@Z",
+      "rva": "0x84befe00",
+      "size_bytes": 52,
+      "tu_file": "src/source/threadlib/work_unit_handle.cpp"
+    }
+  ]
+}

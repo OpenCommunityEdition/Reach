@@ -1,0 +1,47 @@
+{
+  "cluster": "lightmapper_globals",
+  "description": "source/omaha/lightmapper/lightmapper_globals.cpp (5 functions, 336B .text)",
+  "tus": [
+    "src/source/omaha/lightmapper/lightmapper_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/lightmapper/lightmapper_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_proc@s_lightmap_quality",
+      "symbol": "?postprocess_proc@s_lightmap_quality@@SA_NJPAX_N@Z",
+      "rva": "0x84c093e0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/lightmapper/lightmapper_globals.cpp"
+    },
+    {
+      "name": "find_quality_setting@s_lightmapper_globals",
+      "symbol": "?find_quality_setting@s_lightmapper_globals@@QAAPBUs_lightmap_quality@@PBD@Z",
+      "rva": "0x84c093f8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/lightmapper/lightmapper_globals.cpp"
+    },
+    {
+      "name": "__Estructure_lighting_generic_light_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_lighting_generic_light_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106c28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/lightmapper/lightmapper_globals.cpp"
+    },
+    {
+      "name": "__Elightmapper_globals_struct_definition_vtable_shim",
+      "symbol": "??__Elightmapper_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106c60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/lightmapper/lightmapper_globals.cpp"
+    },
+    {
+      "name": "__Elegacy_lightmapper_globals_vtable_shim",
+      "symbol": "??__Elegacy_lightmapper_globals_vtable_shim@@YAXXZ",
+      "rva": "0x85106c98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/lightmapper/lightmapper_globals.cpp"
+    }
+  ]
+}

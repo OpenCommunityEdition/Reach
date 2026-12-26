@@ -77,7 +77,9 @@ class c_physical_memory_allocation :
     public c_allocation_interface
 {
 public:
+    c_physical_memory_allocation(memory_stage stage, char const * prefix);
     virtual void * allocate(unsigned int size, char const * file, long line, char const * group, char const * type, char const * name);
+    virtual void deallocate(void * ptr, char const * file, long line);
 
 private:
     memory_stage m_stage;

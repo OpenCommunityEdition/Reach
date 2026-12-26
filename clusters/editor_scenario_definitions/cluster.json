@@ -1,0 +1,45 @@
+{
+  "cluster": "editor_scenario_definitions",
+  "description": "source/omaha/editor/editor_scenario_definitions.cpp (5 functions, 1340B .text)",
+  "tus": [
+    "src/source/omaha/editor/editor_scenario_definitions.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "load_v1_editor_folder_index",
+      "symbol": "?load_v1_editor_folder_index@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x834491b8",
+      "size_bytes": 776,
+      "tu_file": "src/source/omaha/editor/editor_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Eg_scenario_editor_folder_block_struct_definition_vtable_shim",
+      "symbol": "??__Eg_scenario_editor_folder_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd3410",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/editor/editor_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Eg_scenario_editor_folder_index_overlay_struct_field_set",
+      "symbol": "??__Eg_scenario_editor_folder_index_overlay_struct_field_set@@YAXXZ",
+      "rva": "0x84fd3448",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/editor/editor_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Eg_scenario_editor_folder_index_overlay_struct_vtable_shim",
+      "symbol": "??__Eg_scenario_editor_folder_index_overlay_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fd34c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/editor/editor_scenario_definitions.cpp"
+    },
+    {
+      "name": "__Eg_scenario_editor_folder_index_overlay_struct",
+      "symbol": "??__Eg_scenario_editor_folder_index_overlay_struct@@YAXXZ",
+      "rva": "0x84fd3500",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/editor/editor_scenario_definitions.cpp"
+    }
+  ]
+}

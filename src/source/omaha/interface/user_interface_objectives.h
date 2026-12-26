@@ -10,6 +10,11 @@
 
 /* ---------- prototypes */
 
+extern void user_interface_objectives_initialize(void);
+extern void user_interface_objectives_initialize_for_new_map(void);
+extern void user_interface_objectives_dispose_from_old_map(void);
+extern void user_interface_objectives_dispose(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

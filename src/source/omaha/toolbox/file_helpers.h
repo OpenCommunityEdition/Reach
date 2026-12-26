@@ -95,6 +95,47 @@ private:
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
+class c_transacted_file_reference
+{
+public:
+    c_transacted_file_reference(s_file_reference const * file)
+    {
+        m_file_is_open = false;
+        file_reference_create(&m_original_file, -1);
+        file_reference_copy(&m_original_file, file);
+    }
+
+    bool begin(void)
+    {
+        bool success = true;
+        m_file = m_original_file;
+        file_create(&m_file);
+        if (success)
+        {
+            m_file_is_open = true;
+        }
+        return success;
+    }
+
+    s_file_reference * get_file(void)
+    {
+        assert_decomp(m_file_is_open, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\toolbox\\file_helpers.h", 153);
+        return &m_file;
+    }
+
+    bool commit(void)
+    {
+        bool success = false;
+        success = true;
+        return success;
+    }
+
+private:
+    bool m_file_is_open;
+    s_file_reference m_file;
+    s_file_reference m_original_file;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

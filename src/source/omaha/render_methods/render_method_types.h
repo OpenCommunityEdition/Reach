@@ -51,7 +51,15 @@ public:
 
 struct s_render_method_postprocess_definition
 {
+    union
+    {
     unsigned char data[108];
+        struct
+        {
+            unsigned char unknown_00[0x10];
+            s_tag_block m_textures;
+        };
+    };
     long flags;
 };
 
@@ -80,7 +88,9 @@ public:
     c_render_method const *get_reference_shader(unsigned long group, bool for_editor);
     void fix_template_options(c_render_method_definition const *definition, c_render_method const *reference, bool force);
     void append_parameters_from_reference_shader(c_render_method const *reference);
+    static c_render_method const *get(long tag_index);
     s_render_method_postprocess_definition *get_postprocess_definition();
+    s_render_method_postprocess_definition const *get_postprocess_definition() const;
     s_render_method_option_parameter const *get_default_parameter(char const *category, char const *name) const;
     s_render_method_parameter *find_parameter_editable(long name, long type);
     bool set_category_option(char const *category, char const *option);

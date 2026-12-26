@@ -12,6 +12,8 @@
 
 /* ---------- definitions */
 
+enum e_window_index;
+struct s_tag_reference;
 class c_cui_component;
 
 class c_cui_screen_widget :
@@ -19,16 +21,42 @@ class c_cui_screen_widget :
 {
 public:
     c_cui_screen_widget(long tag_index, long resolution, long theme);
+    long get_screen_name(void) const;
     void set_screen_name(long name);
     bool on_load_complete();
+    e_window_index get_window_index(void) const;
+    c_cui_widget * get_focused_widget(void) const;
+    bool transfer_focus(c_cui_widget * widget);
+    void close(void);
+    void close(long close_flags);
+    bool is_opening(void) const;
+    bool is_closing(void) const;
     bool evaluate_string(c_cui_component const * component, long string_id, wchar_t * buffer, unsigned int buffer_size);
     void set_controller_index_input(e_controller_index controller_index, bool value);
+    s_tag_reference const & get_music_override_reference(void) const;
+    bool get_always_play_music(void) const;
     void transition_in(void);
+    s_tag_reference const * get_sound_override_reference(void) const;
 
 private:
     unsigned char m_screen_data[0xE8 - sizeof(c_cui_widget)];
     long m_screen_name;
+
+    struct s_screen_transition_state
+    {
+        unsigned char unknown_EC[0x12C - 0xEC];
+        e_window_index window_index;
+        unsigned char unknown_130[0x138 - 0x130];
+        unsigned long open_time_limit;
+        unsigned long open_time_offset;
+        unsigned char unknown_140[0x160 - 0x140];
+    };
+
+    union
+    {
+        s_screen_transition_state m_transition;
     unsigned char m_screen_state[0x160 - 0xEC];
+    };
 };
 
 /* ---------- prototypes */

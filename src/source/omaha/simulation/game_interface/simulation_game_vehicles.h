@@ -8,6 +8,8 @@
 
 enum e_simulation_vehicle_update_flag
 {
+    _simulation_vehicle_update_auto_turret_bit = 17,
+    _simulation_vehicle_update_auto_turret_aim_bit = 18,
     _simulation_vehicle_update_desired_weapon_set_bit = 20,
 };
 

@@ -15,6 +15,9 @@ extern long rasterizer_get_d3d_presentation_interval(void);
 
 /* ---------- globals */
 
+extern long const k_default_render_resolution_x;
+extern long const k_default_render_resolution_y;
+
 /* ---------- public code */
 
 #endif // __RASTERIZER_GLOBALS_H__

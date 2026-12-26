@@ -6,6 +6,7 @@
 
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\input\controllers.h"
+#include "omaha\input\input_xinput.h"
 #include "omaha\interface\c_player_profile.h"
 #include "omaha\memory\static_arrays.h"
 
@@ -22,6 +23,14 @@ enum e_controller_monitor_flags
 /* ---------- definitions */
 
 enum e_window_index;
+struct s_player_identifier;
+
+struct s_controller_tab_state
+{
+    unsigned long tab_timer;
+    unsigned long initial_run_tab_timer;
+    int16_point2d last_tab;
+};
 
 class c_controller_interface
 {
@@ -29,15 +38,34 @@ public:
     bool in_use(void) const;
     unsigned __int64 get_hash_bits(long bit_count);
     e_output_user_index get_output_user_index(void) const;
+    void set_output_user_index(e_output_user_index output_user_index, bool force);
+    void reset_output_user_index(void);
+    bool is_silver_or_gold_live(void) const;
+    bool is_unsigned_in_user(void) const;
+    bool is_attached(void) const;
+    bool is_allowed_communications(bool * friends_only) const;
     bool is_signed_in_to_live(void) const;
     bool is_signed_in_to_machine(void) const;
     bool is_gold_live(void) const;
     bool is_guest(void) const;
     unsigned __int64 const get_player_xuid(void) const;
     wchar_t const * get_display_name(void) const;
+    s_player_identifier const * get_player_identifier(s_player_identifier * out_identifier) const;
+    c_player_profile_interface * try_and_get_player_profile_interface_writable(void);
     c_player_profile_interface * get_player_profile_interface_writable(void);
     c_player_profile_interface const * get_player_profile_interface(void) const;
     bool player_profile_interface_has_valid_contents(void) const;
+
+    unsigned long get_tab_timer(e_gamepad_stick stick);
+    void set_tab_timer(e_gamepad_stick stick, unsigned long timer);
+    unsigned long get_initial_run_tab_timer(e_gamepad_stick stick);
+    void set_initial_run_tab_timer(e_gamepad_stick stick, unsigned long timer);
+    int16_point2d get_last_tab(e_gamepad_stick stick);
+    void set_last_tab(e_gamepad_stick stick, int16_point2d last_tab);
+
+private:
+    unsigned char m_data[0xB68];
+    s_controller_tab_state m_tab_states[NUMBER_OF_GAMEPAD_STICKS];
 };
 
 class c_controller_monitor
@@ -78,6 +106,12 @@ private:
 
 /* ---------- prototypes */
 
+extern void controllers_initialize(void);
+extern void controllers_dispose(void);
+extern void controllers_update(unsigned long now);
+extern void controller_activate_as_unsigned_in_user(e_controller_index controller_index, bool activate);
+extern void debug_set_look_sensitivity(e_controller_index controller_index, short look_sensitivity);
+extern bool get_debug_temporary_user_controllers_always_attached(void);
 extern e_controller_index controller_get_first_signed_in_controller_with_real_profile(void);
 
 extern c_controller_interface * controller_get(e_controller_index controller_index);

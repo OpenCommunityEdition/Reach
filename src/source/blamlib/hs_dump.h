@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void hs_scenario_report_scripts(void);
+extern void hs_dump_script_to_file(long scenario_index, long source_file_index, struct s_file_reference const * output_file);
+
 /* ---------- globals */
 
 /* ---------- public code */

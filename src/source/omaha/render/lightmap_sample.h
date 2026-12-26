@@ -62,7 +62,15 @@ struct s_lightmap_sample
     s_analytical_light m_secondary_analytical_light;
 };
 
+struct s_geometry_sample;
+struct s_object_lighting_source_info;
+
 /* ---------- prototypes */
+
+extern long lights_sky_lighting_at_point_new(
+    real_point3d const * point,
+    s_geometry_sample * sample,
+    s_object_lighting_source_info * source_info);
 
 extern float decompressed_normalized_bandwidth(float y);
 extern void eval_vmf(float k, float CZH[3]);

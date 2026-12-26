@@ -1,0 +1,57 @@
+{
+  "cluster": "hs_dump",
+  "description": "Scenario script reports and transacted file writes (6 functions, 812B .text)",
+  "tus": [
+    "src/source/blamlib/hs_dump.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/hs_dump.h",
+    "src/source/omaha/hs/hs_scenario_definitions.h",
+    "src/source/omaha/tag_files/files.h",
+    "src/source/omaha/toolbox/file_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "hs_scenario_report_scripts",
+      "symbol": "?hs_scenario_report_scripts@@YAXXZ",
+      "rva": "0x8362fad8",
+      "size_bytes": 196,
+      "tu_file": "src/source/blamlib/hs_dump.cpp"
+    },
+    {
+      "name": "hs_dump_script_to_file",
+      "symbol": "?hs_dump_script_to_file@@YAXJJPBUs_file_reference@@@Z",
+      "rva": "0x8362fba0",
+      "size_bytes": 280,
+      "tu_file": "src/source/blamlib/hs_dump.cpp"
+    },
+    {
+      "name": "c_transacted_file_reference_ctor",
+      "symbol": "??0c_transacted_file_reference@@QAA@PBUs_file_reference@@@Z",
+      "rva": "0x8362fcb8",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/hs_dump.cpp"
+    },
+    {
+      "name": "begin@c_transacted_file_reference",
+      "symbol": "?begin@c_transacted_file_reference@@QAA_NXZ",
+      "rva": "0x8362fd10",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/hs_dump.cpp"
+    },
+    {
+      "name": "get_file@c_transacted_file_reference",
+      "symbol": "?get_file@c_transacted_file_reference@@QAAPAUs_file_reference@@XZ",
+      "rva": "0x8362fd78",
+      "size_bytes": 120,
+      "tu_file": "src/source/blamlib/hs_dump.cpp"
+    },
+    {
+      "name": "commit@c_transacted_file_reference",
+      "symbol": "?commit@c_transacted_file_reference@@QAA_NXZ",
+      "rva": "0x8362fdf0",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/hs_dump.cpp"
+    }
+  ]
+}

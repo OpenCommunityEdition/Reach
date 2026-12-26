@@ -14,5 +14,7 @@
 
 /* ---------- public code */
 
+extern void cs_approach_reset(long cs_index);
+
 #endif // __AI_ATOMS_H__
 

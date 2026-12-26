@@ -1,0 +1,49 @@
+{
+  "cluster": "fallback_optional_cache_backend",
+  "description": "source/omaha/cache/fallback_optional_cache_backend.cpp (5 functions, 824B .text)",
+  "tus": [
+    "src/source/omaha/cache/fallback_optional_cache_backend.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/fallback_optional_cache_backend.h",
+    "src/source/omaha/cache/optional_cache.h",
+    "src/source/omaha/cache/physical_memory_map.h"
+  ],
+  "functions": [
+    {
+      "name": "c_fallback_optional_cache_backend_ctor",
+      "symbol": "??0c_fallback_optional_cache_backend@@QAA@XZ",
+      "rva": "0x83602cc0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cache/fallback_optional_cache_backend.cpp"
+    },
+    {
+      "name": "initialize@c_fallback_optional_cache_backend",
+      "symbol": "?initialize@c_fallback_optional_cache_backend@@UAAXW4e_map_memory_configuration@@PBV?$s_static_array@Us_optional_cache_user_memory_configuration@@$05@@@Z",
+      "rva": "0x83602d20",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/cache/fallback_optional_cache_backend.cpp"
+    },
+    {
+      "name": "dispose@c_fallback_optional_cache_backend",
+      "symbol": "?dispose@c_fallback_optional_cache_backend@@UAAXXZ",
+      "rva": "0x83602dd0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cache/fallback_optional_cache_backend.cpp"
+    },
+    {
+      "name": "try_to_allocate@c_fallback_optional_cache_backend",
+      "symbol": "?try_to_allocate@c_fallback_optional_cache_backend@@UAAPAXW4e_optional_cache_user@@W4e_optional_cache_user_priority@@PBDJJPAVc_optional_cache_user_callback@@@Z",
+      "rva": "0x83602e68",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/cache/fallback_optional_cache_backend.cpp"
+    },
+    {
+      "name": "deallocate@c_fallback_optional_cache_backend",
+      "symbol": "?deallocate@c_fallback_optional_cache_backend@@UAAXW4e_optional_cache_user@@PBDJPAX@Z",
+      "rva": "0x83602f68",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cache/fallback_optional_cache_backend.cpp"
+    }
+  ]
+}

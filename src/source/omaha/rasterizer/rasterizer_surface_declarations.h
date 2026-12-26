@@ -9,7 +9,11 @@
 enum e_surface
 {
     _surface_none = -1,
+    _surface_disable = 0,
+    _surface_display = 1,
     _surface_depth_stencil = 8,
+    _surface_window_18 = 18,
+    _surface_window_22 = 22,
     _surface_normal = 28,
 };
 

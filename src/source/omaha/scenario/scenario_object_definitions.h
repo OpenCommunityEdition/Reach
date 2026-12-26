@@ -103,13 +103,36 @@ struct s_scenario_light
     s_scenario_light_datum light;
 };
 
+enum e_game_engine_type;
+enum e_multiplayer_object_remapping_policy;
+enum e_teleporter_channel;
+enum e_teleporter_passability;
+struct s_game_engine_type_string_resolver;
+
+enum e_multiplayer_object_placement_spawn_flags
+{
+    _placement_unique_spawn_bit = 0,
+    _placement_not_initially_placed_bit = 1,
+    _placement_spawn_flag_2 = 2,
+    _placement_spawn_flag_3 = 3,
+    k_multiplayer_object_placement_spawn_flag_count = 4,
+};
+
 struct s_scenario_multiplayer_object_properties
 {
+#pragma pack(push, 1)
     union
     {
     unsigned char pad_00[0x25];
         char megalo_label[32];
+        struct
+        {
+            unsigned char pad_00_to_20[0x20];
+            long symmetric_placement; // 0x20
+            c_flags_no_init<e_game_engine_type, unsigned char, 5, s_game_engine_type_string_resolver> game_engine_flags; // 0x24
+        };
     };
+#pragma pack(pop)
     c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver> team_designator; // 0x25
     union
     {
@@ -118,11 +141,29 @@ struct s_scenario_multiplayer_object_properties
         {
             unsigned char data_26[0x28 - 0x26];
             char spawn_order; // 0x28
+            char quota_minimum;
+            char quota_maximum;
+            c_flags_no_init<e_multiplayer_object_placement_spawn_flags, unsigned char, k_multiplayer_object_placement_spawn_flag_count> spawn_flags;
+            short spawn_time_seconds; // 0x2C
         };
     };
     short abandoned_time_seconds; // 0x2E
     s_multiplayer_object_boundary boundary; // 0x30
+#pragma pack(push, 1)
+    union
+    {
     unsigned char pad_41[0x58 - 0x41];
+        struct
+        {
+            c_enum_no_init<e_multiplayer_object_remapping_policy, char, 0, 3> remapping_policy;
+            c_enum_no_init<e_teleporter_channel, unsigned char, 0, 26> teleporter_channel;
+            c_flags_no_init<e_teleporter_passability, unsigned char, 5> teleporter_passability;
+            long location_name; // 0x44
+            unsigned char pad_48[0x54 - 0x48];
+            float respawn_weight; // 0x54
+        };
+    };
+#pragma pack(pop)
 };
 
 struct s_scenario_device

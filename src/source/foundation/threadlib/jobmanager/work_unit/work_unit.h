@@ -18,10 +18,39 @@ enum ejob_state
 
 /* ---------- definitions */
 
+class c_job_handle;
+class c_jm_work_unit_handle;
+
+typedef void (*job_entry_point)(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, c_job_handle, c_jm_work_unit_handle);
+
+class c_job_pre_post
+{
+public:
+    c_job_pre_post(void);
+    c_job_pre_post(void (*pre)(void), void (*post)(void), char const * context);
+
+    void (*m_pre)(void);
+    void (*m_post)(void);
+    unsigned long m_context;
+    char const * m_context_name;
+};
+
 class c_job_signature
 {
 public:
+    job_entry_point get_entry_point(void);
+    c_job_pre_post const * get_pre_post(void) const;
+
+    union
+    {
     unsigned long m_data[3];
+        struct
+        {
+            job_entry_point m_entry_point;
+            unsigned long m_unknown4;
+            c_job_pre_post const * m_pre_post;
+        };
+    };
 };
 
 class c_job_handle_internal
@@ -132,7 +161,14 @@ class c_jm_work_unit_handle;
 
 struct s_job_parameters
 {
+    union
+    {
     unsigned long values[4];
+        struct
+        {
+            c_job_pre_post m_pre_post;
+        };
+    };
 };
 
 class c_job
@@ -156,6 +192,10 @@ public:
         return m_dependencies;
     }
 
+    c_job_pre_post const & get_pre_post(void);
+    unsigned long execute_pre(unsigned long previous_context);
+    unsigned long execute_post(unsigned long next_context);
+
     unsigned long m_entry_point;
     unsigned long m_unknown4;
     unsigned long m_unknown8;
@@ -170,6 +210,9 @@ public:
 class c_jm_work_unit_handle
 {
 public:
+    c_jm_work_unit_handle(void);
+    ~c_jm_work_unit_handle(void);
+    void thread_entry_point(unsigned long kernel_index);
     bool valid(void);
     c_job_handle add_job(c_job const & job, unsigned long flags);
     void activate(c_job_handle & handle);
@@ -184,6 +227,7 @@ public:
     void add_to_active(c_job_handle * handles, unsigned long count);
 
     unsigned long m_handle;
+    class c_work_unit * m_work_unit;
 };
 
 /* ---------- prototypes */

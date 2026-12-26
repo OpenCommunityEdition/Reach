@@ -1,0 +1,189 @@
+{
+  "cluster": "error_report_render",
+  "description": "source/omaha/errors/error_report_render.cpp (25 functions, 9820B .text)",
+  "tus": [
+    "src/source/omaha/errors/error_report_render.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/errors/error_report_definitions.h",
+    "src/source/omaha/errors/error_report_render.h",
+    "src/source/omaha/models/model_skinning.h"
+  ],
+  "functions": [
+    {
+      "name": "error_report_render_initialize",
+      "symbol": "?error_report_render_initialize@@YAXXZ",
+      "rva": "0x83066050",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_render_dispose",
+      "symbol": "?error_report_render_dispose@@YAXXZ",
+      "rva": "0x83066080",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_render_initialize_for_new_map",
+      "symbol": "?error_report_render_initialize_for_new_map@@YAXXZ",
+      "rva": "0x83066088",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_render_mapping_get",
+      "symbol": "?error_report_render_mapping_get@@YAXPAUs_error_geometry_enabled_mapping@@@Z",
+      "rva": "0x830661b8",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_render_dispose_from_old_map",
+      "symbol": "?error_report_render_dispose_from_old_map@@YAXXZ",
+      "rva": "0x830662f0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_geometry_structure_enabled_get",
+      "symbol": "?error_geometry_structure_enabled_get@@YAAAV?$s_static_array@_N$0BA@@@XZ",
+      "rva": "0x830662f8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_show_substring",
+      "symbol": "?error_report_show_substring@@YAXPBD@Z",
+      "rva": "0x83066308",
+      "size_bytes": 700,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_hide_substring",
+      "symbol": "?error_report_hide_substring@@YAXPBD@Z",
+      "rva": "0x830665c8",
+      "size_bytes": 700,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_show_all",
+      "symbol": "?error_report_show_all@@YAXXZ",
+      "rva": "0x83066888",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_hide_all",
+      "symbol": "?error_report_hide_all@@YAXXZ",
+      "rva": "0x83066910",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_begin_frame",
+      "symbol": "?error_report_begin_frame@@YAXXZ",
+      "rva": "0x83066998",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_end_frame",
+      "symbol": "?error_report_end_frame@@YAXXZ",
+      "rva": "0x83066a10",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_render",
+      "symbol": "?error_report_render@@YAXPBUs_tag_block@@PBUs_model_skinning@@JW4e_error_report_source@@@Z",
+      "rva": "0x83066a28",
+      "size_bytes": 2736,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_list",
+      "symbol": "?error_report_list@@YAXXZ",
+      "rva": "0x830674d8",
+      "size_bytes": 1272,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_active",
+      "symbol": "?error_report_active@@YA_NXZ",
+      "rva": "0x830679d0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_visible",
+      "symbol": "?error_report_visible@@YA_NPBUerror_report_category@@PBUerror_report@@@Z",
+      "rva": "0x83067a50",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_get_render_properties",
+      "symbol": "?error_report_get_render_properties@@YAXPBUerror_report_category@@PBUerror_report@@PBUs_model_skinning@@JPA_N33PATreal_point3d@@PAM@Z",
+      "rva": "0x83067bc0",
+      "size_bytes": 1212,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_requires_skinning",
+      "symbol": "?error_report_requires_skinning@@YA_NPBUs_tag_block@@@Z",
+      "rva": "0x83068080",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_hidden",
+      "symbol": "?error_report_hidden@@YA_NPBUerror_report_category@@PBUerror_report@@@Z",
+      "rva": "0x83068180",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_shown",
+      "symbol": "?error_report_shown@@YA_NPBUerror_report_category@@PBUerror_report@@@Z",
+      "rva": "0x830682c0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "error_report_skin_point",
+      "symbol": "?error_report_skin_point@@YA?ATreal_point3d@@PBUerror_report_point@@PBUs_model_skinning@@JJPAUreal_matrix4x3@@@Z",
+      "rva": "0x83068400",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@_N$0BA@@@QAAXAB_N@Z",
+      "rva": "0x830685c0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@D$0BAA@@@QAAPADXZ",
+      "rva": "0x83068608",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@V?$s_static_array@D$0BAA@@@$0BA@@@QAAAAV?$s_static_array@D$0BAA@@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@V?$s_static_array@D$0BAA@@@$0BA@@@QAAAAV?$s_static_array@D$0BAA@@@J@Z",
+      "rva": "0x83068618",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@V?$s_static_array@D$0BAA@@@$0BA@@@SA_NJ@Z",
+      "rva": "0x830686a0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/errors/error_report_render.cpp"
+    }
+  ]
+}

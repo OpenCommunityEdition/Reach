@@ -8,6 +8,8 @@
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 static float const k_log_complex_geometry_edge_length_cutoff = log10(0.2f);
@@ -37,7 +39,18 @@ struct structure_instanced_geometry_instance
 
 struct structure_instanced_geometry_definition
 {
+    union
+    {
     unsigned char unknown_00[0x144];
+        struct
+        {
+            unsigned char collision_data[0xE0];
+            s_tag_block render_bsp;             // 0xE0
+            unsigned char unknown_EC[0x140 - 0xEC];
+            unsigned short mesh_index;          // 0x140
+            short compression_index;
+        };
+    };
 };
 
 /* ---------- prototypes */

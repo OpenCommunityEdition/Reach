@@ -1,0 +1,45 @@
+{
+  "cluster": "blam_zlib_memory",
+  "description": "source/omaha/zlib/blam_zlib_memory.cpp (5 functions, 1208B .text)",
+  "tus": [
+    "src/source/omaha/zlib/blam_zlib_memory.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "blam_zlib_initialize",
+      "symbol": "?blam_zlib_initialize@@YAXPAUs_memory_pool@@PAUs_blam_zlib_memory@@@Z",
+      "rva": "0x835a1808",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/zlib/blam_zlib_memory.cpp"
+    },
+    {
+      "name": "blam_zlib_dispose",
+      "symbol": "?blam_zlib_dispose@@YAXPAUs_blam_zlib_memory@@@Z",
+      "rva": "0x835a18e8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/zlib/blam_zlib_memory.cpp"
+    },
+    {
+      "name": "blam_zlib_stream_setup",
+      "symbol": "?blam_zlib_stream_setup@@YA_NPAUz_stream_s@@PAUs_blam_zlib_memory@@@Z",
+      "rva": "0x835a1960",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/zlib/blam_zlib_memory.cpp"
+    },
+    {
+      "name": "blam_zlib_malloc",
+      "symbol": "?blam_zlib_malloc@@YAPAXPAXII@Z",
+      "rva": "0x835a1a58",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/zlib/blam_zlib_memory.cpp"
+    },
+    {
+      "name": "blam_zlib_free",
+      "symbol": "?blam_zlib_free@@YAXPAX0@Z",
+      "rva": "0x835a1bf0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/zlib/blam_zlib_memory.cpp"
+    }
+  ]
+}

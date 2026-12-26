@@ -40,6 +40,9 @@ char const * status_line_printf(struct c_status_line * line, char const * format
 extern void status_line_clear_text(struct c_status_line * line);
 extern bool debugging_system_has_focus(void);
 
+extern void status_line_draw(void);
+extern void console_close(void);
+
 /* ---------- globals */
 
 extern bool * console_status_render;

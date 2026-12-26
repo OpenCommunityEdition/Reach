@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T01:20:34Z",
+  "updated_at": "2026-12-26T01:25:32Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1299,6 +1299,66 @@
       "tu_file": "src/source/omaha/networking/network_utilities.cpp",
       "category": "oracle_local_text_reloc",
       "reason": "81/82 (13,804 of 13,864B) with a header split (branch claude/u09 plus scratch patch): 4 functions (0x827a4558, 0x827a46e8, 0x827a4878, 0x827a4ea0) need s_game_globals moved out of game_engine_traits.h. The last, s_static_array<c_network_time_statistics,87>'s constructor at 0x827a6c90, takes the address of a constructor in the same TU whose body has REFHI/REFLO relocations, which ppc_coff_oracle.py rejects (reloc type 0x10 at +0x20); no instruction differs."
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_megalo.cpp",
+      "category": "discarded_compare",
+      "reason": "187/191 with main's headers. The four print_variables<> instances (0x83158580, 0x83158b08, 0x83158f60, 0x831593f8) evaluate object_index != NONE at +0x130 and drop the result with no branch; only an empty if reproduces it, which our rules ban. Source on local branch claude/g05 @ c6b25cfc"
+    },
+    {
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_trigger.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "53/54. c_trigger::update @ 0x835201e0 passes the address of megalo_random_player_generator (0x83520190), defined in the same TU; the frozen oracle rejects the REL24 in the referenced body, no instruction differs. Source on local branch claude/g10 @ 74eaa08e"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_default.cpp",
+      "category": "constant_false_condition",
+      "reason": "161/162. c_game_engine::build_interface_fireteam_member_status @ 0x83535a28 has beq/b followed by an unreachable store: a second condition folded to false at compile time. Only a literal && false reproduces it, which our rules ban. Source on local branch claude/g11 @ f6f1eb29"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_sandbox.cpp",
+      "category": "discarded_compare",
+      "reason": "191/192 with held header edits (wrapped_arrays.h get_const alignment, k_cosine60 moved out of real_math.h). c_sandbox_engine::update_player @ 0x830d7fa0 only matches with an empty if. Source on local branch claude/g04 @ 0c411fd9"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_globals.cpp",
+      "category": "missing_crt_symbol",
+      "reason": "54/55 (13,428 of 14,480B). game_globals_postprocess_materials @ 0x830b9998 calls 0x839BD100 and 0x839BD14C, which are __savefpr_26/__restfpr_26 but have no names in the frozen symbols.txt. Source on local branch claude/g21 @ 80994152"
+    },
+    {
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "193/194 (43,396 of 43,604B). t_restricted_allocation_manager::reserve_memory @ 0x830f26e8 takes the address of __tls_set_g_incident_globals_allocator (0x830ea130) in the same TU; the frozen oracle rejects the TLS relocation in the referenced body, no instruction differs. Source on local branch claude/g03 @ 89ab8e55"
+    },
+    {
+      "tu_file": "src/source/omaha/simulation/simulation_debug_globals.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "60/61 (8,728 of 8,936B). reserve_memory @ 0x827f9aa8 takes the address of __tls_set_g_simulation_debug_globals_allocator (0x827f8950) in the same TU; the frozen oracle rejects the TLS relocation in the referenced body, no instruction differs. Source on local branch claude/g27 @ b9b512e6"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_heat.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "27/28 (3,496 of 3,704B). reserve_memory @ 0x83432d18 takes the address of __tls_set_g_game_heat_globals_allocator (0x83432490) in the same TU; the frozen oracle rejects the TLS relocation in the referenced body, no instruction differs. Source on local branch claude/g28 @ 88028abd"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_currency.cpp",
+      "category": "discarded_call",
+      "reason": "49/50. game_currency_purchase @ 0x83146bc8 calls game_is_predicted() at +0x67c and drops the result; only an empty if gives the target's register numbering, which our rules ban. Source on local branch claude/g28 @ 629acc12"
+    },
+    {
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "163/164 with main's headers. reward_persistence_initialize @ 0x8352a260 takes the address of lsp_sync_completed_callback (0x8352d268) in the same TU; the frozen oracle rejects the REL24 in the referenced body, no instruction differs. Source on local branch claude/g12 @ d76b7436"
+    },
+    {
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_position_updates.cpp",
+      "category": "constant_condition",
+      "reason": "105/106 with a held scenario_map_variant.h edit. simulation_nudge_object_with_velocity @ 0x82a67878 builds a short-circuit result for a single test, so another term folded at compile time; only a literal true && reproduces it, which our rules ban. Source on local branch claude/g25 @ 9070eaf1"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/xenon/dsp/waves_effect_helpers.cpp",
+      "category": "increment_value_spill",
+      "reason": "26/28 (5,492 of 5,680B). CWavesEffect::AddRef @ 0x836d9588 and Release @ 0x836d95b0 spill the ++/-- value to a compiler temp; 9328 reloads the member. ??_G matches. Partial source in SCRATCH/claude/scratch/h02"
     }
   ],
   "sprint_clusters": [
@@ -5730,6 +5790,15 @@
       "text_bytes": 60016,
       "commit": "b983e4db",
       "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_actions_execution",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp",
+      "matched_functions": 157,
+      "total_functions": 157,
+      "text_bytes": 37064,
+      "commit": "d98cde26",
+      "batch": "claude-batch-25"
     }
   ],
   "purviews": {

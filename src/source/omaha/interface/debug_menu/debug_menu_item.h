@@ -75,4 +75,9 @@ private:
 
 /* ---------- public code */
 
+inline c_debug_menu * c_debug_menu_item::get_child(void)
+{
+    return m_child_ref;
+}
+
 #endif // __DEBUG_MENU_ITEM_H__

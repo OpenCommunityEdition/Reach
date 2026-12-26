@@ -20,14 +20,16 @@ enum e_camera_mode
     _camera_mode_none = -1,
     _camera_mode_following = 0,
     _camera_mode_orbiting = 1,
+    _camera_mode_flying = 2,
     _camera_mode_first_person = 3,
     _camera_mode_dead = 4,
+    _camera_mode_static = 5,
+    _camera_mode_scripted = 6,
     _camera_mode_authored = 7,
     _camera_mode_respawning = 8,
     _camera_mode_animated_trick = 9,
     _camera_mode_tracked_target = 10,
-    _camera_mode_sandbox = 11,
-    _camera_mode_flying = 5
+    _camera_mode_sandbox = 11
 };
 
 enum e_director_perspective;

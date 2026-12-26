@@ -1,0 +1,264 @@
+{
+  "cluster": "rasterizer_vertex_definitions",
+  "description": "Wave 14 Batch 11: source/omaha/rasterizer/rasterizer_vertex_definitions.cpp (36 funcs, 11924B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_vertex_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "rasterizer_vertex_write_skip_bytes",
+      "symbol": "?rasterizer_vertex_write_skip_bytes@@YAXPBUrasterizer_vertex_register_mapping@@PAPAX@Z",
+      "rva": "0x8274BC30",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_write_real_point3d",
+      "symbol": "?rasterizer_vertex_write_real_point3d@@YAXPBUrasterizer_vertex_register_mapping@@PBTreal_point3d@@MPAPAX@Z",
+      "rva": "0x8274BD00",
+      "size_bytes": 1284,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_read_real_point3d",
+      "symbol": "?rasterizer_vertex_read_real_point3d@@YAXPBUrasterizer_vertex_register_mapping@@PATreal_point3d@@PAPAX@Z",
+      "rva": "0x8274C208",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_write_real_point2d",
+      "symbol": "?rasterizer_vertex_write_real_point2d@@YAXPBUrasterizer_vertex_register_mapping@@PBTreal_point2d@@PAPAX@Z",
+      "rva": "0x8274C520",
+      "size_bytes": 836,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_write_real_vector3d",
+      "symbol": "?rasterizer_vertex_write_real_vector3d@@YAXPBUrasterizer_vertex_register_mapping@@PBTvector3d@@PAPAX@Z",
+      "rva": "0x8274C868",
+      "size_bytes": 948,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_write_color",
+      "symbol": "?rasterizer_vertex_write_color@@YAXPBUrasterizer_vertex_register_mapping@@KPAPAX@Z",
+      "rva": "0x8274CC20",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_write_node_indices",
+      "symbol": "?rasterizer_vertex_write_node_indices@@YAXPBUrasterizer_vertex_register_mapping@@PBEPAPAX@Z",
+      "rva": "0x8274CD78",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_write_node_weights",
+      "symbol": "?rasterizer_vertex_write_node_weights@@YAXPBUrasterizer_vertex_register_mapping@@PBMPAPAX@Z",
+      "rva": "0x8274D040",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_write",
+      "symbol": "?rasterizer_vertex_write@@YAXJPBUs_raw_vertex@@PAPAX@Z",
+      "rva": "0x8274D240",
+      "size_bytes": 1060,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_register_get_size_platform",
+      "symbol": "?rasterizer_vertex_register_get_size_platform@@YAKPBUrasterizer_vertex_register_mapping@@W4e_runtime_platform_type@@@Z",
+      "rva": "0x8274D668",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_get_stride_from_declaration_platform",
+      "symbol": "?rasterizer_vertex_get_stride_from_declaration_platform@@YAEJW4e_runtime_platform_type@@@Z",
+      "rva": "0x8274D840",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_get_stride_from_format_platform",
+      "symbol": "?rasterizer_vertex_get_stride_from_format_platform@@YAEJW4e_runtime_platform_type@@@Z",
+      "rva": "0x8274D978",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_register_get_size",
+      "symbol": "?rasterizer_vertex_register_get_size@@YAKPBUrasterizer_vertex_register_mapping@@@Z",
+      "rva": "0x8274DB40",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_get_stride_from_declaration",
+      "symbol": "?rasterizer_vertex_get_stride_from_declaration@@YAEJ@Z",
+      "rva": "0x8274DD68",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_get_stride_from_format",
+      "symbol": "?rasterizer_vertex_get_stride_from_format@@YAEJ@Z",
+      "rva": "0x8274DEF8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_get_declaration",
+      "symbol": "?rasterizer_vertex_get_declaration@@YAPBUrasterizer_vertex_declaration@@J@Z",
+      "rva": "0x8274E118",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_get_declaration_modifiable",
+      "symbol": "?rasterizer_vertex_get_declaration_modifiable@@YAPAUrasterizer_vertex_declaration@@J@Z",
+      "rva": "0x8274E1F0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_declaration_get_mapping",
+      "symbol": "?rasterizer_vertex_declaration_get_mapping@@YAPBUrasterizer_vertex_register_mapping@@JJW4e_runtime_platform_type@@@Z",
+      "rva": "0x8274E2C8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_declaration_get_mapping_modifiable",
+      "symbol": "?rasterizer_vertex_declaration_get_mapping_modifiable@@YAPAUrasterizer_vertex_register_mapping@@JJW4e_runtime_platform_type@@@Z",
+      "rva": "0x8274E3A0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_vertex_byte_swap",
+      "symbol": "?rasterizer_vertex_byte_swap@@YAXJPAXJ@Z",
+      "rva": "0x8274E478",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "real_to_half",
+      "symbol": "?real_to_half@@YAGM@Z",
+      "rva": "0x8274E708",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "get_bs_definition@?$c_byte_swap_traits@$$BY01F",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@$$BY01F@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8274E888",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "get_bs_definition@?$c_byte_swap_traits@$$BY03F",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@$$BY03F@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8274E8B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "get_bs_definition@?$c_byte_swap_traits@$$BY03E",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@$$BY03E@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8274E8D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "get_bs_definition@?$c_byte_swap_traits@Tvector2d",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Tvector2d@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8274E900",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "get_bs_definition@?$c_byte_swap_traits@Tvector3d",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Tvector3d@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8274E928",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "get_bs_definition@?$c_byte_swap_traits@Tvector4d",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Tvector4d@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x8274E950",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84E90730",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84E90760",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84E90790",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition@?$c_byte_swap_traits@$$BY01F",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@$$BY01F@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84E907C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition@?$c_byte_swap_traits@$$BY03F",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@$$BY03F@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84E907E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition@?$c_byte_swap_traits@$$BY03E",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@$$BY03E@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84E90810",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition@?$c_byte_swap_traits@Tvector2d",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Tvector2d@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84E90838",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition@?$c_byte_swap_traits@Tvector3d",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Tvector3d@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84E90860",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition@?$c_byte_swap_traits@Tvector4d",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Tvector4d@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84E90888",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    }
+  ]
+}

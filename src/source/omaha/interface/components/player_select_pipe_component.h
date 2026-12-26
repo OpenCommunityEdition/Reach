@@ -16,7 +16,6 @@ class c_player_select_pipe : public c_cui_screen_pipe
 {
 public:
     c_player_select_pipe(s_player_identifier player_identifier, s_player_configuration const * player_configuration);
-    virtual ~c_player_select_pipe(void);
 
 private:
     s_player_identifier m_player_identifier;

@@ -95,6 +95,8 @@ extern unsigned char input_key_frames_down(short key_code);
 extern void input_suppress(void);
 
 extern bool input_has_gamepad(short gamepad_index);
+extern void input_clear_all_rumblers(void);
+extern void input_set_gamepad_rumbler_state(short controller_index, unsigned short left_frequency, unsigned short right_frequency);
 
 /* ---------- globals */
 

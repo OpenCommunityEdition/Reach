@@ -60,6 +60,7 @@ extern c_simulation_view * simulation_get_remote_view_by_machine_index(long mach
 extern long simulation_register_debug_update_client(c_simulation_debug_update_client_interface * client, char const * name);
 extern bool simulation_debug_update_client_allocate(c_simulation_debug_update_client_interface * client, void ** out_block, long block_size);
 extern void simulation_debug_update_client_free(c_simulation_debug_update_client_interface * client, void * block);
+extern bool simulation_starting_up(void);
 
 /* ---------- globals */
 

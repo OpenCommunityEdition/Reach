@@ -321,7 +321,15 @@ struct s_weapon_slot_unknown_2A8
 
 struct s_weapon_datum_layout
 {
-    unsigned char pad0[0x240];
+    union
+    {
+        unsigned char pad0[0x240];
+        struct
+        {
+            unsigned char pad_to_age[0x1E0];
+            float age;
+        };
+    };
     s_weapon_slot_unknown_240 m_unknown_240[2];
     s_weapon_slot_unknown_2A8 m_unknown_2A8[2];
     unsigned char pad2C0[0x34];
@@ -346,7 +354,11 @@ struct s_unit_data_offsets
     unsigned char pad1C0[0x08];
     unsigned char team[2];
     unsigned char pad1CA[0x02];
-    long m_unknown_1CC;
+    union
+    {
+        long m_unknown_1CC;
+        long player_index;
+    };
     long last_player_index; // 0x1D0
     unsigned char pad1D4[0x1D8 - 0x1D4];
     c_flags_no_init<enum e_unit_control_flags, unsigned __int64, 47> control_flags; // 0x1D8
@@ -367,17 +379,35 @@ struct s_unit_data_offsets
     unsigned char aim_assist_targeting_result[40]; // 0x2B4, typed for units that include wrapped_arrays.h before this header
 #endif
     unsigned char pad2DC[0x32E - 0x2DC];
-    short m_unknown_32E;
+    union
+    {
+        short m_unknown_32E;
+        short parent_seat_index;
+    };
     unsigned char pad330[0x338 - 0x330];
     float m_unknown_338;
     float m_unknown_33C;
     unsigned char pad340[0x342 - 0x340];
-    char current_weapon_index; // 0x342
-    unsigned char pad343[0x348 - 0x343];
+    union
+    {
+        struct
+        {
+            char current_weapon_index; // 0x342
+            unsigned char pad343[0x348 - 0x343];
+        };
+        signed char weapon_indices[2];
+    };
     long weapon_object_indices[4]; // 0x348
     unsigned char pad358[0x378 - 0x358];
-    char grenade_counts[2]; // 0x378
-    unsigned char pad37A[0x37E - 0x37A];
+    union
+    {
+        struct
+        {
+            char grenade_counts[2]; // 0x378
+            unsigned char pad37A[0x37E - 0x37A];
+        };
+        signed char grenade_counts_all[4];
+    };
     char desired_zoom_level; // 0x37E
     unsigned char pad37F[0x388 - 0x37F];
     long motion_control_unit_index;

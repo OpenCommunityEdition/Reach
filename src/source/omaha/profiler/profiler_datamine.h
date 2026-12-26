@@ -11,6 +11,7 @@
 /* ---------- prototypes */
 
 bool profiler_datamine_active(void);
+extern void profiler_notify_map_or_session_change(char const * name);
 
 /* ---------- globals */
 

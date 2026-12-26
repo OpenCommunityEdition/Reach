@@ -1,0 +1,96 @@
+{
+  "cluster": "cseries_security_xenon",
+  "description": "Wave 14 Batch 11: source/omaha/cseries/cseries_security_xenon.cpp (12 funcs, 3436B .text)",
+  "tus": [
+    "src/source/omaha/cseries/cseries_security_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries_security_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "security_generate_title_hash",
+      "symbol": "?security_generate_title_hash@@YAXPAXJ_NPAUs_security_title_hash@@@Z",
+      "rva": "0x831920C8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "security_run_unit_tests",
+      "symbol": "?security_run_unit_tests@@YAXXZ",
+      "rva": "0x83192190",
+      "size_bytes": 980,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F906F8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F90798",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F907C8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F909A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F909C0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F90D40",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F90E70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F90E88",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F90EF8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F90FC0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/cseries_security_xenon.cpp"
+    }
+  ]
+}

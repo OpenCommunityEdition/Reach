@@ -848,6 +848,8 @@ extern bool scenario_use_designer_zones(void);
 // public: s_collision_resource_address_table::s_collision_resource_address_table(void);
 extern bool scenario_position_inside_safe_zone(real_point3d const * position, bool ignore_soft_safe_zones);
 extern struct s_game_globals * scenario_try_and_get_game_globals(void);
+template<long k_maximum_count> class c_static_wchar_string;
+extern void scenario_get_location_name_by_unit(long unit_index, c_static_wchar_string<32> * out_name, real_point3d * out_position);
 
 /* ---------- globals */
 

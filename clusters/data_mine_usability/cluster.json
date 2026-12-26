@@ -1,0 +1,422 @@
+{
+  "cluster": "data_mine_usability",
+  "description": "Wave 14 Batch 11: source/omaha/data_mining/data_mine_usability.cpp (57 funcs, 12664B .text)",
+  "tus": [
+    "src/source/omaha/data_mining/data_mine_usability.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/static_string.h",
+    "src/source/omaha/data_mining/data_mine_usability.h",
+    "src/source/omaha/data_mining/data_mining.h",
+    "src/source/omaha/game/player_mapping.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item.h",
+    "src/source/omaha/items/weapons.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/profiler/profiler_datamine.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/tag_files/tag_resource_cache_thread_lock.h",
+    "src/source/omaha/units/unit_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z",
+      "rva": "0x82F94E78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_initialize",
+      "symbol": "?data_mine_usability_initialize@@YAXXZ",
+      "rva": "0x82F94E90",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_dispose",
+      "symbol": "?data_mine_usability_dispose@@YAXXZ",
+      "rva": "0x82F94F78",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_update",
+      "symbol": "?data_mine_usability_update@@YAXXZ",
+      "rva": "0x82F94F80",
+      "size_bytes": 928,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_restore_from_gamestate",
+      "symbol": "?data_mine_usability_restore_from_gamestate@@YAXJ@Z",
+      "rva": "0x82F95320",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_set_mission_segment",
+      "symbol": "?data_mine_usability_set_mission_segment@@YAXPBD@Z",
+      "rva": "0x82F953A8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_get_mission_segment",
+      "symbol": "?data_mine_usability_get_mission_segment@@YAPBDXZ",
+      "rva": "0x82F95438",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_set_user_experience_setting",
+      "symbol": "?data_mine_usability_set_user_experience_setting@@YAXPBD@Z",
+      "rva": "0x82F95468",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_get_user_experience",
+      "symbol": "?data_mine_usability_get_user_experience@@YAPBDXZ",
+      "rva": "0x82F954D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_open_debug_menu",
+      "symbol": "?data_mine_usability_open_debug_menu@@YAXXZ",
+      "rva": "0x82F95508",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "get_child@c_debug_menu_item",
+      "symbol": "?get_child@c_debug_menu_item@@QAAPAVc_debug_menu@@XZ",
+      "rva": "0x82F955B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_set_user_experience_setting_and_close_debug_menu",
+      "symbol": "?data_mine_usability_set_user_experience_setting_and_close_debug_menu@@YAXPBD@Z",
+      "rva": "0x82F955C8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_add_basic_information",
+      "symbol": "?data_mine_usability_add_basic_information@@YAXPAVc_datamine@@@Z",
+      "rva": "0x82F95690",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_add_all_players_status",
+      "symbol": "?data_mine_usability_add_all_players_status@@YAXPAVc_datamine@@J@Z",
+      "rva": "0x82F95888",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_add_player_status",
+      "symbol": "?data_mine_usability_add_player_status@@YAXPAVc_datamine@@J@Z",
+      "rva": "0x82F959D0",
+      "size_bytes": 1784,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_add_all_player_positions",
+      "symbol": "?data_mine_usability_add_all_player_positions@@YAXPAVc_datamine@@J@Z",
+      "rva": "0x82F960C8",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_add_player_position",
+      "symbol": "?data_mine_usability_add_player_position@@YAXPAVc_datamine@@J@Z",
+      "rva": "0x82F96210",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_add_all_players_positions",
+      "symbol": "?data_mine_usability_add_all_players_positions@@YAXPAVc_datamine@@J@Z",
+      "rva": "0x82F963B8",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_usability_add_player_profile",
+      "symbol": "?data_mine_usability_add_player_profile@@YAXPAVc_datamine@@W4e_controller_index@@@Z",
+      "rva": "0x82F96568",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_insert_weapon_event",
+      "symbol": "?data_mine_insert_weapon_event@@YAXPBDJJ@Z",
+      "rva": "0x82F96700",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_insert_player_vehicle_event",
+      "symbol": "?data_mine_insert_player_vehicle_event@@YAXPBDJJJ_N1@Z",
+      "rva": "0x82F96838",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_insert_equipment_event",
+      "symbol": "?data_mine_insert_equipment_event@@YAXPBDJJJ@Z",
+      "rva": "0x82F96A98",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_set_display_mission_segment",
+      "symbol": "?data_mine_set_display_mission_segment@@YAX_N@Z",
+      "rva": "0x82F96B78",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "data_mine_render_mission_segment",
+      "symbol": "?data_mine_render_mission_segment@@YAXXZ",
+      "rva": "0x82F96B90",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "add_weapon_status",
+      "symbol": "?add_weapon_status@@YAXPAVc_datamine@@PBDJ@Z",
+      "rva": "0x82F96CA8",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82F96F70",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82F97040",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "0s_persisted_usability_globals",
+      "symbol": "??0s_persisted_usability_globals@@QAA@XZ",
+      "rva": "0x82F970C8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82F97108",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82F97160",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82F971B0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82F971E8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_usability_globals_backup_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82F972D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F5FC58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F5FC88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F5FCB8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F5FE20",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F5FE50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F5FE80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F5FEB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F5FEE0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F5FF10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F5FF40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F5FF70",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F60010",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F60040",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F60220",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F60238",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F605B8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F606E8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F60700",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F60770",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84F60838",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F60918",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Eg_persisted_usability_globals",
+      "symbol": "??__Eg_persisted_usability_globals@@YAXXZ",
+      "rva": "0x84F60958",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Eg_usability_globals_backup_allocator",
+      "symbol": "??__Eg_usability_globals_backup_allocator@@YAXXZ",
+      "rva": "0x84F60980",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    },
+    {
+      "name": "__Fg_usability_globals_backup_allocator",
+      "symbol": "??__Fg_usability_globals_backup_allocator@@YAXXZ",
+      "rva": "0x8517F838",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp"
+    }
+  ]
+}

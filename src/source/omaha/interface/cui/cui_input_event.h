@@ -96,9 +96,15 @@ class c_cui_input_event
 {
 public:
     c_cui_input_event(void);
+    c_cui_input_event(e_event_type event_type, e_controller_index controller_index, e_controller_component component, short value);
     s_event_record const * get_event_record(void) const;
+    e_event_type get_event_type(void) const;
     e_controller_index get_controller_index(void) const;
+    e_controller_component get_controller_component(void) const;
     short get_input_value(void) const;
+    void set_event_type(e_event_type event_type);
+    void set_controller_index(e_controller_index controller_index);
+    void set_controller_component(e_controller_component component);
 
 private:
     enum e_flags

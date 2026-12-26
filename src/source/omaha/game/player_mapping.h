@@ -27,6 +27,7 @@ private:
 /* ---------- prototypes */
 
 extern e_controller_index controller_index_from_output_user_index(e_output_user_index output_user_index);
+extern bool player_input_enabled(void);
 
 extern e_input_user_index player_mapping_first_active_input_user(void);
 extern long player_mapping_get_player_by_input_user(e_input_user_index user_index);

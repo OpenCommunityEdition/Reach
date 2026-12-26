@@ -4,7 +4,14 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "interfacelib\cui_property_enum_table.h"
+#include "omaha\interface\cui\cui_property_editor.h"
+#include "omaha\memory\static_arrays.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/properties/cui_long_property.h"
 
 /* ---------- constants */
 
@@ -35,6 +42,30 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
+bool cui_property_value_get(
+    s_cui_property_value const * property_value,
+    c_enum<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver> * out_enum_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(269, property_value);
+    assert_tag_debug_untracked_jul_11_2011(270, property_value->type == _cui_property_type_long);
+    assert_tag_debug_untracked_jul_11_2011(271, out_enum_value);
+    *out_enum_value = static_cast<t_enum>(*reinterpret_cast<long const *>(property_value->storage));
+    return out_enum_value->in_range();
+}
+
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
+void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_enum<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver> const & enum_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(282, property_value);
+    property_value->type = _cui_property_type_long;
+    *reinterpret_cast<long *>(property_value->storage) = enum_value;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_LONG_PROPERTY_H__
 

@@ -1,0 +1,204 @@
+{
+  "cluster": "input_event_component",
+  "description": "Wave 14 Batch 11: source/omaha/interface/components/input_event_component.cpp (27 funcs, 3036B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/input_event_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/event_component.h",
+    "src/source/omaha/interface/components/input_event_component.h",
+    "src/source/omaha/interface/cui/cui_input_event.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h"
+  ],
+  "functions": [
+    {
+      "name": "create@c_input_event_component",
+      "symbol": "?create@c_input_event_component@@SAPAVc_cui_component@@XZ",
+      "rva": "0x84BAE848",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "clone@c_input_event_component",
+      "symbol": "?clone@c_input_event_component@@SAPAVc_cui_component@@PBV2@@Z",
+      "rva": "0x84BAE8A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "destroy@c_input_event_component",
+      "symbol": "?destroy@c_input_event_component@@SAXPAVc_cui_component@@@Z",
+      "rva": "0x84BAE910",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "create_or_update@c_input_event_component",
+      "symbol": "?create_or_update@c_input_event_component@@SA_NPAPAV1@PBVc_cui_input_event@@@Z",
+      "rva": "0x84BAE938",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "0c_input_event_component",
+      "symbol": "??0c_input_event_component@@QAA@XZ",
+      "rva": "0x84BAEA90",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "0c_input_event_component",
+      "symbol": "??0c_input_event_component@@QAA@ABVc_cui_input_event@@@Z",
+      "rva": "0x84BAEB08",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_input_event_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_input_event_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84BAEBD8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_event_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_event_component@@Vc_cui_string_id@@$1?get_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BAEBE8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_event_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_event_component@@Vc_cui_string_id@@$1?set_event_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BAEC38",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_input_event_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_input_event_component@@V?$c_enum@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@$1?get_event_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BAECA8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_input_event_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_input_event_component@@V?$c_enum@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@$1?set_event_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BAECF8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "set_event_type@c_input_event_component",
+      "symbol": "?set_event_type@c_input_event_component@@QAAXV?$c_enum@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BAED68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_input_event_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_input_event_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BAEDA8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_input_event_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_input_event_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BAEDF8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_input_event_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_input_event_component@@V?$c_enum@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@$1?get_controller_component@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BAEE68",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_input_event_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_input_event_component@@V?$c_enum@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@$1?set_controller_component@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BAEEB8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "set_controller_component@c_input_event_component",
+      "symbol": "?set_controller_component@c_input_event_component@@QAAXV?$c_enum@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BAEF28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_event_type",
+      "symbol": "??0?$c_enum@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84BAEF68",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_controller_component",
+      "symbol": "??0?$c_enum@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84BAEF78",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_event_type",
+      "symbol": "??$cui_property_value_set@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BAEF88",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_event_type",
+      "symbol": "??$cui_property_value_get@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BAF018",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_controller_component",
+      "symbol": "??$cui_property_value_set@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BAF148",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_controller_component",
+      "symbol": "??$cui_property_value_get@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BAF1D8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_event_type",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_event_type@@D$0A@$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84BAF308",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_controller_component",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_controller_component@@D$0A@$0BO@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84BAF350",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_input_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_input_event_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850F51D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_input_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_input_event_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850F5260",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/input_event_component.cpp"
+    }
+  ]
+}

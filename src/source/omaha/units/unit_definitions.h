@@ -118,6 +118,21 @@ struct unit_definition
     _unit_definition unit;
 };
 
+struct s_unit_seat
+{
+    unsigned char pad0[0x04];
+    c_old_string_id label;
+    unsigned char pad8[0x13C - 0x08];
+};
+
+struct s_unit_definition
+{
+    unsigned char pad0[0x70];
+    long model_definition_index;
+    unsigned char pad74[0x488 - 0x74];
+    s_tag_block seats;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

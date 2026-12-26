@@ -18,7 +18,7 @@
 /* ---------- globals */
 
 float g_animation_debug_initial_camera_distance = 4.0f;
-e_camera_mode animation_director_camera_modes[] = { _camera_mode_orbiting, _camera_mode_flying };
+e_camera_mode animation_director_camera_modes[] = { _camera_mode_orbiting, _camera_mode_static };
 float g_animation_debug_initial_target_vertical_offset = 0.0f;
 
 /* ---------- public code */
@@ -99,7 +99,7 @@ void c_animation_debug_director::update(float dt)
             m_inhibit_input = !m_inhibit_input;
         }
 
-        if (get_camera()->get_type() == _camera_mode_flying)
+        if (get_camera()->get_type() == _camera_mode_static)
         {
             m_inhibit_input = false;
         }

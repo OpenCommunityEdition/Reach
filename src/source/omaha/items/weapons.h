@@ -10,6 +10,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    WEAPON_DEFINITION_TAG = 'weap',
+};
+
 enum e_weapon_purchase_slot
 {
     _weapon_purchase_slot_primary = 0,
@@ -88,7 +93,17 @@ extern long weapon_get_owner_unit_inventory_index(long weapon_index);
 
 extern float weapon_get_field_of_view_change_time(long weapon_index);
 
+struct s_weapon_definition
+{
+    unsigned char pad0[0x70];
+    long model_definition_index;
+    unsigned char pad74[0x434 - 0x74];
+    s_tag_block magazines;
+};
+
 extern void weapon_delay_predicted_state(long weapon_index);
+extern long weapon_get_rounds_loaded(long weapon_index, long magazine_index);
+extern long weapon_get_rounds_total(long weapon_index, long magazine_index, bool include_loaded);
 
 /* ---------- globals */
 

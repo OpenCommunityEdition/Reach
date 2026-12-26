@@ -106,6 +106,8 @@ private:
 
 /* ---------- prototypes */
 
+extern bool tag_resources_locked_for_current_thread_UGLY(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

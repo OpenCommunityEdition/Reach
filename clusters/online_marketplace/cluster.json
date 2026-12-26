@@ -1,0 +1,334 @@
+{
+  "cluster": "online_marketplace",
+  "description": "Wave 14 Batch 11: source/omaha/networking/online/online_marketplace.cpp (46 funcs, 7980B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_marketplace.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_marketplace.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_online_marketplace_enumerate_offers_task",
+      "symbol": "??0c_online_marketplace_enumerate_offers_task@@QAA@XZ",
+      "rva": "0x84C15468",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "merged_84C154E0",
+      "symbol": "merged_84C154E0",
+      "rva": "0x84C154E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "1c_online_marketplace_enumerate_offers_task",
+      "symbol": "??1c_online_marketplace_enumerate_offers_task@@UAA@XZ",
+      "rva": "0x84C15528",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "initialize@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?initialize@c_online_marketplace_enumerate_offers_task@@QAAXPBDJW4e_controller_index@@K@Z",
+      "rva": "0x84C15568",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "get_context_string@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?get_context_string@c_online_marketplace_enumerate_offers_task@@UBAPBDXZ",
+      "rva": "0x84C15638",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "start@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?start@c_online_marketplace_enumerate_offers_task@@UAAKPAX@Z",
+      "rva": "0x84C15648",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "success@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?success@c_online_marketplace_enumerate_offers_task@@UAAXK@Z",
+      "rva": "0x84C15888",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "cleanup@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?cleanup@c_online_marketplace_enumerate_offers_task@@AAAXXZ",
+      "rva": "0x84C15A68",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "complete@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?complete@c_online_marketplace_enumerate_offers_task@@UAAXXZ",
+      "rva": "0x84C15AC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "reset@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?reset@c_online_marketplace_enumerate_offers_task@@UAAXXZ",
+      "rva": "0x84C15B10",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "is_result_successful@c_online_marketplace_enumerate_offers_task",
+      "symbol": "?is_result_successful@c_online_marketplace_enumerate_offers_task@@UAA_NKKK@Z",
+      "rva": "0x84C15B90",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "0c_online_marketplace_enumerate_assets_task",
+      "symbol": "??0c_online_marketplace_enumerate_assets_task@@QAA@XZ",
+      "rva": "0x84C15C10",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "merged_84C15C88",
+      "symbol": "merged_84C15C88",
+      "rva": "0x84C15C88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "1c_online_marketplace_enumerate_assets_task",
+      "symbol": "??1c_online_marketplace_enumerate_assets_task@@UAA@XZ",
+      "rva": "0x84C15CD0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "initialize@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?initialize@c_online_marketplace_enumerate_assets_task@@QAAXPBDJW4e_controller_index@@@Z",
+      "rva": "0x84C15D10",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "get_context_string@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?get_context_string@c_online_marketplace_enumerate_assets_task@@UBAPBDXZ",
+      "rva": "0x84C15DD0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "start@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?start@c_online_marketplace_enumerate_assets_task@@UAAKPAX@Z",
+      "rva": "0x84C15DE0",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "success@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?success@c_online_marketplace_enumerate_assets_task@@UAAXK@Z",
+      "rva": "0x84C16010",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "cleanup@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?cleanup@c_online_marketplace_enumerate_assets_task@@AAAXXZ",
+      "rva": "0x84C16260",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "complete@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?complete@c_online_marketplace_enumerate_assets_task@@UAAXXZ",
+      "rva": "0x84C162B8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "reset@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?reset@c_online_marketplace_enumerate_assets_task@@UAAXXZ",
+      "rva": "0x84C16308",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "is_result_successful@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?is_result_successful@c_online_marketplace_enumerate_assets_task@@UAA_NKKK@Z",
+      "rva": "0x84C16388",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "0c_online_marketplace_consume_asset_task",
+      "symbol": "??0c_online_marketplace_consume_asset_task@@QAA@XZ",
+      "rva": "0x84C16408",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "merged_84C16460",
+      "symbol": "merged_84C16460",
+      "rva": "0x84C16460",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "1c_online_marketplace_consume_asset_task",
+      "symbol": "??1c_online_marketplace_consume_asset_task@@UAA@XZ",
+      "rva": "0x84C164A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "initialize@c_online_marketplace_consume_asset_task",
+      "symbol": "?initialize@c_online_marketplace_consume_asset_task@@QAAXPBDJW4e_controller_index@@PBU_XMARKETPLACE_ASSET@@@Z",
+      "rva": "0x84C164E0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "get_context_string@c_online_marketplace_consume_asset_task",
+      "symbol": "?get_context_string@c_online_marketplace_consume_asset_task@@UBAPBDXZ",
+      "rva": "0x84C16598",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "start@c_online_marketplace_consume_asset_task",
+      "symbol": "?start@c_online_marketplace_consume_asset_task@@UAAKPAX@Z",
+      "rva": "0x84C165A8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "0c_online_marketplace_purchase_task",
+      "symbol": "??0c_online_marketplace_purchase_task@@QAA@XZ",
+      "rva": "0x84C16618",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "merged_84C16698",
+      "symbol": "merged_84C16698",
+      "rva": "0x84C16698",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "1c_online_marketplace_purchase_task",
+      "symbol": "??1c_online_marketplace_purchase_task@@UAA@XZ",
+      "rva": "0x84C166E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "initialize@c_online_marketplace_purchase_task",
+      "symbol": "?initialize@c_online_marketplace_purchase_task@@QAAXPBDJW4e_controller_index@@W4e_entry_point@1@PB_KJ@Z",
+      "rva": "0x84C16718",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "get_context_string@c_online_marketplace_purchase_task",
+      "symbol": "?get_context_string@c_online_marketplace_purchase_task@@UBAPBDXZ",
+      "rva": "0x84C168A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "start@c_online_marketplace_purchase_task",
+      "symbol": "?start@c_online_marketplace_purchase_task@@UAAKPAX@Z",
+      "rva": "0x84C168B8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "success@c_online_marketplace_purchase_task",
+      "symbol": "?success@c_online_marketplace_purchase_task@@UAAXK@Z",
+      "rva": "0x84C16950",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x851098F0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85109990",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x851099C0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85109BA0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85109BB8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85109F38",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8510A068",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8510A080",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8510A0F0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x8510A1B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8510A1E8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/online_marketplace.cpp"
+    }
+  ]
+}

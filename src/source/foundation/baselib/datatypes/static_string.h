@@ -267,6 +267,7 @@ public:
     {
         set(string);
     }
+    c_static_string(wchar_t const * string);
 };
 
 class c_string_builder : public s_static_string<256>

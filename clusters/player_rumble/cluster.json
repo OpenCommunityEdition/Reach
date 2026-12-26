@@ -1,0 +1,380 @@
+{
+  "cluster": "player_rumble",
+  "description": "Wave 14 Batch 11: source/omaha/game/player_rumble.cpp (52 funcs, 8420B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rumble.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/player_effects.h",
+    "src/source/omaha/game/player_rumble.h",
+    "src/source/omaha/input/input.h",
+    "src/source/omaha/main/main_time.h",
+    "src/source/omaha/simulation/simulation.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_rumble_globals_allocator",
+      "symbol": "?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z",
+      "rva": "0x832B1C78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_initialize",
+      "symbol": "?rumble_initialize@@YAXXZ",
+      "rva": "0x832B1C90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_dispose",
+      "symbol": "?rumble_dispose@@YAXXZ",
+      "rva": "0x832B1CD8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_initialize_for_new_map",
+      "symbol": "?rumble_initialize_for_new_map@@YAXXZ",
+      "rva": "0x832B1CE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_dispose_from_old_map",
+      "symbol": "?rumble_dispose_from_old_map@@YAXXZ",
+      "rva": "0x832B1D18",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_clear_scripted_effect",
+      "symbol": "?rumble_player_clear_scripted_effect@@YAXXZ",
+      "rva": "0x832B1D38",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_set_scripted_values",
+      "symbol": "?rumble_player_set_scripted_values@@YAXMM@Z",
+      "rva": "0x832B1D88",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_set_scripted_values_for_player",
+      "symbol": "?rumble_player_set_scripted_values_for_player@@YAXJMM@Z",
+      "rva": "0x832B1DC0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_get",
+      "symbol": "?rumble_get@@YAPAUplayer_rumble_datum@@W4e_output_user_index@@@Z",
+      "rva": "0x832B1E38",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_set_scripted_scale",
+      "symbol": "?rumble_player_set_scripted_scale@@YAXM@Z",
+      "rva": "0x832B1F20",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_update",
+      "symbol": "?rumble_update@@YAXM@Z",
+      "rva": "0x832B1F40",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_impulse",
+      "symbol": "?rumble_player_impulse@@YAXW4e_output_user_index@@JMPBUs_area_control_datum@@@Z",
+      "rva": "0x832B21B8",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_find_available_impulse_index",
+      "symbol": "?rumble_find_available_impulse_index@@YAJW4e_output_user_index@@@Z",
+      "rva": "0x832B2330",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_clear",
+      "symbol": "?rumble_player_clear@@YAXW4e_output_user_index@@@Z",
+      "rva": "0x832B2460",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_clear_all",
+      "symbol": "?rumble_player_clear_all@@YAXXZ",
+      "rva": "0x832B2510",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_clear_all_now",
+      "symbol": "?rumble_clear_all_now@@YAXXZ",
+      "rva": "0x832B2560",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_player_continuous",
+      "symbol": "?rumble_player_continuous@@YAXW4e_output_user_index@@MM@Z",
+      "rva": "0x832B25A0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_calculate",
+      "symbol": "?rumble_calculate@@YA?AUrumble_data@@PBUplayer_rumble_datum@@@Z",
+      "rva": "0x832B25F0",
+      "size_bytes": 1544,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "rumble_handle_deleted_object",
+      "symbol": "?rumble_handle_deleted_object@@YAXJ@Z",
+      "rva": "0x832B2BF8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x832B2C90",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x832B2D60",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x832B2DE8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x832B2E40",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x832B2E90",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x832B2EC8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_rumble_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x832B2FB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FA3128",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FA3158",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FA3188",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FA32F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FA3320",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FA3350",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FA3380",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FA33B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FA33E0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FA3410",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FA3440",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FA34E0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FA3510",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FA36F0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FA3708",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FA3A88",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FA3BB8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FA3BD0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FA3C40",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84FA3D08",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Eg_rumble_globals_allocator",
+      "symbol": "??__Eg_rumble_globals_allocator@@YAXXZ",
+      "rva": "0x84FA3DE8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Erumble_frequency_definition_struct_vtable_shim",
+      "symbol": "??__Erumble_frequency_definition_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FA3E20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Erumble_definition_struct_vtable_shim",
+      "symbol": "??__Erumble_definition_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FA3E58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Erumble_struct_definition_vtable_shim",
+      "symbol": "??__Erumble_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA3E90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Elegacy_rumble_vtable_shim",
+      "symbol": "??__Elegacy_rumble_vtable_shim@@YAXXZ",
+      "rva": "0x84FA3EC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    },
+    {
+      "name": "__Fg_rumble_globals_allocator",
+      "symbol": "??__Fg_rumble_globals_allocator@@YAXXZ",
+      "rva": "0x85180380",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rumble.cpp"
+    }
+  ]
+}

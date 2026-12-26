@@ -57,6 +57,10 @@ static c_enum<e_remappable_button, char, 0, k_remappable_button_count> const k_r
 
 /* ---------- definitions */
 
+enum e_player_color_index;
+enum e_button_presets;
+enum e_joystick_presets;
+enum e_look_sensitivity;
 enum e_campaign_game_mode;
 enum e_campaign_difficulty_level;
 
@@ -111,7 +115,13 @@ public:
     void get_social_preferences(s_network_social_preferences * out_preferences) const;
     void set_social_preferences(s_network_social_preferences const * preferences, bool save);
 
+    e_player_color_index get_primary_change_color(void) const;
+    e_button_presets get_button_preset(void) const;
+    e_joystick_presets get_joystick_preset(void) const;
+    e_look_sensitivity get_look_sensitivity(void) const;
     bool get_controller_look_inverted(void) const;
+    bool get_controller_flight_stick_aircraft_controls(void) const;
+    bool get_controller_crouch_lock_enabled(void) const;
     void set_controller_look_inverted(bool inverted, bool mark_dirty);
     bool get_controller_auto_center_look(void) const;
     bool get_controller_southpaw(void) const;

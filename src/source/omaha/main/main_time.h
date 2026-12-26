@@ -17,6 +17,7 @@ extern long main_time_get_absolute_rate(void);
 extern float main_time_compute_frame_rate_average(void);
 
 extern void main_time_frame_rate_display(void);
+extern bool main_time_halted(void);
 
 /* ---------- globals */
 

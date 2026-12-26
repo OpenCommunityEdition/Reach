@@ -22,6 +22,7 @@ public:
 
 protected:
     c_event_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);
+    c_event_component(s_cui_component_description const * description, c_cui_object_property_table * property_table, long event_name);
     c_event_component(c_event_component const & other);
 
     long m_event_name; // +0x38

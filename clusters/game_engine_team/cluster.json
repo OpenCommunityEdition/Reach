@@ -1,0 +1,852 @@
+{
+  "cluster": "game_engine_team",
+  "description": "Game engine team management and team designator mapping (120 functions, 22336B .text) (120 functions, 22336B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_team.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_team.h"
+  ],
+  "functions": [
+    {
+      "name": "game_engine_is_team_valid",
+      "symbol": "?game_engine_is_team_valid@@YA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830d0458",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_is_team_active",
+      "symbol": "?game_engine_is_team_active@@YA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830d04d8",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_is_team_ever_active",
+      "symbol": "?game_engine_is_team_ever_active@@YA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830d0620",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_player_is_enemy",
+      "symbol": "?game_engine_player_is_enemy@@YA_NJJ@Z",
+      "rva": "0x830d06b0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_is_enemy",
+      "symbol": "?game_engine_team_is_enemy@@YA_NW4e_multiplayer_team@@0@Z",
+      "rva": "0x830d0728",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_designator_is_enemy",
+      "symbol": "?game_engine_team_designator_is_enemy@@YA_NW4e_multiplayer_team_designator@@0@Z",
+      "rva": "0x830d0790",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_get_available_teams",
+      "symbol": "?game_engine_get_available_teams@@YA?AV?$c_flags@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x830d07e8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_designator_is_valid",
+      "symbol": "?game_engine_team_designator_is_valid@@YA_NW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x830d0850",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_designator_to_team_index",
+      "symbol": "?game_engine_team_designator_to_team_index@@YA?AW4e_multiplayer_team@@W4e_multiplayer_team_designator@@@Z",
+      "rva": "0x830d0888",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_index_to_team_designator",
+      "symbol": "?game_engine_team_index_to_team_designator@@YA?AW4e_multiplayer_team_designator@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d0928",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_build_valid_team_mapping",
+      "symbol": "?game_engine_build_valid_team_mapping@@YAXXZ",
+      "rva": "0x830d0a38",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_build_teams",
+      "symbol": "?game_engine_build_teams@@YAXXZ",
+      "rva": "0x830d0bd0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_handle_new_team_mapping",
+      "symbol": "?game_engine_handle_new_team_mapping@@YAXXZ",
+      "rva": "0x830d0c40",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_is_team_designator_valid",
+      "symbol": "?game_engine_is_team_designator_valid@@YA_NW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x830d0cd0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_next_active_team",
+      "symbol": "?game_engine_next_active_team@@YA?AW4e_multiplayer_team@@W41@@Z",
+      "rva": "0x830d0d30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_next_team_internal",
+      "symbol": "?game_engine_next_team_internal@@YA?AW4e_multiplayer_team@@W41@_N@Z",
+      "rva": "0x830d0d60",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_next_inactive_team",
+      "symbol": "?game_engine_next_inactive_team@@YA?AW4e_multiplayer_team@@W41@@Z",
+      "rva": "0x830d0df0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_recompute_active_teams",
+      "symbol": "?game_engine_recompute_active_teams@@YAXXZ",
+      "rva": "0x830d0e20",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_get_any_player_from_team",
+      "symbol": "?game_engine_get_any_player_from_team@@YAJW4e_multiplayer_team@@@Z",
+      "rva": "0x830d1120",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_is_out_of_lives",
+      "symbol": "?game_engine_team_is_out_of_lives@@YA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830d11e0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_get_number_of_shared_lives",
+      "symbol": "?game_engine_team_get_number_of_shared_lives@@YAJW4e_multiplayer_team@@@Z",
+      "rva": "0x830d12e0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_teams_use_one_shared_life",
+      "symbol": "?game_engine_teams_use_one_shared_life@@YA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830d1388",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_teams_get_number_of_players",
+      "symbol": "?game_engine_teams_get_number_of_players@@YAJW4e_multiplayer_team@@@Z",
+      "rva": "0x830d14f8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_teams_get_number_of_players_alive",
+      "symbol": "?game_engine_teams_get_number_of_players_alive@@YAJW4e_multiplayer_team@@@Z",
+      "rva": "0x830d15b8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_teams_player_can_change_teams",
+      "symbol": "?game_engine_teams_player_can_change_teams@@YA_NJ@Z",
+      "rva": "0x830d16a0",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_team_changing_setting@c_game_engine_social_options",
+      "symbol": "?get_team_changing_setting@c_game_engine_social_options@@QBA?AW4e_team_changing_type@@XZ",
+      "rva": "0x830d18d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_has_teams",
+      "symbol": "?game_engine_variant_has_teams@@YA_NPBVc_game_variant@@@Z",
+      "rva": "0x830d1900",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_teams_enabled@c_game_engine_miscellaneous_options",
+      "symbol": "?get_teams_enabled@c_game_engine_miscellaneous_options@@QBA_NXZ",
+      "rva": "0x830d1990",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_maximum_team_count",
+      "symbol": "?game_engine_variant_get_maximum_team_count@@YAJPBVc_game_variant@@W4e_map_id@@@Z",
+      "rva": "0x830d19c0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_is_observer_allowed",
+      "symbol": "?game_engine_variant_is_observer_allowed@@YA_NPBVc_game_variant@@@Z",
+      "rva": "0x830d1aa8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_observers_enabled@c_game_engine_social_options",
+      "symbol": "?get_observers_enabled@c_game_engine_social_options@@QBA_NXZ",
+      "rva": "0x830d1b28",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_model_override_type",
+      "symbol": "?game_engine_variant_get_model_override_type@@YAXPBVc_game_variant@@PAV?$c_enum@W4e_game_engine_team_options_model_override_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830d1b38",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_team_options@c_game_engine_base_variant",
+      "symbol": "?get_team_options@c_game_engine_base_variant@@QBAPBVc_game_engine_team_options@@XZ",
+      "rva": "0x830d1c10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_designator_switch_type",
+      "symbol": "?game_engine_variant_get_designator_switch_type@@YAXPBVc_game_variant@@PAV?$c_enum@W4e_game_engine_team_options_designator_switch_type@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830d1c20",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_team_model_choice",
+      "symbol": "?game_engine_variant_get_team_model_choice@@YAXPBVc_game_variant@@W4e_multiplayer_team@@PAV?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830d1cf8",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_team_initial_designator",
+      "symbol": "?game_engine_variant_get_team_initial_designator@@YAXPBVc_game_variant@@W4e_multiplayer_team@@PAV?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@Z",
+      "rva": "0x830d1eb0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_uses_fireteams",
+      "symbol": "?game_engine_variant_uses_fireteams@@YA_NPBVc_game_variant@@@Z",
+      "rva": "0x830d1ff8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_team_fireteam_count",
+      "symbol": "?game_engine_variant_get_team_fireteam_count@@YAJPBVc_game_variant@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d2088",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_available_team_count",
+      "symbol": "?game_engine_variant_get_available_team_count@@YAJPBVc_game_variant@@@Z",
+      "rva": "0x830d2180",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_available",
+      "symbol": "?game_engine_variant_team_available@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d21f8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_available_internal",
+      "symbol": "?game_engine_variant_team_available_internal@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@_N@Z",
+      "rva": "0x830d2230",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_try_and_get_team_available",
+      "symbol": "?game_engine_variant_try_and_get_team_available@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d2368",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_first_available_team",
+      "symbol": "?game_engine_variant_get_first_available_team@@YA_NPBVc_game_variant@@PAW4e_multiplayer_team@@@Z",
+      "rva": "0x830d23a0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_next_available_team",
+      "symbol": "?game_engine_variant_get_next_available_team@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@PAW42@@Z",
+      "rva": "0x830d24e0",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_description",
+      "symbol": "?game_engine_variant_team_get_description@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@PAV?$c_static_wchar_string@$0BAA@@@@Z",
+      "rva": "0x830d2618",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_team_get_designator",
+      "symbol": "?game_engine_team_get_designator@@YA?AW4e_multiplayer_team_designator@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d2788",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_model",
+      "symbol": "?game_engine_variant_team_get_model@@YAXPBVc_game_variant@@W4e_multiplayer_team@@V?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@PAV3@@Z",
+      "rva": "0x830d27c8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_model",
+      "symbol": "?game_engine_variant_team_get_model@@YAXPBVc_game_variant@@W4e_multiplayer_team@@W4e_multiplayer_team_designator@@V?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@PAV4@@Z",
+      "rva": "0x830d28c8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_model_for_initial_designator",
+      "symbol": "?game_engine_variant_team_get_model_for_initial_designator@@YAXPBVc_game_variant@@W4e_multiplayer_team@@V?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@PAV3@@Z",
+      "rva": "0x830d29a8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_visible_model_and_team",
+      "symbol": "?game_engine_variant_team_get_visible_model_and_team@@YAXPBVc_game_variant@@W4e_multiplayer_team@@V?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@PAW42@PAV3@@Z",
+      "rva": "0x830d2a98",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_color_override",
+      "symbol": "?game_engine_variant_team_get_color_override@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@PATrgb_color@@@Z",
+      "rva": "0x830d2c30",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_ui_text_tint_color_override",
+      "symbol": "?game_engine_variant_team_get_ui_text_tint_color_override@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@_NPATargb_color@@@Z",
+      "rva": "0x830d2d30",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_ui_bitmap_tint_color_override",
+      "symbol": "?game_engine_variant_team_get_ui_bitmap_tint_color_override@@YA_NPBVc_game_variant@@W4e_multiplayer_team@@_NPATargb_color@@@Z",
+      "rva": "0x830d2ea0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_variant_team_get_initial_designator",
+      "symbol": "?game_engine_variant_team_get_initial_designator@@YA?AW4e_multiplayer_team_designator@@PBVc_game_variant@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d3010",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_build_random_team_mapping",
+      "symbol": "?game_engine_build_random_team_mapping@@YAXXZ",
+      "rva": "0x830d3198",
+      "size_bytes": 1404,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "E@YAAAW4e_multiplayer_team_designator",
+      "symbol": "??E@YAAAW4e_multiplayer_team_designator@@AAW40@@Z",
+      "rva": "0x830d3718",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_try_and_randomly_map_game_team",
+      "symbol": "?game_engine_try_and_randomly_map_game_team@@YA?AW4e_multiplayer_team@@W41@ABV?$c_flags@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@_N@Z",
+      "rva": "0x830d3738",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "game_engine_build_initial_teams",
+      "symbol": "?game_engine_build_initial_teams@@YAXXZ",
+      "rva": "0x830d3a48",
+      "size_bytes": 984,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_team_model_for_designator",
+      "symbol": "?get_team_model_for_designator@@YAXPBVc_game_variant@@W4e_multiplayer_team@@W4e_multiplayer_team_designator@@V?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@PAV4@@Z",
+      "rva": "0x830d3e20",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAA@V?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830d3f28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_game_engine_team_options_model_override_type@@E$0A@$04Us_default_enum_string_resolver@@@@QBA_NW4e_game_engine_team_options_model_override_type@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_game_engine_team_options_model_override_type@@E$0A@$04Us_default_enum_string_resolver@@@@QBA_NW4e_game_engine_team_options_model_override_type@@@Z",
+      "rva": "0x830d3f68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_team_changing_type@@F$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_team_changing_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_team_changing_type@@F$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_team_changing_type@@XZ",
+      "rva": "0x830d3f90",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "count@c_string_table",
+      "symbol": "?count@?$c_string_table@$00$0CA@@@QBAJXZ",
+      "rva": "0x830d3fa8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@D$08@@QAAXABD@Z",
+      "rva": "0x830d3fb8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAXW4e_multiplayer_team@@_N@Z",
+      "rva": "0x830d4000",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "count_set@c_flags_no_init",
+      "symbol": "?count_set@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x830d40d8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_highest_bit_set@c_flags_no_init",
+      "symbol": "?get_highest_bit_set@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_team@@XZ",
+      "rva": "0x830d4150",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_lowest_bit_set@c_flags_no_init",
+      "symbol": "?get_lowest_bit_set@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_team@@XZ",
+      "rva": "0x830d4180",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??9?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "symbol": "??9?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x830d4280",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??I?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??I?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x830d42b0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??_5?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??_5?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x830d4308",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "and_not@c_flags_no_init",
+      "symbol": "?and_not@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAXPBV1@@Z",
+      "rva": "0x830d43a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830d43e0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??9?$c_flags_no_init@W4e_multiplayer_team_designator@@G$08Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "symbol": "??9?$c_flags_no_init@W4e_multiplayer_team_designator@@G$08Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x830d4460",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_game_engine_team_options_team_flags@@E$03Us_default_enum_string_resolver@@@@QBA_NW4e_game_engine_team_options_team_flags@@@Z",
+      "rva": "0x830d4490",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get@c_string_table",
+      "symbol": "?get@?$c_string_table@$00$0CA@@@QBAPBUutf8@@W4e_language@@J@Z",
+      "rva": "0x830d4548",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??$?AW4e_multiplayer_team@@@?$s_static_array@Vc_game_engine_team_options_team@@$07@@QBAABVc_game_engine_team_options_team@@W4e_multiplayer_team@@@Z",
+      "symbol": "??$?AW4e_multiplayer_team@@@?$s_static_array@Vc_game_engine_team_options_team@@$07@@QBAABVc_game_engine_team_options_team@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d45e0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "set_utf8@c_static_wchar_string",
+      "symbol": "?set_utf8@?$c_static_wchar_string@$0BAA@@@QAAXPBUutf8@@@Z",
+      "rva": "0x830d4668",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "is_empty@c_static_wchar_string",
+      "symbol": "?is_empty@?$c_static_wchar_string@$0BAA@@@QBA_NXZ",
+      "rva": "0x830d46a0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??$?AW4e_multiplayer_team@@@?$s_static_array@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$07@@QAAAAV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@W4e_multiplayer_team@@@Z",
+      "symbol": "??$?AW4e_multiplayer_team@@@?$s_static_array@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$07@@QAAAAV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830d46f8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??$?AW4e_multiplayer_team_designator@@@?$s_static_array@D$08@@QAAAADW4e_multiplayer_team_designator@@@Z",
+      "symbol": "??$?AW4e_multiplayer_team_designator@@@?$s_static_array@D$08@@QAAAADW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x830d4780",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get@c_string_buffer",
+      "symbol": "?get@?$c_string_buffer@$0CA@@@QBAPBUutf8@@J@Z",
+      "rva": "0x830d4808",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830d4898",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "get_highest_bit_set_in_range@c_flags_no_init",
+      "symbol": "?get_highest_bit_set_in_range@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AW4e_multiplayer_team@@W42@0@Z",
+      "rva": "0x830d48b0",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "and_not_range@c_flags_no_init",
+      "symbol": "?and_not_range@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAXPBV1@W4e_multiplayer_team@@1@Z",
+      "rva": "0x830d4a40",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_game_engine_team_options_team_flags@@E$03Us_default_enum_string_resolver@@@@SA_NW4e_game_engine_team_options_team_flags@@@Z",
+      "rva": "0x830d4ab0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_game_engine_team_options_team_flags@@E$03Us_default_enum_string_resolver@@@@CAEW4e_game_engine_team_options_team_flags@@@Z",
+      "rva": "0x830d4af8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??$?AW4e_language@@@?$s_static_array@V?$s_static_array@F$00@@$0M@@@QBAABV?$s_static_array@F$00@@W4e_language@@@Z",
+      "symbol": "??$?AW4e_language@@@?$s_static_array@V?$s_static_array@F$00@@$0M@@@QBAABV?$s_static_array@F$00@@W4e_language@@@Z",
+      "rva": "0x830d4b18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@F$00@@QBAABFJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@F$00@@QBAABFJ@Z",
+      "rva": "0x830d4ba0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "valid@W4e_multiplayer_team",
+      "symbol": "??$valid@W4e_multiplayer_team@@@?$s_static_array@Vc_game_engine_team_options_team@@$07@@SA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830d4c28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "valid@W4e_multiplayer_team",
+      "symbol": "??$valid@W4e_multiplayer_team@@@?$s_static_array@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$07@@SA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830d4c68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "valid@W4e_multiplayer_team_designator",
+      "symbol": "??$valid@W4e_multiplayer_team_designator@@@?$s_static_array@D$08@@SA_NW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x830d4ca8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Uutf8@@$0CA@@@QBAABUutf8@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Uutf8@@$0CA@@@QBAABUutf8@@J@Z",
+      "rva": "0x830d4ce8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "test_range@c_flags_no_init",
+      "symbol": "?test_range@?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA_NW4e_multiplayer_team@@0@Z",
+      "rva": "0x830d4d70",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??S?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AV0@XZ",
+      "symbol": "??S?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AV0@XZ",
+      "rva": "0x830d4e58",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??U?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??U?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x830d4eb8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "??_4?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??_4?$c_flags_no_init@W4e_multiplayer_team@@G$07Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x830d4f10",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "valid@W4e_language",
+      "symbol": "??$valid@W4e_language@@@?$s_static_array@V?$s_static_array@F$00@@$0M@@@SA_NW4e_language@@@Z",
+      "rva": "0x830d4fb0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@F$00@@SA_NJ@Z",
+      "rva": "0x830d4ff0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Uutf8@@$0CA@@@SA_NJ@Z",
+      "rva": "0x830d5030",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f720c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f720f0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f72190",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f721c0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f723a0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f723b8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f72738",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f72868",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f72880",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f728f0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f729b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f729f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f72a28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f72a58",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f72bc0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f72bf0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f72c20",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f72c50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f72c80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f72cb0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp"
+    }
+  ]
+}

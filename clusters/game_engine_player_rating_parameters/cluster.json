@@ -1,0 +1,131 @@
+{
+  "cluster": "game_engine_player_rating_parameters",
+  "description": "Player rating parameters of a megalo variant: defaults, validation, encoding (17 functions, 1872B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_player_rating_parameters.h"
+  ],
+  "functions": [
+    {
+      "name": "clear@s_game_engine_player_rating_parameters",
+      "symbol": "?clear@s_game_engine_player_rating_parameters@@QAAXXZ",
+      "rva": "0x8343c708",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "initialize_to_default@s_game_engine_player_rating_parameters",
+      "symbol": "?initialize_to_default@s_game_engine_player_rating_parameters@@QAAXXZ",
+      "rva": "0x8343c740",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "is_valid@s_game_engine_player_rating_parameters",
+      "symbol": "?is_valid@s_game_engine_player_rating_parameters@@QBA_NXZ",
+      "rva": "0x8343c7f8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "get_megalo_custom_stat_parameter_weight@s_game_engine_player_rating_parameters",
+      "symbol": "?get_megalo_custom_stat_parameter_weight@s_game_engine_player_rating_parameters@@QBAMJ@Z",
+      "rva": "0x8343c8b8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "set_megalo_custom_stat_parameter_weight@s_game_engine_player_rating_parameters",
+      "symbol": "?set_megalo_custom_stat_parameter_weight@s_game_engine_player_rating_parameters@@QAAXJM@Z",
+      "rva": "0x8343c948",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "encode@s_game_engine_player_rating_parameters",
+      "symbol": "?encode@s_game_engine_player_rating_parameters@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8343c9e0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "decode@s_game_engine_player_rating_parameters",
+      "symbol": "?decode@s_game_engine_player_rating_parameters@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8343ca70",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "set_memory@s_static_array",
+      "symbol": "?set_memory@?$s_static_array@M$0P@@@QAAXJ@Z",
+      "rva": "0x8343cb00",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8343cbe0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8343cbf8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@M$0P@@@QAAAAMJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@M$0P@@@QAAAAMJ@Z",
+      "rva": "0x8343cc60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "write_flags@V",
+      "symbol": "??$write_flags@V?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343cce8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "read_flags@V",
+      "symbol": "??$read_flags@V?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8343cd30",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x8343cd78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x8343cd88",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x8343ce10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_game_engine_player_rating_flags@@@Z",
+      "rva": "0x8343ce40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp"
+    }
+  ]
+}

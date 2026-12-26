@@ -82,6 +82,13 @@ extern visibility_cluster const * visibility_region_get_cluster(s_visibility_reg
 extern visibility_volume const * visibility_region_get_cluster_volume(s_visibility_region const * region, visibility_cluster const * cluster, long projection_index, long cluster_volume_index);
 extern long visibility_volume_test_box(visibility_volume const * volume, real_rectangle3d const * bounds, bool test_frustum_against_cube);
 
+inline void FastIntersectSpherePlane(FXMVECTOR center, FXMVECTOR radius, FXMVECTOR plane, XMVECTOR & outside, XMVECTOR & inside)
+{
+    XMVECTOR dist = XMVector4Dot(center, plane);
+    outside = XMVectorGreater(dist, radius);
+    inside = XMVectorLess(dist, -radius);
+}
+
 inline long visibility_volume_test_sphere(visibility_volume const * volume, real_point3d const * point, float radius)
 {
     XMVECTOR center = XMVectorSet(point->x, point->y, point->z, 1.0f);

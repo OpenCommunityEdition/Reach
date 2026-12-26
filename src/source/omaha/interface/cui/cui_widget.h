@@ -27,7 +27,7 @@ protected:
     void * m_widget_flags;
     long m_widget_state;
     long m_widget_layer;
-    long m_widget_padding[3];
+    long m_widget_padding[2];
     c_cui_animated_value<argb_color> m_tint_color;
     c_cui_animated_value<float> m_opacity;
 };

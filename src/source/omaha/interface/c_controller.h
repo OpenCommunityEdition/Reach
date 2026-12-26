@@ -12,6 +12,12 @@
 
 /* ---------- constants */
 
+enum e_controller_state_flags
+{
+    _controller_state_flag_unsigned_in_user = 2,
+    k_controller_state_flag_count = 21
+};
+
 enum e_controller_monitor_flags
 {
     _controller_monitor_signed_in_to_live_bit = 0,
@@ -24,6 +30,9 @@ enum e_controller_monitor_flags
 
 enum e_window_index;
 struct s_player_identifier;
+enum e_achievement;
+class c_achievements_enumerate_overlapped_task;
+class c_achievement_write_overlapped_task;
 
 struct s_controller_tab_state
 {
@@ -34,6 +43,9 @@ struct s_controller_tab_state
 
 class c_controller_interface
 {
+    friend class c_achievements_enumerate_overlapped_task;
+    friend class c_achievement_write_overlapped_task;
+
 public:
     bool in_use(void) const;
     unsigned __int64 get_hash_bits(long bit_count);
@@ -57,6 +69,7 @@ public:
     c_player_profile_interface * get_player_profile_interface_writable(void);
     c_player_profile_interface const * get_player_profile_interface(void) const;
     bool player_profile_interface_has_valid_contents(void) const;
+    bool controller_has_achievement(e_achievement achievement) const;
 
     unsigned long get_tab_timer(e_gamepad_stick stick);
     void set_tab_timer(e_gamepad_stick stick, unsigned long timer);
@@ -64,6 +77,10 @@ public:
     void set_initial_run_tab_timer(e_gamepad_stick stick, unsigned long timer);
     int16_point2d get_last_tab(e_gamepad_stick stick);
     void set_last_tab(e_gamepad_stick stick, int16_point2d last_tab);
+
+protected:
+    void controller_reset_achievements(void);
+    void controller_grant_achievement(e_achievement achievement);
 
 private:
     unsigned char m_data[0xB68];

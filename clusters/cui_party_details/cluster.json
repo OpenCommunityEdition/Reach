@@ -1,0 +1,159 @@
+{
+  "cluster": "cui_party_details",
+  "description": "Wave 14 Batch 10: source/omaha/interface/cui/cui_party_details.cpp (21 funcs, 3644B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_party_details.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_party_details.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cui_party_details_parameters",
+      "symbol": "??0c_cui_party_details_parameters@@QAA@XZ",
+      "rva": "0x8495F680",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "0c_cui_party_details_parameters",
+      "symbol": "??0c_cui_party_details_parameters@@QAA@_KABUs_player_identifier@@@Z",
+      "rva": "0x8495F6E0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "0c_cui_party_details_parameters",
+      "symbol": "??0c_cui_party_details_parameters@@QAA@_KABUs_network_session_status_data@@@Z",
+      "rva": "0x8495F740",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "create_by_tag_index@c_cui_party_details_reference",
+      "symbol": "?create_by_tag_index@c_cui_party_details_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBVc_cui_party_details_parameters@@@Z",
+      "rva": "0x8495F7B0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_party_details_reference",
+      "symbol": "?create_by_name@c_cui_party_details_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBVc_cui_party_details_parameters@@@Z",
+      "rva": "0x8495F858",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "create@c_cui_party_details_reference",
+      "symbol": "?create@c_cui_party_details_reference@@QAA_NPAVc_cui_screen_manager@@PBUs_cui_screen_parameters@@PBVc_cui_party_details_parameters@@@Z",
+      "rva": "0x8495F900",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_cui_party_details_reference",
+      "symbol": "?do_create_pipe@c_cui_party_details_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z",
+      "rva": "0x8495F9A8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "0c_cui_party_details_pipe",
+      "symbol": "??0c_cui_party_details_pipe@@QAA@ABVc_cui_party_details_parameters@@@Z",
+      "rva": "0x8495FA20",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "merged_8495FA78",
+      "symbol": "merged_8495FA78",
+      "rva": "0x8495FA78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "1c_cui_party_details_pipe",
+      "symbol": "??1c_cui_party_details_pipe@@UAA@XZ",
+      "rva": "0x8495FAC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "cui_party_details_reference_create",
+      "symbol": "?cui_party_details_reference_create@@YA_NPAVc_cui_party_details_reference@@PAVc_cui_screen_manager@@W4e_window_index@@W4e_controller_index@@JPBVc_cui_party_details_parameters@@@Z",
+      "rva": "0x8495FAE8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "cui_party_details_reference_create",
+      "symbol": "?cui_party_details_reference_create@@YA_NPAVc_cui_party_details_reference@@PAVc_cui_screen_manager@@W4e_window_index@@W4e_controller_index@@PBVc_cui_party_details_parameters@@@Z",
+      "rva": "0x8495FB90",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85034718",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850347B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850347E8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850349C8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850349E0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85034D60",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85034E90",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85034EA8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85034F18",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp"
+    }
+  ]
+}

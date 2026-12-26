@@ -28,7 +28,22 @@ enum e_abstract_gamepad_button
     k_abstract_gamepad_button_count = 16
 };
 
+enum e_camera_panning_mode
+{
+    _camera_panning_hold_to_pan = 0U,
+    _camera_panning_toggle = 1U,
+};
+
 /* ---------- definitions */
+
+struct s_gamepad_input_preferences
+{
+    unsigned char m_pad_00[0x9C];
+    unsigned short panning;
+    unsigned char m_pad_9E[0x02];
+    float flying_camera_speed;
+    float flying_camera_thrust;
+};
 
 class c_abstract_button
 {
@@ -70,6 +85,7 @@ extern e_controller_index debug_controller_index_from_output_user_index(e_output
 extern void input_abstraction_get_player_look_angular_velocity(e_controller_index controller_index, euler_angles2d * out_velocity);
 
 extern void input_abstraction_get_input_state(e_controller_index controller_index, s_game_input_state ** out_state);
+extern void input_abstraction_get_controller_preferences(e_controller_index controller_index, s_gamepad_input_preferences * out_preferences);
 
 /* ---------- globals */
 

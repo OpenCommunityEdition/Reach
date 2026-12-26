@@ -24,6 +24,25 @@ enum e_automatic_retry_mode
 
 /* ---------- definitions */
 
+class c_downloader_url;
+
+class c_http_buffer_downloader
+{
+public:
+    c_http_buffer_downloader(void);
+    c_http_buffer_downloader(char * buffer, long buffer_length);
+    virtual ~c_http_buffer_downloader(void);
+    void set_download_buffer(char * buffer, long buffer_length);
+    bool set_url(c_downloader_url const * url);
+    e_download_status get_download_status(void) const;
+    void reset(void);
+    void update(void);
+    e_download_status get_data(char const ** out_data, long * out_data_length);
+
+private:
+    unsigned char m_data[0x68C];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -31,4 +50,3 @@ enum e_automatic_retry_mode
 /* ---------- public code */
 
 #endif // __NETWORK_HTTP_BUFFER_DOWNLOADER_H__
-

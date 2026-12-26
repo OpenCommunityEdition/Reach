@@ -6,6 +6,7 @@
 
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\interface\cui\animation\cui_animated_value.h"
+#include "omaha\interface\cui\animation\cui_animation_manager.h"
 #include "omaha\interface\cui\cui_component.h"
 #include "omaha\interface\cui\cui_object_component.h"
 #include "omaha\math\color_math.h"
@@ -15,11 +16,16 @@
 /* ---------- definitions */
 
 class c_cui_animation_manager;
+class c_cui_input_event;
+class c_cui_render_context;
+class c_shader_base_component;
 
 class c_cui_widget :
     public c_cui_object_component
 {
 public:
+    virtual ~c_cui_widget(void);
+
     bool is_enabled(void) const;
     void set_enabled(bool enabled);
     float get_opacity(void) const;
@@ -29,9 +35,26 @@ public:
     c_cui_widget * get_next_child_widget(c_cui_widget const * child) const;
 
 protected:
+    c_cui_widget(s_cui_component_description const * description, c_cui_object_property_table * property_table, unsigned long flags);
+    c_cui_widget(c_cui_widget const & other);
+
+    virtual void do_initialize(c_cui_update_context * update_context);
+    virtual void do_update(c_cui_update_context * update_context);
+    virtual bool do_is_focusable(void) const;
+    virtual bool do_dispatch_input_event(c_cui_update_context * update_context, c_cui_input_event * input_event);
+    virtual bool do_handle_input_event(c_cui_update_context * update_context, c_cui_input_event * input_event);
+    virtual void render_children(c_cui_render_context * render_context) const;
+    virtual void do_render(c_cui_render_context * render_context) const;
+
     long m_widget_flags;
     c_cui_animated_value<argb_color> m_tint_color;
     c_cui_animated_value<float> m_opacity;
+    c_cui_animated_value<float> m_left;
+    c_cui_animated_value<float> m_top;
+    c_cui_animated_value<float> m_width;
+    c_cui_animated_value<float> m_height;
+    c_shader_base_component * m_shader;
+    c_cui_animation_manager m_animation_manager;
 };
 
 /* ---------- prototypes */

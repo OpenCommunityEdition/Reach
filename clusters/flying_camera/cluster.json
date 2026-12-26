@@ -1,0 +1,346 @@
+{
+  "cluster": "flying_camera",
+  "description": "Wave 14 Batch 10: source/omaha/camera/flying_camera.cpp (47 funcs, 10088B .text)",
+  "tus": [
+    "src/source/omaha/camera/flying_camera.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/editor_director.h",
+    "src/source/omaha/camera/flying_camera.h",
+    "src/source/omaha/game/player_control.h",
+    "src/source/omaha/input/input_abstraction.h",
+    "src/source/omaha/physics/collisions.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_flying_camera",
+      "symbol": "??0c_flying_camera@@QAA@XZ",
+      "rva": "0x834999A0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "get_type@c_flying_camera",
+      "symbol": "?get_type@c_flying_camera@@UBA?AW4e_camera_mode@@XZ",
+      "rva": "0x834999E0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "get_perspective@c_flying_camera",
+      "symbol": "?get_perspective@c_flying_camera@@UBA?AW4e_director_perspective@@XZ",
+      "rva": "0x834999F0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "should_apply_player_effects@c_flying_camera",
+      "symbol": "?should_apply_player_effects@c_flying_camera@@UBA_NXZ",
+      "rva": "0x83499A00",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "set_position@c_flying_camera",
+      "symbol": "?set_position@c_flying_camera@@UAAXPBTreal_point3d@@@Z",
+      "rva": "0x83499A10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "set_forward@c_flying_camera",
+      "symbol": "?set_forward@c_flying_camera@@UAAXPBTvector3d@@@Z",
+      "rva": "0x83499A40",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "set_roll@c_flying_camera",
+      "symbol": "?set_roll@c_flying_camera@@UAAXM@Z",
+      "rva": "0x83499A78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "enable_orientation@c_flying_camera",
+      "symbol": "?enable_orientation@c_flying_camera@@UAAX_N@Z",
+      "rva": "0x83499A90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "enable_movement@c_flying_camera",
+      "symbol": "?enable_movement@c_flying_camera@@UAAX_N@Z",
+      "rva": "0x83499AC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "0c_flying_camera",
+      "symbol": "??0c_flying_camera@@QAA@W4e_output_user_index@@@Z",
+      "rva": "0x83499B00",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "update@c_flying_camera",
+      "symbol": "?update@c_flying_camera@@UAAXW4e_output_user_index@@MPAUs_observer_command@@@Z",
+      "rva": "0x83499C90",
+      "size_bytes": 4912,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "set_target@c_flying_camera",
+      "symbol": "?set_target@c_flying_camera@@UAAXJ@Z",
+      "rva": "0x8349AFC0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "set_lock_in_xy_plane@c_flying_camera",
+      "symbol": "?set_lock_in_xy_plane@c_flying_camera@@QAAX_N@Z",
+      "rva": "0x8349B068",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "set_collision@c_flying_camera",
+      "symbol": "?set_collision@c_flying_camera@@QAAX_N@Z",
+      "rva": "0x8349B0A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "get_field_of_view@c_flying_camera",
+      "symbol": "?get_field_of_view@c_flying_camera@@QBAMXZ",
+      "rva": "0x8349B0D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_flags@c_flying_camera",
+      "symbol": "?clear@?$c_flags_no_init@W4e_flags@c_flying_camera@@J$05Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8349B140",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_flags@c_flying_camera",
+      "symbol": "?test@?$c_flags_no_init@W4e_flags@c_flying_camera@@J$05Us_default_enum_string_resolver@@@@QBA_NW4e_flags@c_flying_camera@@@Z",
+      "rva": "0x8349B158",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_flags@c_flying_camera",
+      "symbol": "?set@?$c_flags_no_init@W4e_flags@c_flying_camera@@J$05Us_default_enum_string_resolver@@@@QAAXW4e_flags@c_flying_camera@@_N@Z",
+      "rva": "0x8349B200",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "toggle@?$c_flags_no_init@W4e_flags@c_flying_camera",
+      "symbol": "?toggle@?$c_flags_no_init@W4e_flags@c_flying_camera@@J$05Us_default_enum_string_resolver@@@@QAAXW4e_flags@c_flying_camera@@@Z",
+      "rva": "0x8349B2C8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_flags@c_flying_camera",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@c_flying_camera@@J$05Us_default_enum_string_resolver@@@@SA_NW4e_flags@c_flying_camera@@@Z",
+      "rva": "0x8349B360",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_flags@c_flying_camera",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@c_flying_camera@@J$05Us_default_enum_string_resolver@@@@CAJW4e_flags@c_flying_camera@@@Z",
+      "rva": "0x8349B3A8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_quarter_circle",
+      "symbol": "??__Ek_quarter_circle@@YAXXZ",
+      "rva": "0x84FD9CF8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84FD9D10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84FD9D30",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84FD9D50",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FD9E30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FD9E60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FD9E90",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FD9FF8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FDA028",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FDA058",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FDA088",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FDA0B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FDA0E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FDA118",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FDA148",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FDA1E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FDA218",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FDA3F8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FDA410",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FDA790",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FDA8C0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FDA8D8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FDA948",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84FDAA10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84FDAA40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84FDAA70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/flying_camera.cpp"
+    }
+  ]
+}

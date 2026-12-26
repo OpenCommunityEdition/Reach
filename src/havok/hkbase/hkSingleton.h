@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+template<typename T>
+class hkSingleton
+{
+public:
+    static T & getInstance();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

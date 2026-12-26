@@ -1,0 +1,209 @@
+{
+  "cluster": "cui_service_record",
+  "description": "Wave 14 Batch 10: source/omaha/interface/cui/cui_service_record.cpp (28 funcs, 3692B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_service_record.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_service_record.h",
+    "src/source/omaha/networking/logic/storage/network_http_buffer_downloader.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cui_service_record_pipe",
+      "symbol": "??0c_cui_service_record_pipe@@QAA@XZ",
+      "rva": "0x84956E60",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0s_service_record_blf_chunk",
+      "symbol": "??0s_service_record_blf_chunk@@QAA@XZ",
+      "rva": "0x84956ED0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0s_service_record",
+      "symbol": "??0s_service_record@@QAA@XZ",
+      "rva": "0x84956F20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0s_service_record_data",
+      "symbol": "??0s_service_record_data@@QAA@XZ",
+      "rva": "0x84956F50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0s_service_record_matchmaking_stats",
+      "symbol": "??0s_service_record_matchmaking_stats@@QAA@XZ",
+      "rva": "0x84956F80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_service_record_matchmaking_arena_season_stats",
+      "symbol": "??0?$s_static_array@Us_service_record_matchmaking_arena_season_stats@@$02@@QAA@XZ",
+      "rva": "0x84956FB0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0s_service_record_matchmaking_arena_season_stats",
+      "symbol": "??0s_service_record_matchmaking_arena_season_stats@@QAA@XZ",
+      "rva": "0x84956FF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??0?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats@@$07@@QAA@XZ",
+      "rva": "0x84957020",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0s_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??0s_service_record_matchmaking_hopper_arena_stats@@QAA@XZ",
+      "rva": "0x84957060",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0s_cui_service_record_parameters",
+      "symbol": "??0s_cui_service_record_parameters@@QAA@XZ",
+      "rva": "0x84957090",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "merged_849570A8",
+      "symbol": "merged_849570A8",
+      "rva": "0x849570A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "1c_cui_service_record_pipe",
+      "symbol": "??1c_cui_service_record_pipe@@UAA@XZ",
+      "rva": "0x849570F0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "0c_cui_service_record_pipe",
+      "symbol": "??0c_cui_service_record_pipe@@QAA@ABUs_cui_service_record_parameters@@@Z",
+      "rva": "0x84957128",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "set_xuid@c_cui_service_record_pipe",
+      "symbol": "?set_xuid@c_cui_service_record_pipe@@QAAX_K@Z",
+      "rva": "0x849571A8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "update_downloader@c_cui_service_record_pipe",
+      "symbol": "?update_downloader@c_cui_service_record_pipe@@AAAXXZ",
+      "rva": "0x849571F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "create_by_tag_index@c_cui_service_record_reference",
+      "symbol": "?create_by_tag_index@c_cui_service_record_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_service_record_parameters@@@Z",
+      "rva": "0x84957260",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_service_record_reference",
+      "symbol": "?create_by_name@c_cui_service_record_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_service_record_parameters@@@Z",
+      "rva": "0x84957308",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "get_pipe@c_cui_service_record_reference",
+      "symbol": "?get_pipe@c_cui_service_record_reference@@IBAPAVc_cui_service_record_pipe@@XZ",
+      "rva": "0x849573B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_cui_service_record_reference",
+      "symbol": "?do_create_pipe@c_cui_service_record_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z",
+      "rva": "0x849573D8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85031ED8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85031F78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85031FA8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85032188",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850321A0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85032520",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85032650",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85032668",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850326D8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/cui/cui_service_record.cpp"
+    }
+  ]
+}

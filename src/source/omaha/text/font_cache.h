@@ -46,6 +46,10 @@ public:
 
 /* ---------- prototypes */
 
+extern void font_cache_new(void);
+extern void font_cache_delete(void);
+extern void font_cache_idle(void);
+extern void font_cache_flush(void);
 extern bool font_cache_locked(void);
 
 /* ---------- globals */

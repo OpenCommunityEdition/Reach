@@ -21,12 +21,15 @@ struct s_jpeg_image_details
     unsigned int height;
 };
 
+#ifndef __JPEG_ERROR_H__
 struct s_jpeg_error_manager
 {
     jpeg_error_mgr error_mgr;
     jmp_buf jump_buffer;
 };
+#endif
 
+#ifndef __JPEG_MEMORY_H__
 class c_jpeg_operator
 {
 public:
@@ -38,6 +41,7 @@ public:
 protected:
     c_jpeg_allocator * m_allocator;
 };
+#endif
 
 class c_jpeg_decompressor : public c_jpeg_operator
 {

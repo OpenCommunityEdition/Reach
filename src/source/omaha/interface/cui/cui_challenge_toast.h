@@ -20,6 +20,9 @@ enum e_cui_challenge_toast_type
 
 /* ---------- definitions */
 
+class c_cui_screen_manager;
+struct s_cui_screen_parameters;
+
 struct s_cui_challenge_toast_parameters
 {
     e_controller_index controller_index;
@@ -33,15 +36,48 @@ struct s_cui_challenge_toast_parameters
     long challenge_index;
 };
 
+class c_cui_challenge_toast_parameters : public s_cui_challenge_toast_parameters
+{
+public:
+    c_cui_challenge_toast_parameters(void);
+    c_cui_challenge_toast_parameters(s_cui_challenge_toast_parameters const & parameters);
+};
+
+class c_cui_challenge_toast_pipe : public c_cui_screen_pipe
+{
+public:
+    c_cui_challenge_toast_pipe(s_cui_challenge_toast_parameters const & parameters);
+
+private:
+    c_cui_challenge_toast_parameters m_parameters;
+};
+
 class c_cui_challenge_toast_screen_reference :
     public c_cui_screen_reference
 {
+public:
+    bool create_by_tag_index(
+        c_cui_screen_manager * manager,
+        long tag_index,
+        s_cui_screen_parameters const * screen_parameters,
+        s_cui_challenge_toast_parameters const * challenge_toast_parameters);
+    bool create_by_name(
+        c_cui_screen_manager * manager,
+        long name,
+        s_cui_screen_parameters const * screen_parameters,
+        s_cui_challenge_toast_parameters const * challenge_toast_parameters);
+    bool create(
+        c_cui_screen_manager * manager,
+        s_cui_screen_parameters const * screen_parameters,
+        s_cui_challenge_toast_parameters const * challenge_toast_parameters);
+
 private:
     virtual c_cui_screen_pipe * do_create_pipe(void const * data);
 };
 
 /* ---------- prototypes */
 
+extern void cui_challenge_toast_parameters_set_defaults(s_cui_challenge_toast_parameters * parameters);
 extern bool cui_challenge_toast_reference_create(c_cui_challenge_toast_screen_reference * reference, e_controller_index controller_index, s_cui_challenge_toast_parameters const * parameters);
 
 /* ---------- globals */
@@ -49,4 +85,3 @@ extern bool cui_challenge_toast_reference_create(c_cui_challenge_toast_screen_re
 /* ---------- public code */
 
 #endif // __CUI_CHALLENGE_TOAST_H__
-

@@ -5,12 +5,63 @@
 /* ---------- headers */
 
 #include "omaha\interface\cui\cui_component.h"
+#include "omaha\interface\cui\cui_property_editor.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
 class c_cui_object_property_table;
+
+struct s_cui_object_property_table_entry
+{
+    struct s_description
+    {
+        long name;
+        e_cui_property_type type;
+        unsigned long flags;
+        void * enum_table;
+    } description;
+    long (*get_element_count_func)(void const *);
+    bool (*get_func)(void const *, long, s_cui_property_value *);
+    bool (*set_func)(void *, long, s_cui_property_value const *);
+};
+
+class c_cui_object_property_table
+{
+public:
+    c_cui_object_property_table(
+        c_cui_object_property_table * parent,
+        s_cui_object_property_table_entry * entries,
+        long entry_count);
+    c_cui_object_property_table(
+        s_cui_object_property_table_entry * entries,
+        long entry_count);
+
+    void initialize(void);
+    long get_entry_count(void) const;
+    s_cui_object_property_table_entry const * find_entry(long name, long * out_index) const;
+    s_cui_object_property_table_entry const * get_entry(long index) const;
+
+private:
+    c_cui_object_property_table * m_parent;
+    s_cui_object_property_table_entry * m_entries;
+    long m_entry_count;
+    bool m_initialized;
+};
+
+template<typename t_component>
+class c_cui_class_property_table
+{
+public:
+    static c_cui_object_property_table * get_instance(void)
+    {
+        return &g_instance;
+    }
+
+private:
+    static c_cui_object_property_table g_instance;
+};
 
 class c_cui_object_component :
     public c_cui_component
@@ -35,6 +86,42 @@ protected:
 /* ---------- prototypes */
 
 extern void cui_property_value_set_component_ptr(s_cui_property_value * value, c_cui_component * component);
+
+template<typename t_object, typename t_value, t_value (t_object::*t_getter)(void) const>
+bool cui_get_scalar_property_by_return_value(void const * object, long element_index, s_cui_property_value * out_value)
+{
+    t_object const * typed_object = static_cast<t_object const *>(object);
+    cui_property_value_set(out_value, (typed_object->*t_getter)());
+    return true;
+}
+
+template<typename t_object, typename t_value, void (t_object::*t_setter)(t_value)>
+bool cui_set_scalar_property_by_value(void * object, long element_index, s_cui_property_value const * value)
+{
+    t_object * typed_object = static_cast<t_object *>(object);
+    bool result = false;
+    t_value typed_value;
+    if (cui_property_value_get(value, &typed_value))
+    {
+        (typed_object->*t_setter)(typed_value);
+        result = true;
+    }
+    return result;
+}
+
+template<typename t_object, typename t_value, bool (t_object::*t_getter)(t_value *) const>
+bool cui_try_get_scalar_property_by_out_pointer(void const * object, long element_index, s_cui_property_value * out_value)
+{
+    t_object const * typed_object = static_cast<t_object const *>(object);
+    bool result = false;
+    t_value typed_value;
+    if ((typed_object->*t_getter)(&typed_value))
+    {
+        cui_property_value_set(out_value, typed_value);
+        result = true;
+    }
+    return result;
+}
 
 /* ---------- globals */
 

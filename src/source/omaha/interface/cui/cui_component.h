@@ -6,6 +6,7 @@
 
 #include "omaha\interface\cui\cui_binding_scope.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\interface\user_interface_memory.h"
 
 /* ---------- constants */
 
@@ -146,9 +147,22 @@ extern c_cui_component * cui_component_get_first_descendant_of_type(c_cui_compon
 extern c_cui_component * cui_component_get_first_filtered_descendant_of_type(c_cui_component * component, long type, bool (* filter)(c_cui_component const *));
 extern c_cui_component * cui_component_get_first_descendant(c_cui_component const * component, long name);
 extern c_cui_component * cui_component_replicate(c_cui_component const * component);
+extern void cui_component_destroy(c_cui_component * component);
 
 template<typename t_component_type>
 t_component_type cui_dynamic_cast(c_cui_component * component);
+
+template<typename t_component>
+c_cui_component * cui_component_create(void)
+{
+    return new("C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 552, _ui_allocation_marker) t_component();
+}
+
+template<typename t_component>
+c_cui_component * cui_component_clone(c_cui_component const * source)
+{
+    return new("C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 559, _ui_allocation_marker) t_component(*static_cast<t_component const *>(source));
+}
 
 /* ---------- globals */
 

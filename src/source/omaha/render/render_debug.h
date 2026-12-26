@@ -38,6 +38,7 @@ extern void render_debug_string(char const * string);
 extern void render_debug_string_force_simple_font(char const * string);
 extern void render_debug_point(bool immediate, union real_point3d const * point, float scale, union argb_color const * color);
 extern void render_debug_line(bool immediate, union real_point3d const * p0, union real_point3d const * p1, union argb_color const * color);
+extern void render_debug_matrix(bool immediate, struct real_matrix4x3 const * matrix, float scale);
 extern void render_debug_vector(bool immediate, union real_point3d const * point, union vector3d const * vector, float scale, union argb_color const * color);
 extern void render_debug_circle(bool immediate, union real_point3d const * center, union vector3d const * normal, float radius, union argb_color const * color);
 extern void render_debug_sphere(bool immediate, union real_point3d const * center, float radius, union argb_color const * color);

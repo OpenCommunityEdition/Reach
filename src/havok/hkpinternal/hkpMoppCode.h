@@ -1,0 +1,61 @@
+#pragma once
+#ifndef __HKPMOPPCODE_H__
+#define __HKPMOPPCODE_H__
+
+/* ---------- headers */
+
+#include "havok\hkbase\hkArrayUtil.h"
+#include "havok\hkbase\hkBaseTypes.h"
+#include "havok\hkbase\hkMemoryRouter.h"
+#include "havok\hkbase\hkReferencedObject.h"
+#include "havok\hkbase\hkVector4.h"
+
+/* ---------- definitions */
+
+class hkpMoppCode : public hkReferencedObject
+{
+public:
+    enum BuildType
+    {
+        BUILT_WITH_CHUNK_SUBDIVISION = 0,
+        BUILT_WITHOUT_CHUNK_SUBDIVISION = 1,
+        BUILD_NOT_SET = 2
+    };
+
+    struct CodeInfo
+    {
+        hkVector4 m_offset;
+    };
+
+    static inline void * operator new(unsigned int, void * p)
+    {
+        return p;
+    }
+
+    static inline void operator delete(void * p)
+    {
+        hkReferencedObject * b = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSizeAndFlags);
+    }
+
+    inline hkpMoppCode(CodeInfo const & info, hkUint8 const * data, int size)
+        : m_info(info)
+        , m_data(const_cast<hkUint8 *>(data), size, size)
+    {
+    }
+
+    virtual ~hkpMoppCode()
+    {
+    }
+
+    inline int getCodeSize() const
+    {
+        return m_data.getSize();
+    }
+
+    CodeInfo m_info;
+    hkArray<hkUint8> m_data;
+    hkEnum<BuildType, hkInt8> m_buildType;
+};
+
+#endif // __HKPMOPPCODE_H__

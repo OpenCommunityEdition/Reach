@@ -1,0 +1,140 @@
+{
+  "cluster": "cui_alert",
+  "description": "Wave 14 Batch 10: source/omaha/interface/cui/cui_alert.cpp (18 funcs, 2348B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_alert.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_alert.h",
+    "src/source/omaha/interface/cui/cui_update_context.h",
+    "src/source/omaha/interface/user_interface_widget_group.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cui_alert_parameters",
+      "symbol": "??0c_cui_alert_parameters@@QAA@XZ",
+      "rva": "0x84A1E4C8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "0s_cui_alert_parameters",
+      "symbol": "??0s_cui_alert_parameters@@QAA@XZ",
+      "rva": "0x84A1E500",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "create_by_tag_index@c_cui_alert_reference",
+      "symbol": "?create_by_tag_index@c_cui_alert_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1E540",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_alert_reference",
+      "symbol": "?create_by_name@c_cui_alert_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1E5E8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "create@c_cui_alert_reference",
+      "symbol": "?create@c_cui_alert_reference@@QAA_NPAVc_cui_screen_manager@@PBUs_cui_screen_parameters@@PBUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1E690",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_cui_alert_reference",
+      "symbol": "?do_create_pipe@c_cui_alert_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z",
+      "rva": "0x84A1E738",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "cui_alert_parameters_set_defaults",
+      "symbol": "?cui_alert_parameters_set_defaults@@YAXPAUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1E7B0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "cui_alert_parameters_load",
+      "symbol": "?cui_alert_parameters_load@@YA_NJPAUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1E8B0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "cui_alert_reference_create",
+      "symbol": "?cui_alert_reference_create@@YA_NPAVc_cui_alert_reference@@PAVc_cui_update_context@@W4e_controller_index@@J@Z",
+      "rva": "0x84A1E9B0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "cui_alert_reference_create",
+      "symbol": "?cui_alert_reference_create@@YA_NPAVc_cui_alert_reference@@PAVc_cui_update_context@@W4e_controller_index@@PBUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1EAD8",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "load_alert_parameters",
+      "symbol": "?load_alert_parameters@@YAXPBUs_gui_alert_description@@PAUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1EC38",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_gui_error_category",
+      "symbol": "??0?$c_enum@W4e_gui_error_category@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A1ECE0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_gui_error_icon",
+      "symbol": "??0?$c_enum@W4e_gui_error_icon@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A1ECF0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_gui_error_icon",
+      "symbol": "??0?$c_enum@W4e_gui_error_icon@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_gui_error_icon@@@Z",
+      "rva": "0x84A1ED00",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "0c_cui_alert_pipe",
+      "symbol": "??0c_cui_alert_pipe@@QAA@ABUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1ED20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "0c_cui_alert_parameters",
+      "symbol": "??0c_cui_alert_parameters@@QAA@ABUs_cui_alert_parameters@@@Z",
+      "rva": "0x84A1ED70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "merged_84A1EDA8",
+      "symbol": "merged_84A1EDA8",
+      "rva": "0x84A1EDA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    },
+    {
+      "name": "1c_cui_alert_pipe",
+      "symbol": "??1c_cui_alert_pipe@@UAA@XZ",
+      "rva": "0x84A1EDF0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_alert.cpp"
+    }
+  ]
+}

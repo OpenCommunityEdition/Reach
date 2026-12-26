@@ -60,7 +60,15 @@ struct _biped_definition
     unsigned char m_pad_0A0[0x110 - 0x0A0];
     s_character_physics_definition physics; // 0x110 (0x628), size 0xB8
     s_tag_block contact_points; // 0x1C8 (0x6E0)
-    unsigned char m_pad_1D4[0x2B0 - 0x1D4];
+    union
+    {
+        unsigned char m_pad_1D4[0x2B0 - 0x1D4];
+        struct
+        {
+            unsigned char pad_1D4_to_234[0x234 - 0x1D4];
+            float leap_arc_value; // 0x234 (0x74C)
+        } leaping_data;
+    };
 };
 
 struct biped_definition

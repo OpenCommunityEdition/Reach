@@ -18,6 +18,7 @@ enum e_sampler_address_mode
 enum e_sampler_filter_mode
 {
     _sampler_filter_bilinear = 2,
+    _sampler_filter_trilinear = 0,
 };
 
 /* ---------- definitions */
@@ -28,6 +29,9 @@ public:
     static void set_sampler_address_mode(long sampler_index, e_sampler_address_mode mode);
     static void set_sampler_filter_mode(long sampler_index, e_sampler_filter_mode mode);
     static void set_sampler_texture(long sampler_index, c_rasterizer_texture_ref texture);
+
+    static int g_alpha_test_reference;
+    static long x_last_sampler_textures[26];
 };
 
 /* ---------- prototypes */

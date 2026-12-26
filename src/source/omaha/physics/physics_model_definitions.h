@@ -33,6 +33,8 @@ enum e_physics_model_rigid_body_runtime_flags
 
 /* ---------- definitions */
 
+class hkReferencedObject;
+
 struct s_physics_model_node_edge_constraint
 {
     s_physics_model_constraint_reference reference; // 0x00
@@ -93,6 +95,8 @@ struct s_physics_model_constraint_bodies
 };
 
 /* ---------- prototypes */
+
+extern void update_referenced_object_definition_reference_count_and_user_data(hkReferencedObject * referenced_object);
 
 extern s_physics_model_constraint_bodies const * physics_model_constraint_reference_get_constraint_bodies(s_physics_model_definition * physics_model, s_physics_model_constraint_reference const * constraint_reference);
 

@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "interfacelib\cui_property_enum_table.h"
+#include "omaha\interface\cui\cui_property_editor.h"
 
 /* ---------- constants */
 
@@ -28,9 +29,25 @@ private:
     s_entry const * m_entries;
 };
 
+class c_cui_string_id
+{
+public:
+    c_cui_string_id(void);
+    c_cui_string_id(long value);
+    operator long(void) const;
+
+private:
+    long m_value;
+};
+
 /* ---------- prototypes */
 
+extern void cui_property_value_set(s_cui_property_value * property_value, c_cui_string_id value);
+extern bool cui_property_value_get(s_cui_property_value const * property_value, c_cui_string_id * out_value);
+
 /* ---------- globals */
+
+extern c_cui_string_id_property_enum_table g_input_event_name_enum_table;
 
 /* ---------- public code */
 

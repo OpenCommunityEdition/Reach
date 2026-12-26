@@ -1,0 +1,124 @@
+{
+  "cluster": "runtime_state",
+  "description": "Wave 14 Batch 10: source/omaha/cseries/runtime_state.cpp (16 funcs, 2060B .text)",
+  "tus": [
+    "src/source/omaha/cseries/runtime_state.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/runtime_state.h"
+  ],
+  "functions": [
+    {
+      "name": "runtime_state_shell_initialize",
+      "symbol": "?runtime_state_shell_initialize@@YAXXZ",
+      "rva": "0x82D6ECA8",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_shell_dispose",
+      "symbol": "?runtime_state_shell_dispose@@YAXXZ",
+      "rva": "0x82D6EDD0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_adjust_available_region",
+      "symbol": "?runtime_state_adjust_available_region@@YAXKK@Z",
+      "rva": "0x82D6EE60",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_initialize",
+      "symbol": "?runtime_state_initialize@@YAXXZ",
+      "rva": "0x82D6EF00",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_dispose",
+      "symbol": "?runtime_state_dispose@@YAXXZ",
+      "rva": "0x82D6EF70",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_initialize_for_new_map",
+      "symbol": "?runtime_state_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82D6EF78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_dispose_from_old_map",
+      "symbol": "?runtime_state_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82D6EF88",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_malloc_verbose",
+      "symbol": "?runtime_state_malloc_verbose@@YAPAXPBDJ00J@Z",
+      "rva": "0x82D6EF90",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_malloc_aligned_verbose",
+      "symbol": "?runtime_state_malloc_aligned_verbose@@YAPAXPBDJ00JJ@Z",
+      "rva": "0x82D6EFE0",
+      "size_bytes": 780,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "runtime_state_get_buffer_address",
+      "symbol": "?runtime_state_get_buffer_address@@YAPBXPAJ@Z",
+      "rva": "0x82D6F2F0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "align_pointer",
+      "symbol": "?align_pointer@@YAPAXPAXJ@Z",
+      "rva": "0x82D6F380",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "align_address",
+      "symbol": "?align_address@@YAKKJ@Z",
+      "rva": "0x82D6F3C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "0c_runtime_state_allocation",
+      "symbol": "??0c_runtime_state_allocation@@QAA@XZ",
+      "rva": "0x82D6F408",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "allocate@c_runtime_state_allocation",
+      "symbol": "?allocate@c_runtime_state_allocation@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82D6F448",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "deallocate@c_runtime_state_allocation",
+      "symbol": "?deallocate@c_runtime_state_allocation@@UAAXPAXPBDJ@Z",
+      "rva": "0x82D6F4A0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    },
+    {
+      "name": "__Eg_actual_runtime_state_allocation",
+      "symbol": "??__Eg_actual_runtime_state_allocation@@YAXXZ",
+      "rva": "0x84F44000",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/runtime_state.cpp"
+    }
+  ]
+}

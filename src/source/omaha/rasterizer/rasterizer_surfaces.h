@@ -92,6 +92,11 @@ public:
     static void set(long target_index, e_surface surface);
     static long get_surface_height(e_surface surface);
     static void resolve(e_surface surface, long index);
+    static void set_depth_stencil(e_surface surface);
+    static void set_depth_stencil(D3DSurface * surface);
+    static void set(long target_index, D3DSurface * surface, bool tiling_aware);
+    static float get_alpha_multiplier(long target_index);
+    static e_surface get_surface_accum_LDR(bool hdr);
 };
 
 /* ---------- prototypes */

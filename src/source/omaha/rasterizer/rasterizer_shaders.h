@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+#include "omaha\rasterizer\rasterizer_primitives.h"
+
 /* ---------- constants */
 
 enum e_vertex_buffer_usage
@@ -54,6 +57,7 @@ enum e_entry_point
 /* ---------- definitions */
 
 class c_rasterizer_vertex_buffer;
+class c_rasterizer_pixel_shader;
 union vector4d;
 
 class c_rasterizer_shaders
@@ -66,6 +70,11 @@ public:
     static bool set_vertex_stream_with_offset(c_rasterizer_vertex_buffer const * stream, unsigned long offset_in_bytes);
     static bool set_explicit_shaders(long shader_index, e_vertex_type vertex_type, e_transfer_vector_vertex_types transfer_type, e_entry_point entry_point);
     static void set_vertex_shader_constant(long start_register, long vector_count, vector4d const * constants);
+    static bool set_pixel_shader(c_rasterizer_pixel_shader const * pixel_shader, e_entry_point entry_point);
+    static void set_pixel_shader_constant(long start_register, long vector4f_count, vector4d const * constant_data)
+    {
+        c_rasterizer::get_device()->SetPixelShaderConstantF(start_register, reinterpret_cast<float const *>(constant_data), vector4f_count);
+    }
 };
 
 /* ---------- prototypes */

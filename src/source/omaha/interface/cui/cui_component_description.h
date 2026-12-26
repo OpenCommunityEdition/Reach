@@ -14,6 +14,10 @@ struct s_cui_component_description
 {
     void * vtable_or_base;
     long name;
+    long category;
+    c_cui_component * (*create_func)(void);
+    c_cui_component * (*clone_func)(c_cui_component const *);
+    void (*destroy_func)(c_cui_component *);
 };
 
 template<typename t_class>
@@ -21,6 +25,9 @@ class c_cui_class_component_description
 {
 public:
     static s_cui_component_description const * get(void);
+
+private:
+    static s_cui_component_description const g_instance;
 };
 
 template<typename t_target>

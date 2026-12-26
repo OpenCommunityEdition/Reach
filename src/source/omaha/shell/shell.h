@@ -22,6 +22,8 @@ extern e_shell_application_type shell_application_type(void);
 
 /* ---------- globals */
 
+extern bool const g_managed_dll;
+
 /* ---------- public code */
 
 #endif // __SHELL_H__

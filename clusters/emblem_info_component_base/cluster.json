@@ -1,0 +1,314 @@
+{
+  "cluster": "emblem_info_component_base",
+  "description": "Wave 14 Batch 10: source/omaha/interface/components/emblem_info_component_base.cpp (43 funcs, 4848B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/emblem_info_component_base.h",
+    "src/source/omaha/objects/emblems.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_emblem_info_component_base",
+      "symbol": "??0c_emblem_info_component_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BCD4D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_emblem_info@c_emblem_info_component_base",
+      "symbol": "?get_emblem_info@c_emblem_info_component_base@@QBA?AUs_emblem_info@@XZ",
+      "rva": "0x84BCD538",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_emblem_info@c_emblem_info_component_base",
+      "symbol": "?set_emblem_info@c_emblem_info_component_base@@QAAXABUs_emblem_info@@@Z",
+      "rva": "0x84BCD558",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_primary_emblem_color@c_emblem_info_component_base",
+      "symbol": "?get_primary_emblem_color@c_emblem_info_component_base@@QBAXPATargb_color@@@Z",
+      "rva": "0x84BCD590",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_primary_emblem_color_index@c_emblem_info_component_base",
+      "symbol": "?get_primary_emblem_color_index@c_emblem_info_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BCD6B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_primary_emblem_color_index@c_emblem_info_component_base",
+      "symbol": "?set_primary_emblem_color_index@c_emblem_info_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BCD6D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_secondary_emblem_color@c_emblem_info_component_base",
+      "symbol": "?get_secondary_emblem_color@c_emblem_info_component_base@@QBAXPATargb_color@@@Z",
+      "rva": "0x84BCD6F0",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_secondary_emblem_color_index@c_emblem_info_component_base",
+      "symbol": "?get_secondary_emblem_color_index@c_emblem_info_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BCD818",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_secondary_emblem_color_index@c_emblem_info_component_base",
+      "symbol": "?set_secondary_emblem_color_index@c_emblem_info_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BCD838",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_background_emblem_color@c_emblem_info_component_base",
+      "symbol": "?get_background_emblem_color@c_emblem_info_component_base@@QBAXPATargb_color@@@Z",
+      "rva": "0x84BCD850",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_background_emblem_color_index@c_emblem_info_component_base",
+      "symbol": "?get_background_emblem_color_index@c_emblem_info_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BCD978",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_background_emblem_color_index@c_emblem_info_component_base",
+      "symbol": "?set_background_emblem_color_index@c_emblem_info_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BCD998",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_emblem_flags@c_emblem_info_component_base",
+      "symbol": "?get_emblem_flags@c_emblem_info_component_base@@QBA?AV?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BCD9B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_emblem_flags@c_emblem_info_component_base",
+      "symbol": "?set_emblem_flags@c_emblem_info_component_base@@QAAXV?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BCD9D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_foreground_emblem_index@c_emblem_info_component_base",
+      "symbol": "?get_foreground_emblem_index@c_emblem_info_component_base@@QBAJXZ",
+      "rva": "0x84BCD9E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_foreground_emblem_index@c_emblem_info_component_base",
+      "symbol": "?set_foreground_emblem_index@c_emblem_info_component_base@@QAAXJ@Z",
+      "rva": "0x84BCD9F8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_background_emblem_index@c_emblem_info_component_base",
+      "symbol": "?get_background_emblem_index@c_emblem_info_component_base@@QBAJXZ",
+      "rva": "0x84BCDA18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_background_emblem_index@c_emblem_info_component_base",
+      "symbol": "?set_background_emblem_index@c_emblem_info_component_base@@QAAXJ@Z",
+      "rva": "0x84BCDA28",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_foreground_toggle@c_emblem_info_component_base",
+      "symbol": "?get_foreground_toggle@c_emblem_info_component_base@@QBA_NXZ",
+      "rva": "0x84BCDA48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_foreground_toggle@c_emblem_info_component_base",
+      "symbol": "?set_foreground_toggle@c_emblem_info_component_base@@QAAX_N@Z",
+      "rva": "0x84BCDA78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_flip_foreground@c_emblem_info_component_base",
+      "symbol": "?get_flip_foreground@c_emblem_info_component_base@@QBA_NXZ",
+      "rva": "0x84BCDAB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_flip_foreground@c_emblem_info_component_base",
+      "symbol": "?set_flip_foreground@c_emblem_info_component_base@@QAAX_N@Z",
+      "rva": "0x84BCDAE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "get_flip_background@c_emblem_info_component_base",
+      "symbol": "?get_flip_background@c_emblem_info_component_base@@QBA_NXZ",
+      "rva": "0x84BCDB18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "set_flip_background@c_emblem_info_component_base",
+      "symbol": "?set_flip_background@c_emblem_info_component_base@@QAAX_N@Z",
+      "rva": "0x84BCDB48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850FC070",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850FC110",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850FC140",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850FC320",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850FC338",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850FC6B8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850FC7E8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850FC800",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850FC870",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850FC938",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850FCA18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850FCA48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850FCA78",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850FCBE0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850FCC10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850FCC40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850FCC70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850FCCA0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850FCCD0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp"
+    }
+  ]
+}

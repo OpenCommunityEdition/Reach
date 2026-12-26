@@ -61,6 +61,7 @@ extern bool file_delete(s_file_reference * reference);
 extern bool file_delete_and_remove_empty_directories(s_file_reference const * reference);
 extern bool file_copy_to(s_file_reference const * source, s_file_reference const * destination, bool overwrite);
 extern bool file_create_parent_directories_if_not_present(s_file_reference const * reference);
+extern long find_files(unsigned long flags, s_file_reference const * directory, long maximum_count, s_file_reference * out_references);
 extern void find_files_start(s_find_file_data * data, unsigned long flags, s_file_reference const * directory);
 extern void find_files_start_with_search_spec(s_find_file_data * data, unsigned long flags, s_file_reference const * directory, char const * search_spec);
 extern int file_compare_last_modification_dates(s_file_last_modification_date const * date0, s_file_last_modification_date const * date1);

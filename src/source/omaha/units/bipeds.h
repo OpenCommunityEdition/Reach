@@ -57,6 +57,9 @@ struct biped_datum :
 extern void biped_get_physics_pill(long biped_index, union real_point3d * base, float * radius, float * height, e_biped_pill_type pill_type);
 extern void biped_compute_lean(long biped_index, real_point3d * position, vector3d * forward, vector3d * up);
 extern long biped_get_current_weapon(long biped_index);
+extern float biped_get_gravity_scale(long biped_index);
+extern void biped_enter_ground_physics(long biped_index);
+extern void biped_verify(long biped_index, char const * stage);
 extern bool biped_fix_position(long biped_index, long ignore_object_index, union real_point3d const * old_position, union real_point3d const * desired_position, union real_point3d * fixed_position, float height_offset, float radius_scale, bool scale_by_physics_pill, bool ignore_vehicles);
 
 extern bool biped_execute_trick_animation(long biped_index, long animation_name, vector3d const * direction);

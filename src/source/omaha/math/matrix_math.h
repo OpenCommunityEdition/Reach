@@ -40,6 +40,22 @@ extern void matrix4x3_rotation_to_quaternion(real_matrix4x3 const * matrix, real
 extern void matrix4x3_rotation_from_quaternion(real_matrix4x3 * matrix, real32_quaternion const * quaternion);
 extern real32_quaternion * matrix3x3_rotation_to_quaternion(matrix3x3 const * __restrict matrix, real32_quaternion * __restrict quaternion);
 extern matrix3x3 * matrix3x3_rotation_from_quaternion(matrix3x3 * __restrict matrix, real32_quaternion const * __restrict quaternion);
+extern float pow(float base, float exponent);
+extern float angle_between_vectors3d(vector3d const * a, vector3d const * b);
+extern void real_vector3d_build_axes_from_vectors_using_up(
+    vector3d const * forward_hint,
+    vector3d const * up_hint,
+    vector3d * forward,
+    vector3d * left,
+    vector3d * up);
+extern void quaternions_interpolate_long_and_normalize(
+    real32_quaternion const * q1,
+    real32_quaternion const * q2,
+    float alpha,
+    real32_quaternion * output);
+extern void orientation_inverse(
+    real_orientation const * input,
+    real_orientation * output);
 
 #endif // __MATRIX_MATH_H__
 

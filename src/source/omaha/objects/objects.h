@@ -399,7 +399,15 @@ struct s_biped_data_offsets
 {
     unsigned char pad0[0x9B8];
     c_flags_no_init<enum e_biped_flag, unsigned long, 17, s_default_enum_string_resolver> flags;
-    unsigned char pad9BC[0x114];
+    union
+    {
+        unsigned char pad9BC[0x114];
+        struct
+        {
+            unsigned char pad_9BC_to_A50[0xA50 - 0x9BC];
+            unsigned char physics_storage[0x10];
+        };
+    };
     object_header_block_reference last_node_matrices_storage;
 };
 
@@ -691,5 +699,7 @@ void object_functor_apply_recursive(t_functor functor, long object_index)
 
 extern void object_reinitialize_from_placement(long object_index, s_object_placement_data * placement_data, bool unknown);
 extern void object_destroy_children(long object_index);
+extern void object_reset_interpolation(long object_index);
+extern bool object_start_interpolation(long object_index, float interpolation_time);
 
 #endif // __OBJECTS_H__

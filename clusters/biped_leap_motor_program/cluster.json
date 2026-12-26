@@ -1,0 +1,217 @@
+{
+  "cluster": "biped_leap_motor_program",
+  "description": "Wave 14 Batch 10: source/omaha/motor/biped_leap_motor_program.cpp (27 funcs, 11444B .text)",
+  "tus": [
+    "src/source/omaha/motor/biped_leap_motor_program.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/animations/animation_manager.h",
+    "src/source/omaha/items/projectiles.h",
+    "src/source/omaha/math/matrix_math.h",
+    "src/source/omaha/motor/biped_leap_motor_program.h",
+    "src/source/omaha/motor/motor_animation.h",
+    "src/source/omaha/motor/motor_programs.h",
+    "src/source/omaha/motor/motor_request.h",
+    "src/source/omaha/motor/motor_system.h",
+    "src/source/omaha/motor/motor_system_biped.h",
+    "src/source/omaha/motor/mover.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/physics/character_physics.h",
+    "src/source/omaha/physics/character_physics_mode_ground.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/units/biped_definitions.h",
+    "src/source/omaha/units/bipeds.h"
+  ],
+  "functions": [
+    {
+      "name": "leap_build_trajectory",
+      "symbol": "?leap_build_trajectory@@YA_NJPBTreal_point3d@@PBTvector3d@@PBMPAT2@PAMPAF4@Z",
+      "rva": "0x82CDBFA0",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "leap_execute",
+      "symbol": "?leap_execute@@YA_NJPBVc_biped_leap_state@@@Z",
+      "rva": "0x82CDC268",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "biped_leap_submit",
+      "symbol": "?biped_leap_submit@@YA?AW4e_motor_result@@JPBVc_motor_request_base@@@Z",
+      "rva": "0x82CDC2F8",
+      "size_bytes": 1288,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "project_world_matrix_to_up_vector",
+      "symbol": "?project_world_matrix_to_up_vector@@YAXPBTvector3d@@PBUreal_matrix4x3@@PAU2@@Z",
+      "rva": "0x82CDC800",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "biped_leap_render_debug",
+      "symbol": "?biped_leap_render_debug@@YAXJ@Z",
+      "rva": "0x82CDC970",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "biped_leap_activate",
+      "symbol": "?biped_leap_activate@@YA_NJ@Z",
+      "rva": "0x82CDCBC8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "biped_leap_update",
+      "symbol": "?biped_leap_update@@YA_NJ@Z",
+      "rva": "0x82CDCCA0",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "leap_orientation_update",
+      "symbol": "?leap_orientation_update@@YA_NJ@Z",
+      "rva": "0x82CDCF00",
+      "size_bytes": 2076,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "compute_biped_leap_completion_ratio",
+      "symbol": "?compute_biped_leap_completion_ratio@@YAMPBVc_biped_leap_state@@PBUreal_matrix4x3@@M@Z",
+      "rva": "0x82CDD720",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "leap_animation_update",
+      "symbol": "?leap_animation_update@@YAXJPAUs_animation_control_data@@@Z",
+      "rva": "0x82CDD990",
+      "size_bytes": 1820,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "biped_leap_move",
+      "symbol": "?biped_leap_move@@YA?AW4e_motor_program@@J@Z",
+      "rva": "0x82CDE0B0",
+      "size_bytes": 916,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "handle_leap_motor_program_exit",
+      "symbol": "?handle_leap_motor_program_exit@@YAXJPBTvector3d@@M@Z",
+      "rva": "0x82CDE448",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "biped_leap_in_airborne_state",
+      "symbol": "?biped_leap_in_airborne_state@@YA_NJ@Z",
+      "rva": "0x82CDE6A8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "leaping_biped_ground_plane_fix_transform_to_physics",
+      "symbol": "?leaping_biped_ground_plane_fix_transform_to_physics@@YAXJPAUreal_matrix4x3@@@Z",
+      "rva": "0x82CDE6B8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "leaping_biped_ground_plane_fix_transform_from_physics",
+      "symbol": "?leaping_biped_ground_plane_fix_transform_from_physics@@YAXJPAUreal_matrix4x3@@@Z",
+      "rva": "0x82CDE7A0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "leaping_preprocess_node_orientations",
+      "symbol": "?leaping_preprocess_node_orientations@@YAXJPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPAUreal_orientation@@@Z",
+      "rva": "0x82CDE888",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_cosine45",
+      "symbol": "??__Ek_cosine45@@YAXXZ",
+      "rva": "0x84F38C68",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84F38C80",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_quarter_circle",
+      "symbol": "??__Ek_quarter_circle@@YAXXZ",
+      "rva": "0x84F38C98",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F38CB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F38CE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F38D10",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F38E78",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_leader_ideal_fraction",
+      "symbol": "??__Ek_leader_ideal_fraction@@YAXXZ",
+      "rva": "0x84F38E90",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_leader_combat_range_scale",
+      "symbol": "??__Ek_leader_combat_range_scale@@YAXXZ",
+      "rva": "0x84F38EA8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Eg_leap_interpolation_limit",
+      "symbol": "??__Eg_leap_interpolation_limit@@YAXXZ",
+      "rva": "0x84F38EC0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    },
+    {
+      "name": "__Ebiped_leap_program_definition",
+      "symbol": "??__Ebiped_leap_program_definition@@YAXXZ",
+      "rva": "0x84F38EE0",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/motor/biped_leap_motor_program.cpp"
+    }
+  ]
+}

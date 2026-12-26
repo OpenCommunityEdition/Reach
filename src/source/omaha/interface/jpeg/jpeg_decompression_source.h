@@ -11,6 +11,7 @@
 
 /* ---------- constants */
 
+#ifndef JPEGLIB_H
 enum
 {
     JERR_INPUT_EMPTY = 44,
@@ -21,12 +22,14 @@ enum
     NUM_ARITH_TBLS = 16,
     MAX_COMPS_IN_SCAN = 4,
 };
+#endif
 
 /* ---------- definitions */
 
 struct jpeg_common_struct;
 struct jpeg_decompress_struct;
 
+#ifndef JPEGLIB_H
 typedef int boolean;
 
 struct jpeg_error_mgr
@@ -50,6 +53,7 @@ struct jpeg_error_mgr
     int first_addon_message;
     int last_addon_message;
 };
+#endif
 
 struct jpeg_source_mgr
 {
@@ -62,6 +66,7 @@ struct jpeg_source_mgr
     void (*term_source)(jpeg_decompress_struct * cinfo);
 };
 
+#ifndef JPEGLIB_H
 struct jpeg_decompress_struct
 {
     jpeg_error_mgr * err;
@@ -154,6 +159,7 @@ struct jpeg_decompress_struct
     void * cconvert;
     void * cquantize;
 };
+#endif
 
 class c_jpeg_decompression_source : public jpeg_source_mgr
 {

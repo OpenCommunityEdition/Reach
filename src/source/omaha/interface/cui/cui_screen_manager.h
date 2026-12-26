@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
 #include "omaha\interface\cui\cui_definitions.h"
 #include "omaha\interface\cui\cui_screen_parameters.h"
 #include "omaha\interface\user_interface_window_manager.h"
@@ -49,9 +50,12 @@ private:
         unsigned char m_data_00[0x94];
         c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> m_active_category_flags;
         c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> m_closing_category_flags;
+        unsigned char m_data_9C[748 - 0x9C];
     };
 
     s_window const * get_window(long window_index) const;
+    unsigned char m_header[0x04];
+    s_window m_windows[k_number_of_render_windows];
 };
 
 /* ---------- prototypes */
@@ -76,6 +80,17 @@ inline c_cui_screen_widget * c_cui_screen_manager::load_and_add_by_tag_index(lon
 {
     assert_decomp(parameters, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_screen_manager.h", 132);
     return load_and_add_by_tag_index(parameters->m_window_index, screen_tag_index, parameters->m_unknown_08);
+}
+
+inline c_cui_screen_manager::s_window const * c_cui_screen_manager::get_window(long window_index) const
+{
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_screen_manager.h"
+#line 150 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_screen_manager.h"
+    assert_tag_debug_untracked_jul_11_2011(150, VALID_INDEX(window_index, k_number_of_render_windows));
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    return &m_windows[window_index];
 }
 
 #endif // __CUI_SCREEN_MANAGER_H__

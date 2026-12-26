@@ -24,6 +24,8 @@ enum e_pass
     _pass_static_lighting = 2,
     _pass_z_only = 3,
     _pass_first_person_lights = 5,
+    _pass_shadow_generate = 6,
+    _pass_water = 11,
 };
 
 enum e_output_user_index;

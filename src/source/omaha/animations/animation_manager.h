@@ -4,6 +4,29 @@
 
 #include "omaha\math\fixed_point_math.h"
 
+/* ---------- constants */
+
+enum e_physics_animation_state
+{
+    _physics_animation_state_none = -1,
+    _physics_animation_state_idle = 0,
+    _physics_animation_state_move_front = 1,
+    _physics_animation_state_move_back = 2,
+    _physics_animation_state_move_left = 3,
+    _physics_animation_state_move_right = 4,
+    _physics_animation_state_turn_left = 5,
+    _physics_animation_state_turn_right = 6,
+    _physics_animation_state_climb_up = 7,
+    _physics_animation_state_climb_down = 8,
+    _physics_animation_state_default = 12,
+};
+
+enum e_unit_slider
+{
+    _unit_slider_lower_weapon = 0,
+    _unit_slider_aim_screen = 2,
+};
+
 /* ---------- definitions */
 
 class c_model_animation_graph;
@@ -16,7 +39,15 @@ struct s_animation_state_change_settings
 
     long mode;
     long weapon_class;
-    unsigned char m_unknown_08[0xB4];
+    union
+    {
+        unsigned char m_unknown_08[0xB4];
+        struct
+        {
+            unsigned char pad_08[0xB0];
+            float interpolation_time;
+        };
+    };
 };
 class c_model_animation;
 class c_animation_channel;
@@ -38,6 +69,7 @@ public:
     c_model_animation const * get_active_animation(void) const;
     c_animation_channel const * get_state_channel(void) const;
     c_facial_animation_channel * get_mixing_board_facial_animation_channel(void) const;
+    c_mixing_board_slider * get_mixing_board_slider(long slider_index) const;
 
 private:
     unsigned char m_data[548];

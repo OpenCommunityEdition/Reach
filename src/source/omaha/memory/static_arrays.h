@@ -11,6 +11,7 @@ template<long k_maximum_count>
 class c_static_string;
 
 extern long bit_vector_count_bits(unsigned long const * bit_vector, long bit_count);
+extern long lowest_bit_set(unsigned long value);
 
 #ifndef __CSERIES_MEMORY_H__
 extern void * memset_big_crossplatform_internal(void * destination, int c, size_t size);
@@ -1101,6 +1102,24 @@ void c_big_flags_typed_no_init<t_enum, k_bit_count>::and_not_range(c_big_flags_t
     }
 #line 3009
     assert_tag_debug_untracked_jul_11_2011(3009, valid());
+}
+
+template<typename t_enum, long k_bit_count>
+t_enum c_big_flags_typed_no_init<t_enum, k_bit_count>::get_lowest_bit_set(void) const
+{
+    t_enum bit_index = static_cast<t_enum>(NONE);
+    for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
+    {
+        if (m_storage[chunk_index] != 0)
+        {
+            bit_index = static_cast<t_enum>(lowest_bit_set(m_storage[chunk_index]));
+            bit_index = static_cast<t_enum>(bit_index + flag_chunk_index_to_bit_index(chunk_index));
+#line 2677
+            assert_tag_debug_untracked_jul_11_2011(2677, bit_index!=NONE);
+            break;
+        }
+    }
+    return bit_index;
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

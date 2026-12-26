@@ -1,0 +1,198 @@
+{
+  "cluster": "havok_mopp_code_definitions",
+  "description": "Wave 14 Batch 10: source/omaha/physics/havok_mopp_code_definitions.cpp (25 funcs, 3452B .text)",
+  "tus": [
+    "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkbase/hkMemoryAllocator.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkOStream.h",
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkbase/hkSingleton.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpinternal/hkpMoppCode.h",
+    "src/source/omaha/physics/havok_mopp_code_definitions.h",
+    "src/source/omaha/physics/physics_model_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "havok_mopp_code_definitions_get_mopp_code",
+      "symbol": "?havok_mopp_code_definitions_get_mopp_code@@YAPAVhkpMoppCode@@PBUs_tag_block@@J@Z",
+      "rva": "0x82FE9778",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "havok_mopp_code_definitions_get_mopp_size",
+      "symbol": "?havok_mopp_code_definitions_get_mopp_size@@YAJPBUs_tag_block@@J@Z",
+      "rva": "0x82FE98B8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "havok_mopp_code_definitions_fixup",
+      "symbol": "?havok_mopp_code_definitions_fixup@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x82FE9918",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "havok_mopp_code_definitions_teardown",
+      "symbol": "?havok_mopp_code_definitions_teardown@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x82FE9AE0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "havok_mopp_code_definitions_append_mopp_code",
+      "symbol": "?havok_mopp_code_definitions_append_mopp_code@@YA_NPAUs_tag_block@@PBVhkpMoppCode@@@Z",
+      "rva": "0x82FE9BA8",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "begin@?$hkArrayBase@E",
+      "symbol": "?begin@?$hkArrayBase@E@@QAAPAEXZ",
+      "rva": "0x82FE9DA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "2hkpMoppCode",
+      "symbol": "??2hkpMoppCode@@SAPAXIPAX@Z",
+      "rva": "0x82FE9DB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "0hkpMoppCode",
+      "symbol": "??0hkpMoppCode@@QAA@ABUCodeInfo@0@PBEH@Z",
+      "rva": "0x82FE9DC8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "0hkReferencedObject",
+      "symbol": "??0hkReferencedObject@@QAA@XZ",
+      "rva": "0x82FE9E48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "merged_82FE9E90",
+      "symbol": "merged_82FE9E90",
+      "rva": "0x82FE9E90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "3hkpMoppCode",
+      "symbol": "??3hkpMoppCode@@SAXPAX@Z",
+      "rva": "0x82FE9ED8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "1hkpMoppCode",
+      "symbol": "??1hkpMoppCode@@UAA@XZ",
+      "rva": "0x82FE9F30",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "0CodeInfo@hkpMoppCode",
+      "symbol": "??0CodeInfo@hkpMoppCode@@QAA@ABU01@@Z",
+      "rva": "0x82FE9F78",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "0?$hkArray@EUhkContainerHeapAllocator",
+      "symbol": "??0?$hkArray@EUhkContainerHeapAllocator@@@@QAA@PAEHH@Z",
+      "rva": "0x82FE9FB0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "0?$hkEnum@W4BuildType@hkpMoppCode",
+      "symbol": "??0?$hkEnum@W4BuildType@hkpMoppCode@@C@@QAA@XZ",
+      "rva": "0x82FE9FF8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "0?$hkArrayBase@E",
+      "symbol": "??0?$hkArrayBase@E@@QAA@PAEHH@Z",
+      "rva": "0x82FEA008",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "1?$hkArray@EUhkContainerHeapAllocator",
+      "symbol": "??1?$hkArray@EUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x82FEA1B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "1?$hkArrayBase@E",
+      "symbol": "??1?$hkArrayBase@E@@QAA@XZ",
+      "rva": "0x82FEA1E0",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "clearAndDeallocate@?$hkArray@EUhkContainerHeapAllocator",
+      "symbol": "?clearAndDeallocate@?$hkArray@EUhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x82FEA350",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "_clearAndDeallocate@?$hkArrayBase@E",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@E@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x82FEA3A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "getCapacity@?$hkArrayBase@E",
+      "symbol": "?getCapacity@?$hkArrayBase@E@@QBAHXZ",
+      "rva": "0x82FEA428",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "clear@?$hkArrayBase@E",
+      "symbol": "?clear@?$hkArrayBase@E@@QAAXXZ",
+      "rva": "0x82FEA440",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "$destruct@E@hkArrayUtil",
+      "symbol": "??$destruct@E@hkArrayUtil@@SAXPAEHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x82FEA498",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "__Emopp_code_data_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Emopp_code_data_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F65300",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    },
+    {
+      "name": "__Emopp_code_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Emopp_code_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F65338",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_mopp_code_definitions.cpp"
+    }
+  ]
+}

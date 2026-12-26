@@ -1,0 +1,210 @@
+{
+  "cluster": "xbdm_minidump_info_provider",
+  "description": "Wave 14 Batch 10: source/blamlib/xbdm_minidump_info_provider.cpp (28 funcs, 3868B .text)",
+  "tus": [
+    "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/minidump_helper.h",
+    "src/source/blamlib/minidump_provider_common.h",
+    "src/source/blamlib/xbdm_minidump_info_provider.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_xbdm_minidump_info_provider",
+      "symbol": "??0c_xbdm_minidump_info_provider@@QAA@XZ",
+      "rva": "0x836097E8",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "merged_83609838",
+      "symbol": "merged_83609838",
+      "rva": "0x83609838",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "minidump_begin@c_xbdm_minidump_info_provider",
+      "symbol": "?minidump_begin@c_xbdm_minidump_info_provider@@UAA_NPAU_EXCEPTION_POINTERS@@@Z",
+      "rva": "0x83609880",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "minidump_end@c_xbdm_minidump_info_provider",
+      "symbol": "?minidump_end@c_xbdm_minidump_info_provider@@UAAXXZ",
+      "rva": "0x83609890",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "suspend_non_calling_threads@c_xbdm_minidump_info_provider",
+      "symbol": "?suspend_non_calling_threads@c_xbdm_minidump_info_provider@@UAAXXZ",
+      "rva": "0x83609898",
+      "size_bytes": 176,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "resume_non_calling_threads@c_xbdm_minidump_info_provider",
+      "symbol": "?resume_non_calling_threads@c_xbdm_minidump_info_provider@@UAAXXZ",
+      "rva": "0x83609948",
+      "size_bytes": 176,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "begin_thread_dump@c_xbdm_minidump_info_provider",
+      "symbol": "?begin_thread_dump@c_xbdm_minidump_info_provider@@UAAXXZ",
+      "rva": "0x836099F8",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "end_thread_dump@c_xbdm_minidump_info_provider",
+      "symbol": "?end_thread_dump@c_xbdm_minidump_info_provider@@UAAXXZ",
+      "rva": "0x83609A00",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_thread_id_array@c_xbdm_minidump_info_provider",
+      "symbol": "?get_thread_id_array@c_xbdm_minidump_info_provider@@UAAXPAKK0@Z",
+      "rva": "0x83609A08",
+      "size_bytes": 100,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_thread_information@c_xbdm_minidump_info_provider",
+      "symbol": "?get_thread_information@c_xbdm_minidump_info_provider@@UAAXKPAUs_thread_information@@@Z",
+      "rva": "0x83609A70",
+      "size_bytes": 460,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_loaded_module_count@c_xbdm_minidump_info_provider",
+      "symbol": "?get_loaded_module_count@c_xbdm_minidump_info_provider@@UAAXPAK@Z",
+      "rva": "0x83609C40",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_loaded_module@c_xbdm_minidump_info_provider",
+      "symbol": "?get_loaded_module@c_xbdm_minidump_info_provider@@UAAXKPAU_MINIDUMP_MODULE@@@Z",
+      "rva": "0x83609D00",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_loaded_module_name@c_xbdm_minidump_info_provider",
+      "symbol": "?get_loaded_module_name@c_xbdm_minidump_info_provider@@UAAXKPADK@Z",
+      "rva": "0x83609E10",
+      "size_bytes": 352,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "update_exception_information@c_xbdm_minidump_info_provider",
+      "symbol": "?update_exception_information@c_xbdm_minidump_info_provider@@UAAXPAUMINIDUMP_EXCEPTION_STREAM@@@Z",
+      "rva": "0x83609F70",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "start_committed_region_query@c_xbdm_minidump_info_provider",
+      "symbol": "?start_committed_region_query@c_xbdm_minidump_info_provider@@UAA_NXZ",
+      "rva": "0x83609F80",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "end_committed_region_query@c_xbdm_minidump_info_provider",
+      "symbol": "?end_committed_region_query@c_xbdm_minidump_info_provider@@UAAXXZ",
+      "rva": "0x83609F98",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_committed_region_count@c_xbdm_minidump_info_provider",
+      "symbol": "?get_committed_region_count@c_xbdm_minidump_info_provider@@UAAXPAK@Z",
+      "rva": "0x83609FE0",
+      "size_bytes": 184,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_next_committed_region_info@c_xbdm_minidump_info_provider",
+      "symbol": "?get_next_committed_region_info@c_xbdm_minidump_info_provider@@UAA_NPAK0@Z",
+      "rva": "0x8360A098",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "should_resolve_memory@c_xbdm_minidump_info_provider",
+      "symbol": "?should_resolve_memory@c_xbdm_minidump_info_provider@@UAA_NXZ",
+      "rva": "0x8360A190",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "resolve_memory@c_xbdm_minidump_info_provider",
+      "symbol": "?resolve_memory@c_xbdm_minidump_info_provider@@UAA_NPBXKPAXPAK@Z",
+      "rva": "0x8360A1A0",
+      "size_bytes": 168,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "start_module_section_memory_query@c_xbdm_minidump_info_provider",
+      "symbol": "?start_module_section_memory_query@c_xbdm_minidump_info_provider@@UAA_NK@Z",
+      "rva": "0x8360A248",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "end_module_section_memory_query@c_xbdm_minidump_info_provider",
+      "symbol": "?end_module_section_memory_query@c_xbdm_minidump_info_provider@@UAAXXZ",
+      "rva": "0x8360A290",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_loaded_module_section_count@c_xbdm_minidump_info_provider",
+      "symbol": "?get_loaded_module_section_count@c_xbdm_minidump_info_provider@@UAAXKPAK@Z",
+      "rva": "0x8360A2D8",
+      "size_bytes": 236,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_next_module_section_memory_info@c_xbdm_minidump_info_provider",
+      "symbol": "?get_next_module_section_memory_info@c_xbdm_minidump_info_provider@@UAA_NPAK0@Z",
+      "rva": "0x8360A3C8",
+      "size_bytes": 236,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "get_loaded_module_name_internal@c_xbdm_minidump_info_provider",
+      "symbol": "?get_loaded_module_name_internal@c_xbdm_minidump_info_provider@@CAXKPADK@Z",
+      "rva": "0x8360A4B8",
+      "size_bytes": 220,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "is_module_dll@c_xbdm_minidump_info_provider",
+      "symbol": "?is_module_dll@c_xbdm_minidump_info_provider@@CA_NPBD@Z",
+      "rva": "0x8360A598",
+      "size_bytes": 220,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "is_valid_memory_section_size",
+      "symbol": "?is_valid_memory_section_size@@YA_NJ@Z",
+      "rva": "0x8360A678",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    },
+    {
+      "name": "build_running_module_pe_name",
+      "symbol": "?build_running_module_pe_name@@YAXPADJ@Z",
+      "rva": "0x8360A6B8",
+      "size_bytes": 116,
+      "tu_file": "src/source/blamlib/xbdm_minidump_info_provider.cpp"
+    }
+  ]
+}

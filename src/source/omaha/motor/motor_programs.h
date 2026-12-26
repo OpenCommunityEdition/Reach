@@ -41,6 +41,7 @@ enum e_motor_task
 {
     _motor_task_none = -1,
     _motor_task_default = 0,
+    _motor_task_leap = 44,
 };
 
 /* ---------- definitions */

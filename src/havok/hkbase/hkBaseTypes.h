@@ -6,7 +6,43 @@
 
 /* ---------- constants */
 
+#define HK_NULL 0
+
 /* ---------- definitions */
+
+typedef unsigned char hkUint8;
+typedef signed char hkInt8;
+typedef unsigned short hkUint16;
+typedef short hkInt16;
+typedef int hkBool;
+
+template<bool N>
+struct hkTraitBool
+{
+    typedef hkTraitBool<N> type;
+};
+
+template<typename T>
+struct hkIsPodType : public hkTraitBool<false>
+{
+};
+
+template<>
+struct hkIsPodType<unsigned char> : public hkTraitBool<true>
+{
+};
+
+template<typename ENUM, typename STORAGE>
+class hkEnum
+{
+public:
+    inline hkEnum()
+    {
+    }
+
+private:
+    STORAGE m_storage;
+};
 
 /* ---------- prototypes */
 

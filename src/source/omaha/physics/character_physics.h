@@ -55,6 +55,8 @@ struct s_character_physics_move_input_datum
 
 struct s_character_physics_update_input_datum
 {
+    s_character_physics_update_input_datum(void);
+    ~s_character_physics_update_input_datum(void);
     struct s_flying
     {
         float bank; // 0x0
@@ -175,6 +177,7 @@ struct s_character_physics_move_output_datum
     unsigned char m_unknown_08[8];
 };
 
+class c_character_physics_mode_ground_datum;
 class c_character_physics_mode_melee_datum;
 
 class c_character_physics_component
@@ -192,6 +195,7 @@ public:
     };
 
     e_mode get_mode(void) const;
+    c_character_physics_mode_ground_datum * get_mode_ground(void);
     c_character_physics_mode_melee_datum * get_mode_melee(void);
     void update(s_character_physics_update_output_datum * physics_output, s_character_physics_update_input_datum const * physics_input);
     void move(s_character_physics_move_output_datum * physics_output, s_character_physics_move_input_datum const * physics_input);

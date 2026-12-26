@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkMemoryAllocator.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter & getInstance();
+    hkMemoryAllocator & heap();
+};
 
 /* ---------- prototypes */
 

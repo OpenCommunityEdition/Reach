@@ -8,6 +8,7 @@
 #include "omaha\memory\static_arrays.h"
 
 #include "omaha\motor\motor_programs.h"
+#include "omaha\math\real_math.h"
 #include "omaha\motor\motor_request.h"
 
 class c_animation_channel;
@@ -63,6 +64,26 @@ struct s_action_definition
     void (*interrupt)(long mover_index, e_action action);
 };
 
+class c_biped_leap_state
+{
+public:
+    unsigned char pad00[0x08];
+    real32_quaternion world_space_starting_quaternion;
+    real32_quaternion world_space_flight_start_quaternion;
+    real32_quaternion world_space_flight_end_quaternion;
+    real32_quaternion world_space_destination_quaternion;
+    real_orientation object_space_leap_orientation;
+    vector3d recent_velocity;
+    real_matrix4x3 world_starting_matrix;
+    real_matrix4x3 world_destination_matrix;
+    float flight_path_travel_ratio;
+    float departure_rotation_scale;
+    float flight_rotation_scale;
+    float arrival_rotation_scale;
+    bool use_opposite_roll;
+    bool valid_destination;
+};
+
 /* ---------- prototypes */
 
 extern short motor_system_relaxation_state(long object_index);
@@ -98,6 +119,9 @@ extern bool objects_move_multithreading_enabled;
 
 extern char * g_motor_resource_names[];
 extern bool g_debug_motor_system;
+extern s_motor_task_definition g_ping_task;
+extern s_motor_task_definition g_unit_die_task;
+extern s_motor_task_definition g_biped_leap_recovery_task;
 
 /* ---------- public code */
 

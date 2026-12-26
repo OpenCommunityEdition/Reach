@@ -4,9 +4,37 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkBaseTypes.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkClass;
+class hkStatisticsCollector;
+
+class hkBaseObject
+{
+public:
+    hkBaseObject();
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    inline hkReferencedObject()
+    {
+        m_referenceCount = 1;
+    }
+
+    virtual ~hkReferencedObject();
+    virtual hkClass const * getClassType() const;
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+
+    hkUint16 m_memSizeAndFlags;
+    mutable hkInt16 m_referenceCount;
+};
 
 /* ---------- prototypes */
 

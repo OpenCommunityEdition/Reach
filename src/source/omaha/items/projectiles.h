@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\location.h"
 #include "omaha\objects\objects.h"
 
 /* ---------- constants */
@@ -39,6 +40,37 @@ struct projectile_datum
 
 extern void projectile_accelerate(long projectile_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
 extern long projectile_get_super_detonation_object_index(long projectile_index);
+extern bool projectile_aim_ballistic(
+    float initial_velocity,
+    float gravity_scale,
+    s_location location,
+    real_point3d const * source,
+    real_point3d const * target,
+    float * minimum_velocity,
+    float * ballistic_fraction,
+    float * max_height,
+    bool high_arc,
+    vector3d * aim_vector,
+    float * velocity,
+    float * time,
+    float * total_distance,
+    float * unused1,
+    float * unused2);
+extern bool projectile_aim_ballistic(
+    float initial_velocity,
+    float gravity_scale,
+    real_point3d const * source,
+    real_point3d const * target,
+    float * minimum_velocity,
+    float * ballistic_fraction,
+    float * max_height,
+    bool high_arc,
+    vector3d * aim_vector,
+    float * velocity,
+    float * time,
+    float * total_distance,
+    float * unused1,
+    float * unused2);
 
 /* ---------- globals */
 

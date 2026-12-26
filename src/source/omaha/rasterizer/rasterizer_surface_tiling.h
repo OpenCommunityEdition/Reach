@@ -21,6 +21,8 @@ public:
     static bool g_tiling_force_4x_msaa;
 
     static bool get_is_tiling_bracket_active(void);
+    static void refresh_tiling_render_targets(void);
+    static bool g_use_alpha_to_coverage;
 };
 
 /* ---------- prototypes */

@@ -4,9 +4,42 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_widget.h"
+#include "omaha\interface\custom_bitmaps\custom_bitmap_manager.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_bitmap_widget_base :
+    public c_cui_widget
+{
+public:
+    c_bitmap_widget_base(s_cui_component_description const * description, c_cui_object_property_table * property_table, unsigned long flags);
+    c_bitmap_widget_base(c_bitmap_widget_base const & other);
+    virtual ~c_bitmap_widget_base(void);
+
+protected:
+    unsigned char m_bitmap_base_data[0x04];
+};
+
+class c_custom_bitmap_widget :
+    public c_bitmap_widget_base
+{
+public:
+    c_custom_bitmap_widget(c_custom_bitmap_widget const & other);
+    virtual ~c_custom_bitmap_widget(void);
+
+    void set_bitmap(c_custom_bitmap_ptr const & bitmap);
+
+protected:
+    c_custom_bitmap_widget(s_cui_component_description const * description, c_cui_object_property_table * property_table, unsigned long flags);
+
+    virtual void do_update(c_cui_update_context * update_context);
+    virtual void do_render(c_cui_render_context * render_context) const;
+
+    unsigned char m_custom_bitmap_data[0x20];
+};
 
 /* ---------- prototypes */
 
@@ -15,4 +48,3 @@
 /* ---------- public code */
 
 #endif // __CUSTOM_BITMAP_WIDGET_H__
-

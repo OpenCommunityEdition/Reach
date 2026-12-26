@@ -1,0 +1,571 @@
+{
+  "cluster": "online_achievements",
+  "description": "Wave 14 Batch 10: source/omaha/networking/online/online_achievements.cpp (79 funcs, 15216B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_achievements.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/async_xoverlapped.h",
+    "src/source/omaha/cseries/async_xoverlapped_memory.h",
+    "src/source/omaha/game/player_rewards/player_achievements.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/networking/online/online_achievements.h"
+  ],
+  "functions": [
+    {
+      "name": "achievements_initialize",
+      "symbol": "?achievements_initialize@@YAXXZ",
+      "rva": "0x82AC8E38",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "0c_achievements_enumerate_overlapped_task",
+      "symbol": "??0c_achievements_enumerate_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x82AC8FF8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "get_context_string@c_achievements_enumerate_overlapped_task",
+      "symbol": "?get_context_string@c_achievements_enumerate_overlapped_task@@UBAPBDXZ",
+      "rva": "0x82AC9078",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "start@c_achievements_enumerate_overlapped_task",
+      "symbol": "?start@c_achievements_enumerate_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x82AC9088",
+      "size_bytes": 964,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "success@c_achievements_enumerate_overlapped_task",
+      "symbol": "?success@c_achievements_enumerate_overlapped_task@@UAAXK@Z",
+      "rva": "0x82AC9450",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "failure@c_achievements_enumerate_overlapped_task",
+      "symbol": "?failure@c_achievements_enumerate_overlapped_task@@UAAXKKK@Z",
+      "rva": "0x82AC96D0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "complete@c_achievements_enumerate_overlapped_task",
+      "symbol": "?complete@c_achievements_enumerate_overlapped_task@@UAAXXZ",
+      "rva": "0x82AC97F0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "merged_82AC9888",
+      "symbol": "merged_82AC9888",
+      "rva": "0x82AC9888",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "1c_achievements_enumerate_overlapped_task",
+      "symbol": "??1c_achievements_enumerate_overlapped_task@@UAA@XZ",
+      "rva": "0x82AC98D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "0c_achievement_write_overlapped_task",
+      "symbol": "??0c_achievement_write_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x82AC98F8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "get_context_string@c_achievement_write_overlapped_task",
+      "symbol": "?get_context_string@c_achievement_write_overlapped_task@@UBAPBDXZ",
+      "rva": "0x82AC9968",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "start@c_achievement_write_overlapped_task",
+      "symbol": "?start@c_achievement_write_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x82AC9978",
+      "size_bytes": 1176,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "E@YA?AW4e_achievement",
+      "symbol": "??E@YA?AW4e_achievement@@AAW40@H@Z",
+      "rva": "0x82AC9E10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "complete@c_achievement_write_overlapped_task",
+      "symbol": "?complete@c_achievement_write_overlapped_task@@UAAXXZ",
+      "rva": "0x82AC9E40",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "merged_82AC9E90",
+      "symbol": "merged_82AC9E90",
+      "rva": "0x82AC9E90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "1c_achievement_write_overlapped_task",
+      "symbol": "??1c_achievement_write_overlapped_task@@UAA@XZ",
+      "rva": "0x82AC9ED8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "achievements_dispose",
+      "symbol": "?achievements_dispose@@YAXXZ",
+      "rva": "0x82AC9F00",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "achievements_update",
+      "symbol": "?achievements_update@@YAXM@Z",
+      "rva": "0x82AC9F78",
+      "size_bytes": 1380,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "category_active@c_cui_screen_manager",
+      "symbol": "?category_active@c_cui_screen_manager@@QBA_NW4e_window_index@@W4e_cui_screen_category@@@Z",
+      "rva": "0x82ACA4E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "get_window@c_cui_screen_manager",
+      "symbol": "?get_window@c_cui_screen_manager@@ABAPBUs_window@1@J@Z",
+      "rva": "0x82ACA528",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "initialize@c_achievements_enumerate_overlapped_task",
+      "symbol": "?initialize@c_achievements_enumerate_overlapped_task@@QAAXW4e_controller_index@@@Z",
+      "rva": "0x82ACA5B8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "initialize@c_achievement_write_overlapped_task",
+      "symbol": "?initialize@c_achievement_write_overlapped_task@@QAAXW4e_controller_index@@PBV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x82ACA6F0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_has_achievement",
+      "symbol": "?controller_has_achievement@@YA_NW4e_controller_index@@W4e_achievement@@@Z",
+      "rva": "0x82ACA7E0",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_has_achievement_by_name",
+      "symbol": "?controller_has_achievement_by_name@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x82ACA960",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_has_achievement_by_name_no_warn",
+      "symbol": "?controller_has_achievement_by_name_no_warn@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x82ACA998",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_failure_reason_get_string_const",
+      "symbol": "?controller_failure_reason_get_string_const@@YAPBDW4e_controller_achievement_failure_reason@@@Z",
+      "rva": "0x82ACA9D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_grant_achievement",
+      "symbol": "?controller_grant_achievement@@YAXW4e_controller_index@@W4e_achievement@@@Z",
+      "rva": "0x82ACAA18",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_get_achievement_failure_reason",
+      "symbol": "?controller_get_achievement_failure_reason@@YA?AW4e_controller_achievement_failure_reason@@W4e_controller_index@@W4e_achievement@@_N2@Z",
+      "rva": "0x82ACACB0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "is_unsigned_in_user@c_controller_interface",
+      "symbol": "?is_unsigned_in_user@c_controller_interface@@QBA_NXZ",
+      "rva": "0x82ACADD8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "in_use@c_controller_interface",
+      "symbol": "?in_use@c_controller_interface@@QBA_NXZ",
+      "rva": "0x82ACAE08",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_grant_achievement_lsp_no_condition_check",
+      "symbol": "?controller_grant_achievement_lsp_no_condition_check@@YAXW4e_controller_index@@W4e_achievement@@@Z",
+      "rva": "0x82ACAE70",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_grant_achievement_by_name",
+      "symbol": "?controller_grant_achievement_by_name@@YAXW4e_controller_index@@J@Z",
+      "rva": "0x82ACB0F8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "scripting_grant_achievement_to_all_players_by_name",
+      "symbol": "?scripting_grant_achievement_to_all_players_by_name@@YAXJ@Z",
+      "rva": "0x82ACB1C8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "get_e_achievement_from_online_achievement_id",
+      "symbol": "?get_e_achievement_from_online_achievement_id@@YA?AW4e_achievement@@K@Z",
+      "rva": "0x82ACB270",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "get_online_achievement_id_from_e_achievement",
+      "symbol": "?get_online_achievement_id_from_e_achievement@@YAKW4e_achievement@@@Z",
+      "rva": "0x82ACB2F0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "online_achievements_register_controller_monitor",
+      "symbol": "?online_achievements_register_controller_monitor@@YAXXZ",
+      "rva": "0x82ACB340",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "0c_achievement_controller_monitor",
+      "symbol": "??0c_achievement_controller_monitor@@QAA@XZ",
+      "rva": "0x82ACB3A8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "online_achievements_controller_initialize",
+      "symbol": "?online_achievements_controller_initialize@@YAXW4e_controller_index@@@Z",
+      "rva": "0x82ACB3E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_has_achievement_by_name_internal",
+      "symbol": "?controller_has_achievement_by_name_internal@@YA_NW4e_controller_index@@J_N@Z",
+      "rva": "0x82ACB428",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_achievement_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_achievement_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82ACB518",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_achievement_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_achievement_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x82ACB5A0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "online_achievements_controller_achievements_begin_retrieval",
+      "symbol": "?online_achievements_controller_achievements_begin_retrieval@@YAXW4e_controller_index@@@Z",
+      "rva": "0x82ACB648",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_achievement_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_achievement_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x82ACB6E0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "get_lowest_bit_set@?$c_big_flags_typed_no_init@J$0BAA",
+      "symbol": "?get_lowest_bit_set@?$c_big_flags_typed_no_init@J$0BAA@@@QBAJXZ",
+      "rva": "0x82ACB780",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_controller_state_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@QBA_NW4e_controller_state_flags@@@Z",
+      "rva": "0x82ACB880",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_cui_screen_category",
+      "symbol": "?test@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QBA_NW4e_cui_screen_category@@@Z",
+      "rva": "0x82ACB928",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "$overlapped_track_delete@Vc_achievements_enumerate_overlapped_task",
+      "symbol": "??$overlapped_track_delete@Vc_achievements_enumerate_overlapped_task@@@@YAXPAVc_achievements_enumerate_overlapped_task@@@Z",
+      "rva": "0x82ACB9D0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "$overlapped_track_delete@Vc_achievement_write_overlapped_task",
+      "symbol": "??$overlapped_track_delete@Vc_achievement_write_overlapped_task@@@@YAXPAVc_achievement_write_overlapped_task@@@Z",
+      "rva": "0x82ACBA60",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_achievement_controller@@$03@@QAAAAUs_achievement_controller@@W4e_controller_index@@@Z",
+      "rva": "0x82ACBAF0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "$?9W4e_controller_index",
+      "symbol": "??$?9W4e_controller_index@@@@YA_NABW4e_controller_index@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x82ACBB78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_controller_state_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@SA_NW4e_controller_state_flags@@@Z",
+      "rva": "0x82ACBBB8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_controller_state_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@CAKW4e_controller_state_flags@@@Z",
+      "rva": "0x82ACBC00",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_cui_screen_category",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@SA_NW4e_cui_screen_category@@@Z",
+      "rva": "0x82ACBC20",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_cui_screen_category",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@CAKW4e_cui_screen_category@@@Z",
+      "rva": "0x82ACBC68",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_achievement_controller@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x82ACBC88",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "$?8W4e_controller_index",
+      "symbol": "??$?8W4e_controller_index@@@@YA_NABW4e_controller_index@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x82ACBCC8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "0s_achievement_globals",
+      "symbol": "??0s_achievement_globals@@QAA@XZ",
+      "rva": "0x82ACBCF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F14C38",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F14CD8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F14D08",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F14EE8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F14F00",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F15280",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F153B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F153C8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F15438",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F15500",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84F15530",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F15610",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F15650",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F15680",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F156B0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F15818",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F15848",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F15878",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F158A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F158D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F15908",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    },
+    {
+      "name": "__Eg_achievement_globals",
+      "symbol": "??__Eg_achievement_globals@@YAXXZ",
+      "rva": "0x84F15938",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_achievements.cpp"
+    }
+  ]
+}

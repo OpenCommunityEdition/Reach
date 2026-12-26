@@ -4,11 +4,21 @@
 
 /* ---------- headers */
 
+#include "omaha\camera\director.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+class c_editor_director : public c_director
+{
+public:
+    static float get_speed(void);
+};
+
 /* ---------- prototypes */
+
+extern c_editor_director * get_editor_director(void);
 
 /* ---------- globals */
 

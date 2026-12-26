@@ -9,13 +9,19 @@
 enum
 {
     k_font_package_size = 32768,
+    k_font_package_maximum_fonts = 16,
 };
 
 enum e_font_index
 {
+    _font_index_fallback = -2,
+    _font_index_none = -1,
 };
 
 /* ---------- definitions */
+
+struct s_font_package_file_header;
+struct s_font_package_entry;
 
 struct s_font_package
 {
@@ -41,6 +47,9 @@ struct s_font_character
 
 /* ---------- prototypes */
 
+extern void font_package_entries_byteswap(s_font_package_entry * entries, long count);
+extern void font_package_file_header_byteswap(s_font_package_file_header * header);
+extern bool font_package_file_header_validate(s_font_package_file_header const * header);
 extern void font_package_header_byteswap(s_font_package * package);
 extern bool font_package_header_validate(s_font_package const * package);
 extern void font_package_character_byteswap(s_font_package_character * package_character);

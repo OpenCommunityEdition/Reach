@@ -74,6 +74,8 @@ private:
 /* ---------- prototypes */
 
 extern bool overlapped_task_start_internal(c_overlapped_task * task, char const * file, long line);
+
+#define overlapped_task_start(task) overlapped_task_start_internal((task), __FILE__, __LINE__)
 extern void overlapped_task_block_until_finished(c_overlapped_task const * task);
 
 /* ---------- globals */

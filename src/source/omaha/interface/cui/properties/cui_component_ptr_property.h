@@ -4,11 +4,18 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_property_editor.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+class c_cui_component;
+class c_input_event_component;
+
 /* ---------- prototypes */
+
+extern void cui_property_value_set(s_cui_property_value * property_value, c_input_event_component * value);
 
 /* ---------- globals */
 

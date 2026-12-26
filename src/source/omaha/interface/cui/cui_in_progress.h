@@ -35,6 +35,7 @@ class c_cui_in_progress_reference :
 {
 public:
     c_cui_in_progress_reference(void);
+    c_cui_in_progress_reference(c_cui_in_progress_reference const & other);
 
 private:
     virtual c_cui_screen_pipe * do_create_pipe(void const * data);

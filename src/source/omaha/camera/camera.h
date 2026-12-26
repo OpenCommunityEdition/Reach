@@ -77,6 +77,7 @@ private:
     friend class c_animated_trick_camera;
     friend class c_dead_camera;
     friend class c_first_person_camera;
+    friend class c_flying_camera;
     friend class c_orbiting_camera;
     friend class c_respawning_camera;
     friend class c_tracked_target_camera;

@@ -15,6 +15,13 @@ enum e_surface
     _surface_window_18 = 18,
     _surface_window_22 = 22,
     _surface_normal = 28,
+    _surface_shadow_mask = 2,
+    _surface_shadow_0 = 3,
+    _surface_depth_stencil_ms = 10,
+    _surface_depth_stencil_with_higher_highz = 13,
+    _surface_accum_LDR = 26,
+    _surface_albedo = 27,
+    _surface_distortion = 58,
 };
 
 /* ---------- definitions */

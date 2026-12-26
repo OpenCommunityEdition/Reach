@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_events.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern void datamine_event_handler(enum e_event_level level, char const * context, char const * format, char * arg_list);
 
 /* ---------- globals */
 

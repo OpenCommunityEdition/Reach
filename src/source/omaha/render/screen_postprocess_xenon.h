@@ -28,6 +28,7 @@ public:
         float scale_b,
         float scale_a,
         real_rectangle2d const * bounds);
+    static void paint(long explicit_shader, e_surface target, long color, real_rectangle2d const * bounds);
 };
 
 /* ---------- prototypes */

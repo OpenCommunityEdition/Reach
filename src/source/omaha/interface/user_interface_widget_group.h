@@ -21,6 +21,32 @@ enum
     k_user_interface_shared_globals_tag = 'wigl',
 };
 
+enum e_gui_error_category
+{
+    _gui_error_category_default = 0,
+    _gui_error_category_networking,
+    _gui_error_category_storage,
+    _gui_error_category_controller,
+    k_gui_error_category_count
+};
+
+enum e_gui_error_icon
+{
+    _gui_error_icon_default = 0,
+    _gui_error_icon_download_started,
+    _gui_error_icon_transfer_paused,
+    _gui_error_icon_upload_started,
+    _gui_error_icon_transfer_complete,
+    k_gui_error_icon_count
+};
+
+enum e_gui_alert_description_flags
+{
+    _gui_alert_description_flag_allow_auto_dismissal = 0,
+    _gui_alert_description_flag_show_spinner,
+    k_gui_alert_description_flag_count
+};
+
 /* ---------- definitions */
 
 struct s_user_interface_color_preset
@@ -58,7 +84,19 @@ struct s_pgcr_incident
 struct s_gui_alert_description
 {
     long error_name;
-    unsigned char data[0xC];
+    union
+    {
+        unsigned char data[0xC];
+        struct
+        {
+            unsigned char flags;
+            c_enum_no_init<e_gui_error_category, unsigned char, _gui_error_category_default, k_gui_error_category_count> error_category;
+            c_enum_no_init<e_gui_error_icon, unsigned char, _gui_error_icon_default, k_gui_error_icon_count> error_icon;
+            unsigned char unused;
+            long title_string;
+            long message_string;
+        };
+    };
 };
 
 struct s_gui_dialog_description

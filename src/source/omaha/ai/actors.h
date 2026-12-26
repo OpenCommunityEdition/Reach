@@ -153,6 +153,7 @@ extern __declspec(thread) struct s_data_array * actor_data;
 /* ---------- prototypes */
 
 extern long actor_get_fireteam_index(long actor_index);
+extern float actor_get_max_jump_speed(long actor_index, bool * out_has_leap);
 
 extern void actor_initiate_combat(long actor_index);
 extern void actor_suppress_combat(long actor_index);

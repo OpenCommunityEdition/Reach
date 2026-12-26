@@ -1,0 +1,89 @@
+{
+  "cluster": "cui_challenge_toast",
+  "description": "Wave 14 Batch 10: source/omaha/interface/cui/cui_challenge_toast.cpp (11 funcs, 1660B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_challenge_toast.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cui_challenge_toast_parameters",
+      "symbol": "??0c_cui_challenge_toast_parameters@@QAA@XZ",
+      "rva": "0x84A0E690",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "create_by_tag_index@c_cui_challenge_toast_screen_reference",
+      "symbol": "?create_by_tag_index@c_cui_challenge_toast_screen_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x84A0E6C0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_challenge_toast_screen_reference",
+      "symbol": "?create_by_name@c_cui_challenge_toast_screen_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x84A0E768",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "create@c_cui_challenge_toast_screen_reference",
+      "symbol": "?create@c_cui_challenge_toast_screen_reference@@QAA_NPAVc_cui_screen_manager@@PBUs_cui_screen_parameters@@PBUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x84A0E810",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_cui_challenge_toast_screen_reference",
+      "symbol": "?do_create_pipe@c_cui_challenge_toast_screen_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z",
+      "rva": "0x84A0E920",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "0c_cui_challenge_toast_pipe",
+      "symbol": "??0c_cui_challenge_toast_pipe@@QAA@ABUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x84A0E998",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "0c_cui_challenge_toast_parameters",
+      "symbol": "??0c_cui_challenge_toast_parameters@@QAA@ABUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x84A0E9E8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "merged_84A0EA50",
+      "symbol": "merged_84A0EA50",
+      "rva": "0x84A0EA50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "1c_cui_challenge_toast_pipe",
+      "symbol": "??1c_cui_challenge_toast_pipe@@UAA@XZ",
+      "rva": "0x84A0EA98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "cui_challenge_toast_parameters_set_defaults",
+      "symbol": "?cui_challenge_toast_parameters_set_defaults@@YAXPAUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x84A0EAC0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    },
+    {
+      "name": "cui_challenge_toast_reference_create",
+      "symbol": "?cui_challenge_toast_reference_create@@YA_NPAVc_cui_challenge_toast_screen_reference@@W4e_controller_index@@PBUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x84A0EB98",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/interface/cui/cui_challenge_toast.cpp"
+    }
+  ]
+}

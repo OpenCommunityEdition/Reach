@@ -8,6 +8,8 @@
 
 enum e_campaign_id;
 enum e_map_id;
+enum e_language;
+struct s_file_last_modification_date;
 
 /* ---------- definitions */
 
@@ -56,6 +58,10 @@ extern bool global_preferences_set_matchmaking_hopper_id(unsigned short hopper_i
 extern bool global_preferences_get_last_game_setup(s_gui_game_setup_storage * out_setup);
 extern void global_preferences_set_last_game_setup(s_gui_game_setup_storage const * setup);
 
+extern e_language global_preferences_get_last_font_language(void);
+extern void global_preferences_set_last_font_language(e_language language);
+extern void global_preferences_get_last_fonts_modification_date(s_file_last_modification_date * out_date);
+extern void global_preferences_set_last_fonts_modification_date(s_file_last_modification_date const * date);
 extern void global_preferences_flush(void);
 extern bool global_preferences_get_campaign_state(s_global_preferences_campaign_state * out_state);
 extern bool global_preferences_set_campaign_state(s_global_preferences_campaign_state const & state);

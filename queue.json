@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T04:39:27Z",
+  "updated_at": "2026-12-26T04:48:32Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5362,6 +5362,41 @@
       "blocked_function": "?biped_force_heavy_submit@@YA?AW4e_motor_result@@JPBVc_motor_request_base@@@Z",
       "rva": "0x82CDB028",
       "reason": "The locked XDK 9328 /Od probe emits 340 bytes for biped_force_heavy_submit against 348 in retail. At +0x20 the probe stores r3 at 88(r1) and retail at 92(r1). Retail spills the two short flag results to 96(r1) and 100(r1) at +0xF8 and +0x128, then copies each to 98(r1). The probe places the REL24 call to havok_object_rebuild_immediate at +0x13C, where retail still stores r10 to 98(r1) (0xB1410062). The retail call is at +0x144."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_group_fixup.cpp",
+      "category": "header_layout_conflict",
+      "blocked_function": "?data_definitions_match@c_tag_definition_matcher@@QAA_NPBUs_tag_data_definition@@0@Z",
+      "rva": "0x83451518",
+      "reason": "At 0x83451518 the 308-byte data_definitions_match method compares names using a pointer at +0x24. Two 40-byte definitions at 0x8520C678 and 0x8520C6A0 have pointers to compiled_shader_block there. The existing s_tag_data_definition places c_tag_memory_attributes at +0x20 through +0x27, with usage flags at +0x24. No distinct pointer field fits without changing an existing named member. This function remains unimplemented in the partial build."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_occlusion_queries.cpp",
+      "category": "shared_header",
+      "blocked_function": "?add_entry@?$c_static_hash_table@V?$c_static_hash_table_data@Us_occlusion_query@@$0BAA@@@$0MOL@$02$0BFB@@@SAJPAV?$c_static_hash_table_data@Us_occlusion_query@@$0BAA@@@JJJ@Z",
+      "rva": "0x826695D0",
+      "reason": "47 of 50 functions match (7,684 of 8,908 bytes). The diagnostic path passed by static_hash_table.h fails REFHI/REFLO in add_entry at +0xF8, remove_entry at +0x94 and find_entry at +0x74. Retail uses baselib/datatypes/static_hash_table.h at 0x82006690. The existing definition spells the path with backslashes, required by collision hierarchy at 0x821BF328. Substituting different macro tokens in the shared template per translation unit would introduce inconsistent definitions."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp",
+      "category": "header_layout_conflict",
+      "blocked_function": "??0c_jpeg_compressor@@IAA@PAVc_jpeg_allocator@@@Z",
+      "rva": "0x84BE17B8",
+      "reason": "XDK reports C2664 in jpeg_compressor.cpp. At +0x1C retail calls the c_jpeg_operator constructor taking c_jpeg_allocator * at 0x84BDA068. The published declaration in interfacelib/jpeg_memory.h has no constructor accepting that pointer. Resolving the call requires a declaration in the external library."
+    },
+    {
+      "tu_file": "src/source/omaha/units/vehicle_type_base.cpp",
+      "category": "header_layout_conflict",
+      "blocked_function": "?reset@c_vehicle_type_base@@QAAXJ@Z",
+      "rva": "0x82CF4638",
+      "reason": "The retail reset method writes the index at +0xB3 and exit flag at +0xB2. At 0x82CF4B48 update_trick_selection also reads a cooldown at +0xB0. The published c_vehicle_type_base ends at +0xB0. Extending it by four bytes shifts 13 derived state arrays, including the revenant and boat engines from +0xB4 to +0xB8. The available buffer size does not establish a valid object beyond the end of the base."
+    },
+    {
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_runtime.cpp",
+      "category": "needs_non_natural_source",
+      "blocked_function": "?request_data_async@c_cache_file_tag_resource_runtime_manager@@UAA_NPBUs_indirect_cache_file_read_request@@PAVc_synchronized_int32@@PAVc_asynchronous_io_marker@@@Z",
+      "rva": "0x83366B70",
+      "reason": "request_data_async compiles to 556 bytes against 560 in retail. The first difference is the branch at +0x94, which targets +0x214 instead of +0x218. After game_in_progress, retail branches at +0x118 and +0x11C both target +0x1BC, skipping the 156-byte read event on either outcome. The probe emits only the conditional branch and begins event setup at +0x11C. The source has no second guard to account for the unconditional branch."
     }
   ],
   "sprint_clusters": [
@@ -12652,6 +12687,106 @@
       "text_bytes": 23224,
       "commit": "16d469a7",
       "batch": "codex-35"
+    },
+    {
+      "cluster": "animated_trick_camera",
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "unique_bodies": 13,
+      "text_bytes": 2736,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "tracked_target_camera",
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 9,
+      "text_bytes": 1312,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "camera_globals",
+      "tu_file": "src/source/omaha/camera/camera_globals.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 2672,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "camera",
+      "tu_file": "src/source/omaha/camera/camera.cpp",
+      "matched_functions": 30,
+      "total_functions": 30,
+      "unique_bodies": 27,
+      "text_bytes": 2892,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "dead_camera",
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "unique_bodies": 23,
+      "text_bytes": 4100,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "authored_camera",
+      "tu_file": "src/source/omaha/camera/authored_camera.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "unique_bodies": 33,
+      "text_bytes": 5040,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "orbiting_camera",
+      "tu_file": "src/source/omaha/camera/orbiting_camera.cpp",
+      "matched_functions": 39,
+      "total_functions": 39,
+      "unique_bodies": 35,
+      "text_bytes": 7560,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "first_person_camera",
+      "tu_file": "src/source/omaha/camera/first_person_camera.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "unique_bodies": 34,
+      "text_bytes": 7564,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "respawning_camera",
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp",
+      "matched_functions": 39,
+      "total_functions": 39,
+      "unique_bodies": 35,
+      "text_bytes": 10372,
+      "commit": "203cbf98",
+      "batch": "codex-36"
+    },
+    {
+      "cluster": "async_compare_private",
+      "tu_file": "src/source/threadlib/async_compare_private.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 364,
+      "commit": "203cbf98",
+      "batch": "codex-36"
     }
   ],
   "purviews": {

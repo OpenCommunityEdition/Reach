@@ -119,6 +119,9 @@ struct s_user_interface_tag_globals
     s_tag_block cui_overlay_cameras;
         s_tag_block overlay_cameras;
     };
+    s_tag_block player_model_camera_settings;
+    s_tag_block player_model_input_settings;
+    s_tag_block player_model_camera_transition_settings;
 };
 
 /* ---------- prototypes */

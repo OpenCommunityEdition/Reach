@@ -1,0 +1,180 @@
+{
+  "cluster": "structure_physics_definitions",
+  "description": "source/omaha/structures/structure_physics_definitions.cpp (24 functions, 3332B .text)",
+  "tus": [
+    "src/source/omaha/structures/structure_physics_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/structures/structure_physics_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "structure_physics_fixup",
+      "symbol": "?structure_physics_fixup@@YAXPAUs_structure_physics@@@Z",
+      "rva": "0x83443488",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "structure_physics_design_fixup",
+      "symbol": "?structure_physics_design_fixup@@YAXPAUs_structure_design_physics@@@Z",
+      "rva": "0x834434c0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "structure_water_instance_postprocess",
+      "symbol": "?structure_water_instance_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x834434f8",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "load_old_structure_physics_v1",
+      "symbol": "?load_old_structure_physics_v1@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x83443618",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "soft_surfaces_definition_postprocess",
+      "symbol": "?soft_surfaces_definition_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x83443698",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "structure_physics_postprocess",
+      "symbol": "?structure_physics_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x834437c8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "scenario_soft_ceilings_plane_from_triangle",
+      "symbol": "?scenario_soft_ceilings_plane_from_triangle@@YA_NPAUplane3d@@PBTreal_point3d@@11@Z",
+      "rva": "0x83443810",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "scenario_soft_ceiling_triangle_postprocess",
+      "symbol": "?scenario_soft_ceiling_triangle_postprocess@@YA_NPAUs_structure_soft_ceiling_triangle@@@Z",
+      "rva": "0x834438b0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "structure_physics_design_postprocess",
+      "symbol": "?structure_physics_design_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x83443aa0",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "clear@s_structure_design_physics",
+      "symbol": "?clear@s_structure_design_physics@@QAAXXZ",
+      "rva": "0x83443b98",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_soft_ceiling_triangle_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_soft_ceiling_triangle_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd24e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_soft_ceiling_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_soft_ceiling_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2520",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Ebreakable_surface_key_table_block_struct_definition_vtable_shim",
+      "symbol": "??__Ebreakable_surface_key_table_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2558",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_water_groups_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_water_groups_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2590",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_water_instance_planes_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_water_instance_planes_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd25c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_water_instance_debug_triangles_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_water_instance_debug_triangles_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2600",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_water_instances_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_water_instances_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2638",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_structure_physics_field_set",
+      "symbol": "??__Eglobal_structure_physics_field_set@@YAXXZ",
+      "rva": "0x84fd2670",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_structure_physics_struct_vtable_shim",
+      "symbol": "??__Eglobal_structure_physics_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fd26f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_structure_physics_struct",
+      "symbol": "??__Eglobal_structure_physics_struct@@YAXXZ",
+      "rva": "0x84fd2728",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_structure_physics_design_field_set",
+      "symbol": "??__Eglobal_structure_physics_design_field_set@@YAXXZ",
+      "rva": "0x84fd2870",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_structure_physics_design_struct_vtable_shim",
+      "symbol": "??__Eglobal_structure_physics_design_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fd28b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_structure_physics_design_struct",
+      "symbol": "??__Eglobal_structure_physics_design_struct@@YAXXZ",
+      "rva": "0x84fd28f0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    },
+    {
+      "name": "__Esoft_surfaces_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Esoft_surfaces_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd2a40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp"
+    }
+  ]
+}

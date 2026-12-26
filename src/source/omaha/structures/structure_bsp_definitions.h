@@ -11,6 +11,7 @@
 enum
 {
     STRUCTURE_BSP_TAG = 'sbsp',
+    MAXIMUM_CLUSTERS_PER_STRUCTURE = 255,
 };
 
 struct s_collision_kd_hierarchy_static;
@@ -67,9 +68,20 @@ struct structure_leaf
     unsigned char cluster;
 };
 
+struct OrientedBox
+{
+    real_point3d Center;
+    vector3d Extents;
+    float Orientation[4];
+};
+
 struct cluster_portal
 {
+    union
+    {
+        OrientedBox bounds;
     unsigned char unknown_00[0x28];
+    };
     s_static_array<short, 2> cluster_indices;
     long plane_index;
     real_point3d centroid;

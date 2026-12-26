@@ -37,6 +37,7 @@ public:
     void evaluate_color(float input, float range, union rgb_color *color) const;
     unsigned long evaluate_color(float input, float range) const;
     void rescale(float scale);
+    void clone(c_function_definition const & source);
     float get_exponent() const;
     void set_exponent(float value);
     float evaluate_scalar(float input, float range) const;

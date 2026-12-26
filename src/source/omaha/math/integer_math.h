@@ -85,6 +85,7 @@ extern void bit_vector_not(long count, unsigned long const * vector, unsigned lo
 extern long bit_vector_count_bits(unsigned long const * vector, long count);
 extern long bit_vector_lowest_bit_set(unsigned long const * vector, long count);
 extern long lowest_bit_set(unsigned long value);
+extern long highest_bit_set(unsigned long value);
 extern long bit_vector_highest_bit_set(unsigned long const * vector, long count);
 extern void bit_vector_set_range_to_true(long bit_count, unsigned long * bit_vector, long start_index, long set_count);
 extern void bit_vector_set_range_to_false(long bit_count, unsigned long * bit_vector, long start_index, long set_count);

@@ -1,0 +1,63 @@
+{
+  "cluster": "new_cinematic_lighting_definitions",
+  "description": "source/omaha/cutscene/new_cinematic_lighting_definitions.cpp (7 functions, 1432B .text)",
+  "tus": [
+    "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cutscene/new_cinematic_lighting_definitions.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/objects/lights.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize_on_new@s_cinematic_lighting",
+      "symbol": "?initialize_on_new@s_cinematic_lighting@@SA_NPAX@Z",
+      "rva": "0x833b1b30",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+    },
+    {
+      "name": "postprocess@s_cinematic_lighting",
+      "symbol": "?postprocess@s_cinematic_lighting@@SA_NJ_N@Z",
+      "rva": "0x833b1b88",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+    },
+    {
+      "name": "get_direction@s_cinematic_light_direction",
+      "symbol": "?get_direction@s_cinematic_light_direction@@QBAXPBUreal_matrix4x3@@PATvector3d@@1@Z",
+      "rva": "0x833b1c98",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+    },
+    {
+      "name": "create@s_cinematic_dynamic_light",
+      "symbol": "?create@s_cinematic_dynamic_light@@QAAJPBTreal_point3d@@PBUreal_matrix4x3@@JJ@Z",
+      "rva": "0x833b1d88",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+    },
+    {
+      "name": "__Ecinematic_dynamic_light_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecinematic_dynamic_light_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2710",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+    },
+    {
+      "name": "__Enew_cinematic_lighting_struct_definition_vtable_shim",
+      "symbol": "??__Enew_cinematic_lighting_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2748",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_new_cinematic_lighting_vtable_shim",
+      "symbol": "??__Elegacy_new_cinematic_lighting_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2780",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp"
+    }
+  ]
+}

@@ -4,9 +4,33 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\text\static_wchar_string.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_game_type_component_base : public c_cui_object_component
+{
+public:
+    virtual ~c_game_type_component_base(void);
+
+    void set_current_game_type_index(long index);
+    wchar_t const * get_current_game_type_name(void) const;
+
+protected:
+    c_game_type_component_base(s_cui_component_description const * description, c_cui_object_property_table * property_table);
+
+private:
+    static int const k_game_type_length_max = 80;
+    static int const k_maximum_game_types = 64;
+
+    void update_data(void);
+
+    c_static_sized_dynamic_array<c_static_wchar_string<k_game_type_length_max>, k_maximum_game_types> m_game_types; // 0x38
+    long m_current_game_type_index; // 0x283C
+};
 
 /* ---------- prototypes */
 

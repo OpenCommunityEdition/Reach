@@ -13,7 +13,17 @@
 
 struct s_wind_values
 {
+    union
+    {
     unsigned char pad_000[0x10];
+        struct
+        {
+            long seconds;
+            long fractional_seconds;
+            long gust_offset_u;
+            long gust_offset_v;
+        };
+    };
     vector4d wind_constants[2];
 };
 

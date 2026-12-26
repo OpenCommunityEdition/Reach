@@ -212,6 +212,11 @@ struct scenario
     {
     unsigned char pad_2D0[0x2F8 - 0x2D0];
         s_tag_block zone_set_switch_trigger_volumes;
+        struct
+        {
+            unsigned char pad_2D0_to_2DC[0x2DC - 0x2D0];
+            s_tag_block named_location_volumes; // 0x2DC
+        };
     };
     s_tag_block enemy_forbid_influence;
     s_tag_block enemy_bias_influence;
@@ -230,7 +235,11 @@ struct scenario
             unsigned char pad_364_to_370[0x370 - 0x364];
             s_tag_block decals;
             s_tag_block decal_palette;
+            union
+            {
             unsigned char pad_388[0x394 - 0x388];
+                s_tag_block detail_object_collection_palette;
+            };
             s_tag_block style_palette;
             s_tag_block ai_squad_groups;
         };

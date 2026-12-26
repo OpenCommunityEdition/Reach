@@ -1,0 +1,236 @@
+{
+  "cluster": "game_type_component_base",
+  "description": "source/interfacelib/game_type_component_base.cpp (32 functions, 4056B .text)",
+  "tus": [
+    "src/source/interfacelib/game_type_component_base.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/game_type_component_base.h"
+  ],
+  "functions": [
+    {
+      "name": "update_data@c_game_type_component_base",
+      "symbol": "?update_data@c_game_type_component_base@@AAAXXZ",
+      "rva": "0x84bd9880",
+      "size_bytes": 220,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "set_current_game_type_index@c_game_type_component_base",
+      "symbol": "?set_current_game_type_index@c_game_type_component_base@@QAAXJ@Z",
+      "rva": "0x84bd9960",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "get_current_game_type_name@c_game_type_component_base",
+      "symbol": "?get_current_game_type_name@c_game_type_component_base@@QBAPB_WXZ",
+      "rva": "0x84bd9a18",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "clear@c_static_sized_dynamic_array",
+      "symbol": "?clear@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@QAAXXZ",
+      "rva": "0x84bd9a78",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "full@c_static_sized_dynamic_array",
+      "symbol": "?full@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@QBA_NXZ",
+      "rva": "0x84bd9aa8",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "add_element@c_resizeable_array_operator_interface",
+      "symbol": "?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@V?$c_static_wchar_string@$0FA@@@@@QAAAAV?$c_static_wchar_string@$0FA@@@XZ",
+      "rva": "0x84bd9ae8",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@V?$c_static_wchar_string@$0FA@@@@@QAAAAV?$c_static_wchar_string@$0FA@@@J@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@V?$c_static_wchar_string@$0FA@@@@@QAAAAV?$c_static_wchar_string@$0FA@@@J@Z",
+      "rva": "0x84bd9b80",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "begin@c_static_sized_dynamic_array",
+      "symbol": "?begin@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@QAAPAV?$c_static_wchar_string@$0FA@@@XZ",
+      "rva": "0x84bd9c18",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "resize@c_static_sized_dynamic_array",
+      "symbol": "?resize@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@QAAXJ@Z",
+      "rva": "0x84bd9c40",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "new_element_index@c_resizeable_array_operator_interface",
+      "symbol": "?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@V?$c_static_wchar_string@$0FA@@@@@QAAJXZ",
+      "rva": "0x84bd9cd0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "get_element@c_array_operator_interface",
+      "symbol": "?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@V?$c_static_wchar_string@$0FA@@@@@QAAPAV?$c_static_wchar_string@$0FA@@@J@Z",
+      "rva": "0x84bd9d00",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@@@QAAPAV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@XZ",
+      "rva": "0x84bd9d90",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@SAJXZ",
+      "rva": "0x84bd9da0",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "new_element_index@c_static_sized_dynamic_array",
+      "symbol": "?new_element_index@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@QAAJXZ",
+      "rva": "0x84bd9da8",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "get_super_class@c_resizeable_array_operator_interface",
+      "symbol": "?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@V?$c_static_wchar_string@$0FA@@@@@AAAPAV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@XZ",
+      "rva": "0x84bd9e40",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "begin@c_array_operator_interface",
+      "symbol": "?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@V?$c_static_wchar_string@$0FA@@@@@QAAPAV?$c_static_wchar_string@$0FA@@@XZ",
+      "rva": "0x84bd9e50",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "begin@s_static_array",
+      "symbol": "?begin@?$s_static_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@QAAPAV?$c_static_wchar_string@$0FA@@@XZ",
+      "rva": "0x84bd9e80",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "get_string@c_static_wchar_string",
+      "symbol": "?get_string@?$c_static_wchar_string@$0FA@@@QBAPB_WXZ",
+      "rva": "0x84bd9e90",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "print@s_static_string",
+      "symbol": "?print@?$s_static_string@$0FA@@@QAAPBDPBDZZ",
+      "rva": "0x84bd9ea0",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "??B?$s_static_string@$0FA@@@QBAPBDXZ",
+      "symbol": "??B?$s_static_string@$0FA@@@QBAPBDXZ",
+      "rva": "0x84bd9f58",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0FA@@@QAA@XZ",
+      "rva": "0x84bd9f68",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_static_wchar_string@$0FA@@@$0EA@@@SA_NJ@Z",
+      "rva": "0x84bd9f98",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "clear@s_static_string",
+      "symbol": "?clear@?$s_static_string@$0FA@@@QAAXXZ",
+      "rva": "0x84bd9fd8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85103ac0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85103b60",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85103b90",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85103d70",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85103d88",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85104108",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85104238",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85104250",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x851042c0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp"
+    }
+  ]
+}

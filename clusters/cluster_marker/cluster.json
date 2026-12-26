@@ -1,0 +1,195 @@
+{
+  "cluster": "cluster_marker",
+  "description": "source/omaha/structures/cluster_marker.cpp (25 functions, 6972B .text)",
+  "tus": [
+    "src/source/omaha/structures/cluster_marker.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/math/convex_hulls.h",
+    "src/source/omaha/math/xboxmath_collision.h",
+    "src/source/omaha/memory/scratchpad.h",
+    "src/source/omaha/structures/cluster_marker.h",
+    "src/source/omaha/structures/cluster_reference_packed.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h",
+    "src/source/omaha/structures/structure_seams.h",
+    "src/source/omaha/structures/structures.h"
+  ],
+  "functions": [
+    {
+      "name": "sphere_intersects_cluster_portal",
+      "symbol": "?sphere_intersects_cluster_portal@@YA_NJJPBTreal_point3d@@M@Z",
+      "rva": "0x832a3160",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "sphere_intersects_cluster_portal_internal",
+      "symbol": "?sphere_intersects_cluster_portal_internal@@YA_NPBUcluster_portal@@PBUplane3d@@JPBTreal_point3d@@M@Z",
+      "rva": "0x832a31d8",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_clusters_in_bitvector",
+      "symbol": "?structure_clusters_in_bitvector@@YAJPBUs_game_cluster_bit_vectors@@JPAFPAJ@Z",
+      "rva": "0x832a3450",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_clusters_in_sphere",
+      "symbol": "?structure_clusters_in_sphere@@YAJUs_cluster_reference@@PBTreal_point3d@@MJPAU1@PAJ@Z",
+      "rva": "0x832a3670",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_clusters_in_sphere",
+      "symbol": "?structure_clusters_in_sphere@@YAJUs_cluster_reference@@PBTreal_point3d@@MJPAFPAJ@Z",
+      "rva": "0x832a36c0",
+      "size_bytes": 1956,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_cluster_unmarked",
+      "symbol": "?structure_cluster_unmarked@@YA_NUs_cluster_reference@@@Z",
+      "rva": "0x832a3e68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_clusters_in_cone",
+      "symbol": "?structure_clusters_in_cone@@YAJUs_cluster_reference@@PBTreal_point3d@@PBTvector3d@@MMMJPAU1@PAJ@Z",
+      "rva": "0x832a3ea8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_clusters_in_cone",
+      "symbol": "?structure_clusters_in_cone@@YAJUs_cluster_reference@@PBTreal_point3d@@PBTvector3d@@MMMJPAFPAJ@Z",
+      "rva": "0x832a3f10",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_clusters_in_cone",
+      "symbol": "?structure_clusters_in_cone@@YAJUs_cluster_reference@@PBTreal_point3d@@PBTvector3d@@MMMPBU__vector4@@JPAU1@PAJ@Z",
+      "rva": "0x832a3f80",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_clusters_in_cone",
+      "symbol": "?structure_clusters_in_cone@@YAJUs_cluster_reference@@PBTreal_point3d@@PBTvector3d@@MMMPBU__vector4@@JPAFPAJ@Z",
+      "rva": "0x832a3ff0",
+      "size_bytes": 1044,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_find_closest_cluster_distance_by_seams",
+      "symbol": "?structure_find_closest_cluster_distance_by_seams@@YAMUs_cluster_reference@@PBTreal_point3d@@PAJU1@@Z",
+      "rva": "0x832a4408",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "cluster_reference_to_flat_index",
+      "symbol": "?cluster_reference_to_flat_index@@YAJUs_cluster_reference@@@Z",
+      "rva": "0x832a4678",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "structure_compute_cluster_distances",
+      "symbol": "?structure_compute_cluster_distances@@YAXUs_cluster_reference@@PBTreal_point3d@@JPAU1@PAM@Z",
+      "rva": "0x832a4780",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@F$01@@QBAPBFXZ",
+      "rva": "0x832a4a38",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@F$01@@QAAPAFXZ",
+      "rva": "0x832a4a48",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$0PPA@@@QAAAAJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$0PPA@@@QAAAAJJ@Z",
+      "rva": "0x832a4a58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "other_index@F",
+      "symbol": "??$other_index@F@@YAFPBFF@Z",
+      "rva": "0x832a4ae0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@J$0PPA@@@SA_NJ@Z",
+      "rva": "0x832a4b20",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "c_scratchpad_ctor",
+      "symbol": "??0?$c_scratchpad@Vc_cluster_globals@@$05@@QAA@XZ",
+      "rva": "0x832a4b60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "c_scratchpad_dtor",
+      "symbol": "??1?$c_scratchpad@Vc_cluster_globals@@$05@@QAA@XZ",
+      "rva": "0x832a4b98",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fa1ce0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fa1d10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fa1d40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "__Eg_cluster_globals",
+      "symbol": "??__Eg_cluster_globals@@YAXXZ",
+      "rva": "0x84fa1d70",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    },
+    {
+      "name": "__Fg_cluster_globals",
+      "symbol": "??__Fg_cluster_globals@@YAXXZ",
+      "rva": "0x851802b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp"
+    }
+  ]
+}

@@ -20,6 +20,8 @@ struct light_datum
 
 /* ---------- prototypes */
 
+extern long light_new_unattached(long definition_index, long object_index, short node_index, real_point3d const * position, vector3d const * forward, vector3d const * up, real scale, long, long);
+
 extern long light_marker_begin(void);
 extern void light_marker_end(long marker);
 extern bool light_unmarked(long light_index, long marker);

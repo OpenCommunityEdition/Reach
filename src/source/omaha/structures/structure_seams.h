@@ -34,6 +34,8 @@ extern c_seam_connected_cluster_references structure_seams_connected_cluster_ref
 
 /* ---------- prototypes */
 
+extern c_seam_connected_cluster_references structure_seams_connected_cluster_references_get(long scenario_index, long packed_cluster_reference, bool include_inactive);
+
 extern void structure_seams_load_from_game_state(long game_state_proc_flags);
 extern void structure_seams_save_to_game_state(long game_state_proc_flags);
 

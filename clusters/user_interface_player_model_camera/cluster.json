@@ -1,0 +1,112 @@
+{
+  "cluster": "user_interface_player_model_camera",
+  "description": "source/interfacelib/user_interface_player_model_camera.cpp (14 functions, 1432B .text)",
+  "tus": [
+    "src/source/interfacelib/user_interface_player_model_camera.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/user_interface_player_model_camera.h",
+    "src/source/omaha/interface/user_interface.h",
+    "src/source/omaha/math/real_math.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_player_model_camera_initialize",
+      "symbol": "?user_interface_player_model_camera_initialize@@YAXXZ",
+      "rva": "0x84a0bf10",
+      "size_bytes": 4,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "user_interface_player_model_camera_dispose",
+      "symbol": "?user_interface_player_model_camera_dispose@@YAXXZ",
+      "rva": "0x84a0bf18",
+      "size_bytes": 4,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "user_interface_player_model_camera_initialize_for_new_map",
+      "symbol": "?user_interface_player_model_camera_initialize_for_new_map@@YAXXZ",
+      "rva": "0x84a0bf20",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "user_interface_player_model_camera_dispose_from_old_map",
+      "symbol": "?user_interface_player_model_camera_dispose_from_old_map@@YAXXZ",
+      "rva": "0x84a0bf48",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "user_interface_player_model_camera_update",
+      "symbol": "?user_interface_player_model_camera_update@@YAXXZ",
+      "rva": "0x84a0bf70",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "user_interface_player_model_camera_get",
+      "symbol": "?user_interface_player_model_camera_get@@YAPAVc_user_interface_player_model_camera@@XZ",
+      "rva": "0x84a0bf98",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "user_interface_player_model_camera_try_and_get",
+      "symbol": "?user_interface_player_model_camera_try_and_get@@YAPAVc_user_interface_player_model_camera@@XZ",
+      "rva": "0x84a0bfa8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "c_user_interface_player_model_camera_ctor",
+      "symbol": "??0c_user_interface_player_model_camera@@QAA@XZ",
+      "rva": "0x84a0bfb8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "initialize@c_user_interface_player_model_camera",
+      "symbol": "?initialize@c_user_interface_player_model_camera@@QAA_NXZ",
+      "rva": "0x84a0bfc8",
+      "size_bytes": 256,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "dispose@c_user_interface_player_model_camera",
+      "symbol": "?dispose@c_user_interface_player_model_camera@@QAAXXZ",
+      "rva": "0x84a0c0c8",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "update@c_user_interface_player_model_camera",
+      "symbol": "?update@c_user_interface_player_model_camera@@QAAXXZ",
+      "rva": "0x84a0c0d0",
+      "size_bytes": 780,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "set_desired_camera_state@c_user_interface_player_model_camera",
+      "symbol": "?set_desired_camera_state@c_user_interface_player_model_camera@@QAAXPBUs_player_model_camera_state@@M@Z",
+      "rva": "0x84a0c3e0",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "get_current_camera_state@c_user_interface_player_model_camera",
+      "symbol": "?get_current_camera_state@c_user_interface_player_model_camera@@QAAPBUs_player_model_camera_state@@XZ",
+      "rva": "0x84a0c490",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    },
+    {
+      "name": "__Eg_user_interface_player_model_camera_instance",
+      "symbol": "??__Eg_user_interface_player_model_camera_instance@@YAXXZ",
+      "rva": "0x85050520",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp"
+    }
+  ]
+}

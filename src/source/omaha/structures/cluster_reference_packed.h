@@ -12,6 +12,8 @@
 
 /* ---------- prototypes */
 
+extern long cluster_reference_packed_get(long bsp_index, long cluster_index);
+
 extern s_cluster_reference cluster_reference_get(long cluster_reference_packed);
 extern long cluster_reference_packed_cluster_index_get(long cluster_reference_packed);
 extern long cluster_reference_packed_valid_bsp_index_get(long cluster_reference_packed);

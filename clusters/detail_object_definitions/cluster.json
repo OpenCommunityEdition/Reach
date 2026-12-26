@@ -1,0 +1,104 @@
+{
+  "cluster": "detail_object_definitions",
+  "description": "source/omaha/structures/detail_object_definitions.cpp (13 functions, 2184B .text)",
+  "tus": [
+    "src/source/omaha/structures/detail_object_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/structures/detail_object_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_detail_objects",
+      "symbol": "?postprocess_detail_objects@@YAXPAUscenario@@PAUstructure_detail_object_data@@@Z",
+      "rva": "0x833aeee0",
+      "size_bytes": 636,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "postprocess_detail_object_collection",
+      "symbol": "?postprocess_detail_object_collection@@YA_NJ_N@Z",
+      "rva": "0x833af160",
+      "size_bytes": 700,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "postprocess_detail_object_type",
+      "symbol": "?postprocess_detail_object_type@@YA_NPAUbitmap_group@@PAUdetail_object_type_definition@@PAPBD@Z",
+      "rva": "0x833af420",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fc1c90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fc1cc0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fc1cf0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Edetail_object_type_block_struct_definition_vtable_shim",
+      "symbol": "??__Edetail_object_type_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1d20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Edetail_object_collection_struct_definition_vtable_shim",
+      "symbol": "??__Edetail_object_collection_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1d58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_detail_object_collection_vtable_shim",
+      "symbol": "??__Elegacy_detail_object_collection_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1d90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_detail_object_cells_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_detail_object_cells_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1dd0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_detail_object_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_detail_object_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1e08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_detail_object_counts_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_detail_object_counts_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1e40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_z_reference_vector_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_z_reference_vector_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1e78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp"
+    }
+  ]
+}

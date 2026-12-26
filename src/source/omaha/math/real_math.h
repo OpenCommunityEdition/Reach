@@ -533,6 +533,10 @@ extern real real_pin(real value, real minimum, real maximum);
 extern real floor(real value);
 extern vector3d * set_real_vector3d(vector3d * v, real i, real j, real k);
 extern real_point3d * set_real_point3d(real_point3d * p, real x, real y, real z);
+extern void scalars_interpolate(real a, real b, real fraction, real * result);
+extern void quaternion_from_euler_angles(real32_quaternion * q, euler_angles3d const * angles);
+extern void quaternion_to_euler_angles(real32_quaternion const * q, euler_angles3d * angles);
+extern void quaternions_slerp_interpolate_and_normalize(real32_quaternion const * a, real32_quaternion const * b, real fraction, real32_quaternion * result);
 extern void quaternion_normalize(real32_quaternion * q);
 extern bool valid_real_quaternion(real32_quaternion const * q);
 
@@ -600,6 +604,7 @@ extern void quaternions_multiply(real32_quaternion const * a, real32_quaternion 
 extern void orientations_multiply(real_orientation const * a, real_orientation const * b, real_orientation * result);
 extern bool valid_real_vector3d_axes2(vector3d const * forward, vector3d const * up);
 extern void real_vector3d_build_axes_from_forward(vector3d const * forward, vector3d * left, vector3d * up);
+extern void real_vector3d_build_axes_from_vectors(vector3d const * forward, vector3d const * up, vector3d * result_forward, vector3d * result_left, vector3d * result_up);
 extern real interpolate_linear(real a, real b, real t);
 extern real ease_in_ease_out(real t);
 extern void quaternion_from_unit_vectors(real32_quaternion * quaternion, vector3d const * from, vector3d const * to);

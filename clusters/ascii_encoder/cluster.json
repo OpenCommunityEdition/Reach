@@ -1,0 +1,61 @@
+{
+  "cluster": "ascii_encoder",
+  "description": "source/omaha/memory/ascii_encoder.cpp (7 functions, 3764B .text)",
+  "tus": [
+    "src/source/omaha/memory/ascii_encoder.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/integer_math.h"
+  ],
+  "functions": [
+    {
+      "name": "encode_byte_array_to_ascii_string",
+      "symbol": "?encode_byte_array_to_ascii_string@@YA_NQBEJQADJQBUs_ascii_encoder_dictionary@@@Z",
+      "rva": "0x835c2a38",
+      "size_bytes": 1032,
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp"
+    },
+    {
+      "name": "decode_byte_array_from_ascii_string",
+      "symbol": "?decode_byte_array_from_ascii_string@@YA_NQAEJQAJQBDJQBUs_ascii_encoder_dictionary@@@Z",
+      "rva": "0x835c2e40",
+      "size_bytes": 1072,
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp"
+    },
+    {
+      "name": "calculate_required_string_length_for_byte_array",
+      "symbol": "?calculate_required_string_length_for_byte_array@@YAJJQBUs_ascii_encoder_dictionary@@@Z",
+      "rva": "0x835c3270",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp"
+    },
+    {
+      "name": "build_ascii_char_from_value",
+      "symbol": "?build_ascii_char_from_value@@YADEQBUs_ascii_encoder_dictionary@@@Z",
+      "rva": "0x835c32e8",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp"
+    },
+    {
+      "name": "build_value_from_ascii_char",
+      "symbol": "?build_value_from_ascii_char@@YAEDQBUs_ascii_encoder_dictionary@@@Z",
+      "rva": "0x835c3518",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp"
+    },
+    {
+      "name": "count_bits_of_entropy_dictionary_can_represent",
+      "symbol": "?count_bits_of_entropy_dictionary_can_represent@@YAJQBUs_ascii_encoder_dictionary@@@Z",
+      "rva": "0x835c36a0",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp"
+    },
+    {
+      "name": "ascii_encoder_string_is_valid",
+      "symbol": "?ascii_encoder_string_is_valid@@YA_NQBDJQBUs_ascii_encoder_dictionary@@@Z",
+      "rva": "0x835c37b8",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp"
+    }
+  ]
+}

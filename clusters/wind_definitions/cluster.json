@@ -1,0 +1,57 @@
+{
+  "cluster": "wind_definitions",
+  "description": "source/omaha/scenario/wind_definitions.cpp (6 functions, 1584B .text)",
+  "tus": [
+    "src/source/omaha/scenario/wind_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/main/main_screenshot.h",
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/scenario/wind.h",
+    "src/source/omaha/scenario/wind_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess@s_wind_definition",
+      "symbol": "?postprocess@s_wind_definition@@SA_NJPAX_N@Z",
+      "rva": "0x8305ba50",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/scenario/wind_definitions.cpp"
+    },
+    {
+      "name": "initialize_on_new@s_wind_definition",
+      "symbol": "?initialize_on_new@s_wind_definition@@SA_NPAX@Z",
+      "rva": "0x8305bb10",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/scenario/wind_definitions.cpp"
+    },
+    {
+      "name": "update@s_wind_definition",
+      "symbol": "?update@s_wind_definition@@QBAXPAUs_wind_values@@@Z",
+      "rva": "0x8305bc10",
+      "size_bytes": 968,
+      "tu_file": "src/source/omaha/scenario/wind_definitions.cpp"
+    },
+    {
+      "name": "__Ewind_scalar_function_struct_vtable_shim",
+      "symbol": "??__Ewind_scalar_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f6a8a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/wind_definitions.cpp"
+    },
+    {
+      "name": "__Ewind_block_struct_definition_vtable_shim",
+      "symbol": "??__Ewind_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f6a8e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/wind_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_wind_vtable_shim",
+      "symbol": "??__Elegacy_wind_vtable_shim@@YAXXZ",
+      "rva": "0x84f6a918",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/wind_definitions.cpp"
+    }
+  ]
+}

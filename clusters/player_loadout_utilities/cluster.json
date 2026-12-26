@@ -1,0 +1,376 @@
+{
+  "cluster": "player_loadout_utilities",
+  "description": "Player loadout helpers: loadout availability, palette and index selection, networked starting loadouts (52 functions, 7496B .text)",
+  "tus": [
+    "src/source/omaha/game/player_loadout_utilities.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_loadout_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "game_engine_get_loadouts_enabled_for_player",
+      "symbol": "?game_engine_get_loadouts_enabled_for_player@@YA_NJ@Z",
+      "rva": "0x831101c0",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "get_enabled@c_loadout_traits",
+      "symbol": "?get_enabled@c_loadout_traits@@QBA_NXZ",
+      "rva": "0x831103c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "get_loadout@c_loadout_palette_traits",
+      "symbol": "?get_loadout@c_loadout_palette_traits@@QBAPBVc_loadout_traits@@J@Z",
+      "rva": "0x831103f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "get_spartan_loadouts_enabled@c_game_engine_loadout_traits",
+      "symbol": "?get_spartan_loadouts_enabled@c_game_engine_loadout_traits@@QBA_NXZ",
+      "rva": "0x83110428",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "get_elite_loadouts_enabled@c_game_engine_loadout_traits",
+      "symbol": "?get_elite_loadouts_enabled@c_game_engine_loadout_traits@@QBA_NXZ",
+      "rva": "0x83110458",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "get_loadout_palette@c_game_engine_loadout_traits",
+      "symbol": "?get_loadout_palette@c_game_engine_loadout_traits@@QBAPBVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z",
+      "rva": "0x83110488",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "get_loadout_traits@c_game_engine_base_variant",
+      "symbol": "?get_loadout_traits@c_game_engine_base_variant@@QBAPBVc_game_engine_loadout_traits@@XZ",
+      "rva": "0x831104c0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "game_engine_get_loadouts_enabled_for_player",
+      "symbol": "?game_engine_get_loadouts_enabled_for_player@@YA_NJW4e_loadout_palette_type@@@Z",
+      "rva": "0x831104d0",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "loadout_player_loadout_menu_is_available",
+      "symbol": "?loadout_player_loadout_menu_is_available@@YA_NJ@Z",
+      "rva": "0x831106c8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_sanitize_loadout_index",
+      "symbol": "?player_sanitize_loadout_index@@YAXJ@Z",
+      "rva": "0x831107e8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "loadout_palette_remap_visible_loadout_index",
+      "symbol": "?loadout_palette_remap_visible_loadout_index@@YAJW4e_loadout_palette_type@@J@Z",
+      "rva": "0x831108a0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_set_starting_loadout_index_networked",
+      "symbol": "?player_set_starting_loadout_index_networked@@YAXJJ@Z",
+      "rva": "0x83110940",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "loadout_reset_player_loadouts_for_new_round",
+      "symbol": "?loadout_reset_player_loadouts_for_new_round@@YAXXZ",
+      "rva": "0x83110a28",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_set_loadout_palette_to_default",
+      "symbol": "?player_set_loadout_palette_to_default@@YAXJ@Z",
+      "rva": "0x83110a98",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_set_loadout_palette_to_elite_default",
+      "symbol": "?player_set_loadout_palette_to_elite_default@@YAXJ@Z",
+      "rva": "0x83110b10",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_set_loadout_palette_type",
+      "symbol": "?player_set_loadout_palette_type@@YAXJW4e_loadout_palette_type@@@Z",
+      "rva": "0x83110b88",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "team_designator_set_loadout_palette_type",
+      "symbol": "?team_designator_set_loadout_palette_type@@YAXW4e_multiplayer_team_designator@@W4e_loadout_palette_type@@@Z",
+      "rva": "0x83110c48",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_get_loadout_palette",
+      "symbol": "?player_get_loadout_palette@@YA?AW4e_loadout_palette_type@@J@Z",
+      "rva": "0x83110cd0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_get_loadout_index",
+      "symbol": "?player_get_loadout_index@@YAJJ@Z",
+      "rva": "0x83110d70",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_set_loadout_index",
+      "symbol": "?player_set_loadout_index@@YAXJJ@Z",
+      "rva": "0x83110e08",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_get_last_loadout_palette",
+      "symbol": "?player_get_last_loadout_palette@@YA?AW4e_loadout_palette_type@@J@Z",
+      "rva": "0x83110e60",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "player_get_last_loadout_index",
+      "symbol": "?player_get_last_loadout_index@@YAJJ@Z",
+      "rva": "0x83110f00",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_flags@s_game_engine_loadout_definition@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_flags@s_game_engine_loadout_definition@@@Z",
+      "rva": "0x83110f98",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_flags@c_loadout_traits@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_flags@c_loadout_traits@@@Z",
+      "rva": "0x83111050",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_loadout_traits@@$04@@QBAABVc_loadout_traits@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_loadout_traits@@$04@@QBAABVc_loadout_traits@@J@Z",
+      "rva": "0x83111108",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "??$?AW4e_loadout_palette_type@@@?$s_static_array@Vc_loadout_palette_traits@@$05@@QBAABVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z",
+      "symbol": "??$?AW4e_loadout_palette_type@@@?$s_static_array@Vc_loadout_palette_traits@@$05@@QBAABVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z",
+      "rva": "0x83111190",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@s_game_engine_loadout_definition@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_flags@s_game_engine_loadout_definition@@@Z",
+      "rva": "0x83111218",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@s_game_engine_loadout_definition@@E$01Us_default_enum_string_resolver@@@@CAEW4e_flags@s_game_engine_loadout_definition@@@Z",
+      "rva": "0x83111260",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@c_loadout_traits@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_flags@c_loadout_traits@@@Z",
+      "rva": "0x83111280",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@c_loadout_traits@@E$00Us_default_enum_string_resolver@@@@CAEW4e_flags@c_loadout_traits@@@Z",
+      "rva": "0x831112c8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Vc_loadout_traits@@$04@@SA_NJ@Z",
+      "rva": "0x831112e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "valid@W4e_loadout_palette_type",
+      "symbol": "??$valid@W4e_loadout_palette_type@@@?$s_static_array@Vc_loadout_palette_traits@@$05@@SA_NW4e_loadout_palette_type@@@Z",
+      "rva": "0x83111328",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f7d2a8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f7d2d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f7d308",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f7d470",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f7d4a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f7d4d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f7d500",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f7d530",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f7d560",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f7d590",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f7d5c0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f7d660",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f7d690",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f7d870",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f7d888",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f7dc08",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f7dd38",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f7dd50",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f7ddc0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f7de88",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp"
+    }
+  ]
+}

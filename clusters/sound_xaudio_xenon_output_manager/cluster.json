@@ -1,0 +1,138 @@
+{
+  "cluster": "sound_xaudio_xenon_output_manager",
+  "description": "Swarm Batch 8: source/blamlib/sound_xaudio_xenon_output_manager.cpp (18 funcs, 2280B .text)",
+  "tus": [
+    "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/sound_xaudio_xenon_output_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "make_xaudio_voice_output_entry",
+      "symbol": "?make_xaudio_voice_output_entry@@YA?AUXAUDIOVOICEOUTPUTENTRY@@PAUIXAudioVoice@@PAUXAUDIOCHANNELMAP@@@Z",
+      "rva": "0x835F7E80",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "initialize@c_xenon_audio_output_manager",
+      "symbol": "?initialize@c_xenon_audio_output_manager@@QAAXPAVc_xenon_audio_reverb_manager@@PAVc_xenon_audio_dsp_manager@@@Z",
+      "rva": "0x835F7EA0",
+      "size_bytes": 732,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "get_source_output@c_xenon_audio_output_manager",
+      "symbol": "?get_source_output@c_xenon_audio_output_manager@@QAA?AV?$c_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@W4e_sound_channel_type@@@Z",
+      "rva": "0x835F8180",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY",
+      "symbol": "?get_elements@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@QAAPAUXAUDIOVOICEOUTPUTENTRY@@XZ",
+      "rva": "0x835F81E8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY",
+      "symbol": "?get_count@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@SAJXZ",
+      "rva": "0x835F81F8",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@PAUIXAudioSubmixVoice",
+      "symbol": "??$?AH@?$s_static_array@PAUIXAudioSubmixVoice@@$01@@QAAAAPAUIXAudioSubmixVoice@@H@Z",
+      "rva": "0x835F8200",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY",
+      "symbol": "??$?AJ@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@QAAAAV?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@J@Z",
+      "rva": "0x835F8288",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$?AW4e_xenon_audio_source_output",
+      "symbol": "??$?AW4e_xenon_audio_source_output@@@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@QAAAAUXAUDIOVOICEOUTPUTENTRY@@W4e_xenon_audio_source_output@@@Z",
+      "rva": "0x835F8310",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$?AW4e_sound_channel_type",
+      "symbol": "??$?AW4e_sound_channel_type@@@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@QAAAAV?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@W4e_sound_channel_type@@@Z",
+      "rva": "0x835F8398",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$make_wrapped_array@UXAUDIOVOICEOUTPUTENTRY",
+      "symbol": "??$make_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@YA?AV?$c_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@PAUXAUDIOVOICEOUTPUTENTRY@@J@Z",
+      "rva": "0x835F8420",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "0?$c_wrapped_array@UXAUDIOVOICEOUTPUTENTRY",
+      "symbol": "??0?$c_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@QAA@PAUXAUDIOVOICEOUTPUTENTRY@@J@Z",
+      "rva": "0x835F8460",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "set_elements@?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@QAAXPAUXAUDIOVOICEOUTPUTENTRY@@J@Z",
+      "rva": "0x835F84A0",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@PAUIXAudioSubmixVoice",
+      "symbol": "??$valid@H@?$s_static_array@PAUIXAudioSubmixVoice@@$01@@SA_NH@Z",
+      "rva": "0x835F8530",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY",
+      "symbol": "??$valid@J@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@SA_NJ@Z",
+      "rva": "0x835F8570",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$valid@W4e_xenon_audio_source_output",
+      "symbol": "??$valid@W4e_xenon_audio_source_output@@@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@SA_NW4e_xenon_audio_source_output@@@Z",
+      "rva": "0x835F85B0",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "$valid@W4e_sound_channel_type",
+      "symbol": "??$valid@W4e_sound_channel_type@@@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@SA_NW4e_sound_channel_type@@@Z",
+      "rva": "0x835F85F0",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FF06E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    },
+    {
+      "name": "__Ek_mono_channel_map_entry_storage",
+      "symbol": "??__Ek_mono_channel_map_entry_storage@@YAXXZ",
+      "rva": "0x84FF0728",
+      "size_bytes": 284,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    }
+  ]
+}

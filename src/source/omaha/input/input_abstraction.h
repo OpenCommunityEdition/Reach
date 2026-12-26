@@ -4,15 +4,58 @@
 
 /* ---------- headers */
 
+#include "omaha\input\controllers.h"
+#include "omaha\interface\c_player_profile.h"
+
 /* ---------- constants */
+
+enum e_abstract_gamepad_button
+{
+    _button_jump = 0,
+    _button_switch_grenade = 1,
+    _button_switch_weapon = 2,
+    _button_action_weapon_primary = 3,
+    _button_dpad_left = 4,
+    _button_dpad_right = 5,
+    _button_fire_primary = 8,
+    _button_fire_secondary = 9,
+    _button_fire_tertiary = 10,
+    _button_menu_back = 11,
+    _button_crouch = 13,
+    _button_back = 14,
+    _button_lean_left = 15,
+    k_abstract_gamepad_button_count = 16
+};
 
 /* ---------- definitions */
 
+class c_abstract_button
+{
+public:
+    float down_amount(void);
+    unsigned char down_frames(void) const;
+    void latch(void);
+
+private:
+    unsigned char m_data[0x10];
+};
+
+struct s_game_input_state
+{
+    c_abstract_button abstract_gamepad_buttons[k_abstract_gamepad_button_count];
+    unsigned char m_pad_100[0x98];
+    float forward_movement;
+    float strafe;
+    float yaw;
+    float pitch;
+};
+
 /* ---------- prototypes */
+
+extern void input_abstraction_get_input_state(e_controller_index controller_index, s_game_input_state ** out_state);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __INPUT_ABSTRACTION_H__
-

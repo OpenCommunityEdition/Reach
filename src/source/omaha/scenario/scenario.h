@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\main\loading.h"
 #include "omaha\math\real_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
@@ -196,6 +197,7 @@ extern short scenario_object_name_index_from_string(scenario const * scenario, l
 // enum e_scenario_type scenario_get_type(char const *, unsigned short *);
 // enum e_scenario_type global_scenario_get_type(unsigned short *);
 // enum e_scenario_type global_scenario_try_and_get_type(unsigned short *);
+extern e_scenario_type global_scenario_try_and_get_type(unsigned short * out_flags);
 extern void global_scenario_handle_tag_reloads(void);
 // long scenario_tag_load(unsigned long, char const *);
 // void scenario_reconnect_active_zone_set(void);

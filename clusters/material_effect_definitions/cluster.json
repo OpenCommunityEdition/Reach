@@ -1,0 +1,820 @@
+{
+  "cluster": "material_effect_definitions",
+  "description": "Swarm Batch 8: source/omaha/effects/material_effect_definitions.cpp (115 funcs, 8660B .text)",
+  "tus": [
+    "src/source/omaha/effects/material_effect_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/effect_definitions.h",
+    "src/source/omaha/effects/material_effect_definitions.h",
+    "src/source/omaha/effects/material_effects.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "material_effect_format",
+      "symbol": "?material_effect_format@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83297668",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_material_compare_function",
+      "symbol": "?material_effect_material_compare_function@@YA_NPBX00@Z",
+      "rva": "0x83297718",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_block_postprocess",
+      "symbol": "?material_effect_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x83297808",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_material_convert_from_v1",
+      "symbol": "?material_effect_material_convert_from_v1@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x83297870",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "load_old_material_effects_v1",
+      "symbol": "?load_old_material_effects_v1@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x83297900",
+      "size_bytes": 1080,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "copy_old_material_effect_to_new_material_effect",
+      "symbol": "?copy_old_material_effect_to_new_material_effect@@YAXPAUs_material_effect@@PBUs_material_effect_v1@@@Z",
+      "rva": "0x83297D38",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "get_collision_material_effect_type_from_sweetener_size",
+      "symbol": "?get_collision_material_effect_type_from_sweetener_size@@YA?AW4e_effect_type@@J@Z",
+      "rva": "0x83297E70",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "0?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "??0?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@QAA@XZ",
+      "rva": "0x83297EF0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_custom_postprocess_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_custom_postprocess_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83297F30",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "postprocess_tag_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?postprocess_tag_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NJ_N@Z",
+      "rva": "0x83297F40",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_custom_missing_tag_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_custom_missing_tag_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83297F78",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "handle_missing_tag_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?handle_missing_tag_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAXKPBDKK0PAJ@Z",
+      "rva": "0x83297F88",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_on_save_tag_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_on_save_tag_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83297FE0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "on_save_tag_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?on_save_tag_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAXJ@Z",
+      "rva": "0x83297FF0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298020",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "write_tag_to_cache_file_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?write_tag_to_cache_file_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAXJKPAVc_cache_file_scratch_allocator@@PAVc_cache_file_resource_library@@PAVc_cache_file_tracer@@PAPAX3@Z",
+      "rva": "0x83298030",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_valid_alternate_streams@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_valid_alternate_streams@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298090",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "get_alterante_streams_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?get_alterante_streams_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAPAUs_tag_group_stream_list@@XZ",
+      "rva": "0x832980A0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_should_load_tag_stream_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_should_load_tag_stream_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832980C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "should_load_tag_stream_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?should_load_tag_stream_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NK_N@Z",
+      "rva": "0x832980D8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_custom_xsync_runtime_platforms@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_custom_xsync_runtime_platforms@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298110",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "get_xsync_runtime_platforms_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?get_xsync_runtime_platforms_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAKXZ",
+      "rva": "0x83298120",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_get_current_xsync_version_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_get_current_xsync_version_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298148",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "get_current_xsync_version_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?get_current_xsync_version_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAKXZ",
+      "rva": "0x83298158",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_get_xsync_version_flags_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_get_xsync_version_flags_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298180",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "get_xsync_version_flags_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?get_xsync_version_flags_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAKK@Z",
+      "rva": "0x83298190",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_postprocess_on_sync_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_postprocess_on_sync_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832981C0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "postprocess_on_sync_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?postprocess_on_sync_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x832981D0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_generate_tag_report_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_generate_tag_report_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298218",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "generate_tag_report_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?generate_tag_report_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAXJPAVc_tag_group_reporter@@@Z",
+      "rva": "0x83298228",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_build_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_build_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298260",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "build_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?build_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAXJPAVc_tag_resource_predictor@@@Z",
+      "rva": "0x83298270",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_collect_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_collect_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832982A8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "collect_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?collect_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAXJPAVc_tag_resource_prediction_collector@@@Z",
+      "rva": "0x832982B8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_can_group_ever_load_in_game_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_can_group_ever_load_in_game_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832982F0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "can_group_ever_load_in_game_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?can_group_ever_load_in_game_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298300",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_optimize_for_cache_file_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_optimize_for_cache_file_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298328",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "optimize_for_cache_file_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?optimize_for_cache_file_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAXJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x83298338",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_on_edit_field_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_on_edit_field_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298380",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "on_edit_field_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?on_edit_field_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBAKJ_JPBUs_tag_field@@@Z",
+      "rva": "0x83298390",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_estimate_final_resource_size_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_estimate_final_resource_size_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832983D0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "estimate_final_resource_size_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?estimate_final_resource_size_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NJPAUs_tag_resource_estimated_size@@@Z",
+      "rva": "0x832983E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_valid_for_reload_stage_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_valid_for_reload_stage_proc@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298418",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "valid_for_reload_stage_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?valid_for_reload_stage_thunk@?$c_tag_group_vtable@Vc_material_effects_definition_vtable@@@@UBA_NW4e_tag_reload_stage@@@Z",
+      "rva": "0x83298428",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_postprocess_tag@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_tag@Vc_material_effects_definition_vtable@@@@SA_NJ_N@Z",
+      "rva": "0x83298458",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "postprocess_tag@c_material_effects_definition_vtable",
+      "symbol": "?postprocess_tag@c_material_effects_definition_vtable@@SA_NJ_N@Z",
+      "rva": "0x83298488",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_tag_postprocess",
+      "symbol": "?material_effect_tag_postprocess@@YA_NJ_N@Z",
+      "rva": "0x832984B8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "E@YA?AW4e_effect_type",
+      "symbol": "??E@YA?AW4e_effect_type@@AAW40@H@Z",
+      "rva": "0x83298560",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_postprocess_single_block",
+      "symbol": "?material_effect_postprocess_single_block@@YA_NJW4e_effect_type@@PAX_N@Z",
+      "rva": "0x83298590",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_postprocess_single_block_sort",
+      "symbol": "?material_effect_postprocess_single_block_sort@@YAXJW4e_effect_type@@PAX_N@Z",
+      "rva": "0x83298600",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_postprocess_single_block_sounds",
+      "symbol": "?material_effect_postprocess_single_block_sounds@@YAXJW4e_effect_type@@PAX_N@Z",
+      "rva": "0x83298680",
+      "size_bytes": 908,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "material_effect_postprocess_single_block_effects",
+      "symbol": "?material_effect_postprocess_single_block_effects@@YAXJW4e_effect_type@@PAX_N@Z",
+      "rva": "0x83298A10",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_handle_missing_tag@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_handle_missing_tag@Vc_material_effects_definition_vtable@@@@SAXKPBDKK0PAJ@Z",
+      "rva": "0x83298C08",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_on_save_tag@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_on_save_tag@Vc_material_effects_definition_vtable@@@@SAXJ@Z",
+      "rva": "0x83298C58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_write_tag_to_cache_file@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_write_tag_to_cache_file@Vc_material_effects_definition_vtable@@@@SAXJKPAVc_cache_file_scratch_allocator@@PAVc_cache_file_resource_library@@PAVc_cache_file_tracer@@PAPAX3@Z",
+      "rva": "0x83298C80",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_get_alternate_streams@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_get_alternate_streams@Vc_material_effects_definition_vtable@@@@SAPAUs_tag_group_stream_list@@XZ",
+      "rva": "0x83298CD8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_should_load_tag_stream@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_should_load_tag_stream@Vc_material_effects_definition_vtable@@@@SA_NK_N@Z",
+      "rva": "0x83298CF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_get_xsync_runtime_platforms@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_get_xsync_runtime_platforms@Vc_material_effects_definition_vtable@@@@SAKXZ",
+      "rva": "0x83298D28",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_get_current_xsync_version@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_get_current_xsync_version@Vc_material_effects_definition_vtable@@@@SAKXZ",
+      "rva": "0x83298D48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_get_xsync_version_flags@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_get_xsync_version_flags@Vc_material_effects_definition_vtable@@@@SAKK@Z",
+      "rva": "0x83298D68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_postprocess_tag_on_sync@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_tag_on_sync@Vc_material_effects_definition_vtable@@@@SA_NJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x83298D90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_generate_tag_report@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_generate_tag_report@Vc_material_effects_definition_vtable@@@@SAXJPAVc_tag_group_reporter@@@Z",
+      "rva": "0x83298DD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_build_predicted_tag_resources@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_build_predicted_tag_resources@Vc_material_effects_definition_vtable@@@@SAXJPAVc_tag_resource_predictor@@@Z",
+      "rva": "0x83298E00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_collect_predicted_tag_resources@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_collect_predicted_tag_resources@Vc_material_effects_definition_vtable@@@@SAXJPAVc_tag_resource_prediction_collector@@@Z",
+      "rva": "0x83298E30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_can_group_ever_load_in_game@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_can_group_ever_load_in_game@Vc_material_effects_definition_vtable@@@@SA_NXZ",
+      "rva": "0x83298E60",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "can_group_ever_load_in_game@c_material_effects_definition_vtable",
+      "symbol": "?can_group_ever_load_in_game@c_material_effects_definition_vtable@@SA_NXZ",
+      "rva": "0x83298E80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_optimize_tag_for_cache_file@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_optimize_tag_for_cache_file@Vc_material_effects_definition_vtable@@@@SAXJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x83298E98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_on_edit_field@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_on_edit_field@Vc_material_effects_definition_vtable@@@@SAKJ_JPBUs_tag_field@@@Z",
+      "rva": "0x83298ED8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_estimate_final_resource_size@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_estimate_final_resource_size@Vc_material_effects_definition_vtable@@@@SA_NJPAUs_tag_resource_estimated_size@@@Z",
+      "rva": "0x83298F10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_valid_for_reload_stage@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_valid_for_reload_stage@Vc_material_effects_definition_vtable@@@@SA_NW4e_tag_reload_stage@@@Z",
+      "rva": "0x83298F40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "0?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "??0?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@QAA@XZ",
+      "rva": "0x83298F68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_byte_swap_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298FA8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "byte_swap_block_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBAXPAX@Z",
+      "rva": "0x83298FB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_postprocess_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_postprocess_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83298FE8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "postprocess_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?postprocess_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NJPAX_N@Z",
+      "rva": "0x83298FF8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_format_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_format_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83299038",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "format_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?format_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83299048",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_on_delete_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_on_delete_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832990A0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "on_delete_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?on_delete_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBAXPAX@Z",
+      "rva": "0x832990B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_on_new_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_on_new_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832990E0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "on_new_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?on_new_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NPAX@Z",
+      "rva": "0x832990F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_on_copy_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_on_copy_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83299120",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "on_copy_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?on_copy_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NPBXPAX@Z",
+      "rva": "0x83299130",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83299168",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x83299178",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832991C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832991D8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83299200",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x83299210",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x83299238",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83299248",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x832992A0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable",
+      "symbol": "?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_material_effects_definition_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x832992B0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_byte_swap_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_byte_swap_proc@Vc_material_effects_definition_vtable@@@@SAXPAX@Z",
+      "rva": "0x83299310",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_postprocess_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_proc@Vc_material_effects_definition_vtable@@@@SA_NJPAX_N@Z",
+      "rva": "0x83299338",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_format_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_format_proc@Vc_material_effects_definition_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83299370",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_on_delete_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_on_delete_proc@Vc_material_effects_definition_vtable@@@@SAXPAX@Z",
+      "rva": "0x832993C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_on_new_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_on_new_proc@Vc_material_effects_definition_vtable@@@@SA_NPAX@Z",
+      "rva": "0x832993E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_on_copy_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_on_copy_proc@Vc_material_effects_definition_vtable@@@@SA_NPBXPAX@Z",
+      "rva": "0x83299410",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_material_effects_definition_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x83299440",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_material_effects_definition_vtable@@@@SA_NXZ",
+      "rva": "0x83299488",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_material_effects_definition_vtable@@@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x832994A8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_material_effects_definition_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x832994C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_material_effects_definition_vtable",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_material_effects_definition_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83299518",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84FA1740",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effect_material_block_old_v1_struct_definition_vtable_shim",
+      "symbol": "??__Ematerial_effect_material_block_old_v1_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA1770",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Eold_material_effect_material_block_struct_definition_vtable_shim",
+      "symbol": "??__Eold_material_effect_material_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA17A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effect_material_field_set",
+      "symbol": "??__Ematerial_effect_material_field_set@@YAXXZ",
+      "rva": "0x84FA17E0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effect_material_block_struct_definition_vtable_shim",
+      "symbol": "??__Ematerial_effect_material_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA1860",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effect_material_block_struct_definition",
+      "symbol": "??__Ematerial_effect_material_block_struct_definition@@YAXXZ",
+      "rva": "0x84FA1898",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effect_block_v1_struct_definition_vtable_shim",
+      "symbol": "??__Ematerial_effect_block_v1_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA19E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effect_block_v2_struct_definition_vtable_shim",
+      "symbol": "??__Ematerial_effect_block_v2_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA1A18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effects_field_set",
+      "symbol": "??__Ematerial_effects_field_set@@YAXXZ",
+      "rva": "0x84FA1A50",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effects_vtable",
+      "symbol": "??__Ematerial_effects_vtable@@YAXXZ",
+      "rva": "0x84FA1AD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_effects_block_struct_struct_vtable",
+      "symbol": "??__Ematerial_effects_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84FA1AF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/material_effect_definitions.cpp"
+    }
+  ]
+}

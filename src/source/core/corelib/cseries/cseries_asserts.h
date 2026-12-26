@@ -11,6 +11,7 @@
 #define assert_tag_debug_untracked_jul_11_2011(LINE, ...) do { if(!(__VA_ARGS__) && !assert_handle(#__VA_ARGS__, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, LINE)) { do { if(assert_is_debugger_present()) { __debugbreak(); } else { assert_halt(); } } while(0); } } while(0)
 #define vassert_tag_debug_untracked_jul_11_2011(LINE, EXPRESSION, MESSAGE) do { if(!(EXPRESSION) && !assert_handle(MESSAGE, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, LINE)) { do { if(assert_is_debugger_present()) { __debugbreak(); } else { assert_halt(); } } while(0); } } while(0)
 #define halt_tag_debug_untracked_jul_11_2011(LINE, MESSAGE) do { if(!assert_handle(MESSAGE, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, LINE)) { do { if(assert_is_debugger_present()) { __debugbreak(); } else { assert_halt(); } } while(0); } } while(0)
+#define unreachable() do { if(!assert_handle("unreachable", __FILE__, __LINE__)) { do { if(assert_is_debugger_present()) { __debugbreak(); } else { assert_halt(); } } while(0); } } while(0)
 
 /* ---------- definitions */
 

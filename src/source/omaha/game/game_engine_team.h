@@ -13,6 +13,7 @@
 enum e_game_engine_team_options_designator_switch_type;
 enum e_game_engine_team_options_model_override_type;
 enum e_map_id;
+enum e_multiplayer_team;
 enum e_player_model_choice;
 
 /* ---------- definitions */
@@ -80,6 +81,18 @@ extern void game_engine_variant_team_get_visible_model_and_team(c_game_variant c
 extern bool game_engine_variant_team_get_color_override(c_game_variant const * variant, e_multiplayer_team team, rgb_color * out_color);
 extern bool game_engine_variant_team_get_ui_text_tint_color_override(c_game_variant const * variant, e_multiplayer_team team, bool allow_invalid_team, argb_color * out_color);
 extern bool game_engine_variant_team_get_ui_bitmap_tint_color_override(c_game_variant const * variant, e_multiplayer_team team, bool allow_invalid_team, argb_color * out_color);
+
+extern bool game_engine_variant_team_get_ui_text_tint_color_override(
+    c_game_variant const * variant,
+    e_multiplayer_team team,
+    bool use_override,
+    argb_color * out_color);
+
+extern bool game_engine_variant_team_get_ui_bitmap_tint_color_override(
+    c_game_variant const * variant,
+    e_multiplayer_team team,
+    bool use_override,
+    argb_color * out_color);
 
 /* ---------- globals */
 

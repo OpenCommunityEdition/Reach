@@ -274,6 +274,14 @@ public:
     static unsigned long string_to_tag(char const * string);
 };
 
+#ifndef __CSERIES_STRINGS_H__
+template<long k_maximum_count>
+void s_static_string<k_maximum_count>::set_wchar(wchar_t const * string)
+{
+    c_static_string_utilities::wchar_string_to_ascii_string(string, m_string, k_maximum_count);
+}
+#endif // __CSERIES_STRINGS_H__
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */

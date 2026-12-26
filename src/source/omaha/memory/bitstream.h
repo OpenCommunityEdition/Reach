@@ -195,11 +195,17 @@ public:
     {
 #line 277
         assert_tag_debug_untracked_jul_11_2011(277, VALID_COUNT(value, k_maximum_count));
-        write_integer(name, value, BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count));
+        write_integer(name, value, BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count + 1));
     }
 
     template<unsigned long k_maximum_count>
-    long read_count(char const * name);
+    long read_count(char const * name)
+    {
+        long value = read_integer(name, BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_count + 1));
+#line 442
+        assert_tag_debug_untracked_jul_11_2011(442, VALID_COUNT(value, k_maximum_count));
+        return value;
+    }
 
     template<long k_forward_bits, long k_up_bits>
     void write_axes(char const * name, vector3d const * forward, vector3d const * up);

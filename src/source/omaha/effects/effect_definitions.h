@@ -13,6 +13,12 @@ static float const k_longer_than_instant_event_duration = k_instant_event_durati
 
 /* ---------- definitions */
 
+struct effect_definition
+{
+    unsigned char m_pad_00[0x14];
+    short loop_start_event_index;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

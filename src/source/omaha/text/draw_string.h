@@ -63,6 +63,8 @@ protected:
 
 /* ---------- prototypes */
 
+extern float draw_string_get_glyph_scaling_for_display_settings(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

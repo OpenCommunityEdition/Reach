@@ -1,0 +1,103 @@
+{
+  "cluster": "physical_memory_regions",
+  "description": "Swarm Batch 8: source/omaha/cache/physical_memory_regions.cpp (13 funcs, 1568B .text)",
+  "tus": [
+    "src/source/omaha/cache/physical_memory_regions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/physical_memory_regions.h"
+  ],
+  "functions": [
+    {
+      "name": "physical_memory_regions_initialize",
+      "symbol": "?physical_memory_regions_initialize@@YAXXZ",
+      "rva": "0x82DA2080",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "get_allocation_region",
+      "symbol": "?get_allocation_region@@YAPAVc_physical_memory_allocation_region@@W4e_physical_memory_allocation_region@@@Z",
+      "rva": "0x82DA21B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "physical_memory_regions_dispose",
+      "symbol": "?physical_memory_regions_dispose@@YAXXZ",
+      "rva": "0x82DA21E0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "_physical_memory_region_allocate",
+      "symbol": "?_physical_memory_region_allocate@@YAPAXW4e_physical_memory_allocation_region@@KJPBD@Z",
+      "rva": "0x82DA21E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "initialize@c_physical_memory_allocation_region",
+      "symbol": "?initialize@c_physical_memory_allocation_region@@QAAXV?$c_basic_buffer@X@@@Z",
+      "rva": "0x82DA2248",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "allocate@c_physical_memory_allocation_region",
+      "symbol": "?allocate@c_physical_memory_allocation_region@@QAAPAXPBD0KJ@Z",
+      "rva": "0x82DA22E8",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "advance_start@?$c_basic_buffer@X",
+      "symbol": "?advance_start@?$c_basic_buffer@X@@QAAXK@Z",
+      "rva": "0x82DA2478",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "$?AW4e_physical_memory_allocation_region",
+      "symbol": "??$?AW4e_physical_memory_allocation_region@@@?$s_static_array@Vc_physical_memory_allocation_region@@$00@@QAAAAVc_physical_memory_allocation_region@@W4e_physical_memory_allocation_region@@@Z",
+      "rva": "0x82DA2520",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "$valid@W4e_physical_memory_allocation_region",
+      "symbol": "??$valid@W4e_physical_memory_allocation_region@@@?$s_static_array@Vc_physical_memory_allocation_region@@$00@@SA_NW4e_physical_memory_allocation_region@@@Z",
+      "rva": "0x82DA25A8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "0s_physical_memory_allocation_region_globals",
+      "symbol": "??0s_physical_memory_allocation_region_globals@@QAA@XZ",
+      "rva": "0x82DA25E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_physical_memory_allocation_region",
+      "symbol": "??0?$s_static_array@Vc_physical_memory_allocation_region@@$00@@QAA@XZ",
+      "rva": "0x82DA2618",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "0c_physical_memory_allocation_region",
+      "symbol": "??0c_physical_memory_allocation_region@@QAA@XZ",
+      "rva": "0x82DA2658",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    },
+    {
+      "name": "__Eg_physical_memory_allocation_region_globals",
+      "symbol": "??__Eg_physical_memory_allocation_region_globals@@YAXXZ",
+      "rva": "0x84F4CC58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/physical_memory_regions.cpp"
+    }
+  ]
+}

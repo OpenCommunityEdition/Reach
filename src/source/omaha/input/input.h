@@ -9,12 +9,47 @@
 enum e_input_key_code
 {
     _key_none = -1,
+    _key_1 = 17,
+    _key_0 = 26,
     _key_backspace = 29,
+    _key_q = 31,
+    _key_w = 32,
+    _key_e = 33,
+    _key_r = 34,
+    _key_t = 35,
+    _key_y = 36,
+    _key_u = 37,
+    _key_i = 38,
+    _key_o = 39,
+    _key_p = 40,
+    _key_a = 45,
+    _key_s = 46,
+    _key_d = 47,
+    _key_f = 48,
+    _key_g = 49,
+    _key_h = 50,
+    _key_j = 51,
+    _key_k = 52,
+    _key_l = 53,
+    _key_return = 56,
+    _key_z = 58,
+    _key_x = 59,
+    _key_c = 60,
+    _key_v = 61,
+    _key_b = 62,
+    _key_n = 63,
+    _key_m = 64,
+    _key_up_arrow = 77,
+    _key_down_arrow = 78,
     _key_left_arrow = 79,
     _key_right_arrow = 80,
     _key_home = 82,
     _key_delete = 84,
     _key_end = 85,
+    _keypad_0 = 90,
+    _keypad_1 = 91,
+    _keypad_9 = 99,
+    _keypad_enter = 102,
 };
 
 enum e_gamepad_button
@@ -44,6 +79,7 @@ struct key_stroke
 
 extern bool input_any_controller_button_down_this_frame(e_gamepad_button button);
 extern bool input_get_key(key_stroke * key);
+extern unsigned char input_key_frames_down(short key_code);
 extern void input_suppress(void);
 
 /* ---------- globals */

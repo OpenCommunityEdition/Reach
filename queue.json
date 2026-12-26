@@ -5298,6 +5298,21 @@
     "antigravity_purview": {
       "owner": "Antigravity coordinator + swarm",
       "note": "Everything outside claude_local_purview and claude_remote_purview"
+    },
+    "chatgpt_purview": {
+      "owner": "ChatGPT",
+      "libraries": [
+        "source/omaha/motor/",
+        "source/omaha/cseries/",
+        "source/omaha/profiler/",
+        "source/omaha/text/",
+        "source/omaha/data_mining/",
+        "source/omaha/input/",
+        "source/omaha/shader_compiler/",
+        "source/omaha/decorators/",
+        "source/omaha/creatures/"
+      ],
+      "note": "70 TUs / ~654.5 KB disjoint purview carved out of antigravity_purview"
     }
   }
 }

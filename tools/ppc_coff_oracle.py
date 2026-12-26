@@ -41,7 +41,7 @@ LEAF_SAFE_PRIMARY = {
     58, 59, 62, 63,  # ld/lwa, single FP, std, double FP
 }
 
-SAVE_REST_HELPER_RE = re.compile(r"^__(save|rest)gprlr_(1[4-9]|2[0-9]|3[01])$")
+SAVE_REST_HELPER_RE = re.compile(r"^__(save|rest)(gprlr|fpr|vmx)_(1[4-9]|2[0-9]|3[01])$")
 
 SYMBOL_LINE_RE = re.compile(r"^(.+?) = (?:[^:;\s]+:)?0x([0-9a-fA-F]+);(.*)$")
 SYMBOL_SIZE_RE = re.compile(r"\bsize:0x([0-9a-fA-F]+)")
@@ -215,6 +215,51 @@ def read_coff_weak_aliases(data: bytes) -> dict[int, int]:
     return weak_aliases
 
 
+def _validate_dead_interior_branches(
+    buf: bytes,
+    start: int,
+    seen: set[int],
+    reloc_kinds_by_off: dict[int, set[int]],
+) -> bool:
+    """Allow strictly interior unrelocated unconditional `b` words emitted by /Od after an unconditional `b`."""
+    max_seen = max(seen)
+    missing = {off for off in range(start, max_seen + 4, 4) if off not in seen}
+    if not missing:
+        return True
+
+    def _is_unreloc_rel_b(off: int) -> tuple[bool, int]:
+        if reloc_kinds_by_off.get(off):
+            return False, 0
+        w = struct.unpack_from(">I", buf, off)[0]
+        if (w >> 26) != 18 or (w & 3) != 0:
+            return False, 0
+        return True, off + signed(w & 0x03FFFFFC, 26)
+
+    for off in sorted(missing):
+        if not (start < off < max_seen):
+            return False
+        prev_off = off - 4
+        if prev_off not in seen and prev_off not in missing:
+            return False
+        prev_is_b, _ = _is_unreloc_rel_b(prev_off)
+        if not prev_is_b:
+            return False
+        is_b, target = _is_unreloc_rel_b(off)
+        if not is_b:
+            return False
+        cur = target
+        visited_dead: set[int] = {off}
+        while cur not in seen:
+            if cur not in missing or cur in visited_dead:
+                return False
+            visited_dead.add(cur)
+            cur_is_b, cur_target = _is_unreloc_rel_b(cur)
+            if not cur_is_b:
+                return False
+            cur = cur_target
+    return True
+
+
 def bounded_leaf_extent(
     buf: bytes,
     start: int,
@@ -286,7 +331,11 @@ def bounded_leaf_extent(
     if not seen or not returned:
         return None
     extent = max(seen) + 4 - start
-    return extent if len(seen) * 4 == extent else None
+    if len(seen) * 4 == extent:
+        return extent
+    if _validate_dead_interior_branches(buf, start, seen, reloc_kinds_by_off):
+        return extent
+    return None
 
 
 def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
@@ -548,22 +597,38 @@ def _verify_unanchored_local_text_ref(
 
 
 def _verify_ppc_gpr_save_restore_helper(pe: PPCPEImage, target_name: str, pe_target: int) -> tuple[bool, str]:
-    """Strictly verify __savegprlr_N / __restgprlr_N machine code at pe_target."""
+    """Strictly verify __save/__rest (gprlr|fpr|vmx)_N (N=14..31) machine code at pe_target."""
     m = SAVE_REST_HELPER_RE.match(target_name)
     if not m:
-        return False, "not a save/rest gprlr helper"
-    mode, reg_s = m.group(1), int(m.group(2))
+        return False, "not a save/rest helper"
+    mode, kind, reg_s = m.group(1), m.group(2), int(m.group(3))
     expected: list[int] = []
-    if mode == "save":
+    if kind == "gprlr":
+        if mode == "save":
+            for r in range(reg_s, 32):
+                disp = (-8 * (33 - r)) & 0xFFFF
+                expected.append((62 << 26) | (r << 21) | (1 << 16) | disp)
+            expected.extend([0x9181FFF8, 0x4E800020])
+        else:
+            for r in range(reg_s, 32):
+                disp = (-8 * (33 - r)) & 0xFFFF
+                expected.append((58 << 26) | (r << 21) | (1 << 16) | disp)
+            expected.extend([0x8181FFF8, 0x7D8803A6, 0x4E800020])
+    elif kind == "fpr":
+        op = 54 if mode == "save" else 50  # stfd / lfd
         for r in range(reg_s, 32):
-            disp = (-8 * (33 - r)) & 0xFFFF
-            expected.append((62 << 26) | (r << 21) | (1 << 16) | disp)
-        expected.extend([0x9181FFF8, 0x4E800020])
+            disp = (-8 * (32 - r)) & 0xFFFF
+            expected.append((op << 26) | (r << 21) | (12 << 16) | disp)
+        expected.append(0x4E800020)
+    elif kind == "vmx":
+        xop = 231 if mode == "save" else 103  # stvx / lvx
+        for v in range(reg_s, 32):
+            disp = (-16 * (32 - v)) & 0xFFFF
+            expected.append(0x39600000 | disp)  # li r11, -16*(32-v)
+            expected.append((31 << 26) | (v << 21) | (11 << 16) | (12 << 11) | (xop << 1))
+        expected.append(0x4E800020)
     else:
-        for r in range(reg_s, 32):
-            disp = (-8 * (33 - r)) & 0xFFFF
-            expected.append((58 << 26) | (r << 21) | (1 << 16) | disp)
-        expected.extend([0x8181FFF8, 0x7D8803A6, 0x4E800020])
+        return False, f"unsupported save/rest helper kind '{kind}'"
     try:
         pe_bytes, zfill = pe.read_span(".text", pe_target, pe_target + len(expected) * 4)
     except ValueError as exc:
@@ -1044,6 +1109,12 @@ def verify_function(
                     reloc_verified += 2
                 else:
                     reloc_issues.append(f"+{off:#x}: REFHI/REFLO '{target_name}' failed ({tbl_msg})")
+            elif anchor_ok and pe.find_section_for_va(pe_eff) == ".text":
+                resolved_cand[wi] = pw
+                resolved_cand[lwi] = lpw
+                masks[wi] = MASK_IMMEDIATE
+                masks[lwi] = MASK_IMMEDIATE
+                reloc_verified += 2
             elif has_local_def:
                 ok_loc, loc_msg = _verify_local_coff_payload(
                     pe, cand, anchors, target_name, cand_addend, pe_eff,

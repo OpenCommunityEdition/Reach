@@ -31,7 +31,13 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from ppc_coff_oracle import bounded_leaf_extent, read_coff, read_coff_weak_aliases, verify_function  # noqa: E402
+from ppc_coff_oracle import (  # noqa: E402
+    _verify_ppc_gpr_save_restore_helper,
+    bounded_leaf_extent,
+    read_coff,
+    read_coff_weak_aliases,
+    verify_function,
+)
 from verify_all import compile_tu, load_verified_context  # noqa: E402
 
 
@@ -913,10 +919,95 @@ float get_eps(void) { return 0.001f; }
         if not ok18:
             failures.append(f"Test 18: pos={ok18_pos}:{msg18_pos} neg={ok18_neg}:{msg18_neg}")
 
+        # Test 19: (s) Anchored local .text callback REFHI/REFLO (anchor_ok + .text before has_local_def)
+        cb_src = r'''
+struct s_crash_text {
+    unsigned char pad[0x606];
+    bool upload_in_progress;
+    bool upload_completed;
+};
+class c_crash_report_output_path {
+public:
+    c_crash_report_output_path(void);
+    char const *get_path(char const *file_name);
+    char m_storage[328];
+};
+extern char const *k_crash_text_out_file;
+extern void netdebug_upload_file(char const *, char const *, void (*)(long, long), void (*)(bool, void *), void *);
+s_crash_text g_crash_text;
+void crash_text_buffer_upload_callback(bool success, void *discard)
+{
+    g_crash_text.upload_completed = true;
+}
+void upload_crash_text_buffer(void)
+{
+    c_crash_report_output_path crash_output_path;
+    g_crash_text.upload_in_progress = true;
+    netdebug_upload_file(0, crash_output_path.get_path(k_crash_text_out_file), 0, crash_text_buffer_upload_callback, 0);
+}
+'''
+        cb_coff = _compile_snippet(main_root, ctx, tmp_dir, "cb_anchor_test", cb_src)
+        cb_uk = "source/omaha/cseries/upload_debug.cpp"
+        ud_sym = "?upload_crash_text_buffer@@YAXXZ"
+        cb_target_sym = "?crash_text_buffer_upload_callback@@YAX_NPAX@Z"
+        ud_va = next(iter(anchors[ud_sym]))
+        r19_pos = verify_function(pe, splits, anchors, sorted_vas, cb_uk, cb_coff, ud_sym, ud_va)
+        ud_neg_anchors = dict(anchors)
+        ud_neg_anchors[cb_target_sym] = {0x830BCD14: 28}
+        r19_neg = verify_function(pe, splits, ud_neg_anchors, sorted_vas, cb_uk, cb_coff, ud_sym, ud_va)
+        ok19 = (
+            r19_pos["match_status"] == "BYTE_MATCH"
+            and r19_pos["size_bytes"] == 108
+            and (not r19_neg["byte_match"])
+            and r19_neg["match_status"] == "UNMATCHED"
+        )
+        print(f"[TEST 19: (s) Anchored local .text REFHI ] {'PASS' if ok19 else 'FAIL'} -> pos={r19_pos['match_status']} ({r19_pos['reason']}), neg={r19_neg['match_status']}")
+        if not ok19:
+            failures.append(f"Test 19: pos={r19_pos} neg={r19_neg}")
+
+        # Test 20: (t) CRT __savefpr/__restfpr and __savevmx/__restvmx (14..31) positive + mismatched N negative
+        ok20_sf_pos, _ = _verify_ppc_gpr_save_restore_helper(pe, "__savefpr_27", 0x839BD104)
+        ok20_sf_neg, _ = _verify_ppc_gpr_save_restore_helper(pe, "__savefpr_28", 0x839BD104)
+        ok20_rf_pos, _ = _verify_ppc_gpr_save_restore_helper(pe, "__restfpr_27", 0x839BD150)
+        ok20_rf_neg, _ = _verify_ppc_gpr_save_restore_helper(pe, "__restfpr_26", 0x839BD150)
+        ok20_sv_pos, _ = _verify_ppc_gpr_save_restore_helper(pe, "__savevmx_29", 0x84C76678)
+        ok20_sv_neg, _ = _verify_ppc_gpr_save_restore_helper(pe, "__savevmx_30", 0x84C76678)
+        ok20_rv_pos, _ = _verify_ppc_gpr_save_restore_helper(pe, "__restvmx_29", 0x84C76910)
+        ok20_rv_neg, _ = _verify_ppc_gpr_save_restore_helper(pe, "__restvmx_28", 0x84C76910)
+        ok20 = (
+            ok20_sf_pos and not ok20_sf_neg
+            and ok20_rf_pos and not ok20_rf_neg
+            and ok20_sv_pos and not ok20_sv_neg
+            and ok20_rv_pos and not ok20_rv_neg
+        )
+        print(f"[TEST 20: (t) CRT fpr/vmx save/rest 14-31] {'PASS' if ok20 else 'FAIL'} -> fpr=({ok20_sf_pos},{ok20_sf_neg},{ok20_rf_pos},{ok20_rf_neg}) vmx=({ok20_sv_pos},{ok20_sv_neg},{ok20_rv_pos},{ok20_rv_neg})")
+        if not ok20:
+            failures.append(f"Test 20: fpr/vmx save/rest verification failed")
+
+        # Test 21: (u) bounded_leaf_extent interior dead /Od branch (real_to_half 380B) + negative controls
+        rth_raw, _ = pe.read_span(".text", 0x8274E708, 0x8274E708 + 380)
+        ok21_pos = bounded_leaf_extent(rth_raw, 0, len(rth_raw)) == 380
+        # Negative 1: flip dead branch +0x0a8 into a nop (0x60000000) -> MUST reject!
+        rth_nop = bytearray(rth_raw)
+        struct.pack_into(">I", rth_nop, 0x0A8, 0x60000000)
+        ok21_neg_nop = bounded_leaf_extent(bytes(rth_nop), 0, len(rth_nop)) is None
+        # Negative 2: flip dead branch +0x0a8 into a bl (link bit set, 0x480000d1) -> MUST reject!
+        rth_bl = bytearray(rth_raw)
+        struct.pack_into(">I", rth_bl, 0x0A8, 0x480000D1)
+        ok21_neg_bl = bounded_leaf_extent(bytes(rth_bl), 0, len(rth_bl)) is None
+        # Negative 3: flip dead branch +0x0f8 to jump outside seen (to +0x17c) -> MUST reject!
+        rth_oob = bytearray(rth_raw)
+        struct.pack_into(">I", rth_oob, 0x0F8, 0x48000084)
+        ok21_neg_oob = bounded_leaf_extent(bytes(rth_oob), 0, len(rth_oob)) is None
+        ok21 = ok21_pos and ok21_neg_nop and ok21_neg_bl and ok21_neg_oob
+        print(f"[TEST 21: (u) Leaf dead-branch pos/neg   ] {'PASS' if ok21 else 'FAIL'} -> pos={ok21_pos}, nop={ok21_neg_nop}, bl={ok21_neg_bl}, oob={ok21_neg_oob}")
+        if not ok21:
+            failures.append(f"Test 21: pos={ok21_pos} nop={ok21_neg_nop} bl={ok21_neg_bl} oob={ok21_neg_oob}")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (20/20 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (23/23 positive & negative-control assertions verified)")
     return 0
 
 

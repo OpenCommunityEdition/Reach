@@ -53,10 +53,16 @@ from anti_cheat import lint_tree  # noqa: E402
 from verify_all import load_verified_context, verify_workspace  # noqa: E402
 
 
-def _run_git(args: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess[str]:
+def _run_git(
+    args: list[str],
+    cwd: Path,
+    check: bool = True,
+    input_data: str | None = None,
+) -> subprocess.CompletedProcess[str]:
     proc = subprocess.run(
         ["git", *args],
         cwd=str(cwd),
+        input=input_data,
         capture_output=True,
         text=True,
     )
@@ -773,7 +779,11 @@ def dispatch_ticket(
                             stage_paths = sorted(
                                 set(touched_files) | set(ver_summary.get("updated_status_paths", []))
                             )
-                            _run_git(["add", "--", *stage_paths], cwd=worktree_path)
+                            _run_git(
+                                ["add", "--pathspec-from-file=-", "--pathspec-file-nul"],
+                                cwd=worktree_path,
+                                input_data="\0".join(stage_paths) + "\0",
+                            )
                             summary_line = ticket.get("summary", f"Verified ticket {ticket_id}")
                             commit_msg = (
                                 f"[{ticket_id}] {summary_line}\n\n"

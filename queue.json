@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:32:42Z",
+  "updated_at": "2026-12-26T00:39:15Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5200,6 +5200,60 @@
       "text_bytes": 884,
       "commit": "438e2acc",
       "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "megalogamengine_explicit_object",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_object.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 2656,
+      "commit": "c62b0c8e",
+      "batch": "claude-batch-20"
+    },
+    {
+      "cluster": "megalogamengine_explicit_player",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_player.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "text_bytes": 2956,
+      "commit": "c62b0c8e",
+      "batch": "claude-batch-20"
+    },
+    {
+      "cluster": "megalogamengine_explicit_team",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp",
+      "matched_functions": 38,
+      "total_functions": 38,
+      "text_bytes": 5296,
+      "commit": "c62b0c8e",
+      "batch": "claude-batch-20"
+    },
+    {
+      "cluster": "megalogamengine_object_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_object_reference.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 6016,
+      "commit": "c62b0c8e",
+      "batch": "claude-batch-20"
+    },
+    {
+      "cluster": "megalogamengine_player_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_player_reference.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "text_bytes": 4344,
+      "commit": "c62b0c8e",
+      "batch": "claude-batch-20"
+    },
+    {
+      "cluster": "megalogamengine_team_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_team_reference.cpp",
+      "matched_functions": 45,
+      "total_functions": 45,
+      "text_bytes": 7380,
+      "commit": "c62b0c8e",
+      "batch": "claude-batch-20"
     }
   ],
   "purviews": {

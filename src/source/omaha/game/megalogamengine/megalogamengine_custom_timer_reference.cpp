@@ -1,6 +1,25 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\megalogamengine\\megalogamengine_custom_timer_reference.cpp"
+
 /* ---------- headers */
 
 #include "omaha\game\megalogamengine\megalogamengine_custom_timer_reference.h"
+#include "blamlib\megalogamengine.h"
+#include "networkinglib\simulation_game_action_megalo.h"
+#include "omaha\game\game_engine_internal.h"
+#include "omaha\game\game_engine_megalo.h"
+#include "omaha\game\game_engine_timer.h"
+#include "omaha\game\game_engine_variant.h"
+#include "omaha\game\game_time.h"
+#include "omaha\game\megalogamengine\megalogamengine_internal.h"
+#include "omaha\game\megalogamengine\megalogamengine_object_data.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\simulation\game_interface\simulation_game_action.h"
+#include "omaha\simulation\game_interface\simulation_game_engine_globals.h"
+#include "omaha\sound\game_sound.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -12,152 +31,226 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+c_game_engine_timer * c_custom_timer_reference::get_timer(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(25, is_writeable());
+    return get_timer_internal(true);
+}
 
-/* ---------- reverse engineering */
+c_game_engine_timer const * c_custom_timer_reference::get_const_timer(void) const
+{
+    return get_timer_internal(false);
+}
 
-// public: class c_game_engine_timer * c_custom_timer_reference::get_timer(void) const;
-// public: class c_game_engine_timer const * c_custom_timer_reference::get_const_timer(void) const;
-// public: long c_custom_timer_reference::get_max_value_ticks(void) const;
-// public: void c_custom_timer_reference::mark_for_networking_update(void) const;
-// public: long c_custom_timer_reference::try_and_get_seconds_left_for_display(void) const;
-// private: class c_game_engine_timer * c_custom_timer_reference::get_timer_internal(bool) const;
-// public: bool c_custom_timer_reference::is_writeable(void) const;
-// public: bool c_custom_timer_reference::operator==(class c_custom_timer_reference const &) const;
-// public: bool c_custom_timer_reference::operator!=(class c_custom_timer_reference const &) const;
-// public: void c_custom_timer_reference::encode(class c_bitstream *) const;
-// public: void c_custom_timer_reference::decode(class c_bitstream *);
-// public: enum c_custom_timer_reference::e_custom_timer_type c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::operator enum c_custom_timer_reference::e_custom_timer_type(void) const;
-// public: bool c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::operator==(enum c_custom_timer_reference::e_custom_timer_type) const;
-// public: class c_game_engine_timer & s_static_array<class c_game_engine_timer, 8>::operator[]<unsigned char>(unsigned char);
-// public: class c_game_engine_timer & s_static_array<class c_game_engine_timer, 4>::operator[]<unsigned char>(unsigned char);
-// public: void c_bitstream::write_enum<class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::read_enum<class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: void c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::set_raw_value(unsigned char);
-// public: static bool s_static_array<class c_game_engine_timer, 8>::valid<unsigned char>(unsigned char);
-// public: static bool s_static_array<class c_game_engine_timer, 4>::valid<unsigned char>(unsigned char);
-// long required_encoding_bits_for_enum<class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>);
-// public: static enum c_custom_timer_reference::e_custom_timer_type c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static unsigned char c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
+long c_custom_timer_reference::get_max_value_ticks(void) const
+{
+    s_custom_game_engine_definition const * game_engine = get_custom_game_engine_variant()->get_game_engine();
+    long seconds = 0;
+    switch (m_type)
+    {
+    case _custom_timer_type_global_variable:
+        seconds = game_engine->m_global_variables.m_timer_variables[m_variable_index].evaluate();
+        break;
+    case _custom_timer_type_player_variable:
+        seconds = game_engine->m_player_variables.m_timer_variables[m_variable_index].evaluate();
+        break;
+    case _custom_timer_type_team_variable:
+        seconds = game_engine->m_team_variables.m_timer_variables[m_variable_index].evaluate();
+        break;
+    case _custom_timer_type_object_variable:
+        seconds = game_engine->m_object_variables.m_timer_variables[m_variable_index].evaluate();
+        break;
+    case _custom_timer_type_round_timer:
+        seconds = current_game_variant()->get_active_variant()->get_miscellaneous_options()->get_round_time_limit_seconds();
+        break;
+    case _custom_timer_type_sudden_death_timer:
+        seconds = current_game_variant()->get_active_variant()->get_miscellaneous_options()->get_sudden_death_time_limit_option()->get_value();
+        break;
+    case _custom_timer_type_grace_period_timer:
+        seconds = current_game_variant()->get_active_variant()->get_miscellaneous_options()->get_grace_period_time_limit_option()->get_value();
+        break;
+    }
+    return game_seconds_integer_to_ticks(seconds);
+}
 
-//public: class c_game_engine_timer * c_custom_timer_reference::get_timer(void) const
-//{
-//    mangled_ppc("?get_timer@c_custom_timer_reference@@QBAPAVc_game_engine_timer@@XZ");
-//};
+void c_custom_timer_reference::mark_for_networking_update(void) const
+{
+    switch (m_type)
+    {
+    case _custom_timer_type_global_variable:
+        simulation_update_global_megalo_variable(_variable_type_timer, m_variable_index);
+        break;
+    case _custom_timer_type_player_variable:
+        {
+            long player_index = m_explicit_player.get_player_index();
+            if (player_index != NONE)
+            {
+                simulation_update_game_engine_player_megalo_variable(player_index, _variable_type_timer, m_variable_index);
+            }
+        }
+        break;
+    case _custom_timer_type_team_variable:
+        {
+            e_multiplayer_team_designator team_designator = m_explicit_team.get_team_designator();
+            if (team_designator != _multiplayer_team_designator_none)
+            {
+                simulation_update_team_megalo_variable(team_designator, _variable_type_timer, m_variable_index);
+            }
+        }
+        break;
+    case _custom_timer_type_object_variable:
+        {
+            long object_index = m_explicit_object.get_object_index();
+            s_megalo_object_datum * megalo_object = megalo_object_datum_get(object_index, false);
+            if (megalo_object)
+            {
+                simulation_update_object_megalo_variable(object_index, megalo_object, _variable_type_timer, m_variable_index);
+            }
+        }
+        break;
+    case _custom_timer_type_round_timer:
+        simulation_action_game_engine_globals_update(c_flags<long, unsigned __int64, 64>::make_flag(_simulation_game_engine_globals_update_round_timer_bit));
+        break;
+    case _custom_timer_type_sudden_death_timer:
+        simulation_action_game_engine_globals_update(c_flags<long, unsigned __int64, 64>::make_flag(_simulation_game_engine_globals_update_sudden_death_timer_bit));
+        break;
+    case _custom_timer_type_grace_period_timer:
+        simulation_action_game_engine_globals_update(c_flags<long, unsigned __int64, 64>::make_flag(_simulation_game_engine_globals_update_grace_period_timer_bit));
+        break;
+    }
+}
 
-//public: class c_game_engine_timer const * c_custom_timer_reference::get_const_timer(void) const
-//{
-//    mangled_ppc("?get_const_timer@c_custom_timer_reference@@QBAPBVc_game_engine_timer@@XZ");
-//};
+long c_custom_timer_reference::try_and_get_seconds_left_for_display(void) const
+{
+    c_game_engine_timer const * timer = get_const_timer();
+    return timer ? timer->get_seconds_left_for_display() : 0;
+}
 
-//public: long c_custom_timer_reference::get_max_value_ticks(void) const
-//{
-//    mangled_ppc("?get_max_value_ticks@c_custom_timer_reference@@QBAJXZ");
-//};
+c_game_engine_timer * c_custom_timer_reference::get_timer_internal(bool writeable) const
+{
+    c_game_engine_timer * timer = NULL;
+    switch (m_type)
+    {
+    case _custom_timer_type_global_variable:
+        timer = &get_custom_game_engine_globals()->m_global_variables.m_timer_variables[m_variable_index];
+        break;
+    case _custom_timer_type_player_variable:
+        {
+            long player_index = m_explicit_player.get_player_index();
+            if (player_index != NONE)
+            {
+                timer = &get_custom_game_engine_globals()->get_player_data(player_index)->m_variables.m_timer_variables[m_variable_index];
+            }
+        }
+        break;
+    case _custom_timer_type_team_variable:
+        {
+            e_multiplayer_team_designator team_designator = m_explicit_team.get_team_designator();
+            if (team_designator != _multiplayer_team_designator_none)
+            {
+                timer = &get_custom_game_engine_globals()->get_team_data(team_designator)->m_variables.m_timer_variables[m_variable_index];
+            }
+        }
+        break;
+    case _custom_timer_type_object_variable:
+        {
+            long object_index = m_explicit_object.get_object_index();
+            s_megalo_object_datum * megalo_object = megalo_object_datum_get(object_index, writeable);
+            if (megalo_object)
+            {
+                timer = &megalo_object->m_variables.m_timer_variables[m_variable_index];
+            }
+        }
+        break;
+    case _custom_timer_type_round_timer:
+        timer = &game_engine_globals->round_timer;
+        break;
+    case _custom_timer_type_sudden_death_timer:
+        timer = &game_engine_globals->sudden_death_timer;
+        break;
+    case _custom_timer_type_grace_period_timer:
+        timer = &game_engine_globals->grace_period_timer;
+        break;
+    }
+    return timer;
+}
 
-//public: void c_custom_timer_reference::mark_for_networking_update(void) const
-//{
-//    mangled_ppc("?mark_for_networking_update@c_custom_timer_reference@@QBAXXZ");
-//};
+bool c_custom_timer_reference::is_writeable(void) const
+{
+    return true;
+}
 
-//public: long c_custom_timer_reference::try_and_get_seconds_left_for_display(void) const
-//{
-//    mangled_ppc("?try_and_get_seconds_left_for_display@c_custom_timer_reference@@QBAJXZ");
-//};
+bool c_custom_timer_reference::operator==(c_custom_timer_reference const & other) const
+{
+    bool equal = m_type == other.m_type;
+    if (equal)
+    {
+        switch (m_type)
+        {
+        case _custom_timer_type_global_variable:
+            equal = m_variable_index == other.m_variable_index;
+            break;
+        case _custom_timer_type_player_variable:
+            equal = m_explicit_player == other.m_explicit_player && m_variable_index == other.m_variable_index;
+            break;
+        case _custom_timer_type_team_variable:
+            equal = m_explicit_team == other.m_explicit_team && m_variable_index == other.m_variable_index;
+            break;
+        case _custom_timer_type_object_variable:
+            equal = m_explicit_object == other.m_explicit_object && m_variable_index == other.m_variable_index;
+            break;
+        }
+    }
+    return equal;
+}
 
-//private: class c_game_engine_timer * c_custom_timer_reference::get_timer_internal(bool) const
-//{
-//    mangled_ppc("?get_timer_internal@c_custom_timer_reference@@ABAPAVc_game_engine_timer@@_N@Z");
-//};
+bool c_custom_timer_reference::operator!=(c_custom_timer_reference const & other) const
+{
+    return !(*this == other);
+}
 
-//public: bool c_custom_timer_reference::is_writeable(void) const
-//{
-//    mangled_ppc("?is_writeable@c_custom_timer_reference@@QBA_NXZ");
-//};
+void c_custom_timer_reference::encode(c_bitstream * packet) const
+{
+    packet->write_enum("timer-reference-type", m_type);
+    switch (m_type)
+    {
+    case _custom_timer_type_global_variable:
+        packet->write_integer("global-variable-index", m_variable_index, 3);
+        break;
+    case _custom_timer_type_player_variable:
+        m_explicit_player.encode(packet);
+        packet->write_integer("player-variable-index", m_variable_index, 2);
+        break;
+    case _custom_timer_type_team_variable:
+        m_explicit_team.encode(packet);
+        packet->write_integer("team-variable-index", m_variable_index, 2);
+        break;
+    case _custom_timer_type_object_variable:
+        m_explicit_object.encode(packet);
+        packet->write_integer("object-variable-index", m_variable_index, 2);
+        break;
+    }
+}
 
-//public: bool c_custom_timer_reference::operator==(class c_custom_timer_reference const &) const
-//{
-//    mangled_ppc("??8c_custom_timer_reference@@QBA_NABV0@@Z");
-//};
-
-//public: bool c_custom_timer_reference::operator!=(class c_custom_timer_reference const &) const
-//{
-//    mangled_ppc("??9c_custom_timer_reference@@QBA_NABV0@@Z");
-//};
-
-//public: void c_custom_timer_reference::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_custom_timer_reference@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_custom_timer_reference::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_custom_timer_reference@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: enum c_custom_timer_reference::e_custom_timer_type c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::operator enum c_custom_timer_reference::e_custom_timer_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@QBA?AW4e_custom_timer_type@c_custom_timer_reference@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::operator==(enum c_custom_timer_reference::e_custom_timer_type) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@QBA_NW4e_custom_timer_type@c_custom_timer_reference@@@Z");
-//};
-
-//public: class c_game_engine_timer & s_static_array<class c_game_engine_timer, 8>::operator[]<unsigned char>(unsigned char)
-//{
-//    mangled_ppc("??$?AE@?$s_static_array@Vc_game_engine_timer@@$07@@QAAAAVc_game_engine_timer@@E@Z");
-//};
-
-//public: class c_game_engine_timer & s_static_array<class c_game_engine_timer, 4>::operator[]<unsigned char>(unsigned char)
-//{
-//    mangled_ppc("??$?AE@?$s_static_array@Vc_game_engine_timer@@$03@@QAAAAVc_game_engine_timer@@E@Z");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::set_raw_value(unsigned char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@QAAXE@Z");
-//};
-
-//public: static bool s_static_array<class c_game_engine_timer, 8>::valid<unsigned char>(unsigned char)
-//{
-//    mangled_ppc("??$valid@E@?$s_static_array@Vc_game_engine_timer@@$07@@SA_NE@Z");
-//};
-
-//public: static bool s_static_array<class c_game_engine_timer, 4>::valid<unsigned char>(unsigned char)
-//{
-//    mangled_ppc("??$valid@E@?$s_static_array@Vc_game_engine_timer@@$03@@SA_NE@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@@@YAJV?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static enum c_custom_timer_reference::e_custom_timer_type c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@SA?AW4e_custom_timer_type@c_custom_timer_reference@@H@Z");
-//};
-
-//public: static unsigned char c_enum_no_init<enum c_custom_timer_reference::e_custom_timer_type, unsigned char, 0, 7, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_custom_timer_type@c_custom_timer_reference@@E$0A@$06Us_default_enum_string_resolver@@@@SAEK@Z");
-//};
-
+void c_custom_timer_reference::decode(c_bitstream * packet)
+{
+    packet->read_enum("timer-reference-type", &m_type);
+    switch (m_type)
+    {
+    case _custom_timer_type_global_variable:
+        m_variable_index = static_cast<unsigned char>(packet->read_integer("global-variable-index", 3));
+        break;
+    case _custom_timer_type_player_variable:
+        m_explicit_player.decode(packet);
+        m_variable_index = static_cast<unsigned char>(packet->read_integer("player-variable-index", 2));
+        break;
+    case _custom_timer_type_team_variable:
+        m_explicit_team.decode(packet);
+        m_variable_index = static_cast<unsigned char>(packet->read_integer("team-variable-index", 2));
+        break;
+    case _custom_timer_type_object_variable:
+        m_explicit_object.decode(packet);
+        m_variable_index = static_cast<unsigned char>(packet->read_integer("object-variable-index", 2));
+        break;
+    }
+}

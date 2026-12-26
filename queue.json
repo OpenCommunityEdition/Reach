@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T02:59:34Z",
+  "updated_at": "2026-12-26T03:29:02Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4557,6 +4557,615 @@
       "rva": "0x8499AF08",
       "blocked_function": "?restore_game_setup_mode_theater@c_gui_pregame_setup_manager@@AAAXPAUs_theater_settings@s_gui_game_setup_storage@@@Z",
       "reason": "In restore_game_setup_mode_theater, XDK 9328 /Od /Z7 puts the named current-film pointer at 80(r1) and the 556-byte constructor temporary at 96(r1), for a 672-byte frame. Retail +0x08 allocates 656 bytes, +0x14 places the temporary at 80(r1), and +0x44 stores the pointer at 636(r1). A named default-settings object recovers the 656-byte frame and offsets but passes the local address to memcpy using addi r4,r1,80, losing the constructor-result mr r4,r3 and emitting 140 rather than 144 bytes. Separate scopes and a const pointer both retained the 672-byte frame."
+    },
+    {
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp",
+      "category": "append_only_header",
+      "blocked_function": "?camera_obstruction_update_internal@@YAXMPBUs_collision_test_flags@@PBUs_camera_obstruction_parameters@@PAUs_camera_obstruction_state@@PBTreal_point3d@@3PAM4@Z",
+      "rva": "0x832AF088",
+      "reason": "real_math.h defines k_cosine60 and k_sine60 as literals. The candidate references .rdata at +0x134, +0x13C, +0x150 and +0x15C. Retail loads from 0x863DD0E8 and 0x863DD0EC after two 20-byte initializers populate them. Both initializers are absent from the candidate."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_globals.cpp",
+      "category": "shared_header_conflict",
+      "blocked_function": "??1c_rasterizer_draw_string@@UAA@XZ",
+      "rva": "0x8266CFB0",
+      "reason": "Retail ~c_rasterizer_draw_string calls ~c_hardware_draw_string at 0x8266CFD8, which calls ~c_draw_string at 0x82DCF658. Both calls occur at offset +0x14. The shared rasterizer_text.h derives c_rasterizer_draw_string directly from c_draw_string. The candidate object lacks both 40-byte destructor definitions."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/attract_mode.cpp",
+      "category": "needs_non_natural_source",
+      "blocked_function": "?attract_mode_get_movie_path@@YA_NPBDPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x8499BDE8",
+      "reason": "At +0xCC, retail branches unconditionally to +0x184 (0x480000B8), skipping the success test, file_exists call and missing-movie warning. The 404-byte candidate tests success there (0x88E10050) and lacks this branch, leaving it four bytes shorter than the 408-byte retail function."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/user_interface_window_manager.cpp",
+      "category": "shared_header_layout",
+      "blocked_function": "?cui_load_screen_hs@@YAXJ@Z",
+      "rva": "0x8499D940",
+      "reason": "At +0x10 the compiled function allocates a 160-byte stack frame. Retail allocates 128 bytes, constructs c_cui_update_context at SP+88 and saves r30 at SP+104. The 24-byte layout in cui_update_context.h would overlap the saved register by eight bytes."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compression_target.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_jpeg_compression_target@@QAA@PAEI@Z",
+      "rva": "0x84BE1FA0",
+      "reason": "The 256-byte constructor verifies 13 relocations. The REFHI/REFLO pair at +0x18 for ??_7c_jpeg_compression_target@@6B@ fails because its first vtable entry, ??_Ec_jpeg_compression_target@@UAAPAXI@Z, cannot be resolved to the retail target 0x84BE0B10."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_game_state.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82782E00",
+      "reason": "In the 208-byte reserve_memory, the verifier cannot resolve the REFHI/REFLO pair at +0x7C for __tls_set_g_render_game_globals_allocator (0x82782A68). The 24-byte callback matches independently, but verification of its address rejects relocation type 0xF at callback offset +0x08. The first differing word is 0x3CC00000 versus retail 0x3CC08278."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/gui_screens/start_menu/gui_screen_start_menu.cpp",
+      "category": "shared_header_layout",
+      "blocked_function": "?load_start_menu_internal@c_start_menu_screen_widget@@CA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record@@PBUs_start_menu_breadcrumb@@J_N5@Z",
+      "rva": "0x8495A2A0",
+      "reason": "At +0x10 the compiler allocates a 160-byte stack frame (0x9421FF60) while retail allocates 144 bytes (0x9421FF70). Both construct c_cui_update_context at r1+96. With the six 4-byte fields in cui_update_context.h, the controller index and comparison temporaries use r1+120 and r1+124. Retail uses r1+108 and r1+112."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_widget.cpp",
+      "category": "header_layout_conflict",
+      "blocked_function": "?do_dispatch_input_event@c_subscreen_widget@@MAA_NPAVc_cui_update_context@@PAVc_cui_input_event@@@Z",
+      "rva": "0x84BDBE10",
+      "reason": "Retail constructs c_cui_update_context at r1+88 in a 112-byte frame, leaving 16 bytes before the saved LR at r1+104. The six 4-byte fields in cui_update_context.h require 24 bytes. The compiled frame is 128 bytes (0x9421FF80 at +0x08 versus retail 0x9421FF90)."
+    },
+    {
+      "tu_file": "src/source/omaha/render/depth_of_field.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_depth_of_field_game_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x827312D0",
+      "reason": "The verifier rejects the REFHI/REFLO pair at +0x7C/+0x80 in reserve_memory because the TLS setter at 0x82730648 contains a type 0xF relocation at +0x08. The 24-byte setter matches independently."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_type.cpp",
+      "category": "header_layout",
+      "blocked_function": "??0c_debug_menu_item_type_bool@@QAA@PAVc_debug_menu@@PBD_N1PA_N@Z",
+      "rva": "0x84BB3640",
+      "reason": "The retail constructor stores m_value_pointer at this+0x1C before constructing m_value at this+0x20. The header declares m_value before m_value_pointer, reversing the initialization order. At +0x4C the compiled constructor loads the variable name (0x80810094) where retail loads this (0x81010074)."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp",
+      "category": "header_conflict",
+      "blocked_function": "?build_new_history@c_chud_motion_sensor@@AAAXPBVc_chud_navpoint_manager@@@Z",
+      "rva": "0x84A08F78",
+      "reason": "At +0x11C, retail loads flag index 4 for the navpoint test. The candidate uses _chud_navpoint_show_on_motion_sensor_bit from chud_navpoints.h, which loads 6. The other 198 instruction words match and all 17 relocations were verified."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp",
+      "category": "non_additive_header_change",
+      "blocked_function": "??0c_cui_screen_parameters@@QAA@W4e_window_index@@W4e_controller_index@@@Z",
+      "rva": "0x8495A498",
+      "reason": "Both c_cui_screen_parameters constructors compile to 68 bytes each versus 60 in retail. The compiled call at +0x1C invokes the s_cui_screen_parameters constructor, which initializes the existing c_flags member m_controller_flags. This shifts the call to cui_screen_parameters_set_defaults from +0x24 in retail to +0x2C."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/pathfinding_utilities.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "__unwind$228620",
+      "rva": "0x8398D938",
+      "reason": "The 32-byte retail helper clears bit 0 of the static guard at 0x86C3DE84 that object_get_pathfinding_location sets before registering its profiler definition. The compiled object contains object_get_pathfinding_location but COFF extraction found zero definitions of __unwind$228620."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation.cpp",
+      "category": "shared_header_scope",
+      "blocked_function": "?get_property_name@c_cui_property_animator@@QBAJXZ",
+      "rva": "0x84BC0A20",
+      "reason": "The retail getter loads the word at offset 0 of c_cui_property_animator. The class in src/source/interfacelib/cui_property_animator.h defines m_property_name but omits the declaration of long get_property_name() const required for an out-of-line definition in cui_animation.cpp."
+    },
+    {
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp",
+      "category": "append_only_header_conflict",
+      "blocked_function": "??__Ek_cosine45@@YAXXZ",
+      "rva": "0x84FD6B08",
+      "reason": "The 20-byte retail initializer copies 0x3F3504F3 from 0x8227A21C to 0x864B2520. The append-only header omaha/math/real_math.h defines k_cosine45 as 0.7071068f (0x3F3504F4), and the compiled object contains no definition of the initializer."
+    },
+    {
+      "tu_file": "src/source/blamlib/profiler_export.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?profiler_export_telnet_pulse_stats@@YAXXZ",
+      "rva": "0x83353D78",
+      "reason": "Both function bodies span 176 bytes. The oracle verified nine relocations and rejected two REL24 calls. At +0x0C, __savefpr_28 targets retail label lbl_839BD108. At +0xA0, __restfpr_28 targets retail label lbl_839BD154. Neither retail label identifies the corresponding helper by name."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/film_farm/film_farm_manager.cpp",
+      "category": "constant_false_condition",
+      "blocked_function": "?update_task_wait_for_return_to_menu@c_film_farm_manager@@AAA?AW4e_film_farm_stage@@XZ",
+      "rva": "0x84A21180",
+      "reason": "When the squad is absent, the retail branch at +0x40 jumps directly to game_in_progress() at +0x50. No path reaches the second stage 13 assignment at +0x44 through +0x4C. Testing is_main_menu_active() there produced 160 bytes against 144 in retail, with the first difference at +0x3C."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_debug_auto_graph.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$06$0A@$0A@$1?__tls_set_g_render_debug_auto_graph_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82765240",
+      "reason": "At reserve_memory +0x7C/+0x80, the frozen oracle rejects the REFHI/REFLO reference to the TLS setter at 0x827638E8 because it encounters relocation type 0x0F at setter +0x08. The setter independently matches all 24 bytes. The probe also recorded an assertion string mismatch at reserve_memory +0x38."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_decals.cpp",
+      "category": "split_boundary",
+      "blocked_function": "?render_object@s_render_type_decals@@SAXPBUs_visible_object_render_visibility@@_NV?$c_flags@W4e_object_entry_point_flags@@K$07Us_default_enum_string_resolver@@@@W4e_pass@@J@Z",
+      "rva": "0x82793EE0",
+      "reason": "Five REFHI/REFLO pairs fail verification because the render_object_mesh_parts profiler guard at 0x8552707C and definition ID at 0x85527078 both precede the render_decals.cpp .data range [0x85527080, 0x855270F4). The retail function writes them at +0x120 and +0x144, respectively."
+    },
+    {
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp",
+      "category": "split_boundary",
+      "blocked_function": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F6AE70",
+      "reason": "The cutoff, max and min initializers fail REFHI/REFLO verification at +0x18 and +0x1C. Their retail stores target 0x860B98C0, 0x860B98C4 and 0x860B98C8, respectively, all below the translation unit's .data start at 0x860B98CC."
+    },
+    {
+      "tu_file": "src/source/omaha/objects/widgets/cellular_automata2d.cpp",
+      "category": "split_boundary",
+      "blocked_function": "?cellular_automata2d_update@@YAXM@Z",
+      "rva": "0x84C22EE8",
+      "reason": "Three relocations passed verification in the 292-byte candidate. The REFHI/REFLO pair at +0x10/+0x14 failed because the retail pointer at 0x86DC3C94 lies 0x70 bytes before the BSS span of this unit [0x86DC3D04, 0x86DC3F94). Retail cellular_automata2d_new stores the allocation there at +0x5C and cellular_automata2d_delete clears it at +0xCC."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/actor_type_scarab.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x8500D0A0",
+      "reason": "The cutoff initializer compiled to the retail size of 48 bytes. The verifier rejected the REFHI/REFLO store at +0x18/+0x1C because its local BSS target, 0x86C3E668, lies 12 bytes before the .data span beginning at 0x86C3E674 and outside both .data spans assigned to this translation unit."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_debug.cpp",
+      "category": "additive_header_layout",
+      "blocked_function": "?render_debug_concave_polygon@@YAXPBTreal_point3d@@FPBTargb_color@@PBTvector3d@@@Z",
+      "rva": "0x8270E9E0",
+      "reason": "Retail places c_ear_triangulation<32> at r1+80 and its output array at r1+448, leaving 368 bytes including the vtable pointer at offset 0. Adding virtual internal_calculate while retaining c_triangulation::m_storage[368] requires at least 372 bytes. The 564-byte caller verifies all 33 relocations but first differs at +0x8, allocating an 848-byte frame instead of 832 bytes."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_main.cpp",
+      "category": "split_boundary",
+      "blocked_function": "?get_global_device_caps@@YAPAU_D3DCAPS9@@XZ",
+      "rva": "0x826618E0",
+      "reason": "The REFHI/REFLO pair at +0x0 and +0x4 for g_device_caps fails verification because the retail target 0x85403A90 falls in the render_frame_memory.cpp .bss range, before the rasterizer_main.cpp .bss start at 0x85403BC0."
+    },
+    {
+      "tu_file": "src/source/omaha/render/camera_fx_settings.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?render_enable_autoexposure@@YAX_N@Z",
+      "rva": "0x827317F8",
+      "reason": "Retail spills the updated flag word to -16(r1) and -8(r1) before the two TLS stores. XDK 9328 /Od reloads the TLS field after each SET_FLAG store, increasing the function from 128 to 136 bytes. The first difference at +0x0C is a branch displacement of 0x40 instead of 0x3C."
+    },
+    {
+      "tu_file": "src/source/omaha/main/main_predict.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0PPPP@@@QAAXJ_N@Z",
+      "rva": "0x8333FEB8",
+      "reason": "The SET_FLAG implementation emits 396 bytes with a 96-byte stack frame. Retail uses 380 bytes and a 112-byte frame. Explicit set and clear temporaries match 90 of 95 words with 16 verified relocations. At +0xC0 the candidate stores r8 at 88(r1), while retail stores it at 84(r1)."
+    },
+    {
+      "tu_file": "src/source/omaha/models/damage_info.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "?object_set_shield_vitality@@YAXJM@Z",
+      "rva": "0x82B96E60",
+      "reason": "The 448-byte x < 0.0f ? 0.0f : x clamp trial first differs at +0x24, loading shield vitality before zero. Retail loads zero first. At +0x5C the trial emits fsel f9,f12,f11,f10 where retail uses fsel f9,f10,f11,f12. The x > 0.0f and 0.0f < x trials both branch at +0x34 and produce 436 bytes."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/cl_engine.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?cs_abort_thread@@YAXJ@Z",
+      "rva": "0x838CF1E0",
+      "reason": "The two SET_FLAG calls produce 228 bytes versus 244 in retail. At +0x8 the compiled frame is 96 bytes versus 112. Retail stores the flag results at r1+84, +86, +87 and +89 before updating hs_thread::flags at +0x21. The compiled code writes the field directly and reloads it."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/actor_moving_flying_vehicle_obstacle_avoidance.cpp",
+      "category": "oracle_function_pointer",
+      "blocked_function": "?actor_moving_directional_flying_vector_avoidance@@YA_NJJPATvector3d@@0PAM1_N@Z",
+      "rva": "0x8399FCD8",
+      "reason": "The oracle verifies all 64 bytes and both relocations of ??0avoidance_ray_result@@QAA@XZ at 0x839A12B0. When checking the five REFHI/REFLO references to that constructor at +0x1DC, +0x1F4, +0x20C, +0x224 and +0x23C in the partial caller, it rejects relocation type 0x10 at constructor offset +0x20 for the 0.0f constant."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/squad_patrol.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85007190",
+      "reason": "The verifier rejects the REFHI/REFLO pair at +0x14/+0x18 for the local k_unit_control_motion_mask. The retail target 0x86C391D0 lies outside both .data ranges for squad_patrol.cpp, 0x18 bytes before its .bss starts at 0x86C391E8."
+    },
+    {
+      "tu_file": "src/source/graphicslib/screenspace_antialias_hack.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?XMVector3Transform@@YA?AU__vector4@@U1@U_XMMATRIX@@@Z",
+      "rva": "0x8279F060",
+      "reason": "XMVector3Transform has no recorded symbol size or .pdata entry. The frozen oracle rejects primary opcode 4 at 0x8279F064 and cannot establish the exact function extent."
+    },
+    {
+      "tu_file": "src/source/graphicslib/camera_space_cubemaps.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82785400",
+      "reason": "The symbol has no recorded size, and the frozen verifier cannot establish the exact leaf extent of D3DTag_SubsetMask at 0x82785400."
+    },
+    {
+      "tu_file": "src/source/blamlib/screen_shader.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8302AA18",
+      "reason": "The symbol has no recorded size and .pdata supplies no size. The bounded leaf scan rejects srad at +0x3C (0x7D285E34, XO 794), so resolve_reference_extent cannot establish the exact function length."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8273E168",
+      "reason": "The reference lists no size for D3DTag_SubsetMask. The frozen verifier cannot establish an exact leaf extent. The next symbol at 0x8273E1C8 gives only a 96-byte upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82772FF0",
+      "reason": "The reference symbol has no recorded size, and the frozen oracle cannot establish its exact leaf extent. The next symbol at 0x82773050 supplies only an upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x84C08730",
+      "reason": "The reference resolver cannot establish the exact leaf extent of D3DTag_SubsetMask at 0x84C08730. The symbol has no recorded size or .pdata entry, and the bounded scan stops at the unsupported srad instruction at 0x84C0876C."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_shield.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x827916B0",
+      "reason": "The symbol has no recorded size. The frozen reference resolver cannot establish the exact leaf extent of D3DTag_SubsetMask at 0x827916B0."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_blurs.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x827787E8",
+      "reason": "The symbol has no recorded size and no .pdata entry. The frozen leaf scanner cannot establish an exact extent because its allowlist excludes srad r8,r9,r11 (0x7D285E34) at +0x3C."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82680C10",
+      "reason": "D3DTag_SubsetMask has no recorded size. The frozen reference resolver cannot establish its exact leaf extent, so the byte range for comparison is unknown."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??_9c_content_game_engine_bucket_data_component@@$BFA@AA",
+      "rva": "0x84A65740",
+      "reason": "The virtual dispatch thunks at 0x84A65740 and 0x84A65750 have no recorded symbol size or .pdata entry. Each reaches bctr at offset +0xC, which the frozen verifier rejects as a leaf terminator, leaving both exact extents unresolved."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_surfaces.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?set_debug_state_resolved@c_render_surface@@QBAXXZ",
+      "rva": "0x826720C0",
+      "reason": "The symbol has no explicit size. The unconditional branch at +0xD0 jumps to blr at +0x138, leaving +0xD4 through +0x134 unreachable. The reference verifier could not establish an exact leaf extent."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/content_item_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??_9c_content_item_data_component@@$BFA@AA",
+      "rva": "0x84A676B0",
+      "reason": "The frozen oracle cannot establish exact leaf extents for the three virtual dispatch thunks at 0x84A676B0, 0x84A676C0 and 0x84A676D0. Their reference byte ranges remain unverified."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/cui/cui_render.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x84BBD118",
+      "reason": "The frozen oracle cannot establish the exact leaf extent of D3DTag_SubsetMask. Neither symbols.txt nor PE .pdata supplies its size, and the bounded leaf scan rejects srad at 0x84BBD154 (+0x3C)."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?real_to_half@@YAGM@Z",
+      "rva": "0x8274E708",
+      "reason": "The reference resolver cannot establish an exact leaf extent. No symbol size or .pdata entry is available, and the control flow reaches only 92 of the 95 instruction words through the return at +0x178. The gaps at +0xA8, +0xD4 and +0xF8 prevent contiguous coverage."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_instance_occlusion.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??$count_bits@_J@@YAK_J@Z",
+      "rva": "0x826D3FF0",
+      "reason": "The reference symbol has no recorded size, and the frozen verifier cannot establish the exact leaf extent for count_bits<__int64>. The .text split end at 0x826D4170 supplies only an upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/lobby_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??B?$c_cui_unique_ptr@Us_blf_saved_film@@@@QBAPQ0@PAUs_blf_saved_film@@XZ",
+      "rva": "0x84ADC918",
+      "reason": "The frozen verifier cannot establish the exact leaf extent at 0x84ADC918. The next function starts at 0x84ADC938, which gives only an upper bound for the byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/render/views/render_texture_camera_view.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x827262E0",
+      "reason": "The reference resolver could not establish exact leaf function lengths for D3DTag_SubsetMask, XMVectorGetZ (0x82727E38) or XMVectorGetW (0x82727E48)."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/save_content_item_as_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??B?$c_cui_unique_ptr@V?$c_content_open_create_close_items_async@Vc_save_as_async@c_save_content_item_as_component@@@@@@QBAPQ0@PAV?$c_content_open_create_close_items_async@Vc_save_as_async@c_save_content_item_as_component@@@@XZ",
+      "rva": "0x84B6D030",
+      "reason": "The c_cui_unique_ptr conversion has no recorded size. The frozen reference checker could not establish its exact leaf extent for byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_states.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82667AC0",
+      "reason": "The frozen reference resolver reports no exact leaf extent for D3DTag_SubsetMask. It has no recorded size, and the next symbol at 0x82667B20 provides only an upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_mesh.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82674890",
+      "reason": "Neither the symbol record nor PE .pdata supplies a size for D3DTag_SubsetMask. The bounded leaf analysis rejects the srad instruction at +0x3C (extended opcode 794), so the verifier cannot establish the exact reference extent."
+    },
+    {
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_object.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x84C038A0",
+      "reason": "The symbol has no recorded size and no .pdata extent. The frozen leaf scanner rejects srad at +0x3C (0x84C038DC, XO 794) before reaching blr at +0x58, so the oracle cannot establish an exact reference extent."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??_9c_multiplayer_map_variant_data_component@@$BFA@AA",
+      "rva": "0x84B07E58",
+      "reason": "The frozen oracle cannot establish exact leaf extents for the virtual dispatch thunks at 0x84B07E58, 0x84B07E68 and 0x84B07E78. Each lacks a recorded size, and the oracle rejects the bctr instruction at offset 0xC as an endpoint."
+    },
+    {
+      "tu_file": "src/source/omaha/main/main_screenshot.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82DD7A40",
+      "reason": "The reference symbol has no recorded size, and the frozen verifier cannot establish the exact leaf extent for D3DTag_SubsetMask."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/widgets/list_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??_9c_list_widget@@$BGA@AA",
+      "rva": "0x849F4618",
+      "reason": "The reference resolver cannot establish an exact leaf extent at 0x849F4618. The next symbol at 0x849F4628 supplies only a 16-byte upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/actor_perception.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?perception_qsort_compare_tracks@@YAHPBX0@Z",
+      "rva": "0x8391FC70",
+      "reason": "The symbol has no recorded size, and the frozen oracle could not establish an exact leaf extent for byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/first_person_weapons.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?first_person_weapon_state_from_message@@YAJF@Z",
+      "rva": "0x84922E70",
+      "reason": "The symbol has no recorded size. The reference oracle could not establish its exact leaf extent, so the byte range for comparison is unknown."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_ssao.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8278FD30",
+      "reason": "The symbol has no recorded size or PE .pdata entry. The verifier cannot establish the exact leaf extent because it rejects the srad instruction at +0x3C (0x8278FD6C, word 0x7D285E34, opcode 31, XO 794)."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_active_camo.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82793148",
+      "reason": "The frozen verifier cannot establish the exact leaf extent of D3DTag_SubsetMask. The symbol has no recorded size, and the next symbol at 0x827931A8 supplies only an upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/effects/vision_mode.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x83027A40",
+      "reason": "The reference symbol has no recorded size and no .pdata entry. The frozen oracle cannot establish its exact leaf extent, so the byte range for comparison is unknown."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?ai_directive_score_sort_callback@@YA_NPBX00@Z",
+      "rva": "0x83908FA0",
+      "reason": "The frozen reference resolver cannot establish the exact leaf extent of ai_directive_score_sort_callback at 0x83908FA0. The next symbol at 0x83909010 supplies only an upper bound for byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/render/imposters/render_imposter.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8278C420",
+      "reason": "The reference verifier cannot establish the exact leaf extent. The frozen scanner rejects srad at +0x3C (0x8278C45C, opcode 31, XO 794). The next symbol at 0x8278C480 supplies only an upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_shaders.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82679DF8",
+      "reason": "The retail symbol has no recorded size. The frozen verifier cannot establish its exact leaf extent before the next symbol at 0x82679E58."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_decorators.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8275C970",
+      "reason": "Neither symbols.txt nor PE .pdata supplies a size. The frozen leaf analyzer rejects srad (opcode 31, XO 794) at offset +0x3C, so it cannot establish the exact function extent."
+    },
+    {
+      "tu_file": "src/source/omaha/effects/effect_lightprobe.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82ED38F8",
+      "reason": "The retail symbol has no recorded size and no .pdata entry. The frozen leaf scanner stops at srad r8,r9,r11 at 0x82ED3934 (+0x3C), before the return at 0x82ED3950. The oracle cannot establish the exact reference extent for byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/objects/widgets/cellular_automata.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?cell_face_color@@YAGPBUca_cell@@0@Z",
+      "rva": "0x84C26588",
+      "reason": "The frozen oracle cannot establish the exact leaf extent of cell_face_color at 0x84C26588. The next symbol at 0x84C267C8 only bounds the search and cannot establish the function size."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_manager.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?set@?$c_synchronized_pointer@Vc_cui_render_buffer@@@@QCAPAVc_cui_render_buffer@@PAV2@@Z",
+      "rva": "0x84959DB8",
+      "reason": "The frozen reference resolver could not establish the exact leaf extent of c_synchronized_pointer<c_cui_render_buffer>::set. The next symbol at 0x84959DF8 gives only an upper bound for byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/render/lighting_interface.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x826DDA70",
+      "reason": "The frozen oracle cannot establish the exact leaf extent of D3DTag_SubsetMask. The symbol has no recorded size, and the next symbol at 0x826DDAD0 provides only an upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_rain_light_volume.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82749BD8",
+      "reason": "The reference symbol has no recorded size, and the frozen verifier cannot establish its exact leaf extent for byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_lens_flares.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x826AB720",
+      "reason": "The retail symbol has no recorded size, and resolve_reference_extent cannot establish its exact leaf extent. The next symbol at 0x826AB780 provides only an upper bound."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82684C70",
+      "reason": "symbols.txt gives no size for D3DTag_SubsetMask at 0x82684C70, and the frozen verifier cannot establish its exact leaf extent."
+    },
+    {
+      "tu_file": "src/source/omaha/render/views/hud_camera_view.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x84C0E758",
+      "reason": "The frozen reference resolver cannot establish the exact leaf extent of D3DTag_SubsetMask. The next symbol at 0x84C0E7B8 supplies only an upper bound for the byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/render/screen_postprocess_xenon.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82696048",
+      "reason": "The symbol has no recorded size and no PE .pdata entry. The frozen leaf scanner rejects srad (0x7D285E34, opcode 31, XO 794) at +0x3C, so it cannot establish the exact function extent."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/ai_atoms.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?behavior_atom_update@@YAFJJPAUcs_command@@PAUs_atom_control@@J@Z",
+      "rva": "0x839AE3E0",
+      "reason": "The reference resolver cannot establish the exact leaf extent of behavior_atom_update at 0x839AE3E0, so the byte count for comparison is unknown."
+    },
+    {
+      "tu_file": "src/source/omaha/render/render_objects.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82742D88",
+      "reason": "The frozen reference oracle cannot establish an exact leaf extent for D3DTag_SubsetMask at 0x82742D88. No verified byte count is available for comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/objects/widgets/cloth.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?XMVector4LengthEst@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x82C92658",
+      "reason": "The reference resolver could not establish exact leaf extents for XMVector4LengthEst at 0x82C92658 or XMVectorMultiply at 0x82C92858. Both symbols have a recorded size of zero."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_text.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8269B6D0",
+      "reason": "The symbol has no recorded size, and the frozen oracle cannot establish the exact leaf extent required for byte comparison."
+    },
+    {
+      "tu_file": "src/source/omaha/render/old_render_debug.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?conditional_index_valid@@YA_NJ@Z",
+      "rva": "0x8271BCA8",
+      "reason": "The symbol has no recorded size or PE .pdata entry. The verifier cannot establish an exact leaf extent because it rejects the sld instruction at +0x38 (0x8271BCE0, word 0x7CA43036, opcode 31, XO 27)."
+    },
+    {
+      "tu_file": "src/source/omaha/render/views/render_player_view.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8272AD20",
+      "reason": "The symbol has no recorded size. The frozen oracle cannot establish its exact leaf extent, so the byte range for comparison is unknown."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_auntie_dot.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82689AC8",
+      "reason": "The reference resolver could not establish exact extents for seven leaf functions. For D3DTag_SubsetMask, the next symbol at 0x82689B28 sets only an upper bound on the function size."
+    },
+    {
+      "tu_file": "src/source/omaha/effects/particle_emitter.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?kill@c_particle@@QAAXXZ",
+      "rva": "0x82ED7F88",
+      "reason": "No symbol size or PE .pdata record establishes the function extent. The unconditional branch at +0x2C jumps to blr at +0x58, skipping ten words at +0x30 through +0x54. The extent verifier rejects the 13 noncontiguous reachable instructions."
+    },
+    {
+      "tu_file": "src/source/omaha/effects/particle_movement_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?set_forced_constant@c_editable_property_base@@QAAXM@Z",
+      "rva": "0x82EE1948",
+      "reason": "The frozen reference resolver cannot establish the exact leaf extent of set_forced_constant at 0x82EE1948."
+    },
+    {
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_shader_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0exception@stdext@@QAA@PBDH@Z",
+      "rva": "0x82701750",
+      "reason": "Both constructor bodies are 48 bytes. The frozen oracle rejects the vtable REFHI/REFLO at +0x0C. Slot 0 at 0x82019248 points to 0x827017C0. The retail map assigns both the COFF weak reference ??_Eexception@stdext@@UAAPAXI@Z and its default ??_Gexception@stdext@@UAAPAXI@Z to that address. The frozen symbol table lists only merged_827017C0 there."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/actor_stimulus.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??4c_stimulus_type@@QAAAAU0@ABJ@Z",
+      "rva": "0x837B7600",
+      "reason": "The symbol has no recorded size and no .pdata entry. The frozen leaf resolver rejects the bctr instructions at +0x184 and +0x1E8 (0x4E800420, opcode 19, XO 528), so it cannot establish the exact reference extent."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/active_roster_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A30FD8",
+      "rva": "0x84A30FD8",
+      "reason": "The 72-byte deleting destructor has no COFF definition under merged_84A30FD8. Vtable slot zero references a weak ??_E alias whose ??_G target is undefined. The separate 72-byte ??_G definition has a different symbol index from the one used by .pdata. The verifier rejects the vtable relocation at 0x84A310D0 +0x10."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/squads.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0IC@@@QAAXJ_N@Z",
+      "rva": "0x83898B28",
+      "reason": "XDK 9328 /Od emitted 396 bytes for the indexed ternary in c_big_flags_typed_no_init<long, 130>::set. Retail uses 380 bytes. The first difference at +0x08 is a 96-byte stack frame versus 112 bytes in retail. Retail spills the updated words to 80(r1) and 88(r1) at +0xA0 and +0xF4, then copies each to 84(r1). The compiled ternary writes directly to indexed storage and reloads into 80(r1) at +0xC8 and +0x124."
+    },
+    {
+      "tu_file": "src/source/omaha/objects/objects.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?object_name_list_lookup@@YAJF@Z",
+      "rva": "0x82B65800",
+      "reason": "The symbol has no recorded size or .pdata entry. Both conditional branches target +0x44, and the branch at +0x3C jumps to the return at +0x48. The unreachable instruction at +0x40 prevents the leaf extent check from establishing an exact size."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/behavior.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?actor_ready_to_flip@@YAXJ_NPAVc_vehicle_flip_data@@PAUjoint_vehicle_flip_data@@@Z",
+      "rva": "0x8386A960",
+      "reason": "The reference resolver could not determine the exact extents of actor_ready_to_flip and c_motor_request_force_heavy::cast_to (0x838710C8). The next symbols at 0x8386AA98 and 0x838710F0 provide only upper bounds."
     }
   ],
   "sprint_clusters": [
@@ -10607,6 +11216,456 @@
       "text_bytes": 4636,
       "commit": "3851e6c7",
       "batch": "codex-31"
+    },
+    {
+      "cluster": "player_avatar_awards",
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp",
+      "matched_functions": 48,
+      "total_functions": 48,
+      "unique_bodies": 45,
+      "text_bytes": 7764,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "camera_shake_definitions",
+      "tu_file": "src/source/omaha/effects/camera_shake_definitions.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "unique_bodies": 24,
+      "text_bytes": 1964,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "cache_file_xor_codec",
+      "tu_file": "src/source/omaha/cache/cache_file_xor_codec.cpp",
+      "matched_functions": 52,
+      "total_functions": 52,
+      "unique_bodies": 46,
+      "text_bytes": 5492,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "debug_menu_parse",
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "unique_bodies": 25,
+      "text_bytes": 13600,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "ai_utilities",
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "unique_bodies": 16,
+      "text_bytes": 10696,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "cs_scenario_definitions",
+      "tu_file": "src/source/omaha/ai/cs_scenario_definitions.cpp",
+      "matched_functions": 40,
+      "total_functions": 40,
+      "unique_bodies": 24,
+      "text_bytes": 2008,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "user_interface_multiplayer_game_settings_group",
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "unique_bodies": 30,
+      "text_bytes": 10672,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "user_interface",
+      "tu_file": "src/source/omaha/interface/user_interface.cpp",
+      "matched_functions": 88,
+      "total_functions": 88,
+      "unique_bodies": 85,
+      "text_bytes": 15724,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "challenge_toast_screen",
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp",
+      "matched_functions": 50,
+      "total_functions": 50,
+      "unique_bodies": 41,
+      "text_bytes": 5964,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "user_interface_exit_experience",
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "unique_bodies": 25,
+      "text_bytes": 7488,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "meter_definitions",
+      "tu_file": "src/source/omaha/interface/meter_definitions.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "unique_bodies": 6,
+      "text_bytes": 2944,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "particle_emitter_custom_shapes",
+      "tu_file": "src/source/omaha/effects/particle_emitter_custom_shapes.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 3,
+      "text_bytes": 360,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "monolithic_tag_file_layout_registry",
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp",
+      "matched_functions": 46,
+      "total_functions": 46,
+      "unique_bodies": 44,
+      "text_bytes": 7048,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "object_animation",
+      "tu_file": "src/source/omaha/objects/object_animation.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "unique_bodies": 29,
+      "text_bytes": 10292,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "custom_bitmap_manager",
+      "tu_file": "src/source/omaha/interface/custom_bitmaps/custom_bitmap_manager.cpp",
+      "matched_functions": 70,
+      "total_functions": 70,
+      "unique_bodies": 60,
+      "text_bytes": 10568,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "particle_model_definitions",
+      "tu_file": "src/source/omaha/effects/particle_model_definitions.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "unique_bodies": 5,
+      "text_bytes": 1088,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "styles",
+      "tu_file": "src/source/omaha/ai/styles.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 5,
+      "text_bytes": 1824,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "rasterizer_cache_file_globals",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_cache_file_globals.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 404,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "rasterizer_global_definitions",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "unique_bodies": 4,
+      "text_bytes": 728,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "megalogamengine_map_objects",
+      "tu_file": "src/source/blamlib/megalogamengine_map_objects.cpp",
+      "matched_functions": 49,
+      "total_functions": 49,
+      "unique_bodies": 48,
+      "text_bytes": 7156,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "debug_menu_sandbox_object_properties",
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp",
+      "matched_functions": 77,
+      "total_functions": 77,
+      "unique_bodies": 60,
+      "text_bytes": 11196,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "chocalate_mountain_definitions",
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 9,
+      "text_bytes": 1956,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "shield_impact_definitions",
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "unique_bodies": 6,
+      "text_bytes": 2168,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "damage_response_definitions",
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp",
+      "matched_functions": 47,
+      "total_functions": 47,
+      "unique_bodies": 26,
+      "text_bytes": 2848,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "cheap_particle_system_definitions",
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "unique_bodies": 12,
+      "text_bytes": 4060,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "chud_globals_definitions",
+      "tu_file": "src/source/omaha/interface/chud/chud_globals_definitions.cpp",
+      "matched_functions": 66,
+      "total_functions": 66,
+      "unique_bodies": 41,
+      "text_bytes": 7572,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "cheap_light_definitions",
+      "tu_file": "src/source/omaha/objects/cheap_light_definitions.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 700,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "emblem_library",
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "unique_bodies": 21,
+      "text_bytes": 6488,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "render",
+      "tu_file": "src/source/omaha/render/render.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "unique_bodies": 18,
+      "text_bytes": 2200,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "user_interface_network_search",
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp",
+      "matched_functions": 19,
+      "total_functions": 19,
+      "unique_bodies": 18,
+      "text_bytes": 3620,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "ai_directive_objective",
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_objective.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "unique_bodies": 5,
+      "text_bytes": 980,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "screenshot_movie",
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "unique_bodies": 8,
+      "text_bytes": 1228,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "rasterizer_dynamic_render_targets",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "unique_bodies": 17,
+      "text_bytes": 3660,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "scenario_zone_debugger",
+      "tu_file": "src/source/blamlib/scenario_zone_debugger.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 316,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "vehicle_type_guardian",
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "unique_bodies": 16,
+      "text_bytes": 3536,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "ai_dialogue_importer",
+      "tu_file": "src/source/omaha/ai/ai_dialogue_importer.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 916,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "cui_screen_pipe",
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 7,
+      "text_bytes": 956,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "vehicle_type_turret",
+      "tu_file": "src/source/omaha/units/vehicle_type_turret.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "unique_bodies": 15,
+      "text_bytes": 3508,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "rasterizer_textures_xenon_formats",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_formats.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 880,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "render_cloud",
+      "tu_file": "src/source/graphicslib/render_cloud.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 516,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "user_interface_mapping",
+      "tu_file": "src/source/omaha/interface/user_interface_mapping.cpp",
+      "matched_functions": 26,
+      "total_functions": 26,
+      "unique_bodies": 23,
+      "text_bytes": 3608,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "chud_definitions",
+      "tu_file": "src/source/omaha/interface/chud/chud_definitions.cpp",
+      "matched_functions": 511,
+      "total_functions": 511,
+      "unique_bodies": 124,
+      "text_bytes": 46276,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "ai_sector_structures",
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 5,
+      "text_bytes": 868,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "cui_load",
+      "tu_file": "src/source/omaha/interface/cui/cui_load.cpp",
+      "matched_functions": 124,
+      "total_functions": 124,
+      "unique_bodies": 104,
+      "text_bytes": 20728,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
+    },
+    {
+      "cluster": "damaged_media",
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 13,
+      "text_bytes": 3504,
+      "commit": "665fdc1b",
+      "batch": "codex-33"
     }
   ],
   "purviews": {

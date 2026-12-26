@@ -10,6 +10,9 @@ enum e_simulation_object_update_flag
 {
     _simulation_object_update_position_bit = 0,
     _simulation_object_update_velocity_bit = 2,
+    _simulation_object_update_scale_bit = 12,
+    _simulation_object_update_maximum_vitality_bit = 13,
+    _simulation_object_update_megalo_state_bit = 14,
     _simulation_object_update_megalo_low_priority_variables_bit = 15,
     _simulation_object_update_megalo_high_priority_variables_bit = 16
 };

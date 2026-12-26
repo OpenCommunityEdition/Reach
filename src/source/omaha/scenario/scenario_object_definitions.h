@@ -8,6 +8,8 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\objects\object_types.h"
 #include "omaha\tag_files\tag_groups.h"
+#include "omaha\game\game_constants.h"
+#include "omaha\objects\multiplayer_game_objects_boundary.h"
 
 /* ---------- constants */
 
@@ -99,6 +101,24 @@ struct s_scenario_light
     s_scenario_object_datum object;
     s_scenario_device_datum device;
     s_scenario_light_datum light;
+};
+
+struct s_scenario_multiplayer_object_properties
+{
+    unsigned char pad_00[0x25];
+    c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver> team_designator; // 0x25
+    unsigned char pad_26[0x30 - 0x26];
+    s_multiplayer_object_boundary boundary; // 0x30
+    unsigned char pad_41[0x58 - 0x41];
+};
+
+struct s_scenario_device
+{
+    short palette_index;
+    short name_index;
+    s_scenario_object_datum object;
+    unsigned char pad_58[0x70 - 0x58];
+    s_scenario_device_datum device; // 0x70
 };
 
 /* ---------- prototypes */

@@ -107,6 +107,7 @@ public:
     {
         return m_showing_helpers;
     }
+    long find_megalo_label_string(char const * label_string);
 
 private:
     unsigned char m_data_00[0x2B0];

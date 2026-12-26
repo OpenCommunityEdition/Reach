@@ -40,6 +40,7 @@ enum e_machine_data_update_bit
 enum e_game_results_statistic
 {
     _game_results_statistic_games_played = 0,
+    _game_results_statistic_in_round_score = 6,
     _game_results_statistic_deaths = 10,
     _game_results_statistic_custom_first = 15,
     _game_results_statistic_custom_last = 18,

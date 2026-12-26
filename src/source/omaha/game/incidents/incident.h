@@ -142,10 +142,15 @@ extern void submit_incident(long incident_name, s_incident_metadata const & meta
 extern void submit_incident_local_only(long incident_name, s_incident_metadata const & metadata);
 extern void incident_metadata_set_cause_data_from_object(long object_index, s_incident_metadata * metadata);
 extern void incident_metadata_set_effect_data_from_object(long object_index, s_incident_metadata * metadata);
+extern void incident_event_with_information(e_event_level event_level, char const * description, long incident_name, s_incident_metadata const & metadata);
+extern void incident_metadata_set_effect_data_from_player(long player_index, s_incident_metadata * metadata);
+extern void incident_metadata_set_cause_data_from_team(e_multiplayer_team team_index, s_incident_metadata * metadata);
+extern void incident_metadata_set_effect_data_from_team(e_multiplayer_team team_index, s_incident_metadata * metadata);
+extern void submit_incident_content_defined(long incident_name, s_incident_metadata const & metadata);
+extern long incident_get_player_kills_in_a_row(long player_index);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __INCIDENT_H__
-

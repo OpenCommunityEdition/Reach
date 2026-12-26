@@ -20,6 +20,7 @@ enum
     k_maximum_machines = 16,
     k_network_maximum_machines_per_session = 16,
     k_network_maximum_players_per_session = 16,
+    k_maximum_player_fireteams = 17,
 };
 
 enum e_output_user_index
@@ -229,6 +230,10 @@ extern void player_increment_control_context(long player_index);
 extern bool player_is_local(long player_index);
 extern void player_set_facing(long player_index, vector3d const * facing);
 extern void player_set_unit_index(long player_index, long unit_index);
+extern long player_get_fireteam_index(long player_index);
+extern void player_set_fireteam_index(long player_index, long fireteam_index);
+extern void player_set_primary_respawn_object_index(long player_index, long object_index);
+extern bool player_force_enter_vehicle(long player_index, long vehicle_index);
 
 /* ---------- globals */
 

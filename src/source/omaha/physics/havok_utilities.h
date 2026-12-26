@@ -10,6 +10,7 @@
 
 enum e_havok_group
 {
+    _havok_group_item = 6,
     _havok_group_water_ray = 15,
     _havok_group_sandbox_placement = 1,
 };
@@ -46,6 +47,7 @@ extern bool havok_ray_cast(s_havok_ray_test * ray_test, e_havok_group group, lon
 extern void matrix4x3_from_hkTransform(real_matrix4x3 * matrix, class hkTransform const * transform);
 extern void real_vector3d_from_hkVector4(vector3d * vector, class hkVector4 const * hk_vector);
 extern bool calculate_sphere_fixed_position(float radius, float maximum_distance, e_havok_group group, long maximum_iterations, long ignore_object_index, real_point3d const * position, real_point3d const * previous_position, long ignore_rigid_body_index, real_point3d * fixed_position, bool ignore_phantoms);
+extern bool simple_fix_havok_object_position(long object_index, long reference_object_index, float distance, e_havok_group group);
 
 /* ---------- globals */
 

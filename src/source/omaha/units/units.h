@@ -53,6 +53,12 @@ enum
     k_unit_weapon_set_count
 };
 
+enum e_unit_drop_type
+{
+    _unit_drop_type_default = 0,
+    _unit_drop_type_delete = 1
+};
+
 /* ---------- definitions */
 
 enum e_unit_animation_flags
@@ -215,5 +221,11 @@ extern void unit_get_aiming_vector(long unit_index, vector3d * aiming_vector);
 extern void unit_get_facing_vector(long unit_index, vector3d * facing_vector);
 extern bool unit_is_fancy_assassinating(long unit_index);
 extern void unit_set_aiming_vectors(long unit_index, vector3d const * facing_vector, vector3d const * aiming_vector);
+extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);
+extern void unit_drop_weapon(long unit_index, long weapon_index, e_unit_drop_type drop_type);
+extern long unit_get_current_backpack_weapon(long unit_index);
+extern long unit_get_current_equipment(long unit_index);
+extern long unit_inventory_get_weapon(long unit_index, short inventory_index);
+extern void unit_networking_handle_grenade_count_change(long unit_index);
 
 #endif // __UNITS_H__

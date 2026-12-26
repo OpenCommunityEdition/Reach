@@ -55,6 +55,10 @@ extern unsigned short _random(unsigned long * seed, char const * purpose, char c
 extern bool _random_boolean(unsigned long * seed, char const * purpose, char const * file, unsigned long line);
 extern short _random_range(unsigned long * seed, char const * purpose, char const * file, unsigned long line, short min, short max);
 extern float _real_random_range(unsigned long * seed, char const * purpose, char const * file, unsigned long line, float min, float max);
+union vector3d;
+
+extern vector3d * _random_direction3d(unsigned long * seed, char const * purpose, char const * file, unsigned long line, vector3d * direction);
+extern vector3d * _random_vector_in_cone3d(unsigned long * seed, char const * purpose, char const * file, unsigned long line, vector3d const * axis, float minimum_angle, float maximum_angle, vector3d * vector);
 
 /* ---------- globals */
 

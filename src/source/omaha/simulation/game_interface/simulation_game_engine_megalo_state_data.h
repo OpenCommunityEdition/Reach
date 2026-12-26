@@ -129,6 +129,16 @@ struct s_custom_engine_state_data
     s_static_array<c_megalogamengine_widget, 4> m_widgets; // 0xFC
 };
 
+struct s_simulation_event_megalo_chud_message_data
+{
+    bool combine(s_simulation_event_megalo_chud_message_data const * other);
+
+    c_flags_no_init<long, unsigned long, 16> player_mask; // 0x0
+    c_resolved_dynamic_string message; // 0x4
+    long sound_index; // 0x18
+    bool immediate; // 0x1C
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

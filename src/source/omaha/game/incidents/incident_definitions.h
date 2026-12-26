@@ -28,6 +28,24 @@ enum e_incident_special_kill_type
 
 typedef c_flags<e_incident_special_kill_type, unsigned long, k_incident_special_kill_type_count> t_incident_special_kill_flags;
 
+struct s_incident_definition
+{
+    long name;
+    unsigned char m_pad_04[0x3C - 0x04];
+};
+
+class c_incident_iterator
+{
+public:
+    void begin(void);
+    bool next(void);
+    s_incident_definition const * get_incident_definition(void) const;
+
+private:
+    long m_incident_globals_index; // 0x0
+    long m_incident_index; // 0x4
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

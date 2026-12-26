@@ -15,6 +15,7 @@
 
 struct s_damage_owner;
 struct s_location;
+struct s_aim_assist_targeting_result;
 struct s_cluster_reference;
 
 /* ---------- constants */
@@ -35,6 +36,8 @@ enum e_object_damage_flags
     _object_passed_body_damage_threshold_bit = 0,
     _object_passed_shield_damage_threshold_bit,
     _object_dead_bit,
+    _object_shield_depleted_bit = 3,
+    _object_cannot_take_damage_bit = 7,
     k_object_damage_flag_count = 25,
 };
 
@@ -133,7 +136,10 @@ struct s_object_data
     long simulation_object_glue_index; // 0x100
     unsigned char pad104[0x108 - 0x104];
     long m_unknown_108;
-    unsigned char pad10C[0x30];
+    unsigned char pad10C[0x04];
+    float maximum_body_vitality; // 0x110
+    float maximum_shield_vitality; // 0x114
+    unsigned char pad118[0x13C - 0x118];
     c_flags_no_init<e_object_damage_flags, unsigned long, k_object_damage_flag_count> damage_flags;
     unsigned char pad140[0x24];
     long sync_action_name; // 0x164
@@ -157,6 +163,14 @@ struct s_mover_datum_layout
     object_header_block_reference motor_tasks;
     object_header_block_reference motor_state;
     object_header_block_reference action_state_storage;
+};
+
+struct s_item_datum_layout
+{
+    unsigned char pad0[0x1A9];
+    bool in_unit_inventory; // 0x1A9
+    unsigned char pad1AA[0x1B4 - 0x1AA];
+    long inventory_unit_index; // 0x1B4
 };
 
 struct s_equipment_datum_layout
@@ -216,14 +230,24 @@ struct s_unit_data_offsets
     vector3d desired_aiming_vector; // 0x208
     unsigned char pad214[0x260 - 0x214];
     vector3d control_direction; // 0x260
-    unsigned char pad26C[0x32E - 0x26C];
+    unsigned char pad26C[0x2B4 - 0x26C];
+#ifdef __WRAPPED_ARRAYS_H__
+    c_opaque_data<s_aim_assist_targeting_result, 40, 4> aim_assist_targeting_result; // 0x2B4
+#else
+    unsigned char aim_assist_targeting_result[40]; // 0x2B4, typed for units that include wrapped_arrays.h before this header
+#endif
+    unsigned char pad2DC[0x32E - 0x2DC];
     short m_unknown_32E;
     unsigned char pad330[0x338 - 0x330];
     float m_unknown_338;
     float m_unknown_33C;
-    unsigned char pad340[0x348 - 0x340];
+    unsigned char pad340[0x342 - 0x340];
+    char current_weapon_index; // 0x342
+    unsigned char pad343[0x348 - 0x343];
     long weapon_object_indices[4]; // 0x348
-    unsigned char pad358[0x37E - 0x358];
+    unsigned char pad358[0x378 - 0x358];
+    char grenade_counts[2]; // 0x378
+    unsigned char pad37A[0x37E - 0x37A];
     char desired_zoom_level; // 0x37E
     unsigned char pad37F[0x388 - 0x37F];
     long motion_control_unit_index;
@@ -253,14 +277,6 @@ struct s_vehicle_data_offsets
     object_header_block_reference vehicle_physics_cache;
 };
 
-struct s_item_datum_layout
-{
-    unsigned char pad0[0x1A9];
-    char inventory_state; // 0x1A9
-    unsigned char pad1AA[0x1B4 - 0x1AA];
-    long inventory_unit_index; // 0x1B4
-};
-
 struct object_datum
 {
     union
@@ -282,7 +298,9 @@ struct s_object_definition
     short object_type; // 0x0
     unsigned char pad2[0x08 - 0x02];
     float bounding_radius; // 0x8
-    unsigned char pad0C[0x70 - 0x0C];
+    unsigned char pad0C[0x60 - 0x0C];
+    long default_variant_name; // 0x60
+    unsigned char pad64[0x70 - 0x64];
     long model_definition_index;
     unsigned char pad74[0x150 - 0x74];
     s_tag_block multiplayer_object; // 0x150
@@ -291,8 +309,12 @@ struct s_object_definition
 enum e_object_placement_flags
 {
     _object_placement_flag_unknown6_bit = 6,
+    _object_placement_flag_play_creation_effect_bit = 9,
+    _object_placement_flag_unknown11_bit = 11,
     k_object_placement_flag_count = 12,
 };
+
+struct s_scenario_multiplayer_object_properties;
 
 struct s_object_placement_data
 {
@@ -310,7 +332,13 @@ struct s_object_placement_data
     unsigned char pad_40[0xA8 - 0x40];
     long region_permutation_count; // 0xA8
     s_model_customization_region_permutation region_permutations[k_maximum_model_customization_region_permutations]; // 0xAC
-    unsigned char pad_12C[0x1A4 - 0x12C];
+    unsigned char pad_12C[0x148 - 0x12C];
+#ifdef __WRAPPED_ARRAYS_H__
+    c_opaque_data<s_scenario_multiplayer_object_properties, 88, 4> multiplayer_properties; // 0x148
+#else
+    unsigned char multiplayer_properties[88]; // 0x148, typed for units that include wrapped_arrays.h before this header
+#endif
+    long megalo_label_index; // 0x1A0
 };
 
 struct object_cluster_iterator
@@ -413,6 +441,15 @@ extern s_location object_get_location(long object_index);
 
 extern struct s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
 extern real_point3d * object_get_center_of_mass_interpolated(long object_index, real_point3d * center_of_mass);
+
+extern void object_get_orientation_interpolated(long object_index, vector3d * forward, vector3d * up);
+extern void object_set_invalid_for_recycling(long object_index, bool invalid_for_recycling);
+extern bool object_is_being_deleted(long object_index);
+extern void object_attach_to_node_immediate(long parent_object_index, long object_index, short node_index);
+extern void object_set_scale(long object_index, float scale, float interpolation_time);
+extern void object_scale_acceleration(long object_index, vector3d * linear_acceleration, vector3d * angular_acceleration);
+extern void object_apply_acceleration(long object_index, long node_index, real_point3d const * point, vector3d const * linear_acceleration, vector3d const * angular_acceleration);
+extern void object_shield_stun(long object_index, long stun_ticks);
 
 /* ---------- public code */
 

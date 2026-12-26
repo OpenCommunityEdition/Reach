@@ -13,7 +13,13 @@ enum
 
 /* ---------- definitions */
 
+enum e_multiplayer_team_designator;
+enum e_object_type;
+
 class c_bitstream;
+struct s_object_placement_data;
+struct s_scenario_multiplayer_object_properties;
+struct s_scenario_object;
 
 class c_object_filter
 {
@@ -29,6 +35,10 @@ public:
     {
         m_label_string_index = label_string_index;
     }
+    void initialize(void);
+    char const * get_label_string(void) const;
+    bool scenario_object_matches_filter(long object_definition_index, e_object_type object_type, long scenario_object_index, s_scenario_object const * scenario_object, s_scenario_multiplayer_object_properties const * multiplayer_properties) const;
+    bool object_placement_data_matches_filter(s_object_placement_data const * placement_data) const;
     bool satisfied_by_map_variant(class c_game_engine_custom_variant const * custom_variant, class c_map_variant const * map_variant) const;
 
 private:

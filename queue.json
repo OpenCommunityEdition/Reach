@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:22:02Z",
+  "updated_at": "2026-12-26T00:32:42Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5110,6 +5110,87 @@
       "text_bytes": 5940,
       "commit": "97f4d9b2",
       "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "challenge_lsp",
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 3336,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "challenges",
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp",
+      "matched_functions": 189,
+      "total_functions": 189,
+      "text_bytes": 28296,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "game_completion_rewards",
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 4248,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "game_launch",
+      "tu_file": "src/source/omaha/game/game_launch.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "text_bytes": 3488,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "game_portals",
+      "tu_file": "src/source/omaha/game/game_portals.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2048,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "player_appearance",
+      "tu_file": "src/source/omaha/game/player_appearance.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2868,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "player_commendations",
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "text_bytes": 5808,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "player_cookies",
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "text_bytes": 4760,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
+    },
+    {
+      "cluster": "shared_region",
+      "tu_file": "src/source/omaha/game/shared_region.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 884,
+      "commit": "438e2acc",
+      "batch": "claude-batch-19"
     }
   ],
   "purviews": {

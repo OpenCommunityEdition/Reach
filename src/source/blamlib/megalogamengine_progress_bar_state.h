@@ -4,9 +4,23 @@
 
 /* ---------- headers */
 
+#include "blamlib\megalogamengine_player_filter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_bitstream;
+
+struct s_progress_bar_state
+{
+    void initialize(void);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+
+    c_player_filter m_visibility_filter; // 0x0
+    char m_timer_index; // 0x8
+};
 
 /* ---------- prototypes */
 

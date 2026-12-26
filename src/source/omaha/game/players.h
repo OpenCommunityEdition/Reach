@@ -15,6 +15,12 @@
 
 /* ---------- constants */
 
+enum e_player_character_type
+{
+    _player_character_type_spartan = 0,
+    _player_character_type_elite = 1,
+};
+
 enum
 {
     k_maximum_machines = 16,
@@ -211,6 +217,8 @@ extern void players_set_machines(unsigned long machine_valid_mask, s_machine_ide
 extern void players_initialize_for_saved_game(long game_state_proc_flags);
 extern long players_get_active_and_in_game_count(bool include_joined_in_progress);
 extern long get_player_action_control_context_identifier_bits(void);
+extern e_player_character_type player_get_character_type(long player_index);
+extern bool player_is_active_and_in_game(long player_index);
 
 /* ---------- globals */
 

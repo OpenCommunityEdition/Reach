@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool scenario_soft_ceilings_object_is_on_kill_surface(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

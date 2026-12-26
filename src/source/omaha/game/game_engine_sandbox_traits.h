@@ -6,6 +6,7 @@
 
 #include "omaha\game\game_engine_player_traits_structures.h"
 #include "omaha\game\game_engine_variant.h"
+#include "omaha\game\megalogamengine\megalogamengine_traits.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */

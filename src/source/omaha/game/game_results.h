@@ -155,8 +155,6 @@ public:
 /* ---------- prototypes */
 
 extern c_game_results const * game_results_get_final_results(void);
-extern c_game_results const * game_results_get_current_results(void);
-extern long game_results_statistic_get_current(long player_index, e_multiplayer_team team_index, e_game_results_statistic statistic);
 extern void game_results_statistic_set(long player_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);
 extern void game_results_notify_only_machine_with_full_connectivity(s_machine_identifier const * machine_identifier);

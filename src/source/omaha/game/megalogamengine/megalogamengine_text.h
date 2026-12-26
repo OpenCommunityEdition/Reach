@@ -6,6 +6,7 @@
 
 #include "foundation\baselib\datatypes\static_array.h"
 #include "foundation\baselib\datatypes\static_stack.h"
+#include "omaha\cseries\cseries.h"
 #include "omaha\game\megalogamengine\megalogamengine_custom_timer_reference.h"
 #include "omaha\game\megalogamengine\megalogamengine_custom_variable_reference.h"
 #include "omaha\game\megalogamengine\megalogamengine_object_reference.h"
@@ -114,6 +115,11 @@ public:
     void resolve_references(c_resolved_dynamic_string * resolved_string) const;
     void encode(c_bitstream * packet) const;
     void decode(c_bitstream * packet);
+
+    bool is_empty(void) const
+    {
+        return string_index == NONE;
+    }
 
 private:
     s_static_array<c_replaceable_token, 2> tokens;

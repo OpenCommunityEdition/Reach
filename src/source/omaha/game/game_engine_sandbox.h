@@ -34,6 +34,7 @@ extern void game_engine_sandbox_get_player_desired_object_transform(long player_
 extern bool game_engine_sandbox_is_player_editing_object(long player_index);
 extern e_sandbox_rotation_snap game_engine_sandbox_get_player_rotation_snap(long player_index);
 extern bool game_engine_sandbox_get_megalo_running(void);
+extern bool game_engine_is_player_in_edit_mode(long player_index, long * out_grabbed_object_index, long * out_highlighted_object_index);
 
 /* ---------- globals */
 

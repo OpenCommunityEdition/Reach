@@ -13,6 +13,7 @@ class c_player_traits;
 /* ---------- prototypes */
 
 extern void equipment_apply_player_traits(long player_index, c_player_traits * traits);
+extern bool equipment_is_active(long equipment_index);
 
 /* ---------- globals */
 

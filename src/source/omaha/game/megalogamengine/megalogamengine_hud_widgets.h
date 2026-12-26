@@ -62,6 +62,12 @@ public:
     bool operator==(c_megalogamengine_hud_meter_input const & other) const;
     bool operator!=(c_megalogamengine_hud_meter_input const & other) const;
     float get_theta(void) const;
+
+    e_megalogamengine_hud_meter_input_type get_type(void) const
+    {
+        return m_type;
+    }
+
     void encode(c_bitstream * packet) const;
     void decode(c_bitstream * packet);
 

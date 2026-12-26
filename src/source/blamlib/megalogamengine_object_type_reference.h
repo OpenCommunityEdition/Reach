@@ -8,6 +8,20 @@
 
 /* ---------- definitions */
 
+class c_bitstream;
+
+class c_object_type_reference
+{
+public:
+    void initialize(void);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+    long get_object_definition_index(void) const;
+
+private:
+    long m_object_type_index;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

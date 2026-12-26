@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_maximum_megalo_object_filters = 16,
+};
+
 /* ---------- definitions */
 
 class c_bitstream;

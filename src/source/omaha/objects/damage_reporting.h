@@ -11,6 +11,7 @@
 enum e_damage_reporting_type
 {
     _damage_reporting_type_none = -1,
+    _damage_reporting_type_unknown = 0,
     _damage_reporting_type_falling = 42,
     k_damage_reporting_type_count = 82
 };
@@ -32,6 +33,8 @@ struct s_damage_reporting_info
 };
 
 /* ---------- prototypes */
+
+extern e_damage_reporting_type damage_reporting_info_get_type(s_damage_reporting_info const & damage_reporting_info);
 
 /* ---------- globals */
 

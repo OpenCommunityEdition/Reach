@@ -5112,6 +5112,15 @@
       "batch": "claude-batch-18"
     },
     {
+      "cluster": "texture_page",
+      "tu_file": "src/source/omaha/memory/texture_page.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 5488,
+      "commit": "47bf8ae",
+      "batch": "claude-remote-batch-21"
+    },
+    {
       "cluster": "challenge_lsp",
       "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp",
       "matched_functions": 12,

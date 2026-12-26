@@ -13,7 +13,6 @@
 #include "omaha\game\game_time.h"
 #include "omaha\game\players.h"
 #include "omaha\memory\static_arrays.h"
-#include "omaha\objects\objects.h"
 #include "omaha\simulation\simulation_entity_update_throttler.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
@@ -114,7 +113,7 @@ bool s_variable_values<t_traits>::check_for_missing_objects(void)
 
     for (long index = 0; index < t_traits::k_number_of_object_variables; index++)
     {
-        if (m_object_variables[index] != NONE && !object_try_and_get(m_object_variables[index]))
+        if (m_object_variables[index] != NONE && !object_try_and_get_and_verify_type(m_object_variables[index], NONE))
         {
             m_object_variables[index] = NONE;
             objects_missing = true;

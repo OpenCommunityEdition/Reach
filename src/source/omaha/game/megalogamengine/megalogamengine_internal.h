@@ -226,6 +226,7 @@ extern long unit_index_from_player_index(long player_index);
 extern e_multiplayer_team_designator get_object_team_designator(long object_index);
 extern e_disposition get_disposition_between_team_designators(e_multiplayer_team_designator team_designator0, e_multiplayer_team_designator team_designator1);
 extern void set_team_for_object(long object_index, e_multiplayer_team_designator team_designator);
+extern void set_team_for_player(long player_index, e_multiplayer_team_designator team_designator);
 extern void get_team_designator_color(e_multiplayer_team_designator team_designator, union rgb_color * color);
 extern e_multiplayer_team_designator team_index_to_team_designator(e_multiplayer_team team_index);
 extern bool megalogamengine_initialize_for_new_script(void);

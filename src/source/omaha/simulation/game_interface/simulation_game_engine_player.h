@@ -19,8 +19,8 @@ enum e_simulation_game_engine_player_update_flag
 {
     _simulation_game_engine_player_update_waypoint_action_bit = 0,
     _simulation_game_engine_player_update_respawn_timer_bit = 1,
-    _simulation_game_engine_player_update_shield_traits_bit = 2,
-    _simulation_game_engine_player_update_weapon_traits_bit = 3,
+    _simulation_game_engine_player_update_shield_vitality_traits_bit = 2,
+    _simulation_game_engine_player_update_weapons_traits_bit = 3,
     _simulation_game_engine_player_update_movement_traits_bit = 4,
     _simulation_game_engine_player_update_appearance_traits_bit = 5,
     _simulation_game_engine_player_update_sensor_traits_bit = 6,

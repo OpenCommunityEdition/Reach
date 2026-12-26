@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T07:15:07Z",
+  "updated_at": "2026-12-26T07:30:26Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -7154,6 +7154,132 @@
       "blocked_function": "??0c_player_configuration_component_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
       "rva": "0x84BDAAA8",
       "reason": "XDK 9328 /Od /Z7 verified 97 of 99 functions. The frozen verifier rejects the ??_7c_player_configuration_component_base@@6B@ address at +0x28. COFF vtable slot 0 references ??_Ec_player_configuration_component_base@@UAAPAXI@Z, which is unanchored at the retail target 0x84b36600. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_82F79A20",
+      "rva": "0x82F79A20",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x82F79A20 as ??_Gc_convex_vertices_shape@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_82F79A20 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_82F79A20."
+    },
+    {
+      "tu_file": "src/source/interfacelib/text_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B9BE00",
+      "rva": "0x84B9BE00",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B9BE00 as ??_Gc_text_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B9BE00 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84B9BE00."
+    },
+    {
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A2C150",
+      "rva": "0x84A2C150",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A2C150 as ??_Gc_active_challenges_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A2C150 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84A2C150."
+    },
+    {
+      "tu_file": "src/source/interfacelib/input_event_container_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AC7198",
+      "rva": "0x84AC7198",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AC7198 as ??_Gc_input_event_container_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AC7198 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84AC7198."
+    },
+    {
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_82E18388",
+      "rva": "0x82E18388",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x82E18388 as ??_Gc_hs_compile_error_listener@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_82E18388 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_82E18388."
+    },
+    {
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B50E68",
+      "rva": "0x84B50E68",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B50E68 as ??_Gc_profile_data_component_base@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B50E68 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84B50E68."
+    },
+    {
+      "tu_file": "src/source/interfacelib/image_downloader_component_base.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_image_downloader_component_base@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BCD470",
+      "reason": "XDK 9328 /Od /Z7 verified 1 of 2 functions. The frozen verifier rejects the ??_7c_image_downloader_component_base@@6B@ address at +0x28. COFF vtable slot 0 references ??_Ec_image_downloader_component_base@@UAAPAXI@Z, which is unanchored at the retail target 0x84b090d0. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/omaha/structures/structure_lighting_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?postprocess_proc@s_structure_lighting_generic_light_definition@@SA_NJPAX_N@Z",
+      "rva": "0x82E9D5B8",
+      "reason": "XDK 9328 /Od /Z7 verified 11 of 14 functions. The frozen COFF extractor cannot establish the aligned extent of ?postprocess_proc@s_structure_lighting_generic_light_definition@@SA_NJPAX_N@Z. The target size is 884 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/interfacelib/custom_bitmap_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_custom_bitmap_widget@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z",
+      "rva": "0x84BC97C0",
+      "reason": "XDK 9328 /Od /Z7 verified 42 of 48 functions. The frozen verifier rejects the ??_7c_custom_bitmap_widget@@6B@ address at +0x34. COFF vtable slot 0 references ??_Ec_custom_bitmap_widget@@UAAPAXI@Z, which is unanchored at the retail target 0x84a6def8. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/omaha/geometry/geometry_sampling.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "__lvx",
+      "rva": "0x82F476C8",
+      "reason": "XDK 9328 /Od /Z7 verified 30 of 55 functions. The frozen COFF extractor cannot establish the aligned extent of __lvx. The target size is 24 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x82723048",
+      "reason": "XDK 9328 /Od /Z7 verified 53 of 56 functions. The frozen COFF extractor cannot establish the aligned extent of D3DTag_SubsetMask. The target size is 92 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails. The variable shifts srad at +0x3C and srd at +0x54 are outside the supported instruction set for leaf extent recovery."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_soft_ceilings.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x8301CB40",
+      "reason": "XDK 9328 /Od /Z7 verified 55 of 64 functions. The frozen verifier rejects the allocator callback address at +0x7c. The local TLS setter ?__tls_set_g_scenario_soft_ceilings_allocator@@YAXPAX@Z contains a SECRELLO relocation (0x0F) at +0x8. The local payload check cannot resolve that relocation."
+    },
+    {
+      "tu_file": "src/source/omaha/sky_atm/planar_fog.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??4hkVector4@@QAAXABV0@@Z",
+      "rva": "0x82787FF0",
+      "reason": "XDK 9328 /Od /Z7 verified 71 of 78 functions. The frozen COFF extractor cannot establish the aligned extent of ??4hkVector4@@QAAXABV0@@Z. The target size is 28 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/memory/bitstream.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??$left_shift_safe@_K@@YA_K_KJ@Z",
+      "rva": "0x83094E18",
+      "reason": "XDK 9328 /Od /Z7 verified 82 of 85 functions. The frozen COFF extractor cannot establish the aligned extent of ??$left_shift_safe@_K@@YA_K_KJ@Z. The target size is 56 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??BXMVECTORU32@@QBA?AU__vector4@@XZ",
+      "rva": "0x83490818",
+      "reason": "XDK 9328 /Od /Z7 verified 51 of 108 functions. The frozen COFF extractor cannot establish the aligned extent of ??BXMVECTORU32@@QBA?AU__vector4@@XZ. The target size is 32 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/bink/bink_playback.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?store_cache@@YAXPAXI@Z",
+      "rva": "0x82D95360",
+      "reason": "XDK 9328 /Od /Z7 verified 114 of 145 functions. The frozen COFF extractor cannot establish the aligned extent of ?store_cache@@YAXPAXI@Z. The target size is 76 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/geometry/geometry_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?is_index32@s_per_mesh_raw_data@@QBA_NXZ",
+      "rva": "0x82E0AB50",
+      "reason": "XDK 9328 /Od /Z7 verified 147 of 193 functions. The frozen COFF extractor cannot establish the aligned extent of ?is_index32@s_per_mesh_raw_data@@QBA_NXZ. The target size is 40 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_map_variant.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?get_budget_fraction@c_map_variant@@QBAMPAJ0@Z",
+      "rva": "0x830F8F98",
+      "reason": "XDK 9328 /Od /Z7 verified 92 of 248 functions. The frozen COFF extractor cannot establish the aligned extent of ?get_budget_fraction@c_map_variant@@QBAMPAJ0@Z. The target size is 164 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
     }
   ],
   "sprint_clusters": [
@@ -14737,6 +14863,76 @@
       "text_bytes": 2396,
       "commit": "1ca768a3",
       "batch": "codex-39"
+    },
+    {
+      "cluster": "cinematic_lighting",
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "unique_bodies": 32,
+      "text_bytes": 8488,
+      "commit": "6a0f170e",
+      "batch": "codex-40b"
+    },
+    {
+      "cluster": "scenario_designer_zones_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp",
+      "matched_functions": 74,
+      "total_functions": 74,
+      "unique_bodies": 44,
+      "text_bytes": 5248,
+      "commit": "6a0f170e",
+      "batch": "codex-40b"
+    },
+    {
+      "cluster": "cui_global_enum_tables",
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp",
+      "matched_functions": 144,
+      "total_functions": 144,
+      "unique_bodies": 29,
+      "text_bytes": 9408,
+      "commit": "6a0f170e",
+      "batch": "codex-40b"
+    },
+    {
+      "cluster": "partitioned_persistent_heap",
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp",
+      "matched_functions": 95,
+      "total_functions": 95,
+      "unique_bodies": 80,
+      "text_bytes": 12564,
+      "commit": "6a0f170e",
+      "batch": "codex-40b"
+    },
+    {
+      "cluster": "weapon_definitions",
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp",
+      "matched_functions": 66,
+      "total_functions": 66,
+      "unique_bodies": 41,
+      "text_bytes": 12960,
+      "commit": "6a0f170e",
+      "batch": "codex-40b"
+    },
+    {
+      "cluster": "scenario_object_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_object_definitions.cpp",
+      "matched_functions": 194,
+      "total_functions": 194,
+      "unique_bodies": 104,
+      "text_bytes": 27864,
+      "commit": "6a0f170e",
+      "batch": "codex-40b"
+    },
+    {
+      "cluster": "scenario_resource_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp",
+      "matched_functions": 197,
+      "total_functions": 197,
+      "unique_bodies": 121,
+      "text_bytes": 34464,
+      "commit": "6a0f170e",
+      "batch": "codex-40b"
     }
   ],
   "purviews": {

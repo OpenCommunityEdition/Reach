@@ -166,11 +166,7 @@ struct player_datum
     float objective_respawn_time_seconds; // 0x4EC
     c_enum<e_player_respawn_failure, unsigned char, 0, k_player_respawn_failure_count> respawn_safety_status; // 0x4F0
     unsigned char pad_4F1[0x4F4 - 0x4F1];
-    union
-    {
-        long respawn_target_player_index;
-        long dead_camera_target_player_index; // 0x4F4
-    };
+    long respawn_target_player_index;
     bool has_desired_respawn_transform;
     unsigned char pad_4F9[0x4FC - 0x4F9];
     long primary_respawn_object_index; // 0x4FC

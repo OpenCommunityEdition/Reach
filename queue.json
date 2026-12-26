@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T07:30:26Z",
+  "updated_at": "2026-12-26T07:32:45Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -7280,6 +7280,69 @@
       "blocked_function": "?get_budget_fraction@c_map_variant@@QBAMPAJ0@Z",
       "rva": "0x830F8F98",
       "reason": "XDK 9328 /Od /Z7 verified 92 of 248 functions. The frozen COFF extractor cannot establish the aligned extent of ?get_budget_fraction@c_map_variant@@QBAMPAJ0@Z. The target size is 164 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/weather/weather_definition.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?postprocess@s_rain_definition@@SA_NJPAX_N@Z",
+      "rva": "0x827A0738",
+      "reason": "XDK 9328 /Od /Z7 verified 4 of 5 functions in isolation. At +0xB0 and +0xD8 the flag update needs a temporary before storing to the member. The compiler stores directly and reloads the value, producing 784 bytes instead of 792."
+    },
+    {
+      "tu_file": "src/source/omaha/toolbox/tag_helpers.cpp",
+      "category": "wrapped_array_by_value_copy",
+      "blocked_function": "?path_to_tag_name_and_group@@YA_NPBDPAKV?$c_wrapped_array@D@@@Z",
+      "rva": "0x833C6038",
+      "reason": "XDK 9328 /Od /Z7 verified 7 of 8 functions in isolation. At +0x170 the target calls the nonconst c_wrapped_array<char> converting constructor template. Passing the destination by value or explicitly constructing it makes a trivial copy (392 or 408 bytes versus 428). An ordinary copy constructor changes the parameter ABI."
+    },
+    {
+      "tu_file": "src/source/omaha/devices/device_definitions.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?device_machine_postprocess@@YA_NJ_N@Z",
+      "rva": "0x82CA8E38",
+      "reason": "XDK 9328 /Od /Z7 verified 11 of 12 functions in isolation. Machine bit 5 is updated at member offset 0x212. The target saves the narrowed value before writing the member on each branch. The compiler writes directly and reloads it, producing 296 bytes with a 96-byte frame versus 312 bytes with a 112-byte frame."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_loadout_menu.cpp",
+      "category": "header_layout_conflict",
+      "blocked_function": "?show_loadout_menu@c_player_loadout_menu@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x849AB5C0",
+      "reason": "XDK 9328 /Od /Z7 verified 16 of 17 functions in isolation. Parked by request. The published c_cui_update_context is 24 bytes. The player loadout call site has 12 bytes available before the next local. The function has the expected 660 bytes but allocates a 224-byte frame at +0x10 instead of 208. Preserve all existing fields in cui_update_context.h."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_content_status.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?scenario_content_status_notify_structures_loaded@@YAXXZ",
+      "rva": "0x82FDFBB8",
+      "reason": "XDK 9328 /Od /Z7 verified 25 of 27 functions in isolation. After the OR at +0x104 the target spills the flag word to 116(r1) and reuses it after the store. The compiler repeats the indexed access, producing 1120 bytes versus 968. The update function also differs in local layout."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_decorator_definitions.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?adjust@s_decorator_placement@@QAAXABUreal_matrix4x3@@PBUs_scenario_new_decorator_definition@@@Z",
+      "rva": "0x83444418",
+      "reason": "XDK 9328 /Od /Z7 verified 45 of 46 functions in isolation. At +0xC0 the target saves the adjusted flag values before storing to member +15. The compiler stores directly and reloads the field. The function is 272 bytes versus 280."
+    },
+    {
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?leaf_map_family_mark@@YAXPBUleaf_map@@PAKJ@Z",
+      "rva": "0x82FE4D80",
+      "reason": "XDK 9328 /Od /Z7 verified 60 of 61 functions in isolation. The ternary updates of marks[] spill the value to 96(r1) or 104(r1) in the target. Recomputing the index for the reload yields a 112-byte frame and 436 bytes instead of a 128-byte frame and 420 bytes."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_placement.cpp",
+      "category": "header_layout_conflict",
+      "blocked_function": "??0?$s_static_array@Vc_object_identifier@@$0CA@@@QAA@XZ",
+      "rva": "0x8326C868",
+      "reason": "XDK 9328 /Od /Z7 verified 63 of 63 functions in isolation. The sky array initializer references c_object_identifier::c_object_identifier at 0x82A00FE0. Declaring this constructor makes the object and giant members of the object_datum union nontrivial. The full integration check reported C2620 in 104 clusters. The constructor declaration and this unit were excluded."
+    },
+    {
+      "tu_file": "src/source/omaha/structures/structure_bsp_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?structure_bsp_build_decorators_from_scenario@@YA_NJFPAUscenario@@@Z",
+      "rva": "0x82FECD90",
+      "reason": "XDK 9328 /Od /Z7 verified 441 of 447 functions in isolation. At +0x14 the frozen verifier cannot resolve __savefpr_26 to 0x839BD100. The matching restore helper at 0x839BD14C is also label-only. The function also differs in length (14228 bytes versus 14012)."
     }
   ],
   "sprint_clusters": [

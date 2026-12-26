@@ -9,6 +9,7 @@
 enum e_game_engine_type;
 enum e_multiplayer_team;
 enum e_network_game_simulation_protocol;
+enum e_game_engine_round_condition;
 
 enum e_game_engine_end_condition
 {
@@ -39,6 +40,9 @@ extern float game_engine_calculate_player_probability_of_winning(long player_ind
 extern bool incident_get_paused(void);
 extern bool game_engine_running(void);
 extern c_game_engine const * current_game_engine(void);
+extern bool game_engine_round_condition_test(e_game_engine_round_condition condition);
+extern long game_engine_get_player_respawn_time_seconds(long player_index);
+extern bool game_engine_adjust_player_score(long player_index, long adjustment);
 extern bool game_engine_has_teams(void);
 extern bool game_engine_is_sandbox(void);
 extern bool game_engine_limited_lives_active(e_multiplayer_team team_index);

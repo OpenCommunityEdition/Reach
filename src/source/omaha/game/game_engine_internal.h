@@ -22,7 +22,8 @@ enum
 
 enum e_game_engine_status
 {
-    _game_engine_status_none = -1
+    _game_engine_status_none = -1,
+    _game_engine_status_survival = 31
 };
 
 enum e_game_engine_round_condition

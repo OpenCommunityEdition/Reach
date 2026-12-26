@@ -114,6 +114,9 @@ struct hs_global_external
 
 /* ---------- prototypes */
 
+extern void hs_initialize_for_new_map(void);
+extern void hs_dispose_from_old_map(void);
+
 // void hs_initialize(void);
 // bool hs_scenario_clean(struct scenario *);
 // bool hs_scenario_merge(struct scenario *, struct scenario const *);

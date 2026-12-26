@@ -183,6 +183,7 @@ extern struct s_game_globals * scenario_get_game_globals(void);
 extern long global_scenario_game_globals_index_get(void);
 extern scenario * global_scenario_try_and_get(void);
 extern bool scenario_is_quick_loading(void);
+extern struct s_game_globals * scenario_try_and_get_game_globals(void);
 extern long global_structure_design_first_active_index_get(void);
 extern long global_structure_design_next_active_index_get(long structure_design_index);
 extern bool global_structure_design_is_active(long structure_design_index);

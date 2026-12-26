@@ -30,6 +30,7 @@ public:
 /* ---------- prototypes */
 
 extern bool string_list_get_normal_string(long string_list_index, long string_id, c_static_wchar_string<256> * buffer, bool * out_found);
+extern bool string_list_get_string(long string_list_index, long string_id, wchar_t * buffer, long buffer_length, bool * out_found);
 
 /* ---------- globals */
 

@@ -25,6 +25,12 @@ struct s_survival_spartan_voice
     s_tag_reference female_preview_sound;
 };
 
+struct s_survival_mode_wave_template_definition
+{
+    long name;
+    s_tag_reference wave_template;
+};
+
 struct s_survival_mode_globals_definition
 {
     float respawn_time;

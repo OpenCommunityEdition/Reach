@@ -84,10 +84,11 @@ struct game_engine_interface_state
 {
     e_game_engine_type engine_type; // 0x0
     c_static_wchar_string<32> variant_name_string; // 0x4
+    // firefight shows a license plate through the objective and allegiance fields below: the counts go in the icon indices
     bool objective_changed; // 0x44
     long engine_icon_index; // 0x48
     c_static_wchar_string<128> objective_title; // 0x4C
-    unsigned char pad_14C[0x24C - 0x14C];
+    c_static_wchar_string<128> license_plate_title; // 0x14C
     bool allegiance_valid; // 0x24C
     long allegiance_icon_index; // 0x250
     c_static_wchar_string<128> allegiance_description; // 0x254

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:55:23Z",
+  "updated_at": "2026-12-26T01:01:33Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5380,6 +5380,24 @@
       "text_bytes": 3640,
       "commit": "04c09d5e",
       "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_team",
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp",
+      "matched_functions": 120,
+      "total_functions": 120,
+      "text_bytes": 22336,
+      "commit": "6fa19f1c",
+      "batch": "claude-batch-22"
+    },
+    {
+      "cluster": "online_file_transfer_tracker",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_tracker.cpp",
+      "matched_functions": 143,
+      "total_functions": 143,
+      "text_bytes": 18328,
+      "commit": "6fa19f1c",
+      "batch": "claude-batch-22"
     }
   ],
   "purviews": {

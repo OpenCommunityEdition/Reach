@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T05:32:54Z",
+  "updated_at": "2026-12-26T06:17:34Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5397,6 +5397,20 @@
       "blocked_function": "?request_data_async@c_cache_file_tag_resource_runtime_manager@@UAA_NPBUs_indirect_cache_file_read_request@@PAVc_synchronized_int32@@PAVc_asynchronous_io_marker@@@Z",
       "rva": "0x83366B70",
       "reason": "request_data_async compiles to 556 bytes against 560 in retail. The first difference is the branch at +0x94, which targets +0x214 instead of +0x218. After game_in_progress, retail branches at +0x118 and +0x11C both target +0x1BC, skipping the 156-byte read event on either outcome. The probe emits only the conditional branch and begins event setup at +0x11C. The source has no second guard to account for the unconditional branch."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/character_definitions.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "?actor_charge_difficulty_limits_get@@YAPAUcharacter_charge_difficulty_limits@@J@Z",
+      "rva": "0x837FD190",
+      "reason": "XDK 9328 /Od /Z7 matched 300 of 301 functions (34,812 of 34,992 bytes). The charge difficulty fallback computes the address of difficulty_limits at +0x90 with one addi from r1+240. Retail uses two at +0x90 and +0x94, first forming r1+96 and then adding 144. Direct access emits 176 bytes against 180, shifting the call at +0x98 and the branch targets. Binding a block reference or a properties pointer instead emits 184 or 188 bytes with a spill at r1+260."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B82FA0",
+      "rva": "0x84B82FA0",
+      "reason": "XDK 9328 /Od /Z7 matched 42 of 46 functions (5,568 of 6,200 bytes). The frozen symbols list only merged_84B82FA0, which has no COFF definition. The retail MAP and COFF identify the 72-byte scalar deleting destructor as ??_Gc_screen_loader_component@@UAAPAXI@Z. The oracle cannot establish its extent because .pdata references undefined index 67 while the definition is index 92. Vtable 0x824EF3A0 slot 0 references weak ??_Ec_screen_loader_component@@UAAPAXI@Z (index 68, fallback 67). The oracle cannot resolve it to 0x84B82FA0, so the constructor REFHI/REFLO checks fail at 0x84B82EF8 +0x30, 0x84B83010 +0x28 and 0x84B83C18 +0x20. The ordinary destructor at 0x84B82FE8 matches all 40 bytes."
     }
   ],
   "sprint_clusters": [

@@ -1,6 +1,12 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\widgets\\buffered_custom_bitmap_widget.cpp"
+
 /* ---------- headers */
 
 #include "omaha\interface\widgets\buffered_custom_bitmap_widget.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -12,50 +18,77 @@
 
 /* ---------- public code */
 
+c_buffered_custom_bitmap_widget::c_buffered_custom_bitmap_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table,
+    unsigned long flags) :
+    c_custom_bitmap_widget(description, property_table, flags),
+    m_cancel(),
+    m_loader(),
+    m_task()
+{
+}
+
+c_buffered_custom_bitmap_widget::c_buffered_custom_bitmap_widget(c_buffered_custom_bitmap_widget const & other) :
+    c_custom_bitmap_widget(other),
+    m_cancel(),
+    m_loader(),
+    m_task()
+{
+}
+
+c_buffered_custom_bitmap_widget::~c_buffered_custom_bitmap_widget(void)
+{
+    if (m_task.is_busy())
+    {
+        m_cancel.set(1);
+        m_task.yield_until_done();
+    }
+}
+
+bool c_buffered_custom_bitmap_widget::load(void const * buffer, unsigned int buffer_size, c_custom_bitmap_key const & key)
+{
+    assert_decomp(buffer, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\widgets\\buffered_custom_bitmap_widget.cpp", 40);
+    assert_decomp(buffer_size, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\widgets\\buffered_custom_bitmap_widget.cpp", 41);
+
+    bool result = false;
+    if (!m_task.is_valid())
+    {
+        m_loader.construct(buffer, buffer_size, key);
+        if (c_load_jpeg_from_buffer_async::submit(m_loader.get(), &m_cancel, &m_task))
+        {
+            result = true;
+        }
+        else
+        {
+            m_loader.destruct();
+            generate_event(_event_error, "cui:buffered_custom_bitmap_widget: failed to submit load task");
+        }
+    }
+    else
+    {
+        m_cancel.set(1);
+    }
+    return result;
+}
+
+void c_buffered_custom_bitmap_widget::do_update(c_cui_update_context * update_context)
+{
+    if (get_mode() == _cui_component_mode_running && m_task.is_complete())
+    {
+        if (m_task.get_result() && !m_cancel.peek())
+        {
+            set_bitmap(m_loader.get_const()->get_bitmap());
+            generate_event(_event_message, "cui:buffered_custom_bitmap_widget: load successful");
+        }
+        else
+        {
+            generate_event(_event_message, "cui:buffered_custom_bitmap_widget: load failed or canceled");
+        }
+        m_task.reset();
+        m_loader.destruct();
+    }
+    c_custom_bitmap_widget::do_update(update_context);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// protected: c_buffered_custom_bitmap_widget::c_buffered_custom_bitmap_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long);
-// merged_84BCCEB0;
-// protected: c_buffered_custom_bitmap_widget::c_buffered_custom_bitmap_widget(class c_buffered_custom_bitmap_widget const &);
-// public: virtual c_buffered_custom_bitmap_widget::~c_buffered_custom_bitmap_widget(void);
-// protected: bool c_buffered_custom_bitmap_widget::load(void const *, unsigned int, class c_custom_bitmap_key const &);
-// protected: virtual void c_buffered_custom_bitmap_widget::do_update(class c_cui_update_context *);
-// public: class c_load_jpeg_from_buffer_async * c_typed_opaque_data<class c_load_jpeg_from_buffer_async, 2704, 16>::construct<void const *, unsigned int, class c_custom_bitmap_key>(void const *, unsigned int, class c_custom_bitmap_key);
-
-//protected: c_buffered_custom_bitmap_widget::c_buffered_custom_bitmap_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long)
-//{
-//    mangled_ppc("??0c_buffered_custom_bitmap_widget@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z");
-//};
-
-//merged_84BCCEB0
-//{
-//    mangled_ppc("merged_84BCCEB0");
-//};
-
-//protected: c_buffered_custom_bitmap_widget::c_buffered_custom_bitmap_widget(class c_buffered_custom_bitmap_widget const &)
-//{
-//    mangled_ppc("??0c_buffered_custom_bitmap_widget@@IAA@ABV0@@Z");
-//};
-
-//public: virtual c_buffered_custom_bitmap_widget::~c_buffered_custom_bitmap_widget(void)
-//{
-//    mangled_ppc("??1c_buffered_custom_bitmap_widget@@UAA@XZ");
-//};
-
-//protected: bool c_buffered_custom_bitmap_widget::load(void const *, unsigned int, class c_custom_bitmap_key const &)
-//{
-//    mangled_ppc("?load@c_buffered_custom_bitmap_widget@@IAA_NPBXIABVc_custom_bitmap_key@@@Z");
-//};
-
-//protected: virtual void c_buffered_custom_bitmap_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_buffered_custom_bitmap_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: class c_load_jpeg_from_buffer_async * c_typed_opaque_data<class c_load_jpeg_from_buffer_async, 2704, 16>::construct<void const *, unsigned int, class c_custom_bitmap_key>(void const *, unsigned int, class c_custom_bitmap_key)
-//{
-//    mangled_ppc("??$construct@PBXIVc_custom_bitmap_key@@@?$c_typed_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QAAPAVc_load_jpeg_from_buffer_async@@PBXIVc_custom_bitmap_key@@@Z");
-//};
-

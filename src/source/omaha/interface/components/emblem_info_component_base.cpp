@@ -2,162 +2,143 @@
 
 #include "omaha\interface\components\emblem_info_component_base.h"
 
-/* ---------- constants */
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\game\player_control.h"
 
-/* ---------- definitions */
+#include <string.h>
 
-/* ---------- prototypes */
-
-/* ---------- globals */
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\emblem_info_component_base.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+c_emblem_info_component_base::c_emblem_info_component_base(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_cui_object_component(description, property_table)
+{
+    memset(&m_emblem_info, 0, sizeof(m_emblem_info));
+}
 
-/* ---------- reverse engineering */
+s_emblem_info c_emblem_info_component_base::get_emblem_info(void) const
+{
+    return m_emblem_info;
+}
 
-// public: c_emblem_info_component_base::c_emblem_info_component_base(struct s_cui_component_description const *, class c_cui_object_property_table *);
-// public: struct s_emblem_info c_emblem_info_component_base::get_emblem_info(void) const;
-// public: void c_emblem_info_component_base::set_emblem_info(struct s_emblem_info const &);
-// public: void c_emblem_info_component_base::get_primary_emblem_color(union argb_color *) const;
-// public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_primary_emblem_color_index(void) const;
-// public: void c_emblem_info_component_base::set_primary_emblem_color_index(class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver>);
-// public: void c_emblem_info_component_base::get_secondary_emblem_color(union argb_color *) const;
-// public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_secondary_emblem_color_index(void) const;
-// public: void c_emblem_info_component_base::set_secondary_emblem_color_index(class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver>);
-// public: void c_emblem_info_component_base::get_background_emblem_color(union argb_color *) const;
-// public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_background_emblem_color_index(void) const;
-// public: void c_emblem_info_component_base::set_background_emblem_color_index(class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver>);
-// public: class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_emblem_flags(void) const;
-// public: void c_emblem_info_component_base::set_emblem_flags(class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver>);
-// public: long c_emblem_info_component_base::get_foreground_emblem_index(void) const;
-// public: void c_emblem_info_component_base::set_foreground_emblem_index(long);
-// public: long c_emblem_info_component_base::get_background_emblem_index(void) const;
-// public: void c_emblem_info_component_base::set_background_emblem_index(long);
-// public: bool c_emblem_info_component_base::get_foreground_toggle(void) const;
-// public: void c_emblem_info_component_base::set_foreground_toggle(bool);
-// public: bool c_emblem_info_component_base::get_flip_foreground(void) const;
-// public: void c_emblem_info_component_base::set_flip_foreground(bool);
-// public: bool c_emblem_info_component_base::get_flip_background(void) const;
-// public: void c_emblem_info_component_base::set_flip_background(bool);
+void c_emblem_info_component_base::set_emblem_info(s_emblem_info const & emblem_info)
+{
+    memcpy(&m_emblem_info, &emblem_info, sizeof(m_emblem_info));
+}
 
-//public: c_emblem_info_component_base::c_emblem_info_component_base(struct s_cui_component_description const *, class c_cui_object_property_table *)
-//{
-//    mangled_ppc("??0c_emblem_info_component_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z");
-//};
+void c_emblem_info_component_base::get_primary_emblem_color(argb_color * out_color) const
+{
+    assert_tag_debug_untracked_jul_11_2011(54, out_color);
+    *out_color = player_emblem_get_argb_color(m_emblem_info.primary_color_index);
+}
 
-//public: struct s_emblem_info c_emblem_info_component_base::get_emblem_info(void) const
-//{
-//    mangled_ppc("?get_emblem_info@c_emblem_info_component_base@@QBA?AUs_emblem_info@@XZ");
-//};
+c_emblem_player_color_index c_emblem_info_component_base::get_primary_emblem_color_index(void) const
+{
+    return m_emblem_info.primary_color_index;
+}
 
-//public: void c_emblem_info_component_base::set_emblem_info(struct s_emblem_info const &)
-//{
-//    mangled_ppc("?set_emblem_info@c_emblem_info_component_base@@QAAXABUs_emblem_info@@@Z");
-//};
+void c_emblem_info_component_base::set_primary_emblem_color_index(c_emblem_player_color_index color_index)
+{
+    m_emblem_info.primary_color_index = color_index;
+}
 
-//public: void c_emblem_info_component_base::get_primary_emblem_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_primary_emblem_color@c_emblem_info_component_base@@QBAXPATargb_color@@@Z");
-//};
+void c_emblem_info_component_base::get_secondary_emblem_color(argb_color * out_color) const
+{
+    assert_tag_debug_untracked_jul_11_2011(75, out_color);
+    *out_color = player_emblem_get_argb_color(m_emblem_info.secondary_color_index);
+}
 
-//public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_primary_emblem_color_index(void) const
-//{
-//    mangled_ppc("?get_primary_emblem_color_index@c_emblem_info_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ");
-//};
+c_emblem_player_color_index c_emblem_info_component_base::get_secondary_emblem_color_index(void) const
+{
+    return m_emblem_info.secondary_color_index;
+}
 
-//public: void c_emblem_info_component_base::set_primary_emblem_color_index(class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_primary_emblem_color_index@c_emblem_info_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z");
-//};
+void c_emblem_info_component_base::set_secondary_emblem_color_index(c_emblem_player_color_index color_index)
+{
+    m_emblem_info.secondary_color_index = color_index;
+}
 
-//public: void c_emblem_info_component_base::get_secondary_emblem_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_secondary_emblem_color@c_emblem_info_component_base@@QBAXPATargb_color@@@Z");
-//};
+void c_emblem_info_component_base::get_background_emblem_color(argb_color * out_color) const
+{
+    assert_tag_debug_untracked_jul_11_2011(96, out_color);
+    *out_color = player_emblem_get_argb_color(m_emblem_info.background_color_index);
+}
 
-//public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_secondary_emblem_color_index(void) const
-//{
-//    mangled_ppc("?get_secondary_emblem_color_index@c_emblem_info_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ");
-//};
+c_emblem_player_color_index c_emblem_info_component_base::get_background_emblem_color_index(void) const
+{
+    return m_emblem_info.background_color_index;
+}
 
-//public: void c_emblem_info_component_base::set_secondary_emblem_color_index(class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_secondary_emblem_color_index@c_emblem_info_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z");
-//};
+void c_emblem_info_component_base::set_background_emblem_color_index(c_emblem_player_color_index color_index)
+{
+    m_emblem_info.background_color_index = color_index;
+}
 
-//public: void c_emblem_info_component_base::get_background_emblem_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_background_emblem_color@c_emblem_info_component_base@@QBAXPATargb_color@@@Z");
-//};
+c_emblem_info_flags c_emblem_info_component_base::get_emblem_flags(void) const
+{
+    return m_emblem_info.emblem_info_flags;
+}
 
-//public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_background_emblem_color_index(void) const
-//{
-//    mangled_ppc("?get_background_emblem_color_index@c_emblem_info_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ");
-//};
+void c_emblem_info_component_base::set_emblem_flags(c_emblem_info_flags flags)
+{
+    m_emblem_info.emblem_info_flags = flags;
+}
 
-//public: void c_emblem_info_component_base::set_background_emblem_color_index(class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_background_emblem_color_index@c_emblem_info_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z");
-//};
+long c_emblem_info_component_base::get_foreground_emblem_index(void) const
+{
+    return m_emblem_info.foreground_emblem_index;
+}
 
-//public: class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver> c_emblem_info_component_base::get_emblem_flags(void) const
-//{
-//    mangled_ppc("?get_emblem_flags@c_emblem_info_component_base@@QBA?AV?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@XZ");
-//};
+void c_emblem_info_component_base::set_foreground_emblem_index(long index)
+{
+    m_emblem_info.foreground_emblem_index = static_cast<unsigned char>(index);
+}
 
-//public: void c_emblem_info_component_base::set_emblem_flags(class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_emblem_flags@c_emblem_info_component_base@@QAAXV?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@@Z");
-//};
+long c_emblem_info_component_base::get_background_emblem_index(void) const
+{
+    return m_emblem_info.background_emblem_index;
+}
 
-//public: long c_emblem_info_component_base::get_foreground_emblem_index(void) const
-//{
-//    mangled_ppc("?get_foreground_emblem_index@c_emblem_info_component_base@@QBAJXZ");
-//};
+void c_emblem_info_component_base::set_background_emblem_index(long index)
+{
+    m_emblem_info.background_emblem_index = static_cast<unsigned char>(index);
+}
 
-//public: void c_emblem_info_component_base::set_foreground_emblem_index(long)
-//{
-//    mangled_ppc("?set_foreground_emblem_index@c_emblem_info_component_base@@QAAXJ@Z");
-//};
+bool c_emblem_info_component_base::get_foreground_toggle(void) const
+{
+    return m_emblem_info.emblem_info_flags.test(_emblem_info_flag_alternate_foreground_channel_off);
+}
 
-//public: long c_emblem_info_component_base::get_background_emblem_index(void) const
-//{
-//    mangled_ppc("?get_background_emblem_index@c_emblem_info_component_base@@QBAJXZ");
-//};
+void c_emblem_info_component_base::set_foreground_toggle(bool enabled)
+{
+    m_emblem_info.emblem_info_flags.set(_emblem_info_flag_alternate_foreground_channel_off, enabled);
+}
 
-//public: void c_emblem_info_component_base::set_background_emblem_index(long)
-//{
-//    mangled_ppc("?set_background_emblem_index@c_emblem_info_component_base@@QAAXJ@Z");
-//};
+bool c_emblem_info_component_base::get_flip_foreground(void) const
+{
+    return m_emblem_info.emblem_info_flags.test(_emblem_info_flag_flip_foreground);
+}
 
-//public: bool c_emblem_info_component_base::get_foreground_toggle(void) const
-//{
-//    mangled_ppc("?get_foreground_toggle@c_emblem_info_component_base@@QBA_NXZ");
-//};
+void c_emblem_info_component_base::set_flip_foreground(bool enabled)
+{
+    m_emblem_info.emblem_info_flags.set(_emblem_info_flag_flip_foreground, enabled);
+}
 
-//public: void c_emblem_info_component_base::set_foreground_toggle(bool)
-//{
-//    mangled_ppc("?set_foreground_toggle@c_emblem_info_component_base@@QAAX_N@Z");
-//};
+bool c_emblem_info_component_base::get_flip_background(void) const
+{
+    return m_emblem_info.emblem_info_flags.test(_emblem_info_flag_flip_background);
+}
 
-//public: bool c_emblem_info_component_base::get_flip_foreground(void) const
-//{
-//    mangled_ppc("?get_flip_foreground@c_emblem_info_component_base@@QBA_NXZ");
-//};
+void c_emblem_info_component_base::set_flip_background(bool enabled)
+{
+    m_emblem_info.emblem_info_flags.set(_emblem_info_flag_flip_background, enabled);
+}
 
-//public: void c_emblem_info_component_base::set_flip_foreground(bool)
-//{
-//    mangled_ppc("?set_flip_foreground@c_emblem_info_component_base@@QAAX_N@Z");
-//};
-
-//public: bool c_emblem_info_component_base::get_flip_background(void) const
-//{
-//    mangled_ppc("?get_flip_background@c_emblem_info_component_base@@QBA_NXZ");
-//};
-
-//public: void c_emblem_info_component_base::set_flip_background(bool)
-//{
-//    mangled_ppc("?set_flip_background@c_emblem_info_component_base@@QAAX_N@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

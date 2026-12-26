@@ -1,6 +1,13 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_service_record.cpp"
+
 /* ---------- headers */
 
 #include "omaha\interface\cui\cui_service_record.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\networking\online\online_url.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -12,122 +19,90 @@
 
 /* ---------- public code */
 
+s_cui_service_record_parameters::s_cui_service_record_parameters(void) :
+    xuid(0)
+{
+}
+
+c_cui_service_record_pipe::c_cui_service_record_pipe(void) :
+    m_parameters(),
+    m_service_record_chunk(),
+    m_downloader(reinterpret_cast<char *>(&m_service_record_chunk), sizeof(m_service_record_chunk))
+{
+}
+
+c_cui_service_record_pipe::c_cui_service_record_pipe(s_cui_service_record_parameters const & parameters) :
+    m_parameters(parameters),
+    m_service_record_chunk(),
+    m_downloader(reinterpret_cast<char *>(&m_service_record_chunk), sizeof(m_service_record_chunk))
+{
+    update_downloader();
+}
+
+void c_cui_service_record_pipe::set_xuid(unsigned __int64 xuid)
+{
+    if (xuid != m_parameters.xuid)
+    {
+        m_parameters.xuid = xuid;
+        update_downloader();
+    }
+}
+
+bool c_cui_service_record_reference::create_by_tag_index(
+    c_cui_screen_manager * screen_manager,
+    long tag_index,
+    s_cui_screen_parameters const * screen_parameters,
+    s_cui_service_record_parameters const * service_record_parameters)
+{
+    assert_tag_debug_untracked_jul_11_2011(59, service_record_parameters);
+    return c_cui_screen_reference::create_by_tag_index(
+        screen_manager,
+        tag_index,
+        screen_parameters,
+        k_cui_service_record_pipe_component_id,
+        k_cui_service_record_pipe_component_id,
+        service_record_parameters);
+}
+
+bool c_cui_service_record_reference::create_by_name(
+    c_cui_screen_manager * screen_manager,
+    long name,
+    s_cui_screen_parameters const * screen_parameters,
+    s_cui_service_record_parameters const * service_record_parameters)
+{
+    assert_tag_debug_untracked_jul_11_2011(73, service_record_parameters);
+    return c_cui_screen_reference::create_by_name(
+        screen_manager,
+        name,
+        screen_parameters,
+        k_cui_service_record_pipe_component_id,
+        k_cui_service_record_pipe_component_id,
+        service_record_parameters);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_cui_service_record_pipe::update_downloader(void)
+{
+    if (m_parameters.xuid != 0)
+    {
+        c_downloader_url url;
+        online_url_make_user_service_record(&url, m_parameters.xuid);
+        m_downloader.set_url(&url);
+    }
+    else
+    {
+        m_downloader.reset();
+    }
+}
 
-// public: c_cui_service_record_pipe::c_cui_service_record_pipe(void);
-// public: s_service_record_blf_chunk::s_service_record_blf_chunk(void);
-// public: s_service_record::s_service_record(void);
-// public: s_service_record_data::s_service_record_data(void);
-// public: s_service_record_matchmaking_stats::s_service_record_matchmaking_stats(void);
-// public: s_static_array<struct s_service_record_matchmaking_arena_season_stats, 3>::s_static_array<struct s_service_record_matchmaking_arena_season_stats, 3>(void);
-// public: s_service_record_matchmaking_arena_season_stats::s_service_record_matchmaking_arena_season_stats(void);
-// public: s_static_array<struct s_service_record_matchmaking_hopper_arena_stats, 8>::s_static_array<struct s_service_record_matchmaking_hopper_arena_stats, 8>(void);
-// public: s_service_record_matchmaking_hopper_arena_stats::s_service_record_matchmaking_hopper_arena_stats(void);
-// public: s_cui_service_record_parameters::s_cui_service_record_parameters(void);
-// merged_849570A8;
-// public: virtual c_cui_service_record_pipe::~c_cui_service_record_pipe(void);
-// public: c_cui_service_record_pipe::c_cui_service_record_pipe(struct s_cui_service_record_parameters const &);
-// public: void c_cui_service_record_pipe::set_xuid(unsigned __int64);
-// private: void c_cui_service_record_pipe::update_downloader(void);
-// public: bool c_cui_service_record_reference::create_by_tag_index(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_service_record_parameters const *);
-// public: bool c_cui_service_record_reference::create_by_name(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_service_record_parameters const *);
-// protected: class c_cui_service_record_pipe * c_cui_service_record_reference::get_pipe(void) const;
-// private: virtual class c_cui_screen_pipe * c_cui_service_record_reference::do_create_pipe(void const *);
+c_cui_service_record_pipe * c_cui_service_record_reference::get_pipe(void) const
+{
+    return static_cast<c_cui_service_record_pipe *>(c_cui_screen_reference::get_pipe());
+}
 
-//public: c_cui_service_record_pipe::c_cui_service_record_pipe(void)
-//{
-//    mangled_ppc("??0c_cui_service_record_pipe@@QAA@XZ");
-//};
-
-//public: s_service_record_blf_chunk::s_service_record_blf_chunk(void)
-//{
-//    mangled_ppc("??0s_service_record_blf_chunk@@QAA@XZ");
-//};
-
-//public: s_service_record::s_service_record(void)
-//{
-//    mangled_ppc("??0s_service_record@@QAA@XZ");
-//};
-
-//public: s_service_record_data::s_service_record_data(void)
-//{
-//    mangled_ppc("??0s_service_record_data@@QAA@XZ");
-//};
-
-//public: s_service_record_matchmaking_stats::s_service_record_matchmaking_stats(void)
-//{
-//    mangled_ppc("??0s_service_record_matchmaking_stats@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_service_record_matchmaking_arena_season_stats, 3>::s_static_array<struct s_service_record_matchmaking_arena_season_stats, 3>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_service_record_matchmaking_arena_season_stats@@$02@@QAA@XZ");
-//};
-
-//public: s_service_record_matchmaking_arena_season_stats::s_service_record_matchmaking_arena_season_stats(void)
-//{
-//    mangled_ppc("??0s_service_record_matchmaking_arena_season_stats@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_service_record_matchmaking_hopper_arena_stats, 8>::s_static_array<struct s_service_record_matchmaking_hopper_arena_stats, 8>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats@@$07@@QAA@XZ");
-//};
-
-//public: s_service_record_matchmaking_hopper_arena_stats::s_service_record_matchmaking_hopper_arena_stats(void)
-//{
-//    mangled_ppc("??0s_service_record_matchmaking_hopper_arena_stats@@QAA@XZ");
-//};
-
-//public: s_cui_service_record_parameters::s_cui_service_record_parameters(void)
-//{
-//    mangled_ppc("??0s_cui_service_record_parameters@@QAA@XZ");
-//};
-
-//merged_849570A8
-//{
-//    mangled_ppc("merged_849570A8");
-//};
-
-//public: virtual c_cui_service_record_pipe::~c_cui_service_record_pipe(void)
-//{
-//    mangled_ppc("??1c_cui_service_record_pipe@@UAA@XZ");
-//};
-
-//public: c_cui_service_record_pipe::c_cui_service_record_pipe(struct s_cui_service_record_parameters const &)
-//{
-//    mangled_ppc("??0c_cui_service_record_pipe@@QAA@ABUs_cui_service_record_parameters@@@Z");
-//};
-
-//public: void c_cui_service_record_pipe::set_xuid(unsigned __int64)
-//{
-//    mangled_ppc("?set_xuid@c_cui_service_record_pipe@@QAAX_K@Z");
-//};
-
-//private: void c_cui_service_record_pipe::update_downloader(void)
-//{
-//    mangled_ppc("?update_downloader@c_cui_service_record_pipe@@AAAXXZ");
-//};
-
-//public: bool c_cui_service_record_reference::create_by_tag_index(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_service_record_parameters const *)
-//{
-//    mangled_ppc("?create_by_tag_index@c_cui_service_record_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_service_record_parameters@@@Z");
-//};
-
-//public: bool c_cui_service_record_reference::create_by_name(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_service_record_parameters const *)
-//{
-//    mangled_ppc("?create_by_name@c_cui_service_record_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_service_record_parameters@@@Z");
-//};
-
-//protected: class c_cui_service_record_pipe * c_cui_service_record_reference::get_pipe(void) const
-//{
-//    mangled_ppc("?get_pipe@c_cui_service_record_reference@@IBAPAVc_cui_service_record_pipe@@XZ");
-//};
-
-//private: virtual class c_cui_screen_pipe * c_cui_service_record_reference::do_create_pipe(void const *)
-//{
-//    mangled_ppc("?do_create_pipe@c_cui_service_record_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z");
-//};
-
+c_cui_screen_pipe * c_cui_service_record_reference::do_create_pipe(void const * data)
+{
+    s_cui_service_record_parameters const * parameters = static_cast<s_cui_service_record_parameters const *>(data);
+    return new (__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 92, _ui_allocation_marker) c_cui_service_record_pipe(*parameters);
+}

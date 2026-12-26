@@ -1,6 +1,25 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\megalogamengine\\megalogamengine_explicit_team.cpp"
+
 /* ---------- headers */
 
 #include "omaha\game\megalogamengine\megalogamengine_explicit_team.h"
+
+#include "blamlib\megalogamengine.h"
+#include "networkinglib\simulation_game_action_megalo.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game.h"
+#include "omaha\game\game_engine.h"
+#include "omaha\game\game_engine_megalo.h"
+#include "omaha\game\megalogamengine\megalogamengine_internal.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\game\players.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\objects\multiplayer_game_objects.h"
+#include "omaha\objects\objects.h"
+#include "omaha\sound\game_sound.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -12,116 +31,100 @@
 
 /* ---------- public code */
 
+e_multiplayer_team_designator c_explicit_team::get_team_designator(void) const
+{
+    e_multiplayer_team_designator team_designator = _multiplayer_team_designator_none;
+    if (is_named_team())
+    {
+        team_designator = static_cast<e_multiplayer_team_designator>(static_cast<e_explicit_team_type>(m_type));
+    }
+    else if (is_global_team_variable())
+    {
+        long variable_index = get_global_team_variable_index();
+        team_designator = get_custom_game_engine_globals()->m_global_variables.m_team_variables[variable_index];
+    }
+    else if (m_type == _explicit_team_type_current_team)
+    {
+        team_designator = static_cast<e_multiplayer_team_designator>(get_custom_game_engine_globals()->current_team);
+    }
+    else if (m_type == _explicit_team_type_hud_player_team)
+    {
+        if (get_custom_game_engine_globals()->current_local_player != NONE)
+        {
+            team_designator = current_game_engine()->get_player_team_designator(get_custom_game_engine_globals()->current_local_player);
+        }
+    }
+    else if (m_type == _explicit_team_type_hud_target_team)
+    {
+        if (get_custom_game_engine_globals()->current_target_player != NONE)
+        {
+            team_designator = current_game_engine()->get_player_team_designator(get_custom_game_engine_globals()->current_target_player);
+        }
+        else if (get_custom_game_engine_globals()->current_target_object != NONE)
+        {
+            team_designator = object_get_multiplayer(get_custom_game_engine_globals()->current_target_object)->get_team_designator();
+        }
+    }
+    else
+    {
+#line 65
+        halt_tag_debug_untracked_jul_11_2011(65, "unreachable");
+    }
+    return team_designator;
+}
+
+void c_explicit_team::set_value(e_multiplayer_team_designator team_designator) const
+{
+#line 74
+    assert_tag_debug_untracked_jul_11_2011(74, is_writeable());
+    assert_tag_debug_untracked_jul_11_2011(75, game_is_authoritative() || !is_networked(get_custom_game_engine_definition()));
+    if (is_global_team_variable())
+    {
+        long variable_index = get_global_team_variable_index();
+        get_custom_game_engine_globals()->m_global_variables.m_team_variables[variable_index] = team_designator;
+        simulation_update_global_megalo_variable(_variable_type_team, variable_index);
+    }
+}
+
+bool c_explicit_team::is_writeable(void) const
+{
+    return is_global_team_variable();
+}
+
+bool c_explicit_team::is_networked(s_custom_game_engine_definition const * definition) const
+{
+    bool networked = false;
+    if (is_global_team_variable())
+    {
+        networked = definition->m_global_variables.get_variable_network_state(_variable_type_team, static_cast<unsigned char>(get_global_team_variable_index())) != _megalo_variable_network_state_0;
+    }
+    else if (m_type == _explicit_team_type_hud_player_team)
+    {
+        networked = true;
+    }
+    return networked;
+}
+
+void c_explicit_team::initialize_from_global_variable(long variable_index)
+{
+#line 126
+    assert_tag_debug_untracked_jul_11_2011(126, VALID_INDEX(variable_index, s_global_variable_traits::k_number_of_team_variables));
+    m_type = static_cast<e_explicit_team_type>(_explicit_team_type_global_team_variable_0 + variable_index);
+}
+
+void c_explicit_team::initialize_from_team_designator(e_multiplayer_team_designator team_designator)
+{
+    m_type = static_cast<e_explicit_team_type>(team_designator);
+}
+
+void c_explicit_team::encode(c_bitstream * packet) const
+{
+    packet->write_enum("explicit-team-type", m_type);
+}
+
+void c_explicit_team::decode(c_bitstream * packet)
+{
+    packet->read_enum("explicit-team-type", &m_type);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: enum e_multiplayer_team_designator c_explicit_team::get_team_designator(void) const;
-// public: bool c_explicit_team::is_global_team_variable(void) const;
-// private: long c_explicit_team::get_global_team_variable_index(void) const;
-// public: void c_explicit_team::set_value(enum e_multiplayer_team_designator) const;
-// public: bool c_explicit_team::is_writeable(void) const;
-// public: bool c_explicit_team::is_networked(struct s_custom_game_engine_definition const *) const;
-// public: void c_explicit_team::initialize_from_global_variable(long);
-// public: void c_explicit_team::initialize_from_team_designator(enum e_multiplayer_team_designator);
-// public: void c_explicit_team::encode(class c_bitstream *) const;
-// public: void c_explicit_team::decode(class c_bitstream *);
-// public: class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> & c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::operator=(enum c_explicit_team::e_explicit_team_type);
-// public: void c_bitstream::write_enum<class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::read_enum<class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: void c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::set_raw_value(char);
-// long required_encoding_bits_for_enum<class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>);
-// public: static enum c_explicit_team::e_explicit_team_type c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static char c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
-
-//public: enum e_multiplayer_team_designator c_explicit_team::get_team_designator(void) const
-//{
-//    mangled_ppc("?get_team_designator@c_explicit_team@@QBA?AW4e_multiplayer_team_designator@@XZ");
-//};
-
-//public: bool c_explicit_team::is_global_team_variable(void) const
-//{
-//    mangled_ppc("?is_global_team_variable@c_explicit_team@@QBA_NXZ");
-//};
-
-//private: long c_explicit_team::get_global_team_variable_index(void) const
-//{
-//    mangled_ppc("?get_global_team_variable_index@c_explicit_team@@ABAJXZ");
-//};
-
-//public: void c_explicit_team::set_value(enum e_multiplayer_team_designator) const
-//{
-//    mangled_ppc("?set_value@c_explicit_team@@QBAXW4e_multiplayer_team_designator@@@Z");
-//};
-
-//public: bool c_explicit_team::is_writeable(void) const
-//{
-//    mangled_ppc("?is_writeable@c_explicit_team@@QBA_NXZ");
-//};
-
-//public: bool c_explicit_team::is_networked(struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?is_networked@c_explicit_team@@QBA_NPBUs_custom_game_engine_definition@@@Z");
-//};
-
-//public: void c_explicit_team::initialize_from_global_variable(long)
-//{
-//    mangled_ppc("?initialize_from_global_variable@c_explicit_team@@QAAXJ@Z");
-//};
-
-//public: void c_explicit_team::initialize_from_team_designator(enum e_multiplayer_team_designator)
-//{
-//    mangled_ppc("?initialize_from_team_designator@c_explicit_team@@QAAXW4e_multiplayer_team_designator@@@Z");
-//};
-
-//public: void c_explicit_team::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_explicit_team@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_explicit_team::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_explicit_team@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> & c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::operator=(enum c_explicit_team::e_explicit_team_type)
-//{
-//    mangled_ppc("??4?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_explicit_team_type@c_explicit_team@@@Z");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::set_raw_value(char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@QAAXD@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static enum c_explicit_team::e_explicit_team_type c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@SA?AW4e_explicit_team_type@c_explicit_team@@H@Z");
-//};
-
-//public: static char c_enum_no_init<enum c_explicit_team::e_explicit_team_type, char, -1, 20, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@SADK@Z");
-//};
-

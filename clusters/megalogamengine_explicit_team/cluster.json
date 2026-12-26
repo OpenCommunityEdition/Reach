@@ -1,0 +1,278 @@
+{
+  "cluster": "megalogamengine_explicit_team",
+  "description": "Megalo explicit team reference: named teams, global team variables, the current and HUD teams (38 functions, 5296B .text)",
+  "tus": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.h"
+  ],
+  "functions": [
+    {
+      "name": "get_team_designator@c_explicit_team",
+      "symbol": "?get_team_designator@c_explicit_team@@QBA?AW4e_multiplayer_team_designator@@XZ",
+      "rva": "0x835b02b8",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "is_global_team_variable@c_explicit_team",
+      "symbol": "?is_global_team_variable@c_explicit_team@@QBA_NXZ",
+      "rva": "0x835b04e8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "get_global_team_variable_index@c_explicit_team",
+      "symbol": "?get_global_team_variable_index@c_explicit_team@@ABAJXZ",
+      "rva": "0x835b0548",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "set_value@c_explicit_team",
+      "symbol": "?set_value@c_explicit_team@@QBAXW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x835b05c8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "is_writeable@c_explicit_team",
+      "symbol": "?is_writeable@c_explicit_team@@QBA_NXZ",
+      "rva": "0x835b0710",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "is_networked@c_explicit_team",
+      "symbol": "?is_networked@c_explicit_team@@QBA_NPBUs_custom_game_engine_definition@@@Z",
+      "rva": "0x835b0738",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "initialize_from_global_variable@c_explicit_team",
+      "symbol": "?initialize_from_global_variable@c_explicit_team@@QAAXJ@Z",
+      "rva": "0x835b07d0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "initialize_from_team_designator@c_explicit_team",
+      "symbol": "?initialize_from_team_designator@c_explicit_team@@QAAXW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x835b0860",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "encode@c_explicit_team",
+      "symbol": "?encode@c_explicit_team@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x835b0890",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "decode@c_explicit_team",
+      "symbol": "?decode@c_explicit_team@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x835b08d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_explicit_team_type@c_explicit_team@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_explicit_team_type@c_explicit_team@@@Z",
+      "rva": "0x835b0908",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x835b0928",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x835b09d8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x835b0a98",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@QAAXD@Z",
+      "rva": "0x835b0ae8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x835b0b70",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@SA?AW4e_explicit_team_type@c_explicit_team@@H@Z",
+      "rva": "0x835b0b80",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_explicit_team_type@c_explicit_team@@D$0?0$0BE@Us_default_enum_string_resolver@@@@SADK@Z",
+      "rva": "0x835b0b90",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fed018",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fed048",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fed078",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84fed1e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84fed210",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84fed240",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84fed270",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84fed2a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84fed2d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fed300",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fed330",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fed3d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fed400",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fed5e0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fed5f8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fed978",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fedaa8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fedac0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fedb30",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fedbf8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_explicit_team.cpp"
+    }
+  ]
+}

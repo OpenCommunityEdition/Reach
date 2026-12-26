@@ -1,0 +1,166 @@
+{
+  "cluster": "game_engine_variant",
+  "description": "game engine variant validation, team colors and tag defined built-in variants (22 functions, 6852B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_variant.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_variant.h"
+  ],
+  "functions": [
+    {
+      "name": "game_engine_variant_is_valid",
+      "symbol": "?game_engine_variant_is_valid@@YA_NPBVc_game_variant@@@Z",
+      "rva": "0x83137d50",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_variant_describe_invalidity",
+      "symbol": "?game_engine_variant_describe_invalidity@@YAXPBVc_game_variant@@@Z",
+      "rva": "0x83137e08",
+      "size_bytes": 2232,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_variant_validate",
+      "symbol": "?game_engine_variant_validate@@YA_NPAVc_game_variant@@@Z",
+      "rva": "0x831386c0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_team_color",
+      "symbol": "?game_engine_variant_get_team_color@@YA?ATrgb_color@@PBVc_game_variant@@W4e_multiplayer_team@@@Z",
+      "rva": "0x831387a0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_variant_get_player_and_team_colors",
+      "symbol": "?game_engine_variant_get_player_and_team_colors@@YAXPBVc_game_variant@@W4e_player_model_choice@@W4e_multiplayer_team@@_NQBV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@QATrgb_color@@@Z",
+      "rva": "0x83138840",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "build_default_game_variant",
+      "symbol": "?build_default_game_variant@@YAPAVc_game_variant@@PAV1@W4e_game_engine_type@@@Z",
+      "rva": "0x83138958",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_tag_defined_variant_get_default_variant_count",
+      "symbol": "?game_engine_tag_defined_variant_get_default_variant_count@@YAJW4e_game_engine_type@@@Z",
+      "rva": "0x83138a28",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_tag_defined_variant_get_built_in_variant",
+      "symbol": "?game_engine_tag_defined_variant_get_built_in_variant@@YA_NW4e_game_engine_type@@JPAVc_game_variant@@@Z",
+      "rva": "0x83138ad8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_tag_defined_variant_get_default_variant_index",
+      "symbol": "?game_engine_tag_defined_variant_get_default_variant_index@@YAJPBVc_game_variant@@@Z",
+      "rva": "0x83138c48",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "game_engine_tag_defined_variant_get_strings",
+      "symbol": "?game_engine_tag_defined_variant_get_strings@@YA_NW4e_game_engine_type@@JPAV?$c_static_wchar_string@$0DA@@@PAV?$c_static_wchar_string@$0BAA@@@@Z",
+      "rva": "0x83138d48",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "set@c_static_wchar_string",
+      "symbol": "?set@?$c_static_wchar_string@$0DA@@@QAAXPB_W@Z",
+      "rva": "0x83138ee0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f86a40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f86a70",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f86b10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f86b40",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f86d20",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f86d38",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f870b8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f871e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f87200",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f87270",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f87338",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp"
+    }
+  ]
+}

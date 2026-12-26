@@ -1,6 +1,7 @@
 /* ---------- headers */
 
 #include "omaha\interface\cui\cui_string_parse.h"
+#include "omaha\text\unicode.h"
 
 /* ---------- constants */
 
@@ -12,110 +13,135 @@
 
 /* ---------- public code */
 
+bool c_cui_string_scanner::get_next_token(c_cui_string_token *out_token)
+{
+    assert_decomp(out_token, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_string_parse.cpp", 17);
+    bool result = true;
+    if (m_read_ptr < m_buffer_end)
+    {
+        c_cui_string_token token;
+        wchar_t const *start = m_read_ptr;
+        result = false;
+        switch (m_state)
+        {
+        case _state_substring:
+            if (eat(L"{cui:"))
+            {
+                m_state = _state_component_property;
+                token = c_cui_string_token(c_cui_string_token::_type_property_begin, start, m_read_ptr - start);
+            }
+            else if (*m_read_ptr != L'{')
+            {
+                consume(1);
+                while (m_read_ptr < m_buffer_end && *m_read_ptr != L'{')
+                {
+                    consume(1);
+                }
+                token = c_cui_string_token(c_cui_string_token::_type_substring, start, m_read_ptr - start);
+            }
+            break;
+
+        case _state_component_property:
+            if (eat(L'}'))
+            {
+                m_state = _state_substring;
+                token = c_cui_string_token(c_cui_string_token::_type_property_end, start, m_read_ptr - start);
+            }
+            else if (eat(L'.'))
+            {
+                token = c_cui_string_token(c_cui_string_token::_type_dot, start, m_read_ptr - start);
+            }
+            else if (*m_read_ptr == L'_' || (*m_read_ptr >= L'a' && *m_read_ptr <= L'z') || (*m_read_ptr >= L'A' && *m_read_ptr <= L'Z'))
+            {
+                consume(1);
+                while (m_read_ptr < m_buffer_end && (*m_read_ptr == L'_' || (*m_read_ptr >= L'a' && *m_read_ptr <= L'z') || (*m_read_ptr >= L'A' && *m_read_ptr <= L'Z') || (*m_read_ptr >= L'0' && *m_read_ptr <= L'9')))
+                {
+                    consume(1);
+                }
+                token = c_cui_string_token(c_cui_string_token::_type_identifier, start, m_read_ptr - start);
+            }
+            break;
+        }
+
+        if (token.get_type() != c_cui_string_token::_type_invalid)
+        {
+            *out_token = token;
+            result = true;
+        }
+    }
+    else
+    {
+        *out_token = c_cui_string_token(c_cui_string_token::_type_end, m_read_ptr, 0);
+    }
+    return result;
+}
+
+bool c_cui_string_parser::parse(c_cui_string_element *out_element)
+{
+    assert_decomp(out_element, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_string_parse.cpp", 135);
+    c_cui_string_token::e_type token_type = m_current_token.get_type();
+    bool result = false;
+    if (token_type == c_cui_string_token::_type_substring)
+    {
+        result = parse_substring(out_element);
+    }
+    else if (token_type == c_cui_string_token::_type_property_begin)
+    {
+        result = parse_component_property(out_element);
+    }
+    else if (token_type == c_cui_string_token::_type_end)
+    {
+        result = parse_end(out_element);
+    }
+    return result;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+bool c_cui_string_scanner::match(wchar_t const *text, unsigned int length) const
+{
+    return ustrncmp(m_read_ptr, text, (m_buffer_end - m_read_ptr) > length ? length : (m_buffer_end - m_read_ptr)) == 0;
+}
 
-// public: bool c_cui_string_scanner::get_next_token(class c_cui_string_token *);
-// public: c_cui_string_token::c_cui_string_token(enum c_cui_string_token::e_type, wchar_t const *, unsigned int);
-// public: enum c_cui_string_token::e_type c_cui_string_token::get_type(void) const;
-// private: void c_cui_string_scanner::consume(unsigned int);
-// private: bool c_cui_string_scanner::match(wchar_t const *, unsigned int) const;
-// private: bool c_cui_string_scanner::eat(wchar_t);
-// private: bool c_cui_string_scanner::match(wchar_t) const;
-// private: bool c_cui_string_scanner::eat(wchar_t const *);
-// public: bool c_cui_string_parser::parse(class c_cui_string_element *);
-// private: bool c_cui_string_parser::eat(enum c_cui_string_token::e_type, class c_cui_string_token *);
-// private: bool c_cui_string_parser::match(enum c_cui_string_token::e_type);
-// private: bool c_cui_string_parser::consume(void);
-// private: bool c_cui_string_parser::parse_substring(class c_cui_string_element *);
-// public: c_cui_string_element::c_cui_string_element(class c_cui_string_token const &);
-// private: bool c_cui_string_parser::parse_component_property(class c_cui_string_element *);
-// public: c_cui_string_element::c_cui_string_element(class c_cui_string_token const &, class c_cui_string_token const &);
-// private: bool c_cui_string_parser::parse_end(class c_cui_string_element *);
+bool c_cui_string_scanner::eat(wchar_t const *text)
+{
+    unsigned int length = ustrlen(text);
+    bool result = false;
+    if (match(text, length))
+    {
+        consume(length);
+        result = true;
+    }
+    return result;
+}
 
-//public: bool c_cui_string_scanner::get_next_token(class c_cui_string_token *)
-//{
-//    mangled_ppc("?get_next_token@c_cui_string_scanner@@QAA_NPAVc_cui_string_token@@@Z");
-//};
+bool c_cui_string_parser::parse_substring(c_cui_string_element *out_element)
+{
+    *out_element = c_cui_string_element(m_current_token);
+    consume();
+    return true;
+}
 
-//public: c_cui_string_token::c_cui_string_token(enum c_cui_string_token::e_type, wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("??0c_cui_string_token@@QAA@W4e_type@0@PB_WI@Z");
-//};
+bool c_cui_string_parser::parse_component_property(c_cui_string_element *out_element)
+{
+    c_cui_string_token temp_token;
+    c_cui_string_token component_token;
+    c_cui_string_token property_token;
+    bool result = false;
+    consume();
+    if (eat(c_cui_string_token::_type_identifier, &component_token) &&
+        eat(c_cui_string_token::_type_dot, &temp_token) &&
+        eat(c_cui_string_token::_type_identifier, &property_token) &&
+        eat(c_cui_string_token::_type_property_end, &temp_token))
+    {
+        *out_element = c_cui_string_element(component_token, property_token);
+        result = true;
+    }
+    return result;
+}
 
-//public: enum c_cui_string_token::e_type c_cui_string_token::get_type(void) const
-//{
-//    mangled_ppc("?get_type@c_cui_string_token@@QBA?AW4e_type@1@XZ");
-//};
-
-//private: void c_cui_string_scanner::consume(unsigned int)
-//{
-//    mangled_ppc("?consume@c_cui_string_scanner@@AAAXI@Z");
-//};
-
-//private: bool c_cui_string_scanner::match(wchar_t const *, unsigned int) const
-//{
-//    mangled_ppc("?match@c_cui_string_scanner@@ABA_NPB_WI@Z");
-//};
-
-//private: bool c_cui_string_scanner::eat(wchar_t)
-//{
-//    mangled_ppc("?eat@c_cui_string_scanner@@AAA_N_W@Z");
-//};
-
-//private: bool c_cui_string_scanner::match(wchar_t) const
-//{
-//    mangled_ppc("?match@c_cui_string_scanner@@ABA_N_W@Z");
-//};
-
-//private: bool c_cui_string_scanner::eat(wchar_t const *)
-//{
-//    mangled_ppc("?eat@c_cui_string_scanner@@AAA_NPB_W@Z");
-//};
-
-//public: bool c_cui_string_parser::parse(class c_cui_string_element *)
-//{
-//    mangled_ppc("?parse@c_cui_string_parser@@QAA_NPAVc_cui_string_element@@@Z");
-//};
-
-//private: bool c_cui_string_parser::eat(enum c_cui_string_token::e_type, class c_cui_string_token *)
-//{
-//    mangled_ppc("?eat@c_cui_string_parser@@AAA_NW4e_type@c_cui_string_token@@PAV3@@Z");
-//};
-
-//private: bool c_cui_string_parser::match(enum c_cui_string_token::e_type)
-//{
-//    mangled_ppc("?match@c_cui_string_parser@@AAA_NW4e_type@c_cui_string_token@@@Z");
-//};
-
-//private: bool c_cui_string_parser::consume(void)
-//{
-//    mangled_ppc("?consume@c_cui_string_parser@@AAA_NXZ");
-//};
-
-//private: bool c_cui_string_parser::parse_substring(class c_cui_string_element *)
-//{
-//    mangled_ppc("?parse_substring@c_cui_string_parser@@AAA_NPAVc_cui_string_element@@@Z");
-//};
-
-//public: c_cui_string_element::c_cui_string_element(class c_cui_string_token const &)
-//{
-//    mangled_ppc("??0c_cui_string_element@@QAA@ABVc_cui_string_token@@@Z");
-//};
-
-//private: bool c_cui_string_parser::parse_component_property(class c_cui_string_element *)
-//{
-//    mangled_ppc("?parse_component_property@c_cui_string_parser@@AAA_NPAVc_cui_string_element@@@Z");
-//};
-
-//public: c_cui_string_element::c_cui_string_element(class c_cui_string_token const &, class c_cui_string_token const &)
-//{
-//    mangled_ppc("??0c_cui_string_element@@QAA@ABVc_cui_string_token@@0@Z");
-//};
-
-//private: bool c_cui_string_parser::parse_end(class c_cui_string_element *)
-//{
-//    mangled_ppc("?parse_end@c_cui_string_parser@@AAA_NPAVc_cui_string_element@@@Z");
-//};
-
+bool c_cui_string_parser::parse_end(c_cui_string_element *out_element)
+{
+    *out_element = c_cui_string_element(m_current_token);
+    return true;
+}

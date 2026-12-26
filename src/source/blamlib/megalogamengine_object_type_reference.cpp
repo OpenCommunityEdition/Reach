@@ -1,8 +1,21 @@
+#define BITSTREAM_H_INCLUDE_PATH "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory/bitstream.h"
+
 /* ---------- headers */
 
 #include "blamlib\megalogamengine_object_type_reference.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game_engine_util.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\sound\game_sound.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_maximum_global_object_types = 2048
+};
 
 /* ---------- definitions */
 
@@ -12,50 +25,24 @@
 
 /* ---------- public code */
 
+long c_object_type_reference::get_object_definition_index(void) const
+{
+    return game_engine_get_object_definition_index_from_global_object_type_index(m_object_type_index);
+}
+
+void c_object_type_reference::initialize(void)
+{
+    m_object_type_index = NONE;
+}
+
+void c_object_type_reference::encode(c_bitstream * bitstream) const
+{
+    bitstream->write_index<k_maximum_global_object_types>("object-type-index", m_object_type_index);
+}
+
+void c_object_type_reference::decode(c_bitstream * bitstream)
+{
+    m_object_type_index = bitstream->read_index<k_maximum_global_object_types>("object-type-index");
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: long c_object_type_reference::get_object_definition_index(void) const;
-// public: void c_object_type_reference::initialize(void);
-// public: void c_object_type_reference::encode(class c_bitstream *) const;
-// public: void c_object_type_reference::decode(class c_bitstream *);
-// public: void c_bitstream::write_index<2048, long>(char const *, long);
-// public: long c_bitstream::read_index<2048>(char const *);
-// long required_encoding_bits_for_index<2048>(void);
-
-//public: long c_object_type_reference::get_object_definition_index(void) const
-//{
-//    mangled_ppc("?get_object_definition_index@c_object_type_reference@@QBAJXZ");
-//};
-
-//public: void c_object_type_reference::initialize(void)
-//{
-//    mangled_ppc("?initialize@c_object_type_reference@@QAAXXZ");
-//};
-
-//public: void c_object_type_reference::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_object_type_reference@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_object_type_reference::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_object_type_reference@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_bitstream::write_index<2048, long>(char const *, long)
-//{
-//    mangled_ppc("??$write_index@$0IAA@J@c_bitstream@@QAAXPBDJ@Z");
-//};
-
-//public: long c_bitstream::read_index<2048>(char const *)
-//{
-//    mangled_ppc("??$read_index@$0IAA@@c_bitstream@@QAAJPBD@Z");
-//};
-
-//long required_encoding_bits_for_index<2048>(void)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_index@$0IAA@@@YAJXZ");
-//};
-

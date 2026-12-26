@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T23:24:30Z",
+  "updated_at": "2026-12-26T00:22:02Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5011,6 +5011,105 @@
       "text_bytes": 6652,
       "commit": "4b4d41c",
       "batch": "claude-remote-batch-20"
+    },
+    {
+      "cluster": "simulation_actors",
+      "tu_file": "src/source/omaha/simulation/simulation_actors.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "text_bytes": 6176,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_damage_tracker",
+      "tu_file": "src/source/omaha/simulation/simulation_damage_tracker.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 708,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_entity_encoding",
+      "tu_file": "src/source/omaha/simulation/simulation_entity_encoding.cpp",
+      "matched_functions": 15,
+      "total_functions": 15,
+      "text_bytes": 5892,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_event_definition",
+      "tu_file": "src/source/omaha/simulation/simulation_event_definition.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 2464,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_event_handler",
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp",
+      "matched_functions": 49,
+      "total_functions": 49,
+      "text_bytes": 12040,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_game_debug_globals",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_debug_globals.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 7868,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_game_events",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_events.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 8312,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_game_internal",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "text_bytes": 7832,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_quality",
+      "tu_file": "src/source/omaha/simulation/simulation_quality.cpp",
+      "matched_functions": 42,
+      "total_functions": 42,
+      "text_bytes": 6424,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_view",
+      "tu_file": "src/source/omaha/simulation/simulation_view.cpp",
+      "matched_functions": 169,
+      "total_functions": 169,
+      "text_bytes": 57300,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "simulation_view_telemetry",
+      "tu_file": "src/source/omaha/simulation/simulation_view_telemetry.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 5940,
+      "commit": "97f4d9b2",
+      "batch": "claude-batch-18"
     }
   ],
   "purviews": {

@@ -1,0 +1,54 @@
+{
+  "cluster": "game_controller_globals",
+  "description": "Controller globals: gamepad stick and player control postprocessing, struct vtable shims (6 functions, 420B .text)",
+  "tus": [
+    "src/source/omaha/game/game_controller_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_controller_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_gamepad_stick_info_block",
+      "symbol": "?postprocess_gamepad_stick_info_block@@YA_NJPAX_N@Z",
+      "rva": "0x832aee10",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp"
+    },
+    {
+      "name": "postprocess_player_control_block",
+      "symbol": "?postprocess_player_control_block@@YA_NJPAX_N@Z",
+      "rva": "0x832aee68",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp"
+    },
+    {
+      "name": "__Einput_mapping_function_block_struct_definition_vtable_shim",
+      "symbol": "??__Einput_mapping_function_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa2900",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp"
+    },
+    {
+      "name": "__Egamepad_stick_info_block_struct_definition_vtable_shim",
+      "symbol": "??__Egamepad_stick_info_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa2938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp"
+    },
+    {
+      "name": "__Econtroller_input_block_struct_definition_vtable_shim",
+      "symbol": "??__Econtroller_input_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa2970",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp"
+    },
+    {
+      "name": "__Eplayer_control_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_control_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa29a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp"
+    }
+  ]
+}

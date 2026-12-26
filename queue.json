@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T08:35:28Z",
+  "updated_at": "2026-12-26T18:08:55Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -7385,6 +7385,55 @@
       "blocked_function": "?commute_pvs@@YAXJJPAUs_game_cluster_bit_vectors@@0@Z",
       "rva": "0x83303BC0",
       "reason": "XDK 9328 /Od /Z7 verified 81 of 83 functions. At +0x140 and +0x1B8 commute_pvs needs a temporary before the 16-bit member store. The compiler stores directly and reloads the member (1604 bytes versus 1620). The same pattern in build_sky_visibility affects indexed flag words, starting at +0x5F4 (7604 bytes versus 7636)."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_zone_resources.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "??1c_default_scenario_tag_resource_visitor_itinerary@@QAA@XZ",
+      "rva": "0x83264E70",
+      "reason": "XDK 9328 /Od /Z7 verified 187 of 188 functions in isolation. The per-group get_type_seconds sample is present at +0x54. At +0x5C the compiler loads this into r11 instead of r10, then r10 instead of r9 at +0x68 for the two c_reference_count destructors. The call targets and length agree. Emitted 132 bytes for a 132-byte target."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_zone_resource_set.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?set@?$c_big_flags_typed_no_init@J$08@@QAAXJ_N@Z",
+      "rva": "0x832E58F8",
+      "reason": "XDK 9328 /Od /Z7 verified 195 of 198 functions in isolation. The 9-bit flag setter now has the target length and all 16 relocations. Binding the updated word to a const reference leaves five stack operands different. The clear branch uses 84(r1) and the shared result uses 88(r1). The target uses 88 and 84 respectively. Emitted 380 bytes for a 380-byte target."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_audibility_builder.cpp",
+      "category": "xdk_stl_or_compiler_version",
+      "blocked_function": "?find@?$_Tree@V?$_Tset_traits@U?$pair@JJ@std@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@JJ@std@@@2@$0A@@std@@@std@@QAA?AViterator@12@ABU?$pair@JJ@2@@Z",
+      "rva": "0x832F7F08",
+      "reason": "XDK 9328 /Od /Z7 verified 322 of 324 functions in isolation. The XDK std::set<std::pair<long,long> > lookup returns the existing iterator on the found path. The target constructs an extra iterator copy with its associated cleanup. The ordinary library instantiation does not emit that copy. Emitted 328 bytes for a 384-byte target."
+    },
+    {
+      "tu_file": "src/source/omaha/math/function_definitions.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?set_clamped@c_function_definition_editor@@QAAX_N@Z",
+      "rva": "0x82E93578",
+      "reason": "XDK 9328 /Od /Z7 verified 332 of 343 functions in isolation. The ordinary clamped-flag update is eight bytes short. A separate const-reference trial produces all 160 bytes but swaps the clear branch and shared result at stack offsets 85 and 86. Five instruction words still differ. The latter trial emitted 160 bytes for a 160-byte target."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?scenario_initialize_scenario_soft_ceilings_for_activating_structure_bsps@@YAXJK@Z",
+      "rva": "0x82D1E848",
+      "reason": "XDK 9328 /Od /Z7 verified 356 of 357 functions in isolation. Soft-ceiling initialization matches 187 of 192 words and all 20 relocations. The updated halfword and the shared result exchange stack offsets 150 and 152 in five instructions after the first flag store. Emitted 768 bytes for a 768-byte target."
+    },
+    {
+      "tu_file": "src/source/omaha/cutscene/cinematics_definitions.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?cinematics_generate_global_scripts@@YAXJ@Z",
+      "rva": "0x833A22E0",
+      "reason": "XDK 9328 /Od /Z7 verified 469 of 470 functions in isolation. The cinematic script flag update matches 78 of 83 words and all 12 relocations. Offsets 104 and 108 are interchanged at +0xAC, +0xC0, +0xC8, +0xD0 and +0xD4. The local error listener also fails the frozen source check in the owning .cpp. Emitted 332 bytes for a 332-byte target."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_definitions.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0HNA@@@QAAXJ_N@Z",
+      "rva": "0x82F3B6C8",
+      "reason": "XDK 9328 /Od /Z7 verified 605 of 612 functions in isolation. The 2000-bit flag setter now matches 90 of 95 words and all 16 relocations. Offsets 84 and 88 for the shared result and clear branch are reversed. The trigger-volume and zone-set flag stores also differ in stack placement. Emitted 380 bytes for a 380-byte target."
     }
   ],
   "sprint_clusters": [

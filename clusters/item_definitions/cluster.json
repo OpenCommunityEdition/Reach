@@ -1,0 +1,68 @@
+{
+  "cluster": "item_definitions",
+  "description": "item tag definitions: item_postprocess plus 7 dynamic initializers (k_longer_than_instant_event_duration, item_detonation_damage two-version legacy field set + its s_tag_struct_definition 'masd', 3 struct vtable shims, legacy item group vtable shim); 8 functions, 740 B .text",
+  "tus": [
+    "src/source/omaha/items/item_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/items/item_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "item_postprocess",
+      "symbol": "?item_postprocess@@YA_NJ_N@Z",
+      "rva": "0x84C26D18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x851138B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    },
+    {
+      "name": "__Eitem_detonation_damage_struct_field_set",
+      "symbol": "??__Eitem_detonation_damage_struct_field_set@@YAXXZ",
+      "rva": "0x851138E8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    },
+    {
+      "name": "__Eitem_detonation_damage_struct_vtable_shim",
+      "symbol": "??__Eitem_detonation_damage_struct_vtable_shim@@YAXXZ",
+      "rva": "0x85113960",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    },
+    {
+      "name": "__Eitem_detonation_damage_struct",
+      "symbol": "??__Eitem_detonation_damage_struct@@YAXXZ",
+      "rva": "0x85113998",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    },
+    {
+      "name": "__Epredicted_bitmaps_block_struct_definition_vtable_shim",
+      "symbol": "??__Epredicted_bitmaps_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113AE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    },
+    {
+      "name": "__Eitem_struct_definition_vtable_shim",
+      "symbol": "??__Eitem_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113B18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_item_vtable_shim",
+      "symbol": "??__Elegacy_item_vtable_shim@@YAXXZ",
+      "rva": "0x85113B50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/items/item_definitions.cpp"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "cluster": "scenario_faux_data_definitions",
+  "description": "scenario faux data tag definitions: faux_data_find_lightgroup_for_bsp + 22 struct vtable-shim initializers + 1 group vtable-shim initializer (24 functions, 1512 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_faux_data_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "faux_data_find_lightgroup_for_bsp",
+      "symbol": "?faux_data_find_lightgroup_for_bsp@@YAPAUs_faux_data_lightmap_group_data@@JJ@Z",
+      "rva": "0x833B2028",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_block_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_block_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC27C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_cluster_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_cluster_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC27F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_instance_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_instance_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2830",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_global_cluster_instance_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_global_cluster_instance_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2868",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_global_cluster_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_global_cluster_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC28A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_global_instance_definition_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_global_instance_definition_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC28D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_global_instance_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_global_instance_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2910",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_global_material_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_global_material_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2948",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_bsp_global_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_bsp_global_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2980",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_object_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_object_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC29B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_lightprobe_terms_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_lightprobe_terms_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC29F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_dual_vmf_terms_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_dual_vmf_terms_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2A28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_airprobe_lightgroup_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_airprobe_lightgroup_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2A60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_scenery_probe_lightgroup_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_scenery_probe_lightgroup_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2A98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_device_probe_lightgroup_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_device_probe_lightgroup_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2AD0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_device_probes_lightgroup_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_device_probes_lightgroup_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2B08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_lightmap_group_data_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_lightmap_group_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2B40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_airprobe_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_airprobe_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2B78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_scenery_probe_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_scenery_probe_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2BB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_device_machine_probe_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_device_machine_probe_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2BE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Efaux_data_device_machine_probes_value_struct_definition_vtable_shim",
+      "symbol": "??__Efaux_data_device_machine_probes_value_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2C20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_faux_data_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_faux_data_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2C58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_faux_data_vtable_shim",
+      "symbol": "??__Elegacy_scenario_faux_data_vtable_shim@@YAXXZ",
+      "rva": "0x84FC2C90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp"
+    }
+  ]
+}

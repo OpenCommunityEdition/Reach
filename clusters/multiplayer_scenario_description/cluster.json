@@ -1,0 +1,33 @@
+{
+  "cluster": "multiplayer_scenario_description",
+  "description": "2 static struct-definition vtable shims + the legacy group vtable shim dynamic initializers (3 functions, 176 B .text)",
+  "tus": [
+    "src/source/omaha/scenario/multiplayer_scenario_description.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/multiplayer_scenario_description.h"
+  ],
+  "functions": [
+    {
+      "name": "__Escenario_description_block_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_description_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC1EB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/multiplayer_scenario_description.cpp"
+    },
+    {
+      "name": "__Emultiplayer_scenario_description_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_scenario_description_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC1EE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/multiplayer_scenario_description.cpp"
+    },
+    {
+      "name": "__Elegacy_multiplayer_scenario_description_vtable_shim",
+      "symbol": "??__Elegacy_multiplayer_scenario_description_vtable_shim@@YAXXZ",
+      "rva": "0x84FC1F20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/multiplayer_scenario_description.cpp"
+    }
+  ]
+}

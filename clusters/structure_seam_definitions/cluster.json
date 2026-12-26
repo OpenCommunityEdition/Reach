@@ -1,0 +1,131 @@
+{
+  "cluster": "structure_seam_definitions",
+  "description": "structure seams tag definitions: structure_seams_postprocess (mopp fixup), structure_seam_identifiers_are_equal, 14 static struct vtable-shim initializers and the legacy group vtable shim (17 functions, 960 B .text)",
+  "tus": [
+    "src/source/omaha/structures/structure_seam_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/structures/structure_seam_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "structure_seams_postprocess",
+      "symbol": "?structure_seams_postprocess@@YA_NJ_N@Z",
+      "rva": "0x83008638",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "structure_seam_identifiers_are_equal",
+      "symbol": "?structure_seam_identifiers_are_equal@@YA_NPBUs_structure_seam_identifier@@0@Z",
+      "rva": "0x83008678",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_identifier_struct_vtable_shim",
+      "symbol": "??__Estructure_seam_identifier_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84F66730",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_cluster_mapping_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_cluster_mapping_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F66768",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_edge_mapping_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_edge_mapping_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F667A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_mapping_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_mapping_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F667D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_original_vertex_plane_normals_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_original_vertex_plane_normals_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F66810",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_original_vertex_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_original_vertex_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F66848",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_original_geometry_struct_vtable_shim",
+      "symbol": "??__Estructure_seam_original_geometry_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84F66880",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_final_points_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_final_points_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F668B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_final_planes_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_final_planes_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F668F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_final_triangles_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_final_triangles_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F66928",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_final_edges_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_final_edges_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F66960",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_final_geometry_struct_vtable_shim",
+      "symbol": "??__Estructure_seam_final_geometry_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84F66998",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seam_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seam_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F669D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_seams_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_seams_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F66A08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_structure_seams_vtable_shim",
+      "symbol": "??__Elegacy_structure_seams_vtable_shim@@YAXXZ",
+      "rva": "0x84F66A40",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp"
+    }
+  ]
+}

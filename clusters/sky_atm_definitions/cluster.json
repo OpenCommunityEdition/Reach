@@ -1,0 +1,222 @@
+{
+  "cluster": "sky_atm_definitions",
+  "description": "Sky atmosphere tag: c_atmosphere_setting/old solo fog/fog light/patchy fog clear/blend/unify/validate/pack + sky_atm postprocess + check_parameter, k_longer_than_instant_event_duration initializer, 5 struct vtable_shim + 1 group vtable_shim initializers (30 fns, 4604 B .text)",
+  "tus": [
+    "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sky_atm/sky_atm_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "c_atmosphere_setting_ctor",
+      "symbol": "??0c_atmosphere_setting@@QAA@XZ",
+      "rva": "0x84C09488",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "c_atmosphere_setting::validate_parameters",
+      "symbol": "?validate_parameters@c_atmosphere_setting@@QAAXXZ",
+      "rva": "0x84C094D0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "c_atmosphere_setting::precompute_runtime_data",
+      "symbol": "?precompute_runtime_data@c_atmosphere_setting@@QAAXXZ",
+      "rva": "0x84C095B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "c_sky_atm_parameters::postprocess",
+      "symbol": "?postprocess@c_sky_atm_parameters@@SA_NJ_N@Z",
+      "rva": "0x84C095F8",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "check_parameter",
+      "symbol": "?check_parameter@@YAXPAMMM@Z",
+      "rva": "0x84C097F8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters_ctor",
+      "symbol": "??0s_old_solo_fog_parameters@@QAA@XZ",
+      "rva": "0x84C09848",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters::clear",
+      "symbol": "?clear@s_old_solo_fog_parameters@@QAAXXZ",
+      "rva": "0x84C09878",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters::get_actual_fog_thickness",
+      "symbol": "?get_actual_fog_thickness@s_old_solo_fog_parameters@@QBAMXZ",
+      "rva": "0x84C09910",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters::is_fog_visible",
+      "symbol": "?is_fog_visible@s_old_solo_fog_parameters@@QBA_NXZ",
+      "rva": "0x84C099B8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters::additive_blend",
+      "symbol": "?additive_blend@s_old_solo_fog_parameters@@QAAXPBU1@M@Z",
+      "rva": "0x84C099F8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters::unify",
+      "symbol": "?unify@s_old_solo_fog_parameters@@QAAXM@Z",
+      "rva": "0x84C09B40",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters::pack_constants",
+      "symbol": "?pack_constants@s_old_solo_fog_parameters@@QBAXPATvector4d@@@Z",
+      "rva": "0x84C09C38",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_solo_fog_parameters::validate_parameters",
+      "symbol": "?validate_parameters@s_old_solo_fog_parameters@@QAAXXZ",
+      "rva": "0x84C09CF0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_fog_light_parameters_ctor",
+      "symbol": "??0s_old_fog_light_parameters@@QAA@XZ",
+      "rva": "0x84C09D48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_fog_light_parameters::clear",
+      "symbol": "?clear@s_old_fog_light_parameters@@QAAXXZ",
+      "rva": "0x84C09D78",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_fog_light_parameters::additive_blend",
+      "symbol": "?additive_blend@s_old_fog_light_parameters@@QAAXPBU1@M@Z",
+      "rva": "0x84C09E20",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_fog_light_parameters::unify",
+      "symbol": "?unify@s_old_fog_light_parameters@@QAAXM@Z",
+      "rva": "0x84C09F20",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_fog_light_parameters::validate_parameters",
+      "symbol": "?validate_parameters@s_old_fog_light_parameters@@QAAXXZ",
+      "rva": "0x84C09FD8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_fog_light_parameters::precompute_runtime_data",
+      "symbol": "?precompute_runtime_data@s_old_fog_light_parameters@@QAAXXZ",
+      "rva": "0x84C0A120",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_fog_light_parameters::pack_constants",
+      "symbol": "?pack_constants@s_old_fog_light_parameters@@QBAXPATvector4d@@@Z",
+      "rva": "0x84C0A1E0",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_patchy_fog_parameters::clear",
+      "symbol": "?clear@s_old_patchy_fog_parameters@@QAAXXZ",
+      "rva": "0x84C0A318",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_patchy_fog_parameters::additive_blend",
+      "symbol": "?additive_blend@s_old_patchy_fog_parameters@@QAAXPBU1@M@Z",
+      "rva": "0x84C0A3A0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "s_old_patchy_fog_parameters::unify",
+      "symbol": "?unify@s_old_patchy_fog_parameters@@QAAXM@Z",
+      "rva": "0x84C0A478",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x85106CD8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "__Esolo_fog_parameters_struct_definition_vtable_shim",
+      "symbol": "??__Esolo_fog_parameters_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106D08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "__Efog_light_struct_definition_vtable_shim",
+      "symbol": "??__Efog_light_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106D40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "__Eatmosphere_setting_block_struct_definition_vtable_shim",
+      "symbol": "??__Eatmosphere_setting_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106D78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "__Eunderwater_setting_block_struct_definition_vtable_shim",
+      "symbol": "??__Eunderwater_setting_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106DB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "__Esky_atm_parameters_struct_definition_vtable_shim",
+      "symbol": "??__Esky_atm_parameters_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106DE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_sky_atm_parameters_vtable_shim",
+      "symbol": "??__Elegacy_sky_atm_parameters_vtable_shim@@YAXXZ",
+      "rva": "0x85106E20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp"
+    }
+  ]
+}

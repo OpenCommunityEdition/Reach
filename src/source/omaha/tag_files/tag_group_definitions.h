@@ -710,6 +710,151 @@ public:
     }
 };
 
+struct s_string_list_definition;
+struct s_tag_resource_streaming_sublocation;
+class c_tag_resource_reporter;
+template<typename t_type> class c_output_stream;
+
+class c_tag_resource_vtable_interface
+{
+public:
+    c_tag_resource_vtable_interface(void);
+
+    virtual bool has_on_load_resource_proc(void)const;
+    virtual bool on_load_resource_thunk(long,void *)const;
+    virtual bool has_on_dispose_resource_proc(void)const;
+    virtual void on_dispose_resource_thunk(long,void *)const;
+    virtual bool has_resource_is_locked_proc(void)const;
+    virtual bool resource_is_locked_thunk(void *)const;
+    virtual bool has_write_resource_to_cache_file_proc(void)const;
+    virtual bool write_resource_to_cache_file_thunk(long,void *,e_runtime_platform_type,c_cache_file_scratch_allocator *)const;
+    virtual bool has_get_xsync_version_proc(void)const;
+    virtual unsigned long get_xsync_version_thunk(void)const;
+    virtual bool has_resource_report_categories_proc(void)const;
+    virtual s_string_list_definition const * get_resource_report_categories_thunk(void)const;
+    virtual bool has_resource_report_proc(void)const;
+    virtual void resource_report_thunk(long,long,void const *,c_tag_resource_reporter *)const;
+    virtual bool has_get_resource_streaming_sublocations_proc(void)const;
+    virtual void get_resource_streaming_sublocations_thunk(long,long,c_output_stream<s_tag_resource_streaming_sublocation> *,c_output_stream<s_tag_resource_streaming_sublocation> *)const;
+};
+
+class c_tag_resource_vtable_defaults
+{
+public:
+    static bool on_load_resource(long tag_index, void * resource);
+    static void on_dispose_resource(long tag_index, void * resource);
+    static bool resource_is_locked(void * resource);
+    static bool write_resource_to_cache_file(long tag_index, void * resource, e_runtime_platform_type platform, c_cache_file_scratch_allocator * scratch_allocator);
+    static unsigned long get_xsync_version(void);
+
+    static s_string_list_definition const * get_resource_report_categories_proc(void)
+    {
+        return s_tag_vtable_default_entry<s_string_list_definition const *>::call();
+    }
+
+    static void resource_report_proc(long tag_index, long category_index, void const * resource, c_tag_resource_reporter * reporter)
+    {
+        s_tag_vtable_default_entry<void>::call();
+    }
+
+    static void get_resource_streaming_sublocations(long tag_index, long resource_index, c_output_stream<s_tag_resource_streaming_sublocation> * required_sublocations, c_output_stream<s_tag_resource_streaming_sublocation> * optional_sublocations);
+};
+
+DECLARE_TAG_VTABLE_PROC(on_load_resource, c_tag_resource_vtable_defaults, bool, (long tag_index, void * resource), (tag_index, resource))
+DECLARE_TAG_VTABLE_PROC(on_dispose_resource, c_tag_resource_vtable_defaults, void, (long tag_index, void * resource), (tag_index, resource))
+DECLARE_TAG_VTABLE_PROC(resource_is_locked, c_tag_resource_vtable_defaults, bool, (void * resource), (resource))
+DECLARE_TAG_VTABLE_PROC(write_resource_to_cache_file, c_tag_resource_vtable_defaults, bool, (long tag_index, void * resource, e_runtime_platform_type platform, c_cache_file_scratch_allocator * scratch_allocator), (tag_index, resource, platform, scratch_allocator))
+DECLARE_TAG_VTABLE_PROC(get_xsync_version, c_tag_resource_vtable_defaults, unsigned long, (void), ())
+DECLARE_TAG_VTABLE_PROC(get_resource_report_categories_proc, c_tag_resource_vtable_defaults, s_string_list_definition const *, (void), ())
+DECLARE_TAG_VTABLE_PROC(resource_report_proc, c_tag_resource_vtable_defaults, void, (long tag_index, long category_index, void const * resource, c_tag_resource_reporter * reporter), (tag_index, category_index, resource, reporter))
+DECLARE_TAG_VTABLE_PROC(get_resource_streaming_sublocations, c_tag_resource_vtable_defaults, void, (long tag_index, long resource_index, c_output_stream<s_tag_resource_streaming_sublocation> * required_sublocations, c_output_stream<s_tag_resource_streaming_sublocation> * optional_sublocations), (tag_index, resource_index, required_sublocations, optional_sublocations))
+
+template<typename t_vtable>
+class c_tag_resource_vtable :
+    public c_tag_resource_vtable_interface
+{
+public:
+    virtual bool has_on_load_resource_proc(void) const
+    {
+        return s_tag_vtable_has_on_load_resource<t_vtable>::k_value;
+    }
+
+    virtual bool on_load_resource_thunk(long tag_index, void * resource) const
+    {
+        return s_tag_vtable_has_on_load_resource<t_vtable>::call(tag_index, resource);
+    }
+
+    virtual bool has_on_dispose_resource_proc(void) const
+    {
+        return s_tag_vtable_has_on_dispose_resource<t_vtable>::k_value;
+    }
+
+    virtual void on_dispose_resource_thunk(long tag_index, void * resource) const
+    {
+        return s_tag_vtable_has_on_dispose_resource<t_vtable>::call(tag_index, resource);
+    }
+
+    virtual bool has_resource_is_locked_proc(void) const
+    {
+        return s_tag_vtable_has_resource_is_locked<t_vtable>::k_value;
+    }
+
+    virtual bool resource_is_locked_thunk(void * resource) const
+    {
+        return s_tag_vtable_has_resource_is_locked<t_vtable>::call(resource);
+    }
+
+    virtual bool has_write_resource_to_cache_file_proc(void) const
+    {
+        return s_tag_vtable_has_write_resource_to_cache_file<t_vtable>::k_value;
+    }
+
+    virtual bool write_resource_to_cache_file_thunk(long tag_index, void * resource, e_runtime_platform_type platform, c_cache_file_scratch_allocator * scratch_allocator) const
+    {
+        return s_tag_vtable_has_write_resource_to_cache_file<t_vtable>::call(tag_index, resource, platform, scratch_allocator);
+    }
+
+    virtual bool has_get_xsync_version_proc(void) const
+    {
+        return s_tag_vtable_has_get_xsync_version<t_vtable>::k_value;
+    }
+
+    virtual unsigned long get_xsync_version_thunk(void) const
+    {
+        return s_tag_vtable_has_get_xsync_version<t_vtable>::call();
+    }
+
+    virtual bool has_resource_report_categories_proc(void) const
+    {
+        return s_tag_vtable_has_get_resource_report_categories_proc<t_vtable>::k_value;
+    }
+
+    virtual s_string_list_definition const * get_resource_report_categories_thunk(void) const
+    {
+        return s_tag_vtable_has_get_resource_report_categories_proc<t_vtable>::call();
+    }
+
+    virtual bool has_resource_report_proc(void) const
+    {
+        return s_tag_vtable_has_resource_report_proc<t_vtable>::k_value;
+    }
+
+    virtual void resource_report_thunk(long tag_index, long category_index, void const * resource, c_tag_resource_reporter * reporter) const
+    {
+        return s_tag_vtable_has_resource_report_proc<t_vtable>::call(tag_index, category_index, resource, reporter);
+    }
+
+    virtual bool has_get_resource_streaming_sublocations_proc(void) const
+    {
+        return s_tag_vtable_has_get_resource_streaming_sublocations<t_vtable>::k_value;
+    }
+
+    virtual void get_resource_streaming_sublocations_thunk(long tag_index, long resource_index, c_output_stream<s_tag_resource_streaming_sublocation> * required_sublocations, c_output_stream<s_tag_resource_streaming_sublocation> * optional_sublocations) const
+    {
+        return s_tag_vtable_has_get_resource_streaming_sublocations<t_vtable>::call(tag_index, resource_index, required_sublocations, optional_sublocations);
+    }
+};
+
 struct s_tag_group_legacy_vtable
 {
     bool (*postprocess_tag)(long, bool);

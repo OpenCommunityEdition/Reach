@@ -1,0 +1,98 @@
+{
+  "cluster": "weather_control",
+  "description": "Weather globals tag accessor and rain parameter blending: s_weather_globals::get/postprocess, s_rain_parameters and s_rain_parameters_deterministic reset/accum/normalize, plus 4 tag vtable-shim dynamic initializers (12 functions, 4824 B .text)",
+  "tus": [
+    "src/source/omaha/weather/weather_control.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/weather/weather_control.h",
+    "src/source/omaha/weather/weather_definition.h",
+    "src/source/omaha/render/views/render_player_view.h"
+  ],
+  "functions": [
+    {
+      "name": "s_weather_globals::get",
+      "symbol": "?get@s_weather_globals@@SAPBU1@XZ",
+      "rva": "0x827946D0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "s_rain_parameters::reset",
+      "symbol": "?reset@s_rain_parameters@@QAAXXZ",
+      "rva": "0x827947B8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "s_rain_parameters::accum",
+      "symbol": "?accum@s_rain_parameters@@QAAXPBUs_rain_definition@@M@Z",
+      "rva": "0x82794870",
+      "size_bytes": 2336,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "s_rain_parameters::normalize",
+      "symbol": "?normalize@s_rain_parameters@@QAAXXZ",
+      "rva": "0x82795190",
+      "size_bytes": 1320,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "s_rain_parameters_deterministic::reset",
+      "symbol": "?reset@s_rain_parameters_deterministic@@QAAXXZ",
+      "rva": "0x827956B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "s_rain_parameters_deterministic::accum",
+      "symbol": "?accum@s_rain_parameters_deterministic@@QAAXPBUs_rain_definition@@M@Z",
+      "rva": "0x827956E8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "s_rain_parameters_deterministic::normalize",
+      "symbol": "?normalize@s_rain_parameters_deterministic@@QAAXXZ",
+      "rva": "0x827957D8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "s_weather_globals::postprocess",
+      "symbol": "?postprocess@s_weather_globals@@SA_NJ_N@Z",
+      "rva": "0x827958B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "__Eglobal_textures_refs_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_textures_refs_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84E927B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "__Erain_ripple_setting_block_vtable_shim",
+      "symbol": "??__Erain_ripple_setting_block_vtable_shim@@YAXXZ",
+      "rva": "0x84E927E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "__Eweather_globals_struct_definition_vtable_shim",
+      "symbol": "??__Eweather_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84E92820",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    },
+    {
+      "name": "__Elegacy_weather_globals_vtable_shim",
+      "symbol": "??__Elegacy_weather_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84E92858",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/weather/weather_control.cpp"
+    }
+  ]
+}

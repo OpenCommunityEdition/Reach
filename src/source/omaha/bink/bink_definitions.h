@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void byte_swap_bink_resource_data(void * definition, void * data, long size, bool to_disk);
+
 /* ---------- globals */
 
 /* ---------- public code */

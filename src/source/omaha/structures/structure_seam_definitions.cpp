@@ -1,6 +1,13 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\structures\\structure_seam_definitions.cpp"
+
 /* ---------- headers */
 
 #include "omaha\structures\structure_seam_definitions.h"
+#include "omaha\cseries\cseries.h"
+#include "foundation\baselib\system\system_identity_xenon.h"
+#include "omaha\physics\havok_mopp_code_definitions.h"
+#include "omaha\tag_files\tag_groups.h"
+#include "omaha\tag_files\tag_group_definitions.h"
 
 /* ---------- constants */
 
@@ -9,8 +16,85 @@
 /* ---------- prototypes */
 
 /* ---------- globals */
+static s_tag_struct_legacy_vtable structure_seam_identifier_struct_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_identifier_struct_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_identifier_struct_vtable_shim(&structure_seam_identifier_struct_legacy_vtable, &structure_seam_identifier_struct_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_cluster_mapping_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_cluster_mapping_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_cluster_mapping_block_struct_definition_vtable_shim(&structure_seam_cluster_mapping_block_struct_definition_legacy_vtable, &structure_seam_cluster_mapping_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_edge_mapping_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_edge_mapping_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_edge_mapping_block_struct_definition_vtable_shim(&structure_seam_edge_mapping_block_struct_definition_legacy_vtable, &structure_seam_edge_mapping_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_mapping_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_mapping_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_mapping_block_struct_definition_vtable_shim(&structure_seam_mapping_block_struct_definition_legacy_vtable, &structure_seam_mapping_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_original_vertex_plane_normals_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_original_vertex_plane_normals_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_original_vertex_plane_normals_block_struct_definition_vtable_shim(&structure_seam_original_vertex_plane_normals_block_struct_definition_legacy_vtable, &structure_seam_original_vertex_plane_normals_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_original_vertex_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_original_vertex_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_original_vertex_block_struct_definition_vtable_shim(&structure_seam_original_vertex_block_struct_definition_legacy_vtable, &structure_seam_original_vertex_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_original_geometry_struct_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_original_geometry_struct_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_original_geometry_struct_vtable_shim(&structure_seam_original_geometry_struct_legacy_vtable, &structure_seam_original_geometry_struct_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_final_points_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_final_points_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_final_points_block_struct_definition_vtable_shim(&structure_seam_final_points_block_struct_definition_legacy_vtable, &structure_seam_final_points_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_final_planes_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_final_planes_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_final_planes_block_struct_definition_vtable_shim(&structure_seam_final_planes_block_struct_definition_legacy_vtable, &structure_seam_final_planes_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_final_triangles_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_final_triangles_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_final_triangles_block_struct_definition_vtable_shim(&structure_seam_final_triangles_block_struct_definition_legacy_vtable, &structure_seam_final_triangles_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_final_edges_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_final_edges_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_final_edges_block_struct_definition_vtable_shim(&structure_seam_final_edges_block_struct_definition_legacy_vtable, &structure_seam_final_edges_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_final_geometry_struct_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_final_geometry_struct_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_final_geometry_struct_vtable_shim(&structure_seam_final_geometry_struct_legacy_vtable, &structure_seam_final_geometry_struct_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seam_block_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seam_block_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seam_block_struct_definition_vtable_shim(&structure_seam_block_struct_definition_legacy_vtable, &structure_seam_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable structure_seams_struct_definition_legacy_vtable;
+static s_tag_struct_manual_fixup_definition structure_seams_struct_definition_manual_fixup;
+static c_legacy_tag_struct_vtable_shim structure_seams_struct_definition_vtable_shim(&structure_seams_struct_definition_legacy_vtable, &structure_seams_struct_definition_manual_fixup);
+
+s_tag_group_legacy_vtable legacy_structure_seams_vtable =
+{
+    structure_seams_postprocess,
+    NULL,
+    NULL,
+    NULL
+};
+s_tag_group_stream_definition legacy_structure_seams_stream_definition;
+s_tag_group_sync_definition legacy_structure_seams_xsync_declaration;
+c_legacy_tag_group_vtable_shim legacy_structure_seams_vtable_shim(&legacy_structure_seams_vtable, &legacy_structure_seams_stream_definition, &legacy_structure_seams_xsync_declaration);
 
 /* ---------- public code */
+
+bool structure_seams_postprocess(long tag_index, bool for_editor)
+{
+    havok_mopp_code_definitions_fixup(&static_cast<s_structure_seams *>(tag_get(STRUCTURE_SEAMS_TAG, tag_index))->collision_mopp_codes);
+    return true;
+}
+
+bool structure_seam_identifiers_are_equal(s_structure_seam_identifier const * structure_seam_identifier0, s_structure_seam_identifier const * structure_seam_identifier1)
+{
+    return system_global_unique_identifiers_equal(&structure_seam_identifier0->identifier, &structure_seam_identifier1->identifier);
+}
 
 /* ---------- private code */
 
@@ -18,23 +102,5 @@
 
 // struct s_tag_struct_definition structure_seam_mapping_block_struct_definition; // "?structure_seam_mapping_block_struct_definition@@3Us_tag_struct_definition@@A"
 // struct s_tag_block_definition structure_seam_mapping_block; // "?structure_seam_mapping_block@@3Us_tag_block_definition@@A"
-// struct s_tag_group_legacy_vtable legacy_structure_seams_vtable; // "?legacy_structure_seams_vtable@@3Us_tag_group_legacy_vtable@@A"
 // struct s_tag_block_definition structure_seams_block; // "?structure_seams_block@@3Us_tag_block_definition@@A"
 // struct s_tag_group structure_seams_group; // "?structure_seams_group@@3Us_tag_group@@A"
-// struct s_tag_group_stream_definition legacy_structure_seams_stream_definition; // "?legacy_structure_seams_stream_definition@@3Us_tag_group_stream_definition@@A"
-// struct s_tag_group_sync_definition legacy_structure_seams_xsync_declaration; // "?legacy_structure_seams_xsync_declaration@@3Us_tag_group_sync_definition@@A"
-// class c_legacy_tag_group_vtable_shim legacy_structure_seams_vtable_shim; // "?legacy_structure_seams_vtable_shim@@3Vc_legacy_tag_group_vtable_shim@@A"
-
-// bool structure_seams_postprocess(long, bool);
-// bool structure_seam_identifiers_are_equal(struct s_structure_seam_identifier const *, struct s_structure_seam_identifier const *);
-
-//bool structure_seams_postprocess(long, bool)
-//{
-//    mangled_ppc("?structure_seams_postprocess@@YA_NJ_N@Z");
-//};
-
-//bool structure_seam_identifiers_are_equal(struct s_structure_seam_identifier const *, struct s_structure_seam_identifier const *)
-//{
-//    mangled_ppc("?structure_seam_identifiers_are_equal@@YA_NPBUs_structure_seam_identifier@@0@Z");
-//};
-

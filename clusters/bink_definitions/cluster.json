@@ -1,0 +1,47 @@
+{
+  "cluster": "bink_definitions",
+  "description": "bink tag definitions: byte_swap_bink_resource_data plus 4 tag vtable/shim dynamic initializers (5 functions, 312 B .text)",
+  "tus": [
+    "src/source/omaha/bink/bink_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bink/bink_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "byte_swap_bink_resource_data",
+      "symbol": "?byte_swap_bink_resource_data@@YAXPAX0J_N@Z",
+      "rva": "0x8339D220",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/bink/bink_definitions.cpp"
+    },
+    {
+      "name": "__Ebink_resource_struct_vtable",
+      "symbol": "??__Ebink_resource_struct_vtable@@YAXXZ",
+      "rva": "0x84FBF8C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/bink/bink_definitions.cpp"
+    },
+    {
+      "name": "__Ebink_resource_resource_vtable",
+      "symbol": "??__Ebink_resource_resource_vtable@@YAXXZ",
+      "rva": "0x84FBF8E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/bink/bink_definitions.cpp"
+    },
+    {
+      "name": "__Ebink_struct_definition_vtable_shim",
+      "symbol": "??__Ebink_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBF910",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bink/bink_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_bink_vtable_shim",
+      "symbol": "??__Elegacy_bink_vtable_shim@@YAXXZ",
+      "rva": "0x84FBF948",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/bink/bink_definitions.cpp"
+    }
+  ]
+}

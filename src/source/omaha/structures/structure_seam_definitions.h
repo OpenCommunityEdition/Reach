@@ -4,15 +4,36 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\system\system_identity_xenon.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
+
+enum
+{
+    STRUCTURE_SEAMS_TAG = 'stse'
+};
 
 /* ---------- definitions */
 
+struct s_structure_seam_identifier
+{
+    s_system_global_unique_identifier identifier;
+};
+
+struct s_structure_seams
+{
+    char pad_00[0x58];
+    s_tag_block collision_mopp_codes; // 0x58
+};
+
 /* ---------- prototypes */
+
+extern bool structure_seams_postprocess(long tag_index, bool for_editor);
+extern bool structure_seam_identifiers_are_equal(s_structure_seam_identifier const * structure_seam_identifier0, s_structure_seam_identifier const * structure_seam_identifier1);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __STRUCTURE_SEAM_DEFINITIONS_H__
-

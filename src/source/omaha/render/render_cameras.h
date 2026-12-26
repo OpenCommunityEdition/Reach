@@ -144,12 +144,6 @@ public:
     static void update_current_performance_throttles(void);
 };
 
-class c_render_globals
-{
-public:
-    static void increment_frame_index(void);
-};
-
 /* ---------- prototypes */
 
 extern void render_view_compute_fullscreen_bounds(render_camera * camera);

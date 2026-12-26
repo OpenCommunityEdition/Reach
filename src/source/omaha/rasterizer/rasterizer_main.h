@@ -5,19 +5,11 @@
 /* ---------- headers */
 
 #include <xtl.h>
+#include "omaha\rasterizer\rasterizer_primitives.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
-
-class c_rasterizer
-{
-public:
-    static D3DDevice * get_device(void);
-    static bool begin_frame(void);
-    static bool end_frame(void);
-    static bool get_is_widescreen(void);
-};
 
 /* ---------- prototypes */
 

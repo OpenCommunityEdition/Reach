@@ -4280,5 +4280,53 @@
     "unique_bodies": 14978,
     "commit_sha": "643a35f8714d3e4a47fac8da0e8b06720e1dab23",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave14-batch-12",
+    "timestamp_utc": "2026-12-26T22:43:19.886959+00:00",
+    "worker": "agy",
+    "cluster": "wave14_batch_12",
+    "clusters": [
+      "game_time",
+      "async_xoverlapped",
+      "main_render",
+      "loading",
+      "game_save"
+    ],
+    "allowed_files": [
+      "src/source/omaha/game/game_time.cpp",
+      "src/source/omaha/cseries/async_xoverlapped.cpp",
+      "src/source/omaha/main/main_render.cpp",
+      "src/source/omaha/main/loading.cpp",
+      "src/source/omaha/game/game_save.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Compile failure: src/source/omaha/rasterizer/rasterizer_textures.cpp: rasterizer_textures.cpp\nsrc\\source\\omaha\\rasterizer\\rasterizer_primitives.h(72) : error C2011: 'c_rasterizer' : 'class' type redefinition\n        src\\source\\omaha\\rasterizer\\rasterizer_main.h(14) : see declaration of 'c_rasterizer'\nsrc\\source\\omaha\\rasterizer\\rasterizer_textures.cpp(29) : error C202",
+    "touched_files": [
+      "src/source/omaha/cseries/async_xoverlapped.cpp",
+      "src/source/omaha/game/game_save.cpp",
+      "src/source/omaha/game/game_time.cpp",
+      "src/source/omaha/main/loading.cpp",
+      "src/source/omaha/main/main_render.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 249861,
+    "usage": {
+      "input_tokens": 153194,
+      "output_tokens": 46018,
+      "thinking_tokens": 1585,
+      "cache_read_tokens": 224852,
+      "total_tokens": 199212
+    },
+    "conversation_id": "27b0c57f-e370-437f-8330-f17102e3f079",
+    "baseline_verified_text_bytes": 6371424,
+    "after_verified_text_bytes": 6371424,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

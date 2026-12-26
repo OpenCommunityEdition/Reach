@@ -22,7 +22,6 @@ public:
     };
 
     static void accept_edited_settings(void);
-    static s_settings x_settings_internal;
     static s_settings x_editable_settings;
     static void setup_rasterizer_for_postprocess(bool use_z_buffer);
     static void copy(
@@ -37,6 +36,9 @@ public:
         float scale_a,
         real_rectangle2d const * bounds);
     static void paint(long explicit_shader, e_surface target, long color, real_rectangle2d const * bounds);
+
+private:
+    static s_settings x_settings_internal;
 };
 
 /* ---------- prototypes */

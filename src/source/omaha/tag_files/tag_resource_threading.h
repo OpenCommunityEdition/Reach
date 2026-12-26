@@ -5,21 +5,13 @@
 /* ---------- headers */
 
 #include "omaha\memory\wrapped_arrays.h"
+#include "omaha\multithreading\threads.h"
 #include "foundation\baselib\multithreading\datatypes\read_write_lock.h"
 #include "omaha\tag_files\tag_resource_cache_access_cache.h"
 #include "omaha\tag_files\tag_resource_cache_thread_lock.h"
 #include "omaha\tag_files\tag_resource_internals.h"
 
 /* ---------- constants */
-
-enum e_registered_threads
-{
-	k_registered_thread_none = -1,
-	_registered_thread_main = 1,
-	_registered_thread_render = 2,
-	_registered_thread_async_io = 3,
-	k_registered_thread_count = 17,
-};
 
 /* ---------- definitions */
 

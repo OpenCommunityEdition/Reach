@@ -8,10 +8,15 @@
 
 enum e_registered_threads
 {
+    k_registered_thread_none = -1,
     _thread_main = 1,
+    _registered_thread_main = 1,
     _thread_render = 2,
+    _registered_thread_render = 2,
+    _registered_thread_async_io = 3,
     _thread_job_manager_first = 12,
     _thread_job_manager_last = 15,
+    k_registered_thread_count = 17,
 };
 
 #define update_stack_high_water_mark() current_thread_update_stack_high_water_mark_internal(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, __LINE__)

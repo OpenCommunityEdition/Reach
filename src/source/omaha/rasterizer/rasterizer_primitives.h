@@ -71,6 +71,7 @@ union vector4d;
 class c_rasterizer
 {
 public:
+    static bool begin_frame(void);
     static void begin(short_rectangle2d window_bounds, short_rectangle2d render_bounds);
     static void end(void);
     static void clear(unsigned long flags, unsigned long color, float z, unsigned char stencil);

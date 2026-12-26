@@ -1,0 +1,31 @@
+{
+  "cluster": "cache_file_tag_package_definitions",
+  "description": "source/omaha/cache/cache_file_tag_package_definitions.cpp (3 functions, 120B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_tag_package_definitions.cpp"
+  ],
+  "functions": [
+    {
+      "name": "__Etag_patch_block_struct_struct_vtable",
+      "symbol": "??__Etag_patch_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fbd278",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_package_definitions.cpp"
+    },
+    {
+      "name": "__Etag_package_manifest_vtable",
+      "symbol": "??__Etag_package_manifest_vtable@@YAXXZ",
+      "rva": "0x84fbd2a0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_package_definitions.cpp"
+    },
+    {
+      "name": "__Etag_package_manifest_block_struct_struct_vtable",
+      "symbol": "??__Etag_package_manifest_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fbd2c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_package_definitions.cpp"
+    }
+  ],
+  "headers": []
+}

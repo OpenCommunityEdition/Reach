@@ -1,0 +1,33 @@
+{
+  "cluster": "cseries_events_defaults",
+  "description": "source/blamlib/cseries_events_defaults.cpp (3 functions, 8844B .text)",
+  "tus": [
+    "src/source/blamlib/cseries_events_defaults.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/cseries_events_defaults.h"
+  ],
+  "functions": [
+    {
+      "name": "build_networking_buffer_for_log",
+      "symbol": "?build_networking_buffer_for_log@@YAXPADJ@Z",
+      "rva": "0x82d7f850",
+      "size_bytes": 424,
+      "tu_file": "src/source/blamlib/cseries_events_defaults.cpp"
+    },
+    {
+      "name": "int_max@W4e_event_level",
+      "symbol": "??$int_max@W4e_event_level@@@@YA?AW4e_event_level@@ABW40@0@Z",
+      "rva": "0x82d7f9f8",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/cseries_events_defaults.cpp"
+    },
+    {
+      "name": "__Ek_event_category_default_configurations",
+      "symbol": "??__Ek_event_category_default_configurations@@YAXXZ",
+      "rva": "0x84f46c30",
+      "size_bytes": 8352,
+      "tu_file": "src/source/blamlib/cseries_events_defaults.cpp"
+    }
+  ]
+}

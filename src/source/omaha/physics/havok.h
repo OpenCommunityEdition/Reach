@@ -166,6 +166,7 @@ typedef unsigned int hkpShapeKey;
 class hkpShape : public hkReferencedObject
 {
 public:
+    static void * operator new(unsigned int size, void * address);
     hkpShapeType getType(void) const;
 
     unsigned long m_userData;

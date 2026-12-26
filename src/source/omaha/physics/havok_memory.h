@@ -23,6 +23,21 @@ private:
 	bool m_initialized_base_system; // 0x8
 };
 
+class c_havok_overflow_memory_borrower
+{
+public:
+    c_havok_overflow_memory_borrower(void);
+    void initialize(char const * name, long size);
+    void dispose(void);
+    void * get_buffer(void);
+    unsigned long get_buffer_size(void) const;
+
+private:
+    void * m_buffer;
+    unsigned long m_buffer_size;
+    char const * m_name;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

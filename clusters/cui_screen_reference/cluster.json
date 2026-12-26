@@ -1,0 +1,89 @@
+{
+  "cluster": "cui_screen_reference",
+  "description": "Screen creation by tag index or name, screen initialization, and screen pipe binding",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/screen_pipe_component.h",
+    "src/source/omaha/interface/cui/cui_binding_context.h",
+    "src/source/omaha/interface/cui/cui_binding_scope.h",
+    "src/source/omaha/interface/cui/cui_component.h",
+    "src/source/omaha/interface/cui/cui_component_description.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/interface/cui/cui_screen_pipe.h",
+    "src/source/omaha/interface/cui/cui_screen_reference.h"
+  ],
+  "functions": [
+    {
+      "name": "create_by_tag_index@c_cui_screen_reference",
+      "symbol": "?create_by_tag_index@c_cui_screen_reference@@IAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@JJPBX@Z",
+      "rva": "0x84a0d760",
+      "size_bytes": 684,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "load_and_add_by_tag_index@c_cui_screen_manager",
+      "symbol": "?load_and_add_by_tag_index@c_cui_screen_manager@@QAAPAVc_cui_screen_widget@@JPBUs_cui_screen_parameters@@@Z",
+      "rva": "0x84a0da10",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_screen_reference",
+      "symbol": "?create_by_name@c_cui_screen_reference@@IAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@JJPBX@Z",
+      "rva": "0x84a0daa0",
+      "size_bytes": 676,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "load_and_add_by_name@c_cui_screen_manager",
+      "symbol": "?load_and_add_by_name@c_cui_screen_manager@@QAAPAVc_cui_screen_widget@@JPBUs_cui_screen_parameters@@@Z",
+      "rva": "0x84a0dd48",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "initialize_screen@c_cui_screen_reference",
+      "symbol": "?initialize_screen@c_cui_screen_reference@@AAA_NPAVc_cui_screen_manager@@PAVc_cui_screen_widget@@PBUs_cui_screen_parameters@@JJPBX@Z",
+      "rva": "0x84a0ddd8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "connect_pipe@c_cui_screen_reference",
+      "symbol": "?connect_pipe@c_cui_screen_reference@@AAA_NPAVc_cui_screen_widget@@PBUs_cui_screen_parameters@@JJPBX@Z",
+      "rva": "0x84a0dee0",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "get_endpoint@c_screen_pipe_component",
+      "symbol": "?get_endpoint@c_screen_pipe_component@@QAAPAVc_cui_screen_pipe_endpoint@@XZ",
+      "rva": "0x84a0e070",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "set_close_screen_on_disconnect@c_screen_pipe_component",
+      "symbol": "?set_close_screen_on_disconnect@c_screen_pipe_component@@QAAX_N@Z",
+      "rva": "0x84a0e080",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "cui_dynamic_cast@PAVc_screen_pipe_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_screen_pipe_component@@@@YAPAVc_screen_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84a0e098",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    },
+    {
+      "name": "cast@s_cui_dynamic_cast",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_screen_pipe_component@@@@SAPAVc_screen_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84a0e0c0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_reference.cpp"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "cluster": "rasterizer_object_factory",
+  "description": "source/omaha/rasterizer/rasterizer_object_factory.cpp (9 functions, 480B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_object_factory.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h"
+  ],
+  "functions": [
+    {
+      "name": "get_rasterizer_platform@c_rasterizer_object_factory",
+      "symbol": "?get_rasterizer_platform@c_rasterizer_object_factory@@SA?AW4e_platform@@XZ",
+      "rva": "0x82761c30",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "suppress@c_rasterizer_object_factory",
+      "symbol": "?suppress@c_rasterizer_object_factory@@SA_NXZ",
+      "rva": "0x82761c50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "vertex_shader_new@c_rasterizer_object_factory",
+      "symbol": "?vertex_shader_new@c_rasterizer_object_factory@@SAPAXPBK@Z",
+      "rva": "0x82761c80",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "vertex_shader_delete@c_rasterizer_object_factory",
+      "symbol": "?vertex_shader_delete@c_rasterizer_object_factory@@SAXPAX@Z",
+      "rva": "0x82761cd0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "pixel_shader_new@c_rasterizer_object_factory",
+      "symbol": "?pixel_shader_new@c_rasterizer_object_factory@@SAPAXPBK@Z",
+      "rva": "0x82761d00",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "pixel_shader_delete@c_rasterizer_object_factory",
+      "symbol": "?pixel_shader_delete@c_rasterizer_object_factory@@SAXPAX@Z",
+      "rva": "0x82761d50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "rasterizer_object_factory_set",
+      "symbol": "?rasterizer_object_factory_set@@YAPBUs_rasterizer_object_factory_interface@@PBU1@@Z",
+      "rva": "0x82761d80",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "rasterizer_object_factory_get",
+      "symbol": "?rasterizer_object_factory_get@@YAPBUs_rasterizer_object_factory_interface@@XZ",
+      "rva": "0x82761da8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    },
+    {
+      "name": "rasterizer_object_factory_suppressed",
+      "symbol": "?rasterizer_object_factory_suppressed@@YA_NXZ",
+      "rva": "0x82761db8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_object_factory.cpp"
+    }
+  ]
+}

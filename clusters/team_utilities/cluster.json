@@ -1,0 +1,201 @@
+{
+  "cluster": "team_utilities",
+  "description": "source/omaha/interface/components/team_utilities.cpp (27 functions, 6028B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/team_utilities.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/team_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "c_team_switch_request_manager_ctor",
+      "symbol": "??0c_team_switch_request_manager@@QAA@J@Z",
+      "rva": "0x84bc2240",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "request_team_switch@c_team_switch_request_manager",
+      "symbol": "?request_team_switch@c_team_switch_request_manager@@QAA_NW4e_controller_index@@KW4e_multiplayer_team@@@Z",
+      "rva": "0x84bc22b8",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "request_team_switch_prev@c_team_switch_request_manager",
+      "symbol": "?request_team_switch_prev@c_team_switch_request_manager@@QAA_NW4e_controller_index@@KW4e_multiplayer_team@@@Z",
+      "rva": "0x84bc23f8",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "request_team_switch_next@c_team_switch_request_manager",
+      "symbol": "?request_team_switch_next@c_team_switch_request_manager@@QAA_NW4e_controller_index@@KW4e_multiplayer_team@@@Z",
+      "rva": "0x84bc2578",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "immediate_switch@c_team_switch_request_manager",
+      "symbol": "?immediate_switch@c_team_switch_request_manager@@QAAXW4e_controller_index@@KW4e_multiplayer_team@@1@Z",
+      "rva": "0x84bc26f8",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "is_controller_switching_teams@c_team_switch_request_manager",
+      "symbol": "?is_controller_switching_teams@c_team_switch_request_manager@@QBA_NW4e_controller_index@@@Z",
+      "rva": "0x84bc2850",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "update@c_team_switch_request_manager",
+      "symbol": "?update@c_team_switch_request_manager@@QAAXXZ",
+      "rva": "0x84bc2920",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "update_request@c_team_switch_request_manager",
+      "symbol": "?update_request@c_team_switch_request_manager@@QAAXW4e_controller_index@@KW4e_multiplayer_team@@@Z",
+      "rva": "0x84bc2a50",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "request_team_switch@c_team_switch_request_manager",
+      "symbol": "?request_team_switch@c_team_switch_request_manager@@AAA_NPBVc_game_variant@@W4e_controller_index@@KW4e_multiplayer_team@@@Z",
+      "rva": "0x84bc2b80",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "update@c_multiplayer_team_names",
+      "symbol": "?update@c_multiplayer_team_names@@QAAXPBVc_game_variant@@@Z",
+      "rva": "0x84bc2c40",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "get_prev_team",
+      "symbol": "?get_prev_team@@YA?AW4e_multiplayer_team@@PBVc_game_variant@@W41@@Z",
+      "rva": "0x84bc2d38",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "get_next_team",
+      "symbol": "?get_next_team@@YA?AW4e_multiplayer_team@@PBVc_game_variant@@W41@@Z",
+      "rva": "0x84bc2dc8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_team_switch_request@c_team_switch_request_manager@@$03@@QAAAAUs_team_switch_request@c_team_switch_request_manager@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_team_switch_request@c_team_switch_request_manager@@$03@@QAAAAUs_team_switch_request@c_team_switch_request_manager@@J@Z",
+      "rva": "0x84bc2e58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_team_switch_request@c_team_switch_request_manager@@$03@@QAAAAUs_team_switch_request@c_team_switch_request_manager@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_team_switch_request@c_team_switch_request_manager@@$03@@QAAAAUs_team_switch_request@c_team_switch_request_manager@@W4e_controller_index@@@Z",
+      "rva": "0x84bc2ee0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_info@c_multiplayer_team_names@@$07@@QAAAAUs_info@c_multiplayer_team_names@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_info@c_multiplayer_team_names@@$07@@QAAAAUs_info@c_multiplayer_team_names@@J@Z",
+      "rva": "0x84bc2f68",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_team_switch_request@c_team_switch_request_manager@@$03@@SA_NJ@Z",
+      "rva": "0x84bc2ff0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_info@c_multiplayer_team_names@@$07@@SA_NJ@Z",
+      "rva": "0x84bc3030",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850f75f0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850f7690",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850f76c0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850f78a0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850f78b8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850f7c38",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850f7d68",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850f7d80",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850f7df0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850f7eb8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/team_utilities.cpp"
+    }
+  ]
+}

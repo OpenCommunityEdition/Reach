@@ -1,0 +1,76 @@
+{
+  "cluster": "rasterizer_textures_xenon_header",
+  "description": "source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp (9 functions, 2580B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_tag_definition.h",
+    "src/source/omaha/rasterizer/rasterizer_textures.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize_xenon_texture_header@c_rasterizer_texture_ref",
+      "symbol": "?initialize_xenon_texture_header@c_rasterizer_texture_ref@@SAXPBUbitmap_data@@PAUD3DBaseTexture@@@Z",
+      "rva": "0x8274b210",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "initialize_xenon_texture_header_internal",
+      "symbol": "?initialize_xenon_texture_header_internal@@YAXPBUbitmap_data@@PAUD3DBaseTexture@@PAK2_N@Z",
+      "rva": "0x8274b250",
+      "size_bytes": 1084,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "initialize_xenon_texture_header_with_data@c_rasterizer_texture_ref",
+      "symbol": "?initialize_xenon_texture_header_with_data@c_rasterizer_texture_ref@@SAXPBUbitmap_data@@PAUD3DBaseTexture@@PAX@Z",
+      "rva": "0x8274b690",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "update_xenon_texture_header_with_high_res_data@c_rasterizer_texture_ref",
+      "symbol": "?update_xenon_texture_header_with_high_res_data@c_rasterizer_texture_ref@@SAXPBUbitmap_data@@PAUD3DBaseTexture@@PAX@Z",
+      "rva": "0x8274b710",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "initialize_xenon_high_res_texture_header@c_rasterizer_texture_ref",
+      "symbol": "?initialize_xenon_high_res_texture_header@c_rasterizer_texture_ref@@SAXPBUbitmap_data@@PAUD3DBaseTexture@@@Z",
+      "rva": "0x8274b808",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "initialize_xenon_high_res_texture_header_with_data@c_rasterizer_texture_ref",
+      "symbol": "?initialize_xenon_high_res_texture_header_with_data@c_rasterizer_texture_ref@@SAXPBUbitmap_data@@PAUD3DBaseTexture@@PAX2@Z",
+      "rva": "0x8274b898",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "get_high_res_mipmap_size@c_rasterizer_texture_ref",
+      "symbol": "?get_high_res_mipmap_size@c_rasterizer_texture_ref@@SAJPBUbitmap_data@@@Z",
+      "rva": "0x8274b958",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "bitmap_data_ctor",
+      "symbol": "??0bitmap_data@@QAA@ABU0@@Z",
+      "rva": "0x8274ba08",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    },
+    {
+      "name": "get_base_pixels_size@c_rasterizer_texture_ref",
+      "symbol": "?get_base_pixels_size@c_rasterizer_texture_ref@@SAJPBUbitmap_data@@@Z",
+      "rva": "0x8274bb78",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_header.cpp"
+    }
+  ]
+}

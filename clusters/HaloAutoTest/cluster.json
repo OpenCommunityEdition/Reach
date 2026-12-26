@@ -1,0 +1,61 @@
+{
+  "cluster": "HaloAutoTest",
+  "description": "source/blamlib/HaloAutoTest.cpp (7 functions, 840B .text)",
+  "tus": [
+    "src/source/blamlib/HaloAutoTest.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/HaloAutoTest.h"
+  ],
+  "functions": [
+    {
+      "name": "HATInit",
+      "symbol": "?HATInit@@YAXXZ",
+      "rva": "0x833334f8",
+      "size_bytes": 236,
+      "tu_file": "src/source/blamlib/HaloAutoTest.cpp"
+    },
+    {
+      "name": "HATCleanup",
+      "symbol": "?HATCleanup@@YAXXZ",
+      "rva": "0x833335e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/HaloAutoTest.cpp"
+    },
+    {
+      "name": "HATReadMain",
+      "symbol": "?HATReadMain@@YAXXZ",
+      "rva": "0x83333620",
+      "size_bytes": 164,
+      "tu_file": "src/source/blamlib/HaloAutoTest.cpp"
+    },
+    {
+      "name": "HATRun",
+      "symbol": "?HATRun@@YAXPAUgamepad_state@@@Z",
+      "rva": "0x833336c8",
+      "size_bytes": 116,
+      "tu_file": "src/source/blamlib/HaloAutoTest.cpp"
+    },
+    {
+      "name": "HATRawRead",
+      "symbol": "?HATRawRead@@YAXPAUgamepad_state@@@Z",
+      "rva": "0x83333740",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/HaloAutoTest.cpp"
+    },
+    {
+      "name": "HATRawLoopRead",
+      "symbol": "?HATRawLoopRead@@YAXPAUgamepad_state@@@Z",
+      "rva": "0x83333788",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/HaloAutoTest.cpp"
+    },
+    {
+      "name": "HATRawWrite",
+      "symbol": "?HATRawWrite@@YAXPBUgamepad_state@@@Z",
+      "rva": "0x83333810",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/HaloAutoTest.cpp"
+    }
+  ]
+}

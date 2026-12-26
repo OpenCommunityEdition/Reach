@@ -1,0 +1,222 @@
+{
+  "cluster": "megalo_game_variant_tasks",
+  "description": "source/omaha/interface/components/megalo_game_variant_tasks.cpp (30 functions, 4980B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/megalo_game_variant_tasks.h"
+  ],
+  "functions": [
+    {
+      "name": "submit@c_load_game_variant_from_mglo_async",
+      "symbol": "?submit@c_load_game_variant_from_mglo_async@@SA_NPAV1@PAUs_file_reference@@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x849ccb50",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "c_load_game_variant_from_mglo_async_ctor",
+      "symbol": "??0c_load_game_variant_from_mglo_async@@QAA@XZ",
+      "rva": "0x849ccbd0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "update@c_load_game_variant_from_mglo_async",
+      "symbol": "?update@c_load_game_variant_from_mglo_async@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x849ccc30",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "switch_state@c_load_game_variant_from_mglo_async",
+      "symbol": "?switch_state@c_load_game_variant_from_mglo_async@@AAAXW4e_state@1@@Z",
+      "rva": "0x849ccde0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "enter_desired_state@c_load_game_variant_from_mglo_async",
+      "symbol": "?enter_desired_state@c_load_game_variant_from_mglo_async@@AAAXXZ",
+      "rva": "0x849ccdf8",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "exit_current_state@c_load_game_variant_from_mglo_async",
+      "symbol": "?exit_current_state@c_load_game_variant_from_mglo_async@@AAAXXZ",
+      "rva": "0x849ccef0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "_Gc_bitstream",
+      "symbol": "??_Gc_bitstream@@QAAPAXI@Z",
+      "rva": "0x849ccf60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "update_stat@c_load_game_variant_from_mglo_async",
+      "symbol": "?update_stat@c_load_game_variant_from_mglo_async@@AAA?AW4e_async_pending_bool@@PAUs_file_reference@@@Z",
+      "rva": "0x849ccfa8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "update_load@c_load_game_variant_from_mglo_async",
+      "symbol": "?update_load@c_load_game_variant_from_mglo_async@@AAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x849cd018",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "update_decode@c_load_game_variant_from_mglo_async",
+      "symbol": "?update_decode@c_load_game_variant_from_mglo_async@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x849cd098",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_saved_game_file_load_buffer_async@@$0BE@$03@@QAAPAVc_saved_game_file_load_buffer_async@@XZ",
+      "rva": "0x849cd168",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_bitstream@@$0BABGA@$07@@QAAPAVc_bitstream@@XZ",
+      "rva": "0x849cd188",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "async_function_make@W4e_async_pending_bool",
+      "symbol": "??$async_function_make@W4e_async_pending_bool@@Vc_load_game_variant_from_mglo_async@@PAUs_file_reference@@PAVc_synchronized_int32@@PAU3@PAV4@@@YA?AV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@P8c_load_game_variant_from_mglo_async@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV1@01@Z",
+      "rva": "0x849cd1a8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "async_function_submit@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@YA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x849cd1f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "c_async_member_function2_ctor",
+      "symbol": "??0?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@QAA@P8c_load_game_variant_from_mglo_async@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV1@01@Z",
+      "rva": "0x849cd238",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "submit@W4e_async_pending_bool",
+      "symbol": "??$submit@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@s_async_task_functions@@SA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x849cd340",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "callback@s_async_callback_context",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x849cd470",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "s_async_callback_context_ctor",
+      "symbol": "??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@Z",
+      "rva": "0x849cd4c8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "async_task_add@U",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x849cd540",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "??R?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@QAA?AW4e_async_pending_bool@@XZ",
+      "symbol": "??R?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x849cd598",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "async_task_add_ex@U",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x849cd5e0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85045c00",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85045ca0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85045cd0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85045eb0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85045ec8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85046248",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85046378",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85046390",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85046400",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_tasks.cpp"
+    }
+  ]
+}

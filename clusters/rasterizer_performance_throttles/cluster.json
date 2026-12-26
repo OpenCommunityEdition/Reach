@@ -1,0 +1,181 @@
+{
+  "cluster": "rasterizer_performance_throttles",
+  "description": "source/omaha/rasterizer/rasterizer_performance_throttles.cpp (24 functions, 4544B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_global_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_performance_throttles.h"
+  ],
+  "functions": [
+    {
+      "name": "update_version@s_performance_throttles",
+      "symbol": "?update_version@s_performance_throttles@@QAAXJJ@Z",
+      "rva": "0x826fe678",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "postprocess_tag@c_performance_throttles",
+      "symbol": "?postprocess_tag@c_performance_throttles@@SA_NJ_N@Z",
+      "rva": "0x826fe718",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "get_active_player_window_count@c_performance_throttles",
+      "symbol": "?get_active_player_window_count@c_performance_throttles@@SAJXZ",
+      "rva": "0x826fe7c8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "update_current_performance_throttles@c_performance_throttles",
+      "symbol": "?update_current_performance_throttles@c_performance_throttles@@SAXXZ",
+      "rva": "0x826fe878",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "get_default_performance_throttles_ref@c_rasterizer_globals",
+      "symbol": "?get_default_performance_throttles_ref@c_rasterizer_globals@@QBAPBUs_tag_reference@@XZ",
+      "rva": "0x826feb08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "get_current_performance_throttles@c_performance_throttles",
+      "symbol": "?get_current_performance_throttles@c_performance_throttles@@SAPAUs_performance_throttles@@XZ",
+      "rva": "0x826feb18",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "set_performance_throttle",
+      "symbol": "?set_performance_throttle@@YAXPBDJM@Z",
+      "rva": "0x826feb28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "get_performance_throttle",
+      "symbol": "?get_performance_throttle@@YAMPBDJ@Z",
+      "rva": "0x826feb60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "set_performance_throttle@c_performance_throttles",
+      "symbol": "?set_performance_throttle@c_performance_throttles@@SAXPBDJM@Z",
+      "rva": "0x826feb90",
+      "size_bytes": 1060,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "get_performance_throttle@c_performance_throttles",
+      "symbol": "?get_performance_throttle@c_performance_throttles@@SAMPBDJ@Z",
+      "rva": "0x826fefb8",
+      "size_bytes": 1088,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "update_single_pass_rendering_only@c_performance_throttles",
+      "symbol": "?update_single_pass_rendering_only@c_performance_throttles@@SAX_N@Z",
+      "rva": "0x826ff3f8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84e8cfb8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84e8cfe8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84e8d018",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84e8d180",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84e8d1b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84e8d1e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84e8d210",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84e8d240",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84e8d270",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84e8d2a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Eperformane_throttle_block_struct_definition_vtable_shim",
+      "symbol": "??__Eperformane_throttle_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8d2d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Eperformance_throttles_struct_definition_vtable_shim",
+      "symbol": "??__Eperformance_throttles_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8d308",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    },
+    {
+      "name": "__Elegacy_performance_throttles_vtable_shim",
+      "symbol": "??__Elegacy_performance_throttles_vtable_shim@@YAXXZ",
+      "rva": "0x84e8d340",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_performance_throttles.cpp"
+    }
+  ]
+}

@@ -61,6 +61,8 @@ struct s_character_physics_definition
         _use_player_physics_bit,
         _climb_any_surface_bit,
         _flying_bit,
+        _flag_climb_any_surface_bit = _climb_any_surface_bit,
+        _flag_not_physical_bit = 5,
         k_flag_count = 9,
     };
 

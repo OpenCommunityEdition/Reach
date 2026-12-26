@@ -1,0 +1,33 @@
+{
+  "cluster": "cache_file_runtime_codecs",
+  "description": "source/omaha/cache/cache_file_runtime_codecs.cpp (3 functions, 404B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_runtime_codecs.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_runtime_codecs.h"
+  ],
+  "functions": [
+    {
+      "name": "find_decompressor_service@c_cache_file_runtime_decompressor_registry",
+      "symbol": "?find_decompressor_service@c_cache_file_runtime_decompressor_registry@@UAAPAVc_cache_file_decompressor_service@@ABUs_tag_persistent_identifier@@@Z",
+      "rva": "0x8361c490",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/cache/cache_file_runtime_codecs.cpp"
+    },
+    {
+      "name": "get_decompressor_service_count@c_cache_file_runtime_decompressor_registry",
+      "symbol": "?get_decompressor_service_count@c_cache_file_runtime_decompressor_registry@@UAAJXZ",
+      "rva": "0x8361c538",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_runtime_codecs.cpp"
+    },
+    {
+      "name": "get_decompressor_service_identifier@c_cache_file_runtime_decompressor_registry",
+      "symbol": "?get_decompressor_service_identifier@c_cache_file_runtime_decompressor_registry@@UAA?AUs_tag_persistent_identifier@@J@Z",
+      "rva": "0x8361c548",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/cache/cache_file_runtime_codecs.cpp"
+    }
+  ]
+}

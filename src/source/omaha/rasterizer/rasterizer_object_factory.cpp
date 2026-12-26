@@ -1,73 +1,89 @@
 /* ---------- headers */
 
-#include "omaha\rasterizer\rasterizer_object_factory.h"
+#include "omaha/rasterizer/rasterizer_object_factory.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha/rasterizer/rasterizer_d3d_allocations.h"
+#include "omaha/rasterizer/rasterizer_geometry.h"
 
 /* ---------- globals */
 
+static s_rasterizer_object_factory_interface g_default_rasterizer_object_factory =
+{
+    c_rasterizer_object_factory::get_rasterizer_platform,
+    c_rasterizer_object_factory::suppress,
+    c_rasterizer_vertex_buffer_factory_interface::create,
+    c_rasterizer_vertex_buffer_factory_interface::release,
+    c_rasterizer_vertex_buffer_factory_interface::write_lock,
+    c_rasterizer_vertex_buffer_factory_interface::unlock,
+    c_rasterizer_index_buffer_factory_interface::create,
+    c_rasterizer_index_buffer_factory_interface::release,
+    c_rasterizer_index_buffer_factory_interface::write_lock,
+    c_rasterizer_index_buffer_factory_interface::unlock,
+    c_rasterizer_object_factory::vertex_shader_new,
+    c_rasterizer_object_factory::vertex_shader_delete,
+    c_rasterizer_object_factory::pixel_shader_new,
+    c_rasterizer_object_factory::pixel_shader_delete,
+    NULL,
+    NULL
+};
+
+static s_rasterizer_object_factory_interface const * g_rasterizer_object_factory = &g_default_rasterizer_object_factory;
+
 /* ---------- public code */
 
-/* ---------- private code */
+e_platform c_rasterizer_object_factory::get_rasterizer_platform(void)
+{
+    return c_rasterizer::get_runtime_platform();
+}
 
-/* ---------- reverse engineering */
+bool c_rasterizer_object_factory::suppress(void)
+{
+    return c_rasterizer::get_device() == NULL;
+}
 
+void * c_rasterizer_object_factory::vertex_shader_new(unsigned long const * function)
+{
+    D3DVertexShader * shader = NULL;
+    long result = c_d3d_resource_allocator::create_vertex_shader(function, &shader);
+    if (FAILED(result))
+        return NULL;
+    return shader;
+}
 
-// public: static enum e_platform c_rasterizer_object_factory::get_rasterizer_platform(void);
-// public: static bool c_rasterizer_object_factory::suppress(void);
-// public: static void * c_rasterizer_object_factory::vertex_shader_new(unsigned long const *);
-// public: static void c_rasterizer_object_factory::vertex_shader_delete(void *);
-// public: static void * c_rasterizer_object_factory::pixel_shader_new(unsigned long const *);
-// public: static void c_rasterizer_object_factory::pixel_shader_delete(void *);
-// struct s_rasterizer_object_factory_interface const * rasterizer_object_factory_set(struct s_rasterizer_object_factory_interface const *);
-// struct s_rasterizer_object_factory_interface const * rasterizer_object_factory_get(void);
-// bool rasterizer_object_factory_suppressed(void);
+void c_rasterizer_object_factory::vertex_shader_delete(void * shader)
+{
+    long result = c_d3d_resource_allocator::release_vertex_shader(static_cast<D3DVertexShader *>(shader));
+    (void)result;
+}
 
-//public: static enum e_platform c_rasterizer_object_factory::get_rasterizer_platform(void)
-//{
-//    mangled_ppc("?get_rasterizer_platform@c_rasterizer_object_factory@@SA?AW4e_platform@@XZ");
-//};
+void * c_rasterizer_object_factory::pixel_shader_new(unsigned long const * function)
+{
+    D3DPixelShader * shader = NULL;
+    long result = c_d3d_resource_allocator::create_pixel_shader(function, &shader);
+    if (FAILED(result))
+        return NULL;
+    return shader;
+}
 
-//public: static bool c_rasterizer_object_factory::suppress(void)
-//{
-//    mangled_ppc("?suppress@c_rasterizer_object_factory@@SA_NXZ");
-//};
+void c_rasterizer_object_factory::pixel_shader_delete(void * shader)
+{
+    long result = c_d3d_resource_allocator::release_pixel_shader(static_cast<D3DPixelShader *>(shader));
+    (void)result;
+}
 
-//public: static void * c_rasterizer_object_factory::vertex_shader_new(unsigned long const *)
-//{
-//    mangled_ppc("?vertex_shader_new@c_rasterizer_object_factory@@SAPAXPBK@Z");
-//};
+s_rasterizer_object_factory_interface const * rasterizer_object_factory_set(s_rasterizer_object_factory_interface const * factory)
+{
+    s_rasterizer_object_factory_interface const * previous = g_rasterizer_object_factory;
+    g_rasterizer_object_factory = factory;
+    return previous;
+}
 
-//public: static void c_rasterizer_object_factory::vertex_shader_delete(void *)
-//{
-//    mangled_ppc("?vertex_shader_delete@c_rasterizer_object_factory@@SAXPAX@Z");
-//};
+s_rasterizer_object_factory_interface const * rasterizer_object_factory_get(void)
+{
+    return g_rasterizer_object_factory;
+}
 
-//public: static void * c_rasterizer_object_factory::pixel_shader_new(unsigned long const *)
-//{
-//    mangled_ppc("?pixel_shader_new@c_rasterizer_object_factory@@SAPAXPBK@Z");
-//};
-
-//public: static void c_rasterizer_object_factory::pixel_shader_delete(void *)
-//{
-//    mangled_ppc("?pixel_shader_delete@c_rasterizer_object_factory@@SAXPAX@Z");
-//};
-
-//struct s_rasterizer_object_factory_interface const * rasterizer_object_factory_set(struct s_rasterizer_object_factory_interface const *)
-//{
-//    mangled_ppc("?rasterizer_object_factory_set@@YAPBUs_rasterizer_object_factory_interface@@PBU1@@Z");
-//};
-
-//struct s_rasterizer_object_factory_interface const * rasterizer_object_factory_get(void)
-//{
-//    mangled_ppc("?rasterizer_object_factory_get@@YAPBUs_rasterizer_object_factory_interface@@XZ");
-//};
-
-//bool rasterizer_object_factory_suppressed(void)
-//{
-//    mangled_ppc("?rasterizer_object_factory_suppressed@@YA_NXZ");
-//};
+bool rasterizer_object_factory_suppressed(void)
+{
+    return g_rasterizer_object_factory->suppress && g_rasterizer_object_factory->suppress();
+}

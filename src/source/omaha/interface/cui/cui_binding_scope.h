@@ -25,6 +25,7 @@ public:
     c_cui_component * get_replicator() const;
     void set_replicator(c_cui_component * replicator);
     void set_root(c_cui_component * root);
+    c_cui_binding_context * get_binding_context() const;
     void set_binding_context(c_cui_binding_context * binding_context);
     long get_component_index() const;
     void set_component_index(long component_index);

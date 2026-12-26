@@ -1,0 +1,125 @@
+{
+  "cluster": "effect_globals",
+  "description": "source/omaha/effects/effect_globals.cpp (16 functions, 2504B .text)",
+  "tus": [
+    "src/source/omaha/effects/effect_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/effect_globals.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "effect_globals_get_priority_name",
+      "symbol": "?effect_globals_get_priority_name@@YAPBDE@Z",
+      "rva": "0x82e9f640",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "holdback_compare_proc@s_effect_component_holdbacks",
+      "symbol": "?holdback_compare_proc@s_effect_component_holdbacks@@SA_NPBX00@Z",
+      "rva": "0x82e9f6d0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "postprocess_block_proc@s_effect_component_holdbacks",
+      "symbol": "?postprocess_block_proc@s_effect_component_holdbacks@@SA_NJPAX_N@Z",
+      "rva": "0x82e9f728",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "get_holdback_modifiable@s_effect_component_holdbacks",
+      "symbol": "?get_holdback_modifiable@s_effect_component_holdbacks@@QAAPAUs_holdback@1@J@Z",
+      "rva": "0x82e9f990",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "get_holdback@s_effect_component_holdbacks",
+      "symbol": "?get_holdback@s_effect_component_holdbacks@@QBAPBUs_holdback@1@J@Z",
+      "rva": "0x82e9f9c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "component_holdback_compare_proc@s_effect_globals_definition",
+      "symbol": "?component_holdback_compare_proc@s_effect_globals_definition@@SA_NPBX00@Z",
+      "rva": "0x82e9fa00",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "postprocess_proc@s_effect_globals_definition",
+      "symbol": "?postprocess_proc@s_effect_globals_definition@@SA_NVc_tag_index@@_N@Z",
+      "rva": "0x82e9fa58",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "get_component_holdback_modifiable@s_effect_globals_definition",
+      "symbol": "?get_component_holdback_modifiable@s_effect_globals_definition@@QAAPAUs_effect_component_holdbacks@@J@Z",
+      "rva": "0x82e9fbf0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "get_component_holdback@s_effect_globals_definition",
+      "symbol": "?get_component_holdback@s_effect_globals_definition@@QBAPBUs_effect_component_holdbacks@@J@Z",
+      "rva": "0x82e9fc28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f55f50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "__Eeffect_component_holdback_block_struct_definition_vtable_shim",
+      "symbol": "??__Eeffect_component_holdback_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f55f80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "__Eeffect_component_holdbacks_block_struct_definition_vtable_shim",
+      "symbol": "??__Eeffect_component_holdbacks_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f55fb8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "__Eeffect_global_spawn_effects_block_struct_definition_vtable_shim",
+      "symbol": "??__Eeffect_global_spawn_effects_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f55ff0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "__Eeffect_globals_struct_definition_vtable_shim",
+      "symbol": "??__Eeffect_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f56028",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "__Elegacy_effect_globals_vtable_shim",
+      "symbol": "??__Elegacy_effect_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84f56060",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    },
+    {
+      "name": "__Eeffect_globals_fields",
+      "symbol": "??__Eeffect_globals_fields@@YAXXZ",
+      "rva": "0x84f560a0",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/effects/effect_globals.cpp"
+    }
+  ]
+}

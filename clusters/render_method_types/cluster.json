@@ -1,0 +1,839 @@
+{
+  "cluster": "render_method_types",
+  "description": "source/omaha/render_methods/render_method_types.cpp (118 functions, 18216B .text)",
+  "tus": [
+    "src/source/omaha/render_methods/render_method_types.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/render_methods/render_method_types.h"
+  ],
+  "functions": [
+    {
+      "name": "new_block_proc@c_render_method_shader_terrain",
+      "symbol": "?new_block_proc@c_render_method_shader_terrain@@SA_NPAX@Z",
+      "rva": "0x826fa7c8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "update_misc_category",
+      "symbol": "?update_misc_category@@YAXPAVc_render_method@@@Z",
+      "rva": "0x826fa820",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "update_mip_bias",
+      "symbol": "?update_mip_bias@@YAXPAVc_render_method@@@Z",
+      "rva": "0x826fa958",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "version_update@c_render_method_shader_terrain",
+      "symbol": "?version_update@c_render_method_shader_terrain@@SAXJPAV1@@Z",
+      "rva": "0x826fa9f8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "postprocess_shader@c_render_method_shader_terrain",
+      "symbol": "?postprocess_shader@c_render_method_shader_terrain@@SA_NJPAX_N@Z",
+      "rva": "0x826faa50",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "4c_global_material_type",
+      "symbol": "??4c_global_material_type@@QAAAAV0@ABV0@@Z",
+      "rva": "0x826fac20",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "9c_global_material_type",
+      "symbol": "??9c_global_material_type@@QBA_NABV0@@Z",
+      "rva": "0x826fac40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "get@c_render_method_shader_terrain",
+      "symbol": "?get@c_render_method_shader_terrain@@SAPBV1@J@Z",
+      "rva": "0x826fac78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_mux",
+      "symbol": "?new_block_proc@c_render_method_shader_mux@@SA_NPAX@Z",
+      "rva": "0x826faca8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "version_update@c_render_method_shader_mux",
+      "symbol": "?version_update@c_render_method_shader_mux@@SAXJPAV1@@Z",
+      "rva": "0x826fad00",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "postprocess_shader@c_render_method_shader_mux",
+      "symbol": "?postprocess_shader@c_render_method_shader_mux@@SA_NJPAX_N@Z",
+      "rva": "0x826fad58",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "get@c_render_method_shader_mux",
+      "symbol": "?get@c_render_method_shader_mux@@SAPBV1@J@Z",
+      "rva": "0x826faf10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_mux_material",
+      "symbol": "?new_block_proc@c_render_method_shader_mux_material@@SA_NPAX@Z",
+      "rva": "0x826faf40",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "postprocess_shader@c_render_method_shader_mux_material",
+      "symbol": "?postprocess_shader@c_render_method_shader_mux_material@@SA_NJPAX_N@Z",
+      "rva": "0x826faf98",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader",
+      "symbol": "?new_block_proc@c_render_method_shader@@SA_NPAX@Z",
+      "rva": "0x826fafb0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_custom",
+      "symbol": "?new_block_proc@c_render_method_shader_custom@@SA_NPAX@Z",
+      "rva": "0x826fb008",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_halogram",
+      "symbol": "?new_block_proc@c_render_method_shader_halogram@@SA_NPAX@Z",
+      "rva": "0x826fb060",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_fur",
+      "symbol": "?new_block_proc@c_render_method_shader_fur@@SA_NPAX@Z",
+      "rva": "0x826fb0b8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_fur_stencil",
+      "symbol": "?new_block_proc@c_render_method_shader_fur_stencil@@SA_NPAX@Z",
+      "rva": "0x826fb110",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_foliage",
+      "symbol": "?new_block_proc@c_render_method_shader_foliage@@SA_NPAX@Z",
+      "rva": "0x826fb168",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_glass",
+      "symbol": "?new_block_proc@c_render_method_shader_glass@@SA_NPAX@Z",
+      "rva": "0x826fb1c0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_skin",
+      "symbol": "?new_block_proc@c_render_method_shader_skin@@SA_NPAX@Z",
+      "rva": "0x826fb218",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_cortana",
+      "symbol": "?new_block_proc@c_render_method_shader_cortana@@SA_NPAX@Z",
+      "rva": "0x826fb270",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "shader_parameter_get_real_value",
+      "symbol": "?shader_parameter_get_real_value@@YAMPBUs_render_method_parameter@@@Z",
+      "rva": "0x826fb2c8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "shader_scale_real_parameter",
+      "symbol": "?shader_scale_real_parameter@@YAXPAVc_render_method_shader@@JJM@Z",
+      "rva": "0x826fb398",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "shader_set_real_parameter",
+      "symbol": "?shader_set_real_parameter@@YAXPAVc_render_method_shader@@JJM@Z",
+      "rva": "0x826fb4a8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "c_function_definition_editor_ctor",
+      "symbol": "??0c_function_definition_editor@@QAA@PAVc_function_definition@@@Z",
+      "rva": "0x826fb5e0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "convert_parameter_roughness_to_power@c_render_method_shader",
+      "symbol": "?convert_parameter_roughness_to_power@c_render_method_shader@@SAXPAUs_render_method_parameter@@@Z",
+      "rva": "0x826fb600",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "get_animated_parameter_modifiable@c_render_method",
+      "symbol": "?get_animated_parameter_modifiable@c_render_method@@SAPAUs_render_method_animated_parameter@@PAUs_render_method_parameter@@F@Z",
+      "rva": "0x826fb698",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "roughness_to_power",
+      "symbol": "?roughness_to_power@@YAMM@Z",
+      "rva": "0x826fb6d8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "convert_parameter_power_to_roughness@c_render_method_shader",
+      "symbol": "?convert_parameter_power_to_roughness@c_render_method_shader@@SAXPAUs_render_method_parameter@@@Z",
+      "rva": "0x826fb788",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "power_to_roughness",
+      "symbol": "?power_to_roughness@@YAMM@Z",
+      "rva": "0x826fb820",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "copy_or_create_parameter@c_render_method_shader",
+      "symbol": "?copy_or_create_parameter@c_render_method_shader@@SAJPAV1@JJJP6AXPAUs_render_method_parameter@@@Z@Z",
+      "rva": "0x826fb980",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "add_parameter@c_render_method",
+      "symbol": "?add_parameter@c_render_method@@QAAFXZ",
+      "rva": "0x826fba50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "copy_across_power_to_roughness@c_render_method_shader",
+      "symbol": "?copy_across_power_to_roughness@c_render_method_shader@@SAXPAV1@W4e_meta_parameter_direction@1@@Z",
+      "rva": "0x826fba80",
+      "size_bytes": 812,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "update_approximate_specular_type@c_render_method_shader",
+      "symbol": "?update_approximate_specular_type@c_render_method_shader@@SAXPAV1@@Z",
+      "rva": "0x826fbdb0",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "find_parameter_indices@c_render_method_shader",
+      "symbol": "?find_parameter_indices@c_render_method_shader@@SA_NPBV1@PBJ1JPAJ@Z",
+      "rva": "0x826fbf10",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "find_specular_curve_parameter_indices",
+      "symbol": "?find_specular_curve_parameter_indices@@YAJPBVc_render_method_shader@@PAJJQAJ22@Z",
+      "rva": "0x826fc008",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "copy_across_specular_color_parameters@c_render_method_shader",
+      "symbol": "?copy_across_specular_color_parameters@c_render_method_shader@@SA_NPAV1@W4e_meta_parameter_direction@1@@Z",
+      "rva": "0x826fc1c8",
+      "size_bytes": 1740,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "get_function_type@c_function_definition_editor",
+      "symbol": "?get_function_type@c_function_definition_editor@@QBA?AW4e_function_type@c_function_definition@@XZ",
+      "rva": "0x826fc898",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "evaluate_scalar@c_function_definition_editor",
+      "symbol": "?evaluate_scalar@c_function_definition_editor@@QBAMMM@Z",
+      "rva": "0x826fc8c8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "get_color@c_function_definition_editor",
+      "symbol": "?get_color@c_function_definition_editor@@QBAKE@Z",
+      "rva": "0x826fc908",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "multiply_out_specular_coefficient",
+      "symbol": "?multiply_out_specular_coefficient@@YAXPAVc_render_method_shader@@J@Z",
+      "rva": "0x826fc940",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "version_update@c_render_method_shader",
+      "symbol": "?version_update@c_render_method_shader@@SAXJPAV1@@Z",
+      "rva": "0x826fcb98",
+      "size_bytes": 2092,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "get_option_count@c_render_method",
+      "symbol": "?get_option_count@c_render_method@@QBAFXZ",
+      "rva": "0x826fd3c8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "fix_real_paramter_animation_block",
+      "symbol": "?fix_real_paramter_animation_block@@YAXPAVc_render_method_shader@@PBD@Z",
+      "rva": "0x826fd3e0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "postprocess_shader@c_render_method_shader",
+      "symbol": "?postprocess_shader@c_render_method_shader@@SA_NJPAX_N@Z",
+      "rva": "0x826fd4c8",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "get@c_render_method_shader",
+      "symbol": "?get@c_render_method_shader@@SAPBV1@J@Z",
+      "rva": "0x826fd640",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "missing_shader_proc@c_render_method_shader",
+      "symbol": "?missing_shader_proc@c_render_method_shader@@SAXKPBDKK0PAJ@Z",
+      "rva": "0x826fd670",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_particle",
+      "symbol": "?new_block_proc@c_render_method_shader_particle@@SA_NPAX@Z",
+      "rva": "0x826fd720",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_contrail",
+      "symbol": "?new_block_proc@c_render_method_shader_contrail@@SA_NPAX@Z",
+      "rva": "0x826fd7f8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_light_volume",
+      "symbol": "?new_block_proc@c_render_method_shader_light_volume@@SA_NPAX@Z",
+      "rva": "0x826fd840",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_beam",
+      "symbol": "?new_block_proc@c_render_method_shader_beam@@SA_NPAX@Z",
+      "rva": "0x826fd888",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_decal",
+      "symbol": "?new_block_proc@c_render_method_shader_decal@@SA_NPAX@Z",
+      "rva": "0x826fd8d0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "postprocess_shader@c_render_method_shader_decal",
+      "symbol": "?postprocess_shader@c_render_method_shader_decal@@SA_NJPAX_N@Z",
+      "rva": "0x826fd918",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "version_update@c_render_method_shader_water",
+      "symbol": "?version_update@c_render_method_shader_water@@SAXJPAV1@@Z",
+      "rva": "0x826fda88",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "postprocess_shader@c_render_method_shader_water",
+      "symbol": "?postprocess_shader@c_render_method_shader_water@@SA_NJPAX_N@Z",
+      "rva": "0x826fdbd0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_water",
+      "symbol": "?new_block_proc@c_render_method_shader_water@@SA_NPAX@Z",
+      "rva": "0x826fdc10",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "new_block_proc@c_render_method_shader_screen",
+      "symbol": "?new_block_proc@c_render_method_shader_screen@@SA_NPAX@Z",
+      "rva": "0x826fdc58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "render_method_shader_add_color_parameter",
+      "symbol": "?render_method_shader_add_color_parameter@@YAXPAVc_render_method_shader@@JPBTrgb_color@@@Z",
+      "rva": "0x826fdca0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "render_method_shader_set_real_parameter",
+      "symbol": "?render_method_shader_set_real_parameter@@YAXPAVc_render_method_shader@@JM_N@Z",
+      "rva": "0x826fdd28",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "render_method_shader_set_real_parameter",
+      "symbol": "?render_method_shader_set_real_parameter@@YAXPAUs_render_method_parameter@@JM@Z",
+      "rva": "0x826fdde0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "render_method_shader_set_color_parameter",
+      "symbol": "?render_method_shader_set_color_parameter@@YAXPAUs_render_method_parameter@@JPBTrgb_color@@@Z",
+      "rva": "0x826fde80",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "render_method_shader_set_argb_color_parameter",
+      "symbol": "?render_method_shader_set_argb_color_parameter@@YAXPAUs_render_method_parameter@@JPBTrgb_color@@@Z",
+      "rva": "0x826fdf48",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "shader_parameter_get_color",
+      "symbol": "?shader_parameter_get_color@@YA?ATargb_color@@PBUs_render_method_parameter@@@Z",
+      "rva": "0x826fe010",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "is_ocean@c_render_method_shader_water",
+      "symbol": "?is_ocean@c_render_method_shader_water@@QBA_NXZ",
+      "rva": "0x826fe160",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "is_ocean_shader",
+      "symbol": "?is_ocean_shader@@YA_NJ@Z",
+      "rva": "0x826fe170",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "is_tessellateable_shader",
+      "symbol": "?is_tessellateable_shader@@YA_NJ@Z",
+      "rva": "0x826fe180",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$03@@QAAAAJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$03@@QAAAAJJ@Z",
+      "rva": "0x826fe1d8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$03@@QBAABJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$03@@QBAABJJ@Z",
+      "rva": "0x826fe260",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_global_material_type@@$03@@QAAAAVc_global_material_type@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_global_material_type@@$03@@QAAAAVc_global_material_type@@J@Z",
+      "rva": "0x826fe2e8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$07@@QAAAAJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$07@@QAAAAJJ@Z",
+      "rva": "0x826fe370",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$07@@QBAABJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$07@@QBAABJJ@Z",
+      "rva": "0x826fe3f8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_global_material_type@@$07@@QAAAAVc_global_material_type@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_global_material_type@@$07@@QAAAAVc_global_material_type@@J@Z",
+      "rva": "0x826fe480",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "parameter_block_add_typed_element@Us_render_method_animated_parameter",
+      "symbol": "??$parameter_block_add_typed_element@Us_render_method_animated_parameter@@@@YAPAUs_render_method_animated_parameter@@AAUs_tag_block@@@Z",
+      "rva": "0x826fe508",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@J$03@@SA_NJ@Z",
+      "rva": "0x826fe578",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Vc_global_material_type@@$03@@SA_NJ@Z",
+      "rva": "0x826fe5b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@J$07@@SA_NJ@Z",
+      "rva": "0x826fe5f8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Vc_global_material_type@@$07@@SA_NJ@Z",
+      "rva": "0x826fe638",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c698",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_vtable_shim",
+      "symbol": "??__Elegacy_shader_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c6d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_custom_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_custom_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c710",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_custom_vtable_shim",
+      "symbol": "??__Elegacy_shader_custom_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c748",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_halogram_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_halogram_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c788",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_halogram_vtable_shim",
+      "symbol": "??__Elegacy_shader_halogram_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c7c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_fur_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_fur_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c800",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_fur_vtable_shim",
+      "symbol": "??__Elegacy_shader_fur_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c838",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_fur_stencil_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_fur_stencil_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c878",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_fur_stencil_vtable_shim",
+      "symbol": "??__Elegacy_shader_fur_stencil_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c8b0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_foliage_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_foliage_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c8f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_foliage_vtable_shim",
+      "symbol": "??__Elegacy_shader_foliage_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c928",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_glass_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_glass_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c968",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_glass_vtable_shim",
+      "symbol": "??__Elegacy_shader_glass_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c9a0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_skin_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_skin_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8c9e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_skin_vtable_shim",
+      "symbol": "??__Elegacy_shader_skin_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ca18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_cortana_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_cortana_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ca58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_cortana_vtable_shim",
+      "symbol": "??__Elegacy_shader_cortana_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ca90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Ematerial_type_struct_vtable_shim",
+      "symbol": "??__Ematerial_type_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cad0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_terrain_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_terrain_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cb08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_terrain_vtable_shim",
+      "symbol": "??__Elegacy_shader_terrain_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cb40",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_mux_material_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_mux_material_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cb80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_mux_material_vtable_shim",
+      "symbol": "??__Elegacy_shader_mux_material_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cbb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_mux_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_mux_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cbf8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_mux_vtable_shim",
+      "symbol": "??__Elegacy_shader_mux_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cc30",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_particle_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_particle_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cc70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_particle_vtable_shim",
+      "symbol": "??__Elegacy_shader_particle_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cca8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_contrail_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_contrail_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cce8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_contrail_vtable_shim",
+      "symbol": "??__Elegacy_shader_contrail_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cd20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_light_volume_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_light_volume_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cd60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_light_volume_vtable_shim",
+      "symbol": "??__Elegacy_shader_light_volume_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cd98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_beam_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_beam_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cdd8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_beam_vtable_shim",
+      "symbol": "??__Elegacy_shader_beam_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ce10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_decal_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_decal_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ce50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_decal_vtable_shim",
+      "symbol": "??__Elegacy_shader_decal_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ce88",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_water_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_water_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cec8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_water_vtable_shim",
+      "symbol": "??__Elegacy_shader_water_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cf00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Eshader_screen_struct_definition_vtable_shim",
+      "symbol": "??__Eshader_screen_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cf40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    },
+    {
+      "name": "__Elegacy_shader_screen_vtable_shim",
+      "symbol": "??__Elegacy_shader_screen_vtable_shim@@YAXXZ",
+      "rva": "0x84e8cf78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/render_method_types.cpp"
+    }
+  ]
+}

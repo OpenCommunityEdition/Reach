@@ -1,0 +1,271 @@
+{
+  "cluster": "player_model_customization",
+  "description": "source/omaha/game/player_model_customization.cpp (37 functions, 6916B .text)",
+  "tus": [
+    "src/source/omaha/game/player_model_customization.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_model_customization.h"
+  ],
+  "functions": [
+    {
+      "name": "player_model_customization_get_overrides_for_placement",
+      "symbol": "?player_model_customization_get_overrides_for_placement@@YAXPBUs_player_appearance@@W4e_player_character_type@@PAUs_object_placement_data@@@Z",
+      "rva": "0x83148400",
+      "size_bytes": 1716,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "s_model_customization_player_region_permutation_ctor",
+      "symbol": "??0s_model_customization_player_region_permutation@@QAA@XZ",
+      "rva": "0x83148ab8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_customization_selection_index",
+      "symbol": "?player_model_customization_get_player_customization_selection_index@@YAJPBUs_player_customization_description@@J@Z",
+      "rva": "0x83148ae8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_customization_string_id",
+      "symbol": "?player_model_customization_get_player_customization_string_id@@YAJPBUs_player_customization_description@@J@Z",
+      "rva": "0x83148b88",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_model_customization_selection_index",
+      "symbol": "?player_model_customization_get_player_model_customization_selection_index@@YAJW4e_player_model_customization_area@@J@Z",
+      "rva": "0x83148c28",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_model_customization_string_id",
+      "symbol": "?player_model_customization_get_player_model_customization_string_id@@YAJW4e_player_model_customization_area@@J@Z",
+      "rva": "0x83148ca8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_non_model_customization_selection_index",
+      "symbol": "?player_model_customization_get_player_non_model_customization_selection_index@@YAJW4e_player_non_model_customization@@J@Z",
+      "rva": "0x83148d60",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_non_model_customization_string_id",
+      "symbol": "?player_model_customization_get_player_non_model_customization_string_id@@YAJW4e_player_non_model_customization@@J@Z",
+      "rva": "0x83148f40",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_visor_customization_selection_index",
+      "symbol": "?player_model_customization_get_player_visor_customization_selection_index@@YAJJ@Z",
+      "rva": "0x83149140",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "player_model_customization_get_player_visor_customization_string_id",
+      "symbol": "?player_model_customization_get_player_visor_customization_string_id@@YAJJ@Z",
+      "rva": "0x83149200",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "customization_globals_try_and_get",
+      "symbol": "?customization_globals_try_and_get@@YAPBUs_player_model_customization_globals_definition@@XZ",
+      "rva": "0x83149288",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "find_matching_customization_selection",
+      "symbol": "?find_matching_customization_selection@@YAJPBUs_tag_block@@J@Z",
+      "rva": "0x83149338",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "apply_customization_selection",
+      "symbol": "?apply_customization_selection@@YAXPBUs_model_customization_selection@@PAUs_object_placement_data@@_N@Z",
+      "rva": "0x831493d0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "apply_customization_selection",
+      "symbol": "?apply_customization_selection@@YAXPBUs_tag_block@@PAUs_object_placement_data@@_N@Z",
+      "rva": "0x83149410",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "apply_customization_region_permutation",
+      "symbol": "?apply_customization_region_permutation@@YAXPBUs_model_customization_player_region_permutation@@PAUs_object_placement_data@@@Z",
+      "rva": "0x83149538",
+      "size_bytes": 904,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_model_customization_player_permutation_flags@@E$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x831498c0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@FG$0BA@Us_default_enum_string_resolver@@@@QAAXF_N@Z",
+      "rva": "0x83149940",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_model_customization_player_permutation_flags@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83149a18",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_model_customization_player_permutation_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83149a30",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@FG$0BA@Us_default_enum_string_resolver@@@@SA_NF@Z",
+      "rva": "0x83149a80",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@FG$0BA@Us_default_enum_string_resolver@@@@CAGF@Z",
+      "rva": "0x83149ac8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_model_customization_player_permutation_flags@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x83149af0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_model_customization_player_permutation_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_model_customization_player_permutation_flags@@@Z",
+      "rva": "0x83149b20",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f87fb0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f87fe0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f88010",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f88178",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f881a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f881d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f88208",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f88238",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f88268",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f88298",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ecustomized_model_player_bits_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecustomized_model_player_bits_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f882c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Ecustomized_model_selection_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecustomized_model_selection_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f88300",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Eplayer_model_customization_globals_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_model_customization_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f88338",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    },
+    {
+      "name": "__Elegacy_player_model_customization_globals_vtable_shim",
+      "symbol": "??__Elegacy_player_model_customization_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84f88370",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_model_customization.cpp"
+    }
+  ]
+}

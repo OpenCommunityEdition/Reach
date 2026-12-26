@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void ai_directive_none_activate(long ai_directive_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

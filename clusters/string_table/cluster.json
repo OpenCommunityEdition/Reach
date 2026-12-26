@@ -1,0 +1,47 @@
+{
+  "cluster": "string_table",
+  "description": "source/blamlib/string_table.cpp (5 functions, 236B .text)",
+  "tus": [
+    "src/source/blamlib/string_table.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_memory.h"
+  ],
+  "functions": [
+    {
+      "name": "c_string_table_scratch_buffer_ctor",
+      "symbol": "??0c_string_table_scratch_buffer@@QAA@XZ",
+      "rva": "0x83540250",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/string_table.cpp"
+    },
+    {
+      "name": "c_string_table_scratch_buffer_dtor",
+      "symbol": "??1c_string_table_scratch_buffer@@QAA@XZ",
+      "rva": "0x83540290",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/string_table.cpp"
+    },
+    {
+      "name": "get_buffer@c_string_table_scratch_buffer",
+      "symbol": "?get_buffer@c_string_table_scratch_buffer@@QAAPAXXZ",
+      "rva": "0x835402c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/string_table.cpp"
+    },
+    {
+      "name": "get_buffer_size@c_string_table_scratch_buffer",
+      "symbol": "?get_buffer_size@c_string_table_scratch_buffer@@QAAKXZ",
+      "rva": "0x835402f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/string_table.cpp"
+    },
+    {
+      "name": "__Eborrower",
+      "symbol": "??__Eborrower@@YAXXZ",
+      "rva": "0x84fe7188",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/string_table.cpp"
+    }
+  ]
+}

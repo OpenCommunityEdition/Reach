@@ -1,61 +1,94 @@
 /* ---------- headers */
 
 #include "blamlib\HaloAutoTest.h"
+#include "omaha\cseries\cseries_windows_debug.h"
+#include "omaha\input\input_xinput.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
+enum e_halo_auto_test_mode
+{
+    _hat_disabled = 0,
+    _hat_raw_write = 3,
+    _hat_raw_read = 4,
+    _hat_raw_loop_read = 5,
+};
 
 /* ---------- globals */
 
+static HANDLE g_hat_state_file;
+static e_halo_auto_test_mode g_hat_mode;
+
 /* ---------- public code */
 
-/* ---------- private code */
+void HATInit(void)
+{
+    HATReadMain();
 
-/* ---------- reverse engineering */
+    if (g_hat_mode == _hat_raw_write)
+    {
+        c_debug_output_path path;
+        g_hat_state_file = CreateFileA(path.get_path("state.data"), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_FLAG_SEQUENTIAL_SCAN, NULL);
+    }
+    else if (g_hat_mode == _hat_raw_read || g_hat_mode == _hat_raw_loop_read)
+    {
+        c_debug_output_path path;
+        g_hat_state_file = CreateFileA(path.get_path("state.data"), GENERIC_READ, 0, NULL, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, NULL);
+    }
+}
 
-// void HATInit(void);
-// void HATCleanup(void);
-// void HATReadMain(void);
-// void HATRun(struct gamepad_state *);
-// void HATRawRead(struct gamepad_state *);
-// void HATRawLoopRead(struct gamepad_state *);
-// void HATRawWrite(struct gamepad_state const *);
+void HATCleanup(void)
+{
+    if (g_hat_state_file)
+        CloseHandle(g_hat_state_file);
+}
 
-//void HATInit(void)
-//{
-//    mangled_ppc("?HATInit@@YAXXZ");
-//};
+void HATReadMain(void)
+{
+    c_debug_output_path path;
+    if (GetFileAttributesA(path.get_path("write.xts")) != (DWORD)-1)
+        g_hat_mode = _hat_raw_write;
+    else if (GetFileAttributesA(path.get_path("read.xts")) != (DWORD)-1)
+        g_hat_mode = _hat_raw_read;
+    else if (GetFileAttributesA(path.get_path("loop.xts")) != (DWORD)-1)
+        g_hat_mode = _hat_raw_loop_read;
+}
 
-//void HATCleanup(void)
-//{
-//    mangled_ppc("?HATCleanup@@YAXXZ");
-//};
+void HATRun(gamepad_state * state)
+{
+    switch (g_hat_mode)
+    {
+    case _hat_raw_write:
+        HATRawWrite(state);
+        break;
+    case _hat_raw_read:
+        HATRawRead(state);
+        break;
+    case _hat_raw_loop_read:
+        HATRawLoopRead(state);
+        break;
+    }
+}
 
-//void HATReadMain(void)
-//{
-//    mangled_ppc("?HATReadMain@@YAXXZ");
-//};
+void HATRawRead(gamepad_state * state)
+{
+    DWORD bytes_read = 0;
+    ReadFile(g_hat_state_file, state, sizeof(*state), &bytes_read, NULL);
+}
 
-//void HATRun(struct gamepad_state *)
-//{
-//    mangled_ppc("?HATRun@@YAXPAUgamepad_state@@@Z");
-//};
+void HATRawLoopRead(gamepad_state * state)
+{
+    DWORD bytes_read = 0;
+    ReadFile(g_hat_state_file, state, sizeof(*state), &bytes_read, NULL);
+    if (bytes_read == 0)
+    {
+        SetFilePointer(g_hat_state_file, 0, NULL, FILE_BEGIN);
+        ReadFile(g_hat_state_file, state, sizeof(*state), &bytes_read, NULL);
+    }
+}
 
-//void HATRawRead(struct gamepad_state *)
-//{
-//    mangled_ppc("?HATRawRead@@YAXPAUgamepad_state@@@Z");
-//};
-
-//void HATRawLoopRead(struct gamepad_state *)
-//{
-//    mangled_ppc("?HATRawLoopRead@@YAXPAUgamepad_state@@@Z");
-//};
-
-//void HATRawWrite(struct gamepad_state const *)
-//{
-//    mangled_ppc("?HATRawWrite@@YAXPBUgamepad_state@@@Z");
-//};
-
+void HATRawWrite(gamepad_state const * state)
+{
+    DWORD bytes_written = 0;
+    WriteFile(g_hat_state_file, state, sizeof(*state), &bytes_written, NULL);
+}

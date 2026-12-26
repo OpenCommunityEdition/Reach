@@ -1,0 +1,329 @@
+{
+  "cluster": "cui_render_buffer",
+  "description": "source/omaha/interface/cui/cui_render_buffer.cpp (45 functions, 5116B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_list.h",
+    "src/source/omaha/interface/cui/cui_render_buffer.h",
+    "src/source/omaha/interface/user_interface_memory.h"
+  ],
+  "functions": [
+    {
+      "name": "c_cui_render_buffer_page_ctor",
+      "symbol": "??0c_cui_render_buffer_page@@QAA@XZ",
+      "rva": "0x84a10390",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "begin_command@c_cui_render_buffer_page",
+      "symbol": "?begin_command@c_cui_render_buffer_page@@QAA_NW4e_cui_render_command_type@@G@Z",
+      "rva": "0x84a103d8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "remaining@c_cui_render_buffer_page",
+      "symbol": "?remaining@c_cui_render_buffer_page@@QBAIXZ",
+      "rva": "0x84a10490",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "c_cui_render_buffer_dtor",
+      "symbol": "??1c_cui_render_buffer@@QAA@XZ",
+      "rva": "0x84a104b0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "capacity@c_cui_render_buffer",
+      "symbol": "?capacity@c_cui_render_buffer@@QBAIXZ",
+      "rva": "0x84a10550",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_next@c_cui_render_buffer_page",
+      "symbol": "?get_next@c_cui_render_buffer_page@@QAAPAV1@XZ",
+      "rva": "0x84a10600",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "capacity@c_cui_render_buffer_page",
+      "symbol": "?capacity@c_cui_render_buffer_page@@QBAIXZ",
+      "rva": "0x84a10610",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "size@c_cui_render_buffer",
+      "symbol": "?size@c_cui_render_buffer@@QBAIXZ",
+      "rva": "0x84a10620",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "size@c_cui_render_buffer_page",
+      "symbol": "?size@c_cui_render_buffer_page@@QBAIXZ",
+      "rva": "0x84a10690",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "remaining@c_cui_render_buffer",
+      "symbol": "?remaining@c_cui_render_buffer@@QBAIXZ",
+      "rva": "0x84a106b0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "wasted@c_cui_render_buffer",
+      "symbol": "?wasted@c_cui_render_buffer@@QBAIXZ",
+      "rva": "0x84a10750",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "add_resource@c_cui_render_buffer",
+      "symbol": "?add_resource@c_cui_render_buffer@@QAAXP6AXPAX@Z0@Z",
+      "rva": "0x84a107c8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "begin_command@c_cui_render_buffer",
+      "symbol": "?begin_command@c_cui_render_buffer@@QAA_NW4e_cui_render_command_type@@G@Z",
+      "rva": "0x84a10818",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "clear@c_cui_render_buffer",
+      "symbol": "?clear@c_cui_render_buffer@@QAAXXZ",
+      "rva": "0x84a108b0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "clear@c_cui_render_buffer_page",
+      "symbol": "?clear@c_cui_render_buffer_page@@QAAXXZ",
+      "rva": "0x84a10920",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "purge@c_cui_render_buffer",
+      "symbol": "?purge@c_cui_render_buffer@@QAAXXZ",
+      "rva": "0x84a10950",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "add_page@c_cui_render_buffer",
+      "symbol": "?add_page@c_cui_render_buffer@@AAAPAVc_cui_render_buffer_page@@XZ",
+      "rva": "0x84a10a60",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "release_resources@c_cui_render_buffer",
+      "symbol": "?release_resources@c_cui_render_buffer@@AAAXXZ",
+      "rva": "0x84a10b70",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_cui_render_command_type@@F$0A@$0BP@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_cui_render_command_type@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_cui_render_command_type@@F$0A@$0BP@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_cui_render_command_type@@@Z",
+      "rva": "0x84a10c10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_head@c_cui_list",
+      "symbol": "?get_head@?$c_cui_list@Vc_cui_render_buffer_page@@@@QBAPAVc_cui_render_buffer_page@@XZ",
+      "rva": "0x84a10c30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_tail@c_cui_list",
+      "symbol": "?get_tail@?$c_cui_list@Vc_cui_render_buffer_page@@@@QBAPAVc_cui_render_buffer_page@@XZ",
+      "rva": "0x84a10c40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_size@c_cui_list",
+      "symbol": "?get_size@?$c_cui_list@Vc_cui_render_buffer_page@@@@QBAJXZ",
+      "rva": "0x84a10c50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "clear@c_static_sized_dynamic_array",
+      "symbol": "?clear@?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@QAAXXZ",
+      "rva": "0x84a10c60",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "count@c_static_sized_dynamic_array",
+      "symbol": "?count@?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@QBAJXZ",
+      "rva": "0x84a10c90",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "add_element@c_resizeable_array_operator_interface",
+      "symbol": "?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QAAAAUs_cui_render_resource@@XZ",
+      "rva": "0x84a10ca0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QAAAAUs_cui_render_resource@@J@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QAAAAUs_cui_render_resource@@J@Z",
+      "rva": "0x84a10d38",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "begin@c_static_sized_dynamic_array",
+      "symbol": "?begin@?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@QAAPAUs_cui_render_resource@@XZ",
+      "rva": "0x84a10dd0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "resize@c_static_sized_dynamic_array",
+      "symbol": "?resize@?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@QAAXJ@Z",
+      "rva": "0x84a10df8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "new_element_index@c_resizeable_array_operator_interface",
+      "symbol": "?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QAAJXZ",
+      "rva": "0x84a10e88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_element@c_array_operator_interface",
+      "symbol": "?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QAAPAUs_cui_render_resource@@J@Z",
+      "rva": "0x84a10eb8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "valid_index@c_array_operator_interface",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QBA_NJ@Z",
+      "rva": "0x84a10f48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@@@QAAPAV?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@XZ",
+      "rva": "0x84a10f88",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "new_element_index@c_static_sized_dynamic_array",
+      "symbol": "?new_element_index@?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@QAAJXZ",
+      "rva": "0x84a10f98",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_super_class@c_resizeable_array_operator_interface",
+      "symbol": "?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@AAAPAV?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@XZ",
+      "rva": "0x84a11030",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "begin@c_array_operator_interface",
+      "symbol": "?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QAAPAUs_cui_render_resource@@XZ",
+      "rva": "0x84a11040",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "count@c_array_operator_interface",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@Us_cui_render_resource@@@@QBAJXZ",
+      "rva": "0x84a11070",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Us_cui_render_resource@@$0CA@@@SAJXZ",
+      "rva": "0x84a110a0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "begin@s_static_array",
+      "symbol": "?begin@?$s_static_array@Us_cui_render_resource@@$0CA@@@QAAPAUs_cui_render_resource@@XZ",
+      "rva": "0x84a110a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@@@QBAPBV?$c_static_sized_dynamic_array@Us_cui_render_resource@@$0CA@@@XZ",
+      "rva": "0x84a110b8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "append@c_cui_list",
+      "symbol": "?append@?$c_cui_list@Vc_cui_render_buffer_page@@@@QAAXPAVc_cui_render_buffer_page@@@Z",
+      "rva": "0x84a110c8",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "remove@c_cui_list",
+      "symbol": "?remove@?$c_cui_list@Vc_cui_render_buffer_page@@@@QAAXPAVc_cui_render_buffer_page@@@Z",
+      "rva": "0x84a11338",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "cui_buffer_get_write_ptr@Us_cui_render_command_header",
+      "symbol": "??$cui_buffer_get_write_ptr@Us_cui_render_command_header@@@@YAXPAPAEPAIPAPAUs_cui_render_command_header@@@Z",
+      "rva": "0x84a11540",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "ui_track_delete@Vc_cui_render_buffer_page",
+      "symbol": "??$ui_track_delete@Vc_cui_render_buffer_page@@@@YAXPAVc_cui_render_buffer_page@@@Z",
+      "rva": "0x84a116d8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_cui_render_resource@@$0CA@@@SA_NJ@Z",
+      "rva": "0x84a11750",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    },
+    {
+      "name": "contains@c_cui_list",
+      "symbol": "?contains@?$c_cui_list@Vc_cui_render_buffer_page@@@@QBA_NPBVc_cui_render_buffer_page@@@Z",
+      "rva": "0x84a11790",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_buffer.cpp"
+    }
+  ]
+}

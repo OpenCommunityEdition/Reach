@@ -1,0 +1,98 @@
+{
+  "cluster": "light_volume_states",
+  "description": "source/omaha/effects/light_volume_states.cpp (12 functions, 1728B .text)",
+  "tus": [
+    "src/source/omaha/effects/light_volume_states.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/light_volume_definitions.h",
+    "src/source/omaha/effects/light_volume_states.h",
+    "src/source/omaha/effects/light_volumes.h"
+  ],
+  "functions": [
+    {
+      "name": "allocate_random_seed@c_light_volume_states",
+      "symbol": "?allocate_random_seed@c_light_volume_states@@SAXPAKPAE@Z",
+      "rva": "0x82ec5660",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "update_states@c_light_volume_states",
+      "symbol": "?update_states@c_light_volume_states@@QAAXK@Z",
+      "rva": "0x82ec5820",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "get_age@c_light_volume_system",
+      "symbol": "?get_age@c_light_volume_system@@QBAMXZ",
+      "rva": "0x82ec5a38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "get_effect_scale_a@c_light_volume_system",
+      "symbol": "?get_effect_scale_a@c_light_volume_system@@QBAMXZ",
+      "rva": "0x82ec5a48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "get_effect_scale_b@c_light_volume_system",
+      "symbol": "?get_effect_scale_b@c_light_volume_system@@QBAMXZ",
+      "rva": "0x82ec5a58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "get_lod@c_light_volume_system",
+      "symbol": "?get_lod@c_light_volume_system@@QBAJXZ",
+      "rva": "0x82ec5a68",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "get_random_seed@c_light_volume",
+      "symbol": "?get_random_seed@c_light_volume@@QBAMJ@Z",
+      "rva": "0x82ec5a78",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "get_light_volume_system_used_states@c_light_volume_states",
+      "symbol": "?get_light_volume_system_used_states@c_light_volume_states@@QBAKXZ",
+      "rva": "0x82ec5b08",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "set_light_volume_system@c_light_volume_states",
+      "symbol": "?set_light_volume_system@c_light_volume_states@@QAAXPBVc_light_volume_system@@@Z",
+      "rva": "0x82ec5ba8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "invalidate_states@c_light_volume_states",
+      "symbol": "?invalidate_states@c_light_volume_states@@QAAXK@Z",
+      "rva": "0x82ec5c48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "set_light_volume_location@c_light_volume_states",
+      "symbol": "?set_light_volume_location@c_light_volume_states@@QAAXPBVc_light_volume_location@@@Z",
+      "rva": "0x82ec5c70",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    },
+    {
+      "name": "set_light_volume@c_light_volume_states",
+      "symbol": "?set_light_volume@c_light_volume_states@@QAAXPBVc_light_volume@@@Z",
+      "rva": "0x82ec5cd0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/light_volume_states.cpp"
+    }
+  ]
+}

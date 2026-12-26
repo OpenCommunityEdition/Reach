@@ -1,0 +1,54 @@
+{
+  "cluster": "megalogamengine_progress_bar_state",
+  "description": "source/blamlib/megalogamengine_progress_bar_state.cpp (6 functions, 432B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_progress_bar_state.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_progress_bar_state.h"
+  ],
+  "functions": [
+    {
+      "name": "s_progress_bar_state_ctor",
+      "symbol": "??0s_progress_bar_state@@QAA@XZ",
+      "rva": "0x8315ba00",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/megalogamengine_progress_bar_state.cpp"
+    },
+    {
+      "name": "initialize@s_progress_bar_state",
+      "symbol": "?initialize@s_progress_bar_state@@QAAXXZ",
+      "rva": "0x8315ba38",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/megalogamengine_progress_bar_state.cpp"
+    },
+    {
+      "name": "8s_progress_bar_state",
+      "symbol": "??8s_progress_bar_state@@QBA_NABU0@@Z",
+      "rva": "0x8315ba70",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/megalogamengine_progress_bar_state.cpp"
+    },
+    {
+      "name": "9s_progress_bar_state",
+      "symbol": "??9s_progress_bar_state@@QBA_NABU0@@Z",
+      "rva": "0x8315bae0",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/megalogamengine_progress_bar_state.cpp"
+    },
+    {
+      "name": "encode@s_progress_bar_state",
+      "symbol": "?encode@s_progress_bar_state@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8315bb20",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/megalogamengine_progress_bar_state.cpp"
+    },
+    {
+      "name": "decode@s_progress_bar_state",
+      "symbol": "?decode@s_progress_bar_state@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8315bb68",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/megalogamengine_progress_bar_state.cpp"
+    }
+  ]
+}

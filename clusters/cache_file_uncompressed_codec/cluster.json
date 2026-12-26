@@ -1,0 +1,398 @@
+{
+  "cluster": "cache_file_uncompressed_codec",
+  "description": "Uncompressed cache file builder, compressor and runtime decompressor services (55 functions, 5072B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_codec_helpers.h",
+    "src/source/omaha/cache/cache_file_uncompressed_codec.h"
+  ],
+  "functions": [
+    {
+      "name": "get_uncompressed_cache_file_builder_codec",
+      "symbol": "?get_uncompressed_cache_file_builder_codec@@YAPAVc_cache_file_builder_codec@@XZ",
+      "rva": "0x8360b2a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get_uncompressed_cache_file_runtime_decompressor_service",
+      "symbol": "?get_uncompressed_cache_file_runtime_decompressor_service@@YAPAVc_cache_file_decompressor_service@@XZ",
+      "rva": "0x8360b2b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_builder_codec_ctor",
+      "symbol": "??0c_uncompressed_cache_file_builder_codec@@QAA@ABUs_tag_persistent_identifier@@@Z",
+      "rva": "0x8360b2c0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_decompressor_service_ctor",
+      "symbol": "??0c_uncompressed_cache_file_decompressor_service@@QAA@XZ",
+      "rva": "0x8360b370",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "initialize_decompressor@c_uncompressed_cache_file_decompressor_service",
+      "symbol": "?initialize_decompressor@c_uncompressed_cache_file_decompressor_service@@MAAXPAV?$c_typed_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@@Z",
+      "rva": "0x8360b3b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_decompressor_service_ctor",
+      "symbol": "??0?$c_single_instance_cache_file_decompressor_service@Vc_uncompressed_cache_file_decompressor@@@@QAA@XZ",
+      "rva": "0x8360b3e0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_cache_file_decompressor_service_ctor",
+      "symbol": "??0c_cache_file_decompressor_service@@QAA@XZ",
+      "rva": "0x8360b428",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_compressor_service_ctor",
+      "symbol": "??0c_uncompressed_cache_file_compressor_service@@QAA@XZ",
+      "rva": "0x8360b448",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "initialize_compressor@c_uncompressed_cache_file_compressor_service",
+      "symbol": "?initialize_compressor@c_uncompressed_cache_file_compressor_service@@MAAXPAV?$c_typed_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@PAVc_persist_stream@@@Z",
+      "rva": "0x8360b488",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_compressor_service_ctor",
+      "symbol": "??0?$c_single_instance_cache_file_compressor_service@Vc_uncompressed_cache_file_compressor@@@@QAA@XZ",
+      "rva": "0x8360b4c0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_cache_file_compressor_service_ctor",
+      "symbol": "??0c_cache_file_compressor_service@@QAA@XZ",
+      "rva": "0x8360b508",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get_name@c_uncompressed_cache_file_builder_codec",
+      "symbol": "?get_name@c_uncompressed_cache_file_builder_codec@@UAAPBDXZ",
+      "rva": "0x8360b528",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get_identifier@c_uncompressed_cache_file_builder_codec",
+      "symbol": "?get_identifier@c_uncompressed_cache_file_builder_codec@@UAA?AUs_tag_persistent_identifier@@XZ",
+      "rva": "0x8360b538",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get_decompressor_service@c_uncompressed_cache_file_builder_codec",
+      "symbol": "?get_decompressor_service@c_uncompressed_cache_file_builder_codec@@UAAPAVc_cache_file_decompressor_service@@XZ",
+      "rva": "0x8360b5a0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get_compressor_service@c_uncompressed_cache_file_builder_codec",
+      "symbol": "?get_compressor_service@c_uncompressed_cache_file_builder_codec@@UAAPAVc_cache_file_compressor_service@@XZ",
+      "rva": "0x8360b5b0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_cache_file_builder_codec_ctor",
+      "symbol": "??0c_cache_file_builder_codec@@QAA@XZ",
+      "rva": "0x8360b5c0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "decompressor_available@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?decompressor_available@?$c_single_instance_cache_file_decompressor_service@Vc_uncompressed_cache_file_decompressor@@@@UAA_NXZ",
+      "rva": "0x8360b5e0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "create_decompressor@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?create_decompressor@?$c_single_instance_cache_file_decompressor_service@Vc_uncompressed_cache_file_decompressor@@@@UAAPAVc_cache_file_decompressor@@XZ",
+      "rva": "0x8360b620",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "begin_decompression@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?begin_decompression@?$c_single_instance_cache_file_decompressor_service@Vc_uncompressed_cache_file_decompressor@@@@UAAPAVc_cache_file_decompressor@@V?$c_basic_buffer@X@@@Z",
+      "rva": "0x8360b720",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "dispose_decompressor@c_single_instance_cache_file_decompressor_service",
+      "symbol": "?dispose_decompressor@?$c_single_instance_cache_file_decompressor_service@Vc_uncompressed_cache_file_decompressor@@@@UAAXPAVc_cache_file_decompressor@@@Z",
+      "rva": "0x8360b8a0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@QAA@XZ",
+      "rva": "0x8360b9d8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@QAAPAVc_uncompressed_cache_file_decompressor@@XZ",
+      "rva": "0x8360b9f0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_decompressor_ctor",
+      "symbol": "??0c_uncompressed_cache_file_decompressor@@QAA@XZ",
+      "rva": "0x8360bab0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "begin@c_uncompressed_cache_file_decompressor",
+      "symbol": "?begin@c_uncompressed_cache_file_decompressor@@UAA_NV?$c_basic_buffer@X@@@Z",
+      "rva": "0x8360bb08",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "decompress_buffer@c_uncompressed_cache_file_decompressor",
+      "symbol": "?decompress_buffer@c_uncompressed_cache_file_decompressor@@UAA_NV?$c_basic_buffer@$$CBX@@PAV2@@Z",
+      "rva": "0x8360bb98",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "finish@c_uncompressed_cache_file_decompressor",
+      "symbol": "?finish@c_uncompressed_cache_file_decompressor@@UAA_NPAV?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x8360bc80",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "begin_compression@c_single_instance_cache_file_compressor_service",
+      "symbol": "?begin_compression@?$c_single_instance_cache_file_compressor_service@Vc_uncompressed_cache_file_compressor@@@@UAAPAVc_cache_file_compressor@@PAVc_persist_stream@@@Z",
+      "rva": "0x8360bd00",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "dispose_compressor@c_single_instance_cache_file_compressor_service",
+      "symbol": "?dispose_compressor@?$c_single_instance_cache_file_compressor_service@Vc_uncompressed_cache_file_compressor@@@@UAAXPAVc_cache_file_compressor@@@Z",
+      "rva": "0x8360be08",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@QAA@XZ",
+      "rva": "0x8360bf40",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@QAAXXZ",
+      "rva": "0x8360bf58",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@QAAPAVc_uncompressed_cache_file_decompressor@@XZ",
+      "rva": "0x8360bfd8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@QBA_NXZ",
+      "rva": "0x8360c050",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@QAAXXZ",
+      "rva": "0x8360c070",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@QAAPAVc_uncompressed_cache_file_compressor@@XZ",
+      "rva": "0x8360c100",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@QBA_NXZ",
+      "rva": "0x8360c178",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "_Gc_uncompressed_cache_file_compressor",
+      "symbol": "??_Gc_uncompressed_cache_file_compressor@@QAAPAXI@Z",
+      "rva": "0x8360c198",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_compressor_dtor",
+      "symbol": "??1c_uncompressed_cache_file_compressor@@QAA@XZ",
+      "rva": "0x8360c1e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@QAAPAVc_uncompressed_cache_file_decompressor@@XZ",
+      "rva": "0x8360c210",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "construct@PAVc_persist_stream",
+      "symbol": "??$construct@PAVc_persist_stream@@@?$c_typed_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@QAAPAVc_uncompressed_cache_file_compressor@@PAVc_persist_stream@@@Z",
+      "rva": "0x8360c230",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_compressor_ctor",
+      "symbol": "??0c_uncompressed_cache_file_compressor@@QAA@PAVc_persist_stream@@@Z",
+      "rva": "0x8360c2f8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "compress_buffer@c_uncompressed_cache_file_compressor",
+      "symbol": "?compress_buffer@c_uncompressed_cache_file_compressor@@UAA_NV?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x8360c348",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "finish@c_uncompressed_cache_file_compressor",
+      "symbol": "?finish@c_uncompressed_cache_file_compressor@@UAA_NXZ",
+      "rva": "0x8360c448",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_cache_file_compressor_ctor",
+      "symbol": "??0c_cache_file_compressor@@QAA@XZ",
+      "rva": "0x8360c480",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@QAAPAVc_uncompressed_cache_file_compressor@@XZ",
+      "rva": "0x8360c4a0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_builder_codec_dtor",
+      "symbol": "??1c_uncompressed_cache_file_builder_codec@@QAA@XZ",
+      "rva": "0x8360c4c0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_decompressor_service_dtor",
+      "symbol": "??1c_uncompressed_cache_file_decompressor_service@@QAA@XZ",
+      "rva": "0x8360c4f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_decompressor_service_dtor",
+      "symbol": "??1?$c_single_instance_cache_file_decompressor_service@Vc_uncompressed_cache_file_decompressor@@@@QAA@XZ",
+      "rva": "0x8360c520",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_uncompressed_cache_file_compressor_service_dtor",
+      "symbol": "??1c_uncompressed_cache_file_compressor_service@@QAA@XZ",
+      "rva": "0x8360c550",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_single_instance_cache_file_compressor_service_dtor",
+      "symbol": "??1?$c_single_instance_cache_file_compressor_service@Vc_uncompressed_cache_file_compressor@@@@QAA@XZ",
+      "rva": "0x8360c578",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_uncompressed_cache_file_decompressor@@$0BA@$07@@QAA@XZ",
+      "rva": "0x8360c5a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_uncompressed_cache_file_compressor@@$0EABM@$07@@QAA@XZ",
+      "rva": "0x8360c5e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "__Eg_uncompressed_cache_file_builder_codec",
+      "symbol": "??__Eg_uncompressed_cache_file_builder_codec@@YAXXZ",
+      "rva": "0x84ff0d20",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "__Eg_uncompressed_cache_file_runtime_decompressor_service",
+      "symbol": "??__Eg_uncompressed_cache_file_runtime_decompressor_service@@YAXXZ",
+      "rva": "0x84ff0d60",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "__Fg_uncompressed_cache_file_builder_codec",
+      "symbol": "??__Fg_uncompressed_cache_file_builder_codec@@YAXXZ",
+      "rva": "0x851807b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    },
+    {
+      "name": "__Fg_uncompressed_cache_file_runtime_decompressor_service",
+      "symbol": "??__Fg_uncompressed_cache_file_runtime_decompressor_service@@YAXXZ",
+      "rva": "0x851807e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_uncompressed_codec.cpp"
+    }
+  ]
+}

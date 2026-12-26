@@ -1,0 +1,180 @@
+{
+  "cluster": "xenon_texture_cache",
+  "description": "source/omaha/cache/xenon_texture_cache.cpp (24 functions, 496B .text)",
+  "tus": [
+    "src/source/omaha/cache/xenon_texture_cache.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/xenon_texture_cache.h"
+  ],
+  "functions": [
+    {
+      "name": "_texture_cache_bitmap_get_hardware_format",
+      "symbol": "?_texture_cache_bitmap_get_hardware_format@@YAPAXPBUbitmap_data@@JM@Z",
+      "rva": "0x82fe1a20",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_debug_render",
+      "symbol": "?texture_cache_debug_render@@YAXXZ",
+      "rva": "0x82fe1a98",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_open_pregame",
+      "symbol": "?texture_cache_open_pregame@@YAXXZ",
+      "rva": "0x82fe1aa0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_close_pregame",
+      "symbol": "?texture_cache_close_pregame@@YAXXZ",
+      "rva": "0x82fe1aa8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_open",
+      "symbol": "?texture_cache_open@@YAXXZ",
+      "rva": "0x82fe1ab0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_close",
+      "symbol": "?texture_cache_close@@YAXXZ",
+      "rva": "0x82fe1ab8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_block_for_one_frame",
+      "symbol": "?texture_cache_block_for_one_frame@@YAXW4e_texture_cache_block_type@@@Z",
+      "rva": "0x82fe1ac0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_update_for_render",
+      "symbol": "?texture_cache_update_for_render@@YAXXZ",
+      "rva": "0x82fe1ac8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_idle",
+      "symbol": "?texture_cache_idle@@YAXXZ",
+      "rva": "0x82fe1ad0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_enable_game_texture",
+      "symbol": "?texture_cache_enable_game_texture@@YAX_N@Z",
+      "rva": "0x82fe1ad8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_flush",
+      "symbol": "?texture_cache_flush@@YAXXZ",
+      "rva": "0x82fe1ae0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_is_open",
+      "symbol": "?texture_cache_is_open@@YA_NXZ",
+      "rva": "0x82fe1ae8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_test_malloc",
+      "symbol": "?texture_cache_test_malloc@@YAXXZ",
+      "rva": "0x82fe1af0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_malloc",
+      "symbol": "?texture_cache_malloc@@YAPAXJW4e_texture_cache_allocation@@PBDJPAXP6AX22@Z3@Z",
+      "rva": "0x82fe1af8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_free",
+      "symbol": "?texture_cache_free@@YAXPAXPBDJ@Z",
+      "rva": "0x82fe1b28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_bitmap_new",
+      "symbol": "?texture_cache_bitmap_new@@YA_NJPAUbitmap_data@@@Z",
+      "rva": "0x82fe1b68",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_bitmap_delete",
+      "symbol": "?texture_cache_bitmap_delete@@YAXPAUbitmap_data@@@Z",
+      "rva": "0x82fe1be8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_bitmap_reset",
+      "symbol": "?texture_cache_bitmap_reset@@YAXJPAUbitmap_data@@@Z",
+      "rva": "0x82fe1bf0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_bitmap_downsample",
+      "symbol": "?texture_cache_bitmap_downsample@@YAXJPAUbitmap_data@@@Z",
+      "rva": "0x82fe1c00",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_bitmap_permanently_lock",
+      "symbol": "?texture_cache_bitmap_permanently_lock@@YA_NPAUbitmap_data@@@Z",
+      "rva": "0x82fe1c10",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_report_to_file",
+      "symbol": "?texture_cache_report_to_file@@YAXXZ",
+      "rva": "0x82fe1c28",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_is_blocking",
+      "symbol": "?texture_cache_is_blocking@@YA_NXZ",
+      "rva": "0x82fe1c30",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_predict",
+      "symbol": "?texture_cache_predict@@YA_NPAUbitmap_data@@@Z",
+      "rva": "0x82fe1c38",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    },
+    {
+      "name": "texture_cache_get_locked_size",
+      "symbol": "?texture_cache_get_locked_size@@YAJXZ",
+      "rva": "0x82fe1c48",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_texture_cache.cpp"
+    }
+  ]
+}

@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_surface_tiling
+{
+public:
+    static bool get_is_tiling_bracket_active(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

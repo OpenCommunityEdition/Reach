@@ -1,0 +1,50 @@
+{
+  "cluster": "sound_scenery_group",
+  "description": "Sound scenery postprocessing and legacy tag registration (5 functions, 856B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_scenery_group.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_definitions.h",
+    "src/source/omaha/sound/sound_scenery.h",
+    "src/source/omaha/sound/sound_scenery_group.h",
+    "src/source/omaha/objects/object_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_sound_scenery_definition",
+      "symbol": "?postprocess_sound_scenery_definition@@YA_NJ_N@Z",
+      "rva": "0x833aec50",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/sound/sound_scenery_group.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84fc1bc0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/sound/sound_scenery_group.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fc1bd8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_scenery_group.cpp"
+    },
+    {
+      "name": "__Esound_scenery_struct_definition_vtable_shim",
+      "symbol": "??__Esound_scenery_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1c18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_scenery_group.cpp"
+    },
+    {
+      "name": "__Elegacy_sound_scenery_vtable_shim",
+      "symbol": "??__Elegacy_sound_scenery_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1c50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_scenery_group.cpp"
+    }
+  ]
+}

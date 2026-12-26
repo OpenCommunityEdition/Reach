@@ -11,6 +11,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    BIPED_DEFINITION_TAG = 'bipd',
+};
+
 enum e_biped_definition_flags
 {
     _biped_turns_without_animating_bit = 0,

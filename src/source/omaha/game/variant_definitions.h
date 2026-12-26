@@ -35,9 +35,19 @@ struct s_variant_globals_definition
 
 struct s_game_engine_settings_definition
 {
+    union
+    {
     unsigned char pad_00[0x1C];
+        struct
+        {
+            long version; // 0x00
+            s_tag_block player_traits; // 0x04, s_game_engine_player_traits_list
+            s_tag_block ai_traits; // 0x10, s_game_engine_ai_traits_list
+        };
+    };
     s_tag_block sandbox_variants; // 0x1C, s_game_engine_sandbox_variant_definition
     s_tag_block survival_variants; // 0x28, s_game_engine_survival_variant_definition
+    s_tag_block campaign_variants; // 0x34, s_game_engine_campaign_variant_definition
 };
 
 /* ---------- prototypes */

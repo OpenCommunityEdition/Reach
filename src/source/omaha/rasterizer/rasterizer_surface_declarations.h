@@ -13,9 +13,42 @@ enum e_surface
 
 /* ---------- definitions */
 
+struct s_surface_group_description
+{
+    long surface_index;
+    char const * name;
+    unsigned long flags;
+    bool is_depth_stencil;
+
+    float texture_width;
+    float texture_height;
+    unsigned long texture_format;
+    long texture_exp_bias;
+    bool texture_srgb;
+    unsigned long multisample_type;
+
+    float surface_width;
+    float surface_height;
+    unsigned long surface_format;
+    long surface_exp_bias;
+    bool surface_srgb;
+    bool fast_clear;
+    long resolve_exp_bias;
+
+    long base_EDRAM_tile_offset;
+    long base_hierarchical_z_EDRAM_tile_offset;
+    long texture_alias_surface;
+    unsigned long texture_alias_byte_offset;
+};
+
 /* ---------- prototypes */
 
+char const * get_surface_name(e_surface surface);
+
 /* ---------- globals */
+
+extern unsigned long k_surface_rain_occlusion_edge_length;
+extern s_surface_group_description g_surface_group_descriptions[97];
 
 /* ---------- public code */
 

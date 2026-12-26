@@ -1,0 +1,31 @@
+{
+  "cluster": "effect_scenery_group",
+  "description": "source/omaha/effects/effect_scenery_group.cpp (3 functions, 184B .text)",
+  "tus": [
+    "src/source/omaha/effects/effect_scenery_group.cpp"
+  ],
+  "functions": [
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fc4320",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/effect_scenery_group.cpp"
+    },
+    {
+      "name": "__Eeffect_scenery_struct_definition_vtable_shim",
+      "symbol": "??__Eeffect_scenery_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4360",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/effect_scenery_group.cpp"
+    },
+    {
+      "name": "__Elegacy_effect_scenery_vtable_shim",
+      "symbol": "??__Elegacy_effect_scenery_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4398",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/effect_scenery_group.cpp"
+    }
+  ],
+  "headers": []
+}

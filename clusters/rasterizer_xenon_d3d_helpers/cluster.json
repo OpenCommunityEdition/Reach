@@ -1,0 +1,31 @@
+{
+  "cluster": "rasterizer_xenon_d3d_helpers",
+  "description": "source/omaha/rasterizer/rasterizer_xenon_d3d_helpers.cpp (3 functions, 696B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_xenon_d3d_helpers.cpp"
+  ],
+  "functions": [
+    {
+      "name": "d3d_resource_locked_direct",
+      "symbol": "?d3d_resource_locked_direct@@YA_NPAUD3DDevice@@PAUD3DResource@@@Z",
+      "rva": "0x82706660",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_xenon_d3d_helpers.cpp"
+    },
+    {
+      "name": "d3d_resource_is_locked_volatile",
+      "symbol": "?d3d_resource_is_locked_volatile@@YA_NPAUD3DResource@@@Z",
+      "rva": "0x82706860",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_xenon_d3d_helpers.cpp"
+    },
+    {
+      "name": "IsSet@D3DResource",
+      "symbol": "?IsSet@D3DResource@@QAAHPAUD3DDevice@@@Z",
+      "rva": "0x827068e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_xenon_d3d_helpers.cpp"
+    }
+  ],
+  "headers": []
+}

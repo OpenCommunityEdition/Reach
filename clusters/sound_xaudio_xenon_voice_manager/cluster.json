@@ -1,0 +1,153 @@
+{
+  "cluster": "sound_xaudio_xenon_voice_manager",
+  "description": "source/blamlib/sound_xaudio_xenon_voice_manager.cpp (20 functions, 1876B .text)",
+  "tus": [
+    "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/sound_xaudio_xenon_voice_manager.h",
+    "src/source/omaha/sound/sound_xaudio_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_xenon_audio_voice_manager",
+      "symbol": "?initialize@c_xenon_audio_voice_manager@@QAAXPAVc_xenon_audio_source_manager@@M@Z",
+      "rva": "0x835f4bc8",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "dispose@c_xenon_audio_voice_manager",
+      "symbol": "?dispose@c_xenon_audio_voice_manager@@QAAXXZ",
+      "rva": "0x835f4c10",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "update_listeners@c_xenon_audio_voice_manager",
+      "symbol": "?update_listeners@c_xenon_audio_voice_manager@@QAAXPBUs_platform_sound_listener@@V?$c_flags@JK$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x835f4c28",
+      "size_bytes": 260,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "copy_to_xaudio_vector",
+      "symbol": "?copy_to_xaudio_vector@@YAXAAU_D3DVECTOR@@ABTvector3d@@@Z",
+      "rva": "0x835f4d30",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "copy_to_xaudio_position",
+      "symbol": "?copy_to_xaudio_position@@YAXAAU_D3DVECTOR@@ABTreal_point3d@@@Z",
+      "rva": "0x835f4d70",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "update_voice_status@c_xenon_audio_voice_manager",
+      "symbol": "?update_voice_status@c_xenon_audio_voice_manager@@SAXPAUs_platform_sound_status@@@Z",
+      "rva": "0x835f4db0",
+      "size_bytes": 116,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "voice_is_idle_async@c_xenon_audio_voice_manager",
+      "symbol": "?voice_is_idle_async@c_xenon_audio_voice_manager@@SA_NJ@Z",
+      "rva": "0x835f4e28",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "voice_initialize_properties@c_xenon_audio_voice_manager",
+      "symbol": "?voice_initialize_properties@c_xenon_audio_voice_manager@@SAXJ@Z",
+      "rva": "0x835f4e38",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "voice_update_properties@c_xenon_audio_voice_manager",
+      "symbol": "?voice_update_properties@c_xenon_audio_voice_manager@@QAAXJPBUs_platform_sound_voice_update_definition@@M@Z",
+      "rva": "0x835f4e40",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "voice_get_platform_output@c_xenon_audio_voice_manager",
+      "symbol": "?voice_get_platform_output@c_xenon_audio_voice_manager@@QAAXJPBUs_xaudio_voice_mix_state@@PBUs_xaudio_voice_setup@@PAUs_xaudio_platform_output@@PAM@Z",
+      "rva": "0x835f4ee0",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "set_all@c_big_flags_typed_no_init",
+      "symbol": "?set_all@?$c_big_flags_typed_no_init@J$0NE@@@QAAXXZ",
+      "rva": "0x835f4f40",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@JK$03Us_default_enum_string_resolver@@@@QBA_NJ@Z",
+      "rva": "0x835f4ff0",
+      "size_bytes": 164,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@QAAAAUX3DAUDIO_LISTENER@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@QAAAAUX3DAUDIO_LISTENER@@J@Z",
+      "rva": "0x835f5098",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "??$?AW4e_output_user_index@@@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@QAAAAUX3DAUDIO_LISTENER@@W4e_output_user_index@@@Z",
+      "symbol": "??$?AW4e_output_user_index@@@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@QAAAAUX3DAUDIO_LISTENER@@W4e_output_user_index@@@Z",
+      "rva": "0x835f5120",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_xaudio_voice_speaker_datum@@$0NE@@@QAAAAVc_xaudio_voice_speaker_datum@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_xaudio_voice_speaker_datum@@$0NE@@@QAAAAVc_xaudio_voice_speaker_datum@@J@Z",
+      "rva": "0x835f51a8",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@JK$03Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x835f5230",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@SA_NJ@Z",
+      "rva": "0x835f5250",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "valid@W4e_output_user_index",
+      "symbol": "??$valid@W4e_output_user_index@@@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@SA_NW4e_output_user_index@@@Z",
+      "rva": "0x835f5290",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Vc_xaudio_voice_speaker_datum@@$0NE@@@SA_NJ@Z",
+      "rva": "0x835f52d0",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ff0668",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/sound_xaudio_xenon_voice_manager.cpp"
+    }
+  ]
+}

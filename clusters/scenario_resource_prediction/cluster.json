@@ -1,0 +1,56 @@
+{
+  "cluster": "scenario_resource_prediction",
+  "description": "source/blamlib/scenario_resource_prediction.cpp (6 functions, 248B .text)",
+  "tus": [
+    "src/source/blamlib/scenario_resource_prediction.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/scenario_resource_prediction.h",
+    "src/source/omaha/cache/predicted_resources.h",
+    "src/source/omaha/tag_files/tag_resource_cache_predictor.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_resource_prediction_initialize",
+      "symbol": "?scenario_resource_prediction_initialize@@YAXXZ",
+      "rva": "0x832e03f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/scenario_resource_prediction.cpp"
+    },
+    {
+      "name": "scenario_resource_prediction_dispose",
+      "symbol": "?scenario_resource_prediction_dispose@@YAXXZ",
+      "rva": "0x832e0420",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/scenario_resource_prediction.cpp"
+    },
+    {
+      "name": "c_scenario_tag_resource_prediction_filter_ctor",
+      "symbol": "??0c_scenario_tag_resource_prediction_filter@@QAA@XZ",
+      "rva": "0x832e0448",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/scenario_resource_prediction.cpp"
+    },
+    {
+      "name": "should_predict_through_tag@c_scenario_tag_resource_prediction_filter",
+      "symbol": "?should_predict_through_tag@c_scenario_tag_resource_prediction_filter@@UAA_NJ@Z",
+      "rva": "0x832e0488",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/scenario_resource_prediction.cpp"
+    },
+    {
+      "name": "c_tag_resource_prediction_filter_ctor",
+      "symbol": "??0c_tag_resource_prediction_filter@@QAA@XZ",
+      "rva": "0x832e04b8",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/scenario_resource_prediction.cpp"
+    },
+    {
+      "name": "__Eg_scenario_prediction_filter",
+      "symbol": "??__Eg_scenario_prediction_filter@@YAXXZ",
+      "rva": "0x84fa5648",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/scenario_resource_prediction.cpp"
+    }
+  ]
+}

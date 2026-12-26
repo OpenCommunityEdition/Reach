@@ -1,0 +1,68 @@
+{
+  "cluster": "tag_api_interop_editor",
+  "description": "source/blamlib/tag_api_interop_editor.cpp (8 functions, 1760B .text)",
+  "tus": [
+    "src/source/blamlib/tag_api_interop_editor.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/tag_api_interop_editor.h"
+  ],
+  "functions": [
+    {
+      "name": "write@c_tag_interop_editor",
+      "symbol": "?write@c_tag_interop_editor@@UAA_NPAX0PBXPAVc_persist_chunk_writer@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x83647530",
+      "size_bytes": 692,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    },
+    {
+      "name": "create@c_tag_interop_editor",
+      "symbol": "?create@c_tag_interop_editor@@UAA_NPAXPBXPAVc_tag_persist_context@@@Z",
+      "rva": "0x836477e8",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    },
+    {
+      "name": "dispose@c_tag_interop_editor",
+      "symbol": "?dispose@c_tag_interop_editor@@UAAXPAXPBXPAVc_tag_persist_context@@@Z",
+      "rva": "0x83647838",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    },
+    {
+      "name": "read@c_tag_interop_editor",
+      "symbol": "?read@c_tag_interop_editor@@UAA_NPAXPBUs_tag_struct_definition@@0PBXPBUs_persist_chunk_header@@PAVc_persist_stream@@PAVc_tag_persist_context@@@Z",
+      "rva": "0x83647878",
+      "size_bytes": 792,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    },
+    {
+      "name": "get_default_tag_interop_editor",
+      "symbol": "?get_default_tag_interop_editor@@YAPAVc_tag_field_editor@@XZ",
+      "rva": "0x83647b90",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    },
+    {
+      "name": "c_tag_interop_editor_ctor",
+      "symbol": "??0c_tag_interop_editor@@QAA@XZ",
+      "rva": "0x83647ba0",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    },
+    {
+      "name": "c_tag_field_editor_ctor",
+      "symbol": "??0c_tag_field_editor@@QAA@XZ",
+      "rva": "0x83647be0",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    },
+    {
+      "name": "__Eg_tag_interop_editor",
+      "symbol": "??__Eg_tag_interop_editor@@YAXXZ",
+      "rva": "0x84ff1538",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/tag_api_interop_editor.cpp"
+    }
+  ]
+}

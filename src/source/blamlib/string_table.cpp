@@ -1,43 +1,34 @@
 /* ---------- headers */
 
-#include "blamlib\string_table.h"
+#include "omaha\game\megalogamengine\string_table.h"
+#include "omaha\physics\havok_memory.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
+static long const k_string_table_scratch_buffer_size = 300 * 1024;
 
 /* ---------- globals */
 
+static c_havok_overflow_memory_borrower borrower;
+
 /* ---------- public code */
 
-/* ---------- private code */
+c_string_table_scratch_buffer::c_string_table_scratch_buffer(void)
+{
+    borrower.initialize("string table scratch buffer", k_string_table_scratch_buffer_size);
+}
 
-/* ---------- reverse engineering */
+c_string_table_scratch_buffer::~c_string_table_scratch_buffer(void)
+{
+    borrower.dispose();
+}
 
-// public: c_string_table_scratch_buffer::c_string_table_scratch_buffer(void);
-// public: c_string_table_scratch_buffer::~c_string_table_scratch_buffer(void);
-// public: void * c_string_table_scratch_buffer::get_buffer(void);
-// public: unsigned long c_string_table_scratch_buffer::get_buffer_size(void);
+void * c_string_table_scratch_buffer::get_buffer(void)
+{
+    return borrower.get_buffer();
+}
 
-//public: c_string_table_scratch_buffer::c_string_table_scratch_buffer(void)
-//{
-//    mangled_ppc("??0c_string_table_scratch_buffer@@QAA@XZ");
-//};
-
-//public: c_string_table_scratch_buffer::~c_string_table_scratch_buffer(void)
-//{
-//    mangled_ppc("??1c_string_table_scratch_buffer@@QAA@XZ");
-//};
-
-//public: void * c_string_table_scratch_buffer::get_buffer(void)
-//{
-//    mangled_ppc("?get_buffer@c_string_table_scratch_buffer@@QAAPAXXZ");
-//};
-
-//public: unsigned long c_string_table_scratch_buffer::get_buffer_size(void)
-//{
-//    mangled_ppc("?get_buffer_size@c_string_table_scratch_buffer@@QAAKXZ");
-//};
-
+unsigned long c_string_table_scratch_buffer::get_buffer_size(void)
+{
+    return borrower.get_buffer_size();
+}

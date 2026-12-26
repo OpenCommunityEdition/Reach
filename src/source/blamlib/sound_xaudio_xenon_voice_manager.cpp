@@ -1,6 +1,12 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\blamlib\\sound_xaudio_xenon_voice_manager.cpp"
+
 /* ---------- headers */
 
 #include "blamlib\sound_xaudio_xenon_voice_manager.h"
+
+#include "omaha\sound\game_sound.h"
+#include "omaha\sound\sound_manager_platform_playback.h"
+#include "omaha\sound\sound_xaudio_xenon_3d_voice.h"
 
 /* ---------- constants */
 
@@ -8,126 +14,94 @@
 
 /* ---------- prototypes */
 
+static void copy_to_xaudio_vector(D3DVECTOR & destination, vector3d const & source);
+static void copy_to_xaudio_position(D3DVECTOR & destination, real_point3d const & source);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
+void c_xenon_audio_voice_manager::initialize(c_xenon_audio_source_manager * source_manager, float speed_of_sound)
+{
+    X3DAudioInitialize(SPEAKER_5POINT1, speed_of_sound, m_x3daudio_instance);
+    m_source_manager = source_manager;
+}
+
+void c_xenon_audio_voice_manager::dispose(void)
+{
+    m_source_manager = NULL;
+}
+
+void c_xenon_audio_voice_manager::update_listeners(
+    s_platform_sound_listener const * listeners,
+    c_flags<long, unsigned long, k_number_of_output_users> valid_listeners)
+{
+    m_valid_listeners = valid_listeners;
+    for (long listener_index = 0; listener_index < k_number_of_output_users; listener_index++)
+    {
+        if (m_valid_listeners.test(listener_index))
+        {
+            X3DAUDIO_LISTENER * hardware_listener = &m_listeners[listener_index];
+            copy_to_xaudio_vector(hardware_listener->OrientFront, listeners[listener_index].forward);
+            copy_to_xaudio_vector(hardware_listener->OrientTop, listeners[listener_index].up);
+            copy_to_xaudio_position(hardware_listener->Position, listeners[listener_index].position);
+            copy_to_xaudio_vector(hardware_listener->Velocity, listeners[listener_index].velocity);
+        }
+    }
+}
+
+void c_xenon_audio_voice_manager::update_voice_status(s_platform_sound_status * status)
+{
+    status->available_voices.set_all();
+    for (long source_index = 0; source_index < k_maximum_xaudio_sources; source_index++)
+    {
+        status->available_voices.set(source_index, status->available_sources.test(source_index));
+    }
+}
+
+bool c_xenon_audio_voice_manager::voice_is_idle_async(long voice_index)
+{
+    return true;
+}
+
+void c_xenon_audio_voice_manager::voice_initialize_properties(long voice_index)
+{
+}
+
+void c_xenon_audio_voice_manager::voice_update_properties(
+    long voice_index,
+    s_platform_sound_voice_update_definition const * definition,
+    float time_delta)
+{
+    if (m_valid_listeners.test(definition->listener_index))
+    {
+        X3DAUDIO_LISTENER * listener = &m_listeners[static_cast<e_output_user_index>(definition->listener_index)];
+        m_voices[voice_index].calculate(m_x3daudio_instance, listener, definition, time_delta);
+    }
+}
+
+void c_xenon_audio_voice_manager::voice_get_platform_output(
+    long voice_index,
+    s_xaudio_voice_mix_state const * mix_state,
+    s_xaudio_voice_setup const * voice_setup,
+    s_xaudio_platform_output * in_out_platform_output,
+    float * out_gain)
+{
+    m_voices[voice_index].get_platform_output(mix_state, voice_setup, in_out_platform_output, out_gain);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+static void copy_to_xaudio_vector(D3DVECTOR & destination, vector3d const & source)
+{
+    destination.x = source.i;
+    destination.y = source.j;
+    destination.z = source.k;
+}
 
-// public: void c_xenon_audio_voice_manager::initialize(class c_xenon_audio_source_manager *, float);
-// public: void c_xenon_audio_voice_manager::dispose(void);
-// public: void c_xenon_audio_voice_manager::update_listeners(struct s_platform_sound_listener const *, class c_flags<long, unsigned long, 4, struct s_default_enum_string_resolver>);
-// void copy_to_xaudio_vector(struct _D3DVECTOR &, union vector3d const &);
-// void copy_to_xaudio_position(struct _D3DVECTOR &, union real_point3d const &);
-// public: static void c_xenon_audio_voice_manager::update_voice_status(struct s_platform_sound_status *);
-// public: static bool c_xenon_audio_voice_manager::voice_is_idle_async(long);
-// public: static void c_xenon_audio_voice_manager::voice_initialize_properties(long);
-// public: void c_xenon_audio_voice_manager::voice_update_properties(long, struct s_platform_sound_voice_update_definition const *, float);
-// public: void c_xenon_audio_voice_manager::voice_get_platform_output(long, struct s_xaudio_voice_mix_state const *, struct s_xaudio_voice_setup const *, struct s_xaudio_platform_output *, float *);
-// public: void c_big_flags_typed_no_init<long, 212>::set_all(void);
-// public: bool c_flags_no_init<long, unsigned long, 4, struct s_default_enum_string_resolver>::test(long) const;
-// public: struct X3DAUDIO_LISTENER & s_static_array<struct X3DAUDIO_LISTENER, 4>::operator[]<long>(long);
-// public: struct X3DAUDIO_LISTENER & s_static_array<struct X3DAUDIO_LISTENER, 4>::operator[]<enum e_output_user_index>(enum e_output_user_index);
-// public: class c_xaudio_voice_speaker_datum & s_static_array<class c_xaudio_voice_speaker_datum, 212>::operator[]<long>(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 4, struct s_default_enum_string_resolver>::flag_size_type(long);
-// public: static bool s_static_array<struct X3DAUDIO_LISTENER, 4>::valid<long>(long);
-// public: static bool s_static_array<struct X3DAUDIO_LISTENER, 4>::valid<enum e_output_user_index>(enum e_output_user_index);
-// public: static bool s_static_array<class c_xaudio_voice_speaker_datum, 212>::valid<long>(long);
-
-//public: void c_xenon_audio_voice_manager::initialize(class c_xenon_audio_source_manager *, float)
-//{
-//    mangled_ppc("?initialize@c_xenon_audio_voice_manager@@QAAXPAVc_xenon_audio_source_manager@@M@Z");
-//};
-
-//public: void c_xenon_audio_voice_manager::dispose(void)
-//{
-//    mangled_ppc("?dispose@c_xenon_audio_voice_manager@@QAAXXZ");
-//};
-
-//public: void c_xenon_audio_voice_manager::update_listeners(struct s_platform_sound_listener const *, class c_flags<long, unsigned long, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?update_listeners@c_xenon_audio_voice_manager@@QAAXPBUs_platform_sound_listener@@V?$c_flags@JK$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void copy_to_xaudio_vector(struct _D3DVECTOR &, union vector3d const &)
-//{
-//    mangled_ppc("?copy_to_xaudio_vector@@YAXAAU_D3DVECTOR@@ABTvector3d@@@Z");
-//};
-
-//void copy_to_xaudio_position(struct _D3DVECTOR &, union real_point3d const &)
-//{
-//    mangled_ppc("?copy_to_xaudio_position@@YAXAAU_D3DVECTOR@@ABTreal_point3d@@@Z");
-//};
-
-//public: static void c_xenon_audio_voice_manager::update_voice_status(struct s_platform_sound_status *)
-//{
-//    mangled_ppc("?update_voice_status@c_xenon_audio_voice_manager@@SAXPAUs_platform_sound_status@@@Z");
-//};
-
-//public: static bool c_xenon_audio_voice_manager::voice_is_idle_async(long)
-//{
-//    mangled_ppc("?voice_is_idle_async@c_xenon_audio_voice_manager@@SA_NJ@Z");
-//};
-
-//public: static void c_xenon_audio_voice_manager::voice_initialize_properties(long)
-//{
-//    mangled_ppc("?voice_initialize_properties@c_xenon_audio_voice_manager@@SAXJ@Z");
-//};
-
-//public: void c_xenon_audio_voice_manager::voice_update_properties(long, struct s_platform_sound_voice_update_definition const *, float)
-//{
-//    mangled_ppc("?voice_update_properties@c_xenon_audio_voice_manager@@QAAXJPBUs_platform_sound_voice_update_definition@@M@Z");
-//};
-
-//public: void c_xenon_audio_voice_manager::voice_get_platform_output(long, struct s_xaudio_voice_mix_state const *, struct s_xaudio_voice_setup const *, struct s_xaudio_platform_output *, float *)
-//{
-//    mangled_ppc("?voice_get_platform_output@c_xenon_audio_voice_manager@@QAAXJPBUs_xaudio_voice_mix_state@@PBUs_xaudio_voice_setup@@PAUs_xaudio_platform_output@@PAM@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 212>::set_all(void)
-//{
-//    mangled_ppc("?set_all@?$c_big_flags_typed_no_init@J$0NE@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 4, struct s_default_enum_string_resolver>::test(long) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@JK$03Us_default_enum_string_resolver@@@@QBA_NJ@Z");
-//};
-
-//public: struct X3DAUDIO_LISTENER & s_static_array<struct X3DAUDIO_LISTENER, 4>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@QAAAAUX3DAUDIO_LISTENER@@J@Z");
-//};
-
-//public: struct X3DAUDIO_LISTENER & s_static_array<struct X3DAUDIO_LISTENER, 4>::operator[]<enum e_output_user_index>(enum e_output_user_index)
-//{
-//    mangled_ppc("??$?AW4e_output_user_index@@@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@QAAAAUX3DAUDIO_LISTENER@@W4e_output_user_index@@@Z");
-//};
-
-//public: class c_xaudio_voice_speaker_datum & s_static_array<class c_xaudio_voice_speaker_datum, 212>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Vc_xaudio_voice_speaker_datum@@$0NE@@@QAAAAVc_xaudio_voice_speaker_datum@@J@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 4, struct s_default_enum_string_resolver>::flag_size_type(long)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@JK$03Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//public: static bool s_static_array<struct X3DAUDIO_LISTENER, 4>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct X3DAUDIO_LISTENER, 4>::valid<enum e_output_user_index>(enum e_output_user_index)
-//{
-//    mangled_ppc("??$valid@W4e_output_user_index@@@?$s_static_array@UX3DAUDIO_LISTENER@@$03@@SA_NW4e_output_user_index@@@Z");
-//};
-
-//public: static bool s_static_array<class c_xaudio_voice_speaker_datum, 212>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Vc_xaudio_voice_speaker_datum@@$0NE@@@SA_NJ@Z");
-//};
-
+static void copy_to_xaudio_position(D3DVECTOR & destination, real_point3d const & source)
+{
+    destination.x = source.x;
+    destination.y = source.y;
+    destination.z = source.z;
+}

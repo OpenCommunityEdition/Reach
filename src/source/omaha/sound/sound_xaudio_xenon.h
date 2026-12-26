@@ -100,9 +100,18 @@ enum
     k_maximum_xaudio_source_channels = 6,
     k_maximum_xaudio_sources = 196,
     k_maximum_xaudio_player_voices = 16,
+    k_maximum_xaudio_voices = k_maximum_xaudio_sources + k_maximum_xaudio_player_voices,
 };
 
 /* ---------- definitions */
+
+struct s_platform_sound_listener
+{
+    real_point3d position;
+    vector3d velocity;
+    vector3d forward;
+    vector3d up;
+};
 
 struct s_platform_sound_source_properties
 {
@@ -144,6 +153,7 @@ struct s_platform_sound_status
     c_big_flags<k_maximum_xaudio_sources> available_sources;
     s_static_array<long, k_number_of_sound_channel_types> source_first_indices;
     s_static_array<long, k_number_of_sound_channel_types> source_one_past_last_indices;
+    c_big_flags<k_maximum_xaudio_voices> available_voices;
 };
 
 struct s_platform_sound_player_voice_properties

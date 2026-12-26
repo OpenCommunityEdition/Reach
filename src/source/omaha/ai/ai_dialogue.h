@@ -16,6 +16,8 @@ struct s_vocalization_record
 
 /* ---------- prototypes */
 
+extern void ai_dialogue_type_get_name(short dialogue_type, char * buffer, long buffer_size);
+
 /* ---------- globals */
 
 /* ---------- public code */

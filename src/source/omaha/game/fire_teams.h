@@ -46,7 +46,11 @@ struct fire_team_directive_data
 {
     long target_object_index;
     long m_unknown_04;
+    union
+    {
     unsigned char m_unknown_08[4];
+        long interact_mode;
+    };
 };
 
 struct fire_team_datum

@@ -21,6 +21,7 @@ enum e_tag_field
     _field_char_enum = 10,
     _field_enum = 11,
     _field_long_enum = 12,
+    _field_long_flags = 13,
     _field_word_flags = 14,
     _field_byte_flags = 15,
     _field_point_2d = 16,

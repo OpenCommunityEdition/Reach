@@ -1,0 +1,27 @@
+{
+  "cluster": "rasterizer_synchronization",
+  "description": "CPU and GPU synchronization with frame fences (2 functions, 172B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_synchronization.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_surface_tiling.h",
+    "src/source/omaha/rasterizer/rasterizer_synchronization.h"
+  ],
+  "functions": [
+    {
+      "name": "insert_fence_at_beginning_of_frame@c_cpu_gpu_synchronizer",
+      "symbol": "?insert_fence_at_beginning_of_frame@c_cpu_gpu_synchronizer@@SAXXZ",
+      "rva": "0x82783e40",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_synchronization.cpp"
+    },
+    {
+      "name": "wait_for_gpu_to_catch_up@c_cpu_gpu_synchronizer",
+      "symbol": "?wait_for_gpu_to_catch_up@c_cpu_gpu_synchronizer@@SAXXZ",
+      "rva": "0x82783e98",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_synchronization.cpp"
+    }
+  ]
+}

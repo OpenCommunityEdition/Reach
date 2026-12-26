@@ -1,0 +1,56 @@
+{
+  "cluster": "collision_bsp_physics_definitions",
+  "description": "source/omaha/physics/collision_bsp_physics_definitions.cpp (6 functions, 1628B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_bsp_physics_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/collision_bsp_physics_definitions.h",
+    "src/source/omaha/physics/havok.h",
+    "src/source/omaha/physics/havok_base.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_bsp_physics_build",
+      "symbol": "?collision_bsp_physics_build@@YA_NPAUs_collision_bsp_physics_definition@@_NJPAUs_tag_block@@Vc_collision_bsp_reference@@MJ@Z",
+      "rva": "0x83455c68",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/physics/collision_bsp_physics_definitions.cpp"
+    },
+    {
+      "name": "collision_bsp_physics_fixup",
+      "symbol": "?collision_bsp_physics_fixup@@YA_NPAUs_collision_bsp_physics_definition@@JJPAUs_tag_block@@Vc_collision_bsp_reference@@@Z",
+      "rva": "0x83455fc0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/collision_bsp_physics_definitions.cpp"
+    },
+    {
+      "name": "collision_bsp_physics_fixup",
+      "symbol": "?collision_bsp_physics_fixup@@YAXPAUs_collision_bsp_physics_definition@@JPBVhkpMoppCode@@Vc_collision_bsp_reference@@@Z",
+      "rva": "0x83456090",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/physics/collision_bsp_physics_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_geometry_shape_struct_struct_vtable",
+      "symbol": "??__Ecollision_geometry_shape_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3990",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/collision_bsp_physics_definitions.cpp"
+    },
+    {
+      "name": "__Emopp_bv_tree_shape_struct_struct_vtable",
+      "symbol": "??__Emopp_bv_tree_shape_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd39b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/collision_bsp_physics_definitions.cpp"
+    },
+    {
+      "name": "__Ecollision_bsp_physics_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecollision_bsp_physics_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd39e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp_physics_definitions.cpp"
+    }
+  ]
+}

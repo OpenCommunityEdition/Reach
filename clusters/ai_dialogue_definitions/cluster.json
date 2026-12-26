@@ -1,0 +1,90 @@
+{
+  "cluster": "ai_dialogue_definitions",
+  "description": "source/omaha/ai/ai_dialogue_definitions.cpp (11 functions, 936B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_dialogue.h",
+    "src/source/omaha/ai/ai_dialogue_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "format_pattern_name",
+      "symbol": "?format_pattern_name@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x838ccdd8",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "ai_dialogue_globals_postprocess",
+      "symbol": "?ai_dialogue_globals_postprocess@@YA_NJ_N@Z",
+      "rva": "0x838ccf80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Eresponse_block_struct_definition_vtable_shim",
+      "symbol": "??__Eresponse_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004c08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Evocalization_definitions_block_struct_definition_vtable_shim",
+      "symbol": "??__Evocalization_definitions_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004c40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Evocalization_patterns_block_struct_definition_vtable_shim",
+      "symbol": "??__Evocalization_patterns_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004c78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Edialogue_data_block_struct_definition_vtable_shim",
+      "symbol": "??__Edialogue_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004cb0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Einvoluntary_data_block_struct_definition_vtable_shim",
+      "symbol": "??__Einvoluntary_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004ce8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Epredicted_data_block_struct_definition_vtable_shim",
+      "symbol": "??__Epredicted_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004d20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Edefault_stimulus_suppressor_block_struct_struct_vtable",
+      "symbol": "??__Edefault_stimulus_suppressor_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x85004d58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Eai_dialogue_globals_struct_definition_vtable_shim",
+      "symbol": "??__Eai_dialogue_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004d80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_ai_dialogue_globals_vtable_shim",
+      "symbol": "??__Elegacy_ai_dialogue_globals_vtable_shim@@YAXXZ",
+      "rva": "0x85004db8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_definitions.cpp"
+    }
+  ]
+}

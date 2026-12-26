@@ -2,36 +2,37 @@
 
 #include "blamlib\async_io_file_overlapped_windows.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
 /* ---------- public code */
 
-/* ---------- private code */
+void initialize_simple_overlapped(
+    unsigned long file_offset,
+    unsigned long bytes_to_read,
+    struct _OVERLAPPED * overlapped,
+    s_simple_read_file_ex_overlapped_result * result)
+{
+    overlapped->Offset = file_offset;
+    overlapped->OffsetHigh = 0;
+    overlapped->hEvent = result;
+    result->m_unused = bytes_to_read;
+    result->reset();
+}
 
-/* ---------- reverse engineering */
+void s_simple_read_file_ex_overlapped_result::reset(void)
+{
+    m_completed.set(0);
+}
 
-// void initialize_simple_overlapped(unsigned long, unsigned long, struct _OVERLAPPED *, struct s_simple_read_file_ex_overlapped_result *);
-// public: void s_simple_read_file_ex_overlapped_result::reset(void);
-// void simple_read_file_ex_completion_routine(unsigned long, unsigned long, struct _OVERLAPPED *);
-
-//void initialize_simple_overlapped(unsigned long, unsigned long, struct _OVERLAPPED *, struct s_simple_read_file_ex_overlapped_result *)
-//{
-//    mangled_ppc("?initialize_simple_overlapped@@YAXKKPAU_OVERLAPPED@@PAUs_simple_read_file_ex_overlapped_result@@@Z");
-//};
-
-//public: void s_simple_read_file_ex_overlapped_result::reset(void)
-//{
-//    mangled_ppc("?reset@s_simple_read_file_ex_overlapped_result@@QAAXXZ");
-//};
-
-//void simple_read_file_ex_completion_routine(unsigned long, unsigned long, struct _OVERLAPPED *)
-//{
-//    mangled_ppc("?simple_read_file_ex_completion_routine@@YAXKKPAU_OVERLAPPED@@@Z");
-//};
-
+void WINAPI simple_read_file_ex_completion_routine(
+    unsigned long error_code,
+    unsigned long bytes_transferred,
+    struct _OVERLAPPED * overlapped)
+{
+    s_simple_read_file_ex_overlapped_result * result =
+        static_cast<s_simple_read_file_ex_overlapped_result *>(overlapped->hEvent);
+    if (result)
+    {
+        result->m_error_code = error_code;
+        result->m_bytes_transferred = bytes_transferred;
+        result->m_completed.set(1);
+    }
+}

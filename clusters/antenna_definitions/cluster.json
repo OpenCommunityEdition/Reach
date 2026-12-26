@@ -1,0 +1,45 @@
+{
+  "cluster": "antenna_definitions",
+  "description": "source/omaha/objects/widgets/antenna_definitions.cpp (5 functions, 964B .text)",
+  "tus": [
+    "src/source/omaha/objects/widgets/antenna_definitions.cpp"
+  ],
+  "functions": [
+    {
+      "name": "antenna_postprocess",
+      "symbol": "?antenna_postprocess@@YA_NJPAUantenna_definition@@_N@Z",
+      "rva": "0x84c26a00",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/objects/widgets/antenna_definitions.cpp"
+    },
+    {
+      "name": "antenna_vertex_postprocess",
+      "symbol": "?antenna_vertex_postprocess@@YA_NJPAUantenna_vertex@@_N@Z",
+      "rva": "0x84c26c60",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/objects/widgets/antenna_definitions.cpp"
+    },
+    {
+      "name": "__Eantenna_vertex_block_struct_definition_vtable_shim",
+      "symbol": "??__Eantenna_vertex_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113808",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/antenna_definitions.cpp"
+    },
+    {
+      "name": "__Eantenna_struct_definition_vtable_shim",
+      "symbol": "??__Eantenna_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113840",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/antenna_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_antenna_vtable_shim",
+      "symbol": "??__Elegacy_antenna_vtable_shim@@YAXXZ",
+      "rva": "0x85113878",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/widgets/antenna_definitions.cpp"
+    }
+  ],
+  "headers": []
+}

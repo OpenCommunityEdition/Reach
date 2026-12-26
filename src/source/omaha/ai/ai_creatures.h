@@ -4,11 +4,38 @@
 
 /* ---------- headers */
 
+#include "omaha\objects\objects.h"
+
 /* ---------- constants */
+
+enum e_creature_ai_type
+{
+    _creature_ai_swarm = 0,
+    _creature_ai_flock = 1
+};
 
 /* ---------- definitions */
 
+struct creature_datum
+{
+    unsigned char pad_000[0x1BC];
+    e_creature_ai_type ai_type;
+    object_header_block_reference ai_data;
+};
+
+struct s_swarm_creature_data
+{
+    long swarm_index;
+    long actor_index;
+};
+
 /* ---------- prototypes */
+
+extern long ai_creature_get_actor(long creature_index);
+extern void ai_handle_creature_death(long creature_index, long damage_owner_index, short damage_reporting_info);
+extern void ai_handle_creature_delete(long creature_index);
+extern bool ai_creature_aim_jump(long creature_index, vector3d * aim);
+extern void ai_creature_handle_action_finished(long creature_index, long action, long result);
 
 /* ---------- globals */
 

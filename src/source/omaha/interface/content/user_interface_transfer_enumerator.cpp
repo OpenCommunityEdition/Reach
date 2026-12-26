@@ -1,439 +1,344 @@
 /* ---------- headers */
 
 #include "omaha\interface\content\user_interface_transfer_enumerator.h"
+#include "foundation\baselib\algorithms\qsort.h"
+#include "foundation\baselib\algorithms\binary_search.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\networking\online\files\online_file_transfer_manager.h"
+#include "omaha\saved_games\content\content.h"
+#include "omaha\tag_files\files_windows.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\content\\user_interface_transfer_enumerator.cpp"
 
 /* ---------- prototypes */
 
-/* ---------- globals */
+void sort_transfers_by_importance(c_online_file_transfer * first, c_online_file_transfer * last);
+void sort_transfer_ptrs_by_key(c_online_file_transfer const ** first, c_online_file_transfer const ** last);
+bool compare_transfer_ptrs_sort_by_key(void const * a, void const * b, void const * context);
+c_online_file_transfer const * const * find_transfer_ptr_by_content_item_platform_handle(c_online_file_transfer const * const * first, c_online_file_transfer const * const * last, s_content_item_platform_handle const * content_item_platform_handle);
+long compare_transfer_ptr_search_by_content_item_platform_handle(void const * key, void const * element, void const * context);
+c_online_file_transfer const * const * find_transfer_ptr_by_online_file_metadata(c_online_file_transfer const * const * first, c_online_file_transfer const * const * last, s_online_file_metadata const * online_file_metadata);
+long compare_transfer_ptr_search_by_online_file_metadata(void const * key, void const * element, void const * context);
+c_online_file_transfer const * const * find_transfer_ptr_by_filename(c_online_file_transfer const * const * first, c_online_file_transfer const * const * last, char const * filename);
+long compare_transfer_ptr_search_by_filename(void const * key, void const * element, void const * context);
+
+bool compare_transfers_sort_by_importance(void const * a, void const * b, void const * context);
 
 /* ---------- public code */
 
+c_key::c_key(c_online_file_transfer const * transfer)
+{
+    if (transfer->is_upload())
+    {
+        if (transfer->is_upload_source_file())
+        {
+            m_type = _type_filename;
+            transfer->get_upload_source_filename(&m_filename);
+        }
+        else if (transfer->is_upload_source_content_item())
+        {
+            m_type = _type_container_name;
+            transfer->get_upload_source_content_item_container_name(&m_container_name);
+        }
+    }
+    else if (transfer->is_download())
+    {
+        m_type = _type_file_id;
+        m_file_id = transfer->get_download_file_id();
+    }
+}
+
+c_key::c_key(char const * filename)
+{
+    assert_tag_debug_untracked_jul_11_2011(69, filename);
+    m_type = _type_filename;
+    m_filename.set(filename);
+}
+
+c_key::c_key(s_content_item_platform_handle const * content_item_platform_handle)
+{
+    m_type = _type_container_name;
+    XCONTENT_DATA const * content_data = content_item_platform_handle->content_data.get_const();
+    m_container_name.set_bounded(content_data->szFileName, XCONTENT_MAX_FILENAME_LENGTH);
+}
+
+c_key::c_key(s_online_file_metadata const * online_file_metadata)
+{
+    m_type = _type_file_id;
+    m_file_id = online_file_metadata->general.unique_id;
+}
+
+long c_key::compare(c_key const & other) const
+{
+    long result = m_type - other.m_type;
+    if (result == 0)
+    {
+        switch (m_type)
+        {
+        case _type_filename:
+            result = csstrnicmp(m_filename.get_string(), other.m_filename.get_string(), sizeof(m_filename));
+            break;
+        case _type_container_name:
+            result = strncmp(m_container_name.get_string(), other.m_container_name.get_string(), sizeof(m_container_name));
+            break;
+        case _type_file_id:
+            if (m_file_id < other.m_file_id)
+                result = -1;
+            else if (m_file_id == other.m_file_id)
+                result = 0;
+            else
+                result = 1;
+            break;
+        }
+    }
+    return result;
+}
+
+bool c_ui_transfer_enumerator::update(void)
+{
+    c_online_file_transfer_tracker * tracker = online_file_transfer_tracker_get();
+    unsigned int tracker_token = tracker ? tracker->get_token() : 0;
+    c_online_file_transfer const * current_transfer = online_file_transfer_manager_get_transfer();
+    bool result = false;
+    if (tracker_token != m_tracker_token)
+    {
+        m_tracker_token = tracker_token;
+        ++m_current_token;
+    }
+
+    if (!m_enumerate_task.is_valid())
+    {
+        if (m_enumerated_token != m_current_token && (!tracker || !tracker->is_busy()))
+        {
+            c_controller_interface * controller = VALID_CONTROLLER(m_controller_index) ? controller_get(m_controller_index) : NULL;
+            if (controller && controller->is_signed_in_to_live())
+            {
+                s_file_reference directory_reference;
+                c_static_string<256> user_directory;
+                m_enumerating_token = m_current_token;
+                m_enumerating_transfers.clear();
+                online_file_transfer_get_records_directory_reference(&directory_reference);
+                user_directory.print("%016I64X", controller->get_player_xuid());
+                file_reference_add_directory(&directory_reference, user_directory.get_string());
+                m_enumerate_async.reset(&directory_reference);
+                if (!c_enumerate_async::submit(&m_enumerate_async, &m_enumerating_transfers, &m_cancel, &m_enumerate_task))
+                    generate_event(_event_error, "ui:transfer_enumerator: failed to submit enumerate task");
+            }
+        }
+    }
+    else if (m_enumerate_task.is_busy())
+    {
+        if (m_enumerating_token != m_current_token)
+            m_cancel.set(1);
+    }
+    else if (m_enumerate_task.is_complete() && !m_cancel.peek())
+    {
+        m_enumerated_token = m_enumerating_token;
+        m_transfers = m_enumerating_transfers;
+        sort_transfers_by_importance(m_transfers.begin(), m_transfers.end());
+        m_transfer_pointers.clear();
+        for (c_online_file_transfer * transfer = m_transfers.begin(); transfer != m_transfers.end(); ++transfer)
+            m_transfer_pointers.push_back(&*transfer);
+        sort_transfer_ptrs_by_key(m_transfer_pointers.begin(), m_transfer_pointers.end());
+        m_enumerate_task.reset();
+        result = true;
+    }
+
+    for (c_online_file_transfer * transfer = m_transfers.begin(); transfer != m_transfers.end(); ++transfer)
+    {
+        if (current_transfer && current_transfer->is_valid() && current_transfer->get_id() == transfer->get_id())
+            *transfer = *current_transfer;
+        else
+            transfer->set_status_pending();
+    }
+    return result;
+}
+
+bool c_ui_transfer_enumerator::c_enumerate_async::submit(c_enumerate_async * other, t_transfers * out_transfers, c_synchronized_int32 * cancel, c_async_task<e_async_completion> * out_task)
+{
+    assert_tag_debug_untracked_jul_11_2011(171, other);
+    assert_tag_debug_untracked_jul_11_2011(172, out_transfers);
+    assert_tag_debug_untracked_jul_11_2011(173, out_task);
+    if (cancel)
+        cancel->set(0);
+
+    typedef s_async_indirect_function2<c_enumerate_async, t_transfers *, c_synchronized_int32 *> t_indirect_function;
+    typedef c_async_function2<e_async_completion, t_indirect_function, t_transfers *, c_synchronized_int32 *> t_function;
+    typedef t_function t_make_function(c_enumerate_async *, t_transfers *, c_synchronized_int32 *);
+    return async_function_submit(static_cast<t_make_function *>(&async_function_make<c_enumerate_async, t_transfers *, c_synchronized_int32 *>)(other, out_transfers, cancel),
+        k_transfer_select_async_priority, k_transfer_tracker_async_category, out_task);
+}
+
+void c_ui_transfer_enumerator::c_enumerate_async::reset(s_file_reference const * directory_reference)
+{
+    assert_tag_debug_untracked_jul_11_2011(185, directory_reference);
+    find_files_start(&m_find_file_data, 1, directory_reference);
+}
+
+e_async_completion c_ui_transfer_enumerator::c_enumerate_async::operator()(t_transfers * out_transfers, c_synchronized_int32 * cancel)
+{
+    assert_tag_debug_untracked_jul_11_2011(194, out_transfers);
+    bool done = true;
+    s_file_reference file;
+    if ((!cancel || !cancel->peek()) && find_files_next(&m_find_file_data, &file, NULL))
+    {
+        unsigned long error_code = 0;
+        if (file_open(&file, _permission_read_bit, &error_code))
+        {
+            c_online_file_transfer transfer;
+            if (file_read(&file, sizeof(transfer), true, &transfer) && transfer.is_valid() && !out_transfers->full())
+                out_transfers->push_back(transfer);
+            file_close(&file);
+        }
+        done = false;
+    }
+    if (done)
+        find_files_end(&m_find_file_data);
+    return done ? _async_completion_retry : _async_completion_done;
+}
+
+c_ui_transfer_enumerator::c_ui_transfer_enumerator(void) :
+    m_controller_index(k_no_controller),
+    m_tracker_token(0),
+    m_current_token(0),
+    m_enumerating_token(0),
+    m_enumerated_token(0)
+{
+}
+
+c_ui_transfer_enumerator::c_ui_transfer_enumerator(c_ui_transfer_enumerator const & other) :
+    m_controller_index(other.m_controller_index),
+    m_tracker_token(other.m_tracker_token),
+    m_current_token(other.m_current_token),
+    m_enumerating_token(other.m_enumerating_token),
+    m_enumerated_token(other.m_enumerated_token),
+    m_transfers(other.m_transfers),
+    m_transfer_pointers(other.m_transfer_pointers)
+{
+}
+
+c_ui_transfer_enumerator::~c_ui_transfer_enumerator(void)
+{
+    if (m_enumerate_task.is_busy())
+    {
+        m_cancel.set(1);
+        m_enumerate_task.set_priority(k_transfer_commit_async_priority);
+        m_enumerate_task.yield_until_done();
+    }
+}
+
+void c_ui_transfer_enumerator::set_controller_index(e_controller_index controller_index)
+{
+    if (controller_index != m_controller_index)
+    {
+        m_controller_index = controller_index;
+        ++m_current_token;
+    }
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: c_key::c_key(class c_online_file_transfer const *);
-// public: c_key::c_key(char const *);
-// public: c_key::c_key(struct s_content_item_platform_handle const *);
-// public: c_key::c_key(struct s_online_file_metadata const *);
-// public: long c_key::compare(class c_key const &) const;
-// public: static bool c_ui_transfer_enumerator::c_enumerate_async::submit(class c_ui_transfer_enumerator::c_enumerate_async *, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*, class c_async_task<enum e_async_completion> *);
-// public: void c_ui_transfer_enumerator::c_enumerate_async::reset(struct s_file_reference const *);
-// public: enum e_async_completion c_ui_transfer_enumerator::c_enumerate_async::operator()(class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*);
-// public: c_ui_transfer_enumerator::c_ui_transfer_enumerator(void);
-// public: c_ui_transfer_enumerator::c_ui_transfer_enumerator(class c_ui_transfer_enumerator const &);
-// public: c_ui_transfer_enumerator::~c_ui_transfer_enumerator(void);
-// public: void c_ui_transfer_enumerator::set_controller_index(enum e_controller_index);
-// public: bool c_ui_transfer_enumerator::update(void);
-// public: void c_online_file_transfer::set_status_pending(void);
-// public: class c_online_file_transfer const * c_ui_transfer_enumerator::get_by_filename(char const *) const;
-// public: class c_online_file_transfer const * c_ui_transfer_enumerator::get_by_content_item_platform_handle(struct s_content_item_platform_handle const *) const;
-// public: class c_online_file_transfer const * c_ui_transfer_enumerator::get_by_online_file_metadata(struct s_online_file_metadata const *) const;
-// void sort_transfers_by_importance(class c_online_file_transfer *, class c_online_file_transfer *);
-// bool compare_transfers_sort_by_importance(void const *, void const *, void const *);
-// void sort_transfer_ptrs_by_key(class c_online_file_transfer const **, class c_online_file_transfer const **);
-// bool compare_transfer_ptrs_sort_by_key(void const *, void const *, void const *);
-// class c_online_file_transfer const *const * find_transfer_ptr_by_content_item_platform_handle(class c_online_file_transfer const *const *, class c_online_file_transfer const *const *, struct s_content_item_platform_handle const *);
-// long compare_transfer_ptr_search_by_content_item_platform_handle(void const *, void const *, void const *);
-// class c_online_file_transfer const *const * find_transfer_ptr_by_online_file_metadata(class c_online_file_transfer const *const *, class c_online_file_transfer const *const *, struct s_online_file_metadata const *);
-// long compare_transfer_ptr_search_by_online_file_metadata(void const *, void const *, void const *);
-// class c_online_file_transfer const *const * find_transfer_ptr_by_filename(class c_online_file_transfer const *const *, class c_online_file_transfer const *const *, char const *);
-// long compare_transfer_ptr_search_by_filename(void const *, void const *, void const *);
-// public: bool c_cui_static_vector<class c_online_file_transfer, 16>::full(void) const;
-// public: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::begin(void);
-// public: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::end(void);
-// public: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::begin(void);
-// public: class c_online_file_transfer const *const * c_cui_static_vector<class c_online_file_transfer const *, 16>::begin(void) const;
-// public: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::end(void);
-// public: class c_online_file_transfer const *const * c_cui_static_vector<class c_online_file_transfer const *, 16>::end(void) const;
-// public: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::data(void);
-// public: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::data(void);
-// public: class c_online_file_transfer const *const * c_cui_static_vector<class c_online_file_transfer const *, 16>::data(void) const;
-// public: unsigned int c_cui_static_vector<class c_online_file_transfer const *, 16>::size(void) const;
-// public: c_cui_static_vector<class c_online_file_transfer, 16>::c_cui_static_vector<class c_online_file_transfer, 16>(class c_cui_static_vector<class c_online_file_transfer, 16> const &);
-// public: c_cui_static_vector<class c_online_file_transfer, 16>::c_cui_static_vector<class c_online_file_transfer, 16>(void);
-// public: c_cui_static_vector<class c_online_file_transfer, 16>::~c_cui_static_vector<class c_online_file_transfer, 16>(void);
-// public: class c_cui_static_vector<class c_online_file_transfer, 16> & c_cui_static_vector<class c_online_file_transfer, 16>::operator=(class c_cui_static_vector<class c_online_file_transfer, 16> const &);
-// public: void c_cui_static_vector<class c_online_file_transfer, 16>::push_back(class c_online_file_transfer const &);
-// public: void c_cui_static_vector<class c_online_file_transfer, 16>::clear(void);
-// public: c_cui_static_vector<class c_online_file_transfer const *, 16>::c_cui_static_vector<class c_online_file_transfer const *, 16>(class c_cui_static_vector<class c_online_file_transfer const *, 16> const &);
-// public: c_cui_static_vector<class c_online_file_transfer const *, 16>::c_cui_static_vector<class c_online_file_transfer const *, 16>(void);
-// public: c_cui_static_vector<class c_online_file_transfer const *, 16>::~c_cui_static_vector<class c_online_file_transfer const *, 16>(void);
-// public: void c_cui_static_vector<class c_online_file_transfer const *, 16>::push_back(class c_online_file_transfer const *const &);
-// public: void c_cui_static_vector<class c_online_file_transfer const *, 16>::clear(void);
-// class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> async_function_make<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>(class c_ui_transfer_enumerator::c_enumerate_async *, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*);
-// bool async_function_submit<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_completion> *);
-// public: bool c_cui_static_vector<class c_online_file_transfer, 16>::empty(void) const;
-// public: class c_online_file_transfer const * c_cui_static_vector<class c_online_file_transfer, 16>::begin(void) const;
-// public: class c_online_file_transfer const * c_cui_static_vector<class c_online_file_transfer, 16>::end(void) const;
-// public: class c_online_file_transfer & c_cui_static_vector<class c_online_file_transfer, 16>::at(unsigned int);
-// private: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::get(unsigned int);
-// public: bool c_cui_static_vector<class c_online_file_transfer const *, 16>::empty(void) const;
-// public: bool c_cui_static_vector<class c_online_file_transfer const *, 16>::full(void) const;
-// private: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::get(unsigned int);
-// public: s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>(class c_ui_transfer_enumerator::c_enumerate_async *);
-// public: void c_cui_static_vector<class c_online_file_transfer, 16>::pop_back(void);
-// public: void c_cui_static_vector<class c_online_file_transfer const *, 16>::pop_back(void);
-// public: c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>(struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*);
-// public: static bool s_async_task_functions::submit<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_completion> *);
-// public: static enum e_async_completion s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >::callback(void *);
-// public: s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >(class c_async_task<enum e_async_completion> *, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: enum e_async_completion c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: enum e_async_completion s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::operator()(class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*);
-
-//public: c_key::c_key(class c_online_file_transfer const *)
-//{
-//    mangled_ppc("??0c_key@@QAA@PBVc_online_file_transfer@@@Z");
-//};
-
-//public: c_key::c_key(char const *)
-//{
-//    mangled_ppc("??0c_key@@QAA@PBD@Z");
-//};
-
-//public: c_key::c_key(struct s_content_item_platform_handle const *)
-//{
-//    mangled_ppc("??0c_key@@QAA@PBUs_content_item_platform_handle@@@Z");
-//};
-
-//public: c_key::c_key(struct s_online_file_metadata const *)
-//{
-//    mangled_ppc("??0c_key@@QAA@PBUs_online_file_metadata@@@Z");
-//};
-
-//public: long c_key::compare(class c_key const &) const
-//{
-//    mangled_ppc("?compare@c_key@@QBAJABV1@@Z");
-//};
-
-//public: static bool c_ui_transfer_enumerator::c_enumerate_async::submit(class c_ui_transfer_enumerator::c_enumerate_async *, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*, class c_async_task<enum e_async_completion> *)
-//{
-//    mangled_ppc("?submit@c_enumerate_async@c_ui_transfer_enumerator@@SA_NPAV12@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_completion@@@@@Z");
-//};
-
-//public: void c_ui_transfer_enumerator::c_enumerate_async::reset(struct s_file_reference const *)
-//{
-//    mangled_ppc("?reset@c_enumerate_async@c_ui_transfer_enumerator@@QAAXPBUs_file_reference@@@Z");
-//};
-
-//public: enum e_async_completion c_ui_transfer_enumerator::c_enumerate_async::operator()(class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??Rc_enumerate_async@c_ui_transfer_enumerator@@QAA?AW4e_async_completion@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: c_ui_transfer_enumerator::c_ui_transfer_enumerator(void)
-//{
-//    mangled_ppc("??0c_ui_transfer_enumerator@@QAA@XZ");
-//};
-
-//public: c_ui_transfer_enumerator::c_ui_transfer_enumerator(class c_ui_transfer_enumerator const &)
-//{
-//    mangled_ppc("??0c_ui_transfer_enumerator@@QAA@ABV0@@Z");
-//};
-
-//public: c_ui_transfer_enumerator::~c_ui_transfer_enumerator(void)
-//{
-//    mangled_ppc("??1c_ui_transfer_enumerator@@QAA@XZ");
-//};
-
-//public: void c_ui_transfer_enumerator::set_controller_index(enum e_controller_index)
-//{
-//    mangled_ppc("?set_controller_index@c_ui_transfer_enumerator@@QAAXW4e_controller_index@@@Z");
-//};
-
-//public: bool c_ui_transfer_enumerator::update(void)
-//{
-//    mangled_ppc("?update@c_ui_transfer_enumerator@@QAA_NXZ");
-//};
-
-//public: void c_online_file_transfer::set_status_pending(void)
-//{
-//    mangled_ppc("?set_status_pending@c_online_file_transfer@@QAAXXZ");
-//};
-
-//public: class c_online_file_transfer const * c_ui_transfer_enumerator::get_by_filename(char const *) const
-//{
-//    mangled_ppc("?get_by_filename@c_ui_transfer_enumerator@@QBAPBVc_online_file_transfer@@PBD@Z");
-//};
-
-//public: class c_online_file_transfer const * c_ui_transfer_enumerator::get_by_content_item_platform_handle(struct s_content_item_platform_handle const *) const
-//{
-//    mangled_ppc("?get_by_content_item_platform_handle@c_ui_transfer_enumerator@@QBAPBVc_online_file_transfer@@PBUs_content_item_platform_handle@@@Z");
-//};
-
-//public: class c_online_file_transfer const * c_ui_transfer_enumerator::get_by_online_file_metadata(struct s_online_file_metadata const *) const
-//{
-//    mangled_ppc("?get_by_online_file_metadata@c_ui_transfer_enumerator@@QBAPBVc_online_file_transfer@@PBUs_online_file_metadata@@@Z");
-//};
-
-//void sort_transfers_by_importance(class c_online_file_transfer *, class c_online_file_transfer *)
-//{
-//    mangled_ppc("?sort_transfers_by_importance@@YAXPAVc_online_file_transfer@@0@Z");
-//};
-
-//bool compare_transfers_sort_by_importance(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_transfers_sort_by_importance@@YA_NPBX00@Z");
-//};
-
-//void sort_transfer_ptrs_by_key(class c_online_file_transfer const **, class c_online_file_transfer const **)
-//{
-//    mangled_ppc("?sort_transfer_ptrs_by_key@@YAXPAPBVc_online_file_transfer@@0@Z");
-//};
-
-//bool compare_transfer_ptrs_sort_by_key(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_transfer_ptrs_sort_by_key@@YA_NPBX00@Z");
-//};
-
-//class c_online_file_transfer const *const * find_transfer_ptr_by_content_item_platform_handle(class c_online_file_transfer const *const *, class c_online_file_transfer const *const *, struct s_content_item_platform_handle const *)
-//{
-//    mangled_ppc("?find_transfer_ptr_by_content_item_platform_handle@@YAPBQBVc_online_file_transfer@@PBQBV1@0PBUs_content_item_platform_handle@@@Z");
-//};
-
-//long compare_transfer_ptr_search_by_content_item_platform_handle(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_transfer_ptr_search_by_content_item_platform_handle@@YAJPBX00@Z");
-//};
-
-//class c_online_file_transfer const *const * find_transfer_ptr_by_online_file_metadata(class c_online_file_transfer const *const *, class c_online_file_transfer const *const *, struct s_online_file_metadata const *)
-//{
-//    mangled_ppc("?find_transfer_ptr_by_online_file_metadata@@YAPBQBVc_online_file_transfer@@PBQBV1@0PBUs_online_file_metadata@@@Z");
-//};
-
-//long compare_transfer_ptr_search_by_online_file_metadata(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_transfer_ptr_search_by_online_file_metadata@@YAJPBX00@Z");
-//};
-
-//class c_online_file_transfer const *const * find_transfer_ptr_by_filename(class c_online_file_transfer const *const *, class c_online_file_transfer const *const *, char const *)
-//{
-//    mangled_ppc("?find_transfer_ptr_by_filename@@YAPBQBVc_online_file_transfer@@PBQBV1@0PBD@Z");
-//};
-
-//long compare_transfer_ptr_search_by_filename(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_transfer_ptr_search_by_filename@@YAJPBX00@Z");
-//};
-
-//public: bool c_cui_static_vector<class c_online_file_transfer, 16>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QBA_NXZ");
-//};
-
-//public: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAPAVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::end(void)
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAPAVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAAPAPBVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer const *const * c_cui_static_vector<class c_online_file_transfer const *, 16>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QBAPBQBVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::end(void)
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAAPAPBVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer const *const * c_cui_static_vector<class c_online_file_transfer const *, 16>::end(void) const
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QBAPBQBVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::data(void)
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAPAVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::data(void)
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAAPAPBVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer const *const * c_cui_static_vector<class c_online_file_transfer const *, 16>::data(void) const
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QBAPBQBVc_online_file_transfer@@XZ");
-//};
-
-//public: unsigned int c_cui_static_vector<class c_online_file_transfer const *, 16>::size(void) const
-//{
-//    mangled_ppc("?size@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QBAIXZ");
-//};
-
-//public: c_cui_static_vector<class c_online_file_transfer, 16>::c_cui_static_vector<class c_online_file_transfer, 16>(class c_cui_static_vector<class c_online_file_transfer, 16> const &)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAA@ABV0@@Z");
-//};
-
-//public: c_cui_static_vector<class c_online_file_transfer, 16>::c_cui_static_vector<class c_online_file_transfer, 16>(void)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAA@XZ");
-//};
-
-//public: c_cui_static_vector<class c_online_file_transfer, 16>::~c_cui_static_vector<class c_online_file_transfer, 16>(void)
-//{
-//    mangled_ppc("??1?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAA@XZ");
-//};
-
-//public: class c_cui_static_vector<class c_online_file_transfer, 16> & c_cui_static_vector<class c_online_file_transfer, 16>::operator=(class c_cui_static_vector<class c_online_file_transfer, 16> const &)
-//{
-//    mangled_ppc("??4?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAAAV0@ABV0@@Z");
-//};
-
-//public: void c_cui_static_vector<class c_online_file_transfer, 16>::push_back(class c_online_file_transfer const &)
-//{
-//    mangled_ppc("?push_back@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAXABVc_online_file_transfer@@@Z");
-//};
-
-//public: void c_cui_static_vector<class c_online_file_transfer, 16>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAXXZ");
-//};
-
-//public: c_cui_static_vector<class c_online_file_transfer const *, 16>::c_cui_static_vector<class c_online_file_transfer const *, 16>(class c_cui_static_vector<class c_online_file_transfer const *, 16> const &)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAA@ABV0@@Z");
-//};
-
-//public: c_cui_static_vector<class c_online_file_transfer const *, 16>::c_cui_static_vector<class c_online_file_transfer const *, 16>(void)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAA@XZ");
-//};
-
-//public: c_cui_static_vector<class c_online_file_transfer const *, 16>::~c_cui_static_vector<class c_online_file_transfer const *, 16>(void)
-//{
-//    mangled_ppc("??1?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAA@XZ");
-//};
-
-//public: void c_cui_static_vector<class c_online_file_transfer const *, 16>::push_back(class c_online_file_transfer const *const &)
-//{
-//    mangled_ppc("?push_back@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAAXABQBVc_online_file_transfer@@@Z");
-//};
-
-//public: void c_cui_static_vector<class c_online_file_transfer const *, 16>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAAXXZ");
-//};
-
-//class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> async_function_make<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>(class c_ui_transfer_enumerator::c_enumerate_async *, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??$async_function_make@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAVc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@Z");
-//};
-
-//bool async_function_submit<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_completion> *)
-//{
-//    mangled_ppc("??$async_function_submit@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z");
-//};
-
-//public: bool c_cui_static_vector<class c_online_file_transfer, 16>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QBA_NXZ");
-//};
-
-//public: class c_online_file_transfer const * c_cui_static_vector<class c_online_file_transfer, 16>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QBAPBVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer const * c_cui_static_vector<class c_online_file_transfer, 16>::end(void) const
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QBAPBVc_online_file_transfer@@XZ");
-//};
-
-//public: class c_online_file_transfer & c_cui_static_vector<class c_online_file_transfer, 16>::at(unsigned int)
-//{
-//    mangled_ppc("?at@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAAAVc_online_file_transfer@@I@Z");
-//};
-
-//private: class c_online_file_transfer * c_cui_static_vector<class c_online_file_transfer, 16>::get(unsigned int)
-//{
-//    mangled_ppc("?get@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@AAAPAVc_online_file_transfer@@I@Z");
-//};
-
-//public: bool c_cui_static_vector<class c_online_file_transfer const *, 16>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QBA_NXZ");
-//};
-
-//public: bool c_cui_static_vector<class c_online_file_transfer const *, 16>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QBA_NXZ");
-//};
-
-//private: class c_online_file_transfer const ** c_cui_static_vector<class c_online_file_transfer const *, 16>::get(unsigned int)
-//{
-//    mangled_ppc("?get@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@AAAPAPBVc_online_file_transfer@@I@Z");
-//};
-
-//public: s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>(class c_ui_transfer_enumerator::c_enumerate_async *)
-//{
-//    mangled_ppc("??0?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@QAA@PAVc_enumerate_async@c_ui_transfer_enumerator@@@Z");
-//};
-
-//public: void c_cui_static_vector<class c_online_file_transfer, 16>::pop_back(void)
-//{
-//    mangled_ppc("?pop_back@?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@QAAXXZ");
-//};
-
-//public: void c_cui_static_vector<class c_online_file_transfer const *, 16>::pop_back(void)
-//{
-//    mangled_ppc("?pop_back@?$c_cui_static_vector@PBVc_online_file_transfer@@$0BA@@@QAAXXZ");
-//};
-
-//public: c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>(struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??0?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: static bool s_async_task_functions::submit<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_completion> *)
-//{
-//    mangled_ppc("??$submit@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> >(class c_async_task<enum e_async_completion> *, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_completion@@@@ABV?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: enum e_async_completion c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_completion@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_completion, class c_async_function2<enum e_async_completion, struct s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_function2@W4e_async_completion@@U?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: enum e_async_completion s_async_indirect_function2<class c_ui_transfer_enumerator::c_enumerate_async, class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*>::operator()(class c_cui_static_vector<class c_online_file_transfer, 16> *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??R?$s_async_indirect_function2@Vc_enumerate_async@c_ui_transfer_enumerator@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_completion@@PAV?$c_cui_static_vector@Vc_online_file_transfer@@$0BA@@@PAVc_synchronized_int32@@@Z");
-//};
-
+void sort_transfers_by_importance(c_online_file_transfer * first, c_online_file_transfer * last)
+{
+    assert_tag_debug_untracked_jul_11_2011(419, first <= last);
+    unsigned int count = last - first;
+    if (count > 1)
+        qsort_elements(first, count, sizeof(*first), compare_transfers_sort_by_importance, NULL);
+}
+
+bool compare_transfers_sort_by_importance(void const * a, void const * b, void const * context)
+{
+    c_online_file_transfer const * transfer_a = static_cast<c_online_file_transfer const *>(a);
+    c_online_file_transfer const * transfer_b = static_cast<c_online_file_transfer const *>(b);
+    return !(*transfer_a < *transfer_b);
+}
+
+void sort_transfer_ptrs_by_key(c_online_file_transfer const ** first, c_online_file_transfer const ** last)
+{
+    assert_tag_debug_untracked_jul_11_2011(490, first <= last);
+    unsigned int count = last - first;
+    if (count > 1)
+        qsort_elements(first, count, sizeof(*first), compare_transfer_ptrs_sort_by_key, NULL);
+}
+
+bool compare_transfer_ptrs_sort_by_key(void const * a, void const * b, void const * context)
+{
+    c_online_file_transfer const * const * first = static_cast<c_online_file_transfer const * const *>(a);
+    c_online_file_transfer const * const * second = static_cast<c_online_file_transfer const * const *>(b);
+    c_key first_key(*first);
+    c_key second_key(*second);
+    return first_key.compare(second_key) > 0;
+}
+
+c_online_file_transfer const * c_ui_transfer_enumerator::get_by_content_item_platform_handle(s_content_item_platform_handle const * content_item_platform_handle) const
+{
+    assert_tag_debug_untracked_jul_11_2011(383, content_item_platform_handle);
+    c_online_file_transfer const * const * result = find_transfer_ptr_by_content_item_platform_handle(m_transfer_pointers.begin(), m_transfer_pointers.end(), content_item_platform_handle);
+    return result != m_transfer_pointers.end() ? *result : NULL;
+}
+
+c_online_file_transfer const * const * find_transfer_ptr_by_content_item_platform_handle(c_online_file_transfer const * const * first, c_online_file_transfer const * const * last, s_content_item_platform_handle const * content_item_platform_handle)
+{
+    assert_tag_debug_untracked_jul_11_2011(505, first <= last);
+    long index = binary_search_elements(content_item_platform_handle, first, last - first, sizeof(*first), compare_transfer_ptr_search_by_content_item_platform_handle, NULL);
+    return index != NONE ? first + index : last;
+}
+
+long compare_transfer_ptr_search_by_content_item_platform_handle(void const * key, void const * element, void const * context)
+{
+    s_content_item_platform_handle const * content_item_platform_handle = static_cast<s_content_item_platform_handle const *>(key);
+    c_online_file_transfer const * const * transfer = static_cast<c_online_file_transfer const * const *>(element);
+    c_key left_key(content_item_platform_handle);
+    c_key right_key(*transfer);
+    return left_key.compare(right_key);
+}
+
+c_online_file_transfer const * c_ui_transfer_enumerator::get_by_online_file_metadata(s_online_file_metadata const * online_file_metadata) const
+{
+    assert_tag_debug_untracked_jul_11_2011(394, online_file_metadata);
+    c_online_file_transfer const * const * result = find_transfer_ptr_by_online_file_metadata(m_transfer_pointers.begin(), m_transfer_pointers.end(), online_file_metadata);
+    return result != m_transfer_pointers.end() ? *result : NULL;
+}
+
+c_online_file_transfer const * const * find_transfer_ptr_by_online_file_metadata(c_online_file_transfer const * const * first, c_online_file_transfer const * const * last, s_online_file_metadata const * online_file_metadata)
+{
+    assert_tag_debug_untracked_jul_11_2011(518, first <= last);
+    long index = binary_search_elements(online_file_metadata, first, last - first, sizeof(*first), compare_transfer_ptr_search_by_online_file_metadata, NULL);
+    return index != NONE ? first + index : last;
+}
+
+long compare_transfer_ptr_search_by_online_file_metadata(void const * key, void const * element, void const * context)
+{
+    s_online_file_metadata const * metadata = static_cast<s_online_file_metadata const *>(key);
+    c_online_file_transfer const * const * transfer = static_cast<c_online_file_transfer const * const *>(element);
+    c_key left_key(metadata);
+    c_key right_key(*transfer);
+    return left_key.compare(right_key);
+}
+
+c_online_file_transfer const * c_ui_transfer_enumerator::get_by_filename(char const * filename) const
+{
+    assert_tag_debug_untracked_jul_11_2011(372, filename);
+    c_online_file_transfer const * const * result = find_transfer_ptr_by_filename(m_transfer_pointers.begin(), m_transfer_pointers.end(), filename);
+    return result != m_transfer_pointers.end() ? *result : NULL;
+}
+
+c_online_file_transfer const * const * find_transfer_ptr_by_filename(c_online_file_transfer const * const * first, c_online_file_transfer const * const * last, char const * filename)
+{
+    assert_tag_debug_untracked_jul_11_2011(531, first <= last);
+    long index = binary_search_elements(filename, first, last - first, sizeof(*first), compare_transfer_ptr_search_by_filename, NULL);
+    return index != NONE ? first + index : last;
+}
+
+long compare_transfer_ptr_search_by_filename(void const * key, void const * element, void const * context)
+{
+    char const * filename = static_cast<char const *>(key);
+    c_online_file_transfer const * const * transfer = static_cast<c_online_file_transfer const * const *>(element);
+    c_key left_key(filename);
+    c_key right_key(*transfer);
+    return left_key.compare(right_key);
+}

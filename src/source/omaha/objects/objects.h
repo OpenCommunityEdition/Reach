@@ -45,6 +45,7 @@ enum e_object_damage_flags
 
 enum e_object_physics_flags
 {
+    _object_accepted_local_physics_bit = 3,
     _object_physics_frozen_bit = 6,
     _object_connected_to_physics_bit = 8,
     _object_physics_in_soft_ceiling_bit = 20,
@@ -421,6 +422,7 @@ extern bool object_force_inside_bsp(long object_index, real_point3d const * know
 extern void object_override_set_shader(long object_index, long shader_definition_index);
 extern void object_set_region_permutation_direct(long object_index, long region_name, long permutation_name, bool recursive);
 extern void object_set_velocities(long object_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
+extern void object_set_desired_velocities(long object_index, vector3d const * linear_velocity, vector3d const * angular_velocity, bool remain_active);
 extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
 extern long unit_get_current_or_last_weak_player_index(long unit_index);
 

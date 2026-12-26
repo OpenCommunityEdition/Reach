@@ -1,0 +1,62 @@
+{
+  "cluster": "damage_effect_obstacles",
+  "description": "source/omaha/ai/damage_effect_obstacles.cpp (7 functions, 1900B .text)",
+  "tus": [
+    "src/source/omaha/ai/damage_effect_obstacles.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/damage_effect_obstacles.h",
+    "src/source/omaha/ai/path_obstacles.h"
+  ],
+  "functions": [
+    {
+      "name": "c_damage_effect_obstacles_ctor",
+      "symbol": "??0c_damage_effect_obstacles@@QAA@XZ",
+      "rva": "0x838e7118",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/damage_effect_obstacles.cpp"
+    },
+    {
+      "name": "add_effect@c_damage_effect_obstacles",
+      "symbol": "?add_effect@c_damage_effect_obstacles@@QAAXPBTreal_point3d@@M@Z",
+      "rva": "0x838e7160",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/ai/damage_effect_obstacles.cpp"
+    },
+    {
+      "name": "effect_score_obstacle@c_damage_effect_obstacles",
+      "symbol": "?effect_score_obstacle@c_damage_effect_obstacles@@AAA?BMPBTreal_point3d@@MF@Z",
+      "rva": "0x838e7268",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/ai/damage_effect_obstacles.cpp"
+    },
+    {
+      "name": "effect_add_to_obstacle@c_damage_effect_obstacles",
+      "symbol": "?effect_add_to_obstacle@c_damage_effect_obstacles@@AAAXPBTreal_point3d@@MF@Z",
+      "rva": "0x838e74c0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/ai/damage_effect_obstacles.cpp"
+    },
+    {
+      "name": "effect_create_new_obstacle@c_damage_effect_obstacles",
+      "symbol": "?effect_create_new_obstacle@c_damage_effect_obstacles@@AAAXPBTreal_point3d@@M@Z",
+      "rva": "0x838e7580",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/ai/damage_effect_obstacles.cpp"
+    },
+    {
+      "name": "debug_render@c_damage_effect_obstacles",
+      "symbol": "?debug_render@c_damage_effect_obstacles@@QAAXXZ",
+      "rva": "0x838e7730",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/ai/damage_effect_obstacles.cpp"
+    },
+    {
+      "name": "get_effect_obstacles_in_sphere@c_damage_effect_obstacles",
+      "symbol": "?get_effect_obstacles_in_sphere@c_damage_effect_obstacles@@QAAXPAUobstacles@@PBTreal_point3d@@M@Z",
+      "rva": "0x838e77c8",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/ai/damage_effect_obstacles.cpp"
+    }
+  ]
+}

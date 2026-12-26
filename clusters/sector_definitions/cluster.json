@@ -1,0 +1,161 @@
+{
+  "cluster": "sector_definitions",
+  "description": "Pathfinding sector jump-seam block resolution and tag metadata initializers (21 functions, 1392B .text)",
+  "tus": [
+    "src/source/omaha/ai/sector_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_hint_definitions.h",
+    "src/source/omaha/ai/sector_definitions.h",
+    "src/source/omaha/tag_files/tag_field_locator.h"
+  ],
+  "functions": [
+    {
+      "name": "custom_jump_seam_block_search",
+      "symbol": "?custom_jump_seam_block_search@@YA_NJPBUs_tag_field@@PBX1_JPAUs_tag_block_resolve_custom_result@@@Z",
+      "rva": "0x838eb710",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "custom_jump_seam_block_matches",
+      "symbol": "?custom_jump_seam_block_matches@@YA_NPBUs_tag_field@@PBUs_tag_block_definition@@@Z",
+      "rva": "0x838eb848",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x850068a8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x850068d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x85006908",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Esector_link_block_struct_definition_vtable_shim",
+      "symbol": "??__Esector_link_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Esector_vertex_block_struct_definition_vtable_shim",
+      "symbol": "??__Esector_vertex_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006970",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Esector_block_struct_definition_vtable_shim",
+      "symbol": "??__Esector_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x850069a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Eref_block_struct_definition_vtable_shim",
+      "symbol": "??__Eref_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x850069e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Esector_bsp2d_nodes_block_struct_definition_vtable_shim",
+      "symbol": "??__Esector_bsp2d_nodes_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006a18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Esurface_flags_block_struct_definition_vtable_shim",
+      "symbol": "??__Esurface_flags_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006a50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Eenvironment_object_bsp_refs_struct_definition_vtable_shim",
+      "symbol": "??__Eenvironment_object_bsp_refs_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006a88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Eenvironment_object_refs_struct_definition_vtable_shim",
+      "symbol": "??__Eenvironment_object_refs_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006ac0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Einstanced_geometry_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Einstanced_geometry_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006af8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Egiant_pathfinding_data_block_struct_definition_vtable_shim",
+      "symbol": "??__Egiant_pathfinding_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006b30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Epf_seam_link_block_struct_definition_vtable_shim",
+      "symbol": "??__Epf_seam_link_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006b68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Epf_seam_block_struct_definition_vtable_shim",
+      "symbol": "??__Epf_seam_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006ba0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Epf_jump_index_block_struct_definition_vtable_shim",
+      "symbol": "??__Epf_jump_index_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006bd8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Epf_jump_seam_block_struct_definition_vtable_shim",
+      "symbol": "??__Epf_jump_seam_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006c10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Epf_door_block_struct_definition_vtable_shim",
+      "symbol": "??__Epf_door_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006c48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    },
+    {
+      "name": "__Epathfinding_data_block_struct_definition_vtable_shim",
+      "symbol": "??__Epathfinding_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85006c80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/sector_definitions.cpp"
+    }
+  ]
+}

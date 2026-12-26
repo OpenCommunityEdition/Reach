@@ -1,0 +1,24 @@
+{
+  "cluster": "damage_reporting",
+  "description": "source/omaha/objects/damage_reporting.cpp (2 functions, 460B .text)",
+  "tus": [
+    "src/source/omaha/objects/damage_reporting.cpp"
+  ],
+  "functions": [
+    {
+      "name": "damage_reporting_get_breakdown_type",
+      "symbol": "?damage_reporting_get_breakdown_type@@YA?AW4e_damage_reporting_breakdown_type@@W4e_damage_reporting_type@@@Z",
+      "rva": "0x82c84fd8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/objects/damage_reporting.cpp"
+    },
+    {
+      "name": "damage_reporting_get_description",
+      "symbol": "?damage_reporting_get_description@@YAXABUs_damage_reporting_info@@PADJ@Z",
+      "rva": "0x82c85020",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/objects/damage_reporting.cpp"
+    }
+  ],
+  "headers": []
+}

@@ -1,0 +1,55 @@
+{
+  "cluster": "vehicle_engine_definitions",
+  "description": "source/omaha/units/vehicle_engine_definitions.cpp (6 functions, 636B .text)",
+  "tus": [
+    "src/source/omaha/units/vehicle_engine_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/object_definitions.h",
+    "src/source/omaha/units/vehicle_engine_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "format_gear_function",
+      "symbol": "?format_gear_function@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82cf6d60",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/vehicle_engine_definitions.cpp"
+    },
+    {
+      "name": "load_and_cruise_format_block_proc",
+      "symbol": "?load_and_cruise_format_block_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82cf6dd8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/units/vehicle_engine_definitions.cpp"
+    },
+    {
+      "name": "__Etorque_curve_struct_vtable_shim",
+      "symbol": "??__Etorque_curve_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b1d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_engine_definitions.cpp"
+    },
+    {
+      "name": "__Egear_block_struct_definition_vtable_shim",
+      "symbol": "??__Egear_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b210",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_engine_definitions.cpp"
+    },
+    {
+      "name": "__Eload_and_cruise_block_struct_definition_vtable_shim",
+      "symbol": "??__Eload_and_cruise_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b248",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_engine_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_vehicle_engine_struct_vtable_shim",
+      "symbol": "??__Eglobal_vehicle_engine_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b280",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_engine_definitions.cpp"
+    }
+  ]
+}

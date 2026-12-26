@@ -1,0 +1,47 @@
+{
+  "cluster": "optional_cache_constants",
+  "description": "source/omaha/cache/optional_cache_constants.cpp (5 functions, 892B .text)",
+  "tus": [
+    "src/source/omaha/cache/optional_cache_constants.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/optional_cache_constants.h"
+  ],
+  "functions": [
+    {
+      "name": "optional_cache_calculate_priority_sizes",
+      "symbol": "?optional_cache_calculate_priority_sizes@@YAXPBV?$s_static_array@Us_optional_cache_user_memory_configuration@@$05@@PAUs_optional_cache_priority_sizes@@@Z",
+      "rva": "0x83611830",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/cache/optional_cache_constants.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@K$02@@QAAXABK@Z",
+      "rva": "0x83611a18",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cache/optional_cache_constants.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_optional_cache_user_memory_configuration@@$05@@QBAABUs_optional_cache_user_memory_configuration@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_optional_cache_user_memory_configuration@@$05@@QBAABUs_optional_cache_user_memory_configuration@@J@Z",
+      "rva": "0x83611a68",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/optional_cache_constants.cpp"
+    },
+    {
+      "name": "??$?AW4e_optional_cache_user_priority@@@?$s_static_array@K$02@@QAAAAKW4e_optional_cache_user_priority@@@Z",
+      "symbol": "??$?AW4e_optional_cache_user_priority@@@?$s_static_array@K$02@@QAAAAKW4e_optional_cache_user_priority@@@Z",
+      "rva": "0x83611af0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cache/optional_cache_constants.cpp"
+    },
+    {
+      "name": "valid@W4e_optional_cache_user_priority",
+      "symbol": "??$valid@W4e_optional_cache_user_priority@@@?$s_static_array@K$02@@SA_NW4e_optional_cache_user_priority@@@Z",
+      "rva": "0x83611b78",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/optional_cache_constants.cpp"
+    }
+  ]
+}

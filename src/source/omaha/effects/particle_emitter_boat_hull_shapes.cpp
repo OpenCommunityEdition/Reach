@@ -2,6 +2,8 @@
 
 #include "omaha\effects\particle_emitter_boat_hull_shapes.h"
 
+#include "omaha\tag_files\tag_group_definitions.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,17 +12,26 @@
 
 /* ---------- globals */
 
+static s_tag_struct_legacy_vtable const particle_emitter_boat_hull_group_block_struct_definition_legacy_vtable = {};
+static s_tag_struct_manual_fixup_definition const particle_emitter_boat_hull_group_block_struct_definition_manual_fixup = {};
+static c_legacy_tag_struct_vtable_shim particle_emitter_boat_hull_group_block_struct_definition_vtable_shim(
+    &particle_emitter_boat_hull_group_block_struct_definition_legacy_vtable,
+    &particle_emitter_boat_hull_group_block_struct_definition_manual_fixup);
+
+static s_tag_struct_legacy_vtable const particle_emitter_boat_hull_shape_struct_definition_legacy_vtable = {};
+static s_tag_struct_manual_fixup_definition const particle_emitter_boat_hull_shape_struct_definition_manual_fixup = {};
+static c_legacy_tag_struct_vtable_shim particle_emitter_boat_hull_shape_struct_definition_vtable_shim(
+    &particle_emitter_boat_hull_shape_struct_definition_legacy_vtable,
+    &particle_emitter_boat_hull_shape_struct_definition_manual_fixup);
+
+s_tag_group_legacy_vtable legacy_particle_emitter_boat_hull_shape_vtable;
+s_tag_group_stream_definition legacy_particle_emitter_boat_hull_shape_stream_definition;
+s_tag_group_sync_definition legacy_particle_emitter_boat_hull_shape_xsync_declaration;
+c_legacy_tag_group_vtable_shim legacy_particle_emitter_boat_hull_shape_vtable_shim(
+    &legacy_particle_emitter_boat_hull_shape_vtable,
+    &legacy_particle_emitter_boat_hull_shape_stream_definition,
+    &legacy_particle_emitter_boat_hull_shape_xsync_declaration);
+
 /* ---------- public code */
 
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_tag_reference_definition particle_emitter_boat_hull_shape_reference; // "?particle_emitter_boat_hull_shape_reference@@3Us_tag_reference_definition@@A"
-// struct s_tag_block_definition particle_emitter_boat_hull_shape_block; // "?particle_emitter_boat_hull_shape_block@@3Us_tag_block_definition@@A"
-// struct s_tag_group particle_emitter_boat_hull_shape_group; // "?particle_emitter_boat_hull_shape_group@@3Us_tag_group@@A"
-// struct s_tag_group_legacy_vtable legacy_particle_emitter_boat_hull_shape_vtable; // "?legacy_particle_emitter_boat_hull_shape_vtable@@3Us_tag_group_legacy_vtable@@A"
-// struct s_tag_group_stream_definition legacy_particle_emitter_boat_hull_shape_stream_definition; // "?legacy_particle_emitter_boat_hull_shape_stream_definition@@3Us_tag_group_stream_definition@@A"
-// struct s_tag_group_sync_definition legacy_particle_emitter_boat_hull_shape_xsync_declaration; // "?legacy_particle_emitter_boat_hull_shape_xsync_declaration@@3Us_tag_group_sync_definition@@A"
-// class c_legacy_tag_group_vtable_shim legacy_particle_emitter_boat_hull_shape_vtable_shim; // "?legacy_particle_emitter_boat_hull_shape_vtable_shim@@3Vc_legacy_tag_group_vtable_shim@@A"
-

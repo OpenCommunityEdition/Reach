@@ -2,50 +2,25 @@
 
 #include "blamlib\scenario_resource_prediction.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\cache\predicted_resources.h"
 
 /* ---------- globals */
 
+c_scenario_tag_resource_prediction_filter g_scenario_prediction_filter;
+
 /* ---------- public code */
 
-/* ---------- private code */
+void scenario_resource_prediction_initialize(void)
+{
+    tag_resources_set_prediction_filter(&g_scenario_prediction_filter);
+}
 
-/* ---------- reverse engineering */
+void scenario_resource_prediction_dispose(void)
+{
+    tag_resources_set_prediction_filter(NULL);
+}
 
-// class c_scenario_tag_resource_prediction_filter g_scenario_prediction_filter; // "?g_scenario_prediction_filter@@3Vc_scenario_tag_resource_prediction_filter@@A"
-
-// void scenario_resource_prediction_initialize(void);
-// void scenario_resource_prediction_dispose(void);
-// public: c_scenario_tag_resource_prediction_filter::c_scenario_tag_resource_prediction_filter(void);
-// public: virtual bool c_scenario_tag_resource_prediction_filter::should_predict_through_tag(long);
-// public: c_tag_resource_prediction_filter::c_tag_resource_prediction_filter(void);
-
-//void scenario_resource_prediction_initialize(void)
-//{
-//    mangled_ppc("?scenario_resource_prediction_initialize@@YAXXZ");
-//};
-
-//void scenario_resource_prediction_dispose(void)
-//{
-//    mangled_ppc("?scenario_resource_prediction_dispose@@YAXXZ");
-//};
-
-//public: c_scenario_tag_resource_prediction_filter::c_scenario_tag_resource_prediction_filter(void)
-//{
-//    mangled_ppc("??0c_scenario_tag_resource_prediction_filter@@QAA@XZ");
-//};
-
-//public: virtual bool c_scenario_tag_resource_prediction_filter::should_predict_through_tag(long)
-//{
-//    mangled_ppc("?should_predict_through_tag@c_scenario_tag_resource_prediction_filter@@UAA_NJ@Z");
-//};
-
-//public: c_tag_resource_prediction_filter::c_tag_resource_prediction_filter(void)
-//{
-//    mangled_ppc("??0c_tag_resource_prediction_filter@@QAA@XZ");
-//};
-
+bool c_scenario_tag_resource_prediction_filter::should_predict_through_tag(long tag_index)
+{
+    return predicted_resources_can_predict_through_tag(tag_index);
+}

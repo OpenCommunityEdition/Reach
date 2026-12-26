@@ -138,6 +138,7 @@ public:
     static bool compare_quantized_reals(float a, float b, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints, bool unknown);
     void write_vector(char const * name, vector3d const * vector, float minimum_magnitude, float maximum_magnitude, long magnitude_size_in_bits, long direction_size_in_bits);
     void read_vector(char const * name, vector3d * vector, float minimum_magnitude, float maximum_magnitude, long magnitude_size_in_bits, long direction_size_in_bits);
+    static bool compare_vectors(vector3d const * a, vector3d const * b, float minimum_magnitude, float maximum_magnitude, long magnitude_size_in_bits, long direction_size_in_bits);
 
     template<typename t_minimum_value, typename t_maximum_value, long k_size_in_bits, bool k_exact_zero, bool k_exact_endpoints>
     void write_quantized_real_fast(char const * name, float value);

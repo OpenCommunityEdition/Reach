@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\ai\ai_sector_structures.h"
+
 /* ---------- constants */
 
 enum e_action
@@ -26,6 +28,27 @@ enum e_action_type
 };
 
 /* ---------- definitions */
+
+class c_interaction_target
+{
+public:
+    union
+    {
+        unsigned long m_data;
+        long m_object_index;
+        c_hint_ref m_hint_ref;
+    };
+    bool m_object_interaction;
+
+    bool valid(void) const;
+    void clear(void);
+    void set_object(long object_index);
+    void set_hint(c_hint_ref hint_ref)
+    {
+        m_hint_ref = hint_ref;
+        m_object_interaction = false;
+    }
+};
 
 struct s_posture_action_request
 {

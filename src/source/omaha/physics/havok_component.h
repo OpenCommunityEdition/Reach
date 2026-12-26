@@ -153,6 +153,7 @@ public:
     bool get_rigid_body_is_keyframed(long rigid_body_index) const;
     bool get_rigid_body_is_dynamic(long rigid_body_index) const;
     float rigid_body_calculate_radius(long rigid_body_index) const;
+    bool is_active(void) const;
     bool is_active(long rigid_body_index) const;
     void get_bodies_in_phantom_info(long index, long * out1, long * out2, long * out3) const;
     s_physics_model_constraint_reference get_physics_model_constraint_reference(long constraint_index) const;

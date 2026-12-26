@@ -2,48 +2,85 @@
 
 #include "omaha\ai\ai_creatures.h"
 
-/* ---------- constants */
-
 /* ---------- definitions */
+
+#define creature_get(index) \
+    static_cast<creature_datum const *>(object_get_and_verify_type((index), FLAG(_object_type_creature)))
+
+#define swarm_creature_get_data(index, creature) \
+    ((creature)->ai_type == _creature_ai_swarm ? static_cast<s_swarm_creature_data const *>(object_header_block_get((index), &(creature)->ai_data)) : NULL)
 
 /* ---------- prototypes */
 
-/* ---------- globals */
+extern void swarm_handle_creature_death(long creature_index, long damage_owner_index, short damage_reporting_info);
+extern void flock_handle_creature_death(long creature_index, long damage_owner_index, short damage_reporting_info);
+extern void swarm_handle_delete_object(long creature_index);
+extern void flock_handle_creature_delete(long creature_index);
+extern bool swarm_creature_aim_jump(long creature_index, vector3d * aim);
+extern void swarm_creature_handle_action_finished(long creature_index, long action, long result);
 
 /* ---------- public code */
 
-/* ---------- private code */
+long ai_creature_get_actor(long creature_index)
+{
+    creature_datum const * creature = creature_get(creature_index);
+    long actor_index = NONE;
+    if (creature->ai_type == _creature_ai_swarm)
+    {
+        s_swarm_creature_data const * swarm_data = swarm_creature_get_data(creature_index, creature);
+        actor_index = swarm_data->actor_index;
+    }
+    return actor_index;
+}
 
-/* ---------- reverse engineering */
+void ai_handle_creature_death(long creature_index, long damage_owner_index, short damage_reporting_info)
+{
+    creature_datum const * creature = creature_get(creature_index);
+    switch (creature->ai_type)
+    {
+    case _creature_ai_swarm:
+        swarm_handle_creature_death(creature_index, damage_owner_index, damage_reporting_info);
+        break;
+    case _creature_ai_flock:
+        flock_handle_creature_death(creature_index, damage_owner_index, damage_reporting_info);
+        break;
+    }
+}
 
-// long ai_creature_get_actor(long);
-// void ai_handle_creature_death(long, long, short);
-// void ai_handle_creature_delete(long);
-// bool ai_creature_aim_jump(long, union vector3d *);
-// void ai_creature_handle_action_finished(long, long, long);
+void ai_handle_creature_delete(long creature_index)
+{
+    creature_datum const * creature = creature_get(creature_index);
+    switch (creature->ai_type)
+    {
+    case _creature_ai_swarm:
+        swarm_handle_delete_object(creature_index);
+        break;
+    case _creature_ai_flock:
+        flock_handle_creature_delete(creature_index);
+        break;
+    }
+}
 
-//long ai_creature_get_actor(long)
-//{
-//    mangled_ppc("?ai_creature_get_actor@@YAJJ@Z");
-//};
+bool ai_creature_aim_jump(long creature_index, vector3d * aim)
+{
+    bool result = false;
+    creature_datum const * creature = creature_get(creature_index);
+    switch (creature->ai_type)
+    {
+    case _creature_ai_swarm:
+        result = swarm_creature_aim_jump(creature_index, aim);
+        break;
+    }
+    return result;
+}
 
-//void ai_handle_creature_death(long, long, short)
-//{
-//    mangled_ppc("?ai_handle_creature_death@@YAXJJF@Z");
-//};
-
-//void ai_handle_creature_delete(long)
-//{
-//    mangled_ppc("?ai_handle_creature_delete@@YAXJ@Z");
-//};
-
-//bool ai_creature_aim_jump(long, union vector3d *)
-//{
-//    mangled_ppc("?ai_creature_aim_jump@@YA_NJPATvector3d@@@Z");
-//};
-
-//void ai_creature_handle_action_finished(long, long, long)
-//{
-//    mangled_ppc("?ai_creature_handle_action_finished@@YAXJJJ@Z");
-//};
-
+void ai_creature_handle_action_finished(long creature_index, long action, long result)
+{
+    creature_datum const * creature = creature_get(creature_index);
+    switch (creature->ai_type)
+    {
+    case _creature_ai_swarm:
+        swarm_creature_handle_action_finished(creature_index, action, result);
+        break;
+    }
+}

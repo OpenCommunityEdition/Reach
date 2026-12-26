@@ -1,0 +1,47 @@
+{
+  "cluster": "render_sky",
+  "description": "source/omaha/render/render_sky.cpp (5 functions, 56B .text)",
+  "tus": [
+    "src/source/omaha/render/render_sky.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_sky.h"
+  ],
+  "functions": [
+    {
+      "name": "setup_sky_ravi_constants@c_sky_renderer",
+      "symbol": "?setup_sky_ravi_constants@c_sky_renderer@@SAXXZ",
+      "rva": "0x82794688",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/render/render_sky.cpp"
+    },
+    {
+      "name": "render_sky_cluster_is_visible_sky_cluster",
+      "symbol": "?render_sky_cluster_is_visible_sky_cluster@@YA_NUs_cluster_reference@@@Z",
+      "rva": "0x82794690",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render/render_sky.cpp"
+    },
+    {
+      "name": "render_sky_modify_node_matrices",
+      "symbol": "?render_sky_modify_node_matrices@@YA_NPBTvector3d@@PBUreal_matrix4x3@@PAU2@J@Z",
+      "rva": "0x827946a0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_sky.cpp"
+    },
+    {
+      "name": "render_sky_prepare_for_window",
+      "symbol": "?render_sky_prepare_for_window@@YAXXZ",
+      "rva": "0x827946b8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/render/render_sky.cpp"
+    },
+    {
+      "name": "render_sky_get_scale",
+      "symbol": "?render_sky_get_scale@@YAMXZ",
+      "rva": "0x827946c0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render/render_sky.cpp"
+    }
+  ]
+}

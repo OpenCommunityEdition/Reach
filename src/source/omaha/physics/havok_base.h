@@ -69,6 +69,8 @@ public:
     virtual hkClass const * getClassType(void) const;
     virtual void deleteThisReferencedObject(void) const;
 
+    int getReferenceCount(void) const;
+    void removeReference(void) const;
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
 };

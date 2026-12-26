@@ -190,6 +190,12 @@ public:
         assert_tag_debug_untracked_jul_11_2011(397, is_download());
         return m_id.download.target == _download_target_file;
     }
+    unsigned __int64 get_download_file_id(void) const;
+    void set_status_pending(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(435, is_upload() || is_download());
+        m_status = _status_pending;
+    }
     void set_status_failed(void)
     {
 #line 471

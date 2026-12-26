@@ -1,0 +1,147 @@
+{
+  "cluster": "player_control_debug",
+  "description": "Player input debugging, stick response widgets, and dead zone rendering (19 functions, 8632B .text)",
+  "tus": [
+    "src/source/blamlib/player_control_debug.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/player_control_debug.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/render/simple_font.h"
+  ],
+  "functions": [
+    {
+      "name": "player_control_debug_render",
+      "symbol": "?player_control_debug_render@@YAXXZ",
+      "rva": "0x82e37e58",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "player_control_debug_render_controller",
+      "symbol": "?player_control_debug_render_controller@@YAXW4e_controller_index@@@Z",
+      "rva": "0x82e37e90",
+      "size_bytes": 736,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "player_control_debug_draw_stick_widget",
+      "symbol": "?player_control_debug_draw_stick_widget@@YAXPBDPBTint16_point2d@@PBTreal_point2d@@22FFW4e_gamepad_stick_remap_shape@@M@Z",
+      "rva": "0x82e38170",
+      "size_bytes": 4080,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "player_control_debug_draw_box",
+      "symbol": "?player_control_debug_draw_box@@YAXPBTint16_point2d@@0K@Z",
+      "rva": "0x82e39160",
+      "size_bytes": 604,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "player_control_debug_draw_arc",
+      "symbol": "?player_control_debug_draw_arc@@YAXPBTint16_point2d@@MMMK@Z",
+      "rva": "0x82e393c0",
+      "size_bytes": 548,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "player_control_debug_draw_circle",
+      "symbol": "?player_control_debug_draw_circle@@YAXPBTint16_point2d@@MK@Z",
+      "rva": "0x82e395e8",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "player_control_debug_render_toggle",
+      "symbol": "?player_control_debug_render_toggle@@YAXXZ",
+      "rva": "0x82e39630",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_full_circle",
+      "symbol": "??__Ek_full_circle@@YAXXZ",
+      "rva": "0x84f52d40",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f52d58",
+      "size_bytes": 224,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f52e38",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f52ed8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f52f08",
+      "size_bytes": 476,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f530e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f53100",
+      "size_bytes": 892,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f53480",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f535b0",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f535c8",
+      "size_bytes": 108,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f53638",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f53700",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/player_control_debug.cpp"
+    }
+  ]
+}

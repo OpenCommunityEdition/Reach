@@ -89,7 +89,11 @@ struct s_game_engine_event_response_definition
 
 struct s_game_engine_globals_definition
 {
+    union
+    {
     unsigned char pad_00[0x10];
+        s_tag_reference game_engine_settings; // 0x00
+    };
     s_tag_reference multiplayer_text; // 0x10
     s_tag_block event_responses; // 0x20
 };

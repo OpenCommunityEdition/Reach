@@ -8,6 +8,19 @@
 
 /* ---------- definitions */
 
+class c_light_volume_definition
+{
+public:
+    unsigned long get_used_states(void) const;
+};
+
+class c_light_volume_system_definition
+{
+public:
+    long get_light_volume_count(void) const;
+    c_light_volume_definition const * get_light_volume_definition(long block_index) const;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

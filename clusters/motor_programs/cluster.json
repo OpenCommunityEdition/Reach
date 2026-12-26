@@ -1,0 +1,92 @@
+{
+  "cluster": "motor_programs",
+  "description": "source/omaha/motor/motor_programs.cpp (11 functions, 1928B .text)",
+  "tus": [
+    "src/source/omaha/motor/motor_programs.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/motor/motor_programs.h",
+    "src/source/omaha/motor/motor_request.h",
+    "src/source/omaha/physics/character_physics_definitions.h",
+    "src/source/omaha/units/biped_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "generic_motor_program_submit",
+      "symbol": "?generic_motor_program_submit@@YA?AW4e_motor_result@@JPBVc_motor_request_base@@@Z",
+      "rva": "0x82cb9490",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "c_motor_program_definition_ctor",
+      "symbol": "??0c_motor_program_definition@@QAA@P6A_NJ@ZP6AXJ@Z1P6A?AW4e_motor_result@@JPBVc_motor_request_base@@@Z0P6A?AW4e_motor_program@@J@ZP6AXJJ@ZPAPAUs_motor_task_definition@@F0P6AFJ@Z0P6AXJPAUreal_matrix4x3@@@Z9P6AXJPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPAUreal_orientation@@@Z9P6A_NJPAUs_animation_state_change_settings@@@Z1@Z",
+      "rva": "0x82cb9590",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "find_task_definition@c_motor_program_definition",
+      "symbol": "?find_task_definition@c_motor_program_definition@@QAAPAUs_motor_task_definition@@W4e_motor_task@@@Z",
+      "rva": "0x82cb9690",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "definition_get@c_motor_program_state",
+      "symbol": "?definition_get@c_motor_program_state@@QAAPAVc_motor_program_definition@@XZ",
+      "rva": "0x82cb9720",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "initialize@c_motor_program_state",
+      "symbol": "?initialize@c_motor_program_state@@QAAXXZ",
+      "rva": "0x82cb97c8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "set_program@c_motor_program_state",
+      "symbol": "?set_program@c_motor_program_state@@QAA_NJW4e_motor_program@@@Z",
+      "rva": "0x82cb97e8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "mover_default_program",
+      "symbol": "?mover_default_program@@YA?AW4e_motor_program@@J@Z",
+      "rva": "0x82cb98a8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "debug_motor_program_definition_get",
+      "symbol": "?debug_motor_program_definition_get@@YAPAVc_motor_program_definition@@W4e_motor_program@@@Z",
+      "rva": "0x82cb99c8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f376b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f376e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f37718",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/motor/motor_programs.cpp"
+    }
+  ]
+}

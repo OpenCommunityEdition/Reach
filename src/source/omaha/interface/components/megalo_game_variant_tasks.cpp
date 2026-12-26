@@ -1,147 +1,163 @@
 /* ---------- headers */
 
 #include "omaha\interface\components\megalo_game_variant_tasks.h"
+#include "baselib\synchronized_value_windows.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\tag_files\files.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\megalo_game_variant_tasks.cpp"
 
 /* ---------- globals */
 
+bool g_mglo_files_enabled = true;
+
 /* ---------- public code */
+
+bool c_load_game_variant_from_mglo_async::submit(
+    c_load_game_variant_from_mglo_async * task,
+    s_file_reference * file_reference,
+    c_synchronized_int32 * cancel,
+    c_async_task<e_async_pending_bool> * out_task)
+{
+    if (cancel != NULL)
+    {
+        cancel->set(0);
+    }
+
+    return async_function_submit(
+        async_function_make(&c_load_game_variant_from_mglo_async::update, task, file_reference, cancel),
+        6, 4, out_task);
+}
+
+c_load_game_variant_from_mglo_async::c_load_game_variant_from_mglo_async(void) :
+    m_current_state(_state_none),
+    m_desired_state(_state_stat),
+    m_file_size(0)
+{
+}
+
+e_async_pending_bool c_load_game_variant_from_mglo_async::update(
+    s_file_reference * file_reference,
+    c_synchronized_int32 * cancel)
+{
+    assert_tag_debug_untracked_jul_11_2011(49, file_reference);
+
+    e_async_pending_bool result = _async_pending_bool_pending;
+    if (cancel != NULL && cancel->peek() != 0)
+    {
+        switch (m_current_state)
+        {
+            case _state_stat:
+            case _state_decode:
+                result = _async_pending_bool_false;
+                break;
+        }
+    }
+
+    if (result == _async_pending_bool_pending)
+    {
+        if (m_desired_state != m_current_state)
+        {
+            exit_current_state();
+            enter_desired_state();
+            m_current_state = m_desired_state;
+        }
+
+        switch (m_current_state)
+        {
+            case _state_stat:
+                result = update_stat(file_reference);
+                break;
+            case _state_load:
+                result = update_load(file_reference, cancel);
+                break;
+            case _state_decode:
+                result = update_decode();
+                break;
+        }
+    }
+
+    if (result != _async_pending_bool_pending)
+    {
+        exit_current_state();
+        m_current_state = _state_none;
+        switch_state(_state_stat);
+    }
+
+    return result;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_load_game_variant_from_mglo_async::switch_state(e_state state)
+{
+    m_desired_state = state;
+}
 
-// bool g_mglo_files_enabled; // "?g_mglo_files_enabled@@3_NA"
+void c_load_game_variant_from_mglo_async::enter_desired_state(void)
+{
+    switch (m_desired_state)
+    {
+        case _state_load:
+            new (m_load_buffer_task.get()) c_saved_game_file_load_buffer_async(m_buffer, m_file_size, 0x2000);
+            break;
+        case _state_decode:
+            new (m_bitstream.get()) c_bitstream(m_buffer, m_file_size);
+            break;
+    }
+}
 
-// public: static bool c_load_game_variant_from_mglo_async::submit(class c_load_game_variant_from_mglo_async *, struct s_file_reference *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *);
-// public: c_load_game_variant_from_mglo_async::c_load_game_variant_from_mglo_async(void);
-// public: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update(struct s_file_reference *, class c_synchronized_int32*);
-// private: void c_load_game_variant_from_mglo_async::switch_state(enum c_load_game_variant_from_mglo_async::e_state);
-// private: void c_load_game_variant_from_mglo_async::enter_desired_state(void);
-// private: void c_load_game_variant_from_mglo_async::exit_current_state(void);
-// public: void * c_bitstream::`scalar deleting destructor'(unsigned int);
-// private: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update_stat(struct s_file_reference *);
-// private: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update_load(struct s_file_reference *, class c_synchronized_int32*);
-// private: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update_decode(void);
-// public: class c_saved_game_file_load_buffer_async * c_opaque_data<class c_saved_game_file_load_buffer_async, 20, 4>::get(void);
-// public: class c_bitstream * c_opaque_data<class c_bitstream, 65888, 8>::get(void);
-// class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> async_function_make<enum e_async_pending_bool, class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*, struct s_file_reference *, class c_synchronized_int32*>(enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async *, struct s_file_reference *, class c_synchronized_int32*);
-// bool async_function_submit<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*>::c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*>(enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async *, struct s_file_reference *, class c_synchronized_int32*);
-// public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >::callback(void *);
-// public: s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: enum e_async_pending_bool c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
+void c_load_game_variant_from_mglo_async::exit_current_state(void)
+{
+    switch (m_current_state)
+    {
+        case _state_load:
+            m_load_buffer_task.get()->~c_saved_game_file_load_buffer_async();
+            break;
+        case _state_decode:
+            m_bitstream.get()->~c_bitstream();
+            break;
+    }
+}
 
-//public: static bool c_load_game_variant_from_mglo_async::submit(class c_load_game_variant_from_mglo_async *, struct s_file_reference *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("?submit@c_load_game_variant_from_mglo_async@@SA_NPAV1@PAUs_file_reference@@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
+e_async_pending_bool c_load_game_variant_from_mglo_async::update_stat(s_file_reference * file_reference)
+{
+    e_async_pending_bool result = _async_pending_bool_false;
+    if (file_get_size(file_reference, &m_file_size) && m_file_size <= sizeof(m_buffer))
+    {
+        switch_state(_state_load);
+        result = _async_pending_bool_pending;
+    }
+    return result;
+}
 
-//public: c_load_game_variant_from_mglo_async::c_load_game_variant_from_mglo_async(void)
-//{
-//    mangled_ppc("??0c_load_game_variant_from_mglo_async@@QAA@XZ");
-//};
+e_async_pending_bool c_load_game_variant_from_mglo_async::update_load(
+    s_file_reference * file_reference,
+    c_synchronized_int32 * cancel)
+{
+    e_async_pending_bool result = (*m_load_buffer_task.get())(file_reference, cancel);
+    if (result == _async_pending_bool_true)
+    {
+        switch_state(_state_decode);
+        result = _async_pending_bool_pending;
+    }
+    return result;
+}
 
-//public: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update(struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("?update@c_load_game_variant_from_mglo_async@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z");
-//};
+e_async_pending_bool c_load_game_variant_from_mglo_async::update_decode(void)
+{
+    m_game_variant.set_game_engine_index(_game_engine_type_megalogamengine);
+    c_game_engine_custom_variant * custom_variant = m_game_variant.get_custom_variant_writeable();
+    custom_variant->initialize();
 
-//private: void c_load_game_variant_from_mglo_async::switch_state(enum c_load_game_variant_from_mglo_async::e_state)
-//{
-//    mangled_ppc("?switch_state@c_load_game_variant_from_mglo_async@@AAAXW4e_state@1@@Z");
-//};
+    c_bitstream * bitstream = m_bitstream.get();
+    bitstream->begin_reading();
+    custom_variant->decode(bitstream);
+    bitstream->finish_reading();
+    custom_variant->validate();
+    return static_cast<e_async_pending_bool>(!bitstream->error_occurred());
+}
 
-//private: void c_load_game_variant_from_mglo_async::enter_desired_state(void)
-//{
-//    mangled_ppc("?enter_desired_state@c_load_game_variant_from_mglo_async@@AAAXXZ");
-//};
-
-//private: void c_load_game_variant_from_mglo_async::exit_current_state(void)
-//{
-//    mangled_ppc("?exit_current_state@c_load_game_variant_from_mglo_async@@AAAXXZ");
-//};
-
-//public: void * c_bitstream::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gc_bitstream@@QAAPAXI@Z");
-//};
-
-//private: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update_stat(struct s_file_reference *)
-//{
-//    mangled_ppc("?update_stat@c_load_game_variant_from_mglo_async@@AAA?AW4e_async_pending_bool@@PAUs_file_reference@@@Z");
-//};
-
-//private: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update_load(struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("?update_load@c_load_game_variant_from_mglo_async@@AAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z");
-//};
-
-//private: enum e_async_pending_bool c_load_game_variant_from_mglo_async::update_decode(void)
-//{
-//    mangled_ppc("?update_decode@c_load_game_variant_from_mglo_async@@AAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//public: class c_saved_game_file_load_buffer_async * c_opaque_data<class c_saved_game_file_load_buffer_async, 20, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_saved_game_file_load_buffer_async@@$0BE@$03@@QAAPAVc_saved_game_file_load_buffer_async@@XZ");
-//};
-
-//public: class c_bitstream * c_opaque_data<class c_bitstream, 65888, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_bitstream@@$0BABGA@$07@@QAAPAVc_bitstream@@XZ");
-//};
-
-//class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> async_function_make<enum e_async_pending_bool, class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*, struct s_file_reference *, class c_synchronized_int32*>(enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async *, struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??$async_function_make@W4e_async_pending_bool@@Vc_load_game_variant_from_mglo_async@@PAUs_file_reference@@PAVc_synchronized_int32@@PAU3@PAV4@@@YA?AV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@P8c_load_game_variant_from_mglo_async@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV1@01@Z");
-//};
-
-//bool async_function_submit<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$async_function_submit@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@YA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*>::c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*>(enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async *, struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??0?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@QAA@P8c_load_game_variant_from_mglo_async@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV1@01@Z");
-//};
-
-//public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$submit@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@s_async_task_functions@@SA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@QAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_member_function2<enum e_async_pending_bool, enum e_async_pending_bool (c_load_game_variant_from_mglo_async::*)(struct s_file_reference *, class c_synchronized_int32*), class c_load_game_variant_from_mglo_async, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function2@W4e_async_pending_bool@@P8c_load_game_variant_from_mglo_async@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV2@PAU3@PAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

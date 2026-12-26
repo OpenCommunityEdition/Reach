@@ -1,0 +1,103 @@
+{
+  "cluster": "ai_directive_object_interact",
+  "description": "source/omaha/ai/ai_directives/ai_directive_object_interact.cpp (12 functions, 3776B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/ai_directive_manager.h",
+    "src/source/omaha/ai/ai_directives/ai_directive_object_interact.h",
+    "src/source/omaha/ai/ai_fire_teams.h",
+    "src/source/omaha/ai/ai_object_interaction.h",
+    "src/source/omaha/ai/ai_utilities.h",
+    "src/source/omaha/ai/ai_vehicles.h",
+    "src/source/omaha/game/fire_teams.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_directive_interact_evaluate",
+      "symbol": "?ai_directive_interact_evaluate@@YAXJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839b0e78",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "arbitrate_interact_directive",
+      "symbol": "?arbitrate_interact_directive@@YAXJJ@Z",
+      "rva": "0x839b0fe8",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "ai_directive_interact_activate",
+      "symbol": "?ai_directive_interact_activate@@YAXJ@Z",
+      "rva": "0x839b1290",
+      "size_bytes": 612,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "ai_directive_interact_deactivate",
+      "symbol": "?ai_directive_interact_deactivate@@YAXJW4e_ai_directive_types@@@Z",
+      "rva": "0x839b14f8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "ai_directive_interact_data_match",
+      "symbol": "?ai_directive_interact_data_match@@YA_NJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839b15d8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "ai_directive_interact_finished",
+      "symbol": "?ai_directive_interact_finished@@YA_NJ@Z",
+      "rva": "0x839b1718",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "ai_directive_interact_handle_actor_deletion",
+      "symbol": "?ai_directive_interact_handle_actor_deletion@@YAXJJ@Z",
+      "rva": "0x839b1938",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "ai_directive_interact_handle_object_deletion",
+      "symbol": "?ai_directive_interact_handle_object_deletion@@YAXJJ@Z",
+      "rva": "0x839b1a10",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "ai_directive_get_data@Uai_directive_interact",
+      "symbol": "??$ai_directive_get_data@Uai_directive_interact@@@@YAPAUai_directive_interact@@PAUai_directive_datum@@@Z",
+      "rva": "0x839b1b10",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8500de28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8500de58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8500de88",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_object_interact.cpp"
+    }
+  ]
+}

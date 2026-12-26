@@ -29,7 +29,22 @@ struct s_optional_cache_user_memory_configuration
     unsigned long maximum_size;
 };
 
+struct s_optional_cache_priority_sizes
+{
+    unsigned long maximum_required_size;
+    unsigned long total_required_size;
+    unsigned long maximum_optional_size;
+    unsigned long total_optional_size;
+};
+
+template<typename t_type, long k_element_count>
+class s_static_array;
+
 /* ---------- prototypes */
+
+extern void optional_cache_calculate_priority_sizes(
+    s_static_array<s_optional_cache_user_memory_configuration, 6> const * configurations,
+    s_optional_cache_priority_sizes * priority_sizes);
 
 /* ---------- globals */
 

@@ -43,6 +43,8 @@ private:
 
 class c_player_filter
 {
+    friend class c_player_filter_modifier;
+
 public:
     c_player_filter(void)
     {

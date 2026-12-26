@@ -1,0 +1,160 @@
+{
+  "cluster": "synchronization_spasm",
+  "description": "source/omaha/multithreading/synchronization_spasm.cpp (21 functions, 4544B .text)",
+  "tus": [
+    "src/source/omaha/multithreading/synchronization_spasm.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.h",
+    "src/source/omaha/multithreading/synchronization_spasm.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize_synchronization_objects",
+      "symbol": "?initialize_synchronization_objects@@YAXXZ",
+      "rva": "0x82d6dac8",
+      "size_bytes": 2704,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "create_synchronization_objects",
+      "symbol": "?create_synchronization_objects@@YAXXZ",
+      "rva": "0x82d6e558",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "synchronization_objects_initialized",
+      "symbol": "?synchronization_objects_initialized@@YA_NXZ",
+      "rva": "0x82d6e580",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "synchronization_objects_ready_for_use",
+      "symbol": "?synchronization_objects_ready_for_use@@YA_NXZ",
+      "rva": "0x82d6e5a0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "destroy_synchronization_objects",
+      "symbol": "?destroy_synchronization_objects@@YAXXZ",
+      "rva": "0x82d6e5c8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "synchronization_update_stats",
+      "symbol": "?synchronization_update_stats@@YAXK@Z",
+      "rva": "0x82d6e5e8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "render_synchronization_stats",
+      "symbol": "?render_synchronization_stats@@YAXXZ",
+      "rva": "0x82d6e5f0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "release_all_locks_owned_by_thread",
+      "symbol": "?release_all_locks_owned_by_thread@@YAXXZ",
+      "rva": "0x82d6e5f8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "release_locks_safe_for_crash_release",
+      "symbol": "?release_locks_safe_for_crash_release@@YAXXZ",
+      "rva": "0x82d6e618",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "register_event_system_synchronization_objects",
+      "symbol": "?register_event_system_synchronization_objects@@YAXPBUs_event_synchronization_objects@@@Z",
+      "rva": "0x82d6e640",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "get_sync_primitive_name",
+      "symbol": "?get_sync_primitive_name@@YAPBDJJ@Z",
+      "rva": "0x82d6e880",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_mutex@@$00@@QAAAAUs_mutex@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_mutex@@$00@@QAAAAUs_mutex@@J@Z",
+      "rva": "0x82d6e8c0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_synchronization_event@@$07@@QAAAAUs_synchronization_event@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_synchronization_event@@$07@@QAAAAUs_synchronization_event@@J@Z",
+      "rva": "0x82d6e948",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_busy_wait@@$07@@QAAAAUs_busy_wait@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_busy_wait@@$07@@QAAAAUs_busy_wait@@J@Z",
+      "rva": "0x82d6e9d0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_critical_section@@$01@@QBAABUs_critical_section@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_critical_section@@$01@@QBAABUs_critical_section@@J@Z",
+      "rva": "0x82d6ea58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_semaphore@@$01@@QBAABUs_semaphore@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_semaphore@@$01@@QBAABUs_semaphore@@J@Z",
+      "rva": "0x82d6eae0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_mutex@@$00@@SA_NJ@Z",
+      "rva": "0x82d6eb68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_synchronization_event@@$07@@SA_NJ@Z",
+      "rva": "0x82d6eba8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_busy_wait@@$07@@SA_NJ@Z",
+      "rva": "0x82d6ebe8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_critical_section@@$01@@SA_NJ@Z",
+      "rva": "0x82d6ec28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_semaphore@@$01@@SA_NJ@Z",
+      "rva": "0x82d6ec68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/multithreading/synchronization_spasm.cpp"
+    }
+  ]
+}

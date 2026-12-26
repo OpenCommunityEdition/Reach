@@ -1,0 +1,31 @@
+{
+  "cluster": "particle_emitter_boat_hull_shapes",
+  "description": "Particle emitter boat hull marker group, shape and legacy tag group shim initializers (3 functions, 176B .text)",
+  "tus": [
+    "src/source/omaha/effects/particle_emitter_boat_hull_shapes.cpp"
+  ],
+  "functions": [
+    {
+      "name": "__Eparticle_emitter_boat_hull_group_block_struct_definition_vtable_shim",
+      "symbol": "??__Eparticle_emitter_boat_hull_group_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2d98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle_emitter_boat_hull_shapes.cpp"
+    },
+    {
+      "name": "__Eparticle_emitter_boat_hull_shape_struct_definition_vtable_shim",
+      "symbol": "??__Eparticle_emitter_boat_hull_shape_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2dd0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle_emitter_boat_hull_shapes.cpp"
+    },
+    {
+      "name": "__Elegacy_particle_emitter_boat_hull_shape_vtable_shim",
+      "symbol": "??__Elegacy_particle_emitter_boat_hull_shape_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2e08",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/particle_emitter_boat_hull_shapes.cpp"
+    }
+  ],
+  "headers": []
+}

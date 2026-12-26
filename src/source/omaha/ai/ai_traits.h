@@ -59,10 +59,50 @@ enum e_ai_trait_grenade
 
 /* ---------- definitions */
 
+struct s_ai_globals_trait_vision_definition;
+struct s_ai_globals_trait_sound_definition;
+struct s_ai_globals_trait_luck_definition;
+struct s_ai_globals_trait_grenade_definition;
+
+struct s_game_engine_ai_traits
+{
+    c_enum<e_ai_trait_vision, unsigned char, _ai_trait_vision_unchanged, k_ai_trait_vision_count> vision;
+    c_enum<e_ai_trait_sound, unsigned char, _ai_trait_sound_unchanged, k_ai_trait_sound_count> sound;
+    c_enum<e_ai_trait_luck, unsigned char, _ai_trait_luck_unchanged, k_ai_trait_luck_count> luck;
+    c_enum<e_ai_trait_weapon, unsigned char, _ai_trait_weapon_unchanged, k_ai_trait_weapon_count> weapon;
+    c_enum<e_ai_trait_grenade, unsigned char, _ai_trait_grenade_unchanged, k_ai_trait_grenade_count> grenade;
+    c_boolean_trait equipment_drop;
+    c_boolean_trait assassination_immunity;
+    c_boolean_trait headshot_immunity;
+    c_enum<e_damage_resistance_percentage_setting, unsigned char, _damage_resistance_unchanged, k_damage_resistance_percentage_setting_count> damage_resistance;
+    c_enum<e_damage_modifier_percentage_setting, unsigned char, _damage_modifier_unchanged, k_damage_modifier_percentage_setting_count> damage_modifier;
+    unsigned char pad_0A[2];
+};
+
 class c_ai_traits
 {
 public:
+    void clear(void);
+    long checksum(long seed) const;
+    void set_defaults(void);
+    void set(s_game_engine_ai_traits const * traits, bool force);
     void set(c_ai_traits const * traits, bool force);
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+    s_ai_globals_trait_vision_definition const * get_vision_traits(void);
+    short get_vision_traits_block_index(void) const;
+    s_ai_globals_trait_sound_definition const * get_sound_traits(void);
+    short get_sound_traits_block_index(void) const;
+    s_ai_globals_trait_luck_definition const * get_luck_traits(void);
+    short get_luck_traits_block_index(void) const;
+    c_enum<e_ai_trait_weapon, unsigned char, _ai_trait_weapon_unchanged, k_ai_trait_weapon_count> get_weapon_traits(void) const;
+    s_ai_globals_trait_grenade_definition const * get_grenade_traits(void);
+    short get_grenade_traits_block_index(void) const;
+    bool get_equipment_drop(void) const;
+    bool get_assassination_immunity(void) const;
+    bool get_headshot_immunity(void) const;
+    float get_damage_resistance_percentage(void) const;
+    float get_damage_modifier_percentage(void) const;
 
     c_enum<e_ai_trait_vision, unsigned char, _ai_trait_vision_unchanged, k_ai_trait_vision_count> const get_vision_traits_setting(void) const
     {

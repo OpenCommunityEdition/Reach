@@ -123,6 +123,7 @@ protected:
 
 extern c_cui_component * cui_component_get_root(c_cui_component const * component);
 extern c_cui_component * cui_component_get_ancestor_of_type(c_cui_component const * component, long type);
+extern bool cui_component_is_type(c_cui_component const * component, long type_name);
 extern bool cui_component_is_descendant(c_cui_component const * ancestor, c_cui_component const * descendant);
 extern c_cui_component * cui_component_get_first_descendant_of_type(c_cui_component * component, long type);
 extern c_cui_component * cui_component_get_first_filtered_descendant_of_type(c_cui_component * component, long type, bool (* filter)(c_cui_component const *));

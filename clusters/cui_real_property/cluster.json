@@ -1,0 +1,33 @@
+{
+  "cluster": "cui_real_property",
+  "description": "CUI real property editor, numeric conversion and wide-string formatting (3 functions, 540B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/properties/cui_real_property.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_property_editor.h"
+  ],
+  "functions": [
+    {
+      "name": "real_property_can_convert_from",
+      "symbol": "?real_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84bb00c8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_real_property.cpp"
+    },
+    {
+      "name": "real_property_convert_from",
+      "symbol": "?real_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84bb0110",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_real_property.cpp"
+    },
+    {
+      "name": "real_property_to_string",
+      "symbol": "?real_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84bb0220",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_real_property.cpp"
+    }
+  ]
+}

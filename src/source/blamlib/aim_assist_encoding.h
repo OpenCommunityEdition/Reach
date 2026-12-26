@@ -22,6 +22,8 @@ union vector3d;
 
 extern void aim_assist_encode_lead_vector(c_bitstream * packet, vector3d const * lead_vector, e_aim_assist_encoding_precision precision);
 extern void aim_assist_decode_lead_vector(c_bitstream * packet, vector3d * lead_vector, e_aim_assist_encoding_precision precision);
+extern bool aim_assist_compare_lead_vectors(vector3d const * a, vector3d const * b, e_aim_assist_encoding_precision precision);
+extern bool aim_assist_can_encode_lead_vector(vector3d * lead_vector);
 
 /* ---------- globals */
 

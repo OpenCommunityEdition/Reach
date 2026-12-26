@@ -1,0 +1,31 @@
+{
+  "cluster": "camera_track_definitions",
+  "description": "source/omaha/camera/camera_track_definitions.cpp (3 functions, 176B .text)",
+  "tus": [
+    "src/source/omaha/camera/camera_track_definitions.cpp"
+  ],
+  "functions": [
+    {
+      "name": "__Ecamera_track_control_point_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecamera_track_control_point_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa2a70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/camera_track_definitions.cpp"
+    },
+    {
+      "name": "__Ecamera_track_struct_definition_vtable_shim",
+      "symbol": "??__Ecamera_track_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa2aa8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/camera_track_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_camera_track_vtable_shim",
+      "symbol": "??__Elegacy_camera_track_vtable_shim@@YAXXZ",
+      "rva": "0x84fa2ae0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/camera/camera_track_definitions.cpp"
+    }
+  ],
+  "headers": []
+}

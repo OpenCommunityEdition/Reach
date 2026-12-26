@@ -26,6 +26,12 @@ enum e_tag_aggregate_type
 
 /* ---------- definitions */
 
+struct s_tag_block_resolve_custom_result
+{
+    s_tag_block const *block;
+    __int64 locator_offset;
+};
+
 struct s_tag_resource
 {
 	long resource_handle;

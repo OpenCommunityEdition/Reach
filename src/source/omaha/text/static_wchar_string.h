@@ -19,6 +19,10 @@ class c_static_wchar_string
 {
 public:
     c_static_wchar_string(void);
+    explicit c_static_wchar_string(char const * string)
+    {
+        set_char(string);
+    }
     void clear(void);
     void set_bounded(wchar_t const * string, long length);
     wchar_t const * get_string(void) const;

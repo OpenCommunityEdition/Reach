@@ -73,4 +73,19 @@ char * file_reference_get_path(s_file_reference const * reference, char (&path)[
     return file_reference_get_path(reference, path, k_maximum_length);
 }
 
+extern char * file_reference_get_name(s_file_reference const * reference, unsigned long flags, char * name, long maximum_length);
+extern char * file_reference_get_directory(s_file_reference const * reference, char * directory, long maximum_length);
+
+template<long k_maximum_length>
+char * file_reference_get_name(s_file_reference const * reference, unsigned long flags, char (&name)[k_maximum_length])
+{
+    return file_reference_get_name(reference, flags, name, k_maximum_length);
+}
+
+template<long k_maximum_length>
+char * file_reference_get_directory(s_file_reference const * reference, char (&directory)[k_maximum_length])
+{
+    return file_reference_get_directory(reference, directory, k_maximum_length);
+}
+
 #endif // __FILES_H__

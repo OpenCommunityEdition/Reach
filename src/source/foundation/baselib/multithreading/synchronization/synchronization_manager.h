@@ -33,6 +33,11 @@ private:
 
 /* ---------- prototypes */
 
+extern void synchronization_manager_dispose(void);
+extern bool synchronization_manager_initialized(void);
+extern void synchronization_release_objects_owned_by_thread(void);
+extern void synchronization_release_crash_required_objects_owned_by_thread(void);
+extern void synchronization_enable_lock_enforcement(bool enable);
 extern long synchronization_get_current_thread_index(void);
 extern c_lock_hierarchy * synchronization_get_lock_hierarchy(void);
 extern c_lock_hierarchy const * synchronization_get_lock_hierarchy_const(void);

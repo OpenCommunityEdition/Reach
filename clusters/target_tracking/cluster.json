@@ -1,0 +1,166 @@
+{
+  "cluster": "target_tracking",
+  "description": "source/omaha/objects/target_tracking.cpp (22 functions, 5420B .text)",
+  "tus": [
+    "src/source/omaha/objects/target_tracking.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/target_tracking.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_tracked_target",
+      "symbol": "?initialize@c_tracked_target@@QAAXXZ",
+      "rva": "0x82c1bee0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "update@c_tracked_target",
+      "symbol": "?update@c_tracked_target@@QAA_NPBVc_aim_target_object@@PBUs_target_tracking_parameters@@W4e_new_target_behavior@@@Z",
+      "rva": "0x82c1bf48",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "set_from_weapon_fire_event@c_tracked_target",
+      "symbol": "?set_from_weapon_fire_event@c_tracked_target@@QAA_NPBVc_aim_target_simulation_entity@@PBUs_target_tracking_parameters@@@Z",
+      "rva": "0x82c1c010",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "is_locked@c_tracked_target",
+      "symbol": "?is_locked@c_tracked_target@@QBA_NXZ",
+      "rva": "0x82c1c0b0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "get_locking_theta@c_tracked_target",
+      "symbol": "?get_locking_theta@c_tracked_target@@QBAMXZ",
+      "rva": "0x82c1c0c0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "get_target@c_tracked_target",
+      "symbol": "?get_target@c_tracked_target@@QBAPBVc_aim_target_object@@XZ",
+      "rva": "0x82c1c1b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "render_debug@c_tracked_target",
+      "symbol": "?render_debug@c_tracked_target@@QBAXXZ",
+      "rva": "0x82c1c1c0",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "update_internal@c_tracked_target",
+      "symbol": "?update_internal@c_tracked_target@@AAAXPBVc_aim_target_object@@PBUs_target_tracking_parameters@@W4e_new_target_behavior@@@Z",
+      "rva": "0x82c1c5e0",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "target_matches@c_tracked_target",
+      "symbol": "?target_matches@c_tracked_target@@QBA_NPBVc_aim_target_object@@@Z",
+      "rva": "0x82c1ca30",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "initialize@c_target_tracking_system",
+      "symbol": "?initialize@c_target_tracking_system@@QAAXXZ",
+      "rva": "0x82c1caa8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "update@c_target_tracking_system",
+      "symbol": "?update@c_target_tracking_system@@QAAXPBVc_aim_target_object@@PBUs_target_tracking_parameters@@@Z",
+      "rva": "0x82c1cb10",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "set_from_weapon_fire_event@c_target_tracking_system",
+      "symbol": "?set_from_weapon_fire_event@c_target_tracking_system@@QAA_NPBVc_aim_target_simulation_entity@@PBUs_target_tracking_parameters@@@Z",
+      "rva": "0x82c1cdd8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "is_tracking@c_target_tracking_system",
+      "symbol": "?is_tracking@c_target_tracking_system@@QBA_NXZ",
+      "rva": "0x82c1ce48",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "is_locked@c_target_tracking_system",
+      "symbol": "?is_locked@c_target_tracking_system@@QBA_NXZ",
+      "rva": "0x82c1ced8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "get_locking_theta@c_target_tracking_system",
+      "symbol": "?get_locking_theta@c_target_tracking_system@@QBAMXZ",
+      "rva": "0x82c1cf58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "get_target@c_target_tracking_system",
+      "symbol": "?get_target@c_target_tracking_system@@QBAPBVc_aim_target_object@@XZ",
+      "rva": "0x82c1cf88",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "render_debug@c_target_tracking_system",
+      "symbol": "?render_debug@c_target_tracking_system@@QBAXXZ",
+      "rva": "0x82c1d028",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "verify_targets@c_target_tracking_system",
+      "symbol": "?verify_targets@c_target_tracking_system@@ABAXXZ",
+      "rva": "0x82c1d060",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "get_best_target_index@c_target_tracking_system",
+      "symbol": "?get_best_target_index@c_target_tracking_system@@ABAJPAM@Z",
+      "rva": "0x82c1d248",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "target_tracking_system_has_tracking_type",
+      "symbol": "?target_tracking_system_has_tracking_type@@YA_NPBUs_target_tracking_parameters@@J@Z",
+      "rva": "0x82c1d320",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "__Etracking_type_block_struct_definition_vtable_shim",
+      "symbol": "??__Etracking_type_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2a698",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    },
+    {
+      "name": "__Eglobal_target_tracking_parameters_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_target_tracking_parameters_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2a6d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/target_tracking.cpp"
+    }
+  ]
+}

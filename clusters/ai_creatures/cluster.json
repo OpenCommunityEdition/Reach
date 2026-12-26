@@ -1,0 +1,47 @@
+{
+  "cluster": "ai_creatures",
+  "description": "source/omaha/ai/ai_creatures.cpp (5 functions, 608B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_creatures.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_creatures.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_creature_get_actor",
+      "symbol": "?ai_creature_get_actor@@YAJJ@Z",
+      "rva": "0x838a6d50",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/ai/ai_creatures.cpp"
+    },
+    {
+      "name": "ai_handle_creature_death",
+      "symbol": "?ai_handle_creature_death@@YAXJJF@Z",
+      "rva": "0x838a6de0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/ai/ai_creatures.cpp"
+    },
+    {
+      "name": "ai_handle_creature_delete",
+      "symbol": "?ai_handle_creature_delete@@YAXJ@Z",
+      "rva": "0x838a6e70",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_creatures.cpp"
+    },
+    {
+      "name": "ai_creature_aim_jump",
+      "symbol": "?ai_creature_aim_jump@@YA_NJPATvector3d@@@Z",
+      "rva": "0x838a6ee8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_creatures.cpp"
+    },
+    {
+      "name": "ai_creature_handle_action_finished",
+      "symbol": "?ai_creature_handle_action_finished@@YAXJJJ@Z",
+      "rva": "0x838a6f58",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/ai/ai_creatures.cpp"
+    }
+  ]
+}

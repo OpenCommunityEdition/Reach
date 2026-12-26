@@ -1,0 +1,26 @@
+{
+  "cluster": "rasterizer_surface_declarations",
+  "description": "source/omaha/rasterizer/rasterizer_surface_declarations.cpp (2 functions, 6008B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_surface_declarations.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_surface_declarations.h"
+  ],
+  "functions": [
+    {
+      "name": "get_surface_name",
+      "symbol": "?get_surface_name@@YAPBDW4e_surface@@@Z",
+      "rva": "0x826d44e8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_surface_declarations.cpp"
+    },
+    {
+      "name": "__Eg_surface_group_descriptions",
+      "symbol": "??__Eg_surface_group_descriptions@@YAXXZ",
+      "rva": "0x84e8a360",
+      "size_bytes": 5864,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_surface_declarations.cpp"
+    }
+  ]
+}

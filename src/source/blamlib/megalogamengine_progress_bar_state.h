@@ -14,7 +14,10 @@ class c_bitstream;
 
 struct s_progress_bar_state
 {
+    s_progress_bar_state(void);
     void initialize(void);
+    bool operator==(s_progress_bar_state const & other) const;
+    bool operator!=(s_progress_bar_state const & other) const;
     void encode(c_bitstream * packet) const;
     void decode(c_bitstream * packet);
 

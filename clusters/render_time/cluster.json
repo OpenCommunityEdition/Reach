@@ -1,0 +1,26 @@
+{
+  "cluster": "render_time",
+  "description": "source/graphicslib/render_time.cpp (2 functions, 772B .text)",
+  "tus": [
+    "src/source/graphicslib/render_time.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/render_time.h"
+  ],
+  "functions": [
+    {
+      "name": "init@s_render_time",
+      "symbol": "?init@s_render_time@@QAAXXZ",
+      "rva": "0x82747738",
+      "size_bytes": 108,
+      "tu_file": "src/source/graphicslib/render_time.cpp"
+    },
+    {
+      "name": "update@s_render_time",
+      "symbol": "?update@s_render_time@@QAAXM@Z",
+      "rva": "0x827477a8",
+      "size_bytes": 664,
+      "tu_file": "src/source/graphicslib/render_time.cpp"
+    }
+  ]
+}

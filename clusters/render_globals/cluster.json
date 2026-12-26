@@ -1,0 +1,124 @@
+{
+  "cluster": "render_globals",
+  "description": "source/graphicslib/render_globals.cpp (16 functions, 280B .text)",
+  "tus": [
+    "src/source/graphicslib/render_globals.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/render_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "get_frame_index@c_render_globals",
+      "symbol": "?get_frame_index@c_render_globals@@SAJXZ",
+      "rva": "0x82697480",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "set_frame_index@c_render_globals",
+      "symbol": "?set_frame_index@c_render_globals@@SAXJ@Z",
+      "rva": "0x82697490",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "get_frame_time@c_render_globals",
+      "symbol": "?get_frame_time@c_render_globals@@SAMXZ",
+      "rva": "0x826974a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "increment_frame_index@c_render_globals",
+      "symbol": "?increment_frame_index@c_render_globals@@SAXXZ",
+      "rva": "0x826974b8",
+      "size_bytes": 24,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "advance_frame_time@c_render_globals",
+      "symbol": "?advance_frame_time@c_render_globals@@SAXM@Z",
+      "rva": "0x826974d0",
+      "size_bytes": 32,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "set_frame_time@c_render_globals",
+      "symbol": "?set_frame_time@c_render_globals@@SAXM@Z",
+      "rva": "0x826974f0",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "get_distortion_active@c_render_globals",
+      "symbol": "?get_distortion_active@c_render_globals@@SA_NXZ",
+      "rva": "0x82697508",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "set_distortion_active@c_render_globals",
+      "symbol": "?set_distortion_active@c_render_globals@@SAX_N@Z",
+      "rva": "0x82697518",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "get_distortion_visible@c_render_globals",
+      "symbol": "?get_distortion_visible@c_render_globals@@SA_NXZ",
+      "rva": "0x82697530",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "set_distortion_visible@c_render_globals",
+      "symbol": "?set_distortion_visible@c_render_globals@@SAX_N@Z",
+      "rva": "0x82697540",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "set_distortion_history@c_render_globals",
+      "symbol": "?set_distortion_history@c_render_globals@@SAX_N@Z",
+      "rva": "0x82697558",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "get_distortion_history@c_render_globals",
+      "symbol": "?get_distortion_history@c_render_globals@@SA_NXZ",
+      "rva": "0x82697570",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "get_depth_fade_active@c_render_globals",
+      "symbol": "?get_depth_fade_active@c_render_globals@@SA_NXZ",
+      "rva": "0x82697580",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "set_depth_fade_active@c_render_globals",
+      "symbol": "?set_depth_fade_active@c_render_globals@@SAX_N@Z",
+      "rva": "0x82697590",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "get_force_smaller_screenshot_tiles@c_render_globals",
+      "symbol": "?get_force_smaller_screenshot_tiles@c_render_globals@@SA_NXZ",
+      "rva": "0x826975a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    },
+    {
+      "name": "set_force_smaller_screenshot_tiles@c_render_globals",
+      "symbol": "?set_force_smaller_screenshot_tiles@c_render_globals@@SAX_N@Z",
+      "rva": "0x826975b8",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_globals.cpp"
+    }
+  ]
+}

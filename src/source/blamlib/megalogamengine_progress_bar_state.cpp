@@ -2,54 +2,39 @@
 
 #include "blamlib\megalogamengine_progress_bar_state.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "omaha\memory\bitstream.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+s_progress_bar_state::s_progress_bar_state(void)
+{
+    initialize();
+}
 
-/* ---------- reverse engineering */
+void s_progress_bar_state::initialize(void)
+{
+    m_visibility_filter.initialize(_player_filter_type_none);
+    m_timer_index = NONE;
+}
 
-// public: s_progress_bar_state::s_progress_bar_state(void);
-// public: void s_progress_bar_state::initialize(void);
-// public: bool s_progress_bar_state::operator==(struct s_progress_bar_state const &) const;
-// public: bool s_progress_bar_state::operator!=(struct s_progress_bar_state const &) const;
-// public: void s_progress_bar_state::encode(class c_bitstream *) const;
-// public: void s_progress_bar_state::decode(class c_bitstream *);
+bool s_progress_bar_state::operator==(s_progress_bar_state const & other) const
+{
+    return m_visibility_filter == other.m_visibility_filter && m_timer_index == other.m_timer_index;
+}
 
-//public: s_progress_bar_state::s_progress_bar_state(void)
-//{
-//    mangled_ppc("??0s_progress_bar_state@@QAA@XZ");
-//};
+bool s_progress_bar_state::operator!=(s_progress_bar_state const & other) const
+{
+    return !(*this == other);
+}
 
-//public: void s_progress_bar_state::initialize(void)
-//{
-//    mangled_ppc("?initialize@s_progress_bar_state@@QAAXXZ");
-//};
+void s_progress_bar_state::encode(c_bitstream * packet) const
+{
+    m_visibility_filter.encode(packet);
+    packet->write_index<4>("timer-index", m_timer_index);
+}
 
-//public: bool s_progress_bar_state::operator==(struct s_progress_bar_state const &) const
-//{
-//    mangled_ppc("??8s_progress_bar_state@@QBA_NABU0@@Z");
-//};
-
-//public: bool s_progress_bar_state::operator!=(struct s_progress_bar_state const &) const
-//{
-//    mangled_ppc("??9s_progress_bar_state@@QBA_NABU0@@Z");
-//};
-
-//public: void s_progress_bar_state::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@s_progress_bar_state@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void s_progress_bar_state::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@s_progress_bar_state@@QAAXPAVc_bitstream@@@Z");
-//};
-
+void s_progress_bar_state::decode(c_bitstream * packet)
+{
+    m_visibility_filter.decode(packet);
+    m_timer_index = static_cast<char>(packet->read_index<4>("timer-index"));
+}

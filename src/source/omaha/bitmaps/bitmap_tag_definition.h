@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\math\integer_math.h"
 #include "omaha\rasterizer\rasterizer_textures.h"
 
 /* ---------- constants */
@@ -98,6 +99,7 @@ enum e_bitmap_more_flag
     _bitmap_xenon_tiled_bit = 3,
     _bitmap_created_correctly_bit = 4,
     _bitmap_xenon_mips_in_separate_allocation_bit = 5,
+    _bitmap_high_res_offset_valid_bit = _bitmap_xenon_mips_in_separate_allocation_bit,
 };
 
 enum e_bitmap_curve
@@ -132,16 +134,43 @@ struct bitmap_data
     unsigned char pad7;
     unsigned short format;
     unsigned char flags;
+    union
+    {
     unsigned char padB;
+        char exponent_bias;
+    };
+    union
+    {
+        int16_point2d registration_point;
+        struct
+        {
     short registration_point_x;
     short registration_point_y;
+        };
+    };
     char mipmap_count_excluding_highest;
     unsigned char curve;
+    union
+    {
     short pad12;
+        struct
+        {
+            char interleaved_interop_index;
+            char interleaved_texture_index;
+        };
+    };
     long pixels_offset;
     long pixels_size;
+    union
+    {
     long hardware_format_index;
+        long high_res_pixels_offset;
+    };
+    union
+    {
     long unknown20;
+        long high_res_pixels_size;
+    };
     c_rasterizer_texture_ref internal_hardware_format;
     void * base_address;
 };

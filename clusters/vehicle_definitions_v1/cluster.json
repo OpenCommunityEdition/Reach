@@ -1,0 +1,70 @@
+{
+  "cluster": "vehicle_definitions_v1",
+  "description": "source/omaha/units/vehicle_definitions_v1.cpp (8 functions, 3748B .text)",
+  "tus": [
+    "src/source/omaha/units/vehicle_definitions_v1.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/units/vehicle_definitions.h",
+    "src/source/omaha/units/vehicle_definitions_v1.h",
+    "src/source/omaha/units/vehicle_engine_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "load_old_vehicle_definition_v1",
+      "symbol": "?load_old_vehicle_definition_v1@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82cf6f00",
+      "size_bytes": 3132,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_vehicle_definition_flags_v1@@K$0BG@Us_default_enum_string_resolver@@@@QBA_NW4e_vehicle_definition_flags_v1@@@Z",
+      "rva": "0x82cf7b40",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_vehicle_definition_flags@@K$0N@Us_default_enum_string_resolver@@@@QAAXW4e_vehicle_definition_flags@@_N@Z",
+      "rva": "0x82cf7be8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_vehicle_definition_flags_v1@@K$0BG@Us_default_enum_string_resolver@@@@SA_NW4e_vehicle_definition_flags_v1@@@Z",
+      "rva": "0x82cf7cb0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_vehicle_definition_flags_v1@@K$0BG@Us_default_enum_string_resolver@@@@CAKW4e_vehicle_definition_flags_v1@@@Z",
+      "rva": "0x82cf7cf8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f3b2b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    },
+    {
+      "name": "__Etorque_curve_struct_vtable_shim",
+      "symbol": "??__Etorque_curve_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b2e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    },
+    {
+      "name": "__Egear_block_v1_struct_definition_vtable_shim",
+      "symbol": "??__Egear_block_v1_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b320",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/vehicle_definitions_v1.cpp"
+    }
+  ]
+}

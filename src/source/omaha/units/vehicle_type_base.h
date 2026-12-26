@@ -29,6 +29,9 @@ public:
     long get_trick_ticks_left(long vehicle_index) const { return m_trick_ticks_left; }
 
 protected:
+    void update_friction_points(long vehicle_index, s_havok_vehicle_physics_instance * instance, float turn, float wheel_ground_speed, bool braking);
+    void update_antigravity_points(long vehicle_index, s_havok_vehicle_physics_instance * instance);
+
     unsigned char m_base_data[0xAC];
     long m_trick_ticks_left; // 0xAC
 };

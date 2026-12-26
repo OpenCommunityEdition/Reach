@@ -1,0 +1,54 @@
+{
+  "cluster": "lightning_definition",
+  "description": "source/omaha/effects/lightning_definition.cpp (6 functions, 232B .text)",
+  "tus": [
+    "src/source/omaha/effects/lightning_definition.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/lightning_definition.h"
+  ],
+  "functions": [
+    {
+      "name": "new_block_proc@s_bolt_definition",
+      "symbol": "?new_block_proc@s_bolt_definition@@SA_NPAX@Z",
+      "rva": "0x833b3268",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/lightning_definition.cpp"
+    },
+    {
+      "name": "postprocess_block_proc@s_bolt_definition",
+      "symbol": "?postprocess_block_proc@s_bolt_definition@@SA_NJPAX_N@Z",
+      "rva": "0x833b3278",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/effects/lightning_definition.cpp"
+    },
+    {
+      "name": "postprocess_proc@s_lightning_system_definition",
+      "symbol": "?postprocess_proc@s_lightning_system_definition@@SA_NVc_tag_index@@_N@Z",
+      "rva": "0x833b3298",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/lightning_definition.cpp"
+    },
+    {
+      "name": "__Ebolt_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Ebolt_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc3018",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/lightning_definition.cpp"
+    },
+    {
+      "name": "__Elightning_system_struct_definition_vtable_shim",
+      "symbol": "??__Elightning_system_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc3050",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/lightning_definition.cpp"
+    },
+    {
+      "name": "__Elegacy_lightning_system_vtable_shim",
+      "symbol": "??__Elegacy_lightning_system_vtable_shim@@YAXXZ",
+      "rva": "0x84fc3088",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/lightning_definition.cpp"
+    }
+  ]
+}

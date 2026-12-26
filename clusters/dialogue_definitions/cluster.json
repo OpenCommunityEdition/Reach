@@ -1,0 +1,733 @@
+{
+  "cluster": "dialogue_definitions",
+  "description": "source/omaha/units/dialogue_definitions.cpp (103 functions, 5992B .text)",
+  "tus": [
+    "src/source/omaha/units/dialogue_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/units/dialogue_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "sound_references_block_postprocess",
+      "symbol": "?sound_references_block_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x84c21360",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "vocalization_sound_reference_convert_v1_to_v2",
+      "symbol": "?vocalization_sound_reference_convert_v1_to_v2@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x84c214a0",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "dialogue_convert_v1_to_v2",
+      "symbol": "?dialogue_convert_v1_to_v2@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x84c21700",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "c_tag_group_vtable_ctor",
+      "symbol": "??0?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@QAA@XZ",
+      "rva": "0x84c21918",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_custom_postprocess_proc@c_tag_group_vtable",
+      "symbol": "?has_custom_postprocess_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21958",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "postprocess_tag_thunk@c_tag_group_vtable",
+      "symbol": "?postprocess_tag_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJ_N@Z",
+      "rva": "0x84c21968",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_custom_missing_tag_proc@c_tag_group_vtable",
+      "symbol": "?has_custom_missing_tag_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c219a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "handle_missing_tag_thunk@c_tag_group_vtable",
+      "symbol": "?handle_missing_tag_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXKPBDKK0PAJ@Z",
+      "rva": "0x84c219b0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_on_save_tag_proc@c_tag_group_vtable",
+      "symbol": "?has_on_save_tag_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21a08",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "on_save_tag_thunk@c_tag_group_vtable",
+      "symbol": "?on_save_tag_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJ@Z",
+      "rva": "0x84c21a18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@c_tag_group_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21a48",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "write_tag_to_cache_file_thunk@c_tag_group_vtable",
+      "symbol": "?write_tag_to_cache_file_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJKPAVc_cache_file_scratch_allocator@@PAVc_cache_file_resource_library@@PAVc_cache_file_tracer@@PAPAX3@Z",
+      "rva": "0x84c21a58",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_valid_alternate_streams@c_tag_group_vtable",
+      "symbol": "?has_valid_alternate_streams@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21ab8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "get_alterante_streams_thunk@c_tag_group_vtable",
+      "symbol": "?get_alterante_streams_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAPAUs_tag_group_stream_list@@XZ",
+      "rva": "0x84c21ac8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_should_load_tag_stream_proc@c_tag_group_vtable",
+      "symbol": "?has_should_load_tag_stream_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21af0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "should_load_tag_stream_thunk@c_tag_group_vtable",
+      "symbol": "?should_load_tag_stream_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NK_N@Z",
+      "rva": "0x84c21b00",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_custom_xsync_runtime_platforms@c_tag_group_vtable",
+      "symbol": "?has_custom_xsync_runtime_platforms@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21b38",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "get_xsync_runtime_platforms_thunk@c_tag_group_vtable",
+      "symbol": "?get_xsync_runtime_platforms_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKXZ",
+      "rva": "0x84c21b48",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_get_current_xsync_version_proc@c_tag_group_vtable",
+      "symbol": "?has_get_current_xsync_version_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21b70",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "get_current_xsync_version_thunk@c_tag_group_vtable",
+      "symbol": "?get_current_xsync_version_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKXZ",
+      "rva": "0x84c21b80",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_get_xsync_version_flags_proc@c_tag_group_vtable",
+      "symbol": "?has_get_xsync_version_flags_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21ba8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "get_xsync_version_flags_thunk@c_tag_group_vtable",
+      "symbol": "?get_xsync_version_flags_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKK@Z",
+      "rva": "0x84c21bb8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_postprocess_on_sync_proc@c_tag_group_vtable",
+      "symbol": "?has_postprocess_on_sync_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21be8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "postprocess_on_sync_thunk@c_tag_group_vtable",
+      "symbol": "?postprocess_on_sync_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x84c21bf8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_generate_tag_report_proc@c_tag_group_vtable",
+      "symbol": "?has_generate_tag_report_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21c40",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "generate_tag_report_thunk@c_tag_group_vtable",
+      "symbol": "?generate_tag_report_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAVc_tag_group_reporter@@@Z",
+      "rva": "0x84c21c50",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_build_tag_resource_prediction_proc@c_tag_group_vtable",
+      "symbol": "?has_build_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21c88",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "build_predicted_tag_resources_thunk@c_tag_group_vtable",
+      "symbol": "?build_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAVc_tag_resource_predictor@@@Z",
+      "rva": "0x84c21c98",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_collect_tag_resource_prediction_proc@c_tag_group_vtable",
+      "symbol": "?has_collect_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21cd0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "collect_predicted_tag_resources_thunk@c_tag_group_vtable",
+      "symbol": "?collect_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAVc_tag_resource_prediction_collector@@@Z",
+      "rva": "0x84c21ce0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_can_group_ever_load_in_game_proc@c_tag_group_vtable",
+      "symbol": "?has_can_group_ever_load_in_game_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21d18",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "can_group_ever_load_in_game_thunk@c_tag_group_vtable",
+      "symbol": "?can_group_ever_load_in_game_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21d28",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_optimize_for_cache_file_proc@c_tag_group_vtable",
+      "symbol": "?has_optimize_for_cache_file_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21d50",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "optimize_for_cache_file_thunk@c_tag_group_vtable",
+      "symbol": "?optimize_for_cache_file_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x84c21d60",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_on_edit_field_proc@c_tag_group_vtable",
+      "symbol": "?has_on_edit_field_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21da8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "on_edit_field_thunk@c_tag_group_vtable",
+      "symbol": "?on_edit_field_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKJ_JPBUs_tag_field@@@Z",
+      "rva": "0x84c21db8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_estimate_final_resource_size_proc@c_tag_group_vtable",
+      "symbol": "?has_estimate_final_resource_size_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21df8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "estimate_final_resource_size_thunk@c_tag_group_vtable",
+      "symbol": "?estimate_final_resource_size_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJPAUs_tag_resource_estimated_size@@@Z",
+      "rva": "0x84c21e08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_valid_for_reload_stage_proc@c_tag_group_vtable",
+      "symbol": "?has_valid_for_reload_stage_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c21e40",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "valid_for_reload_stage_thunk@c_tag_group_vtable",
+      "symbol": "?valid_for_reload_stage_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NW4e_tag_reload_stage@@@Z",
+      "rva": "0x84c21e50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_postprocess_tag",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_tag@Vc_dialogue_definition_tag_vtable@@@@SA_NJ_N@Z",
+      "rva": "0x84c21e80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "postprocess_tag@c_dialogue_definition_tag_vtable",
+      "symbol": "?postprocess_tag@c_dialogue_definition_tag_vtable@@SA_NJ_N@Z",
+      "rva": "0x84c21eb0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "dialogue_postprocess",
+      "symbol": "?dialogue_postprocess@@YA_NJ_N@Z",
+      "rva": "0x84c21ee0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_handle_missing_tag",
+      "symbol": "?call@?$s_tag_vtable_has_handle_missing_tag@Vc_dialogue_definition_tag_vtable@@@@SAXKPBDKK0PAJ@Z",
+      "rva": "0x84c21f10",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_save_tag",
+      "symbol": "?call@?$s_tag_vtable_has_on_save_tag@Vc_dialogue_definition_tag_vtable@@@@SAXJ@Z",
+      "rva": "0x84c21f60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_write_tag_to_cache_file",
+      "symbol": "?call@?$s_tag_vtable_has_write_tag_to_cache_file@Vc_dialogue_definition_tag_vtable@@@@SAXJKPAVc_cache_file_scratch_allocator@@PAVc_cache_file_resource_library@@PAVc_cache_file_tracer@@PAPAX3@Z",
+      "rva": "0x84c21f88",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_alternate_streams",
+      "symbol": "?call@?$s_tag_vtable_has_get_alternate_streams@Vc_dialogue_definition_tag_vtable@@@@SAPAUs_tag_group_stream_list@@XZ",
+      "rva": "0x84c21fe0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_should_load_tag_stream",
+      "symbol": "?call@?$s_tag_vtable_has_should_load_tag_stream@Vc_dialogue_definition_tag_vtable@@@@SA_NK_N@Z",
+      "rva": "0x84c22000",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_xsync_runtime_platforms",
+      "symbol": "?call@?$s_tag_vtable_has_get_xsync_runtime_platforms@Vc_dialogue_definition_tag_vtable@@@@SAKXZ",
+      "rva": "0x84c22030",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_current_xsync_version",
+      "symbol": "?call@?$s_tag_vtable_has_get_current_xsync_version@Vc_dialogue_definition_tag_vtable@@@@SAKXZ",
+      "rva": "0x84c22050",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_xsync_version_flags",
+      "symbol": "?call@?$s_tag_vtable_has_get_xsync_version_flags@Vc_dialogue_definition_tag_vtable@@@@SAKK@Z",
+      "rva": "0x84c22070",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "get_xsync_version_flags@c_dialogue_definition_tag_vtable",
+      "symbol": "?get_xsync_version_flags@c_dialogue_definition_tag_vtable@@SAKK@Z",
+      "rva": "0x84c22098",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_postprocess_tag_on_sync",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_tag_on_sync@Vc_dialogue_definition_tag_vtable@@@@SA_NJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x84c220b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_generate_tag_report",
+      "symbol": "?call@?$s_tag_vtable_has_generate_tag_report@Vc_dialogue_definition_tag_vtable@@@@SAXJPAVc_tag_group_reporter@@@Z",
+      "rva": "0x84c220f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_build_predicted_tag_resources",
+      "symbol": "?call@?$s_tag_vtable_has_build_predicted_tag_resources@Vc_dialogue_definition_tag_vtable@@@@SAXJPAVc_tag_resource_predictor@@@Z",
+      "rva": "0x84c22128",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_collect_predicted_tag_resources",
+      "symbol": "?call@?$s_tag_vtable_has_collect_predicted_tag_resources@Vc_dialogue_definition_tag_vtable@@@@SAXJPAVc_tag_resource_prediction_collector@@@Z",
+      "rva": "0x84c22158",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_can_group_ever_load_in_game",
+      "symbol": "?call@?$s_tag_vtable_has_can_group_ever_load_in_game@Vc_dialogue_definition_tag_vtable@@@@SA_NXZ",
+      "rva": "0x84c22188",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_optimize_tag_for_cache_file",
+      "symbol": "?call@?$s_tag_vtable_has_optimize_tag_for_cache_file@Vc_dialogue_definition_tag_vtable@@@@SAXJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z",
+      "rva": "0x84c221a8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_edit_field",
+      "symbol": "?call@?$s_tag_vtable_has_on_edit_field@Vc_dialogue_definition_tag_vtable@@@@SAKJ_JPBUs_tag_field@@@Z",
+      "rva": "0x84c221e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_estimate_final_resource_size",
+      "symbol": "?call@?$s_tag_vtable_has_estimate_final_resource_size@Vc_dialogue_definition_tag_vtable@@@@SA_NJPAUs_tag_resource_estimated_size@@@Z",
+      "rva": "0x84c22220",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_valid_for_reload_stage",
+      "symbol": "?call@?$s_tag_vtable_has_valid_for_reload_stage@Vc_dialogue_definition_tag_vtable@@@@SA_NW4e_tag_reload_stage@@@Z",
+      "rva": "0x84c22250",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "c_tag_struct_vtable_ctor",
+      "symbol": "??0?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@QAA@XZ",
+      "rva": "0x84c22278",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_byte_swap_proc@c_tag_struct_vtable",
+      "symbol": "?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c222b8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "byte_swap_block_proc@c_tag_struct_vtable",
+      "symbol": "?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXPAX@Z",
+      "rva": "0x84c222c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_postprocess_proc@c_tag_struct_vtable",
+      "symbol": "?has_postprocess_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c222f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "postprocess_thunk@c_tag_struct_vtable",
+      "symbol": "?postprocess_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJPAX_N@Z",
+      "rva": "0x84c22308",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_format_proc@c_tag_struct_vtable",
+      "symbol": "?has_format_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c22348",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "format_thunk@c_tag_struct_vtable",
+      "symbol": "?format_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x84c22358",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_on_delete_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_delete_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c223b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "on_delete_thunk@c_tag_struct_vtable",
+      "symbol": "?on_delete_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXPAX@Z",
+      "rva": "0x84c223c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_on_new_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_new_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c223f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "on_new_thunk@c_tag_struct_vtable",
+      "symbol": "?on_new_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NPAX@Z",
+      "rva": "0x84c22400",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_on_copy_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_copy_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c22430",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "on_copy_thunk@c_tag_struct_vtable",
+      "symbol": "?on_copy_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NPBXPAX@Z",
+      "rva": "0x84c22440",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c22478",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "write_to_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x84c22488",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_block_does_not_exist_in_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c224d8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "block_does_not_exist_in_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c224e8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_definition@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c22510",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_thunk@c_tag_struct_vtable",
+      "symbol": "?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x84c22520",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c22548",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x84c22558",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_from_disk_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ",
+      "rva": "0x84c225b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_from_disk_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x84c225c0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_byte_swap_proc",
+      "symbol": "?call@?$s_tag_vtable_has_byte_swap_proc@Vc_dialogue_definition_tag_vtable@@@@SAXPAX@Z",
+      "rva": "0x84c22620",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_postprocess_proc",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NJPAX_N@Z",
+      "rva": "0x84c22648",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_format_proc",
+      "symbol": "?call@?$s_tag_vtable_has_format_proc@Vc_dialogue_definition_tag_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x84c22680",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_delete_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_delete_proc@Vc_dialogue_definition_tag_vtable@@@@SAXPAX@Z",
+      "rva": "0x84c226d0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_new_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_new_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NPAX@Z",
+      "rva": "0x84c226f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "on_new_proc@c_dialogue_definition_tag_vtable",
+      "symbol": "?on_new_proc@c_dialogue_definition_tag_vtable@@SA_NPAX@Z",
+      "rva": "0x84c22720",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_copy_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_copy_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NPBXPAX@Z",
+      "rva": "0x84c22768",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_write_to_cache_file_proc",
+      "symbol": "?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_dialogue_definition_tag_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x84c22798",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_block_does_not_exist_in_cache_file",
+      "symbol": "?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_dialogue_definition_tag_vtable@@@@SA_NXZ",
+      "rva": "0x84c227e0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_fixup_source_definition_proc",
+      "symbol": "?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_dialogue_definition_tag_vtable@@@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x84c22800",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x84c22820",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_from_disk_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x84c22870",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Evocalization_stimuli_block_definition_struct_definition_vtable_shim",
+      "symbol": "??__Evocalization_stimuli_block_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113110",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Evocalization_sound_references_field_set",
+      "symbol": "??__Evocalization_sound_references_field_set@@YAXXZ",
+      "rva": "0x85113148",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Esound_references_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_references_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x851131c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Esound_references_block_struct_definition",
+      "symbol": "??__Esound_references_block_struct_definition@@YAXXZ",
+      "rva": "0x85113200",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Edialogue_definition_field_set",
+      "symbol": "??__Edialogue_definition_field_set@@YAXXZ",
+      "rva": "0x85113348",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Edialogue_vtable",
+      "symbol": "??__Edialogue_vtable@@YAXXZ",
+      "rva": "0x851133c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    },
+    {
+      "name": "__Edialogue_block_struct_struct_vtable",
+      "symbol": "??__Edialogue_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x851133f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/units/dialogue_definitions.cpp"
+    }
+  ]
+}

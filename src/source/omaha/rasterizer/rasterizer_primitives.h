@@ -9,6 +9,8 @@
 
 /* ---------- constants */
 
+enum e_platform;
+
 enum e_primitive_type
 {
     _primitive_type_point_list = 0,
@@ -70,6 +72,7 @@ public:
 
     static void prepare_for_tag_reload(void);
     static D3DDevice * get_device(void);
+    static e_platform get_runtime_platform(void);
     static bool end_frame(void);
     static void block_on_last_fence(void);
     static unsigned long get_managed_pool_type(void);

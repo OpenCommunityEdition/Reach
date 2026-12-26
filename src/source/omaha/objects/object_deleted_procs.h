@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void object_deleted_procs_call(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

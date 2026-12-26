@@ -20,7 +20,11 @@ struct s_online_file_summary_listing_entry
     long film_count; // 0xC
     long game_variant_count; // 0x10
     long map_variant_count; // 0x14
+    union
+    {
     unsigned char unknown18[12]; // 0x18
+        unsigned __int64 timestamp;
+    };
 }; // 0x24
 
 struct s_online_file_summary_listing

@@ -6,6 +6,8 @@
 
 #include "omaha\math\real_math.h"
 
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -39,11 +41,20 @@ public:
     virtual bool set_sector_position_value(s_tag_block * block, long point_index, real_point3d const & position);
 };
 
+struct user_hint_data
+{
+    unsigned char pad_00[0x18];
+    s_tag_block jump_hints;
+    unsigned char pad_24[0x84 - 0x24];
+};
+
 /* ---------- prototypes */
 
 extern void render_sector_hint(s_tag_block const * points, argb_color const * color, argb_color const * floor_color, real offset, real height, real sink, real floor_offset, c_sector_accessor_base * accessor);
 
 /* ---------- globals */
+
+extern s_tag_block_definition user_hint_jump_block;
 
 /* ---------- public code */
 

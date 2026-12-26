@@ -1,0 +1,384 @@
+{
+  "cluster": "ai_traits",
+  "description": "source/omaha/ai/ai_traits.cpp (53 functions, 9276B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_traits.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_globals.h",
+    "src/source/omaha/ai/ai_traits.h"
+  ],
+  "functions": [
+    {
+      "name": "clear@c_ai_traits",
+      "symbol": "?clear@c_ai_traits@@QAAXXZ",
+      "rva": "0x8381f580",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "checksum@c_ai_traits",
+      "symbol": "?checksum@c_ai_traits@@QBAJJ@Z",
+      "rva": "0x8381f680",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "set_defaults@c_ai_traits",
+      "symbol": "?set_defaults@c_ai_traits@@QAAXXZ",
+      "rva": "0x8381f7e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "set@c_ai_traits",
+      "symbol": "?set@c_ai_traits@@QAAXPBUs_game_engine_ai_traits@@_N@Z",
+      "rva": "0x8381f810",
+      "size_bytes": 748,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "set@c_ai_traits",
+      "symbol": "?set@c_ai_traits@@QAAXPBV1@_N@Z",
+      "rva": "0x8381fb00",
+      "size_bytes": 740,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "encode@c_ai_traits",
+      "symbol": "?encode@c_ai_traits@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8381fde8",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "decode@c_ai_traits",
+      "symbol": "?decode@c_ai_traits@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8381fef0",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_vision_traits@c_ai_traits",
+      "symbol": "?get_vision_traits@c_ai_traits@@QAAPBUs_ai_globals_trait_vision_definition@@XZ",
+      "rva": "0x838200e0",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_vision_traits_block_index@c_ai_traits",
+      "symbol": "?get_vision_traits_block_index@c_ai_traits@@QBAFXZ",
+      "rva": "0x83820338",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_sound_traits@c_ai_traits",
+      "symbol": "?get_sound_traits@c_ai_traits@@QAAPBUs_ai_globals_trait_sound_definition@@XZ",
+      "rva": "0x83820398",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_sound_traits_block_index@c_ai_traits",
+      "symbol": "?get_sound_traits_block_index@c_ai_traits@@QBAFXZ",
+      "rva": "0x838205f0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_luck_traits@c_ai_traits",
+      "symbol": "?get_luck_traits@c_ai_traits@@QAAPBUs_ai_globals_trait_luck_definition@@XZ",
+      "rva": "0x83820660",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_luck_traits_block_index@c_ai_traits",
+      "symbol": "?get_luck_traits_block_index@c_ai_traits@@QBAFXZ",
+      "rva": "0x838208b8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_weapon_traits@c_ai_traits",
+      "symbol": "?get_weapon_traits@c_ai_traits@@QBA?AV?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x83820928",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_grenade_traits@c_ai_traits",
+      "symbol": "?get_grenade_traits@c_ai_traits@@QAAPBUs_ai_globals_trait_grenade_definition@@XZ",
+      "rva": "0x83820948",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_grenade_traits_block_index@c_ai_traits",
+      "symbol": "?get_grenade_traits_block_index@c_ai_traits@@QBAFXZ",
+      "rva": "0x83820ba0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_equipment_drop@c_ai_traits",
+      "symbol": "?get_equipment_drop@c_ai_traits@@QBA_NXZ",
+      "rva": "0x83820c10",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_assassination_immunity@c_ai_traits",
+      "symbol": "?get_assassination_immunity@c_ai_traits@@QBA_NXZ",
+      "rva": "0x83820c70",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_headshot_immunity@c_ai_traits",
+      "symbol": "?get_headshot_immunity@c_ai_traits@@QBA_NXZ",
+      "rva": "0x83820cd0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_damage_resistance_percentage@c_ai_traits",
+      "symbol": "?get_damage_resistance_percentage@c_ai_traits@@QBAMXZ",
+      "rva": "0x83820d30",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "get_damage_modifier_percentage@c_ai_traits",
+      "symbol": "?get_damage_modifier_percentage@c_ai_traits@@QBAMXZ",
+      "rva": "0x83820d90",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_damage_resistance_percentage_setting@@E$0A@$0N@Us_default_enum_string_resolver@@@@QBA?AW4e_damage_resistance_percentage_setting@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_damage_resistance_percentage_setting@@E$0A@$0N@Us_default_enum_string_resolver@@@@QBA?AW4e_damage_resistance_percentage_setting@@XZ",
+      "rva": "0x83820df0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_damage_modifier_percentage_setting@@E$0A@$0N@Us_default_enum_string_resolver@@@@QBA?AW4e_damage_modifier_percentage_setting@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_damage_modifier_percentage_setting@@E$0A@$0N@Us_default_enum_string_resolver@@@@QBA?AW4e_damage_modifier_percentage_setting@@XZ",
+      "rva": "0x83820e00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83820e10",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83820ec0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83820f70",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83821020",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x838210d0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "read_enum_with_default@V",
+      "symbol": "??$read_enum_with_default@V?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAA_NPBDPAV?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@W4e_ai_trait_vision@@@Z",
+      "rva": "0x83821180",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "read_enum_with_default@V",
+      "symbol": "??$read_enum_with_default@V?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAA_NPBDPAV?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@W4e_ai_trait_sound@@@Z",
+      "rva": "0x838212c8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "read_enum_with_default@V",
+      "symbol": "??$read_enum_with_default@V?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAA_NPBDPAV?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@W4e_ai_trait_luck@@@Z",
+      "rva": "0x83821410",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "read_enum_with_default@V",
+      "symbol": "??$read_enum_with_default@V?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAA_NPBDPAV?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@W4e_ai_trait_weapon@@@Z",
+      "rva": "0x83821558",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "read_enum_with_default@V",
+      "symbol": "??$read_enum_with_default@V?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAA_NPBDPAV?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@W4e_ai_trait_grenade@@@Z",
+      "rva": "0x838216a0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x838217e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83821830",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83821878",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x838218c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83821908",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83821950",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83821960",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83821970",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83821980",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83821990",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_vision@@H@Z",
+      "rva": "0x838219a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@J",
+      "symbol": "??$cast_to_enum@J@?$c_enum_no_init@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_vision@@J@Z",
+      "rva": "0x838219b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_sound@@H@Z",
+      "rva": "0x838219c0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@J",
+      "symbol": "??$cast_to_enum@J@?$c_enum_no_init@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_sound@@J@Z",
+      "rva": "0x838219d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_luck@@H@Z",
+      "rva": "0x838219e0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@J",
+      "symbol": "??$cast_to_enum@J@?$c_enum_no_init@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_luck@@J@Z",
+      "rva": "0x838219f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_weapon@@H@Z",
+      "rva": "0x83821a00",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@J",
+      "symbol": "??$cast_to_enum@J@?$c_enum_no_init@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_weapon@@J@Z",
+      "rva": "0x83821a10",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_grenade@@H@Z",
+      "rva": "0x83821a20",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    },
+    {
+      "name": "cast_to_enum@J",
+      "symbol": "??$cast_to_enum@J@?$c_enum_no_init@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_ai_trait_grenade@@J@Z",
+      "rva": "0x83821a30",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_traits.cpp"
+    }
+  ]
+}

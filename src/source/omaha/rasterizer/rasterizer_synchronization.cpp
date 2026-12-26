@@ -2,35 +2,33 @@
 
 #include "omaha\rasterizer\rasterizer_synchronization.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\rasterizer\rasterizer_primitives.h"
+#include "omaha\rasterizer\rasterizer_surface_tiling.h"
 
 /* ---------- globals */
 
+bool g_enable_better_cpu_gpu_sync = true;
+bool g_enable_better_cpu_gpu_sync_hs_setting = true;
+
+unsigned long c_cpu_gpu_synchronizer::m_fence;
+bool c_cpu_gpu_synchronizer::m_fence_is_valid;
+
 /* ---------- public code */
 
-/* ---------- private code */
+void c_cpu_gpu_synchronizer::insert_fence_at_beginning_of_frame(void)
+{
+    g_enable_better_cpu_gpu_sync = g_enable_better_cpu_gpu_sync_hs_setting;
+    if (g_enable_better_cpu_gpu_sync)
+    {
+        m_fence = c_rasterizer::rasterizer_insert_fence();
+        m_fence_is_valid = true;
+    }
+}
 
-/* ---------- reverse engineering */
-
-
-// bool g_enable_better_cpu_gpu_sync; // "?g_enable_better_cpu_gpu_sync@@3_NA"
-// bool g_enable_better_cpu_gpu_sync_hs_setting; // "?g_enable_better_cpu_gpu_sync_hs_setting@@3_NA"
-// private: static unsigned long c_cpu_gpu_synchronizer::m_fence; // "?m_fence@c_cpu_gpu_synchronizer@@0KA"
-// private: static bool c_cpu_gpu_synchronizer::m_fence_is_valid; // "?m_fence_is_valid@c_cpu_gpu_synchronizer@@0_NA"
-
-// public: static void c_cpu_gpu_synchronizer::insert_fence_at_beginning_of_frame(void);
-// public: static void c_cpu_gpu_synchronizer::wait_for_gpu_to_catch_up(void);
-
-//public: static void c_cpu_gpu_synchronizer::insert_fence_at_beginning_of_frame(void)
-//{
-//    mangled_ppc("?insert_fence_at_beginning_of_frame@c_cpu_gpu_synchronizer@@SAXXZ");
-//};
-
-//public: static void c_cpu_gpu_synchronizer::wait_for_gpu_to_catch_up(void)
-//{
-//    mangled_ppc("?wait_for_gpu_to_catch_up@c_cpu_gpu_synchronizer@@SAXXZ");
-//};
+void c_cpu_gpu_synchronizer::wait_for_gpu_to_catch_up(void)
+{
+    if (g_enable_better_cpu_gpu_sync && !c_surface_tiling::get_is_tiling_bracket_active() && m_fence_is_valid)
+    {
+        c_rasterizer::rasterizer_block_on_fence(m_fence);
+    }
+}

@@ -11,10 +11,22 @@
 /* ---------- constants */
 
 #define DATUM_INDEX_TO_ABSOLUTE_INDEX(datum_index) ((datum_index) & 0xFFFF)
+#define BUILD_DATUM_INDEX(identifier, absolute_index) ((absolute_index) | ((identifier) << 16))
 #define DATA_ARRAY_GET_DATA(data) (*static_cast<void * const *>(offset_pointer((data), 68)))
 #define DATUM_GET(DATA, TYPE, INDEX) (static_cast<TYPE *>(datum_get((DATA), (INDEX))))
 
 /* ---------- definitions */
+
+class c_datum_index
+{
+public:
+    c_datum_index(long value);
+    long get_absolute_index(void) const;
+    long get_identifier(void) const;
+
+private:
+    long m_value;
+};
 
 struct s_datum_header
 {

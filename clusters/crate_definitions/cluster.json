@@ -1,0 +1,24 @@
+{
+  "cluster": "crate_definitions",
+  "description": "source/omaha/objects/crate_definitions.cpp (2 functions, 120B .text)",
+  "tus": [
+    "src/source/omaha/objects/crate_definitions.cpp"
+  ],
+  "functions": [
+    {
+      "name": "__Ecrate_struct_definition_vtable_shim",
+      "symbol": "??__Ecrate_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113cb8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/crate_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_crate_vtable_shim",
+      "symbol": "??__Elegacy_crate_vtable_shim@@YAXXZ",
+      "rva": "0x85113cf0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/crate_definitions.cpp"
+    }
+  ],
+  "headers": []
+}

@@ -10,6 +10,20 @@
 
 /* ---------- definitions */
 
+struct geometry_block_info
+{
+    long block_offset;
+    long block_size;
+    long section_data_size;
+    long resource_data_size;
+    s_tag_block resources;
+    long runtime_owner_tag_index;
+    short owner_tag_section_offset;
+    bool runtime_section_valid;
+    unsigned char pad;
+    long runtime_cache_block_index;
+};
+
 struct s_instance_bucket
 {
     short mesh_index;

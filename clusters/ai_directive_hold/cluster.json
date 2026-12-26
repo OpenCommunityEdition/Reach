@@ -1,0 +1,47 @@
+{
+  "cluster": "ai_directive_hold",
+  "description": "source/omaha/ai/ai_directives/ai_directive_hold.cpp (5 functions, 744B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_directives/ai_directive_hold.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_directives/ai_directive_hold.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_directive_hold_activate",
+      "symbol": "?ai_directive_hold_activate@@YAXJ@Z",
+      "rva": "0x839b03c0",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_hold.cpp"
+    },
+    {
+      "name": "ai_directive_hold_deactivate",
+      "symbol": "?ai_directive_hold_deactivate@@YAXJW4e_ai_directive_types@@@Z",
+      "rva": "0x839b04d8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_hold.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8500da98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_hold.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8500dac8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_hold.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8500daf8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_hold.cpp"
+    }
+  ]
+}

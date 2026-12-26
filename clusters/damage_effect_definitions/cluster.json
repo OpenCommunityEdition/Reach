@@ -1,0 +1,145 @@
+{
+  "cluster": "damage_effect_definitions",
+  "description": "source/omaha/objects/damage_effect_definitions.cpp (19 functions, 2828B .text)",
+  "tus": [
+    "src/source/omaha/objects/damage_effect_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/damage_effect_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "damage_effect_definition_postprocess",
+      "symbol": "?damage_effect_definition_postprocess@@YA_NJ_N@Z",
+      "rva": "0x82c86d60",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "damage_effect_conversion_func",
+      "symbol": "?damage_effect_conversion_func@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82c86e20",
+      "size_bytes": 828,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_damage_definition_flags@@K$0BK@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x82c87160",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_damage_effect_definition_flags@@K$02Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x82c871e8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_damage_definition_flags@@K$0BK@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82c87270",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_damage_effect_definition_flags@@K$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82c872d8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_damage_definition_flags@@K$0BK@Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x82c87340",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_damage_effect_definition_flags@@K$02Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x82c87370",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_damage_definition_flags@@K$0BK@Us_default_enum_string_resolver@@@@CAKW4e_damage_definition_flags@@@Z",
+      "rva": "0x82c873a0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_damage_effect_definition_flags@@K$02Us_default_enum_string_resolver@@@@CAKW4e_damage_effect_definition_flags@@@Z",
+      "rva": "0x82c873c8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_outer_cone_angle_struct_field_set",
+      "symbol": "??__Edamage_outer_cone_angle_struct_field_set@@YAXXZ",
+      "rva": "0x84f33a68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_outer_cone_angle_struct_vtable_shim",
+      "symbol": "??__Edamage_outer_cone_angle_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f33ae0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_outer_cone_angle_struct",
+      "symbol": "??__Edamage_outer_cone_angle_struct@@YAXXZ",
+      "rva": "0x84f33b18",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Ecustom_damage_response_label_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecustom_damage_response_label_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f33c60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_effect_sound_block_struct_struct_vtable",
+      "symbol": "??__Edamage_effect_sound_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84f33c98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_effect_field_set",
+      "symbol": "??__Edamage_effect_field_set@@YAXXZ",
+      "rva": "0x84f33cc0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_damage_effect_vtable_shim",
+      "symbol": "??__Elegacy_damage_effect_vtable_shim@@YAXXZ",
+      "rva": "0x84f33d40",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_effect_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_effect_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f33d80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_effect_block_struct_definition",
+      "symbol": "??__Edamage_effect_block_struct_definition@@YAXXZ",
+      "rva": "0x84f33db8",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/objects/damage_effect_definitions.cpp"
+    }
+  ]
+}

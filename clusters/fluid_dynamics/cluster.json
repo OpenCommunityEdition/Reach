@@ -1,0 +1,59 @@
+{
+  "cluster": "fluid_dynamics",
+  "description": "source/omaha/objects/widgets/fluid_dynamics.cpp (7 functions, 400B .text)",
+  "tus": [
+    "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+  ],
+  "functions": [
+    {
+      "name": "__Efluid_dynamics_squirter_block_struct_definition_vtable_shim",
+      "symbol": "??__Efluid_dynamics_squirter_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85112f80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+    },
+    {
+      "name": "__Efluid_dynamics_inflow_block_struct_definition_vtable_shim",
+      "symbol": "??__Efluid_dynamics_inflow_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85112fb8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+    },
+    {
+      "name": "__Efluid_dynamics_outflow_block_struct_definition_vtable_shim",
+      "symbol": "??__Efluid_dynamics_outflow_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85112ff0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+    },
+    {
+      "name": "__Efluid_dynamics_obstacle_block_struct_definition_vtable_shim",
+      "symbol": "??__Efluid_dynamics_obstacle_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113028",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+    },
+    {
+      "name": "__Eg_single_scalar_function_evaluation_struct_vtable_shim",
+      "symbol": "??__Eg_single_scalar_function_evaluation_struct_vtable_shim@@YAXXZ",
+      "rva": "0x85113060",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+    },
+    {
+      "name": "__Efluid_dynamics_struct_definition_vtable_shim",
+      "symbol": "??__Efluid_dynamics_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113098",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+    },
+    {
+      "name": "__Elegacy_fluid_dynamics_vtable_shim",
+      "symbol": "??__Elegacy_fluid_dynamics_vtable_shim@@YAXXZ",
+      "rva": "0x851130d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/widgets/fluid_dynamics.cpp"
+    }
+  ],
+  "headers": []
+}

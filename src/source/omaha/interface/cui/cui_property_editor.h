@@ -33,6 +33,10 @@ struct s_cui_property_value
     union
     {
         unsigned __int64 qword_value;
+        bool bool_value;
+        long long_value;
+        float real_value;
+        long string_id_value;
         unsigned char storage[16];
     };
 };

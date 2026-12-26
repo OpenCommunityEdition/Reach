@@ -1,0 +1,38 @@
+{
+  "cluster": "cseries_xenon",
+  "description": "source/blamlib/cseries_xenon.cpp (4 functions, 824B .text)",
+  "tus": [
+    "src/source/blamlib/cseries_xenon.cpp"
+  ],
+  "functions": [
+    {
+      "name": "allocate_contiguous_memory_untracked",
+      "symbol": "?allocate_contiguous_memory_untracked@@YAPAXKPBXJK@Z",
+      "rva": "0x82e18780",
+      "size_bytes": 312,
+      "tu_file": "src/source/blamlib/cseries_xenon.cpp"
+    },
+    {
+      "name": "free_contiguous_memory_untracked",
+      "symbol": "?free_contiguous_memory_untracked@@YAXPAX@Z",
+      "rva": "0x82e188b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/cseries_xenon.cpp"
+    },
+    {
+      "name": "allocate_contiguous_memory_tracked_verbose",
+      "symbol": "?allocate_contiguous_memory_tracked_verbose@@YAPAXKPBXJKKPBDJ111@Z",
+      "rva": "0x82e188e0",
+      "size_bytes": 284,
+      "tu_file": "src/source/blamlib/cseries_xenon.cpp"
+    },
+    {
+      "name": "free_contiguous_memory_tracked_verbose",
+      "symbol": "?free_contiguous_memory_tracked_verbose@@YAXPAXPBDJ@Z",
+      "rva": "0x82e18a00",
+      "size_bytes": 188,
+      "tu_file": "src/source/blamlib/cseries_xenon.cpp"
+    }
+  ],
+  "headers": []
+}

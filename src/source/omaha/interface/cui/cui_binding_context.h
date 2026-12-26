@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+class c_cui_component;
+
+class c_cui_binding_context
+{
+public:
+    c_cui_component * find_component_by_name(long name);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

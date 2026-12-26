@@ -1,0 +1,173 @@
+{
+  "cluster": "lightmap_sample",
+  "description": "source/omaha/render/lightmap_sample.cpp (23 functions, 6648B .text)",
+  "tus": [
+    "src/source/omaha/render/lightmap_sample.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/lightmap_sample.h"
+  ],
+  "functions": [
+    {
+      "name": "decompressed_normalized_bandwidth",
+      "symbol": "?decompressed_normalized_bandwidth@@YAMM@Z",
+      "rva": "0x8273f190",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "eval_vmf",
+      "symbol": "?eval_vmf@@YAXMQAM@Z",
+      "rva": "0x8273f330",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "coth",
+      "symbol": "?coth@@YAMM@Z",
+      "rva": "0x8273f5b8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "clear@s_vmf_light",
+      "symbol": "?clear@s_vmf_light@@QAAXXZ",
+      "rva": "0x8273f6c0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "clear@s_dual_vmf_basis",
+      "symbol": "?clear@s_dual_vmf_basis@@QAAXXZ",
+      "rva": "0x8273f738",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "clear@s_analytical_light",
+      "symbol": "?clear@s_analytical_light@@QAAXXZ",
+      "rva": "0x8273f770",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "clear@s_lightmap_sample",
+      "symbol": "?clear@s_lightmap_sample@@QAAXXZ",
+      "rva": "0x8273f7e0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "get_intensity@s_lightmap_sample",
+      "symbol": "?get_intensity@s_lightmap_sample@@QBAM_N@Z",
+      "rva": "0x8273f820",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "get_bright_direction@s_lightmap_sample",
+      "symbol": "?get_bright_direction@s_lightmap_sample@@QBAXPATvector3d@@@Z",
+      "rva": "0x8273f890",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "get_bright_color@s_lightmap_sample",
+      "symbol": "?get_bright_color@s_lightmap_sample@@QBAXPATrgb_color@@@Z",
+      "rva": "0x8273f8c0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "get_dark_color@s_lightmap_sample",
+      "symbol": "?get_dark_color@s_lightmap_sample@@QBAXPATrgb_color@@@Z",
+      "rva": "0x8273fa00",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "convert_to_ambient@s_lightmap_sample",
+      "symbol": "?convert_to_ambient@s_lightmap_sample@@QBAXPATrgb_color@@_N@Z",
+      "rva": "0x8273faf8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "adjust_contrast@s_lightmap_sample",
+      "symbol": "?adjust_contrast@s_lightmap_sample@@QAAXM_N@Z",
+      "rva": "0x8273fc30",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "convert_to_sh@s_lightmap_sample",
+      "symbol": "?convert_to_sh@s_lightmap_sample@@QBAXPAM00_N@Z",
+      "rva": "0x8273fe00",
+      "size_bytes": 932,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "calculate_shadow_direction@s_lightmap_sample",
+      "symbol": "?calculate_shadow_direction@s_lightmap_sample@@QBAXPATvector3d@@@Z",
+      "rva": "0x827401a8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "calculate_color_in_direction@s_lightmap_sample",
+      "symbol": "?calculate_color_in_direction@s_lightmap_sample@@QBAXPBTvector3d@@PATrgb_color@@@Z",
+      "rva": "0x827402b8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "construct_analytical_light_from_dualvmf@s_lightmap_sample",
+      "symbol": "?construct_analytical_light_from_dualvmf@s_lightmap_sample@@QBAMPAUs_analytical_light@@@Z",
+      "rva": "0x827402c8",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "build_max_light_unique_id",
+      "symbol": "?build_max_light_unique_id@@YAJJJ@Z",
+      "rva": "0x82740620",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "decode_max_light_unique_id",
+      "symbol": "?decode_max_light_unique_id@@YAXPAJ0J@Z",
+      "rva": "0x82740758",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "convert_point_light_to_directional_light@s_analytical_light",
+      "symbol": "?convert_point_light_to_directional_light@s_analytical_light@@QBAXPBTreal_point3d@@PAU1@@Z",
+      "rva": "0x827407a8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "add_real_rgb_colors",
+      "symbol": "?add_real_rgb_colors@@YAPATrgb_color@@PBT1@0PAT1@@Z",
+      "rva": "0x827408e0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "__EZH_per_band_constant",
+      "symbol": "??__EZH_per_band_constant@@YAXXZ",
+      "rva": "0x84e90358",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    },
+    {
+      "name": "__Evmf_eval_coeff",
+      "symbol": "??__Evmf_eval_coeff@@YAXXZ",
+      "rva": "0x84e903f8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/render/lightmap_sample.cpp"
+    }
+  ]
+}

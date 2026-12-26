@@ -16,6 +16,7 @@ public:
     bool open_session(float scale);
     void close_session(void);
     void draw(long column, long row, unsigned long color, char const * format, ...);
+    void get_text_row_column_from_screen_pos(union int16_point2d position, long * column, long * row) const;
     long get_max_column(void) const;
     long get_max_row(void) const;
 

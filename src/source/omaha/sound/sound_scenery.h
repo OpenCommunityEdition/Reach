@@ -6,6 +6,8 @@
 
 #include "omaha\sound\game_sound_definitions.h"
 
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 enum
@@ -43,9 +45,22 @@ struct s_sound_scenery_datum
     real_decibel override_outer_cone_gain_db;
 };
 
+struct s_sound_scenery_object_definition
+{
+    unsigned char pad_000[0x8];
+    float bounding_radius;
+    unsigned char pad_00C[0x108 - 0xC];
+    s_tag_block attachments;
+    unsigned char pad_114[0x178 - 0x114];
+};
+
 struct s_sound_scenery_definition
 {
+    union
+    {
     unsigned char pad_000[0x178];
+        s_sound_scenery_object_definition object;
+    };
     float runtime_minimum_distance;
     float runtime_maximum_distance;
     float runtime_inner_cone_angle;

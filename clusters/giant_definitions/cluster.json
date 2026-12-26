@@ -1,0 +1,54 @@
+{
+  "cluster": "giant_definitions",
+  "description": "source/omaha/units/giant_definitions.cpp (6 functions, 1708B .text)",
+  "tus": [
+    "src/source/omaha/units/giant_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/units/giant_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "post_process_giant_tag",
+      "symbol": "?post_process_giant_tag@@YA_NJ_N@Z",
+      "rva": "0x84c26f70",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/units/giant_definitions.cpp"
+    },
+    {
+      "name": "post_process_giant_buckling_parameters",
+      "symbol": "?post_process_giant_buckling_parameters@@YA_NPAUgiant_buckle_parameters@@@Z",
+      "rva": "0x84c27190",
+      "size_bytes": 772,
+      "tu_file": "src/source/omaha/units/giant_definitions.cpp"
+    },
+    {
+      "name": "format_buckling_settings",
+      "symbol": "?format_buckling_settings@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x84c27498",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/units/giant_definitions.cpp"
+    },
+    {
+      "name": "__Egiant_buckle_parameters_block_struct_definition_vtable_shim",
+      "symbol": "??__Egiant_buckle_parameters_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113c08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/giant_definitions.cpp"
+    },
+    {
+      "name": "__Egiant_struct_definition_vtable_shim",
+      "symbol": "??__Egiant_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113c40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/giant_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_giant_vtable_shim",
+      "symbol": "??__Elegacy_giant_vtable_shim@@YAXXZ",
+      "rva": "0x85113c78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/giant_definitions.cpp"
+    }
+  ]
+}

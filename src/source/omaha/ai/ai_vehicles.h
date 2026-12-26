@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void actor_attach_to_vehicle(long actor_index, long vehicle_index, bool detach);
+
 /* ---------- globals */
 
 /* ---------- public code */

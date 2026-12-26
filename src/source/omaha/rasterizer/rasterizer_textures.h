@@ -23,6 +23,12 @@ public:
     static void release(c_rasterizer_texture_ref & texture);
     static void force_release_unsafe(c_rasterizer_texture_ref & texture);
     static void initialize_xenon_texture_header(bitmap_data const * bitmap, struct D3DBaseTexture * texture);
+    static void initialize_xenon_texture_header_with_data(bitmap_data const * tag_bitmap_data, struct D3DBaseTexture * texture_header, void * base_pixels);
+    static void update_xenon_texture_header_with_high_res_data(bitmap_data const * tag_bitmap_data, struct D3DBaseTexture * texture_header, void * high_res_pixels);
+    static void initialize_xenon_high_res_texture_header(bitmap_data const * tag_bitmap_data, struct D3DBaseTexture * texture_header);
+    static void initialize_xenon_high_res_texture_header_with_data(bitmap_data const * tag_bitmap_data, struct D3DBaseTexture * texture_header, void * base_pixels, void * high_res_pixels);
+    static long get_high_res_mipmap_size(bitmap_data const * tag_bitmap_data);
+    static long get_base_pixels_size(bitmap_data const * tag_bitmap_data);
     static unsigned long get_xenon_d3d_format(bitmap_data const * bitmap);
 
     void clear(void);

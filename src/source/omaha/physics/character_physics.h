@@ -14,6 +14,7 @@
 struct s_character_physics_definition;
 class c_animation_manager;
 class hkpShape;
+enum e_havok_group;
 
 struct s_character_physics_move_input_datum
 {
@@ -159,6 +160,21 @@ struct s_character_physics_update_output_datum
     s_sentinel sentinel; // 0x54
 };
 
+struct s_character_physics_move_output_datum
+{
+    enum e_flag
+    {
+        _no_contact_with_ground_bit = 0,
+        _landed_bit,
+        _localized_physics_accepted_bit,
+        k_flag_count,
+    };
+
+    long localized_physics_in_use_object_index;
+    unsigned long flags;
+    unsigned char m_unknown_08[8];
+};
+
 class c_character_physics_mode_melee_datum;
 
 class c_character_physics_component
@@ -177,9 +193,103 @@ public:
 
     e_mode get_mode(void) const;
     c_character_physics_mode_melee_datum * get_mode_melee(void);
+    void update(s_character_physics_update_output_datum * physics_output, s_character_physics_update_input_datum const * physics_input);
+    void move(s_character_physics_move_output_datum * physics_output, s_character_physics_move_input_datum const * physics_input);
+    void snap_facing(vector3d * forward, vector3d * up, s_character_physics_update_input_datum const * physics_input);
 };
 
 /* ---------- prototypes */
+
+extern void character_physics_update_input_datum_initialize(
+    long object_index,
+    s_character_physics_update_input_datum * input,
+    c_character_physics_component const * physics,
+    s_character_physics_definition const * physics_definition,
+    long havok_component_index,
+    c_animation_manager const * animation_manager,
+    float movement_scale,
+    e_havok_group havok_group,
+    bool connected_to_physics,
+    bool arg9,
+    bool arg10,
+    bool arg11,
+    bool at_rest,
+    bool airborne,
+    bool contact_with_ground,
+    bool slipping,
+    bool arg16,
+    bool climb_any_surface,
+    bool arg18,
+    bool arg19,
+    float gravity,
+    float boost_power,
+    vector3d const * throttle,
+    real_point3d const * position,
+    vector3d const * forward,
+    vector3d const * up,
+    vector3d const * desired_facing_vector,
+    vector3d const * aiming,
+    vector3d const * velocity,
+    hkpShape const * shape_switch_request);
+
+extern void character_physics_update_input_datum_initialize_ground(
+    s_character_physics_update_input_datum * input,
+    c_character_physics_component * physics,
+    bool arg2,
+    bool arg3,
+    bool effected_by_phantom_this_tick,
+    bool arg5,
+    float arg6,
+    float arg7,
+    long arg8);
+
+extern void character_physics_update_input_datum_initialize_flying(
+    long object_index,
+    s_character_physics_update_input_datum * input,
+    c_character_physics_component const * physics,
+    float bank,
+    float arg4);
+
+extern void character_physics_update_input_datum_initialize_dead(
+    s_character_physics_update_input_datum * input,
+    c_character_physics_component * physics,
+    bool arg2,
+    bool arg3,
+    bool arg4,
+    bool in_relaxation_state);
+
+extern void character_physics_move_input_datum_initialize(
+    s_character_physics_move_input_datum * input,
+    c_character_physics_component const * physics,
+    s_character_physics_definition const * physics_definition,
+    long object_index,
+    long havok_component_index,
+    bool at_rest,
+    bool airborne,
+    bool arg7,
+    bool arg8,
+    bool arg9,
+    bool climb_any_surface,
+    bool arg11,
+    bool arg12,
+    real_point3d const * position,
+    vector3d const * up,
+    vector3d const * forward,
+    vector3d const * throttle);
+
+extern void character_physics_move_input_datum_initialize_ground(
+    s_character_physics_move_input_datum * input,
+    c_character_physics_component * physics,
+    bool simple_ground_plane_calculation);
+
+extern void character_physics_move_input_datum_initialize_flying(
+    s_character_physics_move_input_datum * input,
+    c_character_physics_component const * physics);
+
+extern void character_physics_move_input_datum_initialize_dead(
+    s_character_physics_move_input_datum * input,
+    c_character_physics_component const * physics,
+    bool in_relaxation_state);
 
 /* ---------- globals */
 

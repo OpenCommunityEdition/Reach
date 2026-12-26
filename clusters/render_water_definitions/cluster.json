@@ -1,0 +1,27 @@
+{
+  "cluster": "render_water_definitions",
+  "description": "Render water ripple tag fields and legacy table initialization (2 functions, 120B .text)",
+  "tus": [
+    "src/source/omaha/render/render_water_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_water_definitions.h",
+    "src/source/omaha/tag_files/tag_group_series.h"
+  ],
+  "functions": [
+    {
+      "name": "__Erender_water_ripple_struct_definition_vtable_shim",
+      "symbol": "??__Erender_water_ripple_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106f10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_water_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_render_water_ripple_vtable_shim",
+      "symbol": "??__Elegacy_render_water_ripple_vtable_shim@@YAXXZ",
+      "rva": "0x85106f48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/render_water_definitions.cpp"
+    }
+  ]
+}

@@ -65,6 +65,17 @@ struct object_definition
     s_object_definition_fields object;
 };
 
+struct s_global_object_attachment_block
+{
+    s_tag_reference type;
+    long marker;
+    char change_color;
+    unsigned char flags;
+    unsigned short pad;
+    long primary_scale;
+    long secondary_scale;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

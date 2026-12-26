@@ -1,199 +1,355 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\file_browser_recommendation_data.cpp"
+
 /* ---------- headers */
 
 #include "omaha\interface\components\file_browser_recommendation_data.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\files\file_path.h"
+#include "omaha\interface\c_player_marketplace.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\online\online_achievements.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <string.h>
+
 /* ---------- constants */
 
-/* ---------- definitions */
+static e_file_browser_result const _file_browser_result_cached = _file_browser_result_success;
+static e_file_browser_result const _file_browser_result_cached_refreshing = _file_browser_result_success_cached;
+static e_achievement const _achievement_recommend_file = static_cast<e_achievement>(37);
 
-/* ---------- prototypes */
-
-/* ---------- globals */
+enum
+{
+    k_recommendation_delay_milliseconds = 100,
+    _string_id_recommendation_title = 0x200F6,
+    _string_id_recommendation_message = 0x200F7,
+    _string_id_recommendation_failed = 0x400CA,
+    _string_id_recommendation_succeeded = 0x400CB
+};
 
 /* ---------- public code */
 
-/* ---------- private code */
+c_file_browser_recommendation_data::c_file_browser_recommendation_data(void)
+{
+    memset(&m_cache, 0, sizeof(m_cache));
+    m_requests.downloader.active = false;
+    m_requests.uploader.active = false;
+}
 
-/* ---------- reverse engineering */
+c_online_file_recommendations_fetch::c_online_file_recommendations_fetch(void) :
+    c_online_file_listing(m_response_buffer, sizeof(m_response_buffer)),
+    m_post_buffer_content_size(0),
+    m_user_xuid(0),
+    m_share_id(0)
+{
+}
 
-// public: c_file_browser_recommendation_data::c_file_browser_recommendation_data(void);
-// public: c_file_browser_recommendation_data::s_request_data::s_request_data(void);
-// public: c_file_browser_recommendation_data::s_request_data::s_recommendation_listing_downloader::s_recommendation_listing_downloader(void);
-// public: c_online_file_recommendations_fetch::c_online_file_recommendations_fetch(void);
-// public: c_online_file_listing::c_online_file_listing(char *, long);
-// public: c_file_browser_recommendation_data::s_request_data::s_recommendation_uploader::s_recommendation_uploader(void);
-// public: c_online_file_recommendation_submit::c_online_file_recommendation_submit(void);
-// public: void c_file_browser_recommendation_data::clear_failures(void);
-// public: bool c_file_browser_recommendation_data::request_recommendation_listing_entry(enum e_controller_index, unsigned __int64, unsigned __int64);
-// public: void c_online_file_listing::reset(void);
-// public: void c_online_file_recommendations_fetch::set_user_xuid(unsigned __int64);
-// public: void c_online_file_recommendations_fetch::set_share_id(unsigned __int64);
-// public: bool c_file_browser_recommendation_data::submit_recommendation(unsigned __int64, unsigned __int64, unsigned __int64);
-// public: void c_online_file_recommendation_submit::set_user_xuid(unsigned __int64);
-// public: void c_online_file_recommendation_submit::set_share_id(unsigned __int64);
-// public: void c_online_file_recommendation_submit::set_server_file_id(unsigned __int64);
-// public: void c_online_file_recommendation_submit::reset(void);
-// public: enum e_file_browser_result c_file_browser_recommendation_data::get_recommendation_summary_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_summary_listing_entry const **) const;
-// public: unsigned __int64 c_online_file_recommendations_fetch::get_user_xuid(void) const;
-// public: unsigned __int64 c_online_file_recommendations_fetch::get_share_id(void) const;
-// public: enum e_file_browser_result c_file_browser_recommendation_data::get_recommendation_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_recommendations_listing const **) const;
-// public: void c_file_browser_recommendation_data::update(enum e_controller_index, class c_cui_update_context *, long);
-// public: bool c_online_file_recommendation_submit::succeeded(void) const;
-// public: bool c_online_file_recommendation_submit::is_complete(void) const;
-// public: bool c_online_file_recommendation_submit::is_busy(void) const;
-// public: bool c_online_file_listing::succeeded(void) const;
-// public: bool c_online_file_listing::is_complete(void) const;
-// public: bool c_online_file_listing::is_busy(void) const;
-// public: long c_online_file_listing::get_entry_count(void) const;
-// public: struct s_online_file_metadata const * c_online_file_listing::get_entry_metadata(long) const;
+c_online_file_listing::c_online_file_listing(char * response_buffer, long response_buffer_size) :
+    m_request(response_buffer, response_buffer_size),
+    m_listing(NULL)
+{
+}
 
-//public: c_file_browser_recommendation_data::c_file_browser_recommendation_data(void)
-//{
-//    mangled_ppc("??0c_file_browser_recommendation_data@@QAA@XZ");
-//};
+c_online_file_recommendation_submit::c_online_file_recommendation_submit(void) :
+    m_request(m_response_buffer, sizeof(m_response_buffer)),
+    m_post_buffer_content_size(0)
+{
+}
 
-//public: c_file_browser_recommendation_data::s_request_data::s_request_data(void)
-//{
-//    mangled_ppc("??0s_request_data@c_file_browser_recommendation_data@@QAA@XZ");
-//};
+void c_file_browser_recommendation_data::clear_failures(void)
+{
+    if (!m_cache.valid)
+        memset(&m_cache, 0, sizeof(m_cache));
+}
 
-//public: c_file_browser_recommendation_data::s_request_data::s_recommendation_listing_downloader::s_recommendation_listing_downloader(void)
-//{
-//    mangled_ppc("??0s_recommendation_listing_downloader@s_request_data@c_file_browser_recommendation_data@@QAA@XZ");
-//};
+bool c_file_browser_recommendation_data::request_recommendation_listing_entry(e_controller_index controller_index, unsigned __int64 user_xuid, unsigned __int64 share_id)
+{
+    bool result = false;
+    s_request_data::s_recommendation_listing_downloader * downloader = &m_requests.downloader;
+    if (!downloader->active && user_xuid)
+    {
+        downloader->active = true;
+        downloader->delay_milliseconds = k_recommendation_delay_milliseconds;
+        downloader->request.reset();
+        downloader->request.set_user_xuid(user_xuid);
+        downloader->request.set_share_id(share_id);
+        downloader->controller_index = controller_index;
+        result = true;
+    }
+    return result;
+}
 
-//public: c_online_file_recommendations_fetch::c_online_file_recommendations_fetch(void)
-//{
-//    mangled_ppc("??0c_online_file_recommendations_fetch@@QAA@XZ");
-//};
+void c_online_file_listing::reset(void)
+{
+    m_request.reset();
+    m_listing = NULL;
+}
 
-//public: c_online_file_listing::c_online_file_listing(char *, long)
-//{
-//    mangled_ppc("??0c_online_file_listing@@QAA@PADJ@Z");
-//};
+void c_online_file_recommendations_fetch::set_user_xuid(unsigned __int64 user_xuid)
+{
+    m_user_xuid = user_xuid;
+}
 
-//public: c_file_browser_recommendation_data::s_request_data::s_recommendation_uploader::s_recommendation_uploader(void)
-//{
-//    mangled_ppc("??0s_recommendation_uploader@s_request_data@c_file_browser_recommendation_data@@QAA@XZ");
-//};
+void c_online_file_recommendations_fetch::set_share_id(unsigned __int64 share_id)
+{
+    m_share_id = share_id;
+}
 
-//public: c_online_file_recommendation_submit::c_online_file_recommendation_submit(void)
-//{
-//    mangled_ppc("??0c_online_file_recommendation_submit@@QAA@XZ");
-//};
+bool c_file_browser_recommendation_data::submit_recommendation(unsigned __int64 user_xuid, unsigned __int64 share_id, unsigned __int64 server_file_id)
+{
+    bool result = false;
+    s_request_data::s_recommendation_uploader * uploader = &m_requests.uploader;
+    if (!uploader->active && user_xuid && share_id)
+    {
+        uploader->active = true;
+        uploader->request.reset();
+        uploader->request.set_user_xuid(user_xuid);
+        uploader->request.set_share_id(share_id);
+        uploader->request.set_server_file_id(server_file_id);
+        result = true;
+    }
+    return result;
+}
 
-//public: void c_file_browser_recommendation_data::clear_failures(void)
-//{
-//    mangled_ppc("?clear_failures@c_file_browser_recommendation_data@@QAAXXZ");
-//};
+void c_online_file_recommendation_submit::set_user_xuid(unsigned __int64 user_xuid)
+{
+    m_user_xuid = user_xuid;
+}
 
-//public: bool c_file_browser_recommendation_data::request_recommendation_listing_entry(enum e_controller_index, unsigned __int64, unsigned __int64)
-//{
-//    mangled_ppc("?request_recommendation_listing_entry@c_file_browser_recommendation_data@@QAA_NW4e_controller_index@@_K1@Z");
-//};
+void c_online_file_recommendation_submit::set_share_id(unsigned __int64 share_id)
+{
+    m_share_id = share_id;
+}
 
-//public: void c_online_file_listing::reset(void)
-//{
-//    mangled_ppc("?reset@c_online_file_listing@@QAAXXZ");
-//};
+void c_online_file_recommendation_submit::set_server_file_id(unsigned __int64 server_file_id)
+{
+    m_server_file_id = server_file_id;
+}
 
-//public: void c_online_file_recommendations_fetch::set_user_xuid(unsigned __int64)
-//{
-//    mangled_ppc("?set_user_xuid@c_online_file_recommendations_fetch@@QAAX_K@Z");
-//};
+void c_online_file_recommendation_submit::reset(void)
+{
+    m_request.reset();
+}
 
-//public: void c_online_file_recommendations_fetch::set_share_id(unsigned __int64)
-//{
-//    mangled_ppc("?set_share_id@c_online_file_recommendations_fetch@@QAAX_K@Z");
-//};
+e_file_browser_result c_file_browser_recommendation_data::get_recommendation_summary_listing_entry(unsigned __int64 user_xuid, unsigned __int64 share_id, s_online_file_summary_listing_entry const ** entry) const
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    *entry = NULL;
 
-//public: bool c_file_browser_recommendation_data::submit_recommendation(unsigned __int64, unsigned __int64, unsigned __int64)
-//{
-//    mangled_ppc("?submit_recommendation@c_file_browser_recommendation_data@@QAA_N_K00@Z");
-//};
+    {
+        s_cached_data const * cache = &m_cache;
+        if (cache->user_xuid == user_xuid && cache->share_id == share_id)
+        {
+            if (cache->valid)
+            {
+                *entry = &cache->summary;
+                result = _file_browser_result_cached;
+            }
+            else
+            {
+                result = _file_browser_result_unavailable;
+            }
+        }
+    }
 
-//public: void c_online_file_recommendation_submit::set_user_xuid(unsigned __int64)
-//{
-//    mangled_ppc("?set_user_xuid@c_online_file_recommendation_submit@@QAAX_K@Z");
-//};
+    {
+        s_request_data::s_recommendation_listing_downloader const * downloader = &m_requests.downloader;
+        if (downloader->active && downloader->request.get_user_xuid() == user_xuid && downloader->request.get_share_id() == share_id)
+            result = result == _file_browser_result_cached ? _file_browser_result_cached_refreshing : _file_browser_result_in_progress;
+    }
 
-//public: void c_online_file_recommendation_submit::set_share_id(unsigned __int64)
-//{
-//    mangled_ppc("?set_share_id@c_online_file_recommendation_submit@@QAAX_K@Z");
-//};
+    assert_tag_debug_untracked_jul_11_2011(137, (result==_file_browser_result_cached || result==_file_browser_result_cached_refreshing) == (*entry != NULL));
+    return result;
+}
 
-//public: void c_online_file_recommendation_submit::set_server_file_id(unsigned __int64)
-//{
-//    mangled_ppc("?set_server_file_id@c_online_file_recommendation_submit@@QAAX_K@Z");
-//};
+unsigned __int64 c_online_file_recommendations_fetch::get_user_xuid(void) const
+{
+    return m_user_xuid;
+}
 
-//public: void c_online_file_recommendation_submit::reset(void)
-//{
-//    mangled_ppc("?reset@c_online_file_recommendation_submit@@QAAXXZ");
-//};
+unsigned __int64 c_online_file_recommendations_fetch::get_share_id(void) const
+{
+    return m_share_id;
+}
 
-//public: enum e_file_browser_result c_file_browser_recommendation_data::get_recommendation_summary_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_summary_listing_entry const **) const
-//{
-//    mangled_ppc("?get_recommendation_summary_listing_entry@c_file_browser_recommendation_data@@QBA?AW4e_file_browser_result@@_K0PAPBUs_online_file_summary_listing_entry@@@Z");
-//};
+e_file_browser_result c_file_browser_recommendation_data::get_recommendation_listing_entry(unsigned __int64 user_xuid, unsigned __int64 share_id, s_online_file_recommendations_listing const ** entry) const
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    *entry = NULL;
 
-//public: unsigned __int64 c_online_file_recommendations_fetch::get_user_xuid(void) const
-//{
-//    mangled_ppc("?get_user_xuid@c_online_file_recommendations_fetch@@QBA_KXZ");
-//};
+    {
+        s_cached_data const * cache = &m_cache;
+        if (cache->user_xuid == user_xuid && cache->share_id == share_id)
+        {
+            if (cache->valid)
+            {
+                *entry = &cache->listing;
+                result = _file_browser_result_cached;
+            }
+            else
+            {
+                result = _file_browser_result_unavailable;
+            }
+        }
+    }
 
-//public: unsigned __int64 c_online_file_recommendations_fetch::get_share_id(void) const
-//{
-//    mangled_ppc("?get_share_id@c_online_file_recommendations_fetch@@QBA_KXZ");
-//};
+    {
+        s_request_data::s_recommendation_listing_downloader const * downloader = &m_requests.downloader;
+        if (downloader->active && downloader->request.get_user_xuid() == user_xuid && downloader->request.get_share_id() == share_id)
+            result = result == _file_browser_result_cached ? _file_browser_result_cached_refreshing : _file_browser_result_in_progress;
+    }
 
-//public: enum e_file_browser_result c_file_browser_recommendation_data::get_recommendation_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_recommendations_listing const **) const
-//{
-//    mangled_ppc("?get_recommendation_listing_entry@c_file_browser_recommendation_data@@QBA?AW4e_file_browser_result@@_K0PAPBUs_online_file_recommendations_listing@@@Z");
-//};
+    assert_tag_debug_untracked_jul_11_2011(186, (result==_file_browser_result_cached || result==_file_browser_result_cached_refreshing) == (*entry != NULL));
+    return result;
+}
 
-//public: void c_file_browser_recommendation_data::update(enum e_controller_index, class c_cui_update_context *, long)
-//{
-//    mangled_ppc("?update@c_file_browser_recommendation_data@@QAAXW4e_controller_index@@PAVc_cui_update_context@@J@Z");
-//};
+void c_file_browser_recommendation_data::update(e_controller_index controller_index, c_cui_update_context * context, long elapsed_milliseconds)
+{
+    {
+        s_request_data::s_recommendation_listing_downloader * downloader = &m_requests.downloader;
+        downloader->delay_milliseconds = static_cast<short>(int_max(downloader->delay_milliseconds - elapsed_milliseconds, 0));
+        if (downloader->active && downloader->delay_milliseconds <= 0)
+        {
+            if (!downloader->request.is_complete() && !downloader->request.is_busy())
+            {
+                bool started = downloader->request.start_download();
+                if (!started)
+                {
+                    s_cached_data * cache = &m_cache;
+                    memset(cache, 0, sizeof(*cache));
+                    cache->valid = true;
+                    cache->user_xuid = downloader->request.get_user_xuid();
+                    cache->share_id = downloader->request.get_share_id();
+                    downloader->active = false;
+                }
+            }
 
-//public: bool c_online_file_recommendation_submit::succeeded(void) const
-//{
-//    mangled_ppc("?succeeded@c_online_file_recommendation_submit@@QBA_NXZ");
-//};
+            downloader->request.update();
+            if (downloader->request.is_complete())
+            {
+                s_cached_data * cache = &m_cache;
+                cache->valid = false;
+                cache->user_xuid = downloader->request.get_user_xuid();
+                cache->share_id = downloader->request.get_share_id();
+                if (downloader->request.succeeded())
+                {
+                    cache->listing.first_entry_index = 0;
+                    cache->listing.entry_count = downloader->request.get_entry_count();
+                    memset(&cache->summary, 0, sizeof(cache->summary));
 
-//public: bool c_online_file_recommendation_submit::is_complete(void) const
-//{
-//    mangled_ppc("?is_complete@c_online_file_recommendation_submit@@QBA_NXZ");
-//};
+                    if (VALID_CONTROLLER(downloader->controller_index))
+                    {
+                        c_player_marketplace * marketplace = c_player_marketplace::get(downloader->controller_index);
+                        if (marketplace)
+                            cache->summary.timestamp = marketplace->get_last_recommendation_timestamp();
+                    }
 
-//public: bool c_online_file_recommendation_submit::is_busy(void) const
-//{
-//    mangled_ppc("?is_busy@c_online_file_recommendation_submit@@QBA_NXZ");
-//};
+                    {
+                        s_online_file_metadata const * metadata;
+                        for (long entry_index = 0; entry_index < cache->listing.entry_count; ++entry_index)
+                        {
+                            metadata = downloader->request.get_entry_metadata(entry_index);
+                            cache->listing.entries[entry_index] = *metadata;
+                            switch (metadata->general.type)
+                            {
+                            case _content_item_type_screenshot:
+                                ++cache->summary.screenshot_count;
+                                break;
+                            case _content_item_type_film:
+                            case _content_item_type_film_clip:
+                                ++cache->summary.film_count;
+                                break;
+                            case _content_item_type_map_variant:
+                                ++cache->summary.map_variant_count;
+                                break;
+                            case _content_item_type_game_variant:
+                                ++cache->summary.game_variant_count;
+                                break;
+                            }
+                        }
+                    }
+                    cache->valid = true;
+                }
+                downloader->active = false;
+            }
+        }
+    }
 
-//public: bool c_online_file_listing::succeeded(void) const
-//{
-//    mangled_ppc("?succeeded@c_online_file_listing@@QBA_NXZ");
-//};
+    {
+        s_request_data::s_recommendation_uploader * uploader = &m_requests.uploader;
+        if (uploader->active)
+        {
+            if (!uploader->request.is_complete() && !uploader->request.is_busy())
+            {
+                uploader->request.start();
+                cui_in_progress_reference_create(&m_in_progress, context, controller_index, _string_id_recommendation_title, _string_id_recommendation_message);
+            }
 
-//public: bool c_online_file_listing::is_complete(void) const
-//{
-//    mangled_ppc("?is_complete@c_online_file_listing@@QBA_NXZ");
-//};
+            uploader->request.update();
+            if (uploader->request.is_complete())
+            {
+                uploader->active = false;
+                m_in_progress.destroy();
 
-//public: bool c_online_file_listing::is_busy(void) const
-//{
-//    mangled_ppc("?is_busy@c_online_file_listing@@QBA_NXZ");
-//};
+                long error_name;
+                if (uploader->request.succeeded())
+                {
+                    error_name = _string_id_recommendation_succeeded;
+                    controller_grant_achievement(controller_index, _achievement_recommend_file);
+                    generate_event(_event_warning, "cui:recommendation_uploader: cannot delete, not online");
+                }
+                else
+                {
+                    error_name = _string_id_recommendation_failed;
+                    generate_event(_event_warning, "cui:recommendation_uploader: cannot delete, not online");
+                }
+                user_interface_error_manager_get()->post_error(error_name, controller_index, false);
+            }
+        }
+    }
+}
 
-//public: long c_online_file_listing::get_entry_count(void) const
-//{
-//    mangled_ppc("?get_entry_count@c_online_file_listing@@QBAJXZ");
-//};
+bool c_online_file_recommendation_submit::succeeded(void) const
+{
+    return m_request.succeeded();
+}
 
-//public: struct s_online_file_metadata const * c_online_file_listing::get_entry_metadata(long) const
-//{
-//    mangled_ppc("?get_entry_metadata@c_online_file_listing@@QBAPBUs_online_file_metadata@@J@Z");
-//};
+bool c_online_file_recommendation_submit::is_complete(void) const
+{
+    return m_request.is_complete();
+}
 
+bool c_online_file_recommendation_submit::is_busy(void) const
+{
+    return m_request.is_busy();
+}
+
+bool c_online_file_listing::succeeded(void) const
+{
+    return m_request.succeeded();
+}
+
+bool c_online_file_listing::is_complete(void) const
+{
+    return m_request.is_complete();
+}
+
+bool c_online_file_listing::is_busy(void) const
+{
+    return m_request.is_busy();
+}
+
+long c_online_file_listing::get_entry_count(void) const
+{
+    return m_listing ? m_listing->entry_count : 0;
+}
+
+s_online_file_metadata const * c_online_file_listing::get_entry_metadata(long entry_index) const
+{
+    assert_decomp(VALID_INDEX(entry_index, get_entry_count()), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking/online/files/online_file_listing.h", 81);
+    return &m_listing->entries[entry_index].metadata;
+}

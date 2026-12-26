@@ -2,6 +2,9 @@
 #ifndef __VEHICLES_H__
 #define __VEHICLES_H__
 
+#include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 static float const k_vehicle_suspension_ray_test_overcast_factor = 2.0f;
@@ -29,7 +32,35 @@ enum e_vehicle_type
 
 /* ---------- definitions */
 
+enum e_vehicle_flags
+{
+    _vehicle_control_jump_bit = 4,
+    _vehicle_boosting_bit = 5,
+    k_vehicle_flag_count = 11,
+};
+
 struct vehicle_datum;
+
+struct vehicle_datum
+{
+    long definition_index;                                  // 0x000
+    unsigned char m_pad_004[0x50 - 0x04];                   // 0x004
+    vector3d forward;                                       // 0x050
+    vector3d up;                                            // 0x05C
+    vector3d linear_velocity;                               // 0x068
+    unsigned char m_pad_074[0x260 - 0x074];                 // 0x074
+    vector3d control_direction;                                      // 0x260
+    unsigned char m_pad_26C[0x284 - 0x26C];                 // 0x26C
+    float m_unknown_284;                                    // 0x284
+    unsigned char m_pad_288[0x388 - 0x288];                 // 0x288
+    long motion_control_unit_index;                         // 0x388
+    unsigned char m_pad_38C[0x39C - 0x38C];                 // 0x38C
+    float seat_power[1];                                    // 0x39C
+    unsigned char m_pad_3A0[0x544 - 0x3A0];                 // 0x3A0
+    float boost;                                    // 0x544
+    unsigned char m_pad_548[0x9B8 - 0x548];                 // 0x548
+    c_flags_no_init<e_vehicle_flags, unsigned short, k_vehicle_flag_count> flags; // 0x9B8
+};
 
 struct s_vehicle_physics_cache
 {
@@ -49,5 +80,7 @@ extern long vehicle_unit_occupant(long vehicle_index, long * unit_index, bool in
 extern void vehicle_eject_all_players(long vehicle_index);
 
 extern long vehicle_get_ultimate_parent(long vehicle_index);
+
+#define vehicle_get(vehicle_index) static_cast<vehicle_datum *>(object_get_and_verify_type((vehicle_index), _object_type_mask_vehicle))
 
 #endif // __VEHICLES_H__

@@ -239,8 +239,21 @@ struct s_cui_render_background_blur_command
     float vertical_blur_size;
 };
 
+struct s_cui_render_command_header
+{
+    c_enum_no_init<e_cui_render_command_type, short, 0, k_cui_render_command_type_count> type;
+    unsigned short size;
+};
+
+struct s_cui_render_resource
+{
+    void (* release_proc)(void *);
+    void * resource;
+};
+
 class c_cui_render_buffer_page
 {
+    friend class c_cui_list<c_cui_render_buffer_page>;
 public:
     c_cui_render_buffer_page(void);
     bool begin_command(e_cui_render_command_type type, unsigned short size);
@@ -289,7 +302,16 @@ public:
     }
 
 protected:
+    union
+    {
     unsigned char m_data[2056];
+        struct
+        {
+            c_cui_render_buffer_page * m_prev;
+            c_cui_render_buffer_page * m_next;
+            unsigned char m_buffer[2048];
+        };
+    };
     unsigned char * m_write_ptr;
     unsigned char * m_write_end_ptr;
 };
@@ -354,6 +376,14 @@ public:
         assert_tag_debug_untracked_jul_11_2011(328, page);
         page->end_command();
     }
+
+private:
+    c_cui_render_buffer_page * add_page(void);
+    void release_resources(void);
+
+    c_cui_list<c_cui_render_buffer_page> m_free_pages;
+    long m_peak_page_count;
+    c_static_sized_dynamic_array<s_cui_render_resource, 32> m_resources;
 };
 
 /* ---------- prototypes */

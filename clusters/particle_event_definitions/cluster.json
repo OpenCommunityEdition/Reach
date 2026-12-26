@@ -1,0 +1,33 @@
+{
+  "cluster": "particle_event_definitions",
+  "description": "source/omaha/effects/particle_event_definitions.cpp (3 functions, 544B .text)",
+  "tus": [
+    "src/source/omaha/effects/particle_event_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/particle_event_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_particle_collision_event",
+      "symbol": "?initialize@c_particle_collision_event@@QAAXPBTreal_point3d@@PBTvector3d@@1Vc_global_material_type@@@Z",
+      "rva": "0x83424570",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/effects/particle_event_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84fc9780",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/particle_event_definitions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fc97b0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/particle_event_definitions.cpp"
+    }
+  ]
+}

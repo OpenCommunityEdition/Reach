@@ -1,0 +1,59 @@
+{
+  "cluster": "tag_files_sync_source_default",
+  "description": "source/blamlib/tag_files_sync_source_default.cpp (7 functions, 240B .text)",
+  "tus": [
+    "src/source/blamlib/tag_files_sync_source_default.cpp"
+  ],
+  "functions": [
+    {
+      "name": "idle@c_default_tag_file_sync_source",
+      "symbol": "?idle@c_default_tag_file_sync_source@@UAAXXZ",
+      "rva": "0x83606790",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/tag_files_sync_source_default.cpp"
+    },
+    {
+      "name": "any_changes@c_default_tag_file_sync_source",
+      "symbol": "?any_changes@c_default_tag_file_sync_source@@UAA_NXZ",
+      "rva": "0x836067b8",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/tag_files_sync_source_default.cpp"
+    },
+    {
+      "name": "begin@c_default_tag_file_sync_source",
+      "symbol": "?begin@c_default_tag_file_sync_source@@UAAXXZ",
+      "rva": "0x836067e0",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/tag_files_sync_source_default.cpp"
+    },
+    {
+      "name": "get_difference_iterator@c_default_tag_file_sync_source",
+      "symbol": "?get_difference_iterator@c_default_tag_file_sync_source@@UAAPAVc_tag_file_difference_iterator@@XZ",
+      "rva": "0x83606808",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/tag_files_sync_source_default.cpp"
+    },
+    {
+      "name": "dispose_difference_iterator@c_default_tag_file_sync_source",
+      "symbol": "?dispose_difference_iterator@c_default_tag_file_sync_source@@UAAXPAVc_tag_file_difference_iterator@@@Z",
+      "rva": "0x83606830",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/tag_files_sync_source_default.cpp"
+    },
+    {
+      "name": "end@c_default_tag_file_sync_source",
+      "symbol": "?end@c_default_tag_file_sync_source@@UAAXXZ",
+      "rva": "0x83606860",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/tag_files_sync_source_default.cpp"
+    },
+    {
+      "name": "get_name@c_default_tag_file_sync_source",
+      "symbol": "?get_name@c_default_tag_file_sync_source@@UAAPBDXZ",
+      "rva": "0x83606888",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/tag_files_sync_source_default.cpp"
+    }
+  ],
+  "headers": []
+}

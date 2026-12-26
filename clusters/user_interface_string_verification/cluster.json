@@ -1,0 +1,157 @@
+{
+  "cluster": "user_interface_string_verification",
+  "description": "source/omaha/interface/user_interface_string_verification.cpp (21 functions, 4636B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_string_verification.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "user_interface_verify_string",
+      "symbol": "?user_interface_verify_string@@YA_NPB_W@Z",
+      "rva": "0x84a1f398",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_level_datum",
+      "symbol": "?verify_against_level_datum@@YA_NPBUs_level_datum@@PB_W@Z",
+      "rva": "0x84a1f488",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_campaign_levels",
+      "symbol": "?verify_against_campaign_levels@@YA_NPB_W@Z",
+      "rva": "0x84a1f500",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_firefight_levels",
+      "symbol": "?verify_against_firefight_levels@@YA_NPB_W@Z",
+      "rva": "0x84a1f5b8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_multiplayer_levels",
+      "symbol": "?verify_against_multiplayer_levels@@YA_NPB_W@Z",
+      "rva": "0x84a1f670",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_game_engine_string",
+      "symbol": "?verify_against_game_engine_string@@YA_NJPB_W@Z",
+      "rva": "0x84a1f728",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_game_engine_base_variant_string",
+      "symbol": "?verify_against_game_engine_base_variant_string@@YA_NPBUs_game_engine_base_variant_definition@@PB_W@Z",
+      "rva": "0x84a1f788",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_game_engine_settings_variants",
+      "symbol": "?verify_against_game_engine_settings_variants@@YA_NPB_W@Z",
+      "rva": "0x84a1f800",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_utf8_string",
+      "symbol": "?verify_against_utf8_string@@YA_NPBUutf8@@PB_W@Z",
+      "rva": "0x84a1f9a0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_variant_globals_map_variants",
+      "symbol": "?verify_against_variant_globals_map_variants@@YA_NPBUs_variant_globals_definition@@PB_W@Z",
+      "rva": "0x84a1fa10",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_variant_globals_game_variants",
+      "symbol": "?verify_against_variant_globals_game_variants@@YA_NPBUs_variant_globals_definition@@PB_W@Z",
+      "rva": "0x84a1fae8",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "verify_against_variant_globals",
+      "symbol": "?verify_against_variant_globals@@YA_NPB_W@Z",
+      "rva": "0x84a1fc98",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850531b8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85053258",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85053288",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85053468",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85053480",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85053800",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85053930",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85053948",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850539b8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_string_verification.cpp"
+    }
+  ]
+}

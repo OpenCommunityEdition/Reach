@@ -1,603 +1,292 @@
 /* ---------- headers */
 
 #include "omaha\units\dialogue_definitions.h"
+#include "omaha\tag_files\tag_group_definitions.h"
+#include "omaha\scenario\scenario.h"
+#include "omaha\tag_files\tag_field_locator.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\units\\dialogue_definitions.cpp"
 
 /* ---------- prototypes */
 
+extern long const g_involuntary_vocalization_names[44];
+extern void ai_fix_dialogue_tag(long tag_index);
+
+bool sound_references_block_postprocess(long tag_index, void * address, bool new_tag);
+bool vocalization_sound_reference_convert_v1_to_v2(unsigned long struct_tag, s_tag_field const * old_fields,
+    long old_count, long old_element_size, void * old_elements, s_tag_field const * new_fields,
+    long new_count, long new_element_size, void * new_elements);
+
+bool dialogue_convert_v1_to_v2(unsigned long struct_tag, s_tag_field const * old_fields,
+    long old_count, long old_element_size, void * old_elements, s_tag_field const * new_fields,
+    long new_count, long new_element_size, void * new_elements);
+
 /* ---------- globals */
+
+bool prune_global_dialog_sounds;
+s_tag_reference_definition global_dialogue_reference = { 0, 'adlg', NULL };
+static s_tag_reference_definition vocalization_sound_reference =
+{
+    1UL << _tag_reference_definition_resolved_by_game_bit, 'snd!', NULL
+};
+
+static char const * sound_reference_flag_names_v1[] = { "new vocalization" };
+static s_string_list_definition sound_reference_flags_v1 =
+{
+    "sound_reference_flags_v1", 1, sound_reference_flag_names_v1, NULL, NULL, { __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 39 }
+};
+
+static s_tag_field g_vocalization_sound_references_fields_v1[] =
+{
+    { _field_word_flags, "flags", &sound_reference_flags_v1 },
+    { _field_pad, "DARFA", reinterpret_cast<void const *>(2) },
+    { _field_pad, "JNBMIW", reinterpret_cast<void const *>(20) },
+    { _field_string_id, "vocalization^" },
+    { _field_tag_reference, "sound", &vocalization_sound_reference },
+    { _field_terminator }
+};
+
+static char const * vocalization_stimulus_flag_names[] =
+{
+    "additive#this stimulus should add to the default vocalization instead of replacing it",
+    "don't suppress#this stimulus cannot be suppressed"
+};
+
+static s_string_list_definition vocalization_stimulus_flags =
+{
+    "vocalization_stimulus_flags", 2, vocalization_stimulus_flag_names, NULL, NULL, { __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 64 }
+};
+
+static s_tag_struct_legacy_vtable vocalization_stimuli_block_definition_vtable;
+static s_tag_struct_manual_fixup_definition vocalization_stimuli_block_definition_fixup;
+static c_legacy_tag_struct_vtable_shim vocalization_stimuli_block_definition_struct_definition_vtable_shim(
+    &vocalization_stimuli_block_definition_vtable, &vocalization_stimuli_block_definition_fixup);
+
+static s_tag_field vocalization_stimuli_fields[] =
+{
+    { _field_word_flags, "flags", &vocalization_stimulus_flags },
+    { _field_pad, "AN", reinterpret_cast<void const *>(2) },
+    { _field_string_id, "stimulus^" },
+    { _field_tag_reference, "sound", &vocalization_sound_reference },
+    { _field_terminator }
+};
+
+static s_tag_struct_definition vocalization_stimuli_block_definition_struct_definition =
+{
+    "vocalization_stimuli_block_definition", "vocalization_stimuli_block_definition",
+    __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 75,
+    { { 0x8EA8B87C, 0xE73C4EE8, 0x8C95D4FE, 0xB6EF9EC6 } },
+    vocalization_stimuli_fields, sizeof(s_vocalization_stimulus), "sizeof(s_vocalization_stimulus)", 0,
+    -1, -1, NULL, 0, NULL, 0, NULL, false, &vocalization_stimuli_block_definition_struct_definition_vtable_shim
+};
+
+static s_tag_block_definition vocalization_stimuli_block_definition =
+{
+    "vocalization_stimuli_block_definition", "vocalization_stimuli_block_definition",
+    6, "6", &vocalization_stimuli_block_definition_struct_definition
+};
+
+static s_tag_field g_vocalization_sound_references_fields_v2[] =
+{
+    { _field_string_id, "vocalization^" },
+    { _field_block, "stimuli", &vocalization_stimuli_block_definition, reinterpret_cast<void const *>('grid') },
+    { _field_terminator }
+};
+
+static s_tag_struct_definition vocalization_sound_references_field_set[] =
+{
+    declare_legacy_field_set(g_vocalization_sound_references_fields_v1, "g_vocalization_sound_references_fields_v1", sizeof(s_vocalization_sound_v1), 0, -1, vocalization_sound_reference_convert_v1_to_v2),
+    declare_legacy_field_set(g_vocalization_sound_references_fields_v2, "g_vocalization_sound_references_fields_v2", sizeof(s_vocalization_sound), 0, -1, NULL)
+};
+
+static s_tag_struct_legacy_vtable sound_references_block_vtable = { NULL, sound_references_block_postprocess };
+static s_tag_struct_manual_fixup_definition sound_references_block_fixup;
+static c_legacy_tag_struct_vtable_shim sound_references_block_struct_definition_vtable_shim(
+    &sound_references_block_vtable, &sound_references_block_fixup);
+
+static long const k_sound_reference_field_set_count = sizeof(vocalization_sound_references_field_set) / sizeof(vocalization_sound_references_field_set[0]);
+static long const k_sound_reference_version = k_sound_reference_field_set_count - 1;
+
+s_tag_struct_definition sound_references_block_struct_definition =
+{
+    "sound_references_block", "sound_references_block", __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 129,
+    { { 0x6751BC80, 0xAF514348, 0x886AF0F0, 0x68DB8F16 } },
+    vocalization_sound_references_field_set[k_sound_reference_version].fields,
+    vocalization_sound_references_field_set[k_sound_reference_version].struct_size,
+    vocalization_sound_references_field_set[k_sound_reference_version].size_string,
+    vocalization_sound_references_field_set[k_sound_reference_version].alignment_bits,
+    -1, -1, NULL, k_sound_reference_version, vocalization_sound_references_field_set, k_sound_reference_field_set_count,
+    k_sound_reference_version > 0 ? &vocalization_sound_references_field_set[k_sound_reference_version - 1] : NULL,
+    false, &sound_references_block_struct_definition_vtable_shim
+};
+
+s_tag_block_definition sound_references_block =
+{
+    "sound_references_block", "sound_references_block", 500, "500", &sound_references_block_struct_definition
+};
+
+static char const * dialogue_flag_names[] = { "female" };
+static s_string_list_definition dialogue_flags =
+{
+    "dialogue_flags", 1, dialogue_flag_names, NULL, NULL, { __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 199 }
+};
+
+static s_tag_field g_dialogue_definition_fields_v1[] =
+{
+    { _field_tag_reference, "global dialogue info", &global_dialogue_reference },
+    { static_cast<e_tag_field>(13), "flags", &dialogue_flags },
+    { _field_pad, "OQQDQXISE", reinterpret_cast<void const *>(20) },
+    { _field_block, "vocalizations", &sound_references_block },
+    { _field_string_id, "mission dialogue designator#3-letter mission dialogue designator name" },
+    { _field_terminator }
+};
+
+static s_tag_field g_dialogue_definition_fields_v2[] =
+{
+    { _field_tag_reference, "global dialogue info", &global_dialogue_reference },
+    { static_cast<e_tag_field>(13), "flags", &dialogue_flags },
+    { _field_block, "vocalizations", &sound_references_block },
+    { _field_string_id, "mission dialogue designator#3-letter mission dialogue designator name" },
+    { _field_terminator }
+};
+
+static s_tag_struct_definition dialogue_definition_field_set[] =
+{
+    declare_legacy_field_set(g_dialogue_definition_fields_v1, "g_dialogue_definition_fields_v1", sizeof(s_dialogue_definition_v1), 0, -1, dialogue_convert_v1_to_v2),
+    declare_legacy_field_set(g_dialogue_definition_fields_v2, "g_dialogue_definition_fields_v2", sizeof(s_dialogue_definition), 0, -1, NULL)
+};
+
+c_tag_group_vtable<c_dialogue_definition_tag_vtable> dialogue_vtable;
+c_tag_struct_vtable<c_dialogue_definition_tag_vtable> dialogue_block_struct_struct_vtable;
+
+static s_tag_field dialogue_block_fields[] =
+{
+    { _field_tag_reference, "global dialogue info", &global_dialogue_reference },
+    { static_cast<e_tag_field>(13), "flags", &dialogue_flags },
+    { _field_block, "vocalizations", &sound_references_block },
+    { _field_string_id, "mission dialogue designator#3-letter mission dialogue designator name" },
+    { _field_terminator }
+};
+
+static s_tag_struct_definition dialogue_block_struct =
+{
+    "dialogue_block_struct", "dialogue_block_struct", __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 316,
+    { { 0xAA0A2CFC, 0xE8A4480C, 0xAFF53536, 0x20BCFEF8 } },
+    dialogue_block_fields, sizeof(s_dialogue_definition), "sizeof(s_dialogue_definition)", 0,
+    -1, -1, NULL, 0, NULL, 0, NULL, false, &dialogue_block_struct_struct_vtable
+};
+
+static s_tag_block_definition dialogue_block =
+{
+    "dialogue_block", "dialogue_block", 1, "1", &dialogue_block_struct
+};
+
+s_tag_group dialogue_group = { "dialogue", 0x102, 'udlg', -1, 1, false, &dialogue_vtable, &dialogue_block };
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_tag_reference_definition global_dialogue_reference; // "?global_dialogue_reference@@3Us_tag_reference_definition@@A"
-// struct s_tag_block_definition sound_references_block; // "?sound_references_block@@3Us_tag_block_definition@@A"
-// struct s_tag_group dialogue_group; // "?dialogue_group@@3Us_tag_group@@A"
-// struct s_tag_struct_definition sound_references_block_struct_definition; // "?sound_references_block_struct_definition@@3Us_tag_struct_definition@@A"
-// bool prune_global_dialog_sounds; // "?prune_global_dialog_sounds@@3_NA"
-// class c_tag_group_vtable<class c_dialogue_definition_tag_vtable> dialogue_vtable; // "?dialogue_vtable@@3V?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@A"
-// class c_tag_struct_vtable<class c_dialogue_definition_tag_vtable> dialogue_block_struct_struct_vtable; // "?dialogue_block_struct_struct_vtable@@3V?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@A"
-
-// bool sound_references_block_postprocess(long, void *, bool);
-// bool vocalization_sound_reference_convert_v1_to_v2(unsigned long, struct s_tag_field const *, long, long, void *, struct s_tag_field const *, long, long, void *);
-// bool dialogue_convert_v1_to_v2(unsigned long, struct s_tag_field const *, long, long, void *, struct s_tag_field const *, long, long, void *);
-// public: c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::c_tag_group_vtable<class c_dialogue_definition_tag_vtable>(void);
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_custom_postprocess_proc(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::postprocess_tag_thunk(long, bool) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_custom_missing_tag_proc(void) const;
-// public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::handle_missing_tag_thunk(unsigned long, char const *, unsigned long, unsigned long, char const *, long *) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_on_save_tag_proc(void) const;
-// public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::on_save_tag_thunk(long) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_write_to_cache_file_proc(void) const;
-// public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::write_tag_to_cache_file_thunk(long, unsigned long, class c_cache_file_scratch_allocator *, class c_cache_file_resource_library *, class c_cache_file_tracer *, void **, void **) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_valid_alternate_streams(void) const;
-// public: virtual struct s_tag_group_stream_list * c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_alterante_streams_thunk(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_should_load_tag_stream_proc(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::should_load_tag_stream_thunk(unsigned long, bool) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_custom_xsync_runtime_platforms(void) const;
-// public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_xsync_runtime_platforms_thunk(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_get_current_xsync_version_proc(void) const;
-// public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_current_xsync_version_thunk(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_get_xsync_version_flags_proc(void) const;
-// public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_xsync_version_flags_thunk(unsigned long) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_postprocess_on_sync_proc(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::postprocess_on_sync_thunk(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_generate_tag_report_proc(void) const;
-// public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::generate_tag_report_thunk(long, class c_tag_group_reporter *) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_build_tag_resource_prediction_proc(void) const;
-// public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::build_predicted_tag_resources_thunk(long, class c_tag_resource_predictor *) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_collect_tag_resource_prediction_proc(void) const;
-// public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::collect_predicted_tag_resources_thunk(long, class c_tag_resource_prediction_collector *) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_can_group_ever_load_in_game_proc(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::can_group_ever_load_in_game_thunk(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_optimize_for_cache_file_proc(void) const;
-// public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::optimize_for_cache_file_thunk(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_on_edit_field_proc(void) const;
-// public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::on_edit_field_thunk(long, __int64, struct s_tag_field const *) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_estimate_final_resource_size_proc(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::estimate_final_resource_size_thunk(long, struct s_tag_resource_estimated_size *) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_valid_for_reload_stage_proc(void) const;
-// public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::valid_for_reload_stage_thunk(enum e_tag_reload_stage) const;
-// public: static bool s_tag_vtable_has_postprocess_tag<class c_dialogue_definition_tag_vtable>::call(long, bool);
-// public: static bool c_dialogue_definition_tag_vtable::postprocess_tag(long, bool);
-// bool dialogue_postprocess(long, bool);
-// public: static void s_tag_vtable_has_handle_missing_tag<class c_dialogue_definition_tag_vtable>::call(unsigned long, char const *, unsigned long, unsigned long, char const *, long *);
-// public: static void s_tag_vtable_has_on_save_tag<class c_dialogue_definition_tag_vtable>::call(long);
-// public: static void s_tag_vtable_has_write_tag_to_cache_file<class c_dialogue_definition_tag_vtable>::call(long, unsigned long, class c_cache_file_scratch_allocator *, class c_cache_file_resource_library *, class c_cache_file_tracer *, void **, void **);
-// public: static struct s_tag_group_stream_list * s_tag_vtable_has_get_alternate_streams<class c_dialogue_definition_tag_vtable>::call(void);
-// public: static bool s_tag_vtable_has_should_load_tag_stream<class c_dialogue_definition_tag_vtable>::call(unsigned long, bool);
-// public: static unsigned long s_tag_vtable_has_get_xsync_runtime_platforms<class c_dialogue_definition_tag_vtable>::call(void);
-// public: static unsigned long s_tag_vtable_has_get_current_xsync_version<class c_dialogue_definition_tag_vtable>::call(void);
-// public: static unsigned long s_tag_vtable_has_get_xsync_version_flags<class c_dialogue_definition_tag_vtable>::call(unsigned long);
-// public: static unsigned long c_dialogue_definition_tag_vtable::get_xsync_version_flags(unsigned long);
-// public: static bool s_tag_vtable_has_postprocess_tag_on_sync<class c_dialogue_definition_tag_vtable>::call(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool);
-// public: static void s_tag_vtable_has_generate_tag_report<class c_dialogue_definition_tag_vtable>::call(long, class c_tag_group_reporter *);
-// public: static void s_tag_vtable_has_build_predicted_tag_resources<class c_dialogue_definition_tag_vtable>::call(long, class c_tag_resource_predictor *);
-// public: static void s_tag_vtable_has_collect_predicted_tag_resources<class c_dialogue_definition_tag_vtable>::call(long, class c_tag_resource_prediction_collector *);
-// public: static bool s_tag_vtable_has_can_group_ever_load_in_game<class c_dialogue_definition_tag_vtable>::call(void);
-// public: static void s_tag_vtable_has_optimize_tag_for_cache_file<class c_dialogue_definition_tag_vtable>::call(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool);
-// public: static unsigned long s_tag_vtable_has_on_edit_field<class c_dialogue_definition_tag_vtable>::call(long, __int64, struct s_tag_field const *);
-// public: static bool s_tag_vtable_has_estimate_final_resource_size<class c_dialogue_definition_tag_vtable>::call(long, struct s_tag_resource_estimated_size *);
-// public: static bool s_tag_vtable_has_valid_for_reload_stage<class c_dialogue_definition_tag_vtable>::call(enum e_tag_reload_stage);
-// public: c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>(void);
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_byte_swap_proc(void) const;
-// public: virtual void c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::byte_swap_block_proc(void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_postprocess_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::postprocess_thunk(long, void *, bool) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_format_proc(void) const;
-// public: virtual char * c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::format_thunk(long, __int64, struct s_tag_block *, long, char *, long) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_on_delete_proc(void) const;
-// public: virtual void c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::on_delete_thunk(void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_on_new_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::on_new_thunk(void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_on_copy_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::on_copy_thunk(void const *, void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_write_to_cache_file_proc(void) const;
-// public: virtual void c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::write_to_cache_file_thunk(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_block_does_not_exist_in_cache_file_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::block_does_not_exist_in_cache_file_thunk(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_fixup_old_struct_definition(void) const;
-// public: virtual struct s_tag_struct_definition * c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::get_fixup_source_definition_thunk(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_fixup_old_struct_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::fixup_old_struct_thunk(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_fixup_old_struct_from_disk_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::fixup_old_struct_from_disk_thunk(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const;
-// public: static void s_tag_vtable_has_byte_swap_proc<class c_dialogue_definition_tag_vtable>::call(void *);
-// public: static bool s_tag_vtable_has_postprocess_proc<class c_dialogue_definition_tag_vtable>::call(long, void *, bool);
-// public: static char * s_tag_vtable_has_format_proc<class c_dialogue_definition_tag_vtable>::call(long, __int64, struct s_tag_block *, long, char *, long);
-// public: static void s_tag_vtable_has_on_delete_proc<class c_dialogue_definition_tag_vtable>::call(void *);
-// public: static bool s_tag_vtable_has_on_new_proc<class c_dialogue_definition_tag_vtable>::call(void *);
-// public: static bool c_dialogue_definition_tag_vtable::on_new_proc(void *);
-// public: static bool s_tag_vtable_has_on_copy_proc<class c_dialogue_definition_tag_vtable>::call(void const *, void *);
-// public: static void s_tag_vtable_has_write_to_cache_file_proc<class c_dialogue_definition_tag_vtable>::call(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **);
-// public: static bool s_tag_vtable_has_block_does_not_exist_in_cache_file<class c_dialogue_definition_tag_vtable>::call(void);
-// public: static struct s_tag_struct_definition * s_tag_vtable_has_get_fixup_source_definition_proc<class c_dialogue_definition_tag_vtable>::call(void);
-// public: static bool s_tag_vtable_has_fixup_old_struct_proc<class c_dialogue_definition_tag_vtable>::call(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool);
-// public: static bool s_tag_vtable_has_fixup_old_struct_from_disk_proc<class c_dialogue_definition_tag_vtable>::call(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool);
-
-//bool sound_references_block_postprocess(long, void *, bool)
-//{
-//    mangled_ppc("?sound_references_block_postprocess@@YA_NJPAX_N@Z");
-//};
-
-//bool vocalization_sound_reference_convert_v1_to_v2(unsigned long, struct s_tag_field const *, long, long, void *, struct s_tag_field const *, long, long, void *)
-//{
-//    mangled_ppc("?vocalization_sound_reference_convert_v1_to_v2@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z");
-//};
-
-//bool dialogue_convert_v1_to_v2(unsigned long, struct s_tag_field const *, long, long, void *, struct s_tag_field const *, long, long, void *)
-//{
-//    mangled_ppc("?dialogue_convert_v1_to_v2@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z");
-//};
-
-//public: c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::c_tag_group_vtable<class c_dialogue_definition_tag_vtable>(void)
-//{
-//    mangled_ppc("??0?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@QAA@XZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_custom_postprocess_proc(void) const
-//{
-//    mangled_ppc("?has_custom_postprocess_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::postprocess_tag_thunk(long, bool) const
-//{
-//    mangled_ppc("?postprocess_tag_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJ_N@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_custom_missing_tag_proc(void) const
-//{
-//    mangled_ppc("?has_custom_missing_tag_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::handle_missing_tag_thunk(unsigned long, char const *, unsigned long, unsigned long, char const *, long *) const
-//{
-//    mangled_ppc("?handle_missing_tag_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXKPBDKK0PAJ@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_on_save_tag_proc(void) const
-//{
-//    mangled_ppc("?has_on_save_tag_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::on_save_tag_thunk(long) const
-//{
-//    mangled_ppc("?on_save_tag_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJ@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_write_to_cache_file_proc(void) const
-//{
-//    mangled_ppc("?has_write_to_cache_file_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::write_tag_to_cache_file_thunk(long, unsigned long, class c_cache_file_scratch_allocator *, class c_cache_file_resource_library *, class c_cache_file_tracer *, void **, void **) const
-//{
-//    mangled_ppc("?write_tag_to_cache_file_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJKPAVc_cache_file_scratch_allocator@@PAVc_cache_file_resource_library@@PAVc_cache_file_tracer@@PAPAX3@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_valid_alternate_streams(void) const
-//{
-//    mangled_ppc("?has_valid_alternate_streams@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual struct s_tag_group_stream_list * c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_alterante_streams_thunk(void) const
-//{
-//    mangled_ppc("?get_alterante_streams_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAPAUs_tag_group_stream_list@@XZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_should_load_tag_stream_proc(void) const
-//{
-//    mangled_ppc("?has_should_load_tag_stream_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::should_load_tag_stream_thunk(unsigned long, bool) const
-//{
-//    mangled_ppc("?should_load_tag_stream_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NK_N@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_custom_xsync_runtime_platforms(void) const
-//{
-//    mangled_ppc("?has_custom_xsync_runtime_platforms@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_xsync_runtime_platforms_thunk(void) const
-//{
-//    mangled_ppc("?get_xsync_runtime_platforms_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_get_current_xsync_version_proc(void) const
-//{
-//    mangled_ppc("?has_get_current_xsync_version_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_current_xsync_version_thunk(void) const
-//{
-//    mangled_ppc("?get_current_xsync_version_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_get_xsync_version_flags_proc(void) const
-//{
-//    mangled_ppc("?has_get_xsync_version_flags_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::get_xsync_version_flags_thunk(unsigned long) const
-//{
-//    mangled_ppc("?get_xsync_version_flags_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKK@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_postprocess_on_sync_proc(void) const
-//{
-//    mangled_ppc("?has_postprocess_on_sync_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::postprocess_on_sync_thunk(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool) const
-//{
-//    mangled_ppc("?postprocess_on_sync_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_generate_tag_report_proc(void) const
-//{
-//    mangled_ppc("?has_generate_tag_report_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::generate_tag_report_thunk(long, class c_tag_group_reporter *) const
-//{
-//    mangled_ppc("?generate_tag_report_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAVc_tag_group_reporter@@@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_build_tag_resource_prediction_proc(void) const
-//{
-//    mangled_ppc("?has_build_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::build_predicted_tag_resources_thunk(long, class c_tag_resource_predictor *) const
-//{
-//    mangled_ppc("?build_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAVc_tag_resource_predictor@@@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_collect_tag_resource_prediction_proc(void) const
-//{
-//    mangled_ppc("?has_collect_tag_resource_prediction_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::collect_predicted_tag_resources_thunk(long, class c_tag_resource_prediction_collector *) const
-//{
-//    mangled_ppc("?collect_predicted_tag_resources_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAVc_tag_resource_prediction_collector@@@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_can_group_ever_load_in_game_proc(void) const
-//{
-//    mangled_ppc("?has_can_group_ever_load_in_game_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::can_group_ever_load_in_game_thunk(void) const
-//{
-//    mangled_ppc("?can_group_ever_load_in_game_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_optimize_for_cache_file_proc(void) const
-//{
-//    mangled_ppc("?has_optimize_for_cache_file_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::optimize_for_cache_file_thunk(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool) const
-//{
-//    mangled_ppc("?optimize_for_cache_file_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_on_edit_field_proc(void) const
-//{
-//    mangled_ppc("?has_on_edit_field_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual unsigned long c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::on_edit_field_thunk(long, __int64, struct s_tag_field const *) const
-//{
-//    mangled_ppc("?on_edit_field_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAKJ_JPBUs_tag_field@@@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_estimate_final_resource_size_proc(void) const
-//{
-//    mangled_ppc("?has_estimate_final_resource_size_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::estimate_final_resource_size_thunk(long, struct s_tag_resource_estimated_size *) const
-//{
-//    mangled_ppc("?estimate_final_resource_size_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJPAUs_tag_resource_estimated_size@@@Z");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::has_valid_for_reload_stage_proc(void) const
-//{
-//    mangled_ppc("?has_valid_for_reload_stage_proc@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_group_vtable<class c_dialogue_definition_tag_vtable>::valid_for_reload_stage_thunk(enum e_tag_reload_stage) const
-//{
-//    mangled_ppc("?valid_for_reload_stage_thunk@?$c_tag_group_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NW4e_tag_reload_stage@@@Z");
-//};
-
-//public: static bool s_tag_vtable_has_postprocess_tag<class c_dialogue_definition_tag_vtable>::call(long, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_postprocess_tag@Vc_dialogue_definition_tag_vtable@@@@SA_NJ_N@Z");
-//};
-
-//public: static bool c_dialogue_definition_tag_vtable::postprocess_tag(long, bool)
-//{
-//    mangled_ppc("?postprocess_tag@c_dialogue_definition_tag_vtable@@SA_NJ_N@Z");
-//};
-
-//bool dialogue_postprocess(long, bool)
-//{
-//    mangled_ppc("?dialogue_postprocess@@YA_NJ_N@Z");
-//};
-
-//public: static void s_tag_vtable_has_handle_missing_tag<class c_dialogue_definition_tag_vtable>::call(unsigned long, char const *, unsigned long, unsigned long, char const *, long *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_handle_missing_tag@Vc_dialogue_definition_tag_vtable@@@@SAXKPBDKK0PAJ@Z");
-//};
-
-//public: static void s_tag_vtable_has_on_save_tag<class c_dialogue_definition_tag_vtable>::call(long)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_save_tag@Vc_dialogue_definition_tag_vtable@@@@SAXJ@Z");
-//};
-
-//public: static void s_tag_vtable_has_write_tag_to_cache_file<class c_dialogue_definition_tag_vtable>::call(long, unsigned long, class c_cache_file_scratch_allocator *, class c_cache_file_resource_library *, class c_cache_file_tracer *, void **, void **)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_write_tag_to_cache_file@Vc_dialogue_definition_tag_vtable@@@@SAXJKPAVc_cache_file_scratch_allocator@@PAVc_cache_file_resource_library@@PAVc_cache_file_tracer@@PAPAX3@Z");
-//};
-
-//public: static struct s_tag_group_stream_list * s_tag_vtable_has_get_alternate_streams<class c_dialogue_definition_tag_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_get_alternate_streams@Vc_dialogue_definition_tag_vtable@@@@SAPAUs_tag_group_stream_list@@XZ");
-//};
-
-//public: static bool s_tag_vtable_has_should_load_tag_stream<class c_dialogue_definition_tag_vtable>::call(unsigned long, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_should_load_tag_stream@Vc_dialogue_definition_tag_vtable@@@@SA_NK_N@Z");
-//};
-
-//public: static unsigned long s_tag_vtable_has_get_xsync_runtime_platforms<class c_dialogue_definition_tag_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_get_xsync_runtime_platforms@Vc_dialogue_definition_tag_vtable@@@@SAKXZ");
-//};
-
-//public: static unsigned long s_tag_vtable_has_get_current_xsync_version<class c_dialogue_definition_tag_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_get_current_xsync_version@Vc_dialogue_definition_tag_vtable@@@@SAKXZ");
-//};
-
-//public: static unsigned long s_tag_vtable_has_get_xsync_version_flags<class c_dialogue_definition_tag_vtable>::call(unsigned long)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_get_xsync_version_flags@Vc_dialogue_definition_tag_vtable@@@@SAKK@Z");
-//};
-
-//public: static unsigned long c_dialogue_definition_tag_vtable::get_xsync_version_flags(unsigned long)
-//{
-//    mangled_ppc("?get_xsync_version_flags@c_dialogue_definition_tag_vtable@@SAKK@Z");
-//};
-
-//public: static bool s_tag_vtable_has_postprocess_tag_on_sync<class c_dialogue_definition_tag_vtable>::call(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_postprocess_tag_on_sync@Vc_dialogue_definition_tag_vtable@@@@SA_NJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z");
-//};
-
-//public: static void s_tag_vtable_has_generate_tag_report<class c_dialogue_definition_tag_vtable>::call(long, class c_tag_group_reporter *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_generate_tag_report@Vc_dialogue_definition_tag_vtable@@@@SAXJPAVc_tag_group_reporter@@@Z");
-//};
-
-//public: static void s_tag_vtable_has_build_predicted_tag_resources<class c_dialogue_definition_tag_vtable>::call(long, class c_tag_resource_predictor *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_build_predicted_tag_resources@Vc_dialogue_definition_tag_vtable@@@@SAXJPAVc_tag_resource_predictor@@@Z");
-//};
-
-//public: static void s_tag_vtable_has_collect_predicted_tag_resources<class c_dialogue_definition_tag_vtable>::call(long, class c_tag_resource_prediction_collector *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_collect_predicted_tag_resources@Vc_dialogue_definition_tag_vtable@@@@SAXJPAVc_tag_resource_prediction_collector@@@Z");
-//};
-
-//public: static bool s_tag_vtable_has_can_group_ever_load_in_game<class c_dialogue_definition_tag_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_can_group_ever_load_in_game@Vc_dialogue_definition_tag_vtable@@@@SA_NXZ");
-//};
-
-//public: static void s_tag_vtable_has_optimize_tag_for_cache_file<class c_dialogue_definition_tag_vtable>::call(long, enum e_runtime_platform_type, class c_cache_file_global_tag_registry *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_optimize_tag_for_cache_file@Vc_dialogue_definition_tag_vtable@@@@SAXJW4e_runtime_platform_type@@PAVc_cache_file_global_tag_registry@@_N@Z");
-//};
-
-//public: static unsigned long s_tag_vtable_has_on_edit_field<class c_dialogue_definition_tag_vtable>::call(long, __int64, struct s_tag_field const *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_edit_field@Vc_dialogue_definition_tag_vtable@@@@SAKJ_JPBUs_tag_field@@@Z");
-//};
-
-//public: static bool s_tag_vtable_has_estimate_final_resource_size<class c_dialogue_definition_tag_vtable>::call(long, struct s_tag_resource_estimated_size *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_estimate_final_resource_size@Vc_dialogue_definition_tag_vtable@@@@SA_NJPAUs_tag_resource_estimated_size@@@Z");
-//};
-
-//public: static bool s_tag_vtable_has_valid_for_reload_stage<class c_dialogue_definition_tag_vtable>::call(enum e_tag_reload_stage)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_valid_for_reload_stage@Vc_dialogue_definition_tag_vtable@@@@SA_NW4e_tag_reload_stage@@@Z");
-//};
-
-//public: c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>(void)
-//{
-//    mangled_ppc("??0?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@QAA@XZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_byte_swap_proc(void) const
-//{
-//    mangled_ppc("?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::byte_swap_block_proc(void *) const
-//{
-//    mangled_ppc("?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_postprocess_proc(void) const
-//{
-//    mangled_ppc("?has_postprocess_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::postprocess_thunk(long, void *, bool) const
-//{
-//    mangled_ppc("?postprocess_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NJPAX_N@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_format_proc(void) const
-//{
-//    mangled_ppc("?has_format_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual char * c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::format_thunk(long, __int64, struct s_tag_block *, long, char *, long) const
-//{
-//    mangled_ppc("?format_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_on_delete_proc(void) const
-//{
-//    mangled_ppc("?has_on_delete_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::on_delete_thunk(void *) const
-//{
-//    mangled_ppc("?on_delete_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_on_new_proc(void) const
-//{
-//    mangled_ppc("?has_on_new_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::on_new_thunk(void *) const
-//{
-//    mangled_ppc("?on_new_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_on_copy_proc(void) const
-//{
-//    mangled_ppc("?has_on_copy_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::on_copy_thunk(void const *, void *) const
-//{
-//    mangled_ppc("?on_copy_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NPBXPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_write_to_cache_file_proc(void) const
-//{
-//    mangled_ppc("?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::write_to_cache_file_thunk(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **) const
-//{
-//    mangled_ppc("?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_block_does_not_exist_in_cache_file_proc(void) const
-//{
-//    mangled_ppc("?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::block_does_not_exist_in_cache_file_thunk(void) const
-//{
-//    mangled_ppc("?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_fixup_old_struct_definition(void) const
-//{
-//    mangled_ppc("?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual struct s_tag_struct_definition * c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::get_fixup_source_definition_thunk(void) const
-//{
-//    mangled_ppc("?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBAPAUs_tag_struct_definition@@XZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_fixup_old_struct_proc(void) const
-//{
-//    mangled_ppc("?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::fixup_old_struct_thunk(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const
-//{
-//    mangled_ppc("?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::has_fixup_old_struct_from_disk_proc(void) const
-//{
-//    mangled_ppc("?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_dialogue_definition_tag_vtable>::fixup_old_struct_from_disk_thunk(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const
-//{
-//    mangled_ppc("?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_dialogue_definition_tag_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z");
-//};
-
-//public: static void s_tag_vtable_has_byte_swap_proc<class c_dialogue_definition_tag_vtable>::call(void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_byte_swap_proc@Vc_dialogue_definition_tag_vtable@@@@SAXPAX@Z");
-//};
-
-//public: static bool s_tag_vtable_has_postprocess_proc<class c_dialogue_definition_tag_vtable>::call(long, void *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_postprocess_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NJPAX_N@Z");
-//};
-
-//public: static char * s_tag_vtable_has_format_proc<class c_dialogue_definition_tag_vtable>::call(long, __int64, struct s_tag_block *, long, char *, long)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_format_proc@Vc_dialogue_definition_tag_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z");
-//};
-
-//public: static void s_tag_vtable_has_on_delete_proc<class c_dialogue_definition_tag_vtable>::call(void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_delete_proc@Vc_dialogue_definition_tag_vtable@@@@SAXPAX@Z");
-//};
-
-//public: static bool s_tag_vtable_has_on_new_proc<class c_dialogue_definition_tag_vtable>::call(void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_new_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NPAX@Z");
-//};
-
-//public: static bool c_dialogue_definition_tag_vtable::on_new_proc(void *)
-//{
-//    mangled_ppc("?on_new_proc@c_dialogue_definition_tag_vtable@@SA_NPAX@Z");
-//};
-
-//public: static bool s_tag_vtable_has_on_copy_proc<class c_dialogue_definition_tag_vtable>::call(void const *, void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_copy_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NPBXPAX@Z");
-//};
-
-//public: static void s_tag_vtable_has_write_to_cache_file_proc<class c_dialogue_definition_tag_vtable>::call(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_dialogue_definition_tag_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z");
-//};
-
-//public: static bool s_tag_vtable_has_block_does_not_exist_in_cache_file<class c_dialogue_definition_tag_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_dialogue_definition_tag_vtable@@@@SA_NXZ");
-//};
-
-//public: static struct s_tag_struct_definition * s_tag_vtable_has_get_fixup_source_definition_proc<class c_dialogue_definition_tag_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_dialogue_definition_tag_vtable@@@@SAPAUs_tag_struct_definition@@XZ");
-//};
-
-//public: static bool s_tag_vtable_has_fixup_old_struct_proc<class c_dialogue_definition_tag_vtable>::call(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z");
-//};
-
-//public: static bool s_tag_vtable_has_fixup_old_struct_from_disk_proc<class c_dialogue_definition_tag_vtable>::call(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_dialogue_definition_tag_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z");
-//};
-
+bool sound_references_block_postprocess(long tag_index, void * address, bool new_tag)
+{
+    s_vocalization_sound * sound = static_cast<s_vocalization_sound *>(address);
+    if (!new_tag)
+    {
+        bool prune = prune_global_dialog_sounds;
+        unsigned short scenario_flags;
+        e_scenario_type scenario_type = global_scenario_try_and_get_type(&scenario_flags);
+        switch (scenario_type)
+        {
+        case _scenario_type_main_menu:
+            prune = true;
+            break;
+
+        case _scenario_type_multiplayer:
+        case _scenario_type_multiplayer_shared:
+            {
+                bool voluntary = true;
+                for (long index = 0; index < 44; ++index)
+                {
+                    if (sound->vocalization == g_involuntary_vocalization_names[index])
+                    {
+                        voluntary = false;
+                        break;
+                    }
+                }
+                if (voluntary)
+                    prune = true;
+                break;
+            }
+
+        case _scenario_type_solo:
+            if (scenario_flags & (1 << _scenario_dont_use_campaign_sharing_bit))
+                prune = true;
+            break;
+        }
+
+        if (prune)
+            tag_block_delete_all_elements(&sound->stimuli);
+    }
+    return true;
+}
+
+bool vocalization_sound_reference_convert_v1_to_v2(unsigned long struct_tag, s_tag_field const * old_fields,
+    long old_count, long old_element_size, void * old_elements, s_tag_field const * new_fields,
+    long new_count, long new_element_size, void * new_elements)
+{
+    assert_tag_debug_untracked_jul_11_2011(102, old_element_size==sizeof(s_vocalization_sound_v1));
+    assert_tag_debug_untracked_jul_11_2011(103, new_element_size==sizeof(s_vocalization_sound));
+    assert_tag_debug_untracked_jul_11_2011(104, old_count==1);
+    assert_tag_debug_untracked_jul_11_2011(105, new_count==1);
+
+    s_vocalization_sound_v1 const * old_sound = static_cast<s_vocalization_sound_v1 const *>(old_elements);
+    s_vocalization_sound * new_sound = static_cast<s_vocalization_sound *>(new_elements);
+    new_sound->vocalization = old_sound->vocalization;
+    long added_element_index = tag_block_add_element(&new_sound->stimuli);
+    assert_tag_debug_untracked_jul_11_2011(115, added_element_index == 0);
+
+    s_vocalization_stimulus * stimulus = static_cast<s_vocalization_stimulus *>(
+        tag_block_get_element_with_size(&new_sound->stimuli, added_element_index, sizeof(s_vocalization_stimulus)));
+    stimulus->sound = old_sound->sound;
+    return true;
+}
+
+bool dialogue_convert_v1_to_v2(unsigned long struct_tag, s_tag_field const * old_fields,
+    long old_count, long old_element_size, void * old_elements, s_tag_field const * new_fields,
+    long new_count, long new_element_size, void * new_elements)
+{
+    assert_tag_debug_untracked_jul_11_2011(257, old_element_size==sizeof(s_dialogue_definition_v1));
+    assert_tag_debug_untracked_jul_11_2011(258, new_element_size==sizeof(s_dialogue_definition));
+    assert_tag_debug_untracked_jul_11_2011(259, old_count==1);
+    assert_tag_debug_untracked_jul_11_2011(260, new_count==1);
+
+    s_dialogue_definition_v1 const * old_definition = static_cast<s_dialogue_definition_v1 const *>(old_elements);
+    s_dialogue_definition * new_definition = static_cast<s_dialogue_definition *>(new_elements);
+
+    new_definition->global_dialogue_info = old_definition->global_dialogue_info;
+    new_definition->flags = old_definition->flags;
+    new_definition->vocalizations = old_definition->vocalizations;
+    new_definition->mission_dialogue_designator = old_definition->mission_dialogue_designator;
+    return true;
+}
+
+bool dialogue_postprocess(long tag_index, bool new_tag)
+{
+    ai_fix_dialogue_tag(tag_index);
+    return true;
+}
+
+bool c_dialogue_definition_tag_vtable::postprocess_tag(long tag_index, bool new_tag)
+{
+    return dialogue_postprocess(tag_index, new_tag);
+}
+
+unsigned long c_dialogue_definition_tag_vtable::get_xsync_version_flags(unsigned long version)
+{
+    return prune_global_dialog_sounds ? 5 : 1;
+}
+
+bool c_dialogue_definition_tag_vtable::on_new_proc(void * address)
+{
+    s_dialogue_definition * definition = static_cast<s_dialogue_definition *>(address);
+    tag_reference_set(&definition->global_dialogue_info, 'adlg', "ai\\ai_dialogue_globals");
+    return true;
+}

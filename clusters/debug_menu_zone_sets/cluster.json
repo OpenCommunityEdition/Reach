@@ -1,0 +1,63 @@
+{
+  "cluster": "debug_menu_zone_sets",
+  "description": "Debug menu for displaying zone set BSPs and switching the active zone set (7 functions, 884B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_zone_sets_ctor",
+      "symbol": "??0c_debug_menu_zone_sets@@QAA@PAVc_debug_menu@@FPBD@Z",
+      "rva": "0x84bb7038",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+    },
+    {
+      "name": "notify_up@c_debug_menu_zone_sets",
+      "symbol": "?notify_up@c_debug_menu_zone_sets@@UAAXXZ",
+      "rva": "0x84bb7160",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+    },
+    {
+      "name": "notify_down@c_debug_menu_zone_sets",
+      "symbol": "?notify_down@c_debug_menu_zone_sets@@UAAXXZ",
+      "rva": "0x84bb7190",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+    },
+    {
+      "name": "open@c_debug_menu_zone_sets",
+      "symbol": "?open@c_debug_menu_zone_sets@@UAAXXZ",
+      "rva": "0x84bb71c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_zone_sets",
+      "symbol": "?notify_selected@c_debug_menu_zone_sets@@UAAXF@Z",
+      "rva": "0x84bb71f0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+    },
+    {
+      "name": "update_caption@c_debug_menu_zone_sets",
+      "symbol": "?update_caption@c_debug_menu_zone_sets@@AAAXXZ",
+      "rva": "0x84bb72d8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+    },
+    {
+      "name": "get_caption@c_debug_menu_zone_sets",
+      "symbol": "?get_caption@c_debug_menu_zone_sets@@UAAPBDXZ",
+      "rva": "0x84bb73a0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.cpp"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "cluster": "megalogamengine_loading",
+  "description": "Megalo variant loading and conversion (30 functions, 5844B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_loading.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_loading.h",
+    "src/source/omaha/tag_files/files.h",
+    "src/source/omaha/text/static_wchar_string.h"
+  ],
+  "functions": [
+    {
+      "name": "megalogamengine_load_binary_game_engine_from_file",
+      "symbol": "?megalogamengine_load_binary_game_engine_from_file@@YAXPBD@Z",
+      "rva": "0x8343bc00",
+      "size_bytes": 740,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "megalogamengine_loading_initialize_for_new_round",
+      "symbol": "?megalogamengine_loading_initialize_for_new_round@@YAXXZ",
+      "rva": "0x8343bee8",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "megalogamengine_load_binary_variant",
+      "symbol": "?megalogamengine_load_binary_variant@@YA_NPBDPAVc_game_engine_custom_variant@@@Z",
+      "rva": "0x8343bf58",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "megalogamengine_load_binary_variant_full_filename",
+      "symbol": "?megalogamengine_load_binary_variant_full_filename@@YA_NPBDPAVc_game_engine_custom_variant@@@Z",
+      "rva": "0x8343bfa0",
+      "size_bytes": 308,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "load_variant_from_file",
+      "symbol": "?load_variant_from_file@@YA_NPAUs_file_reference@@PAVc_game_engine_custom_variant@@@Z",
+      "rva": "0x8343c0d8",
+      "size_bytes": 296,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "megalogamengine_try_and_load_variant",
+      "symbol": "?megalogamengine_try_and_load_variant@@YA_NPBDPAVc_game_variant@@@Z",
+      "rva": "0x8343c200",
+      "size_bytes": 284,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "megalo_convert_variant_files",
+      "symbol": "?megalo_convert_variant_files@@YAXPAPAD@Z",
+      "rva": "0x8343c320",
+      "size_bytes": 820,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "c_static_wchar_string_ctor",
+      "symbol": "??0?$c_static_wchar_string@$0IA@@@QAA@PBD@Z",
+      "rva": "0x8343c658",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "file_reference_get_name",
+      "symbol": "??$file_reference_get_name@$0BAE@@@YAPADPBUs_file_reference@@KAAY0BAE@D@Z",
+      "rva": "0x8343c690",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "file_reference_get_directory",
+      "symbol": "??$file_reference_get_directory@$0BAE@@@YAPADPBUs_file_reference@@AAY0BAE@D@Z",
+      "rva": "0x8343c6d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fcfe70",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fcfea0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fcfed0",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84fd0038",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84fd0068",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84fd0098",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84fd00c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84fd00f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84fd0128",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fd0158",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fd0188",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fd0228",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fd0258",
+      "size_bytes": 476,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fd0438",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fd0450",
+      "size_bytes": 892,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fd07d0",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fd0900",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fd0918",
+      "size_bytes": 108,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fd0988",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fd0a50",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/megalogamengine_loading.cpp"
+    }
+  ]
+}

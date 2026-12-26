@@ -1,0 +1,447 @@
+{
+  "cluster": "multiplayer_object_list_definitions",
+  "description": "source/omaha/game/multiplayer_object_list_definitions.cpp (62 functions, 7792B .text)",
+  "tus": [
+    "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/multiplayer_object_list_definitions.h",
+    "src/source/omaha/tag_files/tag_field_locator.h"
+  ],
+  "functions": [
+    {
+      "name": "get_total_object_type_count@s_multiplayer_object_type_list",
+      "symbol": "?get_total_object_type_count@s_multiplayer_object_type_list@@QBAJXZ",
+      "rva": "0x8323d2c0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_type_index_by_name@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_object_type_index_by_name@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d2d0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_type_by_name@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_object_type_by_name@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_type@@J@Z",
+      "rva": "0x8323d360",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_object_type@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_object_type@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_type@@J@Z",
+      "rva": "0x8323d3d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_object_type@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_object_type@s_multiplayer_object_type_list@@QAAPAUs_multiplayer_object_type@@J@Z",
+      "rva": "0x8323d408",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_weapon_count@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_weapon_count@s_multiplayer_object_type_list@@QBAJXZ",
+      "rva": "0x8323d440",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_weapon@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_weapon@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_collection_entry@@J@Z",
+      "rva": "0x8323d450",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_weapon_index_by_name@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_weapon_index_by_name@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d488",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_weapon_absolute_index_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_weapon_absolute_index_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d4c0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_weapon_name_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_weapon_name_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d4f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_weapon_object_collection_entry_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_weapon_object_collection_entry_by_tag_index@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_collection_entry@@J@Z",
+      "rva": "0x8323d530",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_weapon_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_weapon_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d568",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_vehicle_count@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_vehicle_count@s_multiplayer_object_type_list@@QBAJXZ",
+      "rva": "0x8323d5a0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_vehicle@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_vehicle@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_collection_entry@@J@Z",
+      "rva": "0x8323d5b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_vehicle_index_by_name@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_vehicle_index_by_name@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d5e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_vehicle_absolute_index_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_vehicle_absolute_index_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d620",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_vehicle_name_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_vehicle_name_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d658",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_vehicle_object_collection_entry_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_vehicle_object_collection_entry_by_tag_index@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_collection_entry@@J@Z",
+      "rva": "0x8323d690",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_vehicle_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_vehicle_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d6c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_grenade_name_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_grenade_name_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d700",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_grenade_object_collection_entry_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_grenade_object_collection_entry_by_tag_index@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_collection_entry@@J@Z",
+      "rva": "0x8323d738",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_grenade_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_grenade_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d770",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_equipment_count@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_equipment_count@s_multiplayer_object_type_list@@QBAJXZ",
+      "rva": "0x8323d7a8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_multiplayer_equipment@s_multiplayer_object_type_list",
+      "symbol": "?get_multiplayer_equipment@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_collection_entry@@J@Z",
+      "rva": "0x8323d7b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_equipment_index_by_name@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_equipment_index_by_name@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d7f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_equipment_absolute_index_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_equipment_absolute_index_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d828",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_equipment_name_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_equipment_name_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d860",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_equipment_object_collection_entry_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_equipment_object_collection_entry_by_tag_index@s_multiplayer_object_type_list@@QBAPBUs_multiplayer_object_collection_entry@@J@Z",
+      "rva": "0x8323d898",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_equipment_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list",
+      "symbol": "?find_multiplayer_equipment_loadout_menu_sprite_frame_by_tag_index@s_multiplayer_object_type_list@@QBAJJ@Z",
+      "rva": "0x8323d8d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "try_and_get_global_multiplayer_object_type_list",
+      "symbol": "?try_and_get_global_multiplayer_object_type_list@@YAPBUs_multiplayer_object_type_list@@XZ",
+      "rva": "0x8323d908",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_get_weapon_set_index_by_name",
+      "symbol": "?multiplayer_get_weapon_set_index_by_name@@YAJJ@Z",
+      "rva": "0x8323d9d8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_get_weapon_set_name",
+      "symbol": "?multiplayer_get_weapon_set_name@@YAJJ@Z",
+      "rva": "0x8323da38",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_get_vehicle_set_index_by_name",
+      "symbol": "?multiplayer_get_vehicle_set_index_by_name@@YAJJ@Z",
+      "rva": "0x8323da90",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_get_vehicle_set_name",
+      "symbol": "?multiplayer_get_vehicle_set_name@@YAJJ@Z",
+      "rva": "0x8323daf0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_remap_weapon_definition_index",
+      "symbol": "?multiplayer_remap_weapon_definition_index@@YAJJJ@Z",
+      "rva": "0x8323db48",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_remap_vehicle_definition_index",
+      "symbol": "?multiplayer_remap_vehicle_definition_index@@YAJJJ@Z",
+      "rva": "0x8323dbc8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_object_type_list_dump_bitvector_for_scenario",
+      "symbol": "?multiplayer_object_type_list_dump_bitvector_for_scenario@@YAXXZ",
+      "rva": "0x8323dc48",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "multiplayer_object_type_list_verify_mapinfo_for_scenario",
+      "symbol": "?multiplayer_object_type_list_verify_mapinfo_for_scenario@@YA_NXZ",
+      "rva": "0x8323de88",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_collection_entry_index_by_name",
+      "symbol": "?find_multiplayer_object_collection_entry_index_by_name@@YAJPBUs_tag_block@@0J@Z",
+      "rva": "0x8323e010",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_absolute_index_by_tag_index",
+      "symbol": "?find_multiplayer_object_absolute_index_by_tag_index@@YAJPBUs_tag_block@@0J@Z",
+      "rva": "0x8323e0e0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_name_by_tag_index",
+      "symbol": "?find_multiplayer_object_name_by_tag_index@@YAJPBUs_tag_block@@0J@Z",
+      "rva": "0x8323e1b0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_collection_entry_by_tag_index",
+      "symbol": "?find_multiplayer_object_collection_entry_by_tag_index@@YAPBUs_multiplayer_object_collection_entry@@PBUs_tag_block@@0J@Z",
+      "rva": "0x8323e250",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_loadout_menu_sprite_frame_by_tag_index",
+      "symbol": "?find_multiplayer_object_loadout_menu_sprite_frame_by_tag_index@@YAJPBUs_tag_block@@0J@Z",
+      "rva": "0x8323e2d8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_remap_table_index_by_name",
+      "symbol": "?get_remap_table_index_by_name@@YAJJPBUs_tag_block@@PBD@Z",
+      "rva": "0x8323e338",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "find_multiplayer_object_remap_table_by_name",
+      "symbol": "?find_multiplayer_object_remap_table_by_name@@YAJPBUs_tag_block@@J@Z",
+      "rva": "0x8323e4c8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_special_remap_table_index_by_name",
+      "symbol": "?get_special_remap_table_index_by_name@@YAJJ@Z",
+      "rva": "0x8323e560",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_remap_table_name",
+      "symbol": "?get_remap_table_name@@YAJJPBUs_tag_block@@@Z",
+      "rva": "0x8323e5d0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "remap_object_definition_index",
+      "symbol": "?remap_object_definition_index@@YAJJPBUs_tag_block@@J00@Z",
+      "rva": "0x8323e680",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "get_random_object_definition_index_from_collection",
+      "symbol": "?get_random_object_definition_index_from_collection@@YAJPBUs_tag_block@@0@Z",
+      "rva": "0x8323e868",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "remap_object_definition_index_with_table",
+      "symbol": "?remap_object_definition_index_with_table@@YAJJPBUs_multiplayer_object_remap_table@@PBUs_tag_block@@1@Z",
+      "rva": "0x8323ea60",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "resolve_multiplayer_object_type_list_references",
+      "symbol": "?resolve_multiplayer_object_type_list_references@@YAXPAUs_multiplayer_object_type_list@@_N@Z",
+      "rva": "0x8323ec20",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "resolve_multiplayer_weapon_collection_block",
+      "symbol": "?resolve_multiplayer_weapon_collection_block@@YA_NJPBUs_tag_field@@PBX1_JPAUs_tag_block_resolve_custom_result@@@Z",
+      "rva": "0x8323ecb0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "resolve_multiplayer_vehicle_collection_block",
+      "symbol": "?resolve_multiplayer_vehicle_collection_block@@YA_NJPBUs_tag_field@@PBX1_JPAUs_tag_block_resolve_custom_result@@@Z",
+      "rva": "0x8323ee08",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "block_definition_can_match_multiplayer_object_collection_block",
+      "symbol": "?block_definition_can_match_multiplayer_object_collection_block@@YA_NPBUs_tag_field@@PBUs_tag_block_definition@@@Z",
+      "rva": "0x8323ef60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Emultiplayer_object_type_block_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_object_type_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f99f28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Emultiplayer_object_collection_block_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_object_collection_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f99f60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Emultiplayer_weapon_remap_table_entry_block_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_weapon_remap_table_entry_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f99f98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Emultiplayer_vehicle_remap_table_entry_block_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_vehicle_remap_table_entry_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f99fd0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Emultiplayer_weapon_remap_table_block_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_weapon_remap_table_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9a008",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Emultiplayer_vehicle_remap_table_block_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_vehicle_remap_table_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9a040",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Emultiplayer_object_type_list_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_object_type_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9a078",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_multiplayer_object_type_list_vtable_shim",
+      "symbol": "??__Elegacy_multiplayer_object_type_list_vtable_shim@@YAXXZ",
+      "rva": "0x84f9a0b0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/multiplayer_object_list_definitions.cpp"
+    }
+  ]
+}

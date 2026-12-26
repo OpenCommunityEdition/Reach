@@ -4,10 +4,21 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\user_interface.h"
+
+#include "omaha\game\campaign_metagame_definitions.h"
+#include "omaha\tag_files\tag_group_definitions.h"
+
 #include "omaha\math\color_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_user_interface_globals_tag = 'wgtz',
+    k_user_interface_shared_globals_tag = 'wigl',
+};
 
 /* ---------- definitions */
 
@@ -25,14 +36,97 @@ struct s_user_interface_color_list
     s_tag_block team_bitmap_tint_colors;
 };
 
+struct s_pgcr_enemy_to_category_entry
+{
+    c_enum<e_campaign_metagame_bucket_type, char, 0, k_campaign_metagame_bucket_type_count, s_default_enum_string_resolver> bucket_type;
+    c_enum<e_campaign_metagame_bucket_class, char, 0, k_campaign_metagame_bucket_class_count, s_default_enum_string_resolver> bucket_class;
+};
+
+struct s_pgcr_incident
+{
+    long incident_name;
+    long value;
+};
+
+struct s_gui_alert_description
+{
+    long error_name;
+    unsigned char data[0xC];
+};
+
+struct s_gui_dialog_description
+{
+    long dialog_name;
+    unsigned char data[0x24];
+};
+
 struct s_user_interface_shared_globals
 {
+    union
+    {
     unsigned char pad_0[0x84];
+        struct
+        {
+            unsigned char pad_00[0x10];
+            s_tag_reference ui_string_list;
+            unsigned char pad_20[0x50 - 0x20];
+            s_tag_reference main_menu_music;
+        };
+    };
     s_tag_block color_presets;
     s_tag_block color_lists;
+    union
+    {
+    unsigned char pad_9C[0xE0 - 0x9C];
+        struct
+        {
+            unsigned char pad_before_alerts[0xB0 - 0x9C];
+            s_tag_block alert_descriptions;
+            s_tag_block dialog_descriptions;
+        };
+    };
+    long spartan_appearance_biped_name_id;
+    char spartan_appearance_ai_squad_name[32];
+    long spartan_appearance_ai_starting_position;
+    long elite_appearance_biped_name_id;
+    char elite_appearance_ai_squad_name[32];
+    long elite_appearance_ai_starting_position;
+    long navigation_tab_delay;
+    unsigned long navigation_tab_fast_wait;
+    unsigned long navigation_tab_fast_delay;
+};
+
+struct s_gui_alert_description_design_mode_comparator
+{
+    typedef s_gui_alert_description t_element_type;
+    bool operator()(s_gui_alert_description const *lhs, s_gui_alert_description const *rhs) const;
+};
+
+struct s_gui_dialog_description_design_mode_comparator
+{
+    typedef s_gui_dialog_description t_element_type;
+    bool operator()(s_gui_dialog_description const *lhs, s_gui_dialog_description const *rhs) const;
+};
+
+class c_pgcr_incident_block_struct_vtable :
+    public c_null_tag_vtable
+{
+public:
+    static bool on_new_proc(void *data);
 };
 
 /* ---------- prototypes */
+
+extern bool cui_definitions_postprocess_overlay_cameras_block(s_tag_block *block, bool for_editor);
+
+extern bool postprocess_pgcr_enemy_to_category_entry_block(long tag_index, void *element, bool for_editor);
+extern bool user_interface_shared_globals_postprocess(long tag_index, bool for_editor);
+extern bool postprocess_user_interface_globals_tag(long tag_index, bool for_editor);
+extern bool postprocess_user_interface_globals(s_user_interface_tag_globals *globals, bool for_editor);
+extern s_user_interface_tag_globals const * user_interface_globals_definition_get(long tag_index);
+extern s_user_interface_shared_globals const * user_interface_shared_globals_definition_get(long tag_index);
+
+extern s_user_interface_shared_globals const * user_interface_shared_tag_globals_try_and_get(void);
 
 /* ---------- globals */
 

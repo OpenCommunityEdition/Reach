@@ -112,6 +112,11 @@ public:
 		return get_super_class()->count();
 	}
 
+	bool empty(void) const
+	{
+		return count() == 0;
+	}
+
 	bool valid_index(long index) const
 	{
 		return static_cast<unsigned long>(index) < static_cast<unsigned long>(count());
@@ -273,6 +278,11 @@ public:
 		return m_storage.begin();
 	}
 
+	t_element const *begin(void) const
+	{
+		return m_storage.begin();
+	}
+
 	t_element *end(void)
 	{
 		return begin() + m_count;
@@ -291,6 +301,17 @@ public:
 	long count(void) const
 	{
 		return m_count;
+	}
+
+	bool resize(long new_count)
+	{
+		bool success = false;
+		if (new_count >= 0 && new_count <= m_storage.count())
+		{
+			m_count = new_count;
+			success = true;
+		}
+		return success;
 	}
 
 	long new_element_index(void)
@@ -794,6 +815,13 @@ template<typename t_element>
 c_wrapped_array<t_element> allocate_wrapped_array(c_allocation_interface * allocator, unsigned long element_count)
 {
 	c_basic_buffer<void> buffer = allocate_scratch_buffer(allocator, sizeof(t_element) * element_count);
+	return make_wrapped_array(buffer.get_as_type_array<t_element>(element_count), element_count);
+}
+
+template<typename t_element>
+c_wrapped_array<t_element> allocate_tracked_wrapped_array(c_allocation_interface * allocator, unsigned long element_count, char const * name)
+{
+	c_basic_buffer<void> buffer = allocate_tracked_scratch_buffer(allocator, sizeof(t_element) * element_count, name);
 	return make_wrapped_array(buffer.get_as_type_array<t_element>(element_count), element_count);
 }
 

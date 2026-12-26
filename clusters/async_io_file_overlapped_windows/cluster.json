@@ -1,0 +1,31 @@
+{
+  "cluster": "async_io_file_overlapped_windows",
+  "description": "source/blamlib/async_io_file_overlapped_windows.cpp (3 functions, 244B .text)",
+  "tus": [
+    "src/source/blamlib/async_io_file_overlapped_windows.cpp"
+  ],
+  "functions": [
+    {
+      "name": "initialize_simple_overlapped",
+      "symbol": "?initialize_simple_overlapped@@YAXKKPAU_OVERLAPPED@@PAUs_simple_read_file_ex_overlapped_result@@@Z",
+      "rva": "0x836dd5a0",
+      "size_bytes": 100,
+      "tu_file": "src/source/blamlib/async_io_file_overlapped_windows.cpp"
+    },
+    {
+      "name": "reset@s_simple_read_file_ex_overlapped_result",
+      "symbol": "?reset@s_simple_read_file_ex_overlapped_result@@QAAXXZ",
+      "rva": "0x836dd608",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/async_io_file_overlapped_windows.cpp"
+    },
+    {
+      "name": "simple_read_file_ex_completion_routine",
+      "symbol": "?simple_read_file_ex_completion_routine@@YAXKKPAU_OVERLAPPED@@@Z",
+      "rva": "0x836dd638",
+      "size_bytes": 100,
+      "tu_file": "src/source/blamlib/async_io_file_overlapped_windows.cpp"
+    }
+  ],
+  "headers": []
+}

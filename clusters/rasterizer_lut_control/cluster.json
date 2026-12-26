@@ -1,0 +1,152 @@
+{
+  "cluster": "rasterizer_lut_control",
+  "description": "source/omaha/rasterizer/rasterizer_lut_control.cpp (20 functions, 7480B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_lut_control.h"
+  ],
+  "functions": [
+    {
+      "name": "same_curve_as@c_rasterizer_LUT_control",
+      "symbol": "?same_curve_as@c_rasterizer_LUT_control@@QBA_NABV1@@Z",
+      "rva": "0x8267de88",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "compute_LUT@c_rasterizer_LUT_control",
+      "symbol": "?compute_LUT@c_rasterizer_LUT_control@@QAAXAAU_D3DGAMMARAMP@@@Z",
+      "rva": "0x8267dfa0",
+      "size_bytes": 1820,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "get_linear_buffer_value_from_true_sRGB",
+      "symbol": "?get_linear_buffer_value_from_true_sRGB@@YAMJJM@Z",
+      "rva": "0x8267e6c0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "get_linear_buffer_value_from_piecewise_linear_sRGB",
+      "symbol": "?get_linear_buffer_value_from_piecewise_linear_sRGB@@YAMJJM@Z",
+      "rva": "0x8267e728",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "get_linear_buffer_value_from_7e3",
+      "symbol": "?get_linear_buffer_value_from_7e3@@YAMJJM@Z",
+      "rva": "0x8267e8a8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "compute_LUT@c_rasterizer_LUT_control",
+      "symbol": "?compute_LUT@c_rasterizer_LUT_control@@QAAXAAU_D3DPWLGAMMA@@@Z",
+      "rva": "0x8267e978",
+      "size_bytes": 2072,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "ldexp",
+      "symbol": "?ldexp@@YAMMH@Z",
+      "rva": "0x8267f190",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "ldexpf",
+      "symbol": "ldexpf",
+      "rva": "0x8267f1c0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@QAA@W4e_remappable_button@@@Z",
+      "rva": "0x8267f1f8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84e883e8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84e88488",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84e884b8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84e88698",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84e886b0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84e88a30",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84e88b60",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84e88b78",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84e88be8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84e88cb0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84e88ce0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_lut_control.cpp"
+    }
+  ]
+}

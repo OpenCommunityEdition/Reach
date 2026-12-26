@@ -1,0 +1,139 @@
+{
+  "cluster": "sound_effect_definition",
+  "description": "source/omaha/sound/sound_effect_definition.cpp (18 functions, 2632B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_effect_definition.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/sound/sound_effect_definition.h"
+  ],
+  "functions": [
+    {
+      "name": "convert_legacy_sound_effect_override",
+      "symbol": "?convert_legacy_sound_effect_override@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x833ae540",
+      "size_bytes": 884,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "create_default_sound_effect_override",
+      "symbol": "?create_default_sound_effect_override@@YA_NPAX@Z",
+      "rva": "0x833ae8b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "create_sound_effect_template_parameter",
+      "symbol": "?create_sound_effect_template_parameter@@YA_NPAX@Z",
+      "rva": "0x833ae8e8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "create_sound_effect_template_sound_input",
+      "symbol": "?create_sound_effect_template_sound_input@@YA_NPAX@Z",
+      "rva": "0x833ae940",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fc1530",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_component_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_component_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1570",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_override_parameter_field_set",
+      "symbol": "??__Esound_effect_override_parameter_field_set@@YAXXZ",
+      "rva": "0x84fc15a8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_override_parameters_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_override_parameters_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1628",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_override_parameters_block_struct_definition",
+      "symbol": "??__Esound_effect_override_parameters_block_struct_definition@@YAXXZ",
+      "rva": "0x84fc1660",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_overrides_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_overrides_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc17a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc17e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_template_parameter_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_template_parameter_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1818",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_template_block_field_set",
+      "symbol": "??__Esound_effect_template_block_field_set@@YAXXZ",
+      "rva": "0x84fc1850",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_templates_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_templates_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1898",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_templates_block_struct_definition",
+      "symbol": "??__Esound_effect_templates_block_struct_definition@@YAXXZ",
+      "rva": "0x84fc18d0",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_template_additional_sound_input_block_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_template_additional_sound_input_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1a20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Esound_effect_template_struct_definition_vtable_shim",
+      "symbol": "??__Esound_effect_template_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1a58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    },
+    {
+      "name": "__Elegacy_sound_effect_template_vtable_shim",
+      "symbol": "??__Elegacy_sound_effect_template_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1a90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_effect_definition.cpp"
+    }
+  ]
+}

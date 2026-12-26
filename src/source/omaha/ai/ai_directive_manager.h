@@ -98,4 +98,10 @@ extern void ai_directive_program_handle_actor_deletion(long ai_directive_index, 
 extern void ai_directive_program_handle_object_deletion(long ai_directive_index, long object_index);
 extern s_ai_directive_program const * debug_ai_directive_program_definition_get(e_ai_directive_types directive_type);
 
+extern bool ai_directive_has_been_scored(long ai_directive_index);
+extern void ai_directive_scoring_begin(long ai_directive_index);
+extern void ai_directive_scoring_end(long ai_directive_index);
+extern void ai_directive_score_actor(long ai_directive_index, long actor_index, float score);
+extern long ai_directive_get_next_scored_actor(long ai_directive_index);
+
 #endif // __AI_DIRECTIVE_MANAGER_H__

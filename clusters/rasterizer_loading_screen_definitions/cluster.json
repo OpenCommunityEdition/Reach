@@ -1,0 +1,129 @@
+{
+  "cluster": "rasterizer_loading_screen_definitions",
+  "description": "source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp (17 functions, 1108B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+  ],
+  "functions": [
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x85106740",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x85106758",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x85106788",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x851067b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x851067e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x85106818",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x85106848",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x851069b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x851069e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x85106a10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x85106a40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x85106a70",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x85106aa0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x85106ad0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Eload_screen_data_block_struct_definition_vtable_shim",
+      "symbol": "??__Eload_screen_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106b00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Eload_screen_globals_struct_definition_vtable_shim",
+      "symbol": "??__Eload_screen_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106b38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_load_screen_globals_vtable_shim",
+      "symbol": "??__Elegacy_load_screen_globals_vtable_shim@@YAXXZ",
+      "rva": "0x85106b70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_definitions.cpp"
+    }
+  ],
+  "headers": []
+}

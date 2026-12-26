@@ -162,6 +162,7 @@ public:
     c_online_file_transfer_tracker(void);
     ~c_online_file_transfer_tracker(void);
 
+    bool is_busy(void) const;
     bool enqueue_insert(c_online_file_transfer const & transfer);
     void start(void)
     {

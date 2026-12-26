@@ -30,6 +30,7 @@ extern void main_deactivate_cinematic_zone(long cinematic_zone_index);
 extern bool render_thread_is_halted_waiting_for_lock(void);
 extern void main_lights_reset(void);
 extern void main_reload_active_zone_set(void);
+extern void main_switch_zone_set(char const * zone_set_name);
 extern void main_switch_zone_set_by_mask(unsigned long structure_bsp_mask, unsigned long structure_design_mask);
 extern void main_status(char const * status_name, char const * format, ...);
 extern void main_reset_map(void);

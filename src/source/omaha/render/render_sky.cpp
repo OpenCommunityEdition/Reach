@@ -1,49 +1,31 @@
 /* ---------- headers */
 
-#include "omaha\render\render_sky.h"
+#include "omaha/render/render_sky.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "omaha/cseries/location.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+// In this build neither sky setup entry point performs any work.
+void c_sky_renderer::setup_sky_ravi_constants(void)
+{
+}
 
-/* ---------- reverse engineering */
+bool render_sky_cluster_is_visible_sky_cluster(s_cluster_reference cluster_reference)
+{
+    return false;
+}
 
+bool render_sky_modify_node_matrices(vector3d const *offset, real_matrix4x3 const *object_matrix, real_matrix4x3 *node_matrices, long node_count)
+{
+    return true;
+}
 
-// public: static void c_sky_renderer::setup_sky_ravi_constants(void);
-// bool render_sky_cluster_is_visible_sky_cluster(struct s_cluster_reference);
-// bool render_sky_modify_node_matrices(union vector3d const *, struct real_matrix4x3const *, struct real_matrix4x3*, long);
-// void render_sky_prepare_for_window(void);
-// float render_sky_get_scale(void);
+void render_sky_prepare_for_window(void)
+{
+}
 
-//public: static void c_sky_renderer::setup_sky_ravi_constants(void)
-//{
-//    mangled_ppc("?setup_sky_ravi_constants@c_sky_renderer@@SAXXZ");
-//};
-
-//bool render_sky_cluster_is_visible_sky_cluster(struct s_cluster_reference)
-//{
-//    mangled_ppc("?render_sky_cluster_is_visible_sky_cluster@@YA_NUs_cluster_reference@@@Z");
-//};
-
-//bool render_sky_modify_node_matrices(union vector3d const *, struct real_matrix4x3const *, struct real_matrix4x3*, long)
-//{
-//    mangled_ppc("?render_sky_modify_node_matrices@@YA_NPBTvector3d@@PBUreal_matrix4x3@@PAU2@J@Z");
-//};
-
-//void render_sky_prepare_for_window(void)
-//{
-//    mangled_ppc("?render_sky_prepare_for_window@@YAXXZ");
-//};
-
-//float render_sky_get_scale(void)
-//{
-//    mangled_ppc("?render_sky_get_scale@@YAMXZ");
-//};
+float render_sky_get_scale(void)
+{
+    return 1.0f;
+}

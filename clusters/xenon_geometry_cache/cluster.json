@@ -1,0 +1,174 @@
+{
+  "cluster": "xenon_geometry_cache",
+  "description": "source/omaha/cache/xenon_geometry_cache.cpp (23 functions, 384B .text)",
+  "tus": [
+    "src/source/omaha/cache/xenon_geometry_cache.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/xenon_geometry_cache.h",
+    "src/source/omaha/geometry/geometry_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "geometry_cache_new",
+      "symbol": "?geometry_cache_new@@YAXXZ",
+      "rva": "0x82fe1c50",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_delete",
+      "symbol": "?geometry_cache_delete@@YAXXZ",
+      "rva": "0x82fe1c58",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_memory_initialize",
+      "symbol": "?geometry_cache_memory_initialize@@YAXW4e_map_memory_configuration@@@Z",
+      "rva": "0x82fe1c60",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_memory_dispose",
+      "symbol": "?geometry_cache_memory_dispose@@YAXXZ",
+      "rva": "0x82fe1c68",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_open",
+      "symbol": "?geometry_cache_open@@YAXXZ",
+      "rva": "0x82fe1c70",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_close",
+      "symbol": "?geometry_cache_close@@YAXXZ",
+      "rva": "0x82fe1c78",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_in_use",
+      "symbol": "?geometry_cache_in_use@@YA_NXZ",
+      "rva": "0x82fe1c80",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_block_for_one_frame",
+      "symbol": "?geometry_cache_block_for_one_frame@@YAXW4e_geometry_block_type@@@Z",
+      "rva": "0x82fe1c88",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_update_for_render",
+      "symbol": "?geometry_cache_update_for_render@@YAXXZ",
+      "rva": "0x82fe1c90",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_idle",
+      "symbol": "?geometry_cache_idle@@YAXXZ",
+      "rva": "0x82fe1c98",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_clear_structure_block_pending_count",
+      "symbol": "?geometry_cache_clear_structure_block_pending_count@@YAXXZ",
+      "rva": "0x82fe1ca0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_get_structure_block_pending_count",
+      "symbol": "?geometry_cache_get_structure_block_pending_count@@YAJXZ",
+      "rva": "0x82fe1ca8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "_geometry_cache_block_query",
+      "symbol": "?_geometry_cache_block_query@@YA_NPAUgeometry_block_info@@J@Z",
+      "rva": "0x82fe1cb0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_block_new",
+      "symbol": "?geometry_cache_block_new@@YAXPAUgeometry_block_info@@@Z",
+      "rva": "0x82fe1cc0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_block_delete",
+      "symbol": "?geometry_cache_block_delete@@YAXPAUgeometry_block_info@@@Z",
+      "rva": "0x82fe1d38",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_set_blocking",
+      "symbol": "?geometry_cache_set_blocking@@YAX_N@Z",
+      "rva": "0x82fe1db0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_flush",
+      "symbol": "?geometry_cache_flush@@YAXXZ",
+      "rva": "0x82fe1db8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_flush_tag",
+      "symbol": "?geometry_cache_flush_tag@@YAXJ@Z",
+      "rva": "0x82fe1dc0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_get_base_address_and_size",
+      "symbol": "?geometry_cache_get_base_address_and_size@@YAXPAPAXPAJ@Z",
+      "rva": "0x82fe1dc8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_debug_render",
+      "symbol": "?geometry_cache_debug_render@@YAXXZ",
+      "rva": "0x82fe1dd8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_predict",
+      "symbol": "?geometry_cache_predict@@YA_NPAUgeometry_block_info@@@Z",
+      "rva": "0x82fe1de0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_is_blocking",
+      "symbol": "?geometry_cache_is_blocking@@YA_NXZ",
+      "rva": "0x82fe1df0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    },
+    {
+      "name": "geometry_cache_get_locked_size",
+      "symbol": "?geometry_cache_get_locked_size@@YAJXZ",
+      "rva": "0x82fe1df8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/xenon_geometry_cache.cpp"
+    }
+  ]
+}

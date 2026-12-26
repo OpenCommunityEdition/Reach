@@ -251,6 +251,11 @@ public:
 class c_render_method_shader_screen : public c_render_method_shader
 {
 public:
+    signed char render_layer;
+    signed char sort_order;
+    unsigned char render_flags;
+
+    static c_render_method_shader_screen const *get(long index);
     static bool new_block_proc(void *block);
 };
 

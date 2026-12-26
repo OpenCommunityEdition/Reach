@@ -34,6 +34,8 @@ public:
 
 /* ---------- prototypes */
 
+enum e_simulation_status;
+extern e_simulation_status simulation_get_status(void);
 extern c_simulation_world * simulation_get_world(void);
 extern c_simulation_type_collection * simulation_get_type_collection(void);
 extern bool game_is_distributed(void);

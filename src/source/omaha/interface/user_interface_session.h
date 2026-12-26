@@ -26,10 +26,30 @@ enum e_user_interface_session_leave_reason
     k_user_interface_session_leave_reason_count
 };
 
+enum e_session_game_mode
+{
+    _session_game_mode_none = 0,
+    _session_game_mode_matchmaking = 1,
+    _session_game_mode_pregame = 2,
+    _session_game_mode_in_game = 3,
+    _session_game_mode_postgame = 4
+};
+
+enum e_map_memory_configuration;
+
+enum e_network_game_start_mode;
+
+enum e_controller_index;
+
+enum e_session_game_start_status;
+enum e_session_game_start_warning;
+enum e_session_game_start_error;
 enum e_gui_game_mode;
 
 enum e_life_cycle_session_type;
+enum e_network_join_refuse_reason;
 enum e_network_session_class;
+enum e_network_game_simulation_protocol;
 
 enum e_squad_join_permission
 {
@@ -50,15 +70,53 @@ struct s_user_interface_session_player_index
     long absolute_player_index;
 };
 
+enum e_gui_network_session_advertisement_mode;
+
+extern bool user_interface_squad_set_session_advertisement(e_gui_network_session_advertisement_mode mode);
+
+class c_game_variant;
+
 /* ---------- prototypes */
+
+extern bool user_interface_squad_in_matchmaking(void);
+extern c_game_variant const * user_interface_squad_get_game_variant(void);
+
+
+extern void user_interface_session_initialize(void);
+extern void user_interface_session_dispose(void);
+extern void user_interface_session_memory_initialize(e_map_memory_configuration map_memory_configuration);
+extern void user_interface_session_memory_dispose(void);
+extern void user_interface_session_update(void);
+
+extern bool user_interface_session_set_name(wchar_t const * name, wchar_t const * description);
+extern void user_interface_squad_set_start_mode(e_network_game_start_mode start_mode);
+
+extern bool user_interface_session_is_verifying_strings(void);
 
 extern bool user_interface_in_matchmaking_pre_game_lobby(void);
 extern void user_interface_leave_sessions(e_user_interface_session_leave_type leave_type, e_user_interface_session_leave_reason leave_reason);
 extern e_gui_game_mode user_interface_squad_get_ui_game_mode(void);
 extern bool user_interface_squad_local_peer_is_leader(void);
+extern bool user_interface_squad_set_simulation_protocol(e_network_game_simulation_protocol protocol);
 
+extern e_session_game_mode user_interface_get_session_game_mode(void);
+extern bool user_interface_squad_exists_or_is_leaving(void);
+extern bool user_interface_target_squad_exists(void);
+extern bool user_interface_create_new_squad(e_network_session_class session_class);
+extern bool user_interface_all_local_players_are_online_enabled(void);
 extern bool user_interface_squad_exists(void);
+extern e_network_join_refuse_reason user_interface_squad_is_joinable(void);
+extern bool user_interface_squad_fully_established(void);
+extern e_session_game_start_status user_interface_squad_get_game_start_status(
+    e_session_game_start_warning * warning,
+    unsigned long * warning_player_mask,
+    e_session_game_start_error * error,
+    unsigned long * error_player_mask);
+extern bool user_interface_squad_start_countdown_timer(e_controller_index controller_index, long countdown_seconds, long delay_seconds);
 extern long user_interface_squad_get_player_count(void);
+extern s_user_interface_session_player_index * user_interface_squad_get_first_valid_player(s_user_interface_session_player_index * player_index);
+extern s_user_interface_session_player_index * user_interface_squad_get_next_valid_player(s_user_interface_session_player_index * player_index);
+extern e_controller_index user_interface_squad_get_controller_index(s_user_interface_session_player_index const * player_index);
 extern long user_interface_squad_get_local_player_count(void);
 extern bool user_interface_squad_in_or_after_countdown(void);
 extern long user_interface_squad_get_maximum_player_count(void);

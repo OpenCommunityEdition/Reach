@@ -11,6 +11,11 @@ enum
     _string_id_matchmaking_search_timed_out = 0x40039,
     _string_id_matchmaking_aborted_networking_difficulties = 0x4003A,
     _string_id_party_leader_idle_controller = 0x40062,
+    _string_id_toast_file_download_started = 0x40084,
+    _string_id_toast_file_download_paused = 0x40085,
+    _string_id_toast_file_upload_started = 0x4008E,
+    _string_id_toast_file_upload_paused = 0x4008F,
+    _string_id_toast_file_upload_resumed = 0x40090,
     _string_id_toast_matchmaking_problem_migration = 0x40099,
     _string_id_toast_restarting_search = 0x4009C,
     _string_id_toast_restarting_search_match_quality = 0x4009D,
@@ -27,6 +32,8 @@ enum
 
 enum e_controller_index;
 
+class c_gui_queued_error;
+
 class c_gui_error_manager
 {
 public:
@@ -36,7 +43,9 @@ public:
     void dispose_from_old_map(void);
     void update(unsigned long current_milliseconds);
     bool post_toast(long toast_name);
+    bool post_toast_with_custom_message(long toast_name, wchar_t const * title, wchar_t const * message);
     bool post_controller_toast(long alert_name, e_controller_index controller_index);
+    c_gui_queued_error const * get_error(e_controller_index controller_index, long alert_name, wchar_t const * custom_message) const;
     void clear_error(long alert_name, e_controller_index controller_index);
     bool post_error(long error_name, e_controller_index controller_index, bool a3);
 };

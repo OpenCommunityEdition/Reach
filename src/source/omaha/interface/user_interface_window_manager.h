@@ -39,6 +39,7 @@ public:
         bool is_screenshot);
     void prepare_for_tag_reload(void);
     bool get_fading(void) const;
+    float get_fading_amount(void) const;
 
     void handle_global_controller_event(s_event_record const * event);
     bool controller_input_should_be_suppressed(e_controller_index controller_index);

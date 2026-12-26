@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\ai\actor_types.h"
 #include "omaha\ai\activities.h"
 #include "omaha\ai\ai_actions.h"
 #include "omaha\ai\ai_object_interaction.h"
@@ -66,6 +67,7 @@ struct actor_datum
             short current_behavior_layer;
         };
         s_actor_obstacles_data obstacles;
+        s_actor_spawn_data spawn;
         s_actor_meta_data meta;
         struct
         {
@@ -120,6 +122,11 @@ struct actor_datum
     union
     {
     unsigned char pad_57C[0xCE0 - 0x57C];
+        struct
+        {
+            unsigned char interaction_pad_57C[0x5C0 - 0x57C];
+            actor_object_interaction_data interaction;
+        };
         struct
         {
             unsigned char m_data_57C[0x794 - 0x57C];

@@ -55,10 +55,21 @@ struct s_window_game_state
     c_camera_fx_values m_camera_fx_values;
 };
 
+struct s_rain_parameters
+{
+    unsigned char pad_00[0x10];
+    long screen_effect_index;
+    long screen_effect_index2;
+    float screen_effect_weight;
+    float screen_effect_weight2;
+    unsigned char unknown_20[0x128 - 0x20];
+};
+
 class c_player_view
 {
 public:
     static unsigned long last_static_instance_bsp_mask;
+    static s_rain_parameters g_current_view_rain_parameters;
     static c_player_view * get_global_player_view(long player_window_index);
     static c_view_stack * get_view_stack_element(void);
     void restore_to_display_surface(void);
@@ -83,6 +94,7 @@ public:
 
 extern void render_view_compute_fullscreen_bounds(render_camera * camera);
 extern void render_camera_build(render_camera * camera, s_observer_result const * observer);
+extern void render_camera_build_with_z_bound(render_camera * camera, s_observer_result const * observer, float z_near, float z_far);
 
 extern bool render_camera_build_viewport_frustum_bounds(render_camera const * camera, real_rectangle2d * frustum_bounds);
 extern void render_camera_build_projection(render_camera const * camera, real_rectangle2d const * frustum_bounds, render_projection * projection, float desired_aspect_ratio);

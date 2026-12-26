@@ -598,4 +598,7 @@ void object_functor_apply_recursive(t_functor functor, long object_index)
     }
 }
 
+extern void object_reinitialize_from_placement(long object_index, s_object_placement_data * placement_data, bool unknown);
+extern void object_destroy_children(long object_index);
+
 #endif // __OBJECTS_H__

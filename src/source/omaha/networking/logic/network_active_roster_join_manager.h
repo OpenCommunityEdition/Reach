@@ -6,6 +6,8 @@
 
 /* ---------- constants */
 
+enum e_network_active_roster_outgoing_join_update_type;
+
 /* ---------- definitions */
 
 class c_bitstream;
@@ -48,6 +50,7 @@ extern void network_active_roster_outgoing_join_data_encode(c_bitstream * packet
 extern bool network_active_roster_outgoing_join_data_decode(c_bitstream * packet, s_network_active_roster_outgoing_join_session_data * join_data);
 extern void network_active_roster_join_manager_notify_outgoing_join(void);
 
+extern bool network_active_roster_outgoing_join_in_progress(s_network_active_roster_outgoing_join_session_data * session_data_out, e_network_active_roster_outgoing_join_update_type * update_type_out);
 extern bool network_active_roster_incoming_join_in_progress(s_network_active_roster_incoming_join_session_data * session_data_out);
 extern bool network_active_roster_join_manager_initialize(void);
 extern void network_active_roster_join_manager_dispose(void);

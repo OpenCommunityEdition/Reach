@@ -27,11 +27,23 @@ public:
     c_cui_dialog_parameters(void);
 };
 
+class c_cui_dialog_pipe : public c_cui_screen_pipe
+{
+    friend class c_cui_dialog_reference;
+
+    // First field of the dialog parameters, at offset 0x08 in the pipe.
+    long m_name;
+};
+
 class c_cui_dialog_reference : public c_cui_screen_reference
 {
 public:
     c_cui_dialog_reference(void);
+    long get_name(void) const;
     bool create(c_cui_screen_manager * screen_manager, s_cui_screen_parameters const * screen_parameters, s_cui_dialog_parameters const * dialog_parameters);
+
+protected:
+    c_cui_dialog_pipe * get_pipe(void) const;
 
 private:
     virtual c_cui_screen_pipe * do_create_pipe(void const * data);

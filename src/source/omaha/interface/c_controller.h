@@ -38,6 +38,8 @@ public:
     bool in_use(void) const;
     unsigned __int64 get_hash_bits(long bit_count);
     e_output_user_index get_output_user_index(void) const;
+    e_output_user_index get_or_create_output_user_index(void);
+    void set_as_unsigned_in_user(bool unsigned_in);
     void set_output_user_index(e_output_user_index output_user_index, bool force);
     void reset_output_user_index(void);
     bool is_silver_or_gold_live(void) const;

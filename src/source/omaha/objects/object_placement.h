@@ -14,6 +14,7 @@ enum e_object_placement_zone_set_create_mode
 
 /* ---------- definitions */
 
+struct s_object_placement_data;
 enum e_object_type;
 struct s_tag_block;
 struct scenario;
@@ -30,6 +31,15 @@ extern s_tag_block * scenario_get_object_type_scenario_palette(scenario * scenar
 
 extern void object_placement_create_global_objects(enum e_game_mode game_mode, bool a2);
 extern void object_placement_create_active_zone_set_objects(e_object_placement_zone_set_create_mode create_mode);
+
+extern s_scenario_object const * scenario_object_get(scenario const * scenario, e_object_type type, long datum_index);
+extern bool object_placement_data_new_from_scenario_object(
+    e_object_type type,
+    long scenario_datum_index,
+    s_scenario_object const * scenario_object,
+    s_tag_block const * palette_block,
+    bool create_at_origin,
+    s_object_placement_data * placement_data);
 
 /* ---------- globals */
 

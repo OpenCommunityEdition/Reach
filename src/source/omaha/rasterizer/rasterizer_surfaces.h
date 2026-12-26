@@ -91,6 +91,7 @@ public:
     static long get_surface_width(e_surface surface);
     static void set(long target_index, e_surface surface);
     static long get_surface_height(e_surface surface);
+    static void resolve(e_surface surface, long index);
 };
 
 /* ---------- prototypes */

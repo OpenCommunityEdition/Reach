@@ -1,0 +1,81 @@
+{
+  "cluster": "imposter_snapshot",
+  "description": "source/graphicslib/imposter_snapshot.cpp (9 functions, 2832B .text)",
+  "tus": [
+    "src/source/graphicslib/imposter_snapshot.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/imposter_snapshot.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/render/lighting_interface.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/render/screen_postprocess_xenon.h",
+    "src/source/omaha/sky_atm/atmosphere.h"
+  ],
+  "functions": [
+    {
+      "name": "get_view_stack_element@c_imposter_snapshot",
+      "symbol": "?get_view_stack_element@c_imposter_snapshot@@CAPAVc_view_stack@@XZ",
+      "rva": "0x84c01930",
+      "size_bytes": 12,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "setup_capture_view_light@c_imposter_snapshot",
+      "symbol": "?setup_capture_view_light@c_imposter_snapshot@@CA_NJ@Z",
+      "rva": "0x84c01940",
+      "size_bytes": 168,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "setup_camera_internal@c_imposter_snapshot",
+      "symbol": "?setup_camera_internal@c_imposter_snapshot@@CAXPBTreal_point3d@@MPBUmatrix3x3@@JJJ@Z",
+      "rva": "0x84c019e8",
+      "size_bytes": 944,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "render_setup@c_imposter_snapshot",
+      "symbol": "?render_setup@c_imposter_snapshot@@CAXXZ",
+      "rva": "0x84c01d98",
+      "size_bytes": 200,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "open_snapshot_file@c_imposter_snapshot",
+      "symbol": "?open_snapshot_file@c_imposter_snapshot@@CA_NPBDJJJJ@Z",
+      "rva": "0x84c01e60",
+      "size_bytes": 240,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "add_snapshot_tile@c_imposter_snapshot",
+      "symbol": "?add_snapshot_tile@c_imposter_snapshot@@CA_NJJJJ_N@Z",
+      "rva": "0x84c01f50",
+      "size_bytes": 356,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "close_snapshot_file@c_imposter_snapshot",
+      "symbol": "?close_snapshot_file@c_imposter_snapshot@@CA_NXZ",
+      "rva": "0x84c020b8",
+      "size_bytes": 84,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "generate_snapshots@c_imposter_snapshot",
+      "symbol": "?generate_snapshots@c_imposter_snapshot@@SAXXZ",
+      "rva": "0x84c02110",
+      "size_bytes": 40,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    },
+    {
+      "name": "setup_thumbnail_camera@c_imposter_snapshot",
+      "symbol": "?setup_thumbnail_camera@c_imposter_snapshot@@CAXJPBTvector3d@@0J@Z",
+      "rva": "0x84c02138",
+      "size_bytes": 788,
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp"
+    }
+  ]
+}

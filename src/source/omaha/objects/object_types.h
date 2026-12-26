@@ -72,4 +72,9 @@ extern short object_type_get_datum_size(e_object_type type);
 
 extern char const * object_type_get_name(e_object_type type);
 
+struct s_scenario_object;
+
+extern void object_type_place(long object_index, s_scenario_object const * scenario_object);
+extern void object_type_unplace(long object_index);
+
 #endif // __OBJECT_TYPES_H__

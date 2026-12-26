@@ -18,6 +18,11 @@ public:
     static bool connect(c_cui_screen_pipe_endpoint * left_endpoint, c_cui_screen_pipe_endpoint * right_endpoint);
     void connect(c_cui_screen_pipe * pipe);
 
+    c_cui_screen_pipe * get_pipe(void) const
+    {
+        return m_pipe;
+    }
+
 private:
     void acquire_pipe(void);
     void release_pipe(void);

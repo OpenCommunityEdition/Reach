@@ -10,6 +10,7 @@ enum e_controller_index;
 
 /* ---------- definitions */
 
+class c_dialog_result_message;
 class c_storage_device;
 
 class c_storage_device_accessor
@@ -24,6 +25,8 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern bool storage_device_manager_handle_dialog_result_message(c_dialog_result_message const * message);
 
 /* ---------- globals */
 

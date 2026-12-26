@@ -35,6 +35,8 @@ class c_game_results;
 
 /* ---------- prototypes */
 
+extern void network_banhammer_update_for_new_map(void);
+
 extern s_machine_locality const * network_banhammer_get_machine_locality(void);
 
 extern bool network_banhammer_controller_is_xuid(enum e_controller_index controller_index, unsigned __int64 player_xuid);

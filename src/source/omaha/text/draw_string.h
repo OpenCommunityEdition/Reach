@@ -49,6 +49,7 @@ public:
     virtual bool draw(c_font_cache_base * font_cache, utf32 const * string);
 
     bool draw_more(c_font_cache_base * font_cache, char const * string);
+    bool precache_wchar_string_for_font(c_font_cache_base * font_cache, wchar_t const * string, e_font_id font);
     void set_scale(float scale);
     void set_font(e_font_id font);
     void set_style(enum e_text_style style);
@@ -74,6 +75,13 @@ public:
 
 protected:
     unsigned char m_simple_font_data[272];
+};
+
+class c_hardware_draw_string : public c_draw_string
+{
+public:
+    c_hardware_draw_string(void);
+    virtual ~c_hardware_draw_string(void);
 };
 
 /* ---------- prototypes */

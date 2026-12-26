@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
 
 enum e_actor_object_interaction_state
@@ -17,8 +19,15 @@ enum e_actor_object_interaction_state
 
 /* ---------- definitions */
 
+struct actor_object_interaction_data
+{
+    c_enum<e_actor_object_interaction_state, unsigned char, _actor_object_interaction_state_none, k_actor_object_interaction_state_count> state;
+    long target_object_index;
+};
+
 /* ---------- prototypes */
 
+extern void actor_object_interaction_update(long actor_index);
 extern bool actor_set_object_interaction(long actor_index, long object_index);
 
 /* ---------- globals */

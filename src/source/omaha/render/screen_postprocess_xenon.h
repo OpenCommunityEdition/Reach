@@ -4,9 +4,31 @@
 
 /* ---------- headers */
 
+#include "omaha\rasterizer\rasterizer_samplers.h"
+#include "omaha\rasterizer\rasterizer_surface_declarations.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+union real_rectangle2d;
+
+class c_screen_postprocess
+{
+public:
+    static void setup_rasterizer_for_postprocess(bool use_z_buffer);
+    static void copy(
+        long explicit_shader_index,
+        e_surface source_surface,
+        e_surface destination_surface,
+        e_sampler_filter_mode filter_mode,
+        e_sampler_address_mode address_mode,
+        float scale_r,
+        float scale_g,
+        float scale_b,
+        float scale_a,
+        real_rectangle2d const * bounds);
+};
 
 /* ---------- prototypes */
 

@@ -328,6 +328,11 @@ struct scenario
             unsigned char pad_6D4[0x754 - 0x6D4];
             s_tag_block ai_reference_frames;
         };
+        struct
+        {
+            unsigned char pad_694_to_screen_effect[0x6E4 - 0x694];
+            s_tag_reference global_screen_effect;
+        };
     };
     s_tag_block objectives;
     s_tag_block designer_zones;

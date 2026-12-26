@@ -1,0 +1,75 @@
+{
+  "cluster": "camo_effect_definition",
+  "description": "source/omaha/effects/camo_effect_definition.cpp (9 functions, 980B .text)",
+  "tus": [
+    "src/source/omaha/effects/camo_effect_definition.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/camo_effect_definition.h"
+  ],
+  "functions": [
+    {
+      "name": "on_new@s_camo_effect_definition",
+      "symbol": "?on_new@s_camo_effect_definition@@SA_NPAX@Z",
+      "rva": "0x833b1070",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "init_scalar_function",
+      "symbol": "?init_scalar_function@@YAXPAUs_camo_function@@MM@Z",
+      "rva": "0x833b10b8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "postprocess@s_camo_effect_definition",
+      "symbol": "?postprocess@s_camo_effect_definition@@SA_NJPAX_N@Z",
+      "rva": "0x833b1158",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "evaluate@s_camo_effect_definition",
+      "symbol": "?evaluate@s_camo_effect_definition@@QBAXJMPAJ0@Z",
+      "rva": "0x833b1170",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "eval_scalar_function",
+      "symbol": "?eval_scalar_function@@YAMPBUs_camo_function@@PBUs_camo_function_state@@@Z",
+      "rva": "0x833b1248",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "eval_string_id@s_camo_function_state",
+      "symbol": "?eval_string_id@s_camo_function_state@@QBAMJM@Z",
+      "rva": "0x833b12d8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "__Ecamo_scalar_function_struct_vtable_shim",
+      "symbol": "??__Ecamo_scalar_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2578",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "__Ecamo_struct_definition_vtable_shim",
+      "symbol": "??__Ecamo_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc25b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    },
+    {
+      "name": "__Elegacy_camo_vtable_shim",
+      "symbol": "??__Elegacy_camo_vtable_shim@@YAXXZ",
+      "rva": "0x84fc25e8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp"
+    }
+  ]
+}

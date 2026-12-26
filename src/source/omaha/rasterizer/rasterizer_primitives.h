@@ -96,6 +96,7 @@ public:
     static bool get_is_widescreen(void);
     static e_platform get_runtime_platform(void);
     static bool end_frame(void);
+    static void wait_for_gpu_idle(void);
     static void block_on_last_fence(void);
     static unsigned long get_managed_pool_type(void);
     static unsigned long get_managed_usage(void);

@@ -1,0 +1,627 @@
+{
+  "cluster": "screen_effect",
+  "description": "source/omaha/effects/screen_effect.cpp (87 functions, 18756B .text)",
+  "tus": [
+    "src/source/omaha/effects/screen_effect.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/effects/screen_effect.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/render_methods/render_method_types.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/tag_files/tag_group_series.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_screen_effect_data_allocator",
+      "symbol": "?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z",
+      "rva": "0x83032238",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "c_global_screen_effect_state_ctor",
+      "symbol": "??0c_global_screen_effect_state@@QAA@XZ",
+      "rva": "0x83032270",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "add_screen_effect@c_global_screen_effect_state",
+      "symbol": "?add_screen_effect@c_global_screen_effect_state@@QAAXJM@Z",
+      "rva": "0x830322f0",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_initialize",
+      "symbol": "?screen_effect_initialize@@YAXXZ",
+      "rva": "0x83032480",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_initialize_for_new_map",
+      "symbol": "?screen_effect_initialize_for_new_map@@YAXXZ",
+      "rva": "0x83032528",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_dispose_from_old_map",
+      "symbol": "?screen_effect_dispose_from_old_map@@YAXXZ",
+      "rva": "0x83032558",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_dispose",
+      "symbol": "?screen_effect_dispose@@YAXXZ",
+      "rva": "0x83032588",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_reset",
+      "symbol": "?screen_effect_reset@@YAXXZ",
+      "rva": "0x830325e8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_update",
+      "symbol": "?screen_effect_update@@YAXM@Z",
+      "rva": "0x83032648",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get@s_area_screen_effect_definition",
+      "symbol": "?get@s_area_screen_effect_definition@@SAPBU1@J@Z",
+      "rva": "0x830327c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get_effect@s_area_screen_effect_definition",
+      "symbol": "?get_effect@s_area_screen_effect_definition@@QBAPBUs_single_screen_effect_definition@@J@Z",
+      "rva": "0x830327f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get@s_screen_effect_datum",
+      "symbol": "?get@s_screen_effect_datum@@SAPAU1@J@Z",
+      "rva": "0x83032830",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "update_position@s_screen_effect_datum",
+      "symbol": "?update_position@s_screen_effect_datum@@QAA_NXZ",
+      "rva": "0x83032868",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get_attached_object_index@s_screen_effect_datum",
+      "symbol": "?get_attached_object_index@s_screen_effect_datum@@QAAJXZ",
+      "rva": "0x83032950",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_destroy",
+      "symbol": "?screen_effect_destroy@@YAXJ@Z",
+      "rva": "0x830329c0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_new",
+      "symbol": "?screen_effect_new@@YAJJJFPBTreal_point3d@@@Z",
+      "rva": "0x830329f8",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "set_defaults@s_screen_effect_settings",
+      "symbol": "?set_defaults@s_screen_effect_settings@@QAAXXZ",
+      "rva": "0x83032c08",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "set_defaults@s_screen_effect_camera_settings",
+      "symbol": "?set_defaults@s_screen_effect_camera_settings@@QAAXXZ",
+      "rva": "0x83032db0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "set_defaults@s_screen_effect_shader_sample_result",
+      "symbol": "?set_defaults@s_screen_effect_shader_sample_result@@QAAXXZ",
+      "rva": "0x83032de8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "accumulate_settings@s_screen_effect_settings",
+      "symbol": "?accumulate_settings@s_screen_effect_settings@@QAAXPBU1@PBTvector3d@@M@Z",
+      "rva": "0x83032e28",
+      "size_bytes": 2272,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "accumulate_settings@s_screen_effect_camera_settings",
+      "symbol": "?accumulate_settings@s_screen_effect_camera_settings@@QAAXPBU1@PBTvector3d@@M@Z",
+      "rva": "0x83033708",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "accumulate_settings@s_screen_effect_shader_sample_result",
+      "symbol": "?accumulate_settings@s_screen_effect_shader_sample_result@@QAAXPBUs_screen_effect_shader_settings@@MMJ@Z",
+      "rva": "0x83033810",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "is_visible@s_single_screen_effect_definition",
+      "symbol": "?is_visible@s_single_screen_effect_definition@@QBA_NMJW4e_output_user_index@@@Z",
+      "rva": "0x83033ab0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "evaluate_falloff@s_single_screen_effect_definition",
+      "symbol": "?evaluate_falloff@s_single_screen_effect_definition@@QBAMMMMJPAM@Z",
+      "rva": "0x83033d00",
+      "size_bytes": 1200,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_definition_accumulate",
+      "symbol": "?screen_effect_definition_accumulate@@YAXJMMPAUs_screen_effect_settings@@PAUs_screen_effect_shader_sample_result@@@Z",
+      "rva": "0x830341b0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "debug_screen_effect",
+      "symbol": "?debug_screen_effect@@YAXJJPAUs_screen_effect_datum@@M@Z",
+      "rva": "0x830342b0",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_sample",
+      "symbol": "?screen_effect_sample@@YAXW4e_output_user_index@@PBTreal_point3d@@PBTvector3d@@PAUs_screen_effect_settings@@PAUs_screen_effect_shader_sample_result@@@Z",
+      "rva": "0x83034480",
+      "size_bytes": 1520,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get_tag_index@c_global_screen_effect_state",
+      "symbol": "?get_tag_index@c_global_screen_effect_state@@QAAJJ@Z",
+      "rva": "0x83034a70",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get_time_input@c_global_screen_effect_state",
+      "symbol": "?get_time_input@c_global_screen_effect_state@@QAAJJ@Z",
+      "rva": "0x83034b00",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_sample_camera",
+      "symbol": "?screen_effect_sample_camera@@YAXW4e_output_user_index@@PBTreal_point3d@@PBTvector3d@@PAUs_screen_effect_camera_settings@@@Z",
+      "rva": "0x83034ba0",
+      "size_bytes": 1212,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_apply_field_of_view_scale",
+      "symbol": "?screen_effect_apply_field_of_view_scale@@YAMW4e_output_user_index@@PBTreal_point3d@@PBTvector3d@@M@Z",
+      "rva": "0x83035060",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_get_camera_shake",
+      "symbol": "?screen_effect_get_camera_shake@@YAXW4e_output_user_index@@PAM1@Z",
+      "rva": "0x830351c0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_set_hud_alpha_scale",
+      "symbol": "?screen_effect_set_hud_alpha_scale@@YAXM@Z",
+      "rva": "0x83035238",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "screen_effect_get_hud_alpha_scale",
+      "symbol": "?screen_effect_get_hud_alpha_scale@@YAMXZ",
+      "rva": "0x83035250",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "on_new@s_single_screen_effect_definition",
+      "symbol": "?on_new@s_single_screen_effect_definition@@SA_NPAX@Z",
+      "rva": "0x83035260",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "postprocess@s_single_screen_effect_definition",
+      "symbol": "?postprocess@s_single_screen_effect_definition@@SA_NJPAX_N@Z",
+      "rva": "0x830354b0",
+      "size_bytes": 984,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "postprocess@s_area_screen_effect_definition",
+      "symbol": "?postprocess@s_area_screen_effect_definition@@SA_NJPAX_N@Z",
+      "rva": "0x83035888",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get_effect_modifiable@s_area_screen_effect_definition",
+      "symbol": "?get_effect_modifiable@s_area_screen_effect_definition@@QBAPAUs_single_screen_effect_definition@@J@Z",
+      "rva": "0x83035a00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "on_new@s_area_screen_effect_definition",
+      "symbol": "?on_new@s_area_screen_effect_definition@@SA_NPAX@Z",
+      "rva": "0x83035a38",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "begin@c_data_iterator",
+      "symbol": "?begin@?$c_data_iterator@Uscreen_effect_datum@?1??screen_effect_reset@@YAXXZ@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83035a78",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "next@c_data_iterator",
+      "symbol": "?next@?$c_data_iterator@Uscreen_effect_datum@?1??screen_effect_reset@@YAXXZ@@@QAA_NXZ",
+      "rva": "0x83035ab0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "get_index@c_data_iterator",
+      "symbol": "?get_index@?$c_data_iterator@Uscreen_effect_datum@?1??screen_effect_reset@@YAXXZ@@@QBAJXZ",
+      "rva": "0x83035b00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_flags@s_single_screen_effect_definition@@G$06Us_default_enum_string_resolver@@@@QBA_NW4e_flags@s_single_screen_effect_definition@@@Z",
+      "rva": "0x83035b10",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_hidden_flags@s_single_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@QBA_NW4e_hidden_flags@s_single_screen_effect_definition@@@Z",
+      "rva": "0x83035bc8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_hidden_flags@s_single_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@QAAXW4e_hidden_flags@s_single_screen_effect_definition@@_N@Z",
+      "rva": "0x83035c80",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_flags@s_area_screen_effect_definition@@G$03Us_default_enum_string_resolver@@@@QBA_NW4e_flags@s_area_screen_effect_definition@@@Z",
+      "rva": "0x83035d58",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_flags@s_area_screen_effect_definition@@G$03Us_default_enum_string_resolver@@@@QAAXW4e_flags@s_area_screen_effect_definition@@_N@Z",
+      "rva": "0x83035e10",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_hidden_flags@s_area_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@QBA_NW4e_hidden_flags@s_area_screen_effect_definition@@@Z",
+      "rva": "0x83035ee8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_hidden_flags@s_area_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@QAAXW4e_hidden_flags@s_area_screen_effect_definition@@_N@Z",
+      "rva": "0x83035fa0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_flags@s_screen_effect_datum@@E$02Us_default_enum_string_resolver@@@@QBA_NW4e_flags@s_screen_effect_datum@@@Z",
+      "rva": "0x83036078",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_flags@s_screen_effect_datum@@E$02Us_default_enum_string_resolver@@@@QAAXW4e_flags@s_screen_effect_datum@@_N@Z",
+      "rva": "0x83036130",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@s_single_screen_effect_definition@@G$06Us_default_enum_string_resolver@@@@SA_NW4e_flags@s_single_screen_effect_definition@@@Z",
+      "rva": "0x83036208",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@s_single_screen_effect_definition@@G$06Us_default_enum_string_resolver@@@@CAGW4e_flags@s_single_screen_effect_definition@@@Z",
+      "rva": "0x83036250",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_hidden_flags@s_single_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_hidden_flags@s_single_screen_effect_definition@@@Z",
+      "rva": "0x83036270",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_hidden_flags@s_single_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@CAGW4e_hidden_flags@s_single_screen_effect_definition@@@Z",
+      "rva": "0x830362b8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@s_area_screen_effect_definition@@G$03Us_default_enum_string_resolver@@@@SA_NW4e_flags@s_area_screen_effect_definition@@@Z",
+      "rva": "0x830362d8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@s_area_screen_effect_definition@@G$03Us_default_enum_string_resolver@@@@CAGW4e_flags@s_area_screen_effect_definition@@@Z",
+      "rva": "0x83036320",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_hidden_flags@s_area_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_hidden_flags@s_area_screen_effect_definition@@@Z",
+      "rva": "0x83036340",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_hidden_flags@s_area_screen_effect_definition@@G$01Us_default_enum_string_resolver@@@@CAGW4e_hidden_flags@s_area_screen_effect_definition@@@Z",
+      "rva": "0x83036388",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@s_screen_effect_datum@@E$02Us_default_enum_string_resolver@@@@SA_NW4e_flags@s_screen_effect_datum@@@Z",
+      "rva": "0x830363a8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@s_screen_effect_datum@@E$02Us_default_enum_string_resolver@@@@CAEW4e_flags@s_screen_effect_datum@@@Z",
+      "rva": "0x830363f0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_ctor",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83036410",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "allocate@t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83036468",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "deallocate@t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x830364b8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "reserve_memory@t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x830364f0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "free_memory@t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x830365c0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "valid@t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x830366a8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_dtor",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_screen_effect_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83036730",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84f68fc8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84f68fe8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f69008",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f69038",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f69068",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f691d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f69200",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f69230",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f69260",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f69290",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f692c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f692f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Eg_screen_effect_data_allocator",
+      "symbol": "??__Eg_screen_effect_data_allocator@@YAXXZ",
+      "rva": "0x84f69320",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Escreen_effect_scalar_function_struct_vtable_shim",
+      "symbol": "??__Escreen_effect_scalar_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f69358",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Escreen_effect_scalar_object_function_struct_vtable_shim",
+      "symbol": "??__Escreen_effect_scalar_object_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f69390",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Esingle_screen_effect_struct_definition_vtable_shim",
+      "symbol": "??__Esingle_screen_effect_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f693c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Earea_screen_effect_struct_definition_vtable_shim",
+      "symbol": "??__Earea_screen_effect_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f69400",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Elegacy_area_screen_effect_vtable_shim",
+      "symbol": "??__Elegacy_area_screen_effect_vtable_shim@@YAXXZ",
+      "rva": "0x84f69438",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    },
+    {
+      "name": "__Fg_screen_effect_data_allocator",
+      "symbol": "??__Fg_screen_effect_data_allocator@@YAXXZ",
+      "rva": "0x8517fbb8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp"
+    }
+  ]
+}

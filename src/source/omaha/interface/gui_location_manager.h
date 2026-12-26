@@ -11,6 +11,10 @@ enum e_gui_location
     _gui_location_none = -1,
     _gui_location_main_menu = 0,
     _gui_location_pregame_lobby = 1,
+    _gui_location_matchmaking_searching = 2,
+    _gui_location_matchmaking_configuring_match = 3,
+    _gui_location_in_game = 4,
+    _gui_location_postgame_lobby = 5,
 };
 
 /* ---------- definitions */

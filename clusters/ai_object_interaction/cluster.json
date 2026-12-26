@@ -1,0 +1,27 @@
+{
+  "cluster": "ai_object_interaction",
+  "description": "source/omaha/ai/ai_object_interaction.cpp (2 functions, 1080B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_object_interaction.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/ai_object_interaction.h"
+  ],
+  "functions": [
+    {
+      "name": "actor_object_interaction_update",
+      "symbol": "?actor_object_interaction_update@@YAXJ@Z",
+      "rva": "0x83987b38",
+      "size_bytes": 700,
+      "tu_file": "src/source/omaha/ai/ai_object_interaction.cpp"
+    },
+    {
+      "name": "actor_set_object_interaction",
+      "symbol": "?actor_set_object_interaction@@YA_NJJ@Z",
+      "rva": "0x83987df8",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/ai/ai_object_interaction.cpp"
+    }
+  ]
+}

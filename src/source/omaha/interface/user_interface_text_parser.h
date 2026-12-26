@@ -57,6 +57,7 @@ extern void user_interface_parse_interface_string(e_controller_index controller_
 
 extern void user_interface_text_parser_register(c_game_tag_parser * parser, long screen_index);
 extern void user_interface_text_parser_unregister(c_game_tag_parser * parser, long screen_index);
+extern bool user_interface_text_parse_xml(wchar_t const * source, wchar_t * destination, long maximum_characters, bool * overflowed, long screen_index);
 
 /* ---------- globals */
 

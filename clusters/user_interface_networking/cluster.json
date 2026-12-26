@@ -1,0 +1,962 @@
+{
+  "cluster": "user_interface_networking",
+  "description": "User interface networking, session joins, dialogs and file transfer notifications (133 functions, 23224B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_networking.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/cui/cui_arena_message.h",
+    "src/source/omaha/interface/cui/cui_dialog.h",
+    "src/source/omaha/interface/cui/cui_in_progress.h",
+    "src/source/omaha/interface/cui/cui_screen_pipe.h",
+    "src/source/omaha/interface/gui_location_manager.h",
+    "src/source/omaha/interface/gui_pregame_setup_manager.h",
+    "src/source/omaha/interface/user_interface_error_manager.h",
+    "src/source/omaha/interface/user_interface_messages.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/interface/user_interface_session.h",
+    "src/source/omaha/interface/user_interface_window_manager.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/networking/logic/network_active_roster_join_manager.h",
+    "src/source/omaha/networking/logic/network_banhammer.h",
+    "src/source/omaha/networking/logic/network_join.h",
+    "src/source/omaha/networking/online/online_guide_xenon.h",
+    "src/source/omaha/rasterizer/rasterizer_loading_screen.h",
+    "src/source/omaha/simulation/simulation.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_networking_initialize",
+      "symbol": "?user_interface_networking_initialize@@YAXXZ",
+      "rva": "0x84951b60",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_dispose",
+      "symbol": "?user_interface_networking_dispose@@YAXXZ",
+      "rva": "0x84951b88",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_initialize_for_new_map",
+      "symbol": "?user_interface_networking_initialize_for_new_map@@YAXXZ",
+      "rva": "0x84951bb0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_dispose_from_old_map",
+      "symbol": "?user_interface_networking_dispose_from_old_map@@YAXXZ",
+      "rva": "0x84951c98",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_memory_initialize",
+      "symbol": "?user_interface_networking_memory_initialize@@YAXW4e_map_memory_configuration@@@Z",
+      "rva": "0x84951d58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_memory_dispose",
+      "symbol": "?user_interface_networking_memory_dispose@@YAXXZ",
+      "rva": "0x84951d80",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_update",
+      "symbol": "?user_interface_networking_update@@YAXXZ",
+      "rva": "0x84951da0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_network_dialogs_update",
+      "symbol": "?user_interface_network_dialogs_update@@YAXXZ",
+      "rva": "0x84951dd0",
+      "size_bytes": 2772,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get_name@c_cui_dialog_reference",
+      "symbol": "?get_name@c_cui_dialog_reference@@QBAJXZ",
+      "rva": "0x849528a8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get_pipe@c_cui_dialog_reference",
+      "symbol": "?get_pipe@c_cui_dialog_reference@@IBAPAVc_cui_dialog_pipe@@XZ",
+      "rva": "0x84952900",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x84952928",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x84952978",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x84952998",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x849529c8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_dialogs_handle_results",
+      "symbol": "?user_interface_networking_dialogs_handle_results@@YA_NPBVc_dialog_result_message@@@Z",
+      "rva": "0x849529e0",
+      "size_bytes": 804,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_dialogs_request_join",
+      "symbol": "?user_interface_networking_dialogs_request_join@@YAXW4e_output_user_index@@@Z",
+      "rva": "0x84952d08",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_set_desired_multiplayer_mode",
+      "symbol": "?user_interface_set_desired_multiplayer_mode@@YAXW4e_desired_multiplayer_mode@@@Z",
+      "rva": "0x84952dd8",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_xbox_guide_was_active_recently",
+      "symbol": "?user_interface_networking_xbox_guide_was_active_recently@@YA_NXZ",
+      "rva": "0x84952f30",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_simulation_describe_status",
+      "symbol": "?user_interface_simulation_describe_status@@YAXPAJPAM@Z",
+      "rva": "0x84952f98",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_network_update_live_service_qos",
+      "symbol": "?user_interface_network_update_live_service_qos@@YAXPBUs_transport_qos_result@@@Z",
+      "rva": "0x84953148",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_network_get_live_connection_info",
+      "symbol": "?user_interface_network_get_live_connection_info@@YA_NPAUs_transport_qos_result@@PAW4e_online_nat_type@@PAJ@Z",
+      "rva": "0x849531d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_network_get_is_processing_sign_in_error",
+      "symbol": "?user_interface_network_get_is_processing_sign_in_error@@YA_NXZ",
+      "rva": "0x84953210",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_name_from_gui_game_mode",
+      "symbol": "?user_interface_networking_get_name_from_gui_game_mode@@YAJW4e_gui_game_mode@@@Z",
+      "rva": "0x84953258",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_current_location",
+      "symbol": "?user_interface_networking_get_current_location@@YA?AW4e_gui_location@@XZ",
+      "rva": "0x84953370",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_enter_pregame_location",
+      "symbol": "?user_interface_networking_enter_pregame_location@@YA_NW4e_gui_game_mode@@@Z",
+      "rva": "0x84953578",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_set_start_game_when_ready",
+      "symbol": "?user_interface_networking_set_start_game_when_ready@@YAX_NW4e_controller_index@@@Z",
+      "rva": "0x84953640",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_clear_last_game_started",
+      "symbol": "?user_interface_networking_clear_last_game_started@@YAXXZ",
+      "rva": "0x849536c0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_start_game_when_ready",
+      "symbol": "?user_interface_networking_get_start_game_when_ready@@YA_NXZ",
+      "rva": "0x84953758",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_saved_game_controller",
+      "symbol": "?user_interface_networking_get_saved_game_controller@@YA?AW4e_controller_index@@XZ",
+      "rva": "0x84953768",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_build_is_compatible",
+      "symbol": "?user_interface_networking_build_is_compatible@@YA_NJJJ@Z",
+      "rva": "0x849537f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_initialize_coop_game_settings",
+      "symbol": "?user_interface_initialize_coop_game_settings@@YAXXZ",
+      "rva": "0x84953828",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_set_ui_upload_quota",
+      "symbol": "?user_interface_networking_set_ui_upload_quota@@YAXJ@Z",
+      "rva": "0x849538d8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_final_game_results",
+      "symbol": "?user_interface_networking_get_final_game_results@@YAPBVc_game_results@@XZ",
+      "rva": "0x84953940",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_show_signed_out_while_in_live_alert",
+      "symbol": "?user_interface_networking_show_signed_out_while_in_live_alert@@YAXXZ",
+      "rva": "0x84953998",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_join_remote_session",
+      "symbol": "?user_interface_join_remote_session@@YAX_NW4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_address@@PBUs_transport_secure_key@@@Z",
+      "rva": "0x849539e0",
+      "size_bytes": 1580,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_join_squad_active",
+      "symbol": "?user_interface_join_squad_active@@YA_NXZ",
+      "rva": "0x84954010",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_handle_dialog_result",
+      "symbol": "?user_interface_networking_handle_dialog_result@@YA_NPBVc_dialog_result_message@@@Z",
+      "rva": "0x84954030",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_booted_from_session",
+      "symbol": "?user_interface_networking_notify_booted_from_session@@YAXW4e_network_session_boot_reason@@@Z",
+      "rva": "0x849542d0",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_transfer_event",
+      "symbol": "?user_interface_networking_notify_file_transfer_event@@YAXPBUs_content_item_metadata@@J@Z",
+      "rva": "0x84954448",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_download_started",
+      "symbol": "?user_interface_networking_notify_file_download_started@@YAXPBUs_content_item_metadata@@@Z",
+      "rva": "0x849544f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_download_paused",
+      "symbol": "?user_interface_networking_notify_file_download_paused@@YAXPBUs_content_item_metadata@@@Z",
+      "rva": "0x84954520",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_download_resumed",
+      "symbol": "?user_interface_networking_notify_file_download_resumed@@YAXPBUs_content_item_metadata@@@Z",
+      "rva": "0x84954550",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_download_complete",
+      "symbol": "?user_interface_networking_notify_file_download_complete@@YAXPBUs_content_item_metadata@@@Z",
+      "rva": "0x84954690",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_upload_started",
+      "symbol": "?user_interface_networking_notify_file_upload_started@@YAXPBUs_content_item_metadata@@@Z",
+      "rva": "0x849547d0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_upload_paused",
+      "symbol": "?user_interface_networking_notify_file_upload_paused@@YAXPBUs_content_item_metadata@@@Z",
+      "rva": "0x84954800",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_upload_resumed",
+      "symbol": "?user_interface_networking_notify_file_upload_resumed@@YAXPBUs_content_item_metadata@@@Z",
+      "rva": "0x84954830",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_notify_file_upload_complete",
+      "symbol": "?user_interface_networking_notify_file_upload_complete@@YAXW4e_controller_index@@PBUs_content_item_metadata@@@Z",
+      "rva": "0x84954860",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_should_show_teams",
+      "symbol": "?user_interface_networking_should_show_teams@@YA_NXZ",
+      "rva": "0x84954a10",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_should_allow_team_switching",
+      "symbol": "?user_interface_networking_should_allow_team_switching@@YA_NXZ",
+      "rva": "0x84954b60",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_should_show_skill",
+      "symbol": "?user_interface_networking_should_show_skill@@YA_NXZ",
+      "rva": "0x84954c08",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_arena_message_screen_reference",
+      "symbol": "?user_interface_networking_get_arena_message_screen_reference@@YAPAVc_cui_arena_message_screen_reference@@XZ",
+      "rva": "0x84954cd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_data_mine_in_progress_reference",
+      "symbol": "?user_interface_networking_get_data_mine_in_progress_reference@@YAPAVc_cui_in_progress_reference@@XZ",
+      "rva": "0x84954d08",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_set_data_mine_in_progress_enabled",
+      "symbol": "?user_interface_networking_set_data_mine_in_progress_enabled@@YAX_N@Z",
+      "rva": "0x84954d60",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_challenge_toast_screen_reference",
+      "symbol": "?user_interface_networking_get_challenge_toast_screen_reference@@YAPAVc_cui_challenge_toast_screen_reference@@W4e_controller_index@@@Z",
+      "rva": "0x84954dc8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_get_online_guide_in_progress_reference",
+      "symbol": "?user_interface_networking_get_online_guide_in_progress_reference@@YAPAVc_cui_in_progress_reference@@XZ",
+      "rva": "0x84954e60",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_controller_get_no_storage_device_chosen_reference",
+      "symbol": "?user_interface_controller_get_no_storage_device_chosen_reference@@YAPAVc_cui_dialog_reference@@XZ",
+      "rva": "0x84954e90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_handle_missing_required_dlc",
+      "symbol": "?user_interface_networking_handle_missing_required_dlc@@YAXXZ",
+      "rva": "0x84954ec0",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_dialog_reference_ctor",
+      "symbol": "??0c_cui_dialog_reference@@QAA@XZ",
+      "rva": "0x84955090",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_dialog_reference_dtor",
+      "symbol": "??1c_cui_dialog_reference@@QAA@XZ",
+      "rva": "0x849550d0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_game_start_when_ready",
+      "symbol": "?user_interface_networking_game_start_when_ready@@YAXXZ",
+      "rva": "0x849550f8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_game_start_when_joined",
+      "symbol": "?user_interface_networking_game_start_when_joined@@YAXJ@Z",
+      "rva": "0x84955130",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_reset",
+      "symbol": "?user_interface_networking_reset@@YAXXZ",
+      "rva": "0x84955168",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "data_mine_insert_qos_service",
+      "symbol": "?data_mine_insert_qos_service@@YAXPBUs_transport_qos_result@@W4e_online_nat_type@@@Z",
+      "rva": "0x849551e8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_start_game_when_ready_update",
+      "symbol": "?user_interface_networking_start_game_when_ready_update@@YAXXZ",
+      "rva": "0x849552d8",
+      "size_bytes": 1004,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_join_update",
+      "symbol": "?user_interface_networking_join_update@@YAXXZ",
+      "rva": "0x849556c8",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_networking_in_progress_update",
+      "symbol": "?user_interface_networking_in_progress_update@@YAXXZ",
+      "rva": "0x849559e8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_sanitize_game_setup_preferences_for_remote_squad_join",
+      "symbol": "?user_interface_sanitize_game_setup_preferences_for_remote_squad_join@@YAXXZ",
+      "rva": "0x84955b58",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "user_interface_join_to_remote_squad_internal",
+      "symbol": "?user_interface_join_to_remote_squad_internal@@YAX_N00W4e_network_session_class@@PBUs_transport_secure_identifier@@PBUs_transport_secure_key@@PBUs_transport_secure_address@@@Z",
+      "rva": "0x84955b98",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "handle_missing_required_dlc_marketplace_prompt_result",
+      "symbol": "?handle_missing_required_dlc_marketplace_prompt_result@@YA_NPBVc_dialog_result_message@@@Z",
+      "rva": "0x84955bf8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QAAPAVc_cui_dialog_reference@@XZ",
+      "rva": "0x84955c48",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QAAXXZ",
+      "rva": "0x84955d08",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QAAPAVc_cui_dialog_reference@@XZ",
+      "rva": "0x84955d98",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QBAPBVc_cui_dialog_reference@@XZ",
+      "rva": "0x84955e10",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "try_and_get@c_typed_opaque_data",
+      "symbol": "?try_and_get@?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QAAPAVc_cui_dialog_reference@@XZ",
+      "rva": "0x84955e88",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QAAPAVc_cui_in_progress_reference@@XZ",
+      "rva": "0x84955ed8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QAAXXZ",
+      "rva": "0x84955f98",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QAAPAVc_cui_in_progress_reference@@XZ",
+      "rva": "0x84956028",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QBAPBVc_cui_in_progress_reference@@XZ",
+      "rva": "0x849560a0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "try_and_get@c_typed_opaque_data",
+      "symbol": "?try_and_get@?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QAAPAVc_cui_in_progress_reference@@XZ",
+      "rva": "0x84956118",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QAAPAVc_cui_arena_message_screen_reference@@XZ",
+      "rva": "0x84956168",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QAAXXZ",
+      "rva": "0x84956228",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "try_and_get@c_typed_opaque_data",
+      "symbol": "?try_and_get@?$c_typed_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QAAPAVc_cui_arena_message_screen_reference@@XZ",
+      "rva": "0x849562b8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QAAPAVc_cui_challenge_toast_screen_reference@@XZ",
+      "rva": "0x84956308",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QAAXXZ",
+      "rva": "0x849563c8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "try_and_get@c_typed_opaque_data",
+      "symbol": "?try_and_get@?$c_typed_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QAAPAVc_cui_challenge_toast_screen_reference@@XZ",
+      "rva": "0x84956458",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "_Gc_cui_dialog_reference",
+      "symbol": "??_Gc_cui_dialog_reference@@QAAPAXI@Z",
+      "rva": "0x849564a8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_in_progress_reference_ctor",
+      "symbol": "??0c_cui_in_progress_reference@@QAA@XZ",
+      "rva": "0x849564f0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "_Gc_cui_in_progress_reference",
+      "symbol": "??_Gc_cui_in_progress_reference@@QAAPAXI@Z",
+      "rva": "0x84956530",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_arena_message_screen_reference_ctor",
+      "symbol": "??0c_cui_arena_message_screen_reference@@QAA@XZ",
+      "rva": "0x84956578",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "_Gc_cui_arena_message_screen_reference",
+      "symbol": "??_Gc_cui_arena_message_screen_reference@@QAAPAXI@Z",
+      "rva": "0x849565b8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_challenge_toast_screen_reference_ctor",
+      "symbol": "??0c_cui_challenge_toast_screen_reference@@QAA@XZ",
+      "rva": "0x84956600",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "_Gc_cui_challenge_toast_screen_reference",
+      "symbol": "??_Gc_cui_challenge_toast_screen_reference@@QAAPAXI@Z",
+      "rva": "0x84956640",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_in_progress_reference_dtor",
+      "symbol": "??1c_cui_in_progress_reference@@QAA@XZ",
+      "rva": "0x84956688",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_arena_message_screen_reference_dtor",
+      "symbol": "??1c_cui_arena_message_screen_reference@@QAA@XZ",
+      "rva": "0x849566b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_cui_challenge_toast_screen_reference_dtor",
+      "symbol": "??1c_cui_challenge_toast_screen_reference@@QAA@XZ",
+      "rva": "0x849566d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QBA_NXZ",
+      "rva": "0x84956700",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QBA_NXZ",
+      "rva": "0x84956720",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QAAPAVc_cui_arena_message_screen_reference@@XZ",
+      "rva": "0x84956740",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QBA_NXZ",
+      "rva": "0x849567b8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QAAPAVc_cui_challenge_toast_screen_reference@@XZ",
+      "rva": "0x849567d8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QBA_NXZ",
+      "rva": "0x84956850",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_cui_dialog_reference@@$07$03@@QAAPAVc_cui_dialog_reference@@XZ",
+      "rva": "0x84956870",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QAAPAVc_cui_in_progress_reference@@XZ",
+      "rva": "0x84956890",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QAAPAVc_cui_arena_message_screen_reference@@XZ",
+      "rva": "0x849568b0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QAAPAVc_cui_challenge_toast_screen_reference@@XZ",
+      "rva": "0x849568d0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get_pipe@c_cui_screen_reference",
+      "symbol": "?get_pipe@c_cui_screen_reference@@IBAPAVc_cui_screen_pipe@@XZ",
+      "rva": "0x849568f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get_pipe@c_cui_screen_pipe_endpoint",
+      "symbol": "?get_pipe@c_cui_screen_pipe_endpoint@@QBAPAVc_cui_screen_pipe@@XZ",
+      "rva": "0x84956920",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "get_dialog_name@c_dialog_result_message",
+      "symbol": "?get_dialog_name@c_dialog_result_message@@QBAJXZ",
+      "rva": "0x84956930",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "s_user_interface_networking_globals_ctor",
+      "symbol": "??0s_user_interface_networking_globals@@QAA@XZ",
+      "rva": "0x84956940",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QAA@XZ",
+      "rva": "0x849569c8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QAA@XZ",
+      "rva": "0x849569e0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QAA@XZ",
+      "rva": "0x849569f8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QAA@XZ",
+      "rva": "0x84956a10",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "s_user_interface_networking_globals_dtor",
+      "symbol": "??1s_user_interface_networking_globals@@QAA@XZ",
+      "rva": "0x84956a28",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_cui_dialog_reference@@$07$03@@QAA@XZ",
+      "rva": "0x84956ab0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_cui_in_progress_reference@@$07$03@@QAA@XZ",
+      "rva": "0x84956ae8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_cui_arena_message_screen_reference@@$07$03@@QAA@XZ",
+      "rva": "0x84956b20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_cui_challenge_toast_screen_reference@@$07$03@@QAA@XZ",
+      "rva": "0x84956b58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85031390",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85031430",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85031460",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85031640",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85031658",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850319d8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85031b08",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85031b20",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85031b90",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85031c58",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x85031d38",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x85031db0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x85031dc8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Euser_interface_networking_globals",
+      "symbol": "??__Euser_interface_networking_globals@@YAXXZ",
+      "rva": "0x85031ea0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    },
+    {
+      "name": "__Fuser_interface_networking_globals",
+      "symbol": "??__Fuser_interface_networking_globals@@YAXXZ",
+      "rva": "0x851814e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp"
+    }
+  ]
+}

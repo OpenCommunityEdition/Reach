@@ -757,6 +757,13 @@ public:
 		return m_live_object;
 	}
 
+	t_type const *get_const(void) const
+	{
+#line 1094
+		assert_tag_debug_untracked_jul_11_2011(1094, m_live_object);
+		return m_live_object;
+	}
+
 	t_type *try_and_get(void)
 	{
 		return alive() ? get() : NULL;

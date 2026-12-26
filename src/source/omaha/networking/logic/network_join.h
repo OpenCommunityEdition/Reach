@@ -61,6 +61,8 @@ extern bool network_join_is_leaving_or_will_leave_group(void);
 extern void network_join_leave_posse_session_and_swap_if_necessary(e_networking_join_destination_squad destination_squad);
 extern void network_join_leave_group_session_and_swap_if_necessary(e_networking_join_destination_squad group_to_leave);
 extern long network_join_number_of_joins_in_queue(void);
+extern e_life_cycle_join_result network_join_get_squad_join_result(e_network_join_squad_join_source join_source);
+extern void network_join_clear_squad_join_result(e_network_join_squad_join_source join_source);
 extern e_life_cycle_join_result network_join_get_join_result(void);
 extern void network_join_clear_join_result(void);
 extern void network_join_local_squad_to_local_posse(void);

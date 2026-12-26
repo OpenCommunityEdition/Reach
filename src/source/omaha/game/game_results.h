@@ -165,7 +165,15 @@ public:
     bool initialized; // 0x0
     bool finalized; // 0x1
     bool unreliable; // 0x2
+    union
+    {
     unsigned char m_pad_00003[0x05 - 0x03];
+        struct
+        {
+            unsigned char m_pad_03;
+            bool valid_for_user_interface; // 0x4
+        };
+    };
     c_enum_no_init<e_game_results_game_end_reason, unsigned char, _game_results_game_end_reason_none, k_game_results_game_end_reason_count> game_end_reason; // 0x5
     unsigned char m_pad_00006[0x18 - 0x06];
     bool is_matchmade_game; // 0x18

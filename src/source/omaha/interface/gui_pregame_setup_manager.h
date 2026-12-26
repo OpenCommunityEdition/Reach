@@ -6,12 +6,15 @@
 
 /* ---------- constants */
 
+enum e_gui_game_mode;
+
 /* ---------- definitions */
 
 class c_gui_pregame_setup_manager
 {
 public:
     static c_gui_pregame_setup_manager * get(void);
+    bool initialize_game_mode(e_gui_game_mode game_mode, bool new_squad);
     void update(void);
 };
 

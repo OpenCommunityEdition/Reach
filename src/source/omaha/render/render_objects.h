@@ -69,6 +69,9 @@ protected:
 
 /* ---------- prototypes */
 
+extern bool render_object_is_first_person_or_child_weapon(e_output_user_index output_user_index, long object_index);
+extern bool render_object_is_third_person(e_output_user_index output_user_index, long object_index);
+
 extern void render_objects_initialize(void);
 extern void render_objects_initialize_for_new_map(void);
 extern void render_objects_dispose_from_old_map(void);

@@ -1,0 +1,26 @@
+{
+  "cluster": "scenario_zone_state",
+  "description": "source/omaha/scenario/scenario_zone_state.cpp (2 functions, 648B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_zone_state.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_zone_state.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_zone_states_any_active_changes",
+      "symbol": "?scenario_zone_states_any_active_changes@@YA_NPBUs_scenario_zone_state@@0@Z",
+      "rva": "0x8362dd20",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/scenario/scenario_zone_state.cpp"
+    },
+    {
+      "name": "scenario_zone_states_any_pending_changes",
+      "symbol": "?scenario_zone_states_any_pending_changes@@YA_NPBUs_scenario_zone_state@@0@Z",
+      "rva": "0x8362de70",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/scenario/scenario_zone_state.cpp"
+    }
+  ]
+}

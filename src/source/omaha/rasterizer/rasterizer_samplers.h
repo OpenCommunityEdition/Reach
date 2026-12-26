@@ -10,6 +10,8 @@
 
 enum e_sampler_address_mode
 {
+
+    _sampler_address_wrap = 0,
     _sampler_address_clamp = 1,
 };
 

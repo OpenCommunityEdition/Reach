@@ -1,0 +1,62 @@
+{
+  "cluster": "atmosphere_globals",
+  "description": "source/omaha/sky_atm/atmosphere_globals.cpp (7 functions, 444B .text)",
+  "tus": [
+    "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/sky_atm/atmosphere_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "get@s_atmosphere_globals",
+      "symbol": "?get@s_atmosphere_globals@@SAPBU1@XZ",
+      "rva": "0x8278ff28",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+    },
+    {
+      "name": "get@s_atmosphere_globals",
+      "symbol": "?get@s_atmosphere_globals@@SAPBU1@J@Z",
+      "rva": "0x8278ff90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+    },
+    {
+      "name": "postprocess@s_atmosphere_globals",
+      "symbol": "?postprocess@s_atmosphere_globals@@SA_NJ_N@Z",
+      "rva": "0x8278ffc0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+    },
+    {
+      "name": "on_new@s_atmosphere_globals",
+      "symbol": "?on_new@s_atmosphere_globals@@SA_NPAX@Z",
+      "rva": "0x82790018",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+    },
+    {
+      "name": "__Eunderwater_setting_block_struct_definition_vtable_shim",
+      "symbol": "??__Eunderwater_setting_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e926d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+    },
+    {
+      "name": "__Eatmosphere_globals_struct_definition_vtable_shim",
+      "symbol": "??__Eatmosphere_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e92710",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+    },
+    {
+      "name": "__Elegacy_atmosphere_globals_vtable_shim",
+      "symbol": "??__Elegacy_atmosphere_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84e92748",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_globals.cpp"
+    }
+  ]
+}

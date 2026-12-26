@@ -20,6 +20,8 @@ enum e_global_bitmap_flags
 
 /* ---------- definitions */
 
+class c_rasterizer_texture_ref;
+
 struct s_global_bitmaps
 {
     long options;
@@ -46,6 +48,8 @@ public:
     }
 
     s_tag_reference const * get_default_texture_ref(long index) const;
+
+    c_rasterizer_texture_ref const get_default_texture_rasterizer_texture_ref(long index) const;
     s_tag_reference const * get_default_performance_throttles_ref(void) const;
 
 private:

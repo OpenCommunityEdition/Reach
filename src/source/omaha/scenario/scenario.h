@@ -315,6 +315,11 @@ struct scenario
     unsigned char pad_694[0x760 - 0x694];
         struct
         {
+            unsigned char pad_694_to_714[0x714 - 0x694];
+            s_tag_reference atmosphere_globals; // 0x714
+        };
+        struct
+        {
             unsigned char pad_694_to_724[0x724 - 0x694];
             s_tag_reference chocolate_mountain_settings; // 0x724
         };

@@ -1,0 +1,124 @@
+{
+  "cluster": "atmosphere_definition",
+  "description": "source/omaha/sky_atm/atmosphere_definition.cpp (16 functions, 5068B .text)",
+  "tus": [
+    "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sky_atm/atmosphere_definition.h"
+  ],
+  "functions": [
+    {
+      "name": "get_actual_fog_thickness@s_solo_fog_parameters",
+      "symbol": "?get_actual_fog_thickness@s_solo_fog_parameters@@QBAMXZ",
+      "rva": "0x8279f1a0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "postprocess@s_solo_fog_parameters",
+      "symbol": "?postprocess@s_solo_fog_parameters@@QAAXXZ",
+      "rva": "0x8279f248",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "postprocess@s_fog_light_parameters",
+      "symbol": "?postprocess@s_fog_light_parameters@@QAAXXZ",
+      "rva": "0x8279f2e8",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "postprocess@s_patchy_fog_parameters",
+      "symbol": "?postprocess@s_patchy_fog_parameters@@QAAXXZ",
+      "rva": "0x8279f498",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "accum@s_solo_fog_parameters",
+      "symbol": "?accum@s_solo_fog_parameters@@QAAXPBU1@M@Z",
+      "rva": "0x8279f558",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "normalize@s_solo_fog_parameters",
+      "symbol": "?normalize@s_solo_fog_parameters@@QAAXMM@Z",
+      "rva": "0x8279f670",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "accum@s_fog_light_parameters",
+      "symbol": "?accum@s_fog_light_parameters@@QAAXPBU1@M@Z",
+      "rva": "0x8279f740",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "normalize@s_fog_light_parameters",
+      "symbol": "?normalize@s_fog_light_parameters@@QAAXMM@Z",
+      "rva": "0x8279f8b0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "accum@s_patchy_fog_parameters",
+      "symbol": "?accum@s_patchy_fog_parameters@@QAAXPBU1@M@Z",
+      "rva": "0x8279f9b0",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "normalize@s_patchy_fog_parameters",
+      "symbol": "?normalize@s_patchy_fog_parameters@@QAAXMM@Z",
+      "rva": "0x8279fb88",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "on_new@s_atmosphere_definition",
+      "symbol": "?on_new@s_atmosphere_definition@@SA_NPAX@Z",
+      "rva": "0x8279fcd0",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "postprocess@s_atmosphere_definition",
+      "symbol": "?postprocess@s_atmosphere_definition@@SA_NJPAX_N@Z",
+      "rva": "0x8279ffc0",
+      "size_bytes": 1228,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "__Esolo_fog_parameters_struct_definition_vtable_shim",
+      "symbol": "??__Esolo_fog_parameters_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e92aa8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "__Efog_light_struct_definition_vtable_shim",
+      "symbol": "??__Efog_light_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e92ae0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "__Eatmosphere_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Eatmosphere_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e92b18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    },
+    {
+      "name": "__Elegacy_atmosphere_fog_vtable_shim",
+      "symbol": "??__Elegacy_atmosphere_fog_vtable_shim@@YAXXZ",
+      "rva": "0x84e92b50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere_definition.cpp"
+    }
+  ]
+}

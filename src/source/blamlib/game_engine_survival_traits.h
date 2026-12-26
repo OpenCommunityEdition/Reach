@@ -175,6 +175,7 @@ struct s_custom_skull
     c_ai_traits m_ai_traits; // 0x58
 };
 
+extern long survival_mode_get_wave_template_definition_name(long wave_template_index);
 extern long survival_mode_find_wave_template_definition_by_name(long name);
 
 class c_game_engine_survival_variant :
@@ -364,6 +365,21 @@ public:
         return &m_custom_skulls[custom_skull_index];
     }
 
+    e_campaign_difficulty_level get_campaign_difficulty_level(void) const
+    {
+        return m_campaign_difficulty_level.get_value();
+    }
+
+    short get_extra_life_score_target(void) const
+    {
+        return m_extra_life_score_target.get_value();
+    }
+
+    c_game_engine_respawn_options const * get_elite_respawn_options(void) const
+    {
+        return &m_elite_respawn_options;
+    }
+
     unsigned char get_set_count(void) const
     {
         return m_set_count.get_value();
@@ -457,6 +473,11 @@ public:
     char get_wave_squad_type(long wave_index, long squad_index) const
     {
         return get_wave_properties(wave_index)->possible_squads[squad_index].get_value();
+    }
+
+    long get_wave_squad_type_name(long wave_index, long squad_index) const
+    {
+        return survival_mode_get_wave_template_definition_name(get_wave_squad_type(wave_index, squad_index));
     }
 
     bool get_wave_uses_dropship(long wave_index) const

@@ -92,6 +92,11 @@ public:
     void set(c_game_engine_sandbox_variant const * variant);
     void set(s_game_engine_sandbox_variant_definition const * variant_definition);
 
+    bool get_open_channel_voice(void) const
+    {
+        return m_flags.test(_sandbox_variant_open_channel_voice_bit);
+    }
+
     void set_open_channel_voice(bool enabled);
     bool get_requires_all_objects(void) const
     {

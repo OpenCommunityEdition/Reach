@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+class c_player_traits;
+
 /* ---------- prototypes */
+
+extern void set_equipment_usage_setting(c_player_traits * player_traits, long value);
 
 /* ---------- globals */
 

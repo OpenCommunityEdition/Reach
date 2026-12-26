@@ -1,0 +1,1111 @@
+{
+  "cluster": "megalogamengine_actions_execution",
+  "description": "Execution of the megalo script actions: objects, players, teams, navpoints, HUD widgets, devices and incidents (157 functions, 37064B .text)",
+  "tus": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.h"
+  ],
+  "functions": [
+    {
+      "name": "get_player_mask@s_team_or_player_target",
+      "symbol": "?get_player_mask@s_team_or_player_target@@QBA?AV?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x83679fe8",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_score_parameters",
+      "symbol": "?execute@s_action_set_score_parameters@@QBAXXZ",
+      "rva": "0x8367a120",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_create_object_parameters",
+      "symbol": "?execute@s_action_create_object_parameters@@QBAXXZ",
+      "rva": "0x8367a2e0",
+      "size_bytes": 1236,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "postprocess_megalo_object_creation",
+      "symbol": "?postprocess_megalo_object_creation@@YAXJ@Z",
+      "rva": "0x8367a7b8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_delete_object_parameters",
+      "symbol": "?execute@s_action_delete_object_parameters@@QBAXXZ",
+      "rva": "0x8367a830",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_navpoint_set_visible_parameters",
+      "symbol": "?execute@s_action_navpoint_set_visible_parameters@@QBAXXZ",
+      "rva": "0x8367a8c8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "get_navpoint_state_from_object_reference",
+      "symbol": "?get_navpoint_state_from_object_reference@@YAPAUs_megalogamengine_navpoint_state@@PBVc_object_reference@@@Z",
+      "rva": "0x8367a920",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "simulation_update_navpoint_state_on_object_reference",
+      "symbol": "?simulation_update_navpoint_state_on_object_reference@@YAXPBVc_object_reference@@@Z",
+      "rva": "0x8367a9f0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_navpoint_set_icon_parameters",
+      "symbol": "?execute@s_action_navpoint_set_icon_parameters@@QBAXXZ",
+      "rva": "0x8367aac0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_navpoint_set_priority_parameters",
+      "symbol": "?execute@s_action_navpoint_set_priority_parameters@@QBAXXZ",
+      "rva": "0x8367abc8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_navpoint_set_timer_parameters",
+      "symbol": "?execute@s_action_navpoint_set_timer_parameters@@QBAXXZ",
+      "rva": "0x8367ac18",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_navpoint_set_visible_range_parameters",
+      "symbol": "?execute@s_action_navpoint_set_visible_range_parameters@@QBAXXZ",
+      "rva": "0x8367ac68",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_parameters",
+      "symbol": "?execute@s_action_set_parameters@@QBAXXZ",
+      "rva": "0x8367add8",
+      "size_bytes": 1864,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_boundary_parameters",
+      "symbol": "?execute@s_action_set_boundary_parameters@@QBAXXZ",
+      "rva": "0x8367b520",
+      "size_bytes": 1152,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "pin_boundary_dimensions",
+      "symbol": "?pin_boundary_dimensions@@YAMM@Z",
+      "rva": "0x8367b9a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_apply_player_traits_parameters",
+      "symbol": "?execute@s_action_apply_player_traits_parameters@@QBAXXZ",
+      "rva": "0x8367b9d8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_pickup_filter_parameters",
+      "symbol": "?execute@s_action_set_pickup_filter_parameters@@QBAXXZ",
+      "rva": "0x8367bae0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_respawn_filter_parameters",
+      "symbol": "?execute@s_action_set_respawn_filter_parameters@@QBAXXZ",
+      "rva": "0x8367bb48",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "can_set_respawn_filter_on_object",
+      "symbol": "?can_set_respawn_filter_on_object@@YA_NJ@Z",
+      "rva": "0x8367bbc8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_fireteam_respawn_filter_parameters",
+      "symbol": "?execute@s_action_set_fireteam_respawn_filter_parameters@@QBAXXZ",
+      "rva": "0x8367bc78",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_progress_bar_parameters",
+      "symbol": "?execute@s_action_set_progress_bar_parameters@@QBAXXZ",
+      "rva": "0x8367bcf0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_hud_post_message_parameters",
+      "symbol": "?execute@s_action_hud_post_message_parameters@@QBAXXZ",
+      "rva": "0x8367bd68",
+      "size_bytes": 884,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_timer_set_rate_parameters",
+      "symbol": "?execute@s_action_timer_set_rate_parameters@@QBAXXZ",
+      "rva": "0x8367c0e0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_print_variable_parameters",
+      "symbol": "?execute@s_action_print_variable_parameters@@QBAXXZ",
+      "rva": "0x8367c138",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_get_player_holding_object_parameters",
+      "symbol": "?execute@s_action_get_player_holding_object_parameters@@QBAXXZ",
+      "rva": "0x8367c178",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_for_each_parameters",
+      "symbol": "?execute@s_action_for_each_parameters@@QBAXXZ",
+      "rva": "0x8367c248",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "is_inner_loop@c_trigger",
+      "symbol": "?is_inner_loop@c_trigger@@QBA_NXZ",
+      "rva": "0x8367c378",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_end_round_parameters",
+      "symbol": "?execute@s_action_end_round_parameters@@QBAXXZ",
+      "rva": "0x8367c3a8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_boundary_set_visible_parameters",
+      "symbol": "?execute@s_action_boundary_set_visible_parameters@@QBAXXZ",
+      "rva": "0x8367c3d8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "get_boundary_state_from_object_reference",
+      "symbol": "?get_boundary_state_from_object_reference@@YAPAUs_megalo_object_boundary_state@@PBVc_object_reference@@@Z",
+      "rva": "0x8367c428",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "simulation_update_boundary_state_on_object_reference",
+      "symbol": "?simulation_update_boundary_state_on_object_reference@@YAXPBVc_object_reference@@@Z",
+      "rva": "0x8367c4f8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_destroy_parameters",
+      "symbol": "?execute@s_action_object_destroy_parameters@@QBAXXZ",
+      "rva": "0x8367c588",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_set_invincibility_parameters",
+      "symbol": "?execute@s_action_object_set_invincibility_parameters@@QBAXXZ",
+      "rva": "0x8367c6a0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_random_parameters",
+      "symbol": "?execute@s_action_random_parameters@@QBAXXZ",
+      "rva": "0x8367c740",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_break_into_debugger_parameters",
+      "symbol": "?execute@s_action_break_into_debugger_parameters@@QBAXXZ",
+      "rva": "0x8367c7b8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_get_orientation_parameters",
+      "symbol": "?execute@s_action_object_get_orientation_parameters@@QBAXXZ",
+      "rva": "0x8367c7c8",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_get_velocity_parameters",
+      "symbol": "?execute@s_action_object_get_velocity_parameters@@QBAXXZ",
+      "rva": "0x8367c948",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_death_get_killing_player_parameters",
+      "symbol": "?execute@s_action_player_death_get_killing_player_parameters@@QBAXXZ",
+      "rva": "0x8367ca50",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_death_get_damage_type_parameters",
+      "symbol": "?execute@s_action_player_death_get_damage_type_parameters@@QBAXXZ",
+      "rva": "0x8367cab8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_death_get_special_type_parameters",
+      "symbol": "?execute@s_action_player_death_get_special_type_parameters@@QBAXXZ",
+      "rva": "0x8367cb28",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_debugging_enable_tracing_parameters",
+      "symbol": "?execute@s_action_debugging_enable_tracing_parameters@@QBAXXZ",
+      "rva": "0x8367cb98",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_attach_parameters",
+      "symbol": "?execute@s_action_object_attach_parameters@@QBAXXZ",
+      "rva": "0x8367cbb0",
+      "size_bytes": 748,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_detach_parameters",
+      "symbol": "?execute@s_action_object_detach_parameters@@QBAXXZ",
+      "rva": "0x8367cea0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_get_place_parameters",
+      "symbol": "?execute@s_action_player_get_place_parameters@@QBAXXZ",
+      "rva": "0x8367cef8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_team_get_place_parameters",
+      "symbol": "?execute@s_action_team_get_place_parameters@@QBAXXZ",
+      "rva": "0x8367cf48",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_get_killing_spree_count_parameters",
+      "symbol": "?execute@s_action_player_get_killing_spree_count_parameters@@QBAXXZ",
+      "rva": "0x8367cfa0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_adjust_money_parameters",
+      "symbol": "?execute@s_action_player_adjust_money_parameters@@QBAXXZ",
+      "rva": "0x8367d010",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_enable_purchases_parameters",
+      "symbol": "?execute@s_action_player_enable_purchases_parameters@@QBAXXZ",
+      "rva": "0x8367d0b8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_get_vehicle_parameters",
+      "symbol": "?execute@s_action_player_get_vehicle_parameters@@QBAXXZ",
+      "rva": "0x8367d1e8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_vehicle_parameters",
+      "symbol": "?execute@s_action_player_set_vehicle_parameters@@QBAXXZ",
+      "rva": "0x8367d310",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_unit_parameters",
+      "symbol": "?execute@s_action_player_set_unit_parameters@@QBAXXZ",
+      "rva": "0x8367d3b8",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_timer_reset_parameters",
+      "symbol": "?execute@s_action_timer_reset_parameters@@QBAXXZ",
+      "rva": "0x8367d4f8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_weapon_set_pickup_priority_parameters",
+      "symbol": "?execute@s_action_weapon_set_pickup_priority_parameters@@QBAXXZ",
+      "rva": "0x8367d558",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_bounce_parameters",
+      "symbol": "?execute@s_action_object_bounce_parameters@@QBAXXZ",
+      "rva": "0x8367d610",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_hud_widget_set_text_parameters",
+      "symbol": "?execute@s_action_hud_widget_set_text_parameters@@QBAXXZ",
+      "rva": "0x8367d778",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_hud_widget_set_value_parameters",
+      "symbol": "?execute@s_action_hud_widget_set_value_parameters@@QBAXXZ",
+      "rva": "0x8367d848",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_hud_widget_set_meter_parameters",
+      "symbol": "?execute@s_action_hud_widget_set_meter_parameters@@QBAXXZ",
+      "rva": "0x8367d918",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_hud_widget_set_icon_parameters",
+      "symbol": "?execute@s_action_hud_widget_set_icon_parameters@@QBAXXZ",
+      "rva": "0x8367d9e8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_hud_widget_set_visibility_parameters",
+      "symbol": "?execute@s_action_hud_widget_set_visibility_parameters@@QBAXXZ",
+      "rva": "0x8367da70",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_play_sound_parameters",
+      "symbol": "?execute@s_action_play_sound_parameters@@QBAXXZ",
+      "rva": "0x8367db30",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_set_scale_parameters",
+      "symbol": "?execute@s_action_object_set_scale_parameters@@QBAXXZ",
+      "rva": "0x8367dbc0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_navpoint_set_text_parameters",
+      "symbol": "?execute@s_action_navpoint_set_text_parameters@@QBAXXZ",
+      "rva": "0x8367dc78",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_get_shield_parameters",
+      "symbol": "?execute@s_action_object_get_shield_parameters@@QBAXXZ",
+      "rva": "0x8367de00",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_get_health_parameters",
+      "symbol": "?execute@s_action_object_get_health_parameters@@QBAXXZ",
+      "rva": "0x8367df08",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_objective_parameters",
+      "symbol": "?execute@s_action_player_set_objective_parameters@@QBAXXZ",
+      "rva": "0x8367e048",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_objective_allegiance_parameters",
+      "symbol": "?execute@s_action_player_set_objective_allegiance_parameters@@QBAXXZ",
+      "rva": "0x8367e168",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_objective_allegiance_icon_parameters",
+      "symbol": "?execute@s_action_player_set_objective_allegiance_icon_parameters@@QBAXXZ",
+      "rva": "0x8367e290",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_team_set_coop_spawning_parameters",
+      "symbol": "?execute@s_action_team_set_coop_spawning_parameters@@QBAXXZ",
+      "rva": "0x8367e368",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_team_set_primary_respawn_object_parameters",
+      "symbol": "?execute@s_action_team_set_primary_respawn_object_parameters@@QBAXXZ",
+      "rva": "0x8367e468",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_primary_respawn_object_parameters",
+      "symbol": "?execute@s_action_player_set_primary_respawn_object_parameters@@QBAXXZ",
+      "rva": "0x8367e5f0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_get_fireteam_index_parameters",
+      "symbol": "?execute@s_action_player_get_fireteam_index_parameters@@QBAXXZ",
+      "rva": "0x8367e718",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_fireteam_index_parameters",
+      "symbol": "?execute@s_action_player_set_fireteam_index_parameters@@QBAXXZ",
+      "rva": "0x8367e788",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_adjust_shield_parameters",
+      "symbol": "?execute@s_action_object_adjust_shield_parameters@@QBAXXZ",
+      "rva": "0x8367e808",
+      "size_bytes": 692,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_adjust_health_parameters",
+      "symbol": "?execute@s_action_object_adjust_health_parameters@@QBAXXZ",
+      "rva": "0x8367eac0",
+      "size_bytes": 572,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_get_distance_parameters",
+      "symbol": "?execute@s_action_object_get_distance_parameters@@QBAXXZ",
+      "rva": "0x8367ed00",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_adjust_maximum_shield_parameters",
+      "symbol": "?execute@s_action_object_adjust_maximum_shield_parameters@@QBAXXZ",
+      "rva": "0x8367ede8",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_adjust_maximum_health_parameters",
+      "symbol": "?execute@s_action_object_adjust_maximum_health_parameters@@QBAXXZ",
+      "rva": "0x8367f018",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_requisition_palette_parameters",
+      "symbol": "?execute@s_action_player_set_requisition_palette_parameters@@QBAXXZ",
+      "rva": "0x8367f250",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_device_set_power_parameters",
+      "symbol": "?execute@s_action_device_set_power_parameters@@QBAXXZ",
+      "rva": "0x8367f378",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_device_get_power_parameters",
+      "symbol": "?execute@s_action_device_get_power_parameters@@QBAXXZ",
+      "rva": "0x8367f570",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_device_set_position_parameters",
+      "symbol": "?execute@s_action_device_set_position_parameters@@QBAXXZ",
+      "rva": "0x8367f718",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_device_get_position_parameters",
+      "symbol": "?execute@s_action_device_get_position_parameters@@QBAXXZ",
+      "rva": "0x8367f910",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_adjust_grenades_parameters",
+      "symbol": "?execute@s_action_adjust_grenades_parameters@@QBAXXZ",
+      "rva": "0x8367fab8",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_submit_incident_parameters",
+      "symbol": "?execute@s_action_submit_incident_parameters@@QBAXXZ",
+      "rva": "0x8367fd48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "submit_incident_execute",
+      "symbol": "?submit_incident_execute@@YAXJUs_team_or_player_target@@0J@Z",
+      "rva": "0x8367fd88",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_submit_incident_with_custom_value_parameters",
+      "symbol": "?execute@s_action_submit_incident_with_custom_value_parameters@@QBAXXZ",
+      "rva": "0x8367ffb0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_loadout_palette_parameters",
+      "symbol": "?execute@s_action_set_loadout_palette_parameters@@QBAXXZ",
+      "rva": "0x83680000",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_device_set_position_track_parameters",
+      "symbol": "?execute@s_action_device_set_position_track_parameters@@QBAXXZ",
+      "rva": "0x836800b0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_device_animate_position_parameters",
+      "symbol": "?execute@s_action_device_animate_position_parameters@@QBAXXZ",
+      "rva": "0x836801a8",
+      "size_bytes": 628,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_device_set_position_immediate_parameters",
+      "symbol": "?execute@s_action_device_set_position_immediate_parameters@@QBAXXZ",
+      "rva": "0x83680420",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_saved_film_insert_marker_parameters",
+      "symbol": "?execute@s_action_saved_film_insert_marker_parameters@@QBAXXZ",
+      "rva": "0x83680618",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_respawn_zone_enable_parameters",
+      "symbol": "?execute@s_action_respawn_zone_enable_parameters@@QBAXXZ",
+      "rva": "0x83680690",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_get_weapon_parameters",
+      "symbol": "?execute@s_action_player_get_weapon_parameters@@QBAXXZ",
+      "rva": "0x83680720",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_get_equipment_parameters",
+      "symbol": "?execute@s_action_player_get_equipment_parameters@@QBAXXZ",
+      "rva": "0x83680818",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_set_never_garbage_parameters",
+      "symbol": "?execute@s_action_object_set_never_garbage_parameters@@QBAXXZ",
+      "rva": "0x836808d8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_get_target_object_parameters",
+      "symbol": "?execute@s_action_player_get_target_object_parameters@@QBAXXZ",
+      "rva": "0x83680a08",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_create_tunnel_parameters",
+      "symbol": "?execute@s_action_create_tunnel_parameters@@QBAXXZ",
+      "rva": "0x83680b00",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_debug_force_player_view_count_parameters",
+      "symbol": "?execute@s_action_debug_force_player_view_count_parameters@@QBAXXZ",
+      "rva": "0x83680d70",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_pick_up_weapon_parameters",
+      "symbol": "?execute@s_action_player_pick_up_weapon_parameters@@QBAXXZ",
+      "rva": "0x83680dc0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_player_set_coop_spawning_parameters",
+      "symbol": "?execute@s_action_player_set_coop_spawning_parameters@@QBAXXZ",
+      "rva": "0x83680e60",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_set_orientation_parameters",
+      "symbol": "?execute@s_action_object_set_orientation_parameters@@QBAXXZ",
+      "rva": "0x83680f10",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_object_face_object_parameters",
+      "symbol": "?execute@s_action_object_face_object_parameters@@QBAXXZ",
+      "rva": "0x83681158",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "convert_weapon_addition_mode",
+      "symbol": "?convert_weapon_addition_mode@@YA?AW4e_weapon_addition_method@@W4e_biped_give_weapon_mode@@@Z",
+      "rva": "0x83681338",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_biped_give_weapon_parameters",
+      "symbol": "?execute@s_action_biped_give_weapon_parameters@@QBAXXZ",
+      "rva": "0x836813a8",
+      "size_bytes": 676,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_biped_drop_weapon_parameters",
+      "symbol": "?execute@s_action_biped_drop_weapon_parameters@@QBAXXZ",
+      "rva": "0x83681650",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_set_scenario_interpolator_state_parameters",
+      "symbol": "?execute@s_action_set_scenario_interpolator_state_parameters@@QBAXXZ",
+      "rva": "0x83681748",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_get_random_object_parameters",
+      "symbol": "?execute@s_action_get_random_object_parameters@@QBAXXZ",
+      "rva": "0x83681880",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_game_grief_record_custom_penalty_parameters",
+      "symbol": "?execute@s_action_game_grief_record_custom_penalty_parameters@@QBAXXZ",
+      "rva": "0x83681a60",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "execute@s_action_boundary_set_player_color_parameters",
+      "symbol": "?execute@s_action_boundary_set_player_color_parameters@@QBAXXZ",
+      "rva": "0x83681ae0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_math_operation@@E$0A@$0L@Us_default_enum_string_resolver@@@@QBA_NW4e_math_operation@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_math_operation@@E$0A@$0L@Us_default_enum_string_resolver@@@@QBA_NW4e_math_operation@@@Z",
+      "rva": "0x83681b30",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "??4?$c_flags@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QAAAAV0@ABV?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??4?$c_flags@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QAAAAV0@ABV?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83681b58",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QBAJXZ",
+      "rva": "0x83681b98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QAAJXZ",
+      "rva": "0x83681ba8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "pop@c_static_stack",
+      "symbol": "?pop@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QAAXXZ",
+      "rva": "0x83681c40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "??A?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QAAAAUs_simulation_event_megalo_chud_message_data@@J@Z",
+      "symbol": "??A?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QAAAAUs_simulation_event_megalo_chud_message_data@@J@Z",
+      "rva": "0x83681cc8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "get_top@c_static_stack",
+      "symbol": "?get_top@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QAAPAUs_simulation_event_megalo_chud_message_data@@XZ",
+      "rva": "0x83681d58",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QAA@XZ",
+      "rva": "0x83681d90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QBA_NJ@Z",
+      "rva": "0x83681da8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QBA_NXZ",
+      "rva": "0x83681e60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QBA_NXZ",
+      "rva": "0x83681ee8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QBAJXZ",
+      "rva": "0x83681f78",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QAAPAUs_simulation_event_megalo_chud_message_data@@J@Z",
+      "rva": "0x83681ff8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_simulation_event_megalo_chud_message_data@@$0BA@@@QBA_NXZ",
+      "rva": "0x83682088",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "set_wchar@s_static_string",
+      "symbol": "?set_wchar@?$s_static_string@$0BAA@@@QAAXPB_W@Z",
+      "rva": "0x836820d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_create_object_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NW4e_create_object_flags@@@Z",
+      "rva": "0x83682108",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "set_all@c_flags_no_init",
+      "symbol": "?set_all@?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x836821c0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "??S?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QBA?AV0@XZ",
+      "symbol": "??S?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QBA?AV0@XZ",
+      "rva": "0x83682200",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "??I?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??I?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x83682260",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "??U?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??U?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x836822b8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "??$?AE@?$s_static_array@J$0BA@@@QBAABJE@Z",
+      "symbol": "??$?AE@?$s_static_array@J$0BA@@@QBAABJE@Z",
+      "rva": "0x83682310",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_create_object_flags@@E$02Us_default_enum_string_resolver@@@@SA_NW4e_create_object_flags@@@Z",
+      "rva": "0x83682398",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_create_object_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_create_object_flags@@@Z",
+      "rva": "0x836823e0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "make_mask_from_range@c_flags_no_init",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@SA?AV1@W4e_player_purchase_mode@@0@Z",
+      "rva": "0x83682400",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "valid@E",
+      "symbol": "??$valid@E@?$s_static_array@J$0BA@@@SA_NE@Z",
+      "rva": "0x836824e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_player_purchase_mode@@E$04Us_default_enum_string_resolver@@@@SA_NW4e_player_purchase_mode@@@Z",
+      "rva": "0x83682528",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ff5f70",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ff6010",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ff6040",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ff6220",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ff6238",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ff65b8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ff66e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ff6700",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ff6770",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84ff6838",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84ff6868",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84ff6898",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84ff6a00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84ff6a30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84ff6a60",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84ff6a90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84ff6ac0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84ff6af0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ff6b20",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84ff6b50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ff6b80",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84ff6bc0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp"
+    }
+  ]
+}

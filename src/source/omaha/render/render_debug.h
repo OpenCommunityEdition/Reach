@@ -44,6 +44,9 @@ extern void render_debug_convex_shape(bool immediate, struct plane3d const * pla
 extern void render_debug_cylinder(bool immediate, union real_point3d const * base, union vector3d const * height, float radius, union argb_color const * color);
 extern void render_debug_screenspace_quad(bool immediate, union real_point2d const * points, unsigned long const * colors);
 
+extern union argb_color const * render_debug_unique_color(long index, union argb_color * color);
+extern void render_pretty_arrow(union real_point3d const * start, union real_point3d const * end, union vector3d const * up, float scale, float width, float head_scale, union argb_color const * color, bool immediate);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -136,6 +136,9 @@ extern void incident_initialize_for_saved_game(long game_state_proc_flags);
 extern void incident_metadata_initialize(s_incident_metadata * metadata);
 extern void incident_metadata_set_cause_data_from_player(long player_index, s_incident_metadata * metadata);
 extern void submit_incident(long incident_name, s_incident_metadata const & metadata);
+extern void submit_incident_local_only(long incident_name, s_incident_metadata const & metadata);
+extern void incident_metadata_set_cause_data_from_object(long object_index, s_incident_metadata * metadata);
+extern void incident_metadata_set_effect_data_from_object(long object_index, s_incident_metadata * metadata);
 
 /* ---------- globals */
 

@@ -23,6 +23,8 @@ extern void simulation_action_debug_globals_create(void);
 extern void simulation_action_debug_globals_update(c_flags<long, unsigned __int64, 64> update_flags);
 extern void simulation_action_debug_globals_delete(void);
 
+extern bool simulation_object_is_attached_to_distributed_networking(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

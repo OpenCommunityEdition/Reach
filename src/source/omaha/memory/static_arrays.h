@@ -150,6 +150,7 @@ public:
     bool test(t_enum bit) const;
     bool test_range(t_enum first_bit, t_enum last_bit) const;
     bool any_flagged_outside_range(t_enum first_bit, t_enum last_bit) const;
+    c_flags_no_init get_flagged_inside_range(t_enum first_bit, t_enum last_bit) const;
     void set(t_enum bit, bool enable);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
     long count_set(void) const;
@@ -263,6 +264,16 @@ bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::test_range(t_
     mask = make_mask_from_range(first_bit, last_bit);
     masked = *this & mask;
     return !masked.is_clear();
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::get_flagged_inside_range(t_enum first_bit, t_enum last_bit) const
+{
+#line 1813
+    assert_tag_debug_untracked_jul_11_2011(1813, valid_bit(first_bit) && valid_bit(last_bit) && (first_bit <= last_bit));
+    c_flags_no_init mask = make_mask_from_range(first_bit, last_bit);
+    c_flags_no_init result = *this & mask;
+    return result;
 }
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>

@@ -40,6 +40,7 @@ public:
     void create_default(e_map_id map_id);
     s_variant_object_datum const * get_variant_object_datum(long variant_object_index) const;
     bool get_built_in(void) const;
+    char const * get_megalo_label_string(long label_index) const;
 
 private:
     unsigned char m_data_00[0x2B0];

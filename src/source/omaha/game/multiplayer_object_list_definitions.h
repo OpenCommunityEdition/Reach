@@ -48,6 +48,7 @@ struct s_multiplayer_object_type_list
 /* ---------- prototypes */
 
 extern s_multiplayer_object_type_list const * try_and_get_global_multiplayer_object_type_list(void);
+extern bool multiplayer_object_type_list_verify_mapinfo_for_scenario(void);
 
 /* ---------- globals */
 

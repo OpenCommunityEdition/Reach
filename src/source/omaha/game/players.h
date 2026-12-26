@@ -15,12 +15,6 @@
 
 /* ---------- constants */
 
-enum e_player_character_type
-{
-    _player_character_type_spartan = 0,
-    _player_character_type_elite = 1,
-};
-
 enum
 {
     k_maximum_machines = 16,
@@ -161,7 +155,11 @@ struct player_datum
     float objective_respawn_time_seconds; // 0x4EC
     c_enum<e_player_respawn_failure, unsigned char, 0, k_player_respawn_failure_count> respawn_safety_status; // 0x4F0
     unsigned char pad_4F1[0x4F4 - 0x4F1];
-    long respawn_target_player_index;
+    union
+    {
+        long respawn_target_player_index;
+        long dead_camera_target_player_index; // 0x4F4
+    };
     bool has_desired_respawn_transform;
     unsigned char pad_4F9[0x4FC - 0x4F9];
     long primary_respawn_object_index; // 0x4FC
@@ -197,6 +195,7 @@ extern long player_index_from_unit_index(long unit_index);
 
 extern long player_index_from_absolute_player_index(long absolute_player_index);
 extern long player_try_and_get_player_index_from_absolute_player_index(long absolute_player_index);
+extern void player_copy_object_appearance(long player_index, long object_index);
 extern long player_get_unit_index_even_if_dead(long player_index);
 extern bool player_identifier_compare(s_player_identifier const * a, s_player_identifier const * b);
 extern long players_find_by_player_xuid(unsigned __int64 * player_xuid);
@@ -217,8 +216,7 @@ extern void players_set_machines(unsigned long machine_valid_mask, s_machine_ide
 extern void players_initialize_for_saved_game(long game_state_proc_flags);
 extern long players_get_active_and_in_game_count(bool include_joined_in_progress);
 extern long get_player_action_control_context_identifier_bits(void);
-extern e_player_character_type player_get_character_type(long player_index);
-extern bool player_is_active_and_in_game(long player_index);
+extern long player_index_from_unit_index(long unit_index);
 
 /* ---------- globals */
 
@@ -226,6 +224,10 @@ extern __declspec(thread) s_data_array * player_data;
 
 #define player_get(player_index) DATUM_GET(player_data, player_datum, player_index)
 #define player_try_and_get_absolute(player_absolute_index) datum_try_and_get_absolute(player_data, player_absolute_index)
+
+extern bool g_player_can_buy_while_dead;
+extern bool g_persistent_respawn_equipment;
+extern float g_objective_dead_cam_respawning_respawn_time_on_player_seconds;
 
 /* ---------- public code */
 

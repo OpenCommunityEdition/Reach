@@ -29,6 +29,7 @@ enum
     _string_id_player1 = 0x29C,
     _string_id_player2 = 0x29D,
     _string_id_player3 = 0x29E,
+    _string_id_sudden_death = 0x12000B,
 };
 
 /* ---------- definitions */

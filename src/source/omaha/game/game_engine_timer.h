@@ -50,6 +50,9 @@ enum
 
 class c_bitstream;
 
+template<long k_maximum_count>
+class c_static_string;
+
 typedef c_enum<e_game_engine_timer_rate, unsigned char, 0, k_game_engine_timer_rate_count, s_default_enum_string_resolver> c_game_engine_timer_rate;
 typedef c_enum_no_init<e_game_engine_timer_rate, unsigned char, 0, k_game_engine_timer_rate_count, s_default_enum_string_resolver> c_game_engine_timer_rate_no_init;
 
@@ -71,6 +74,7 @@ public:
     void update(void);
     bool update_with_max_value(long maximum_ticks);
     bool is_expired(void) const;
+    bool is_counting_down(void) const;
     void set_rate(e_game_engine_timer_rate rate);
     long get_ticks_left(void) const;
     void set_ticks_left(long ticks_left);
@@ -79,6 +83,9 @@ public:
     void copy_from(c_game_engine_timer const * other);
     bool build_update(s_game_engine_timer_state_data * state_data) const;
     void apply_update(s_game_engine_timer_state_data const * state_data);
+
+    template<long k_maximum_count>
+    void print_to(c_static_string<k_maximum_count> * string) const;
 
 private:
     union
@@ -107,5 +114,32 @@ extern long int_max(int a, long b);
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<long k_maximum_count>
+void print_timer_seconds_to_string(long seconds, c_static_string<k_maximum_count> * string)
+{
+    long minutes = seconds / 60;
+    long hours = minutes / 60;
+
+    if (hours > 0)
+    {
+        string->append_print("%i:%02i:%02i", hours, minutes % 60, seconds % 60);
+    }
+    else if (minutes > 0)
+    {
+        string->append_print("%i:%02i", minutes, seconds % 60);
+    }
+    else
+    {
+        string->append_print("0:%02i", seconds);
+    }
+}
+
+template<long k_maximum_count>
+void c_game_engine_timer::print_to(c_static_string<k_maximum_count> * string) const
+{
+    long seconds_left = get_seconds_left_for_display();
+    print_timer_seconds_to_string(seconds_left, string);
+}
 
 #endif // __GAME_ENGINE_TIMER_H__

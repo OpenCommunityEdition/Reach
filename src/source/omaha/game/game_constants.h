@@ -33,6 +33,9 @@ struct s_multiplayer_team_designator_string_resolver
 
 /* ---------- prototypes */
 
+extern e_multiplayer_team_designator & operator++(e_multiplayer_team_designator & team_designator);
+extern e_multiplayer_team_designator operator++(e_multiplayer_team_designator & team_designator, int);
+
 /* ---------- globals */
 
 /* ---------- public code */

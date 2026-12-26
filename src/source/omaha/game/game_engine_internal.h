@@ -9,8 +9,28 @@
 #include "omaha\game\game_engine.h"
 #include "omaha\game\game_engine_timer.h"
 #include "omaha\game\player_configuration.h"
+#include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_maximum_rounds = 1024,
+    k_maximum_engine_specific_globals_size = 0x12F8
+};
+
+enum e_game_engine_status
+{
+    _game_engine_status_none = -1
+};
+
+enum e_game_engine_round_condition
+{
+    _game_engine_round_condition_4 = 4,
+    _game_engine_round_condition_6 = 6,
+    k_game_engine_round_condition_count = 8
+};
 
 /* ---------- definitions */
 
@@ -24,7 +44,13 @@ public:
 struct s_player_navpoint_data
 {
     bool last_living_location_valid;
-    unsigned char pad_01[0x1B];
+    real_point3d last_living_location; // 0x4
+    unsigned short total_time_to_respawn_in_ticks; // 0x10
+    unsigned short current_time_to_respawn_in_ticks; // 0x12
+    long dead_unit_index; // 0x14
+    char current_navpoint_action; // 0x18
+    char current_navpoint_action_timer; // 0x19
+    char next_navpoint_action; // 0x1A
 };
 
 struct s_game_engine_globals
@@ -40,12 +66,24 @@ struct s_game_engine_globals
     c_flags<e_multiplayer_team_designator, unsigned short, k_multiplayer_team_designator_count> active_team_designators; // 0x1A
     s_static_array<c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver>, k_multiplayer_team_count> team_index_to_team_designator; // 0x1C
     s_static_array<char, k_multiplayer_team_count> shared_team_lives; // 0x24
-    unsigned char pad_2C[0xDC - 0x2C];
+    unsigned char pad_2C[0xD0 - 0x2C];
+    short current_state; // 0xD0
+    short round_index; // 0xD2
+    unsigned char pad_D4[0xD8 - 0xD4];
+    c_flags<e_game_engine_round_condition, unsigned char, k_game_engine_round_condition_count> round_condition_flags; // 0xD8
     c_game_engine_timer round_timer; // 0xDC
     c_game_engine_timer sudden_death_timer; // 0xE0
     c_game_engine_timer grace_period_timer; // 0xE4
-    unsigned char pad_E8[0x31F8 - 0xE8];
+    unsigned char pad_E8[0x164 - 0xE8];
+    unsigned char engine_specific_globals[k_maximum_engine_specific_globals_size]; // 0x164
+    unsigned char pad_145C[0x31F8 - 0x145C];
     s_static_array<s_player_navpoint_data, 16> player_navpoint_data;
+    unsigned char pad_33B8[0x33BC - 0x33B8];
+    s_static_array<c_flags_no_init<long, unsigned long, 16>, 4> player_line_of_sight_flags; // 0x33BC, by e_output_user_index
+    unsigned char pad_33CC[0x8208 - 0x33CC];
+    bool game_finished; // 0x8208
+    unsigned char pad_8209[0x8220 - 0x8209];
+    bool first_blood_awarded; // 0x8220
 };
 
 /* ---------- prototypes */

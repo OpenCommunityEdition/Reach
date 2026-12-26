@@ -4,9 +4,19 @@
 
 /* ---------- headers */
 
+#include <stdarg.h>
+
+#include "blamlib\megalogamengine_navpoint_state.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\datatypes\data_array.h"
+#include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\game\game_engine_default.h"
 #include "omaha\game\game_engine_variant.h"
+#include "omaha\game\megalogamengine\megalogamengine_variable_metadata.h"
+#include "omaha\game\megalogamengine\megalogamengine_variable_values.h"
+#include "omaha\game\players.h"
 #include "omaha\main\console.h"
+#include "omaha\math\color_math.h"
 
 /* ---------- constants */
 
@@ -23,8 +33,6 @@ class c_player_filter;
 class c_game_engine_custom_variant;
 struct s_custom_game_engine_definition;
 struct s_custom_game_engine_globals;
-struct s_megalogamengine_navpoint_state;
-union rgb_color;
 
 class c_custom_game_engine :
     public c_game_engine
@@ -90,6 +98,21 @@ protected:
     void restore_from_snapshot_state(c_bitstream * snapshot, e_game_engine_restoration_type restoration_type) const;
 };
 
+template<long k_maximum_count>
+struct s_string_with_line_breaks :
+    public c_static_string<k_maximum_count>
+{
+    void print_line(char const * format, ...)
+    {
+        va_list arglist;
+
+        va_start(arglist, format);
+        this->append_print_va(format, arglist);
+        va_end(arglist);
+        this->append("\r\n");
+    }
+};
+
 struct s_status_line_printer
 {
     s_status_line_printer(rgb_color const * color, bool left_justify) :
@@ -118,5 +141,133 @@ extern bool megalo_debug;
 extern bool megalo_debug_filter_lists;
 
 /* ---------- public code */
+
+template<typename t_traits, typename t_printer>
+long print_variables(t_printer * printer, s_variable_metadata<t_traits> const * metadata, s_variable_values<t_traits> const * values)
+{
+    long line_count = 0;
+    bool any_printed = false;
+
+    for (long index = 0; index < metadata->get_variable_count(_variable_type_numeric); index++)
+    {
+        printer->print_line("num[%i] = %i", index, values->m_numeric_variables[index]);
+        any_printed = true;
+        line_count++;
+    }
+
+    if (any_printed)
+    {
+        printer->print_line("");
+        line_count++;
+    }
+
+    any_printed = false;
+
+    for (long index = 0; index < metadata->get_variable_count(_variable_type_object); index++)
+    {
+        long object_index = values->m_object_variables[index];
+
+        printer->print_line("obj[%i] = 0x%08X", index, object_index);
+
+        printer->print_line("");
+        any_printed = true;
+        line_count++;
+    }
+
+    if (any_printed)
+    {
+        printer->print_line("");
+        line_count++;
+    }
+
+    any_printed = false;
+
+    for (long index = 0; index < metadata->get_variable_count(_variable_type_timer); index++)
+    {
+        c_static_string<128> string;
+
+        string.print("tim[%i] = ", index);
+        values->m_timer_variables[index].print_to(&string);
+        printer->print_line(string);
+        any_printed = true;
+        line_count++;
+    }
+
+    if (any_printed)
+    {
+        printer->print_line("");
+        line_count++;
+    }
+
+    any_printed = false;
+
+    for (long index = 0; index < metadata->get_variable_count(_variable_type_player); index++)
+    {
+        c_static_string<128> text_string;
+        long player_index = values->get_player_variable(index);
+
+        text_string.print("plr[%i] = 0x%08X", index, player_index);
+
+        if (player_index != NONE)
+        {
+            player_datum const * player = player_get(player_index);
+            char player_name[16];
+
+            wchar_string_to_ascii_string(player->current_configuration.host.name, player_name, NUMBEROF(player_name), NULL);
+            text_string.append_print(" (%s)", player_name);
+        }
+
+        printer->print_line(text_string);
+        any_printed = true;
+        line_count++;
+    }
+
+    if (any_printed)
+    {
+        printer->print_line("");
+        line_count++;
+    }
+
+    any_printed = false;
+
+    for (long index = 0; index < metadata->get_variable_count(_variable_type_team); index++)
+    {
+        c_multiplayer_team_designator team_designator = values->m_team_variables[index];
+
+        printer->print_line("tem[%i] = %i (%s)", index, static_cast<e_multiplayer_team_designator>(team_designator), team_designator.to_string().get_string());
+        line_count++;
+        any_printed = true;
+    }
+
+    if (any_printed)
+    {
+        printer->print_line("");
+        line_count++;
+    }
+
+    return line_count;
+}
+
+template<long k_maximum_count>
+void print_navpoint_state_to_string(c_static_string<k_maximum_count> * string, s_megalogamengine_navpoint_state const * navpoint_state)
+{
+    if (!navpoint_state->m_visibility_filter.is_no_one())
+    {
+        string->append("navpoint\r\n");
+        string->append(navpoint_state->m_visibility_filter.describe());
+        string->append("\r\nicon = ");
+
+        if (navpoint_state->m_icon == _chud_navpoint_icon_type_none || VALID_INDEX(navpoint_state->m_icon, k_chud_navpoint_icon_type_count))
+        {
+            string->append(navpoint_icon_names[navpoint_state->m_icon + 1]);
+        }
+        else
+        {
+            string->append_print("%i", navpoint_state->m_icon);
+        }
+
+        string->append_print("\r\ntimer index = %i\r\npriority = %i", navpoint_state->m_timer_index, navpoint_state->m_priority);
+    }
+}
 
 #endif // __GAME_ENGINE_MEGALO_H__

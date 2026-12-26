@@ -21,6 +21,10 @@ enum e_game_engine_end_condition
 class c_game_engine;
 class c_game_results;
 class c_game_statborg;
+enum e_game_engine_round_condition;
+enum e_player_character_type;
+struct s_player_appearance;
+union rgb_color;
 
 template<long k_maximum_count>
 class c_static_wchar_string;
@@ -48,6 +52,22 @@ extern void game_engine_get_score_string(long score, c_static_wchar_string<256> 
 extern e_multiplayer_team game_engine_get_winning_team(void);
 extern long game_engine_get_winning_player(void);
 extern bool game_engine_player_is_playing(long player_index);
+extern bool game_engine_multiplayer_globals_are_available(bool campaign_or_survival);
+extern bool game_engine_round_condition_test(e_game_engine_round_condition condition);
+extern e_game_engine_type game_engine_get_type(void);
+extern long game_engine_get_player_kills(long player_index);
+extern long game_engine_get_player_respawn_time_seconds(long player_index);
+extern long game_engine_get_current_talker(long player_index);
+extern long game_engine_get_round_time_limit_seconds(void);
+extern long game_engine_get_number_of_rounds(void);
+extern long game_engine_get_team_score_for_display(e_multiplayer_team team_index, bool use_total_score);
+extern long game_engine_get_player_score_for_display(long player_index, bool use_total_score);
+extern long game_engine_compare_players_by_custom_statistics(long player_index_a, long player_index_b);
+extern long game_engine_compare_teams_by_custom_statistics(e_multiplayer_team team_a, e_multiplayer_team team_b);
+extern void game_engine_respond_to_betrayal(long betrayed_player_index, long betraying_player_index);
+extern void game_engine_client_respond_to_new_state(long new_state);
+extern void game_engine_get_universal_string(long string_id, c_static_wchar_string<256> * string);
+extern void game_engine_get_change_colors(long player_index, s_player_appearance const * player_appearance, e_player_character_type character_type, e_multiplayer_team team_index, rgb_color * change_colors, bool * custom_colors);
 extern long game_engine_get_player_rating(long player_index, c_game_results const * results, bool a3);
 extern bool game_engine_in_round(void);
 extern bool game_engine_adjust_player_score(long player_index, long score_delta);

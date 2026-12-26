@@ -287,6 +287,9 @@ extern bool debug_objects;
 extern bool debug_objects_vehicle_effects;
 extern bool debug_objects_vehicle_physics;
 
+extern long debug_object_index;
+extern long debug_objects_type_mask;
+
 /* ---------- prototypes */
 
 extern void objects_handle_tag_changes(void);
@@ -309,6 +312,7 @@ extern void object_placement_data_new(s_object_placement_data * data, long defin
 extern long object_new(s_object_placement_data * data);
 extern void object_set_object_index_for_name_index(short name_index, long object_index);
 extern void * object_try_and_get_and_verify_type(long object_index, unsigned long type_mask);
+#define object_try_and_get(object_index) object_try_and_get_and_verify_type(object_index, NONE)
 extern void object_get_damage_owner(long object_index, s_damage_owner * damage_owner);
 extern e_object_source object_get_root_source(long object_index);
 extern void object_get_velocities(long object_index, vector3d * linear_velocity, vector3d * angular_velocity);
@@ -341,6 +345,9 @@ extern void object_set_shadowless(long object_index, bool shadowless);
 extern void object_cinematic_visibility(long object_index, bool visible);
 
 extern real_matrix4x3 * object_get_world_matrix(long object_index, real_matrix4x3 * matrix);
+
+extern struct s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
+extern real_point3d * object_get_center_of_mass_interpolated(long object_index, real_point3d * center_of_mass);
 
 /* ---------- public code */
 

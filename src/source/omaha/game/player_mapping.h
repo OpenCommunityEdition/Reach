@@ -23,6 +23,9 @@ extern e_output_user_index player_mapping_next_active_output_user(e_output_user_
 extern e_controller_index player_mapping_get_input_controller(long player_index);
 extern long player_mapping_get_player_by_input_controller(e_controller_index controller_index);
 
+extern long player_mapping_get_player_by_output_user(e_output_user_index user_index);
+extern e_output_user_index player_mapping_get_first_output_user(long player_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

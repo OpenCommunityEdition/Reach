@@ -4328,5 +4328,53 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave14-batch-12-r2",
+    "timestamp_utc": "2026-12-26T23:01:48.656464+00:00",
+    "worker": "agy",
+    "cluster": "wave14_batch_12",
+    "clusters": [
+      "game_time",
+      "async_xoverlapped",
+      "main_render",
+      "loading",
+      "game_save"
+    ],
+    "allowed_files": [
+      "src/source/omaha/game/game_time.cpp",
+      "src/source/omaha/cseries/async_xoverlapped.cpp",
+      "src/source/omaha/main/main_render.cpp",
+      "src/source/omaha/main/loading.cpp",
+      "src/source/omaha/game/game_save.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (32128/32128 BYTE_MATCH, 15118 unique bodies, 6,466,004 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/cseries/async_xoverlapped.cpp",
+      "src/source/omaha/game/game_save.cpp",
+      "src/source/omaha/game/game_time.cpp",
+      "src/source/omaha/main/loading.cpp",
+      "src/source/omaha/main/main_render.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 246766,
+    "usage": {
+      "input_tokens": 168348,
+      "output_tokens": 45745,
+      "thinking_tokens": 1492,
+      "cache_read_tokens": 144300,
+      "total_tokens": 214093
+    },
+    "conversation_id": "f413cc59-cf1e-43b3-8396-f2235ef56df0",
+    "baseline_verified_text_bytes": 6371424,
+    "after_verified_text_bytes": 6466004,
+    "net_new_verified_text_bytes": 94580,
+    "unique_bodies": 15118,
+    "commit_sha": "261398bc74fa13c4963a564dbfb081626404cf79",
+    "worktree_cleaned": true
   }
 ]

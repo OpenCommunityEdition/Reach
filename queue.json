@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T07:32:45Z",
+  "updated_at": "2026-12-26T08:20:57Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -7343,6 +7343,34 @@
       "blocked_function": "?structure_bsp_build_decorators_from_scenario@@YA_NJFPAUscenario@@@Z",
       "rva": "0x82FECD90",
       "reason": "XDK 9328 /Od /Z7 verified 441 of 447 functions in isolation. At +0x14 the frozen verifier cannot resolve __savefpr_26 to 0x839BD100. The matching restore helper at 0x839BD14C is also label-only. The function also differs in length (14228 bytes versus 14012)."
+    },
+    {
+      "tu_file": "src/source/omaha/math/convex_hulls.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "__lvx",
+      "rva": "0x8341A6A8",
+      "reason": "The frozen COFF extractor cannot determine aligned extents for __lvx (24 bytes at 0x8341A6A8) or __stvx (40 bytes at 0x8341A6C0). Both XDK helper instruction ranges agree in a direct comparison, but neither has usable size metadata. Their VMX words use primary opcode 4, outside the supported leaf decoder. No credit."
+    },
+    {
+      "tu_file": "src/source/omaha/devices/devices.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?device_update@@YA_NJ@Z",
+      "rva": "0x82C2FFD8",
+      "reason": "The XDK 9328 /Od /Z7 probe emits __savefpr_28 at +0x10. The frozen verifier rejects this REL24 because the target at 0x839BD108 is labelled only as lbl_839BD108. Its special save/restore handling covers GPR helpers but not floating-point helpers."
+    },
+    {
+      "tu_file": "src/source/omaha/structures/structure_seams.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?structure_seams_initialize_for_new_structure_bsp_internal@@YAXPAUs_structure_seam_globals@@JPBUs_structure_seams@@K@Z",
+      "rva": "0x83008838",
+      "reason": "The XDK 9328 /Od /Z7 probe emits __savefpr_26 at +0xC. The frozen verifier rejects this REL24 because the target at 0x839BD100 is labelled only as lbl_839BD100. Its special save/restore handling covers GPR helpers but not floating-point helpers. This 3396-byte function also fails on __restfpr_26 at +0xD3C (target 0x839BD14C)."
+    },
+    {
+      "tu_file": "src/source/omaha/items/weapons.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?weapon_barrel_accuracy_penalty_rotation@@YAXJPBTvector3d@@0@Z",
+      "rva": "0x82B30300",
+      "reason": "The XDK 9328 /Od /Z7 probe emits __savefpr_28 at +0x14. The frozen verifier rejects this REL24 because the target at 0x839BD108 is labelled only as lbl_839BD108. Its special save/restore handling covers GPR helpers but not floating-point helpers."
     }
   ],
   "sprint_clusters": [
@@ -14996,6 +15024,16 @@
       "text_bytes": 34464,
       "commit": "6a0f170e",
       "batch": "codex-40b"
+    },
+    {
+      "cluster": "new_cinematic_sh_lighting",
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_sh_lighting.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 1436,
+      "commit": "b3ed53f5",
+      "batch": "codex-42"
     }
   ],
   "purviews": {

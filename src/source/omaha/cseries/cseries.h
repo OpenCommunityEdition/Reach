@@ -86,6 +86,24 @@ bool struct_is_zeroed(t_type const * structure)
 }
 
 template<typename t_type>
+struct s_void_cast_check;
+
+template<typename t_type>
+struct s_void_cast_check<t_type *>
+{
+    static t_type * convert(void const * pointer)
+    {
+        return static_cast<t_type *>(pointer);
+    }
+};
+
+template<typename t_type>
+t_type void_cast(void const * pointer)
+{
+    return s_void_cast_check<t_type>::convert(pointer);
+}
+
+template<typename t_type>
 void xchg(t_type & a, t_type & b)
 {
     t_type temp = a;

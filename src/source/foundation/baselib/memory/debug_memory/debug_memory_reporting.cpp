@@ -131,7 +131,7 @@ long debug_memory_reporters_upload_usage(long maximum_file_count, class c_file_p
     {
         if (g_reporting_state.reporters[index] != NULL)
         {
-            file_count += g_reporting_state.reporters[index]->upload_usage(maximum_file_count - file_count, &out_files[file_count]);
+            file_count += g_reporting_state.reporters[index]->upload_report(maximum_file_count - file_count, &out_files[file_count]);
             assert_tag_debug_untracked_jul_11_2011(163, file_count<=maximum_file_count);
         }
     }

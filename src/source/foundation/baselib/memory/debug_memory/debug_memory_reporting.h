@@ -29,7 +29,7 @@ class c_debug_memory_reporter
 public:
     virtual void report_usage(void) = 0;
     virtual void report_brief(long, char *) = 0;
-    virtual long upload_usage(long, class c_file_path *) = 0;
+    virtual long upload_report(long, class c_file_path *) = 0;
 };
 
 class c_debug_memory_minidump_writer

@@ -1,0 +1,110 @@
+{
+  "cluster": "texture_page",
+  "description": "Texture atlas page allocator: data-array of sub-textures packed into shelf 'channels' by height (14 functions, 5488 B .text)",
+  "tus": [
+    "src/source/omaha/memory/texture_page.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/texture_page.h"
+  ],
+  "functions": [
+    {
+      "name": "texture_page_new",
+      "symbol": "?texture_page_new@@YAPAUtexture_page@@KFFFPAVc_allocation_interface@@@Z",
+      "rva": "0x84C36000",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_delete",
+      "symbol": "?texture_page_delete@@YAXPAUtexture_page@@@Z",
+      "rva": "0x84C361D8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_textures_begin",
+      "symbol": "?texture_page_textures_begin@@YAXPAUtexture_page@@@Z",
+      "rva": "0x84C36248",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_texture_new",
+      "symbol": "?texture_page_texture_new@@YAJPAUtexture_page@@FF_N@Z",
+      "rva": "0x84C362D0",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_textures_cancel",
+      "symbol": "?texture_page_textures_cancel@@YAXPAUtexture_page@@@Z",
+      "rva": "0x84C364E8",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_textures_end",
+      "symbol": "?texture_page_textures_end@@YA_NPAUtexture_page@@@Z",
+      "rva": "0x84C36688",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_texture_delete",
+      "symbol": "?texture_page_texture_delete@@YAXPAUtexture_page@@J@Z",
+      "rva": "0x84C367A0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_texture_get",
+      "symbol": "?texture_page_texture_get@@YAPAUtexture_page_texture@@PAUtexture_page@@J@Z",
+      "rva": "0x84C367E8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_resize",
+      "symbol": "?texture_page_resize@@YA_NPAUtexture_page@@FF@Z",
+      "rva": "0x84C36828",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_shrink_to_used_size",
+      "symbol": "?texture_page_shrink_to_used_size@@YAXPAUtexture_page@@@Z",
+      "rva": "0x84C368D8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_fraction_used",
+      "symbol": "?texture_page_fraction_used@@YAMPBUtexture_page@@_N@Z",
+      "rva": "0x84C36A48",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_verify",
+      "symbol": "?texture_page_verify@@YAXPBUtexture_page@@@Z",
+      "rva": "0x84C36AC8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "texture_page_resort",
+      "symbol": "?texture_page_resort@@YA_NPAUtexture_page@@@Z",
+      "rva": "0x84C36BA8",
+      "size_bytes": 2400,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    },
+    {
+      "name": "qsort_texture_indexes",
+      "symbol": "?qsort_texture_indexes@@YA_NJJPBX@Z",
+      "rva": "0x84C37508",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/memory/texture_page.cpp"
+    }
+  ]
+}

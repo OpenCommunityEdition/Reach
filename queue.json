@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:22:02Z",
+  "updated_at": "2026-12-26T00:26:33Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5110,6 +5110,15 @@
       "text_bytes": 5940,
       "commit": "97f4d9b2",
       "batch": "claude-batch-18"
+    },
+    {
+      "cluster": "texture_page",
+      "tu_file": "src/source/omaha/memory/texture_page.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 5488,
+      "commit": "47bf8ae",
+      "batch": "claude-remote-batch-21"
     }
   ],
   "purviews": {

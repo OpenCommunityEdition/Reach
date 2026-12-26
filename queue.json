@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T07:05:07Z",
+  "updated_at": "2026-12-26T07:15:07Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -6062,6 +6062,1098 @@
       "blocked_function": "merged_84BA99E8",
       "rva": "0x84BA99E8",
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84BA99E8 as ??_Gc_wrapping_bitmap_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84BA99E8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84BA99E8."
+    },
+    {
+      "tu_file": "src/source/interfacelib/list_item_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84ACEF50",
+      "rva": "0x84ACEF50",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84ACEF50 as ??_Gc_list_item_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84ACEF50 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AB8C68",
+      "rva": "0x84AB8C68",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AB8C68 as ??_Gc_forge_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AB8C68 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/queue_join_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B5A230",
+      "rva": "0x84B5A230",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B5A230 as ??_Gc_queue_join_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B5A230 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/downloaded_bitmap_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A7D548",
+      "rva": "0x84A7D548",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A7D548 as ??_Gc_downloaded_bitmap_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A7D548 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/system_transfer_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B99E30",
+      "rva": "0x84B99E30",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B99E30 as ??_Gc_system_transfer_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B99E30 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/game_type_data_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AC1410",
+      "rva": "0x84AC1410",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AC1410 as ??_Gc_game_type_component_base@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AC1410 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/game_settings_screen_change_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84ABEF68",
+      "rva": "0x84ABEF68",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84ABEF68 as ??_Gc_game_settings_screen_change_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84ABEF68 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A788F0",
+      "rva": "0x84A788F0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A788F0 as ??_Gc_decision_maker_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A788F0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/friend_leaderboard_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AB9598",
+      "rva": "0x84AB9598",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AB9598 as ??_Gc_friend_leaderboard_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AB9598 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/networking_active_roster_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B0B3B8",
+      "rva": "0x84B0B3B8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B0B3B8 as ??_Gc_networking_active_roster_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B0B3B8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84B0B3B8."
+    },
+    {
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A5A5B8",
+      "rva": "0x84A5A5B8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A5A5B8 as ??_Gc_cancel_active_transfer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A5A5B8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84A5A5B8."
+    },
+    {
+      "tu_file": "src/source/interfacelib/event_gate_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A85580",
+      "rva": "0x84A85580",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A85580 as ??_Gc_event_gate_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A85580 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84A85580."
+    },
+    {
+      "tu_file": "src/source/interfacelib/matchmaking_voter_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AF1CB0",
+      "rva": "0x84AF1CB0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AF1CB0 as ??_Gc_matchmaking_voter_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AF1CB0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84AF1CB0."
+    },
+    {
+      "tu_file": "src/source/interfacelib/dialog_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84BAE040",
+      "rva": "0x84BAE040",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84BAE040 as ??_Gc_dialog_event_handler_component@@MAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84BAE040 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B33678",
+      "rva": "0x84B33678",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B33678 as ??_Gc_pgcr_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B33678 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84B33678."
+    },
+    {
+      "tu_file": "src/source/interfacelib/roster_party_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B65138",
+      "rva": "0x84B65138",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B65138 as ??_Gc_roster_party_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B65138 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84B65138."
+    },
+    {
+      "tu_file": "src/source/interfacelib/emblem_update_new_item_record_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A826E8",
+      "rva": "0x84A826E8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A826E8 as ??_Gc_emblem_update_new_item_record_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A826E8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84A826E8."
+    },
+    {
+      "tu_file": "src/source/interfacelib/supply_depot_notification_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_849DE568",
+      "rva": "0x849DE568",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x849DE568 as ??_Gc_supply_depot_notification_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_849DE568 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/save_map_variant_as_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B728E0",
+      "rva": "0x84B728E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B728E0 as ??_Gc_save_map_variant_as_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B728E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_836037C8",
+      "rva": "0x836037C8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x836037C8 as ??_Gc_mesh_shape@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_836037C8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/nag_message_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B07F48",
+      "rva": "0x84B07F48",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B07F48 as ??_Gc_nag_message_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B07F48 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/timer_event_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B9EF58",
+      "rva": "0x84B9EF58",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B9EF58 as ??_Gc_timer_event_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B9EF58 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/smooth_list_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B86CD8",
+      "rva": "0x84B86CD8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B86CD8 as ??_Gc_smooth_list_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B86CD8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/game_settings_pipe_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84ABDB30",
+      "rva": "0x84ABDB30",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84ABDB30 as ??_Gc_game_settings_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84ABDB30 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_listing_change_page_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A97F60",
+      "rva": "0x84A97F60",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A97F60 as ??_Gc_file_manager_listing_change_page_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A97F60 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B08908",
+      "rva": "0x84B08908",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B08908 as ??_Gc_nag_message_image_downloader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B08908 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84ACD7E0",
+      "rva": "0x84ACD7E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84ACD7E0 as ??_Gc_launch_waypoint_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84ACD7E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/active_skulls_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A47380",
+      "rva": "0x84A47380",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A47380 as ??_Gc_active_skulls_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A47380 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A551A8",
+      "rva": "0x84A551A8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A551A8 as ??_Gc_boot_betrayer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A551A8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/saved_search_edit_text_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B74970",
+      "rva": "0x84B74970",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B74970 as ??_Gc_saved_search_edit_text_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B74970 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/mixed_grid_list_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AFD6C0",
+      "rva": "0x84AFD6C0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AFD6C0 as ??_Gc_mixed_grid_list_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AFD6C0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/forge_do_action_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AB2B58",
+      "rva": "0x84AB2B58",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AB2B58 as ??_Gc_forge_do_action_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AB2B58 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A55F08",
+      "rva": "0x84A55F08",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A55F08 as ??_Gc_bump_active_transfer_priority_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A55F08 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B3C0E0",
+      "rva": "0x84B3C0E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3C0E0 as ??_Gc_player_model_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3C0E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/trigger_event_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84BA0328",
+      "rva": "0x84BA0328",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84BA0328 as ??_Gc_trigger_event_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84BA0328 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/activities_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A4A018",
+      "rva": "0x84A4A018",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A4A018 as ??_Gc_activities_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A4A018 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_subscribe_bnet_pro_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A9E5E0",
+      "rva": "0x84A9E5E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A9E5E0 as ??_Gc_file_manager_subscribe_bnet_pro_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A9E5E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_submit_recommendation_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A9BFE8",
+      "rva": "0x84A9BFE8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A9BFE8 as ??_Gc_file_manager_submit_recommendation_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A9BFE8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/load_autosave_queue_game_variant_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AD1188",
+      "rva": "0x84AD1188",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AD1188 as ??_Gc_load_autosave_queue_game_variant_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AD1188 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/exit_experience_pipe_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A88590",
+      "rva": "0x84A88590",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A88590 as ??_Gc_exit_experience_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A88590 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B13678",
+      "rva": "0x84B13678",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B13678 as ??_Gc_number_formatter_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B13678 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_gender_change_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B3B7B8",
+      "rva": "0x84B3B7B8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3B7B8 as ??_Gc_player_model_gender_change_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3B7B8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/user_image_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84BA5EA8",
+      "rva": "0x84BA5EA8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84BA5EA8 as ??_Gc_user_image_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84BA5EA8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/load_autosave_queue_map_variant_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AD1F00",
+      "rva": "0x84AD1F00",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AD1F00 as ??_Gc_load_autosave_queue_map_variant_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AD1F00 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/save_game_variant_as_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B71588",
+      "rva": "0x84B71588",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B71588 as ??_Gc_save_game_variant_as_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B71588 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/one_off_animation_container_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B14700",
+      "rva": "0x84B14700",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B14700 as ??_Gc_one_off_animation_container_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B14700 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_select_pipe_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B471E8",
+      "rva": "0x84B471E8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B471E8 as ??_Gc_player_select_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B471E8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A4A958",
+      "rva": "0x84A4A958",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A4A958 as ??_Gc_alert_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A4A958 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_race_change_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B3FB50",
+      "rva": "0x84B3FB50",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3FB50 as ??_Gc_player_model_race_change_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3FB50 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A800E0",
+      "rva": "0x84A800E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A800E0 as ??_Gc_emblem_info_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A800E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A574D0",
+      "rva": "0x84A574D0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A574D0 as ??_Gc_campaign_lobby_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A574D0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A7C178",
+      "rva": "0x84A7C178",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A7C178 as ??_Gc_dialog_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A7C178 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A88F48",
+      "rva": "0x84A88F48",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A88F48 as ??_Gc_explicit_shader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A88F48 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_download_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A95298",
+      "rva": "0x84A95298",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A95298 as ??_Gc_file_manager_download_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A95298 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/game_option_data_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AB9BC8",
+      "rva": "0x84AB9BC8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AB9BC8 as ??_Gc_game_option_component_base@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AB9BC8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/commendation_info_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A618A0",
+      "rva": "0x84A618A0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A618A0 as ??_Gc_commendation_info_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A618A0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/engine_game_options_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A84680",
+      "rva": "0x84A84680",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A84680 as ??_Gc_engine_game_options_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A84680 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B8A518",
+      "rva": "0x84B8A518",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B8A518 as ??_Gc_start_game_start_countdown_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B8A518 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/data_size_formatter_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A777B8",
+      "rva": "0x84A777B8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A777B8 as ??_Gc_data_size_formatter_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A777B8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/team_switcher_container_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B9B208",
+      "rva": "0x84B9B208",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B9B208 as ??_Gc_team_switcher_container_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B9B208 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/game_settings_pipe_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84ABE2B0",
+      "rva": "0x84ABE2B0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84ABE2B0 as ??_Gc_game_settings_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84ABE2B0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_section_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B404F8",
+      "rva": "0x84B404F8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B404F8 as ??_Gc_player_model_section_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B404F8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_delete_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A94308",
+      "rva": "0x84A94308",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A94308 as ??_Gc_file_manager_delete_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A94308 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/load_autosave_queue_film_description_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AD0088",
+      "rva": "0x84AD0088",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AD0088 as ??_Gc_load_autosave_queue_film_description_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AD0088 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B11470",
+      "rva": "0x84B11470",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B11470 as ??_Gc_notify_new_user_bonuses_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B11470 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/omaha/memory/rockall_heap.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_830E4A38",
+      "rva": "0x830E4A38",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x830E4A38 as ??_Gc_capped_memory_rockall_backend@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_830E4A38 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/autosave_queue_category_bucket_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A4DF28",
+      "rva": "0x84A4DF28",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A4DF28 as ??_Gc_autosave_queue_category_bucket_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A4DF28 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_select_pipe_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B47FD8",
+      "rva": "0x84B47FD8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B47FD8 as ??_Gc_player_select_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B47FD8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/start_menu_multiplayer_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B8E158",
+      "rva": "0x84B8E158",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B8E158 as ??_Gc_start_menu_multiplayer_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B8E158 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/start_menu_firefight_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B8D298",
+      "rva": "0x84B8D298",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B8D298 as ??_Gc_start_menu_firefight_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B8D298 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/dialog_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A7AA88",
+      "rva": "0x84A7AA88",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A7AA88 as ??_Gc_dialog_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A7AA88 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/game_settings_value_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84ABF478",
+      "rva": "0x84ABF478",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84ABF478 as ??_Gc_game_settings_value_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84ABF478 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_set_camera_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B41208",
+      "rva": "0x84B41208",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B41208 as ??_Gc_player_model_set_camera_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B41208 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/film_save_clip_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AAA0E8",
+      "rva": "0x84AAA0E8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AAA0E8 as ??_Gc_film_save_clip_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AAA0E8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/saved_search_save_custom_search_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B79E48",
+      "rva": "0x84B79E48",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B79E48 as ??_Gc_saved_search_save_custom_search_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B79E48 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/saved_search_save_bookmark_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B789F8",
+      "rva": "0x84B789F8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B789F8 as ??_Gc_saved_search_save_bookmark_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B789F8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/recommendation_summary_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B5CA00",
+      "rva": "0x84B5CA00",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B5CA00 as ??_Gc_recommendation_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B5CA00 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/omaha/structures/structure_instance_groups.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_83342968",
+      "rva": "0x83342968",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x83342968 as ??_Gc_instance_group_shape@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_83342968 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AA8C50",
+      "rva": "0x84AA8C50",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AA8C50 as ??_Gc_film_control_pad_take_screenshot_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AA8C50 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/system_link_game_players_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B99068",
+      "rva": "0x84B99068",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B99068 as ??_Gc_system_link_game_players_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B99068 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/emblem_info_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A7F798",
+      "rva": "0x84A7F798",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A7F798 as ??_Gc_emblem_info_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A7F798 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/grade_info_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AC2818",
+      "rva": "0x84AC2818",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AC2818 as ??_Gc_grade_info_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AC2818 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/change_privacy_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A5E238",
+      "rva": "0x84A5E238",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A5E238 as ??_Gc_change_privacy_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A5E238 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/prepare_game_for_challenge_event_handler_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B4F198",
+      "rva": "0x84B4F198",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B4F198 as ??_Gc_prepare_game_for_challenge_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B4F198 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/dummy_file_bucket_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A7DB60",
+      "rva": "0x84A7DB60",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A7DB60 as ??_Gc_dummy_file_bucket_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A7DB60 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/autosave_queue_file_details_pipe_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A51E08",
+      "rva": "0x84A51E08",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A51E08 as ??_Gc_autosave_queue_file_details_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A51E08 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B0A6C8",
+      "rva": "0x84B0A6C8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B0A6C8 as ??_Gc_networking_active_roster_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B0A6C8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/network_status_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B094D0",
+      "rva": "0x84B094D0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B094D0 as ??_Gc_network_status_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B094D0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AC53F8",
+      "rva": "0x84AC53F8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AC53F8 as ??_Gc_hopper_information_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AC53F8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B5D8E0",
+      "rva": "0x84B5D8E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B5D8E0 as ??_Gc_rename_content_item_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B5D8E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/saved_search_options_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B77B90",
+      "rva": "0x84B77B90",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B77B90 as ??_Gc_saved_search_options_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B77B90 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_equipment_info_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B380C0",
+      "rva": "0x84B380C0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B380C0 as ??_Gc_player_equipment_info_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B380C0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/saved_search_value_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B7BFA8",
+      "rva": "0x84B7BFA8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B7BFA8 as ??_Gc_saved_search_value_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B7BFA8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/saved_search_summary_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B7AC18",
+      "rva": "0x84B7AC18",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B7AC18 as ??_Gc_saved_search_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B7AC18 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B4DCF8",
+      "rva": "0x84B4DCF8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B4DCF8 as ??_Gc_predefined_search_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B4DCF8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_base_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B39050",
+      "rva": "0x84B39050",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B39050 as ??_Gc_player_model_base_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B39050 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/load_content_item_map_variant_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AD69E0",
+      "rva": "0x84AD69E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AD69E0 as ??_Gc_load_content_item_map_variant_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AD69E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AC0328",
+      "rva": "0x84AC0328",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AC0328 as ??_Gc_game_settings_values_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AC0328 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AD50F0",
+      "rva": "0x84AD50F0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AD50F0 as ??_Gc_load_content_item_game_variant_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AD50F0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_833C8BA8",
+      "rva": "0x833C8BA8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x833C8BA8 as ??_Gc_bounded_relative_persist_stream@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_833C8BA8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B1F7F8",
+      "rva": "0x84B1F7F8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B1F7F8 as ??_Gc_pgcr_campaign_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B1F7F8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/map_insertion_point_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AE32A0",
+      "rva": "0x84AE32A0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AE32A0 as ??_Gc_map_insertion_point_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AE32A0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B3A568",
+      "rva": "0x84B3A568",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3A568 as ??_Gc_player_model_color_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3A568 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/matchmaking_options_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AE6480",
+      "rva": "0x84AE6480",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AE6480 as ??_Gc_matchmaking_options_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AE6480 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AE5320",
+      "rva": "0x84AE5320",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AE5320 as ??_Gc_matchmaking_options_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AE5320 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B2F9C0",
+      "rva": "0x84B2F9C0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B2F9C0 as ??_Gc_pgcr_multi_player_medal_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B2F9C0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_share_summary_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AA30A8",
+      "rva": "0x84AA30A8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AA30A8 as ??_Gc_file_share_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AA30A8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84AA30A8."
+    },
+    {
+      "tu_file": "src/source/interfacelib/cui_transformation_container_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A72E90",
+      "rva": "0x84A72E90",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A72E90 as ??_Gc_cui_transformation_container_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A72E90 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/playlist_category_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B48E00",
+      "rva": "0x84B48E00",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B48E00 as ??_Gc_playlist_category_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B48E00 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_configuration_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B366A0",
+      "rva": "0x84B366A0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B366A0 as ??_Gc_player_configuration_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B366A0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_browser_pipe_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A8DAB0",
+      "rva": "0x84A8DAB0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A8DAB0 as ??_Gc_file_browser_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A8DAB0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_summary_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A9EE70",
+      "rva": "0x84A9EE70",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A9EE70 as ??_Gc_file_manager_summary_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A9EE70 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_browser_pipe_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A8EB60",
+      "rva": "0x84A8EB60",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A8EB60 as ??_Gc_file_browser_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A8EB60 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/active_challenge_details_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A2AE78",
+      "rva": "0x84A2AE78",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A2AE78 as ??_Gc_active_challenge_details_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A2AE78 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/available_rosters_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A528E0",
+      "rva": "0x84A528E0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A528E0 as ??_Gc_available_rosters_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A528E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A5EED0",
+      "rva": "0x84A5EED0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A5EED0 as ??_Gc_change_teams_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A5EED0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A762A0",
+      "rva": "0x84A762A0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A762A0 as ??_Gc_custom_animation_container_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A762A0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/playlist_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B49EE0",
+      "rva": "0x84B49EE0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B49EE0 as ??_Gc_playlist_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B49EE0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/system_link_game_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B97780",
+      "rva": "0x84B97780",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B97780 as ??_Gc_system_link_game_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B97780 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/dummy_file_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A7E530",
+      "rva": "0x84A7E530",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A7E530 as ??_Gc_dummy_file_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A7E530 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B3CC90",
+      "rva": "0x84B3CC90",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3CC90 as ??_Gc_player_model_piece_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3CC90 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AD2CC8",
+      "rva": "0x84AD2CC8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AD2CC8 as ??_Gc_load_content_item_film_description_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AD2CC8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B8B248",
+      "rva": "0x84B8B248",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B8B248 as ??_Gc_start_menu_campaign_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B8B248 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AA44D0",
+      "rva": "0x84AA44D0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AA44D0 as ??_Gc_film_camera_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AA44D0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B0EE30",
+      "rva": "0x84B0EE30",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B0EE30 as ??_Gc_networking_squad_session_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B0EE30 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A95F58",
+      "rva": "0x84A95F58",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A95F58 as ??_Gc_file_manager_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A95F58 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/save_autosave_queue_item_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B69938",
+      "rva": "0x84B69938",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B69938 as ??_Gc_save_autosave_queue_item_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B69938 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/map_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AE1498",
+      "rva": "0x84AE1498",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AE1498 as ??_Gc_map_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AE1498 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_trigger_volumes.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_832A89A0",
+      "rva": "0x832A89A0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x832A89A0 as ??_Gc_scenario_trigger_volume_shape@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_832A89A0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_832A89A0."
+    },
+    {
+      "tu_file": "src/source/interfacelib/custom_animation_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A74728",
+      "rva": "0x84A74728",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A74728 as ??_Gc_custom_animation_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A74728 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84A74728."
+    },
+    {
+      "tu_file": "src/source/interfacelib/roster_player_options_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B66068",
+      "rva": "0x84B66068",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B66068 as ??_Gc_roster_player_options_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B66068 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/spinner_widget.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B87D38",
+      "rva": "0x84B87D38",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B87D38 as ??_Gc_spinner_widget@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B87D38 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/change_content_item_description_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A5B998",
+      "rva": "0x84A5B998",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A5B998 as ??_Gc_change_content_item_description_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A5B998 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/arena_pipe_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A4C620",
+      "rva": "0x84A4C620",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A4C620 as ??_Gc_arena_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A4C620 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A45938",
+      "rva": "0x84A45938",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A45938 as ??_Gc_active_roster_squad_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A45938 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/emblem_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A809A8",
+      "rva": "0x84A809A8",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A809A8 as ??_Gc_emblem_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A809A8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/active_transfer_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A47C58",
+      "rva": "0x84A47C58",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A47C58 as ??_Gc_active_transfer_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A47C58 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/forge_pipe_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84AB6110",
+      "rva": "0x84AB6110",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AB6110 as ??_Gc_forge_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AB6110 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/exit_experience_pipe_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A86B90",
+      "rva": "0x84A86B90",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A86B90 as ??_Gc_exit_experience_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A86B90 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A987C0",
+      "rva": "0x84A987C0",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A987C0 as ??_Gc_file_manager_listing_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A987C0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+    },
+    {
+      "tu_file": "src/source/interfacelib/campaign_skull_list_data_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84A57F40",
+      "rva": "0x84A57F40",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A57F40 as ??_Gc_campaign_skull_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A57F40 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84A57F40."
+    },
+    {
+      "tu_file": "src/source/interfacelib/profile_data_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_84B56530",
+      "rva": "0x84B56530",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B56530 as ??_Gc_profile_data_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B56530 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84B56530."
+    },
+    {
+      "tu_file": "src/source/omaha/items/projectiles.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "merged_82B95560",
+      "rva": "0x82B95560",
+      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x82B95560 as ??_GhkBaseObject@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_82B95560 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_82B95560."
+    },
+    {
+      "tu_file": "src/source/omaha/geometry/triangle_strip_utilities.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?find_next_valid_strip_triangle@@YAJPBGJJ@Z",
+      "rva": "0x833E9120",
+      "reason": "XDK 9328 /Od /Z7 verified 1 of 4 functions. The frozen COFF extractor cannot establish the aligned extent of ?find_next_valid_strip_triangle@@YAJPBGJJ@Z. The target size is 252 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/interfacelib/pgcr_pipe_base_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_pgcr_pipe_base_component@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BDAA40",
+      "reason": "XDK 9328 /Od /Z7 verified 9 of 10 functions. The frozen verifier rejects the ??_7c_pgcr_pipe_base_component@@6B@ address at +0x28. COFF vtable slot 0 references ??_Ec_pgcr_pipe_base_component@@UAAPAXI@Z, which is unanchored at the retail target 0x84b33b08. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/interfacelib/user_interface_content_tasks.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??1c_ui_content_enumerate_items_task_base@@UAA@XZ",
+      "rva": "0x84BDFF18",
+      "reason": "XDK 9328 /Od /Z7 verified 9 of 11 functions. The frozen verifier rejects the ??_7c_ui_content_enumerate_items_task_base@@6B@ address at +0x10. COFF vtable slot 0 references ??_Ec_ui_content_enumerate_items_task_base@@UAAPAXI@Z, which is unanchored at the retail target 0x84bc93f8. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/interfacelib/forge_pipe_reader_writer_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_forge_pipe_reader_writer_component@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BD7840",
+      "reason": "XDK 9328 /Od /Z7 verified 10 of 11 functions. The frozen verifier rejects the ??_7c_forge_pipe_reader_writer_component@@6B@ address at +0x28. COFF vtable slot 0 references ??_Ec_forge_pipe_reader_writer_component@@UAAPAXI@Z, which is unanchored at the retail target 0x84ab8bc8. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/interfacelib/gate_component.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_gate_component@@QAA@XZ",
+      "rva": "0x84AC1EF8",
+      "reason": "XDK 9328 /Od /Z7 verified 10 of 12 functions. The frozen verifier rejects the ??_7c_gate_component@@6B@ address at +0x30. COFF vtable slot 0 references ??_Ec_gate_component@@UAAPAXI@Z, which is unanchored at the retail target 0x84a85ce0. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/interfacelib/render_emblem.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8492C088",
+      "reason": "XDK 9328 /Od /Z7 verified 14 of 15 functions. The frozen COFF extractor cannot establish the aligned extent of D3DTag_SubsetMask. The target size is 92 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails. The variable shifts srad at +0x3C and srd at +0x54 are outside the supported instruction set for leaf extent recovery."
+    },
+    {
+      "tu_file": "src/source/omaha/geometry/geometry_definitions_new.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?postprocess@geometry_material@@SA_NJPAX_N@Z",
+      "rva": "0x833E8F18",
+      "reason": "XDK 9328 /Od /Z7 verified 14 of 15 functions. The frozen COFF extractor cannot establish the aligned extent of ?postprocess@geometry_material@@SA_NJPAX_N@Z. The target size is 148 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/omaha/weather/render_wet.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "D3DTag_SubsetMask",
+      "rva": "0x8275B980",
+      "reason": "XDK 9328 /Od /Z7 verified 28 of 29 functions. The frozen COFF extractor cannot establish the aligned extent of D3DTag_SubsetMask. The target size is 92 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails. The variable shifts srad at +0x3C and srd at +0x54 are outside the supported instruction set for leaf extent recovery."
+    },
+    {
+      "tu_file": "src/source/omaha/structures/instance_imposter_definitions.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?calculate_compression_info_from_bounding_box@@YAXPAUs_compression_optimized_info@@Treal_rectangle3d@@@Z",
+      "rva": "0x833BE710",
+      "reason": "XDK 9328 /Od /Z7 verified 19 of 29 functions. The frozen COFF extractor cannot establish the aligned extent of ?calculate_compression_info_from_bounding_box@@YAXPAUs_compression_optimized_info@@Treal_rectangle3d@@@Z. The target size is 612 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
+    },
+    {
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_bitmap_widget_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z",
+      "rva": "0x84BC5660",
+      "reason": "XDK 9328 /Od /Z7 verified 40 of 41 functions. The frozen verifier rejects the ??_7c_bitmap_widget_base@@6B@ address at +0x30. COFF vtable slot 0 references ??_Ec_bitmap_widget_base@@UAAPAXI@Z, which is unanchored at the retail target 0x84a550c0. The constructor or destructor relocation cannot be verified."
+    },
+    {
+      "tu_file": "src/source/omaha/items/airstrike.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82B84548",
+      "reason": "XDK 9328 /Od /Z7 verified 41 of 42 functions. The frozen verifier rejects the allocator callback address at +0x7c. The local TLS setter ?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z contains a SECRELLO relocation (0x0F) at +0x8. The local payload check cannot resolve that relocation."
+    },
+    {
+      "tu_file": "src/source/omaha/weather/weather.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_weather_state_shared_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82786FA0",
+      "reason": "XDK 9328 /Od /Z7 verified 45 of 50 functions. The frozen verifier rejects the allocator callback address at +0x7c. The local TLS setter ?__tls_set_g_weather_state_shared_allocator@@YAXPAX@Z contains a SECRELLO relocation (0x0F) at +0x8. The local payload check cannot resolve that relocation."
+    },
+    {
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_player_configuration_component_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BDAAA8",
+      "reason": "XDK 9328 /Od /Z7 verified 97 of 99 functions. The frozen verifier rejects the ??_7c_player_configuration_component_base@@6B@ address at +0x28. COFF vtable slot 0 references ??_Ec_player_configuration_component_base@@UAAPAXI@Z, which is unanchored at the retail target 0x84b36600. The constructor or destructor relocation cannot be verified."
     }
   ],
   "sprint_clusters": [
@@ -13555,6 +14647,96 @@
       "text_bytes": 608,
       "commit": "054469ee",
       "batch": "codex-38"
+    },
+    {
+      "cluster": "wind_definitions",
+      "tu_file": "src/source/omaha/scenario/wind_definitions.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "unique_bodies": 5,
+      "text_bytes": 1584,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "new_cinematic_lighting_definitions",
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_lighting_definitions.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 6,
+      "text_bytes": 1432,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "ascii_encoder",
+      "tu_file": "src/source/omaha/memory/ascii_encoder.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 7,
+      "text_bytes": 3764,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "detail_object_definitions",
+      "tu_file": "src/source/omaha/structures/detail_object_definitions.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "unique_bodies": 6,
+      "text_bytes": 2184,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "user_interface_player_model_camera",
+      "tu_file": "src/source/interfacelib/user_interface_player_model_camera.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 8,
+      "text_bytes": 1432,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "structure_physics_definitions",
+      "tu_file": "src/source/omaha/structures/structure_physics_definitions.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "unique_bodies": 15,
+      "text_bytes": 3332,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "cluster_marker",
+      "tu_file": "src/source/omaha/structures/cluster_marker.cpp",
+      "matched_functions": 25,
+      "total_functions": 25,
+      "unique_bodies": 22,
+      "text_bytes": 6972,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "game_type_component_base",
+      "tu_file": "src/source/interfacelib/game_type_component_base.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "unique_bodies": 26,
+      "text_bytes": 4056,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
+    },
+    {
+      "cluster": "scenario_named_location_volumes",
+      "tu_file": "src/source/omaha/scenario/scenario_named_location_volumes.cpp",
+      "matched_functions": 40,
+      "total_functions": 40,
+      "unique_bodies": 25,
+      "text_bytes": 2396,
+      "commit": "1ca768a3",
+      "batch": "codex-39"
     }
   ],
   "purviews": {

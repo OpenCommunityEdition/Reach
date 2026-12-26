@@ -3743,5 +3743,68 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu10-swarm-batch-12-r2",
+    "timestamp_utc": "2026-12-26T00:46:09.795169+00:00",
+    "worker": "agy",
+    "cluster": "swarm_batch_08_r2",
+    "clusters": [
+      "cseries_windows_debug",
+      "material_effect_definitions",
+      "debug_menu",
+      "cache_file_codec_helpers",
+      "cui_color_preset",
+      "chud_simple_messaging",
+      "megalogamengine_map_permissions",
+      "physical_memory_regions",
+      "cui_tag_reference_property",
+      "sound_xaudio_xenon_output_manager"
+    ],
+    "allowed_files": [
+      "src/source/omaha/cseries/cseries_windows_debug.cpp",
+      "src/source/omaha/effects/material_effect_definitions.cpp",
+      "src/source/omaha/interface/debug_menu/debug_menu.cpp",
+      "src/source/omaha/cache/cache_file_codec_helpers.cpp",
+      "src/source/omaha/interface/cui/cui_color_preset.cpp",
+      "src/source/omaha/interface/chud/chud_simple_messaging.cpp",
+      "src/source/blamlib/megalogamengine_map_permissions.cpp",
+      "src/source/omaha/cache/physical_memory_regions.cpp",
+      "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp",
+      "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (16985/16985 BYTE_MATCH, 8845 unique bodies, 3,650,636 net-new .text bytes).",
+    "touched_files": [
+      "src/source/blamlib/megalogamengine_map_permissions.cpp",
+      "src/source/blamlib/sound_xaudio_xenon_output_manager.cpp",
+      "src/source/omaha/cache/cache_file_codec_helpers.cpp",
+      "src/source/omaha/cache/physical_memory_regions.cpp",
+      "src/source/omaha/cseries/cseries_windows_debug.cpp",
+      "src/source/omaha/effects/material_effect_definitions.cpp",
+      "src/source/omaha/interface/chud/chud_simple_messaging.cpp",
+      "src/source/omaha/interface/cui/cui_color_preset.cpp",
+      "src/source/omaha/interface/cui/properties/cui_tag_reference_property.cpp",
+      "src/source/omaha/interface/debug_menu/debug_menu.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 205777,
+    "usage": {
+      "input_tokens": 137521,
+      "output_tokens": 36976,
+      "thinking_tokens": 1744,
+      "cache_read_tokens": 118682,
+      "total_tokens": 174497
+    },
+    "conversation_id": "c7e27472-bd18-47c7-8192-29ae1e301fbd",
+    "baseline_verified_text_bytes": 3463416,
+    "after_verified_text_bytes": 3650636,
+    "net_new_verified_text_bytes": 187220,
+    "unique_bodies": 8845,
+    "commit_sha": "af4a01cab2e6b9d4dfa188748526dcf1ac77398f",
+    "worktree_cleaned": true
   }
 ]

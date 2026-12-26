@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum e_simulation_biped_update_flag
+{
+    _simulation_unit_update_map_editor_flags_bit = 50
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

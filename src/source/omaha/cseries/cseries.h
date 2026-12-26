@@ -80,6 +80,12 @@ t_type int_min(t_type const & a, t_type const & b)
 }
 
 template<typename t_type>
+bool struct_is_zeroed(t_type const * structure)
+{
+    return memory_is_zeroed(structure, sizeof(t_type));
+}
+
+template<typename t_type>
 void xchg(t_type & a, t_type & b)
 {
     t_type temp = a;
@@ -98,6 +104,7 @@ unsigned long count_bits(t_type value)
     }
     return result;
 }
+extern bool memory_is_zeroed(void const * source, unsigned int size);
 
 /* ---------- globals */
 

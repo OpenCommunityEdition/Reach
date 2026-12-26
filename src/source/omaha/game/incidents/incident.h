@@ -6,6 +6,7 @@
 
 #include "omaha\game\incidents\incident_definitions.h"
 #include "omaha\game\player_configuration.h"
+#include "omaha\game\game_allegiance.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\objects\damage_reporting.h"
 

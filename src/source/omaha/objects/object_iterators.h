@@ -66,6 +66,11 @@ public:
     {
         return object_iterator_next_internal();
     }
+
+    t_object_type * get_datum(void)
+    {
+        return reinterpret_cast<t_object_type *>(get_datum_internal());
+    }
 };
 
 template<typename t_object_type>

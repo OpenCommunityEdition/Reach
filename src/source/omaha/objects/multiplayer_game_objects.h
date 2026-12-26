@@ -64,7 +64,9 @@ enum e_game_engine_type;
 
 enum e_multiplayer_object_data_flags
 {
+    _multiplayer_object_only_visible_to_editor_bit = 1,
     _multiplayer_object_data_soft_volume_bit = 6,
+    _object_tracked_in_sandbox = 13,
     _multiplayer_object_respawn_zone_disabled_bit = 14,
     k_multiplayer_object_data_flag_count = 15,
 };
@@ -148,6 +150,14 @@ struct s_multiplayer_object_properties
 /* ---------- prototypes */
 
 extern s_multiplayer_object_properties * object_get_multiplayer(long object_index);
+struct s_multiplayer_object_properties_definition
+{
+    unsigned char data_00[0x1A];
+    c_flags<e_multiplayer_object_data_flags, unsigned short, k_multiplayer_object_data_flag_count> flags; // 0x1A
+    unsigned char data_1C[0xBC - 0x1C];
+};
+
+
 extern bool point_in_multiplayer_object_boundary(real_point3d const * point, s_multiplayer_object_boundary_geometry_data const * geometry_data);
 extern bool player_in_multiplayer_object_boundary(long player_index, s_multiplayer_object_boundary_geometry_data const * geometry_data);
 extern void multiplayer_object_submit_boundary(s_multiplayer_object_boundary_geometry_data const * geometry_data, argb_color const * color, long object_index, unsigned long player_mask);

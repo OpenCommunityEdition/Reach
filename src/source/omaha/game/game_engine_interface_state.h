@@ -39,6 +39,15 @@ enum e_mp_player_status
     k_mp_player_status_count = 6
 };
 
+enum e_sandbox_crosshair_state
+{
+    _sandbox_crosshair_no_target = 0,
+    _sandbox_crosshair_valid_target,
+    _sandbox_crosshair_editing_object,
+    _sandbox_crosshair_invalid_target,
+    k_sandbox_crosshair_state_count
+};
+
 /* ---------- definitions */
 
 struct s_mp_objective_fireteam_member
@@ -61,6 +70,14 @@ struct s_player_status
     c_flags_no_init<e_mp_player_status, unsigned char, k_mp_player_status_count> flags; // 0x0
     long player_index; // 0x4
     unsigned char m_data_08[0x0C - 0x08];
+};
+
+struct s_sandbox_interface_state
+{
+    e_sandbox_crosshair_state crosshair_state; // 0x0
+    float budget_fraction; // 0x4
+    long budget_total; // 0x8
+    long budget_spent; // 0xC
 };
 
 struct game_engine_interface_state
@@ -100,7 +117,8 @@ struct game_engine_interface_state
     s_static_array<s_player_status, k_network_maximum_players_per_session> player_statuses; // 0x4E0
     unsigned char pad_5A0[0x5A4 - 0x5A0];
     s_static_array<s_mp_objective_fireteam_member, k_maximum_objective_fireteam_members> fireteam_members; // 0x5A4
-    unsigned char pad_6A0[0x6C4 - 0x6A0];
+    s_sandbox_interface_state sandbox; // 0x6A0
+    unsigned char pad_6B0[0x6C4 - 0x6B0];
     s_megalogamengine_interface_state megalo_widgets; // 0x6C4
 };
 

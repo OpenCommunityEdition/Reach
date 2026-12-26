@@ -74,6 +74,14 @@ struct tag_iterator
     unsigned long key_group_tag;
 };
 
+class c_tag_index
+{
+public:
+    c_tag_index(long index);
+
+    long m_index;
+};
+
 /* ---------- prototypes */
 
 extern s_tag_group const * tag_get_group(long tag_index);

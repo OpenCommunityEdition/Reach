@@ -13,7 +13,8 @@ enum e_network_game_simulation_protocol;
 enum e_game_engine_end_condition
 {
     _game_engine_end_condition_none = 0,
-    _game_engine_end_condition_scripting = 1
+    _game_engine_end_condition_scripting = 1,
+    _game_engine_end_condition_sandbox_new_round = 22
 };
 
 /* ---------- definitions */
@@ -74,6 +75,12 @@ extern bool game_engine_adjust_player_score(long player_index, long score_delta)
 extern void game_engine_end_round_with_winner(long team_index, bool end_game, e_game_engine_end_condition end_condition);
 
 extern bool game_engine_load_variant(long variant_name, enum e_game_mode * out_game_mode, class c_game_variant * out_variant);
+extern class c_game_engine const * current_game_engine(void);
+extern short get_current_game_engine_index(void);
+extern bool game_engine_in_round(void);
+extern bool game_engine_player_is_being_respawned(long player_index);
+extern bool game_engine_adjust_player_score(long player_index, long score_delta);
+extern void game_engine_get_universal_string(long string_index, class c_static_wchar_string<256> * string);
 
 /* ---------- globals */
 

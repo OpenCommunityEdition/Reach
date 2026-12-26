@@ -153,6 +153,8 @@ public:
     void encode(c_bitstream * bitstream) const;
     void decode(c_bitstream * bitstream);
 
+    friend void game_engine_sandbox_apply_action(c_sandbox_action const * action);
+
 private:
     u_sandbox_action_payload m_payload; // 0x0
     long m_weak_player_absolute_index; // 0x38

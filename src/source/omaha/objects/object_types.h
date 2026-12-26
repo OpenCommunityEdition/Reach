@@ -34,6 +34,8 @@ enum e_object_type
     _object_type_mask_biped = FLAG(_object_type_biped),
     _object_type_mask_vehicle = FLAG(_object_type_vehicle),
     _object_type_mask_giant = FLAG(_object_type_giant),
+    _object_type_mask_device = FLAG(_object_type_terminal) | FLAG(_object_type_machine) | FLAG(_object_type_control),
+    _object_type_mask_physically_simulated = _object_type_mask_unit | FLAG(_object_type_weapon) | FLAG(_object_type_equipment) | FLAG(_object_type_terminal) | FLAG(_object_type_scenery) | FLAG(_object_type_machine) | FLAG(_object_type_crate) | FLAG(_object_type_creature),
 };
 
 /* ---------- definitions */

@@ -6,6 +6,12 @@
 
 /* ---------- constants */
 
+enum e_action
+{
+    _action_vehicle_exit = 12,
+    _action_vehicle_exit_immediate = 21,
+};
+
 enum e_action_type
 {
     _action_posture = 10,
@@ -36,6 +42,7 @@ struct action_request
 /* ---------- prototypes */
 
 extern bool action_submit(long unit_index, action_request const * request);
+extern bool action_submit(long unit_index, enum e_action action);
 
 /* ---------- globals */
 

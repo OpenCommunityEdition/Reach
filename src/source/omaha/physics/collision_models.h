@@ -50,6 +50,8 @@ struct collision_model_bsp_iterator
     c_collision_bsp_reference bsp;                      // 0x18
 };
 
+#define COLLISION_MODEL_BSP_REFERENCE_GET_NODE_INDEX(bsp_reference) ((bsp_reference) & 0xFF)
+
 /* ---------- prototypes */
 
 extern bool collision_model_instance_new(collision_model_instance * instance, long object_index);

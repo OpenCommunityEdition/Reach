@@ -43,5 +43,6 @@ extern e_vehicle_type vehicle_get_type(long vehicle_index);
 extern e_vehicle_type vehicle_definition_get_default_type(long vehicle_definition_index);
 extern void vehicle_try_to_join_local_physics(long vehicle_index, s_havok_vehicle_physics_instance const * instance);
 extern bool vehicle_get_auto_turret_damage_owner(long object_index, s_damage_owner * damage_owner);
+extern long vehicle_unit_occupant(long vehicle_index, long * unit_index, bool include_passengers, bool include_children);
 
 #endif // __VEHICLES_H__

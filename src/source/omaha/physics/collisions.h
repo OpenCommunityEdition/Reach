@@ -114,6 +114,7 @@ extern void object_get_features_in_sphere(long object_index, s_collision_test_fl
 extern bool instanced_geometry_test_point_internal(structure_context const * context, long instanced_geometry_instance_index, c_collision_test_flags flags, real_point3d const * point);
 extern bool instanced_geometry_test_vector_internal(structure_context const * context, long instanced_geometry_instance_index, c_collision_test_flags flags, unsigned long bsp_flags, real_point3d const * point, vector3d const * vector, collision_result * collision);
 extern void instanced_geometry_get_features_in_sphere(structure_context const * context, long instanced_geometry_instance_index, c_collision_test_flags flags, real_point3d const * center, float radius, float height, float width, collision_feature_list * features);
+extern bool collision_test_point(s_collision_test_flags flags, real_point3d const * point, long first_ignore_object_index, long second_ignore_object_index);
 
 /* ---------- globals */
 

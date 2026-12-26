@@ -10,6 +10,8 @@
 
 /* ---------- constants */
 
+static float const k_maximum_world_coordinate = 32768.0f;
+
 enum
 {
     MAXIMUM_STRUCTURE_BSPS_PER_SCENARIO = 16,
@@ -511,6 +513,8 @@ extern bool scenario_use_designer_zones(void);
 // public: s_static_array<struct c_status_line, 16>::s_static_array<struct c_status_line, 16>(void);
 // public: s_collision_bsp_cache::s_collision_bsp_cache(void);
 // public: s_collision_resource_address_table::s_collision_resource_address_table(void);
+extern bool scenario_position_inside_safe_zone(real_point3d const * position, bool ignore_soft_safe_zones);
+extern struct s_game_globals * scenario_try_and_get_game_globals(void);
 
 /* ---------- globals */
 

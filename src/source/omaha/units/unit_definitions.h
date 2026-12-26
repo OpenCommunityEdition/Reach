@@ -39,6 +39,8 @@ struct _unit_definition
 {
     unsigned char pad_000[0x488];
     s_tag_block seats; // 0x488
+    unsigned char pad_494[0x4C4 - 0x494];
+    float boost_peak_power; // 0x4C4
 };
 
 struct unit_definition

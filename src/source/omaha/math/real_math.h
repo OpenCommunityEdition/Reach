@@ -229,6 +229,7 @@ typedef plane3d real_plane3d;
 
 extern bool real_rectangle3d_compute_intersection(real_rectangle3d const * a, real_rectangle3d const * b, real_rectangle3d * intersection);
 extern real_rectangle3d * set_real_rectangle3d(real_rectangle3d * rectangle, float x0, float x1, float y0, float y1, float z0, float z1);
+extern float real_max_with_0(float value);
 
 /* ---------- globals */
 

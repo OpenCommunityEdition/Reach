@@ -4172,5 +4172,59 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave14-batch-11",
+    "timestamp_utc": "2026-12-26T21:56:06.116015+00:00",
+    "worker": "agy",
+    "cluster": "wave14_batch_11",
+    "clusters": [
+      "upload_debug",
+      "data_mine_usability",
+      "rasterizer_vertex_definitions",
+      "player_rumble",
+      "online_marketplace",
+      "cseries_security_xenon",
+      "input_event_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/cseries/upload_debug.cpp",
+      "src/source/omaha/data_mining/data_mine_usability.cpp",
+      "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp",
+      "src/source/omaha/game/player_rumble.cpp",
+      "src/source/omaha/networking/online/online_marketplace.cpp",
+      "src/source/omaha/cseries/cseries_security_xenon.cpp",
+      "src/source/omaha/interface/components/input_event_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Compile failure: src/source/omaha/interface/chud/chud_messaging.cpp: chud_messaging.cpp\nsrc\\source\\omaha\\interface\\chud\\chud_messaging.cpp(63) : error C2365: 'WEAPON_DEFINITION_TAG' : redefinition; previous definition was 'enumerator'\n        src\\source\\omaha\\items\\weapons.h(15) : see declaration of 'WEAPON_DEFINITION_TAG'",
+    "touched_files": [
+      "src/source/omaha/cseries/cseries_security_xenon.cpp",
+      "src/source/omaha/cseries/upload_debug.cpp",
+      "src/source/omaha/data_mining/data_mine_usability.cpp",
+      "src/source/omaha/game/player_rumble.cpp",
+      "src/source/omaha/interface/components/input_event_component.cpp",
+      "src/source/omaha/networking/online/online_marketplace.cpp",
+      "src/source/omaha/rasterizer/rasterizer_vertex_definitions.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 273123,
+    "usage": {
+      "input_tokens": 189091,
+      "output_tokens": 54249,
+      "thinking_tokens": 1947,
+      "cache_read_tokens": 41756,
+      "total_tokens": 243340
+    },
+    "conversation_id": "ba7f12f6-85a7-43d7-aa05-b14a0e58f88a",
+    "baseline_verified_text_bytes": 6302844,
+    "after_verified_text_bytes": 6302844,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

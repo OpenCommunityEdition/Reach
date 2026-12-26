@@ -1,6 +1,13 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\game_option_component_base.cpp"
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
+
 /* ---------- headers */
 
 #include "interfacelib\game_option_component_base.h"
+
+#include "omaha\game\game_engine_variant.h"
+#include "omaha\interface\components\game_settings_pipe_component.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -12,320 +19,185 @@
 
 /* ---------- public code */
 
+long c_game_option_component_base::get_option_current_value_index(void) const
+{
+	long value_index = -1;
+	c_game_settings_pipe_component *game_settings_pipe_component = cui_dynamic_cast<c_game_settings_pipe_component *>(m_pipe_component);
+	c_game_settings_pipe *game_settings_pipe = game_settings_pipe_component ? game_settings_pipe_component->get_pipe() : NULL;
+	c_game_variant *game_variant = game_settings_pipe ? game_settings_pipe->get_edited_game_variant() : NULL;
+	c_game_engine_custom_variant const *custom_game_variant = (game_variant && game_variant->get_game_engine_index() == _game_engine_type_custom) ? game_variant->get_custom_variant() : NULL;
+
+	if (custom_game_variant)
+	{
+		s_user_defined_option const *option = NULL;
+		if (m_option_index >= 0 && m_option_index < custom_game_variant->user_defined_option_count())
+		{
+			option = custom_game_variant->get_user_defined_option(m_option_index);
+		}
+
+		if (option)
+		{
+			if (option->is_ranged_option)
+			{
+				long value = custom_game_variant->get_user_defined_option_value(m_option_index);
+				value_index = value - option->values[0].value;
+			}
+			else
+			{
+				value_index = custom_game_variant->get_user_defined_option_value_index(m_option_index);
+			}
+		}
+	}
+
+	return value_index;
+}
+
+void c_game_option_component_base::set_option_current_value_index(long value_index)
+{
+	c_game_settings_pipe_component *game_settings_pipe_component = cui_dynamic_cast<c_game_settings_pipe_component *>(m_pipe_component);
+	c_game_settings_pipe *game_settings_pipe = game_settings_pipe_component ? game_settings_pipe_component->get_pipe() : NULL;
+	c_game_variant *game_variant = game_settings_pipe ? game_settings_pipe->get_edited_game_variant() : NULL;
+	c_game_engine_custom_variant const *custom_game_variant = (game_variant && game_variant->get_game_engine_index() == _game_engine_type_custom) ? game_variant->get_custom_variant() : NULL;
+
+	if (custom_game_variant)
+	{
+		s_user_defined_option const *option = NULL;
+		if (m_option_index >= 0 && m_option_index < custom_game_variant->user_defined_option_count() && !custom_game_variant->is_user_defined_option_locked(m_option_index))
+		{
+			option = custom_game_variant->get_user_defined_option(m_option_index);
+		}
+
+		if (option)
+		{
+			c_game_variant edited_game_variant;
+			edited_game_variant.copy_from_unsafe(game_settings_pipe->get_edited_game_variant());
+			if (is_numeric_option())
+			{
+				long value = value_index + option->values[0].value;
+				edited_game_variant.get_custom_variant_writeable()->set_user_defined_option_value(m_option_index, value);
+			}
+			else
+			{
+				edited_game_variant.get_custom_variant_writeable()->set_user_defined_option_value_index(m_option_index, value_index);
+			}
+			game_settings_pipe->set_edited_game_variant(&edited_game_variant);
+		}
+	}
+}
+
+long c_game_option_component_base::get_item_count(void) const
+{
+	return m_item_count;
+}
+
+wchar_t const * c_game_option_component_base::get_item_display_text(long item_index) const
+{
+	wchar_t const *result = NULL;
+	if (!m_numeric_option && item_index >= 0 && item_index < m_item_names.count())
+	{
+		result = m_item_names[item_index];
+	}
+	return result;
+}
+
+wchar_t const * c_game_option_component_base::get_value_description(long item_index) const
+{
+	wchar_t const *result;
+	if (item_index >= 0 && item_index < m_item_descriptions.count())
+	{
+		result = m_item_descriptions[item_index].get_string();
+	}
+	else
+	{
+		result = NULL;
+	}
+	return result;
+}
+
+long c_game_option_component_base::get_item_display_value(long item_index) const
+{
+	long value = -1;
+	if (m_numeric_option)
+	{
+		c_game_settings_pipe_component *game_settings_pipe_component = cui_dynamic_cast<c_game_settings_pipe_component *>(m_pipe_component);
+		c_game_settings_pipe *game_settings_pipe = game_settings_pipe_component ? game_settings_pipe_component->get_pipe() : NULL;
+		c_game_variant *game_variant = game_settings_pipe ? game_settings_pipe->get_edited_game_variant() : NULL;
+		c_game_engine_custom_variant const *custom_game_variant = (game_variant && game_variant->get_game_engine_index() == _game_engine_type_custom) ? game_variant->get_custom_variant() : NULL;
+
+		if (custom_game_variant)
+		{
+			s_user_defined_option const *option = NULL;
+			if (m_option_index >= 0 && m_option_index < custom_game_variant->user_defined_option_count())
+			{
+				option = custom_game_variant->get_user_defined_option(m_option_index);
+			}
+
+			if (option)
+			{
+				value = option->values[0].value + item_index;
+			}
+		}
+	}
+	return value;
+}
+
+void c_game_option_component_base::do_update(c_cui_update_context *context)
+{
+	update_data();
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_game_option_component_base::update_data(void)
+{
+	c_game_settings_pipe_component *game_settings_pipe_component = cui_dynamic_cast<c_game_settings_pipe_component *>(m_pipe_component);
+	c_game_settings_pipe *game_settings_pipe = game_settings_pipe_component ? game_settings_pipe_component->get_pipe() : NULL;
+	c_game_variant *game_variant = game_settings_pipe ? game_settings_pipe->get_edited_game_variant() : NULL;
+	c_game_engine_custom_variant const *custom_game_variant = (game_variant && game_variant->get_game_engine_index() == _game_engine_type_custom) ? game_variant->get_custom_variant() : NULL;
 
-// public: long c_game_option_component_base::get_option_current_value_index(void) const;
-// public: void c_game_option_component_base::set_option_current_value_index(long);
-// public: bool c_game_engine_custom_variant::is_user_defined_option_locked(long) const;
-// public: long c_game_option_component_base::get_item_count(void) const;
-// public: wchar_t const * c_game_option_component_base::get_item_display_text(long) const;
-// public: wchar_t const * c_game_option_component_base::get_value_description(long) const;
-// public: long c_game_option_component_base::get_item_display_value(long) const;
-// protected: virtual void c_game_option_component_base::do_update(class c_cui_update_context *);
-// private: void c_game_option_component_base::update_data(void);
-// public: void c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::clear(void);
-// public: long c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::count(void) const;
-// public: class c_static_wchar_string<80> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::add_element(void);
-// public: class c_static_wchar_string<80> const & c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::operator[](long) const;
-// public: void c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::clear(void);
-// public: long c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::count(void) const;
-// public: class c_static_wchar_string<256> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::add_element(void);
-// public: class c_static_wchar_string<256> const & c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::operator[](long) const;
-// public: class c_static_wchar_string<80> const * c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::begin(void) const;
-// public: void c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::resize(long);
-// public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::new_element_index(void);
-// public: class c_static_wchar_string<80> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::get_element(long);
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::valid_index(long) const;
-// public: class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> >::get_super_class(void) const;
-// public: class c_static_wchar_string<256> const * c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::begin(void) const;
-// public: void c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::resize(long);
-// public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::new_element_index(void);
-// public: class c_static_wchar_string<256> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::get_element(long);
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::valid_index(long) const;
-// public: class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> >::get_super_class(void) const;
-// public: long c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::new_element_index(void);
-// private: class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::get_super_class(void);
-// public: class c_static_wchar_string<80> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::begin(void);
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::count(void) const;
-// public: static long s_static_array<class c_static_wchar_string<80>, 8>::get_count(void);
-// public: class c_static_wchar_string<80> const * s_static_array<class c_static_wchar_string<80>, 8>::begin(void) const;
-// public: long c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::new_element_index(void);
-// private: class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::get_super_class(void);
-// public: class c_static_wchar_string<256> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::begin(void);
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::count(void) const;
-// public: static long s_static_array<class c_static_wchar_string<256>, 8>::get_count(void);
-// public: class c_static_wchar_string<256> const * s_static_array<class c_static_wchar_string<256>, 8>::begin(void) const;
-// public: class c_static_wchar_string<80> * c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::begin(void);
-// public: class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> >::get_super_class(void);
-// public: class c_static_wchar_string<256> * c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::begin(void);
-// public: class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> >::get_super_class(void);
-// public: class c_static_wchar_string<80> * s_static_array<class c_static_wchar_string<80>, 8>::begin(void);
-// public: class c_static_wchar_string<256> * s_static_array<class c_static_wchar_string<256>, 8>::begin(void);
-// public: void c_static_wchar_string<80>::clear(void);
-// public: void c_static_wchar_string<80>::set_utf8(struct utf8const *);
-// public: wchar_t const * c_static_wchar_string<80>::print(wchar_t const *, ...);
-// public: static bool s_static_array<class c_static_wchar_string<80>, 8>::valid<long>(long);
-// public: static bool s_static_array<class c_static_wchar_string<256>, 8>::valid<long>(long);
+	m_option_name.clear();
+	m_item_names.clear();
+	m_item_descriptions.clear();
+	m_item_count = 0;
 
-//public: long c_game_option_component_base::get_option_current_value_index(void) const
-//{
-//    mangled_ppc("?get_option_current_value_index@c_game_option_component_base@@QBAJXZ");
-//};
+	if (custom_game_variant)
+	{
+		s_user_defined_option const *option = NULL;
+		if (m_option_index >= 0 && m_option_index < custom_game_variant->user_defined_option_count())
+		{
+			option = custom_game_variant->get_user_defined_option(m_option_index);
+		}
 
-//public: void c_game_option_component_base::set_option_current_value_index(long)
-//{
-//    mangled_ppc("?set_option_current_value_index@c_game_option_component_base@@QAAXJ@Z");
-//};
+		if (option)
+		{
+			m_numeric_option = option->is_ranged_option;
+			m_option_locked = custom_game_variant->is_user_defined_option_locked(m_option_index);
+			m_option_name.set_utf8(custom_game_variant->get_string(option->name_string_index));
+			m_option_description.set_utf8(custom_game_variant->get_string(option->description_string_index));
 
-//public: bool c_game_engine_custom_variant::is_user_defined_option_locked(long) const
-//{
-//    mangled_ppc("?is_user_defined_option_locked@c_game_engine_custom_variant@@QBA_NJ@Z");
-//};
+			if (m_numeric_option)
+			{
+				m_item_count = int_max(0, option->values[1].value - option->values[0].value);
+			}
+			else
+			{
+				m_item_count = option->values.count();
+				for (long value_index = 0; value_index < option->values.count(); value_index++)
+				{
+					utf8 const *value_name = custom_game_variant->get_string(option->values[value_index].name_string_index);
+					utf8 const *value_description = custom_game_variant->get_string(option->values[value_index].description_string_index);
 
-//public: long c_game_option_component_base::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_game_option_component_base@@QBAJXZ");
-//};
-
-//public: wchar_t const * c_game_option_component_base::get_item_display_text(long) const
-//{
-//    mangled_ppc("?get_item_display_text@c_game_option_component_base@@QBAPB_WJ@Z");
-//};
-
-//public: wchar_t const * c_game_option_component_base::get_value_description(long) const
-//{
-//    mangled_ppc("?get_value_description@c_game_option_component_base@@QBAPB_WJ@Z");
-//};
-
-//public: long c_game_option_component_base::get_item_display_value(long) const
-//{
-//    mangled_ppc("?get_item_display_value@c_game_option_component_base@@QBAJJ@Z");
-//};
-
-//protected: virtual void c_game_option_component_base::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_game_option_component_base@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//private: void c_game_option_component_base::update_data(void)
-//{
-//    mangled_ppc("?update_data@c_game_option_component_base@@AAAXXZ");
-//};
-
-//public: void c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@QAAXXZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@QBAJXZ");
-//};
-
-//public: class c_static_wchar_string<80> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::add_element(void)
-//{
-//    mangled_ppc("?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@QAAAAV?$c_static_wchar_string@$0FA@@@XZ");
-//};
-
-//public: class c_static_wchar_string<80> const & c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@QBAABV?$c_static_wchar_string@$0FA@@@J@Z");
-//};
-
-//public: void c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@QAAXXZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@QBAJXZ");
-//};
-
-//public: class c_static_wchar_string<256> & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::add_element(void)
-//{
-//    mangled_ppc("?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@QAAAAV?$c_static_wchar_string@$0BAA@@@XZ");
-//};
-
-//public: class c_static_wchar_string<256> const & c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@QBAABV?$c_static_wchar_string@$0BAA@@@J@Z");
-//};
-
-//public: class c_static_wchar_string<80> const * c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@QBAPBV?$c_static_wchar_string@$0FA@@@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::resize(long)
-//{
-//    mangled_ppc("?resize@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@QAAXJ@Z");
-//};
-
-//public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@QAAJXZ");
-//};
-
-//public: class c_static_wchar_string<80> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@QAAPAV?$c_static_wchar_string@$0FA@@@J@Z");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@QBA_NJ@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@@@QBAPBV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@XZ");
-//};
-
-//public: class c_static_wchar_string<256> const * c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@QBAPBV?$c_static_wchar_string@$0BAA@@@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::resize(long)
-//{
-//    mangled_ppc("?resize@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@QAAXJ@Z");
-//};
-
-//public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@QAAJXZ");
-//};
-
-//public: class c_static_wchar_string<256> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@QAAPAV?$c_static_wchar_string@$0BAA@@@J@Z");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@QBA_NJ@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@@@QBAPBV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@XZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@QAAJXZ");
-//};
-
-//private: class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@AAAPAV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@XZ");
-//};
-
-//public: class c_static_wchar_string<80> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@QAAPAV?$c_static_wchar_string@$0FA@@@XZ");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>, class c_static_wchar_string<80> >::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@V?$c_static_wchar_string@$0FA@@@@@QBAJXZ");
-//};
-
-//public: static long s_static_array<class c_static_wchar_string<80>, 8>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@V?$c_static_wchar_string@$0FA@@@$07@@SAJXZ");
-//};
-
-//public: class c_static_wchar_string<80> const * s_static_array<class c_static_wchar_string<80>, 8>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$s_static_array@V?$c_static_wchar_string@$0FA@@@$07@@QBAPBV?$c_static_wchar_string@$0FA@@@XZ");
-//};
-
-//public: long c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@QAAJXZ");
-//};
-
-//private: class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@AAAPAV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@XZ");
-//};
-
-//public: class c_static_wchar_string<256> * c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@QAAPAV?$c_static_wchar_string@$0BAA@@@XZ");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>, class c_static_wchar_string<256> >::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@V?$c_static_wchar_string@$0BAA@@@@@QBAJXZ");
-//};
-
-//public: static long s_static_array<class c_static_wchar_string<256>, 8>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@V?$c_static_wchar_string@$0BAA@@@$07@@SAJXZ");
-//};
-
-//public: class c_static_wchar_string<256> const * s_static_array<class c_static_wchar_string<256>, 8>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$s_static_array@V?$c_static_wchar_string@$0BAA@@@$07@@QBAPBV?$c_static_wchar_string@$0BAA@@@XZ");
-//};
-
-//public: class c_static_wchar_string<80> * c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@QAAPAV?$c_static_wchar_string@$0FA@@@XZ");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<80>, 8> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@@@QAAPAV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0FA@@@$07@@XZ");
-//};
-
-//public: class c_static_wchar_string<256> * c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@QAAPAV?$c_static_wchar_string@$0BAA@@@XZ");
-//};
-
-//public: class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> * c_recursive_template_pattern<class c_static_sized_dynamic_array<class c_static_wchar_string<256>, 8> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@@@QAAPAV?$c_static_sized_dynamic_array@V?$c_static_wchar_string@$0BAA@@@$07@@XZ");
-//};
-
-//public: class c_static_wchar_string<80> * s_static_array<class c_static_wchar_string<80>, 8>::begin(void)
-//{
-//    mangled_ppc("?begin@?$s_static_array@V?$c_static_wchar_string@$0FA@@@$07@@QAAPAV?$c_static_wchar_string@$0FA@@@XZ");
-//};
-
-//public: class c_static_wchar_string<256> * s_static_array<class c_static_wchar_string<256>, 8>::begin(void)
-//{
-//    mangled_ppc("?begin@?$s_static_array@V?$c_static_wchar_string@$0BAA@@@$07@@QAAPAV?$c_static_wchar_string@$0BAA@@@XZ");
-//};
-
-//public: void c_static_wchar_string<80>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_static_wchar_string@$0FA@@@QAAXXZ");
-//};
-
-//public: void c_static_wchar_string<80>::set_utf8(struct utf8const *)
-//{
-//    mangled_ppc("?set_utf8@?$c_static_wchar_string@$0FA@@@QAAXPBUutf8@@@Z");
-//};
-
-//public: wchar_t const * c_static_wchar_string<80>::print(wchar_t const *, ...)
-//{
-//    mangled_ppc("?print@?$c_static_wchar_string@$0FA@@@QAAPB_WPB_WZZ");
-//};
-
-//public: static bool s_static_array<class c_static_wchar_string<80>, 8>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@V?$c_static_wchar_string@$0FA@@@$07@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<class c_static_wchar_string<256>, 8>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@V?$c_static_wchar_string@$0BAA@@@$07@@SA_NJ@Z");
-//};
-
+					if (value_name && value_name->character != 0)
+					{
+						m_item_names.add_element().set_utf8(value_name);
+					}
+					else
+					{
+						m_item_names.add_element().print(L"%d", option->values[value_index].value);
+					}
+					m_item_descriptions.add_element().set_utf8(value_description ? value_description : reinterpret_cast<utf8 const *>(""));
+				}
+			}
+		}
+	}
+}

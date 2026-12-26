@@ -7,6 +7,7 @@
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\interface\cui\animation\cui_animated_value.h"
 #include "omaha\interface\cui\cui_component.h"
+#include "omaha\interface\cui\cui_object_component.h"
 #include "omaha\math\color_math.h"
 
 /* ---------- constants */
@@ -14,7 +15,7 @@
 /* ---------- definitions */
 
 class c_cui_widget :
-    public c_cui_component
+    public c_cui_object_component
 {
 public:
     bool is_enabled(void) const;
@@ -23,11 +24,7 @@ public:
     void get_tint_color(argb_color * out_tint_color) const;
 
 protected:
-    void * m_property_table;
-    void * m_widget_flags;
-    long m_widget_state;
-    long m_widget_layer;
-    long m_widget_padding[2];
+    long m_widget_flags;
     c_cui_animated_value<argb_color> m_tint_color;
     c_cui_animated_value<float> m_opacity;
 };

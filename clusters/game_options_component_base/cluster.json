@@ -1,0 +1,178 @@
+{
+  "cluster": "game_options_component_base",
+  "description": "Base CUI component that lists a custom game variant's visible user-defined options and gets/sets fire teams and score to win through the game settings pipe; plus 9 network_session_parameter mask initializers from the included header (23 functions, 4556 B .text)",
+  "tus": [
+    "src/source/interfacelib/game_options_component_base.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/game_options_component_base.h",
+    "src/source/omaha/game/game_engine_variant.h",
+    "src/source/omaha/interface/components/game_settings_pipe_component.h",
+    "src/source/omaha/interface/cui/cui_component.h",
+    "src/source/omaha/interface/cui/cui_object_component.h",
+    "src/source/omaha/interface/cui/cui_binding_scope.h"
+  ],
+  "functions": [
+    {
+      "name": "c_game_options_component_base::do_update",
+      "symbol": "?do_update@c_game_options_component_base@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84BD8F48",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::update_items",
+      "symbol": "?update_items@c_game_options_component_base@@IAAXXZ",
+      "rva": "0x84BD8F90",
+      "size_bytes": 452,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_engine_custom_variant::is_user_defined_option_hidden",
+      "symbol": "?is_user_defined_option_hidden@c_game_engine_custom_variant@@QBA_NJ@Z",
+      "rva": "0x84BD9158",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::get_item_count",
+      "symbol": "?get_item_count@c_game_options_component_base@@QBAJXZ",
+      "rva": "0x84BD9198",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::get_item_option_id",
+      "symbol": "?get_item_option_id@c_game_options_component_base@@QBAJJ@Z",
+      "rva": "0x84BD91A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::get_item_enabled",
+      "symbol": "?get_item_enabled@c_game_options_component_base@@QBA_NJ@Z",
+      "rva": "0x84BD91E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::are_teams_enabled",
+      "symbol": "?are_teams_enabled@c_game_options_component_base@@QBA_NXZ",
+      "rva": "0x84BD9218",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::set_teams_enabled",
+      "symbol": "?set_teams_enabled@c_game_options_component_base@@QAAX_N@Z",
+      "rva": "0x84BD92F0",
+      "size_bytes": 412,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::get_score_to_win",
+      "symbol": "?get_score_to_win@c_game_options_component_base@@QBAJXZ",
+      "rva": "0x84BD9490",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "c_game_options_component_base::set_score_to_win",
+      "symbol": "?set_score_to_win@c_game_options_component_base@@QAAXJ@Z",
+      "rva": "0x84BD9568",
+      "size_bytes": 444,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "?get_count@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@SAJXZ",
+      "symbol": "?get_count@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@SAJXZ",
+      "rva": "0x84BD9728",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@QAAAAUs_game_option@c_game_options_component_base@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@QAAAAUs_game_option@c_game_options_component_base@@J@Z",
+      "rva": "0x84BD9730",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@QBAABUs_game_option@c_game_options_component_base@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@QBAABUs_game_option@c_game_options_component_base@@J@Z",
+      "rva": "0x84BD97B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "??$valid@J@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@SA_NJ@Z",
+      "symbol": "??$valid@J@?$s_static_array@Us_game_option@c_game_options_component_base@@$0BA@@@SA_NJ@Z",
+      "rva": "0x84BD9840",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x851031F8",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85103298",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x851032C8",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x851034A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x851034C0",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85103840",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85103970",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85103988",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x851039F8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp"
+    }
+  ]
+}

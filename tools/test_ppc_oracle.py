@@ -31,7 +31,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from ppc_coff_oracle import read_coff, verify_function  # noqa: E402
+from ppc_coff_oracle import bounded_leaf_extent, read_coff, read_coff_weak_aliases, verify_function  # noqa: E402
 from verify_all import compile_tu, load_verified_context  # noqa: E402
 
 
@@ -830,10 +830,93 @@ void *force_sync_inst(c_synchronized_pointer<c_tag_resource_cache_thread_lock_lo
         if not ok14:
             failures.append(f"Test 14: {r14_pos}")
 
+        # Test 15: (o) merged_<VA> ICF scalar deleting dtor (??_G) + weak-external (??_E) vtable slot
+        # Self-contained compile matching c_buffered_custom_bitmap_widget::~c_buffered_custom_bitmap_widget scalar deleting dtor
+        wk_src = r'''
+class c_buffered_custom_bitmap_widget {
+public:
+    virtual ~c_buffered_custom_bitmap_widget(void);
+    long m_dummy;
+};
+c_buffered_custom_bitmap_widget::~c_buffered_custom_bitmap_widget(void) {}
+void *force_vtable_emit(void) { return 0; }
+'''
+        wk_coff = _compile_snippet(main_root, ctx, tmp_dir, "weak_dtor_test", wk_src)
+        wk_uk = [k for k in splits if k.endswith("/buffered_custom_bitmap_widget.cpp")][0]
+        wk_va = 0x84BCCEB0
+        wk_sym = "merged_84BCCEB0"
+        wk_aliases = read_coff_weak_aliases(wk_coff)
+        r15_pos = verify_function(pe, splits, anchors, sorted_vas, wk_uk, wk_coff, wk_sym, wk_va)
+        _, wk_syms, _ = read_coff(wk_coff)
+        g_off, g_sec = next((val, sec) for _, (nm, val, sec, k) in wk_syms.items() if nm == "??_Gc_buffered_custom_bitmap_widget@@UAAPAXI@Z" and sec > 0 and k == 0x20)
+        wk_coff_flip = _patch_coff_section_word(wk_coff, g_sec, g_off + 0x20, 0x00000001)
+        r15_neg_flip = verify_function(pe, splits, anchors, sorted_vas, wk_uk, wk_coff_flip, wk_sym, wk_va)
+        wk_coff_swap = _patch_coff_rel24_symbol(wk_coff, g_sec, "??1c_buffered_custom_bitmap_widget@@UAA@XZ", "??3@YAXPAX@Z")
+        r15_neg_swap = verify_function(pe, splits, anchors, sorted_vas, wk_uk, wk_coff_swap, wk_sym, wk_va)
+        ok15 = (
+            bool(wk_aliases)
+            and r15_pos["match_status"] == "BYTE_MATCH"
+            and r15_pos["size_bytes"] == 72
+            and (not r15_neg_flip["byte_match"])
+            and (not r15_neg_swap["byte_match"])
+        )
+        print(f"[TEST 15: (o) merged_??_G + weak ??_E    ] {'PASS' if ok15 else 'FAIL'} -> pos={r15_pos['match_status']}, flip={r15_neg_flip['match_status']}, swap={r15_neg_swap['match_status']}")
+        if not ok15:
+            failures.append(f"Test 15: aliases={wk_aliases} pos={r15_pos} flip={r15_neg_flip} swap={r15_neg_swap}")
+
+        # Test 16: (p) bounded_leaf_extent srad/srd/sld/sradi/neg/mtmsrd + negative unknown op=31 xop
+        leaf_checks = [
+            ("D3DTag_SubsetMask_A", 0x826D6AE8, 0x826D6B48, 92),
+            ("D3DTag_SubsetMask_B", 0x82FC4940, 0x82FC49A0, 92),
+            ("extract_high_long", 0x833E6860, 0x833E6878, 20),
+            ("sync_ptr_set", 0x836E4660, 0x836E46A0, 60),
+            ("cui_unique_ptr_neg", 0x849CF158, 0x849CF178, 28),
+        ]
+        leaf_ok = True
+        for _, lva, lstop, lexp in leaf_checks:
+            lraw, _ = pe.read_span(".text", lva, lstop)
+            if bounded_leaf_extent(lraw, 0, len(lraw)) != lexp:
+                leaf_ok = False
+        # Unknown op=31 xop (e.g. xop=1022) must return None
+        bad_xop_raw = struct.pack(">2I", (31 << 26) | (1022 << 1), 0x4E800020)
+        leaf_neg_ok = bounded_leaf_extent(bad_xop_raw, 0, len(bad_xop_raw)) is None
+        ok16 = leaf_ok and leaf_neg_ok
+        print(f"[TEST 16: (p) Leaf srad/srd/sradi/mtmsrd ] {'PASS' if ok16 else 'FAIL'} -> pos={leaf_ok}, neg={leaf_neg_ok}")
+        if not ok16:
+            failures.append(f"Test 16: pos={leaf_ok} neg={leaf_neg_ok}")
+
+        # Test 17: (q) bctr (0x4E800420) vcall thunk positive + bctrl (0x4E800421) negative
+        bctr_raw, _ = pe.read_span(".text", 0x836B4740, 0x836B4750)
+        bctrl_raw = struct.pack(">4I", 0x81830000, 0x816C001C, 0x7D6903A6, 0x4E800421)
+        ok17 = bounded_leaf_extent(bctr_raw, 0, 16) == 16 and bounded_leaf_extent(bctrl_raw, 0, 16) is None
+        print(f"[TEST 17: (q) bctr thunk vs bctrl reject ] {'PASS' if ok17 else 'FAIL'} -> bctr={bounded_leaf_extent(bctr_raw, 0, 16)}, bctrl={bounded_leaf_extent(bctrl_raw, 0, 16)}")
+        if not ok17:
+            failures.append(f"Test 17: bctr/bctrl check failed")
+
+        # Test 18: (r) Duplicate .rdata __real@ literal (non-anchored identical PE copy) + 1-bit flip reject
+        dup_src = r'''
+float get_eps(void) { return 0.001f; }
+'''
+        dup_coff = _compile_snippet(main_root, ctx, tmp_dir, "dup_real_test", dup_src)
+        _, dup_syms, _ = read_coff(dup_coff)
+        dup_off, dup_sec = next((val, sec) for _, (nm, val, sec, k) in dup_syms.items() if nm == "?get_eps@@YAMXZ" and sec > 0 and k == 0x20)
+        # Rebase a synthetic PE copy check by pointing a temp function check at real PE .rdata 0x82002118
+        # (non-anchored duplicate of 0.001f, while anchors['__real@3a83126f'] only lists 0x82011bdc)
+        from ppc_coff_oracle import _verify_local_coff_payload, extract_coff_function
+        dup_fn = extract_coff_function(dup_coff, "?get_eps@@YAMXZ")
+        ok18_pos, msg18_pos = _verify_local_coff_payload(pe, dup_fn, anchors, "__real@3a83126f", 0, 0x82002118, [], False)
+        dup_coff_bad = _patch_coff_rdata_bytes(dup_coff, struct.pack(">f", 0.001), struct.pack(">I", 0x3A83126E))
+        dup_fn_bad = extract_coff_function(dup_coff_bad, "?get_eps@@YAMXZ")
+        ok18_neg, msg18_neg = _verify_local_coff_payload(pe, dup_fn_bad, anchors, "__real@3a83126f", 0, 0x82002118, [], False)
+        ok18 = ok18_pos and (not ok18_neg) and ("MISMATCH" in msg18_neg)
+        print(f"[TEST 18: (r) Dup .rdata __real@ pos/neg ] {'PASS' if ok18 else 'FAIL'} -> pos={ok18_pos}, neg={ok18_neg} ({msg18_neg})")
+        if not ok18:
+            failures.append(f"Test 18: pos={ok18_pos}:{msg18_pos} neg={ok18_neg}:{msg18_neg}")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (16/16 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (20/20 positive & negative-control assertions verified)")
     return 0
 
 

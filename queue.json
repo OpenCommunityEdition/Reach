@@ -3408,7 +3408,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84AA62E0",
       "rva": "0x84AA62E0",
-      "reason": "The only frozen name at 0x84AA62E0 (72 B) is merged_84AA62E0. XDK 9328 /Od emits the 72 B scalar deleting destructor as ??_Gc_film_control_pad_options_component@@UAAPAXI@Z, with vtable slot 0 using weak external ??_Ec_film_control_pad_options_component@@UAAPAXI@Z (COFF #37 → #36). The oracle finds zero definitions for merged_84AA62E0 and rejects the slot against PE 0x84AA62E0 at copy constructor 0x84AA6328+0x20 (148 B) and destructor 0x84AA63C0+0x10 (84 B)."
+      "reason": "The only frozen name at 0x84AA62E0 (72 B) is merged_84AA62E0. XDK 9328 /Od emits the 72 B scalar deleting destructor as ??_Gc_film_control_pad_options_component@@UAAPAXI@Z, with vtable slot 0 using weak external ??_Ec_film_control_pad_options_component@@UAAPAXI@Z (COFF #37 \u2192 #36). The oracle finds zero definitions for merged_84AA62E0 and rejects the slot against PE 0x84AA62E0 at copy constructor 0x84AA6328+0x20 (148 B) and destructor 0x84AA63C0+0x10 (84 B)."
     },
     {
       "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp",
@@ -3898,7 +3898,7 @@
       "category": "split_boundary",
       "blocked_function": "?update@c_file_browser_pipe@@QAAXPAVc_cui_update_context@@@Z",
       "rva": "0x84A8C588",
-      "reason": "c_file_browser_pipe::update (VA 0x84A8C588, image-relative 0x02A8C588) compiles to 828/828 B. The frozen oracle verifies 21 relocations but rejects the three REFHI/REFLO pairs at +0x44/+0x48, +0x50/+0x54 and +0x5C/+0x60 for the one-shot warning counter (two loads and one store). Its target 0x86D10B3C has only lbl_86D10B3C, belongs to expression_component.cpp and is four bytes before this TU’s uninitialized .data range [0x86D10B40,0x86D10BB0). No named local BSS anchor exists and the PE fallback is disabled by the TU split."
+      "reason": "c_file_browser_pipe::update (VA 0x84A8C588, image-relative 0x02A8C588) compiles to 828/828 B. The frozen oracle verifies 21 relocations but rejects the three REFHI/REFLO pairs at +0x44/+0x48, +0x50/+0x54 and +0x5C/+0x60 for the one-shot warning counter (two loads and one store). Its target 0x86D10B3C has only lbl_86D10B3C, belongs to expression_component.cpp and is four bytes before this TU\u2019s uninitialized .data range [0x86D10B40,0x86D10BB0). No named local BSS anchor exists and the PE fallback is disabled by the TU split."
     },
     {
       "tu_file": "src/source/omaha/interface/components/paginator_data_component.cpp",
@@ -4185,7 +4185,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x827636F0",
-      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent’s accepted XO list. The next symbol at +0x60 provides an upper bound only."
+      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent\u2019s accepted XO list. The next symbol at +0x60 provides an upper bound only."
     },
     {
       "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp",
@@ -4227,7 +4227,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x8278EAA8",
-      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent’s accepted XO list. The next symbol at +0x60 provides an upper bound only."
+      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent\u2019s accepted XO list. The next symbol at +0x60 provides an upper bound only."
     },
     {
       "tu_file": "src/source/omaha/render/render_rain_sheets.cpp",
@@ -4297,7 +4297,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x82DB28E0",
-      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent’s accepted XO list. The next symbol at +0x60 provides an upper bound only."
+      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent\u2019s accepted XO list. The next symbol at +0x60 provides an upper bound only."
     },
     {
       "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp",
@@ -15130,50 +15130,13 @@
     }
   ],
   "purviews": {
-    "claude_local_purview": {
-      "owner": "Codex",
-      "libraries": [
-        "source/omaha/tag_files/",
-        "source/omaha/animations/",
-        "source/omaha/hs/",
-        "source/omaha/sound/",
-        "source/omaha/physics/",
-        "source/omaha/saved_games/",
-        "source/omaha/gpu_particle/",
-        "source/omaha/render_methods/",
-        "source/omaha/bitmaps/",
-        "source/foundation/baselib/",
-        "source/foundation/threadlib/",
-        "source/omaha/networking/",
-        "source/networkinglib/",
-        "source/omaha/game/",
-        "source/omaha/simulation/"
-      ]
-    },
-    "claude_remote_purview": {
-      "owner": "remote Claude #2 (X:\\Reachwork\\)",
-      "libraries": [
-        "source/interfacelib/",
-        "source/omaha/scenario/",
-        "source/omaha/math/",
-        "source/omaha/cutscene/",
-        "source/omaha/geometry/",
-        "source/omaha/memory/",
-        "source/omaha/items/",
-        "source/omaha/structures/",
-        "source/omaha/sky_atm/",
-        "source/omaha/devices/",
-        "source/omaha/bink/",
-        "source/omaha/toolbox/",
-        "source/omaha/weather/"
-      ]
-    },
     "antigravity_purview": {
-      "owner": "Codex",
-      "note": "Everything outside claude_local_purview and claude_remote_purview"
+      "owner": "Antigravity (unified full-repo)",
+      "libraries": [],
+      "note": "Consolidated full-repo ownership (claude_local_purview, claude_remote_purview, and antigravity_purview merged into Antigravity)."
     },
     "chatgpt_purview": {
-      "owner": "ChatGPT",
+      "owner": "Antigravity (consolidated)",
       "libraries": [
         "source/omaha/motor/",
         "source/omaha/cseries/",
@@ -15185,7 +15148,7 @@
         "source/omaha/decorators/",
         "source/omaha/creatures/"
       ],
-      "note": "70 TUs / ~654.5 KB disjoint purview carved out of antigravity_purview"
+      "note": "Historical carving only; consolidated under Antigravity per user directive."
     }
   }
 }

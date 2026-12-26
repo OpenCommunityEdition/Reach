@@ -149,6 +149,7 @@ class COFFFunction:
     sym_by_name: dict[str, list[tuple[int, int, int]]]
     reloc_sym_defs: dict[int, tuple[int, int, int]] | None = None
     symbols: dict[int, tuple[str, int, int, int]] | None = None
+    weak_aliases: dict[int, int] | None = None
 
 
 def read_coff(data: bytes) -> tuple[list[COFFSection], dict[int, tuple[str, int, int, int]], dict[int, int]]:
@@ -196,6 +197,24 @@ def read_coff(data: bytes) -> tuple[list[COFFSection], dict[int, tuple[str, int,
     return sections, symbols, func_aux_sizes
 
 
+def read_coff_weak_aliases(data: bytes) -> dict[int, int]:
+    """Return COFF weak-external (storage_class=105) symbol index -> alias tag_index map."""
+    machine, _, _, sym_off, sym_count, opt_size, _ = struct.unpack_from("<HHIIIHH", data)
+    if machine != 0x1F2 or opt_size != 0:
+        return {}
+    weak_aliases: dict[int, int] = {}
+    idx = 0
+    while idx < sym_count:
+        off = sym_off + idx * 18
+        _, sec, _, storage, aux = struct.unpack_from("<IhHBB", data, off + 8)
+        if sec == 0 and storage == 105 and aux >= 1:
+            tag_index, _ = struct.unpack_from("<II", data, off + 18)
+            if tag_index < sym_count:
+                weak_aliases[idx] = tag_index
+        idx += aux + 1
+    return weak_aliases
+
+
 def bounded_leaf_extent(
     buf: bytes,
     start: int,
@@ -222,7 +241,7 @@ def bounded_leaf_extent(
             return None
         seen.add(off)
         kinds = reloc_kinds_by_off.get(off, set())
-        if word == 0x4E800020:  # blr
+        if word == 0x4E800020 or word == 0x4E800420:  # blr or bctr (vcall tail thunk; rejects bctrl=0x4E800421)
             if kinds:
                 return None
             returned = True
@@ -239,7 +258,14 @@ def bounded_leaf_extent(
         elif op == 31:
             # Extended ALU / shifts / sync / atomics / cache / SPR / cmp / loads/stores
             xop = (word >> 1) & 0x3FF
-            if xop in (444, 28, 60, 124, 316, 412, 476, 26, 24, 536, 792, 824, 922, 954, 986, 266, 40, 10, 8, 136, 138, 200, 202, 235, 75, 491, 459, 457, 0, 32, 371, 339, 467, 19, 144, 23, 87, 151, 215, 279, 343, 407, 535, 599, 663, 727, 21, 149, 20, 52, 83, 84, 86, 116, 131, 150, 163, 214, 246, 278, 598, 694, 726, 854, 1014):
+            if xop in (
+                444, 28, 60, 124, 316, 412, 476,
+                26, 24, 27, 536, 539, 792, 794, 824, 826, 827, 922, 954, 986,
+                266, 40, 104, 10, 8, 136, 138, 200, 202, 235, 75, 491, 459, 457,
+                0, 32, 371, 339, 467, 19, 144,
+                23, 87, 151, 215, 279, 343, 407, 534, 535, 599, 662, 663, 727, 790, 918,
+                21, 149, 20, 52, 83, 84, 86, 116, 131, 150, 163, 178, 214, 246, 278, 598, 694, 726, 854, 1014,
+            ):
                 pass
             else:
                 return None
@@ -286,7 +312,7 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
         if psec.name != ".pdata":
             continue
         for roff, rsym, rkind in psec.relocations:
-            if rsym == sym_idx and rkind == REL_ADDR32 and roff % 8 == 0 and roff + 8 <= len(psec.data):
+            if (rsym == sym_idx or (symbols[rsym][2] == 0 and symbols[rsym][0] == symbol)) and rkind == REL_ADDR32 and roff % 8 == 0 and roff + 8 <= len(psec.data):
                 addend, packed = struct.unpack_from(">II", psec.data, roff)
                 if addend == 0 and (packed & 0x40000000):
                     ulen = ((packed >> 8) & 0x3FFFFF) * 4
@@ -355,6 +381,7 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
         sym_by_name=sym_by_name,
         reloc_sym_defs=reloc_sym_defs,
         symbols=symbols,
+        weak_aliases=read_coff_weak_aliases(coff_bytes),
     )
 
 
@@ -482,19 +509,20 @@ def _verify_unanchored_local_text_ref(
     r_sec: int,
     cand_ptr_addend: int,
     pe_ptr_val: int,
+    max_probe_len: int = 16,
 ) -> tuple[bool, str]:
-    """Verify an unanchored local .text pointer target (e.g. static/unnamed thunk in vtable)."""
+    """Verify an unanchored local .text pointer target (e.g. static/unnamed thunk or merged ??_G dtor)."""
     if cand_ptr_addend != 0 or pe_ptr_val % 4 != 0 or r_val % 4 != 0:
         return False, f"unaligned/nonzero addend unanchored .text target ({pe_ptr_val:#x})"
     r_lsec = cand.sections[r_sec - 1]
     if r_val + 4 > len(r_lsec.data):
         return False, f"COFF .text offset {r_val:#x} out of bounds"
-    # Verify non-relocated leading instruction words up to next symbol or 16 bytes
+    # Verify non-relocated instruction words up to next symbol or max_probe_len bytes
     next_off = min(
         (v for v_list in cand.sym_by_name.values() for v, s, _ in v_list if s == r_sec and v > r_val),
         default=len(r_lsec.data),
     )
-    probe_len = min(next_off - r_val, 16)
+    probe_len = min(next_off - r_val, max_probe_len)
     probe_len -= probe_len % 4
     if probe_len < 4:
         return False, f"unanchored .text span too small ({probe_len}B)"
@@ -750,10 +778,54 @@ def _verify_local_coff_payload(
                         f"MISMATCH ({msg_nested})"
                     )
         elif not anchor_ok:
-            return False, (
-                f"local {lsec.name} reloc +{rel_local_off:#x} '{r_name}' "
-                f"MISMATCH (pe={pe_ptr_val:#x})"
-            )
+            # Resolve COFF weak-external alias (scl=105, e.g. ??_E -> ??_G scalar deleting destructor)
+            weak_ok = False
+            weak_detail = ""
+            if cand.weak_aliases and rsym_idx in cand.weak_aliases:
+                cur_idx = rsym_idx
+                seen_weak: set[int] = set()
+                while cur_idx in cand.weak_aliases and cur_idx not in seen_weak:
+                    seen_weak.add(cur_idx)
+                    cur_idx = cand.weak_aliases[cur_idx]
+                if cand.symbols and cur_idx in cand.symbols:
+                    a_name, a_val, a_sec, _ = cand.symbols[cur_idx]
+                    atmap = anchors.get(a_name, {})
+                    if any(((tv + signed(cand_ptr_addend, 32)) & MASK_ADDRESS) == pe_ptr_val for tv in atmap):
+                        weak_ok = True
+                    else:
+                        # Follow duplicate defined symbol sharing exact alias name (e.g. COMDAT ??_G in sec>0)
+                        local_txt_defs = [
+                            (dv, ds)
+                            for dv, ds, dk in cand.sym_by_name.get(a_name, [])
+                            if ds > 0
+                            and (
+                                (cand.sections[ds - 1].characteristics & 0x00000020)
+                                or cand.sections[ds - 1].name == ".text"
+                                or cand.sections[ds - 1].name.startswith(".text$")
+                            )
+                        ]
+                        if a_sec > 0 and (a_val, a_sec) not in local_txt_defs:
+                            al_sec = cand.sections[a_sec - 1]
+                            if (al_sec.characteristics & 0x00000020) or al_sec.name == ".text" or al_sec.name.startswith(".text$"):
+                                local_txt_defs.insert(0, (a_val, a_sec))
+                        if local_txt_defs and pe.find_section_for_va(pe_ptr_val) == ".text" and not atmap:
+                            dv, ds = local_txt_defs[0]
+                            ok_wk, msg_wk = _verify_unanchored_local_text_ref(
+                                pe, cand, dv, ds, cand_ptr_addend, pe_ptr_val, max_probe_len=256
+                            )
+                            if ok_wk:
+                                weak_ok = True
+                            else:
+                                weak_detail = f" (weak alias '{a_name}': {msg_wk})"
+                        elif atmap:
+                            weak_detail = f" (weak alias '{a_name}' anchor mismatch)"
+                        else:
+                            weak_detail = f" (weak alias '{a_name}' unanchored with no local .text def)"
+            if not weak_ok:
+                return False, (
+                    f"local {lsec.name} reloc +{rel_local_off:#x} '{r_name}' "
+                    f"MISMATCH (pe={pe_ptr_val:#x}){weak_detail}"
+                )
 
         for k in range(4):
             rel_covered[rel_local_off + k] = True
@@ -822,6 +894,34 @@ def verify_function(
             "body_hash": None,
             "reason": "PE span contains zero-fill",
         }
+
+    # Resolve linker-renamed ICF scalar deleting destructor symbols (`merged_<VA>`)
+    # strictly against an unanchored local `??_G` COFF definition whose bytes & relocs
+    # match the PE target at `target_va` 100.0% exactly.
+    if re.fullmatch(r"merged_[0-9A-Fa-f]{8}", symbol) and int(symbol[7:], 16) == target_va:
+        _, raw_syms, _ = read_coff(coff_bytes)
+        if not any(nm == symbol and s > 0 and k == 0x20 for _, (nm, _, s, k) in raw_syms.items()):
+            g_cands = sorted(set(
+                nm for _, (nm, _, s, k) in raw_syms.items()
+                if s > 0 and k == 0x20 and nm.startswith("??_G") and nm not in anchors
+            ))
+            exact_hits = []
+            for g_sym in g_cands:
+                # Re-run strict verification with temporary anchor bound solely to target_va
+                temp_anchors = dict(anchors)
+                temp_anchors[g_sym] = {target_va: 0}
+                g_res = verify_function(
+                    pe, splits, temp_anchors, sorted_func_vas,
+                    unit_key, coff_bytes, g_sym, target_va,
+                    near_match_threshold_pct=near_match_threshold_pct,
+                )
+                if g_res["match_status"] == "BYTE_MATCH":
+                    exact_hits.append(g_res)
+            if exact_hits and len({h["body_hash"] for h in exact_hits}) == 1:
+                best = dict(exact_hits[0])
+                best["symbol"] = symbol
+                best["reason"] = f"{best['reason']} [via {exact_hits[0]['symbol']}]"
+                return best
 
     try:
         cand = extract_coff_function(coff_bytes, symbol)
@@ -949,7 +1049,8 @@ def verify_function(
                     pe, cand, anchors, target_name, cand_addend, pe_eff,
                     data_spans, has_unit_data_split, cand_sym_def=sym_def,
                 )
-                if ok_loc and (not tmap or anchor_ok):
+                is_dup_real = target_name.startswith("__real@") and pe.find_section_for_va(pe_eff) == ".rdata"
+                if ok_loc and (not tmap or anchor_ok or is_dup_real):
                     resolved_cand[wi] = pw
                     resolved_cand[lwi] = lpw
                     masks[wi] = MASK_IMMEDIATE

@@ -1,0 +1,131 @@
+{
+  "cluster": "array",
+  "description": "dynamic_array container: sort compare, new, inplace memory, resize/resize_fill, realloc, actual_count, delete, add/insert/delete element, swap, total size + std::swap<dynamic_array*> (17 functions, 8364 B .text)",
+  "tus": [
+    "src/source/omaha/memory/array.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/array.h"
+  ],
+  "functions": [
+    {
+      "name": "map_sort_compare_function",
+      "symbol": "?map_sort_compare_function@@YA_NJJPBX@Z",
+      "rva": "0x82F5C768",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_new",
+      "symbol": "?dynamic_array_new@@YAXPAUdynamic_array@@J@Z",
+      "rva": "0x82F5C9C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_new",
+      "symbol": "?dynamic_array_new@@YAXPAUdynamic_array@@JPAXJ@Z",
+      "rva": "0x82F5CA00",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_inplace_memory_add",
+      "symbol": "?dynamic_array_inplace_memory_add@@YAXPAUdynamic_array@@PAXJ@Z",
+      "rva": "0x82F5CB00",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_resize",
+      "symbol": "?dynamic_array_resize@@YA_NPAUdynamic_array@@J@Z",
+      "rva": "0x82F5CBE0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_resize_no_fill",
+      "symbol": "?dynamic_array_resize_no_fill@@YA_NPAUdynamic_array@@J@Z",
+      "rva": "0x82F5CC18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_resize_fill",
+      "symbol": "?dynamic_array_resize_fill@@YA_NPAUdynamic_array@@JJ@Z",
+      "rva": "0x82F5CC50",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_resize_fill",
+      "symbol": "?dynamic_array_resize_fill@@YA_NPAUdynamic_array@@JJ_N@Z",
+      "rva": "0x82F5CC90",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_realloc",
+      "symbol": "?dynamic_array_realloc@@YAPAXPAUdynamic_array@@J@Z",
+      "rva": "0x82F5CF58",
+      "size_bytes": 1152,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_actual_count",
+      "symbol": "?dynamic_array_actual_count@@YAJJ@Z",
+      "rva": "0x82F5D3D8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_delete",
+      "symbol": "?dynamic_array_delete@@YAXPAUdynamic_array@@@Z",
+      "rva": "0x82F5D4B8",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_add_element",
+      "symbol": "?dynamic_array_add_element@@YAJPAUdynamic_array@@@Z",
+      "rva": "0x82F5D668",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_insert_element",
+      "symbol": "?dynamic_array_insert_element@@YA_NPAUdynamic_array@@J@Z",
+      "rva": "0x82F5D948",
+      "size_bytes": 868,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_delete_element",
+      "symbol": "?dynamic_array_delete_element@@YAXPAUdynamic_array@@J@Z",
+      "rva": "0x82F5DCB0",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_swap_elements",
+      "symbol": "?dynamic_array_swap_elements@@YAXPAUdynamic_array@@0@Z",
+      "rva": "0x82F5DFD0",
+      "size_bytes": 1792,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "dynamic_array_get_total_size",
+      "symbol": "?dynamic_array_get_total_size@@YAJPBUdynamic_array@@@Z",
+      "rva": "0x82F5E6D0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    },
+    {
+      "name": "??$swap@PAUdynamic_array@@@std@@YAXAAPAUdynamic_array@@0@Z",
+      "symbol": "??$swap@PAUdynamic_array@@@std@@YAXAAPAUdynamic_array@@0@Z",
+      "rva": "0x82F5E7F0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/memory/array.cpp"
+    }
+  ]
+}

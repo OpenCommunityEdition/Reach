@@ -135,6 +135,18 @@ struct scenario_player_starting_location
     unsigned char pad_10[0x1C - 0x10];
 };
 
+struct s_scenario_cinematic_lighting_palette_entry
+{
+    long name;
+    s_tag_reference lighting;
+};
+
+struct s_cutscene_camera_point
+{
+    unsigned char pad_000[0x34];
+    real_euler_angles3d orientation;
+};
+
 struct scenario
 {
     union
@@ -298,6 +310,11 @@ struct scenario
     unsigned char pad_554[0x604 - 0x554];
         struct
         {
+            unsigned char pad_554_to_cluster_data[0x56C - 0x554];
+            s_tag_block cluster_data;
+        };
+        struct
+        {
             unsigned char pad_554_prefix[0x5F8 - 0x554];
             s_tag_block spawn_data;
         };
@@ -364,6 +381,7 @@ struct scenario
     union
     {
     unsigned char pad_7B4[0x7E4 - 0x7B4];
+        s_tag_block cinematic_lighting_palette;
         struct
         {
             unsigned char pad_7B4_prefix[0x7C0 - 0x7B4];

@@ -52,7 +52,16 @@ struct structure_cluster
 {
     real_rectangle3d bounds;
     char sky_index;
+    union
+    {
     unsigned char unknown_19[0x1C - 0x19];
+        struct
+        {
+            signed char atmosphere_index;
+            signed char camera_fx_index;
+            signed char weather_index;
+        };
+    };
     short acoustics_palette_index;
     short acoustics_sound_cluster_index;
     unsigned char unknown_20[0x34 - 0x20];
@@ -109,7 +118,15 @@ private:
 
 struct structure_bsp
 {
+    union
+    {
     unsigned char unknown_00[0x34];
+        struct
+        {
+            unsigned char unknown_00_to_checksum[0x30];
+            long checksum;
+        };
+    };
     long import_version;
     unsigned char unknown_38[0x58 - 0x38];
     s_tag_block materials;

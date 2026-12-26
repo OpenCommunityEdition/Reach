@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "omaha\scenario\scenario_object_definitions.h"
+#include "omaha\tag_files\tag_group_definitions.h"
+
 #include "omaha\sound\game_sound_definitions.h"
 
 #include "omaha\tag_files\tag_groups.h"
@@ -20,9 +23,52 @@ enum
 struct s_game_cluster_bit_vectors;
 struct s_object_placement_data;
 
+struct s_scenario_sound_scenery_datum_v0
+{
+    e_sound_volume_type volume_type;
+    float height;
+    float override_minimum_distance;
+    float override_maximum_distance;
+    float override_inner_cone_angle;
+    float override_outer_cone_angle;
+    real_decibel override_outer_cone_gain_db;
+};
+
+struct s_scenario_sound_scenery_datum
+{
+    e_sound_volume_type volume_type;
+    float height;
+    float override_inner_cone_angle;
+    float override_outer_cone_angle;
+    real_decibel override_outer_cone_gain_db;
+    s_sound_distance_parameters override_distance_parameters;
+};
+
+class c_scenario_sound_scenery_datum_struct_vtable
+{
+public:
+    static s_tag_struct_definition * get_fixup_source_definition_proc(void);
+    static bool fixup_old_struct_proc(
+        c_basic_buffer<void> & source_struct,
+        s_tag_struct_definition const * source_struct_definition,
+        c_basic_buffer<void> & dest_struct,
+        s_tag_struct_definition const * dest_struct_definition,
+        c_tag_allocator * allocator,
+        bool source_from_disk);
+};
+
 struct s_scenario_sound_scenery
 {
+    union
+    {
     unsigned char pad_00[0x58];
+        struct
+        {
+            short palette_index;
+            short name_index;
+            s_scenario_object_datum object;
+        };
+    };
     e_sound_volume_type volume_type;
     float height;
     float override_inner_cone_angle;

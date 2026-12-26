@@ -1006,6 +1006,14 @@ class c_big_flags_typed :
     public c_big_flags_typed_no_init<t_enum, k_bit_count>
 {
 public:
+    explicit c_big_flags_typed(bool value)
+    {
+        this->m_storage[this->k_flag_chunk_count - 1] = 0;
+        this->set_range(0, k_bit_count - 1, value);
+#line 3238
+        assert_tag_debug_untracked_jul_11_2011(3238, valid());
+    }
+
     c_big_flags_typed(void)
     {
         this->clear();
@@ -1019,6 +1027,11 @@ class c_big_flags :
     public c_big_flags_typed<long, k_bit_count>
 {
 public:
+    explicit c_big_flags(bool value) :
+        c_big_flags_typed<long, k_bit_count>(value)
+    {
+    }
+
     c_big_flags(void)
     {
     }

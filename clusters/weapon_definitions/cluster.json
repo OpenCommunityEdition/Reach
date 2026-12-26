@@ -1,0 +1,477 @@
+{
+  "cluster": "weapon_definitions",
+  "description": "source/omaha/items/weapon_definitions.cpp (66 functions, 12960B .text)",
+  "tus": [
+    "src/source/omaha/items/weapon_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/effect_definitions.h",
+    "src/source/omaha/items/projectile_definitions.h",
+    "src/source/omaha/items/weapon_definitions.h",
+    "src/source/omaha/tag_files/tag_group_dependencies.h"
+  ],
+  "functions": [
+    {
+      "name": "format_weapon_barrel_first_person_offset",
+      "symbol": "?format_weapon_barrel_first_person_offset@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82c399e8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "format_melee_damage_class_block",
+      "symbol": "?format_melee_damage_class_block@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82c39ab8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "format_trigger_definition",
+      "symbol": "?format_trigger_definition@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82c39bc8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "format_barrel_definition",
+      "symbol": "?format_barrel_definition@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82c39c78",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "format_magazine",
+      "symbol": "?format_magazine@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82c39d28",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "melee_damage_parameters_postprocess",
+      "symbol": "?melee_damage_parameters_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82c39dd8",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_tag_postprocess",
+      "symbol": "?weapon_tag_postprocess@@YA_NJ_N@Z",
+      "rva": "0x82c39f88",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_postprocess",
+      "symbol": "?weapon_postprocess@@YA_NJPAUweapon_definition@@_N@Z",
+      "rva": "0x82c3a3d8",
+      "size_bytes": 2352,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_definition_get_damage_potential",
+      "symbol": "?weapon_definition_get_damage_potential@@YAMJPAM@Z",
+      "rva": "0x82c3ad08",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_definition_fires_fully_networked_projectiles",
+      "symbol": "?weapon_definition_fires_fully_networked_projectiles@@YA_NJJ@Z",
+      "rva": "0x82c3ae90",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_definition_get_first_person_interface_by_character",
+      "symbol": "?weapon_definition_get_first_person_interface_by_character@@YAPBUweapon_first_person_interface_definition@@PBUweapon_definition@@W4e_player_character_type@@@Z",
+      "rva": "0x82c3aef8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_weapon_barrel_definition_flags@@K$0BC@Us_default_enum_string_resolver@@@@QAAXW4e_weapon_barrel_definition_flags@@_N@Z",
+      "rva": "0x82c3afd0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_weapon_definition_flags@@K$0CA@Us_default_enum_string_resolver@@@@QAAXW4e_weapon_definition_flags@@_N@Z",
+      "rva": "0x82c3b098",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_ammunition_object_conversion_func",
+      "symbol": "?weapon_ammunition_object_conversion_func@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82c3b160",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_magazine_conversion_func",
+      "symbol": "?weapon_magazine_conversion_func@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82c3b1d8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "barrel_firing_effect_conversion_func",
+      "symbol": "?barrel_firing_effect_conversion_func@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82c3b330",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_barrel_definition_conversion_func_v1",
+      "symbol": "?weapon_barrel_definition_conversion_func_v1@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82c3b418",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "weapon_barrel_definition_conversion_func_v2",
+      "symbol": "?weapon_barrel_definition_conversion_func_v2@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82c3b6b8",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f2ca68",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84f2ca98",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f2cab0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f2cae0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f2cb10",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f2cc78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f2cca8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f2ccd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f2cd08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f2cd38",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f2cd68",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f2cd98",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_ammunition_object_field_set",
+      "symbol": "??__Eweapon_ammunition_object_field_set@@YAXXZ",
+      "rva": "0x84f2cdc8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Emagazine_objects_struct_definition_vtable_shim",
+      "symbol": "??__Emagazine_objects_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2ce48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Emagazine_objects_struct_definition",
+      "symbol": "??__Emagazine_objects_struct_definition@@YAXXZ",
+      "rva": "0x84f2ce80",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_magazine_field_set",
+      "symbol": "??__Eweapon_magazine_field_set@@YAXXZ",
+      "rva": "0x84f2cfc8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Emagazines_struct_definition_vtable_shim",
+      "symbol": "??__Emagazines_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d048",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Emagazines_struct_definition",
+      "symbol": "??__Emagazines_struct_definition@@YAXXZ",
+      "rva": "0x84f2d080",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_first_person_offset_block_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_barrel_first_person_offset_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d1c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ebarrel_firing_effect_field_set",
+      "symbol": "??__Ebarrel_firing_effect_field_set@@YAXXZ",
+      "rva": "0x84f2d200",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ebarrel_firing_effect_block_struct_definition_vtable_shim",
+      "symbol": "??__Ebarrel_firing_effect_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d280",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Ebarrel_firing_effect_block_struct_definition",
+      "symbol": "??__Ebarrel_firing_effect_block_struct_definition@@YAXXZ",
+      "rva": "0x84f2d2b8",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_damage_effect_field_set",
+      "symbol": "??__Eweapon_barrel_damage_effect_field_set@@YAXXZ",
+      "rva": "0x84f2d400",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_damage_effect_struct_vtable_shim",
+      "symbol": "??__Eweapon_barrel_damage_effect_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d478",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_damage_effect_struct",
+      "symbol": "??__Eweapon_barrel_damage_effect_struct@@YAXXZ",
+      "rva": "0x84f2d4b0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_firing_parameters_struct_vtable_shim",
+      "symbol": "??__Eweapon_barrel_firing_parameters_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d5f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_firing_error_struct_vtable_shim",
+      "symbol": "??__Eweapon_barrel_firing_error_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d630",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_function_block_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_barrel_function_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d668",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_projectile_accuracy_penalty_function_struct_vtable_shim",
+      "symbol": "??__Eweapon_barrel_projectile_accuracy_penalty_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d6a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_projectile_accuracy_penalty_struct_vtable_shim",
+      "symbol": "??__Eweapon_barrel_projectile_accuracy_penalty_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d6d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrel_definition_field_set",
+      "symbol": "??__Eweapon_barrel_definition_field_set@@YAXXZ",
+      "rva": "0x84f2d710",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrels_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_barrels_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d7c0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_barrels_struct_definition",
+      "symbol": "??__Eweapon_barrels_struct_definition@@YAXXZ",
+      "rva": "0x84f2d7f8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_trigger_autofire_struct_vtable_shim",
+      "symbol": "??__Eweapon_trigger_autofire_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d940",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_trigger_charging_fire_fraction_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_trigger_charging_fire_fraction_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d978",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_trigger_charging_struct_vtable_shim",
+      "symbol": "??__Eweapon_trigger_charging_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d9b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_triggers_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_triggers_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2d9e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eaim_assist_struct_vtable_shim",
+      "symbol": "??__Eaim_assist_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2da20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Emelee_damage_parameters_block_struct_definition_vtable_shim",
+      "symbol": "??__Emelee_damage_parameters_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2da58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_tracking_struct_field_set",
+      "symbol": "??__Eweapon_tracking_struct_field_set@@YAXXZ",
+      "rva": "0x84f2da90",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_tracking_struct_vtable_shim",
+      "symbol": "??__Eweapon_tracking_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2db08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_tracking_struct",
+      "symbol": "??__Eweapon_tracking_struct@@YAXXZ",
+      "rva": "0x84f2db40",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_first_person_interface_block_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_first_person_interface_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2dc88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_shared_interface_struct_vtable_shim",
+      "symbol": "??__Eweapon_shared_interface_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2dcc0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_interface_struct_vtable_shim",
+      "symbol": "??__Eweapon_interface_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f2dcf8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_screen_effect_block_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_screen_effect_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2dd30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_struct_definition_vtable_shim",
+      "symbol": "??__Eweapon_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f2dd68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_weapon_vtable_shim",
+      "symbol": "??__Elegacy_weapon_vtable_shim@@YAXXZ",
+      "rva": "0x84f2dda0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/items/weapon_definitions.cpp"
+    }
+  ]
+}

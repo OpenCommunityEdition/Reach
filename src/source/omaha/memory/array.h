@@ -89,6 +89,21 @@ public:
     t_type * end(void);
     t_type * get_elements(void);
     t_type * get_element(long index);
+    t_type const * get_element(long index) const
+    {
+        return static_cast<t_type const *>(dynamic_array_get_element(this, index, sizeof(t_type)));
+    }
+
+    bool is_valid_index(long index) const
+    {
+        return index >= 0 && index < count;
+    }
+
+    void clear(void)
+    {
+        resize(0);
+    }
+
     t_type & element(long index);
 
     void fill(t_type value);

@@ -76,6 +76,27 @@ extern long lruv_get_locked_pages(struct s_lruv_cache * cache, long block_index)
 extern unsigned long lruv_get_used_page_end(struct s_lruv_cache * cache);
 extern unsigned long lruv_get_used_size(struct s_lruv_cache * cache);
 
+class c_persist_stream;
+extern bool lruv_persist(s_lruv_cache const * cache, c_persist_stream * stream);
+extern bool lruv_restore(s_lruv_cache * cache, c_persist_stream * stream, bool resize);
+extern void lruv_verify_disable_lock(s_lruv_cache * cache);
+extern void lruv_verify_disable_unlock(s_lruv_cache * cache);
+extern unsigned long lruv_get_page_size(s_lruv_cache const * cache);
+extern unsigned long lruv_block_get_address(s_lruv_cache * cache, long block_index);
+extern bool lruv_recreate_from_stream(
+    s_lruv_cache ** cache,
+    char const * name,
+    long page_size_alignment_bits,
+    long maximum_block_count,
+    long unused,
+    void * user_data,
+    void (* delete_proc)(void *, long, bool, bool),
+    bool (* locked_proc)(void *, long),
+    unsigned char (* usage_proc)(void *, long),
+    c_allocation_interface * allocation,
+    long page_count,
+    c_persist_stream * stream);
+
 /* ---------- globals */
 
 /* ---------- public code */

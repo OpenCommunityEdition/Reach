@@ -556,12 +556,22 @@ bool c_bit_vector_operator_interface<t_interface>::test(long index) const
 	return (bit_storage[index >> k_int32_bits_bits] & (1 << (index & (k_int32_bits - 1)))) != 0;
 }
 
+template<typename t_enum, long k_bit_count>
+class c_big_flags_typed_no_init;
+
 class c_wrapped_flags :
 	public c_bit_vector_operator_interface<c_wrapped_flags>
 {
 	friend class c_bit_vector_operator_interface<c_wrapped_flags>;
 
 public:
+    template<long k_bit_count>
+    explicit c_wrapped_flags(c_big_flags_typed_no_init<long, k_bit_count> * flags) :
+        m_bit_storage(flags->get_writeable_bits_direct()),
+        m_bit_count(k_bit_count)
+    {
+    }
+
 	c_wrapped_flags(void) :
 		m_bit_storage(NULL),
 		m_bit_count(0)

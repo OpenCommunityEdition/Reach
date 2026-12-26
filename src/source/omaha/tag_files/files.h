@@ -92,4 +92,9 @@ char * file_reference_get_directory(s_file_reference const * reference, char (&d
     return file_reference_get_directory(reference, directory, k_maximum_length);
 }
 
+inline char * file_reference_get_directory(s_file_reference const * reference, char * directory, long maximum_length)
+{
+    return file_reference_get_name(reference, 1, directory, maximum_length);
+}
+
 #endif // __FILES_H__

@@ -1,0 +1,680 @@
+{
+  "cluster": "partitioned_persistent_heap",
+  "description": "source/omaha/memory/partitioned_persistent_heap.cpp (95 functions, 12564B .text)",
+  "tus": [
+    "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/array.h",
+    "src/source/omaha/memory/lruv_cache.h",
+    "src/source/omaha/memory/partitioned_persistent_heap.h",
+    "src/source/omaha/toolbox/chunk_persist_stream_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "c_partitioned_persistent_heap_backend_ctor",
+      "symbol": "??0c_partitioned_persistent_heap_backend@@QAA@PAVc_allocation_interface@@PAVc_partitioned_persistent_heap_config@@@Z",
+      "rva": "0x83705a80",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_partition_index@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_partition_index@c_partitioned_persistent_heap_backend@@UAAJJ@Z",
+      "rva": "0x83705b68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_heap_entry_const@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_heap_entry_const@c_partitioned_persistent_heap_backend@@ABAPBUs_partitioned_heap_entry@@J@Z",
+      "rva": "0x83705ba8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "c_partitioned_persistent_heap_ctor",
+      "symbol": "??0c_partitioned_persistent_heap@@QAA@XZ",
+      "rva": "0x83705c48",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "c_partitioned_persistent_heap_backend_dtor",
+      "symbol": "??1c_partitioned_persistent_heap_backend@@QAA@XZ",
+      "rva": "0x83705c68",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_partition_count@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_partition_count@c_partitioned_persistent_heap_backend@@ABAJXZ",
+      "rva": "0x83705d28",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_partition@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_partition@c_partitioned_persistent_heap_backend@@ABAPAUs_lruv_cache@@J@Z",
+      "rva": "0x83705d50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "set_partition@c_partitioned_persistent_heap_backend",
+      "symbol": "?set_partition@c_partitioned_persistent_heap_backend@@AAAXJPAUs_lruv_cache@@@Z",
+      "rva": "0x83705d88",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "restore@c_partitioned_persistent_heap_backend",
+      "symbol": "?restore@c_partitioned_persistent_heap_backend@@UAA_NW4e_partiioned_persistent_heap_usage@@PAVc_persist_stream@@@Z",
+      "rva": "0x83705dc8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "persist@c_partitioned_persistent_heap_backend",
+      "symbol": "?persist@c_partitioned_persistent_heap_backend@@UAA_NPAVc_persist_stream@@@Z",
+      "rva": "0x83705e08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "save_or_restore@c_partitioned_persistent_heap_backend",
+      "symbol": "?save_or_restore@c_partitioned_persistent_heap_backend@@AAA_NPAVc_persist_stream@@W4e_chunk_archive_action@@W4e_partiioned_persistent_heap_usage@@@Z",
+      "rva": "0x83705e40",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "c_versioned_chunk_archiver_ctor",
+      "symbol": "??0c_versioned_chunk_archiver@@QAA@ABV0@@Z",
+      "rva": "0x83705fe8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "restore_partitions_current@c_partitioned_persistent_heap_backend",
+      "symbol": "?restore_partitions_current@c_partitioned_persistent_heap_backend@@AAA_NW4e_partiioned_persistent_heap_usage@@PAVc_persist_stream@@@Z",
+      "rva": "0x83706060",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "valid_partition_index@c_partitioned_persistent_heap_backend",
+      "symbol": "?valid_partition_index@c_partitioned_persistent_heap_backend@@ABA_NJ@Z",
+      "rva": "0x83706198",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "persist_partitions@c_partitioned_persistent_heap_backend",
+      "symbol": "?persist_partitions@c_partitioned_persistent_heap_backend@@AAA_NW4e_partiioned_persistent_heap_usage@@PAVc_persist_stream@@@Z",
+      "rva": "0x837061c8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "restore_heap_entries_no_free_flag@c_partitioned_persistent_heap_backend",
+      "symbol": "?restore_heap_entries_no_free_flag@c_partitioned_persistent_heap_backend@@AAA_NPAVc_persist_stream@@@Z",
+      "rva": "0x83706368",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "restore_heap_entries_current@c_partitioned_persistent_heap_backend",
+      "symbol": "?restore_heap_entries_current@c_partitioned_persistent_heap_backend@@AAA_NPAVc_persist_stream@@@Z",
+      "rva": "0x837064e8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "persist_heap_entries@c_partitioned_persistent_heap_backend",
+      "symbol": "?persist_heap_entries@c_partitioned_persistent_heap_backend@@AAA_NPAVc_persist_stream@@@Z",
+      "rva": "0x83706598",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "prepare_for_update@c_partitioned_persistent_heap_backend",
+      "symbol": "?prepare_for_update@c_partitioned_persistent_heap_backend@@UAA_NJJ@Z",
+      "rva": "0x83706640",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "commit_update@c_partitioned_persistent_heap_backend",
+      "symbol": "?commit_update@c_partitioned_persistent_heap_backend@@UAA_NXZ",
+      "rva": "0x83706660",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "is_partition_active@c_partitioned_persistent_heap_backend",
+      "symbol": "?is_partition_active@c_partitioned_persistent_heap_backend@@UAA_NJ@Z",
+      "rva": "0x837067e8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_partition_size@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_partition_size@c_partitioned_persistent_heap_backend@@UAAKJ@Z",
+      "rva": "0x83706830",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_partition_used_size@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_partition_used_size@c_partitioned_persistent_heap_backend@@UAAKJ@Z",
+      "rva": "0x837068d0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "allocate_block@c_partitioned_persistent_heap_backend",
+      "symbol": "?allocate_block@c_partitioned_persistent_heap_backend@@UAAJK@Z",
+      "rva": "0x83706958",
+      "size_bytes": 684,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "s_initialized_partitioned_heap_entry_ctor",
+      "symbol": "??0s_initialized_partitioned_heap_entry@@QAA@XZ",
+      "rva": "0x83706c08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "initialize_heap_entry@c_partitioned_persistent_heap_backend",
+      "symbol": "?initialize_heap_entry@c_partitioned_persistent_heap_backend@@AAAPAUs_partitioned_heap_entry@@J@Z",
+      "rva": "0x83706c40",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_new_heap_entry@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_new_heap_entry@c_partitioned_persistent_heap_backend@@AAAJXZ",
+      "rva": "0x83706d20",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "invalidate_block@c_partitioned_persistent_heap_backend",
+      "symbol": "?invalidate_block@c_partitioned_persistent_heap_backend@@UAAXJ@Z",
+      "rva": "0x83706f20",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_heap_entry_mutable@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_heap_entry_mutable@c_partitioned_persistent_heap_backend@@AAAPAUs_partitioned_heap_entry@@J@Z",
+      "rva": "0x83706fc0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "valid_block_index@c_partitioned_persistent_heap_backend",
+      "symbol": "?valid_block_index@c_partitioned_persistent_heap_backend@@UAA_NJ@Z",
+      "rva": "0x83707058",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_block_offset@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_block_offset@c_partitioned_persistent_heap_backend@@UAAKJ@Z",
+      "rva": "0x837070d8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_block_size@c_partitioned_persistent_heap_backend",
+      "symbol": "?get_block_size@c_partitioned_persistent_heap_backend@@UAAKJ@Z",
+      "rva": "0x83707138",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "partition_try_to_allocate@c_partitioned_persistent_heap_backend",
+      "symbol": "?partition_try_to_allocate@c_partitioned_persistent_heap_backend@@AAAJJK@Z",
+      "rva": "0x83707198",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "verify@c_partitioned_persistent_heap_backend",
+      "symbol": "?verify@c_partitioned_persistent_heap_backend@@AAAXXZ",
+      "rva": "0x83707200",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "load_partition@c_partitioned_persistent_heap_backend",
+      "symbol": "?load_partition@c_partitioned_persistent_heap_backend@@AAA_NW4e_partiioned_persistent_heap_usage@@JPAVc_persist_stream@@@Z",
+      "rva": "0x83707300",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "create_partition@c_partitioned_persistent_heap_backend",
+      "symbol": "?create_partition@c_partitioned_persistent_heap_backend@@AAA_NJ@Z",
+      "rva": "0x83707410",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "partition_allocation_block_locked_proc",
+      "symbol": "?partition_allocation_block_locked_proc@@YA_NPAXJ@Z",
+      "rva": "0x83707550",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "recreate_partition_from_stream@c_partitioned_persistent_heap_backend",
+      "symbol": "?recreate_partition_from_stream@c_partitioned_persistent_heap_backend@@AAA_NJPAVc_persist_stream@@@Z",
+      "rva": "0x83707560",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "valid_heap_entry@c_partitioned_persistent_heap_backend",
+      "symbol": "?valid_heap_entry@c_partitioned_persistent_heap_backend@@ABA_NJ@Z",
+      "rva": "0x837076e8",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "dispose@c_partitioned_persistent_heap_backend",
+      "symbol": "?dispose@c_partitioned_persistent_heap_backend@@SAXPAV1@@Z",
+      "rva": "0x837077e0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "_Gc_partitioned_persistent_heap_backend",
+      "symbol": "??_Gc_partitioned_persistent_heap_backend@@QAAPAXI@Z",
+      "rva": "0x83707890",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "create_partitioned_persistent_heap",
+      "symbol": "?create_partitioned_persistent_heap@@YAPAVc_partitioned_persistent_heap@@PAVc_allocation_interface@@PAVc_partitioned_persistent_heap_config@@@Z",
+      "rva": "0x837078d8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "dispose_partitioned_persistent_heap",
+      "symbol": "?dispose_partitioned_persistent_heap@@YAXPAVc_partitioned_persistent_heap@@@Z",
+      "rva": "0x83707988",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "array_template_ctor",
+      "symbol": "??0?$array_template@Us_partitioned_heap_entry@@@@QAA@XZ",
+      "rva": "0x837079b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "array_template_dtor",
+      "symbol": "??1?$array_template@Us_partitioned_heap_entry@@@@QAA@XZ",
+      "rva": "0x837079e8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "is_valid_index@array_template",
+      "symbol": "?is_valid_index@?$array_template@Us_partitioned_heap_entry@@@@QBA_NJ@Z",
+      "rva": "0x83707a20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_elements@array_template",
+      "symbol": "?get_elements@?$array_template@Us_partitioned_heap_entry@@@@QAAPAUs_partitioned_heap_entry@@XZ",
+      "rva": "0x83707a68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_element@array_template",
+      "symbol": "?get_element@?$array_template@Us_partitioned_heap_entry@@@@QBAPBUs_partitioned_heap_entry@@J@Z",
+      "rva": "0x83707a90",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_element@array_template",
+      "symbol": "?get_element@?$array_template@Us_partitioned_heap_entry@@@@QAAPAUs_partitioned_heap_entry@@J@Z",
+      "rva": "0x83707ac8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "new_element_index@array_template",
+      "symbol": "?new_element_index@?$array_template@Us_partitioned_heap_entry@@@@QAAJXZ",
+      "rva": "0x83707b00",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "append@array_template",
+      "symbol": "?append@?$array_template@Us_partitioned_heap_entry@@@@QAAJABUs_partitioned_heap_entry@@@Z",
+      "rva": "0x83707b78",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "resize@array_template",
+      "symbol": "?resize@?$array_template@Us_partitioned_heap_entry@@@@QAAXJ@Z",
+      "rva": "0x83707bf0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "clear@array_template",
+      "symbol": "?clear@?$array_template@Us_partitioned_heap_entry@@@@QAAXXZ",
+      "rva": "0x83707c28",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "size@array_template",
+      "symbol": "?size@?$array_template@Us_partitioned_heap_entry@@@@QBAIXZ",
+      "rva": "0x83707c58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@PAUs_lruv_cache@@$0CA@@@SAJXZ",
+      "rva": "0x83707c68",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@PAUs_lruv_cache@@$0CA@@@QAAXABQAUs_lruv_cache@@@Z",
+      "rva": "0x83707c70",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "c_simple_chunk_section_archiver_ctor",
+      "symbol": "??0?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@QAA@PBDKJP8c_partitioned_persistent_heap_backend@@AA_NPAVc_persist_stream@@@Z2@Z",
+      "rva": "0x83707cc0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_description@c_simple_chunk_section_archiver",
+      "symbol": "?get_description@?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@UBAPBDXZ",
+      "rva": "0x83707d50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_chunk_tag@c_simple_chunk_section_archiver",
+      "symbol": "?get_chunk_tag@?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@UBAKXZ",
+      "rva": "0x83707d60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_chunk_version@c_simple_chunk_section_archiver",
+      "symbol": "?get_chunk_version@?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@UBAJXZ",
+      "rva": "0x83707d70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "can_handle_chunk@c_simple_chunk_section_archiver",
+      "symbol": "?can_handle_chunk@?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@UBA_NKJ@Z",
+      "rva": "0x83707d80",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "persist@c_simple_chunk_section_archiver",
+      "symbol": "?persist@?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@UBA_NAAVc_typed_pointer_holder@@PAVc_persist_stream@@@Z",
+      "rva": "0x83707dd8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "restore@c_simple_chunk_section_archiver",
+      "symbol": "?restore@?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@UBA_NPBUs_persist_chunk_header@@AAVc_typed_pointer_holder@@PAVc_persist_stream@@@Z",
+      "rva": "0x83707e78",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "signal_out_of_memory@array_template",
+      "symbol": "?signal_out_of_memory@?$array_template@Us_partitioned_heap_entry@@@@IBAXXZ",
+      "rva": "0x83708028",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "resize_fill@array_template",
+      "symbol": "?resize_fill@?$array_template@Us_partitioned_heap_entry@@@@QAAXJJ@Z",
+      "rva": "0x83708098",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@PAUs_lruv_cache@@$0CA@@@SA_NJ@Z",
+      "rva": "0x837081d8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@PAUs_lruv_cache@@$0CA@@@QBAABQAUs_lruv_cache@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@PAUs_lruv_cache@@$0CA@@@QBAABQAUs_lruv_cache@@J@Z",
+      "rva": "0x83708218",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@PAUs_lruv_cache@@$0CA@@@QAAAAPAUs_lruv_cache@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@PAUs_lruv_cache@@$0CA@@@QAAAAPAUs_lruv_cache@@J@Z",
+      "rva": "0x837082a0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "make@V",
+      "symbol": "??$make@V?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@@s_persist_archiver_holder@@SA?AU0@V?$c_simple_chunk_section_archiver@Vc_partitioned_persistent_heap_backend@@@@@Z",
+      "rva": "0x83708328",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "make_section_with_context_archiver@Vc_partitioned_persistent_heap_backend",
+      "symbol": "??$make_section_with_context_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@YA?AV?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@PBDKJW4e_partiioned_persistent_heap_usage@@P8c_partitioned_persistent_heap_backend@@AA_N1PAVc_persist_stream@@@Z3@Z",
+      "rva": "0x83708388",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "make@V",
+      "symbol": "??$make@V?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@@s_persist_archiver_holder@@SA?AU0@V?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@@Z",
+      "rva": "0x837083e8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "make@Vc_versioned_chunk_archiver",
+      "symbol": "??$make@Vc_versioned_chunk_archiver@@@s_persist_archiver_holder@@SA?AU0@Vc_versioned_chunk_archiver@@@Z",
+      "rva": "0x83708448",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??$?0Vc_partitioned_persistent_heap_backend@@@c_typed_pointer_holder@@QAA@PAVc_partitioned_persistent_heap_backend@@@Z",
+      "symbol": "??$?0Vc_partitioned_persistent_heap_backend@@@c_typed_pointer_holder@@QAA@PAVc_partitioned_persistent_heap_backend@@@Z",
+      "rva": "0x837084a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "read_typed@Us_partition_header",
+      "symbol": "??$read_typed@Us_partition_header@@@c_persist_stream@@QAA_NPAUs_partition_header@@J@Z",
+      "rva": "0x837084d8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "write_typed@Us_partition_header",
+      "symbol": "??$write_typed@Us_partition_header@@@c_persist_stream@@QAA_NPAUs_partition_header@@J@Z",
+      "rva": "0x83708530",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "read_typed@Us_partitioned_heap_entry_list_header",
+      "symbol": "??$read_typed@Us_partitioned_heap_entry_list_header@@@c_persist_stream@@QAA_NPAUs_partitioned_heap_entry_list_header@@J@Z",
+      "rva": "0x83708588",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "read_typed@Us_partitioned_heap_entry",
+      "symbol": "??$read_typed@Us_partitioned_heap_entry@@@c_persist_stream@@QAA_NPAUs_partitioned_heap_entry@@J@Z",
+      "rva": "0x837085e0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "write_typed@Us_partitioned_heap_entry_list_header",
+      "symbol": "??$write_typed@Us_partitioned_heap_entry_list_header@@@c_persist_stream@@QAA_NPAUs_partitioned_heap_entry_list_header@@J@Z",
+      "rva": "0x83708638",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "write_typed@Us_partitioned_heap_entry",
+      "symbol": "??$write_typed@Us_partitioned_heap_entry@@@c_persist_stream@@QAA_NPAUs_partitioned_heap_entry@@J@Z",
+      "rva": "0x83708690",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??$?BVc_partitioned_persistent_heap_backend@@@c_typed_pointer_holder@@QAAPAVc_partitioned_persistent_heap_backend@@XZ",
+      "symbol": "??$?BVc_partitioned_persistent_heap_backend@@@c_typed_pointer_holder@@QAAPAVc_partitioned_persistent_heap_backend@@XZ",
+      "rva": "0x837086e8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "c_simple_chunk_with_context_section_archiver_ctor",
+      "symbol": "??0?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@QAA@PBDKJW4e_partiioned_persistent_heap_usage@@P8c_partitioned_persistent_heap_backend@@AA_N1PAVc_persist_stream@@@Z3@Z",
+      "rva": "0x83708788",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_description@c_simple_chunk_with_context_section_archiver",
+      "symbol": "?get_description@?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@UBAPBDXZ",
+      "rva": "0x83708828",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_chunk_tag@c_simple_chunk_with_context_section_archiver",
+      "symbol": "?get_chunk_tag@?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@UBAKXZ",
+      "rva": "0x83708838",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_chunk_version@c_simple_chunk_with_context_section_archiver",
+      "symbol": "?get_chunk_version@?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@UBAJXZ",
+      "rva": "0x83708848",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "can_handle_chunk@c_simple_chunk_with_context_section_archiver",
+      "symbol": "?can_handle_chunk@?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@UBA_NKJ@Z",
+      "rva": "0x83708858",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "persist@c_simple_chunk_with_context_section_archiver",
+      "symbol": "?persist@?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@UBA_NAAVc_typed_pointer_holder@@PAVc_persist_stream@@@Z",
+      "rva": "0x837088b0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "restore@c_simple_chunk_with_context_section_archiver",
+      "symbol": "?restore@?$c_simple_chunk_with_context_section_archiver@Vc_partitioned_persistent_heap_backend@@W4e_partiioned_persistent_heap_usage@@@@UBA_NPBUs_persist_chunk_header@@AAVc_typed_pointer_holder@@PAVc_persist_stream@@@Z",
+      "rva": "0x83708958",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_partitioned_persistent_heap_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83708b10",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_partition_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83708b38",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_partitioned_heap_entry_list_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83708b60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "get_bs_definition@c_byte_swap_traits",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_partitioned_heap_entry@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x83708b88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partitioned_persistent_heap_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partitioned_persistent_heap_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84ff8158",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partition_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partition_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84ff8180",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partitioned_heap_entry_list_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partitioned_heap_entry_list_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84ff81a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    },
+    {
+      "name": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partitioned_heap_entry@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_partitioned_heap_entry@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84ff81d0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/partitioned_persistent_heap.cpp"
+    }
+  ]
+}

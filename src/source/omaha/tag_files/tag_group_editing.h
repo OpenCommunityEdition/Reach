@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern struct s_tag_block * tag_block_index_resolve_slow(long tag_index, struct s_tag_field const * field, void const * element, void const * address);
+
 extern char const * tag_field_name_find_end(char const * name);
 
 /* ---------- globals */

@@ -28,6 +28,7 @@ enum e_object_data_flags
     _object_connected_to_map_bit = 7,
     _object_static_pathfinding_bit = 21,
     _object_dynamic_pathfinding_disabled_bit = 22,
+    _object_cinematic_lighting_bit = 23,
     _object_attached_to_early_mover_bit = 25,
     _object_hidden_bit = 0,
     _object_created_with_parent_bit = 25,
@@ -485,6 +486,9 @@ extern struct s_multiplayer_object_properties * object_try_and_get_multiplayer(l
 extern long objects_in_sphere(unsigned long class_flags, unsigned long type_flags, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
+extern bool object_can_interpolate(long object_index);
+extern void object_compute_node_orientations(long object_index, real_orientation ** orientations, long * count);
+extern void object_compute_node_matrices(long object_index);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
 
 #define object_get(object_index) object_get_and_verify_type(object_index, NONE)

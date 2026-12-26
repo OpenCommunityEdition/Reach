@@ -1,0 +1,530 @@
+{
+  "cluster": "scenario_designer_zones_definitions",
+  "description": "source/omaha/scenario/scenario_designer_zones_definitions.cpp (74 functions, 5248B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario_designer_zones_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_block_get_designer_zone_palette_type",
+      "symbol": "?scenario_block_get_designer_zone_palette_type@@YAJJPBUs_tag_block@@@Z",
+      "rva": "0x83447f98",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_get_designer_zone_palette",
+      "symbol": "?scenario_get_designer_zone_palette@@YAPAUs_tag_block@@JW4e_scenario_designer_zone_palette_type@@@Z",
+      "rva": "0x83448018",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_designer_zones_remap_merged_palette",
+      "symbol": "?scenario_designer_zones_remap_merged_palette@@YAXJW4e_scenario_designer_zone_palette_type@@PBUs_tag_block@@@Z",
+      "rva": "0x83448080",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_designer_zone_get_palette_entries_count",
+      "symbol": "?scenario_designer_zone_get_palette_entries_count@@YAJPBUs_scenario_designer_zone@@W4e_scenario_designer_zone_palette_type@@@Z",
+      "rva": "0x834481e8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_designer_zone_get_palette_entry_reference",
+      "symbol": "?scenario_designer_zone_get_palette_entry_reference@@YAPBUs_tag_reference@@JPBUs_scenario_designer_zone@@W4e_scenario_designer_zone_palette_type@@J@Z",
+      "rva": "0x83448288",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_designer_zone_get_palette_entry_reference",
+      "symbol": "?scenario_designer_zone_get_palette_entry_reference@@YAPBUs_tag_reference@@JW4e_scenario_designer_zone_palette_type@@J@Z",
+      "rva": "0x83448380",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_get_designer_zone_blocks",
+      "symbol": "?scenario_get_designer_zone_blocks@@YAXJPAV?$c_output_stream@PBUs_tag_block@@@@@Z",
+      "rva": "0x83448420",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_get_unattached_designer_zone_flags",
+      "symbol": "?scenario_get_unattached_designer_zone_flags@@YAXJPAUs_scenario_unattached_designer_zone_flags@@@Z",
+      "rva": "0x83448558",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "scenario_block_is_designer_zone_block",
+      "symbol": "?scenario_block_is_designer_zone_block@@YA_NJPBUs_tag_block@@@Z",
+      "rva": "0x83448760",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@PBUs_scenario_designer_zone_descriptor@@@@QBAABQBUs_scenario_designer_zone_descriptor@@J@Z",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@PBUs_scenario_designer_zone_descriptor@@@@QBAABQBUs_scenario_designer_zone_descriptor@@J@Z",
+      "rva": "0x83448848",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "begin@c_wrapped_array_no_init",
+      "symbol": "?begin@?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@QBAPBQBUs_scenario_designer_zone_descriptor@@XZ",
+      "rva": "0x834488e0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "valid_index@c_array_operator_interface",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@PBUs_scenario_designer_zone_descriptor@@@@QBA_NJ@Z",
+      "rva": "0x834488f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "get_super_class@c_recursive_template_pattern",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@@@QBAPBV?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@XZ",
+      "rva": "0x83448930",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "count@c_array_operator_interface",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@PBUs_scenario_designer_zone_descriptor@@@@QBAJXZ",
+      "rva": "0x83448940",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "count@c_wrapped_array_no_init",
+      "symbol": "?count@?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@QBAJXZ",
+      "rva": "0x83448970",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "c_tag_struct_vtable_ctor",
+      "symbol": "??0?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@QAA@XZ",
+      "rva": "0x83448980",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_byte_swap_proc@c_tag_struct_vtable",
+      "symbol": "?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x834489c0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "byte_swap_block_proc@c_tag_struct_vtable",
+      "symbol": "?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBAXPAX@Z",
+      "rva": "0x834489d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_postprocess_proc@c_tag_struct_vtable",
+      "symbol": "?has_postprocess_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448a00",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "postprocess_thunk@c_tag_struct_vtable",
+      "symbol": "?postprocess_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NJPAX_N@Z",
+      "rva": "0x83448a10",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_format_proc@c_tag_struct_vtable",
+      "symbol": "?has_format_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448a50",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "format_thunk@c_tag_struct_vtable",
+      "symbol": "?format_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83448a60",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_on_delete_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_delete_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448ab8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "on_delete_thunk@c_tag_struct_vtable",
+      "symbol": "?on_delete_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBAXPAX@Z",
+      "rva": "0x83448ac8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_on_new_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_new_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448af8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "on_new_thunk@c_tag_struct_vtable",
+      "symbol": "?on_new_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NPAX@Z",
+      "rva": "0x83448b08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_on_copy_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_copy_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448b38",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "on_copy_thunk@c_tag_struct_vtable",
+      "symbol": "?on_copy_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NPBXPAX@Z",
+      "rva": "0x83448b48",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448b80",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "write_to_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x83448b90",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_block_does_not_exist_in_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448be0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "block_does_not_exist_in_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448bf0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_definition@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448c18",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_thunk@c_tag_struct_vtable",
+      "symbol": "?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x83448c28",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448c50",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83448c60",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_from_disk_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NXZ",
+      "rva": "0x83448cb8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_from_disk_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83448cc8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_byte_swap_proc",
+      "symbol": "?call@?$s_tag_vtable_has_byte_swap_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SAXPAX@Z",
+      "rva": "0x83448d28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_postprocess_proc",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SA_NJPAX_N@Z",
+      "rva": "0x83448d50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_format_proc",
+      "symbol": "?call@?$s_tag_vtable_has_format_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83448d88",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_delete_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_delete_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SAXPAX@Z",
+      "rva": "0x83448dd8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_new_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_new_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SA_NPAX@Z",
+      "rva": "0x83448e00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_copy_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_copy_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SA_NPBXPAX@Z",
+      "rva": "0x83448e28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_write_to_cache_file_proc",
+      "symbol": "?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x83448e58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_block_does_not_exist_in_cache_file",
+      "symbol": "?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SA_NXZ",
+      "rva": "0x83448ea0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_fixup_source_definition_proc",
+      "symbol": "?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x83448ec0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_proc@c_scenario_designer_zone_machine_palette_index_vtable",
+      "symbol": "?get_fixup_source_definition_proc@c_scenario_designer_zone_machine_palette_index_vtable@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x83448ee0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83448ef0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_proc@c_scenario_designer_zone_machine_palette_index_vtable",
+      "symbol": "?fixup_old_struct_proc@c_scenario_designer_zone_machine_palette_index_vtable@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83448f40",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_from_disk_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_scenario_designer_zone_machine_palette_index_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83448fb0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "??$?BF@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPAFXZ",
+      "symbol": "??$?BF@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPAFXZ",
+      "rva": "0x83449008",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "get_as_type@F",
+      "symbol": "??$get_as_type@F@?$c_basic_buffer@X@@QAAPAFXZ",
+      "rva": "0x83449038",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "get_as_type_from_offset@F",
+      "symbol": "??$get_as_type_from_offset@F@?$c_basic_buffer@X@@QAAPAFK@Z",
+      "rva": "0x834490b8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "??$?0$0P@@?$c_wrapped_array@PBUs_scenario_designer_zone_descriptor@@@@QAA@AAY0P@PBUs_scenario_designer_zone_descriptor@@@Z",
+      "symbol": "??$?0$0P@@?$c_wrapped_array@PBUs_scenario_designer_zone_descriptor@@@@QAA@AAY0P@PBUs_scenario_designer_zone_descriptor@@@Z",
+      "rva": "0x834490f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "set_elements@c_wrapped_array_no_init",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@PBUs_scenario_designer_zone_descriptor@@@@QAAXPAPBUs_scenario_designer_zone_descriptor@@J@Z",
+      "rva": "0x83449128",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Ebiped_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Ebiped_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3048",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Evehicle_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Evehicle_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3070",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Eweapon_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Eweapon_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3098",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Eequipment_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Eequipment_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd30c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Escenery_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Escenery_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd30e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Emachine_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Emachine_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3110",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Eterminal_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Eterminal_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3138",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Econtrol_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Econtrol_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3160",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Esound_scenery_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Esound_scenery_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3188",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Ecrate_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Ecrate_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd31b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Ecreature_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Ecreature_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd31d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Egiant_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Egiant_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3200",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Eeffect_scenery_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Eeffect_scenery_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3228",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Echaracter_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Echaracter_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3250",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Ebudget_reference_block_index_flags_block_struct_struct_vtable",
+      "symbol": "??__Ebudget_reference_block_index_flags_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3278",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_designer_zone_block_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_designer_zone_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fd32a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Ek_designer_zone_descriptors",
+      "symbol": "??__Ek_designer_zone_descriptors@@YAXXZ",
+      "rva": "0x84fd32d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    },
+    {
+      "name": "__Eold_broken_designer_zone_machine_palette_index_struct_struct_vtable",
+      "symbol": "??__Eold_broken_designer_zone_machine_palette_index_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fd3308",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_designer_zones_definitions.cpp"
+    }
+  ]
+}

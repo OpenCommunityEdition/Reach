@@ -129,9 +129,32 @@ struct s_scene_shot_user_input_constraints
     float value;
 };
 
+struct s_scene_shot_lighting
+{
+    long flags;
+    s_tag_reference lighting;
+    long object_index;
+    long marker_name;
+};
+
+struct s_camera_frame_dynamic
+{
+    unsigned char data[0x24];
+};
+
 struct s_scene_shot
 {
+    union
+    {
     unsigned char pad_000[0x40];
+        struct
+        {
+            unsigned char pad_000_to_exposure[0x18];
+            float environment_darken;
+            unsigned char pad_01C[0x28 - 0x1C];
+            s_tag_block lighting;
+        };
+    };
     s_tag_block dialogue;
     s_tag_block music;
     s_tag_block effects;
@@ -139,7 +162,15 @@ struct s_scene_shot
     s_tag_block screen_effects;
     unsigned char pad_07C[0x88 - 0x7C];
     s_tag_block user_input_constraints;
+    union
+    {
     unsigned char pad_094[0xD0 - 0x94];
+        struct
+        {
+            unsigned char pad_094_to_camera[0xB8 - 0x94];
+            s_tag_block camera_frames;
+        };
+    };
 };
 
 struct s_cinematic_scene

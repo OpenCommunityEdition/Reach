@@ -23,6 +23,7 @@ struct s_render_time
 };
 
 /* ---------- prototypes */
+extern void render_exposure_set_environment_darken(float value);
 
 extern void render_initialize(void);
 extern void render_initialize_for_new_map(void);

@@ -4,10 +4,18 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 #include "omaha\math\real_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
+
+enum e_effect_definition_flags
+{
+    _effect_definition_flag_12 = 12,
+    k_effect_definition_flag_count = 16,
+};
 
 enum
 {
@@ -21,7 +29,11 @@ static float const k_longer_than_instant_event_duration = k_instant_event_durati
 
 struct effect_definition
 {
+    union
+    {
     unsigned long flags;
+        c_flags_no_init<e_effect_definition_flags, unsigned long, k_effect_definition_flag_count, s_default_enum_string_resolver> definition_flags;
+    };
     long fixed_random_seed;
     float restart_if_within;
     float continue_if_within;

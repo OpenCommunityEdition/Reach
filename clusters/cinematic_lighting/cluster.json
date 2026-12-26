@@ -1,0 +1,253 @@
+{
+  "cluster": "cinematic_lighting",
+  "description": "source/omaha/cutscene/cinematic_lighting.cpp (33 functions, 8488B .text)",
+  "tus": [
+    "src/source/omaha/cutscene/cinematic_lighting.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/camera_scripting.h",
+    "src/source/omaha/cutscene/cinematic_lighting.h",
+    "src/source/omaha/cutscene/cinematics.h",
+    "src/source/omaha/cutscene/cinematics_definitions.h",
+    "src/source/omaha/cutscene/new_cinematic_lighting_definitions.h",
+    "src/source/omaha/math/color_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/objects/lights.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/render/render.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "dynamic_light_allocate@s_cinematic_light_globals",
+      "symbol": "?dynamic_light_allocate@s_cinematic_light_globals@@QAAPAJJJ@Z",
+      "rva": "0x82f41200",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "dynamic_lights_destroy_all@s_cinematic_light_globals",
+      "symbol": "?dynamic_lights_destroy_all@s_cinematic_light_globals@@QAAX_N@Z",
+      "rva": "0x82f41378",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "dynamic_light_destroy@s_cinematic_light_globals",
+      "symbol": "?dynamic_light_destroy@s_cinematic_light_globals@@QAAXJ_N@Z",
+      "rva": "0x82f413f8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "destroy_object_dynamic_lights@s_cinematic_light_globals",
+      "symbol": "?destroy_object_dynamic_lights@s_cinematic_light_globals@@QAAXJ_N@Z",
+      "rva": "0x82f414e8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "initialize@s_sh_light_state",
+      "symbol": "?initialize@s_sh_light_state@s_cinematic_light_globals@@QAAXXZ",
+      "rva": "0x82f41578",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "hierarchy_set_cinematic_lighting_bit",
+      "symbol": "?hierarchy_set_cinematic_lighting_bit@@YAXJ@Z",
+      "rva": "0x82f415c0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "sh_light_get@s_cinematic_light_globals",
+      "symbol": "?sh_light_get@s_cinematic_light_globals@@QAAJJ_N@Z",
+      "rva": "0x82f41650",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "get_sh_light_state@s_cinematic_light_globals",
+      "symbol": "?get_sh_light_state@s_cinematic_light_globals@@QAAPAUs_sh_light_state@1@J@Z",
+      "rva": "0x82f41810",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "sh_lights_destroy_all@s_cinematic_light_globals",
+      "symbol": "?sh_lights_destroy_all@s_cinematic_light_globals@@QAAX_N@Z",
+      "rva": "0x82f418a8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "sh_light_destroy@s_cinematic_light_globals",
+      "symbol": "?sh_light_destroy@s_cinematic_light_globals@@QAAXJ_N@Z",
+      "rva": "0x82f41928",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "destroy_object_sh_lights@s_cinematic_light_globals",
+      "symbol": "?destroy_object_sh_lights@s_cinematic_light_globals@@QAAXJ_N@Z",
+      "rva": "0x82f41a10",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_to_vmf",
+      "symbol": "?cinematic_to_vmf@@YAXPBUs_cinematic_vmf_light@@PBUreal_matrix4x3@@PAUs_dual_vmf_basis@@@Z",
+      "rva": "0x82f41a80",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "apply_cinematic_sh_lighting",
+      "symbol": "?apply_cinematic_sh_lighting@@YAXPAUs_sh_light_state@s_cinematic_light_globals@@JJPBUreal_matrix4x3@@@Z",
+      "rva": "0x82f41b28",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "get@s_cinematic_lighting",
+      "symbol": "?get@s_cinematic_lighting@@SAPBU1@J@Z",
+      "rva": "0x82f41c18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_light_object_internal",
+      "symbol": "?cinematic_light_object_internal@@YAXJJJJPBUreal_matrix4x3@@@Z",
+      "rva": "0x82f41c48",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "get_dynamic_light@s_cinematic_lighting",
+      "symbol": "?get_dynamic_light@s_cinematic_lighting@@QBAPAUs_cinematic_dynamic_light@@J@Z",
+      "rva": "0x82f41e68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lighting_rebuild_all",
+      "symbol": "?cinematic_lighting_rebuild_all@@YAXXZ",
+      "rva": "0x82f41ea0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lights_initialize_for_shot",
+      "symbol": "?cinematic_lights_initialize_for_shot@@YAXJ@Z",
+      "rva": "0x82f41f60",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lights_destroy_shot",
+      "symbol": "?cinematic_lights_destroy_shot@@YAXXZ",
+      "rva": "0x82f42260",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lights_destroy",
+      "symbol": "?cinematic_lights_destroy@@YAXXZ",
+      "rva": "0x82f422a8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_light_object",
+      "symbol": "?cinematic_light_object@@YAXJJJF@Z",
+      "rva": "0x82f422f0",
+      "size_bytes": 928,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_light_object_off",
+      "symbol": "?cinematic_light_object_off@@YAXJ@Z",
+      "rva": "0x82f42690",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lighting_update_dynamic_light_direction",
+      "symbol": "?cinematic_lighting_update_dynamic_light_direction@@YAXPBDJMMM@Z",
+      "rva": "0x82f42780",
+      "size_bytes": 620,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lighting_update_vmf_light",
+      "symbol": "?cinematic_lighting_update_vmf_light@@YAXPBDMMMMMMM@Z",
+      "rva": "0x82f429f0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "get_modifiable@s_cinematic_lighting",
+      "symbol": "?get_modifiable@s_cinematic_lighting@@SAPAU1@J@Z",
+      "rva": "0x82f42be0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lighting_update_analytical_light",
+      "symbol": "?cinematic_lighting_update_analytical_light@@YAXPBDMMMMMM@Z",
+      "rva": "0x82f42c10",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lighting_update_ambient_light",
+      "symbol": "?cinematic_lighting_update_ambient_light@@YAXPBDMMMM@Z",
+      "rva": "0x82f42df8",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "cinematic_lighting_update_scales",
+      "symbol": "?cinematic_lighting_update_scales@@YAXPBDMMMM@Z",
+      "rva": "0x82f42fc0",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_dynamic_light_state@s_cinematic_light_globals@@$0BA@@@QAAAAUs_dynamic_light_state@s_cinematic_light_globals@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_dynamic_light_state@s_cinematic_light_globals@@$0BA@@@QAAAAUs_dynamic_light_state@s_cinematic_light_globals@@J@Z",
+      "rva": "0x82f43190",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_sh_light_state@s_cinematic_light_globals@@$0EA@@@QAAAAUs_sh_light_state@s_cinematic_light_globals@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_sh_light_state@s_cinematic_light_globals@@$0EA@@@QAAAAUs_sh_light_state@s_cinematic_light_globals@@J@Z",
+      "rva": "0x82f43218",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_dynamic_light_state@s_cinematic_light_globals@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82f432a0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_sh_light_state@s_cinematic_light_globals@@$0EA@@@SA_NJ@Z",
+      "rva": "0x82f432e0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f5da10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematic_lighting.cpp"
+    }
+  ]
+}

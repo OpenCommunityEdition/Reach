@@ -46,7 +46,11 @@ struct hs_source_file
     char name[32];
     s_tag_data source;
     s_tag_block external_references;
+    union
+    {
     unsigned char unknown_40[4]; // hs_source_file stride is 0x44
+        unsigned long flags;
+    };
 };
 
 struct hs_syntax_node

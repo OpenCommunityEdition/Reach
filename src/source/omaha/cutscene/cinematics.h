@@ -19,6 +19,11 @@ enum e_cinematic_early_exit_state
 
 /* ---------- prototypes */
 
+extern struct s_cinematic_light_globals * get_cinematic_light_globals(void);
+extern struct s_cinematic_scene * global_cinematic_scene_try_and_get(void);
+extern long cinematic_get_shot_index(void);
+extern long cinematic_object_try_and_get_by_index(long object_index);
+
 extern bool cinematic_in_progress(void);
 extern void cinematic_load_from_game_state(long game_state_proc_flags);
 extern void cinematics_handle_tag_reload(void);

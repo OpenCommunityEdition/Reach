@@ -8,6 +8,7 @@
 #include "omaha\memory\persist.h"
 #include "omaha\memory\wrapped_arrays.h"
 
+#include "omaha\toolbox\chunk_persist_streams.h"
 #include <string.h>
 #include <typeinfo>
 
@@ -159,6 +160,139 @@ c_typed_pointer_holder::operator U *(void)
 #line 26
     assert_tag_debug_untracked_jul_11_2011(26, &m_type_info==&typeid(U) || m_type_info==typeid(U));
     return static_cast<U *>(m_pointer);
+}
+
+class c_versioned_chunk_archiver :
+    public c_persist_archiver
+{
+public:
+    c_versioned_chunk_archiver(char const * description, c_wrapped_array<s_persist_archiver_holder> versions, long current_version);
+    virtual char const * get_description(void) const;
+    virtual unsigned long get_chunk_tag(void) const;
+    virtual long get_chunk_version(void) const;
+    virtual bool can_handle_chunk(unsigned long chunk_tag, long chunk_version) const;
+    virtual bool persist(c_typed_pointer_holder & object, c_persist_stream * stream) const;
+    virtual bool restore(s_persist_chunk_header const * header, c_typed_pointer_holder & object, c_persist_stream * stream) const;
+    virtual bool traverse(c_persist_archiver_visitor * visitor) const;
+
+private:
+    char const * m_description;
+    long m_current_version;
+    c_wrapped_array<s_persist_archiver_holder> m_versions;
+};
+
+template<typename t_object>
+class c_simple_chunk_section_archiver :
+    public c_persist_archiver
+{
+public:
+    typedef bool (t_object::*t_section_proc)(c_persist_stream *);
+
+    c_simple_chunk_section_archiver(char const * description, unsigned long chunk_tag,
+        long chunk_version, t_section_proc persist_proc, t_section_proc restore_proc) :
+        m_description(description),
+        m_chunk_tag(chunk_tag),
+        m_chunk_version(chunk_version),
+        m_persist_section_proc(persist_proc),
+        m_restore_section_proc(restore_proc)
+    {
+    }
+
+    virtual char const * get_description(void) const { return m_description; }
+    virtual unsigned long get_chunk_tag(void) const { return m_chunk_tag; }
+    virtual long get_chunk_version(void) const { return m_chunk_version; }
+
+    virtual bool can_handle_chunk(unsigned long chunk_tag, long chunk_version) const
+    {
+        return chunk_tag == m_chunk_tag && chunk_version == m_chunk_version;
+    }
+
+    virtual bool persist(c_typed_pointer_holder & object, c_persist_stream * chunk_stream) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(426, m_persist_section_proc);
+        t_object * instance = object;
+        return (instance->*m_persist_section_proc)(chunk_stream);
+    }
+
+    virtual bool restore(s_persist_chunk_header const * header, c_typed_pointer_holder & object, c_persist_stream * chunk_stream) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(436, m_restore_section_proc);
+        assert_tag_debug_untracked_jul_11_2011(437, chunk_stream);
+        assert_tag_debug_untracked_jul_11_2011(438, header);
+        assert_tag_debug_untracked_jul_11_2011(439, can_handle_chunk(header->chunk_tag, header->chunk_version));
+        t_object * instance = object;
+        return (instance->*m_restore_section_proc)(chunk_stream);
+    }
+
+private:
+    char const * m_description;
+    unsigned long m_chunk_tag;
+    long m_chunk_version;
+    t_section_proc m_persist_section_proc;
+    t_section_proc m_restore_section_proc;
+};
+
+template<typename t_object, typename t_context>
+class c_simple_chunk_with_context_section_archiver :
+    public c_persist_archiver
+{
+public:
+    typedef bool (t_object::*t_section_proc)(t_context, c_persist_stream *);
+
+    c_simple_chunk_with_context_section_archiver(char const * description, unsigned long chunk_tag,
+        long chunk_version, t_context context, t_section_proc persist_proc, t_section_proc restore_proc) :
+        m_description(description),
+        m_chunk_tag(chunk_tag),
+        m_chunk_version(chunk_version),
+        m_context(context),
+        m_persist_section_proc(persist_proc),
+        m_restore_section_proc(restore_proc)
+    {
+    }
+
+    virtual char const * get_description(void) const { return m_description; }
+    virtual unsigned long get_chunk_tag(void) const { return m_chunk_tag; }
+    virtual long get_chunk_version(void) const { return m_chunk_version; }
+
+    virtual bool can_handle_chunk(unsigned long chunk_tag, long chunk_version) const
+    {
+        return chunk_tag == m_chunk_tag && chunk_version == m_chunk_version;
+    }
+
+    virtual bool persist(c_typed_pointer_holder & object, c_persist_stream * chunk_stream) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(516, m_persist_section_proc);
+        t_object * instance = object;
+        return (instance->*m_persist_section_proc)(m_context, chunk_stream);
+    }
+
+    virtual bool restore(s_persist_chunk_header const * header, c_typed_pointer_holder & object, c_persist_stream * chunk_stream) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(526, m_restore_section_proc);
+        assert_tag_debug_untracked_jul_11_2011(527, chunk_stream);
+        assert_tag_debug_untracked_jul_11_2011(528, header);
+        assert_tag_debug_untracked_jul_11_2011(529, can_handle_chunk(header->chunk_tag, header->chunk_version));
+        t_object * instance = object;
+        return (instance->*m_restore_section_proc)(m_context, chunk_stream);
+    }
+
+private:
+    char const * m_description;
+    unsigned long m_chunk_tag;
+    long m_chunk_version;
+    t_context m_context;
+    t_section_proc m_persist_section_proc;
+    t_section_proc m_restore_section_proc;
+};
+
+template<typename t_object, typename t_context>
+c_simple_chunk_with_context_section_archiver<t_object, t_context> make_section_with_context_archiver(
+    char const * description, unsigned long chunk_tag, long chunk_version, t_context context,
+    bool (t_object::*persist_proc)(t_context, c_persist_stream *),
+    bool (t_object::*restore_proc)(t_context, c_persist_stream *))
+{
+    return c_simple_chunk_with_context_section_archiver<t_object, t_context>(
+        description, chunk_tag, chunk_version, context, persist_proc, restore_proc);
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

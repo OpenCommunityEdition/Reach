@@ -164,6 +164,8 @@ struct real_ycbcr_lightprobe
 
 /* ---------- prototypes */
 
+extern rgb_color * set_real_rgb_color(rgb_color * color, float red, float green, float blue);
+
 extern float value_degamma(float value);
 extern float value_regamma(float value);
 extern void color_degamma(union rgb_color const * gamma_color, struct real_linear_rgb_color * linear_color);

@@ -1,0 +1,1401 @@
+{
+  "cluster": "scenario_resource_definitions",
+  "description": "source/omaha/scenario/scenario_resource_definitions.cpp (197 functions, 34464B .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/hs/hs_scenario_definitions.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/memory/wrapped_arrays.h",
+    "src/source/omaha/objects/object_types.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/scenario/scenario_definitions.h",
+    "src/source/omaha/scenario/scenario_resource_definitions.h",
+    "src/source/omaha/scenario/scenario_trigger_volumes.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h",
+    "src/source/omaha/tag_files/files.h",
+    "src/source/omaha/tag_files/tag_group_dependencies.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_has_split_resources_direct",
+      "symbol": "?scenario_has_split_resources_direct@@YA_NPAUscenario@@@Z",
+      "rva": "0x832e6b50",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_has_split_scenario_resources_direct",
+      "symbol": "?scenario_has_split_scenario_resources_direct@@YA_NPAUscenario@@@Z",
+      "rva": "0x832e6b88",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_has_split_hs_source_direct",
+      "symbol": "?scenario_has_split_hs_source_direct@@YA_NPAUscenario@@@Z",
+      "rva": "0x832e6bf8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_has_split_ai_resources_direct",
+      "symbol": "?scenario_has_split_ai_resources_direct@@YA_NPAUscenario@@@Z",
+      "rva": "0x832e6c68",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resources_try_to_get_resource",
+      "symbol": "?scenario_resources_try_to_get_resource@@YAPAUscenario_resource_reference@@PBUscenario_resources_definition@@J@Z",
+      "rva": "0x832e6cd8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resources_all_resource_references_valid",
+      "symbol": "?scenario_resources_all_resource_references_valid@@YA_NPBUscenario_resources_definition@@@Z",
+      "rva": "0x832e6d78",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "match_structure_reference",
+      "symbol": "?match_structure_reference@@YA_NPAX0@Z",
+      "rva": "0x832e6ed0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "match_scenario_palette_reference",
+      "symbol": "?match_scenario_palette_reference@@YA_NPAX0@Z",
+      "rva": "0x832e6f78",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "match_scenario_datum_reference",
+      "symbol": "?match_scenario_datum_reference@@YA_NPAX0@Z",
+      "rva": "0x832e7020",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "match_scenario_trigger_volume_reference",
+      "symbol": "?match_scenario_trigger_volume_reference@@YA_NPAX0@Z",
+      "rva": "0x832e7068",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "match_scenario_object_name_reference",
+      "symbol": "?match_scenario_object_name_reference@@YA_NPAX0@Z",
+      "rva": "0x832e70a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "match_cluster_data_reference",
+      "symbol": "?match_cluster_data_reference@@YA_NPAX0@Z",
+      "rva": "0x832e70e8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "tag_is_scenario_resource",
+      "symbol": "?tag_is_scenario_resource@@YA_NJ@Z",
+      "rva": "0x832e7190",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_can_edit_block_definition",
+      "symbol": "?scenario_resource_can_edit_block_definition@@YA_NJPBUs_tag_block_definition@@PA_N@Z",
+      "rva": "0x832e7220",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_type_from_block_definition",
+      "symbol": "?scenario_resource_type_from_block_definition@@YAJPBUs_tag_block_definition@@@Z",
+      "rva": "0x832e7348",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_resource_definition",
+      "symbol": "?get_resource_definition@@YAPBUscenario_resource_private_definition@@J@Z",
+      "rva": "0x832e7438",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_type_can_edit",
+      "symbol": "?scenario_resource_type_can_edit@@YA_NJJPA_N@Z",
+      "rva": "0x832e7480",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "block_definition_has_block_definition_recursive",
+      "symbol": "?block_definition_has_block_definition_recursive@@YA_NPBUs_tag_block_definition@@0@Z",
+      "rva": "0x832e7560",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resources_initialize",
+      "symbol": "?scenario_resources_initialize@@YAXXZ",
+      "rva": "0x832e7628",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "sort_resource_field",
+      "symbol": "?sort_resource_field@@YA_NPBUscenario_resource_field_definition@@0PBX@Z",
+      "rva": "0x832e7760",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_load_scenario_resources_for_editing",
+      "symbol": "?scenario_load_scenario_resources_for_editing@@YA_NJ@Z",
+      "rva": "0x832e7800",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_purge_resource_from_scenario",
+      "symbol": "?scenario_purge_resource_from_scenario@@YAXJW4e_scenario_resource_type@@@Z",
+      "rva": "0x832e79d0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_prepare_for_resource_merge",
+      "symbol": "?scenario_prepare_for_resource_merge@@YAXPAUscenario@@@Z",
+      "rva": "0x832e7b28",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_merge_scenario_resources_dont_resolve_children",
+      "symbol": "?scenario_merge_scenario_resources_dont_resolve_children@@YA_NJ@Z",
+      "rva": "0x832e7b88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_merge_scenario_resources",
+      "symbol": "?scenario_merge_scenario_resources@@YA_NJ@Z",
+      "rva": "0x832e7bb8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_merge_scenario_resources_internal",
+      "symbol": "?scenario_merge_scenario_resources_internal@@YA_NJ_N@Z",
+      "rva": "0x832e7be8",
+      "size_bytes": 1148,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "mark_scenario_stale_block_reference",
+      "symbol": "?mark_scenario_stale_block_reference@@YAXPBUs_tag_field@@PAXPAUs_tag_block@@J1@Z",
+      "rva": "0x832e8068",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_save_begin",
+      "symbol": "?scenario_resource_save_begin@@YAXPAUscenario_resources_definition@@_N@Z",
+      "rva": "0x832e8158",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_save_end",
+      "symbol": "?scenario_resource_save_end@@YA_NPAUscenario_resources_definition@@_N1@Z",
+      "rva": "0x832e8168",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_save",
+      "symbol": "?scenario_resource_save@@YA_NJPBDPAUscenario_resources_definition@@W4e_scenario_resource_type@@_N@Z",
+      "rva": "0x832e8210",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_get_scenario_resource_name",
+      "symbol": "?scenario_get_scenario_resource_name@@YAPBDW4e_scenario_resource_type@@@Z",
+      "rva": "0x832e82c0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_merge",
+      "symbol": "?scenario_resource_merge@@YAXJJPBUscenario_resource_field_definition@@@Z",
+      "rva": "0x832e8308",
+      "size_bytes": 2160,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_prepare_block_for_merge",
+      "symbol": "?scenario_resource_prepare_block_for_merge@@YAXPBUscenario_resource_field_definition@@JPAXPAUscenario@@@Z",
+      "rva": "0x832e8b78",
+      "size_bytes": 956,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_load",
+      "symbol": "?scenario_resource_load@@YA_NJPBUscenario_resources_definition@@W4e_scenario_resource_type@@_N@Z",
+      "rva": "0x832e8f38",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_loadable_tag_index",
+      "symbol": "?get_loadable_tag_index@@YAJJ_N@Z",
+      "rva": "0x832e9138",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "unload_resource_tag_index",
+      "symbol": "?unload_resource_tag_index@@YAXJJ@Z",
+      "rva": "0x832e91e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_rebuild_hs_source",
+      "symbol": "?scenario_rebuild_hs_source@@YA_NJ@Z",
+      "rva": "0x832e9210",
+      "size_bytes": 764,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "alphabetize_file_references",
+      "symbol": "?alphabetize_file_references@@YAHPBX0@Z",
+      "rva": "0x832e9510",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_save_split_hs_source",
+      "symbol": "?scenario_save_split_hs_source@@YA_NJ@Z",
+      "rva": "0x832e9570",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_merge_hs_source",
+      "symbol": "?scenario_merge_hs_source@@YA_NJ@Z",
+      "rva": "0x832e98d0",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_unsplit_hs_source",
+      "symbol": "?scenario_unsplit_hs_source@@YA_NJ@Z",
+      "rva": "0x832e9b70",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_split_hs_source",
+      "symbol": "?scenario_split_hs_source@@YA_NJ@Z",
+      "rva": "0x832e9bf0",
+      "size_bytes": 1536,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_add_hs_source",
+      "symbol": "?scenario_add_hs_source@@YA_NJPBDPAF_N@Z",
+      "rva": "0x832ea1f0",
+      "size_bytes": 1692,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "create_hs_source_file",
+      "symbol": "?create_hs_source_file@@YA_NPAUs_file_reference@@PBDPAUs_tag_reference@@@Z",
+      "rva": "0x832ea890",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_get_active_ai_type",
+      "symbol": "?scenario_get_active_ai_type@@YA?AW4scenario_ai_resource_type@@XZ",
+      "rva": "0x832eaa50",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_get_ai_type_name",
+      "symbol": "?scenario_get_ai_type_name@@YAPBDW4scenario_ai_resource_type@@@Z",
+      "rva": "0x832eaa60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_set_active_ai_resource",
+      "symbol": "?scenario_set_active_ai_resource@@YA_NJW4scenario_ai_resource_type@@@Z",
+      "rva": "0x832eaaa8",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_save_ai_resource",
+      "symbol": "?scenario_save_ai_resource@@YA_NJW4scenario_ai_resource_type@@@Z",
+      "rva": "0x832eacb0",
+      "size_bytes": 772,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_reset_ai_resource_names",
+      "symbol": "?scenario_reset_ai_resource_names@@YAXJ@Z",
+      "rva": "0x832eafb8",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_split_ai_resources",
+      "symbol": "?scenario_split_ai_resources@@YA_NJW4scenario_ai_resource_type@@@Z",
+      "rva": "0x832eb150",
+      "size_bytes": 1080,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_merge_ai_resources",
+      "symbol": "?scenario_merge_ai_resources@@YA_NJ_N@Z",
+      "rva": "0x832eb588",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_update_split_ai",
+      "symbol": "?scenario_update_split_ai@@YA_NJJW4split_ai_action@@@Z",
+      "rva": "0x832eb6e8",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_ai_resource_update_references",
+      "symbol": "?scenario_ai_resource_update_references@@YAXJJ@Z",
+      "rva": "0x832eb888",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_update_split_ai_recursive",
+      "symbol": "?scenario_update_split_ai_recursive@@YA_NJJPAUs_tag_block@@0W4split_ai_action@@@Z",
+      "rva": "0x832eb9f0",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "block_is_ai_struct_block",
+      "symbol": "?block_is_ai_struct_block@@YA_NPBUs_tag_block_definition@@@Z",
+      "rva": "0x832ebc88",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_prepare_for_split_ai",
+      "symbol": "?scenario_prepare_for_split_ai@@YA_NPAUscenario@@@Z",
+      "rva": "0x832ebcf0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_handle_split_ai_action",
+      "symbol": "?scenario_handle_split_ai_action@@YA_NJJPAUs_tag_block@@0W4split_ai_action@@@Z",
+      "rva": "0x832ebe00",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "block_is_ignored_on_load_block",
+      "symbol": "?block_is_ignored_on_load_block@@YA_NPBUs_tag_block_definition@@@Z",
+      "rva": "0x832ec020",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_active_ai_resource_editable",
+      "symbol": "?scenario_active_ai_resource_editable@@YA_NJ@Z",
+      "rva": "0x832ec090",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_unsplit_resources",
+      "symbol": "?scenario_unsplit_resources@@YA_NJ@Z",
+      "rva": "0x832ec158",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_has_split_resources",
+      "symbol": "?scenario_has_split_resources@@YA_NJ@Z",
+      "rva": "0x832ec1a8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_has_split_scenario_resources",
+      "symbol": "?scenario_has_split_scenario_resources@@YA_NJ@Z",
+      "rva": "0x832ec208",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_has_split_hs_source",
+      "symbol": "?scenario_has_split_hs_source@@YA_NJ@Z",
+      "rva": "0x832ec288",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_has_split_ai_resources",
+      "symbol": "?scenario_has_split_ai_resources@@YA_NJ@Z",
+      "rva": "0x832ec310",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_make_valid_for_scenario",
+      "symbol": "?scenario_resource_make_valid_for_scenario@@YA_NJ@Z",
+      "rva": "0x832ec398",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_initialize_resource_state",
+      "symbol": "?scenario_initialize_resource_state@@YAXPAUs_scenario_split_resource_state@@@Z",
+      "rva": "0x832ec448",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_save_resource_state",
+      "symbol": "?scenario_save_resource_state@@YAXJPAUs_scenario_split_resource_state@@@Z",
+      "rva": "0x832ec478",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_restore_resource_state",
+      "symbol": "?scenario_restore_resource_state@@YAXJPBUs_scenario_split_resource_state@@@Z",
+      "rva": "0x832ec4c8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_destroy_resource_state",
+      "symbol": "?scenario_destroy_resource_state@@YAXPAUs_scenario_split_resource_state@@@Z",
+      "rva": "0x832ec520",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_cluster_data_is_dirty",
+      "symbol": "?scenario_cluster_data_is_dirty@@YA_NJJ@Z",
+      "rva": "0x832ec548",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_cluster_data_update",
+      "symbol": "?scenario_cluster_data_update@@YAXJJ@Z",
+      "rva": "0x832ec6b8",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_proc@c_scenario_resources_vtable",
+      "symbol": "?get_fixup_source_definition_proc@c_scenario_resources_vtable@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x832ec9d8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_proc@c_scenario_resources_vtable",
+      "symbol": "?fixup_old_struct_proc@c_scenario_resources_vtable@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x832ec9e8",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "scenario_resource_type_from_group_tag",
+      "symbol": "?scenario_resource_type_from_group_tag@@YAJK@Z",
+      "rva": "0x832ecb88",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "c_big_flags_ctor",
+      "symbol": "??0?$c_big_flags@$0IAA@@@QAA@_N@Z",
+      "rva": "0x832ecc18",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "c_big_flags_ctor",
+      "symbol": "??0?$c_big_flags@$0BAAA@@@QAA@_N@Z",
+      "rva": "0x832ecc50",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "c_big_flags_ctor",
+      "symbol": "??0?$c_big_flags@$0HPPP@@@QAA@_N@Z",
+      "rva": "0x832ecc88",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "c_big_flags_typed_ctor",
+      "symbol": "??0?$c_big_flags_typed@J$0IAA@@@QAA@_N@Z",
+      "rva": "0x832eccc0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_bits_direct@c_big_flags_typed_no_init",
+      "symbol": "?get_bits_direct@?$c_big_flags_typed_no_init@J$0BAAA@@@QBAPBKXZ",
+      "rva": "0x832ecd60",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "c_big_flags_typed_ctor",
+      "symbol": "??0?$c_big_flags_typed@J$0BAAA@@@QAA@_N@Z",
+      "rva": "0x832ecd70",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_bits_direct@c_big_flags_typed_no_init",
+      "symbol": "?get_bits_direct@?$c_big_flags_typed_no_init@J$0HPPP@@@QBAPBKXZ",
+      "rva": "0x832ece10",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "c_big_flags_typed_ctor",
+      "symbol": "??0?$c_big_flags_typed@J$0HPPP@@@QAA@_N@Z",
+      "rva": "0x832ece20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "??$?0$0HPPP@@c_wrapped_flags@@QAA@PAV?$c_big_flags_typed_no_init@J$0HPPP@@@@Z",
+      "symbol": "??$?0$0HPPP@@c_wrapped_flags@@QAA@PAV?$c_big_flags_typed_no_init@J$0HPPP@@@@Z",
+      "rva": "0x832ecec0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "??$?0$0BAAA@@c_wrapped_flags@@QAA@PAV?$c_big_flags_typed_no_init@J$0BAAA@@@@Z",
+      "symbol": "??$?0$0BAAA@@c_wrapped_flags@@QAA@PAV?$c_big_flags_typed_no_init@J$0BAAA@@@@Z",
+      "rva": "0x832ecf08",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "??$?0$0IAA@@c_wrapped_flags@@QAA@PAV?$c_big_flags_typed_no_init@J$0IAA@@@@Z",
+      "symbol": "??$?0$0IAA@@c_wrapped_flags@@QAA@PAV?$c_big_flags_typed_no_init@J$0IAA@@@@Z",
+      "rva": "0x832ecf50",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "file_reference_get_directory",
+      "symbol": "??$file_reference_get_directory@$0BAA@@@YAPADPBUs_file_reference@@AAY0BAA@D@Z",
+      "rva": "0x832ecf98",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "??$?BUs_scenario_resources_definition_v0@@@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPAUs_scenario_resources_definition_v0@@XZ",
+      "symbol": "??$?BUs_scenario_resources_definition_v0@@@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPAUs_scenario_resources_definition_v0@@XZ",
+      "rva": "0x832ecfd0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "??$?BUscenario_resources_definition@@@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPAUscenario_resources_definition@@XZ",
+      "symbol": "??$?BUscenario_resources_definition@@@c_basic_buffer_checked_caster@?$c_basic_buffer@X@@QAAPAUscenario_resources_definition@@XZ",
+      "rva": "0x832ed000",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "set_range@c_big_flags_typed_no_init",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0IAA@@@QAAXJJ_N@Z",
+      "rva": "0x832ed030",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "set_range@c_big_flags_typed_no_init",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0BAAA@@@QAAXJJ_N@Z",
+      "rva": "0x832ed400",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_writeable_bits_direct@c_big_flags_typed_no_init",
+      "symbol": "?get_writeable_bits_direct@?$c_big_flags_typed_no_init@J$0BAAA@@@QAAPAKXZ",
+      "rva": "0x832ed7d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "set_range@c_big_flags_typed_no_init",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0HPPP@@@QAAXJJ_N@Z",
+      "rva": "0x832ed7e0",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "valid@c_big_flags_typed_no_init",
+      "symbol": "?valid@?$c_big_flags_typed_no_init@J$0HPPP@@@QBA_NXZ",
+      "rva": "0x832edbb0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_writeable_bits_direct@c_big_flags_typed_no_init",
+      "symbol": "?get_writeable_bits_direct@?$c_big_flags_typed_no_init@J$0HPPP@@@QAAPAKXZ",
+      "rva": "0x832edc48",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_as_type@Us_scenario_resources_definition_v0",
+      "symbol": "??$get_as_type@Us_scenario_resources_definition_v0@@@?$c_basic_buffer@X@@QAAPAUs_scenario_resources_definition_v0@@XZ",
+      "rva": "0x832edc58",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_as_type@Uscenario_resources_definition",
+      "symbol": "??$get_as_type@Uscenario_resources_definition@@@?$c_basic_buffer@X@@QAAPAUscenario_resources_definition@@XZ",
+      "rva": "0x832edcd8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_inclusive@c_big_flags_typed_no_init",
+      "symbol": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0BAAA@@@KAKJ@Z",
+      "rva": "0x832edd58",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "valid_bit@c_big_flags_typed_no_init",
+      "symbol": "?valid_bit@?$c_big_flags_typed_no_init@J$0HPPP@@@SA_NJ@Z",
+      "rva": "0x832eddd0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "bit_index_to_flag_chunk_index@c_big_flags_typed_no_init",
+      "symbol": "?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0HPPP@@@KAJJ@Z",
+      "rva": "0x832ede18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_inclusive@c_big_flags_typed_no_init",
+      "symbol": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0HPPP@@@KAKJ@Z",
+      "rva": "0x832ede28",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_mask_of_second_slice_of_chunk_inclusive@c_big_flags_typed_no_init",
+      "symbol": "?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0HPPP@@@KAKJ@Z",
+      "rva": "0x832edea0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_as_type_from_offset@Us_scenario_resources_definition_v0",
+      "symbol": "??$get_as_type_from_offset@Us_scenario_resources_definition_v0@@@?$c_basic_buffer@X@@QAAPAUs_scenario_resources_definition_v0@@K@Z",
+      "rva": "0x832edf38",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_as_type_from_offset@Uscenario_resources_definition",
+      "symbol": "??$get_as_type_from_offset@Uscenario_resources_definition@@@?$c_basic_buffer@X@@QAAPAUscenario_resources_definition@@K@Z",
+      "rva": "0x832edf70",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "flag_chunk_index_to_bit_index@c_big_flags_typed_no_init",
+      "symbol": "?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0HPPP@@@KAJJ@Z",
+      "rva": "0x832edfa8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_valid_mask_of_last_chunk@c_big_flags_typed_no_init",
+      "symbol": "?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0HPPP@@@KAKXZ",
+      "rva": "0x832edfb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_exclusive@c_big_flags_typed_no_init",
+      "symbol": "?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0HPPP@@@KAKJ@Z",
+      "rva": "0x832edff8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "file_reference_get_directory",
+      "symbol": "?file_reference_get_directory@@YAPADPBUs_file_reference@@PADJ@Z",
+      "rva": "0x832ee070",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "c_tag_struct_vtable_ctor",
+      "symbol": "??0?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@QAA@XZ",
+      "rva": "0x832ee0b0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_byte_swap_proc@c_tag_struct_vtable",
+      "symbol": "?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee0f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "byte_swap_block_proc@c_tag_struct_vtable",
+      "symbol": "?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBAXPAX@Z",
+      "rva": "0x832ee100",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_postprocess_proc@c_tag_struct_vtable",
+      "symbol": "?has_postprocess_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee130",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "postprocess_thunk@c_tag_struct_vtable",
+      "symbol": "?postprocess_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NJPAX_N@Z",
+      "rva": "0x832ee140",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_format_proc@c_tag_struct_vtable",
+      "symbol": "?has_format_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee180",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "format_thunk@c_tag_struct_vtable",
+      "symbol": "?format_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x832ee190",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_on_delete_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_delete_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee1e8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "on_delete_thunk@c_tag_struct_vtable",
+      "symbol": "?on_delete_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBAXPAX@Z",
+      "rva": "0x832ee1f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_on_new_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_new_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee228",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "on_new_thunk@c_tag_struct_vtable",
+      "symbol": "?on_new_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NPAX@Z",
+      "rva": "0x832ee238",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_on_copy_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_copy_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee268",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "on_copy_thunk@c_tag_struct_vtable",
+      "symbol": "?on_copy_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NPBXPAX@Z",
+      "rva": "0x832ee278",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee2b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "write_to_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x832ee2c0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_block_does_not_exist_in_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee310",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "block_does_not_exist_in_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee320",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_definition@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee348",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_thunk@c_tag_struct_vtable",
+      "symbol": "?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x832ee358",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee380",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x832ee390",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_from_disk_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NXZ",
+      "rva": "0x832ee3e8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_from_disk_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_scenario_resources_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x832ee3f8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_byte_swap_proc",
+      "symbol": "?call@?$s_tag_vtable_has_byte_swap_proc@Vc_scenario_resources_vtable@@@@SAXPAX@Z",
+      "rva": "0x832ee458",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_postprocess_proc",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_proc@Vc_scenario_resources_vtable@@@@SA_NJPAX_N@Z",
+      "rva": "0x832ee480",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_format_proc",
+      "symbol": "?call@?$s_tag_vtable_has_format_proc@Vc_scenario_resources_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x832ee4b8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_delete_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_delete_proc@Vc_scenario_resources_vtable@@@@SAXPAX@Z",
+      "rva": "0x832ee508",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_new_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_new_proc@Vc_scenario_resources_vtable@@@@SA_NPAX@Z",
+      "rva": "0x832ee530",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_copy_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_copy_proc@Vc_scenario_resources_vtable@@@@SA_NPBXPAX@Z",
+      "rva": "0x832ee558",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_write_to_cache_file_proc",
+      "symbol": "?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_scenario_resources_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x832ee588",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_block_does_not_exist_in_cache_file",
+      "symbol": "?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_scenario_resources_vtable@@@@SA_NXZ",
+      "rva": "0x832ee5d0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_fixup_source_definition_proc",
+      "symbol": "?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_scenario_resources_vtable@@@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x832ee5f0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_scenario_resources_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x832ee610",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_from_disk_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_scenario_resources_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x832ee660",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fa5700",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84fa5740",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fa5758",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fa5788",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fa57b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_scenery_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_scenery_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa57e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_scenery_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_scenery_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5820",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_bipeds_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_bipeds_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5860",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_bipeds_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_bipeds_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5898",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_vehicles_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_vehicles_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa58d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_vehicles_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_vehicles_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5910",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_equipment_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_equipment_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5950",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_equipment_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_equipment_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5988",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_weapons_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_weapons_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa59c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_weapons_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_weapons_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5a00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_sound_scenery_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_sound_scenery_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5a40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_sound_scenery_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_sound_scenery_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5a78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_lights_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_lights_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5ab8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_lights_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_lights_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5af0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_devices_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_devices_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5b30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_devices_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_devices_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5b68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_effect_scenery_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_effect_scenery_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5ba8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_effect_scenery_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_effect_scenery_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5be0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_decals_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_decals_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5c20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_decals_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_decals_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5c58",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_cinematics_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_cinematics_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5c98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_cinematics_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_cinematics_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5cd0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_trigger_volumes_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_trigger_volumes_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5d10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_trigger_volumes_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_trigger_volumes_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5d48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_performances_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_performances_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5d88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_performances_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_performances_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5dc0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_dumplings_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_dumplings_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5e00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_dumplings_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_dumplings_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5e38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_cluster_data_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_cluster_data_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5e78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_cluster_data_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_cluster_data_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5eb0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_sky_references_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_sky_references_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5ef0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_sky_references_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_sky_references_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5f28",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_cubemap_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_cubemap_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5f68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_cubemap_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_cubemap_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5fa0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_hs_source_file_vtable_shim",
+      "symbol": "??__Elegacy_scenario_hs_source_file_vtable_shim@@YAXXZ",
+      "rva": "0x84fa5fe0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_ai_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_ai_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6020",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_ai_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_ai_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6058",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_comments_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_comments_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6098",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_comments_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_comments_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa60d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_creature_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_creature_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6110",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_creature_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_creature_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6148",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_decorators_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_decorators_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6188",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_decorators_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_decorators_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa61c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_structure_lighting_resource_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_structure_lighting_resource_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6200",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_scenario_structure_lighting_resource_vtable_shim",
+      "symbol": "??__Elegacy_scenario_structure_lighting_resource_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6238",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_hs_source_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_hs_source_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa6278",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_ai_resource_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_ai_resource_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa62b0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_resource_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Escenario_resource_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa62e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Eold_scenario_resources_struct_struct_vtable",
+      "symbol": "??__Eold_scenario_resources_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fa6320",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_split_resources_block_struct_struct_vtable",
+      "symbol": "??__Escenario_split_resources_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fa6348",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    },
+    {
+      "name": "__Escenario_resources_block_struct_struct_vtable",
+      "symbol": "??__Escenario_resources_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fa6370",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_resource_definitions.cpp"
+    }
+  ]
+}

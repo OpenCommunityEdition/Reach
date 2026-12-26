@@ -1,0 +1,1023 @@
+{
+  "cluster": "cui_global_enum_tables",
+  "description": "source/interfacelib/cui_global_enum_tables.cpp (144 functions, 9408B .text)",
+  "tus": [
+    "src/source/interfacelib/cui_global_enum_tables.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_global_enum_tables.h",
+    "src/source/interfacelib/cui_property_enum_table.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h",
+    "src/source/omaha/interface/cui/properties/cui_string_id_property.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850f2c90",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850f2d30",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850f2d60",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850f2f40",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850f2f58",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850f32d8",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850f3408",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850f3420",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850f3490",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850f3558",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_active_roster_player_detail_level_enum_table",
+      "symbol": "??__Eg_active_roster_player_detail_level_enum_table@@YAXXZ",
+      "rva": "0x850f3638",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_campaign_difficulty_level_enum_table",
+      "symbol": "??__Eg_campaign_difficulty_level_enum_table@@YAXXZ",
+      "rva": "0x850f3678",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_campaign_metagame_scoring_enum_table",
+      "symbol": "??__Eg_campaign_metagame_scoring_enum_table@@YAXXZ",
+      "rva": "0x850f36b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_campaign_progress_enum_table",
+      "symbol": "??__Eg_campaign_progress_enum_table@@YAXXZ",
+      "rva": "0x850f36f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_controller_component_enum_table",
+      "symbol": "??__Eg_controller_component_enum_table@@YAXXZ",
+      "rva": "0x850f3738",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_controller_index_enum_table",
+      "symbol": "??__Eg_controller_index_enum_table@@YAXXZ",
+      "rva": "0x850f3778",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_event_type_enum_table",
+      "symbol": "??__Eg_event_type_enum_table@@YAXXZ",
+      "rva": "0x850f37b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_font_id_enum_table",
+      "symbol": "??__Eg_font_id_enum_table@@YAXXZ",
+      "rva": "0x850f37f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_network_active_roster_mode_enum_table",
+      "symbol": "??__Eg_network_active_roster_mode_enum_table@@YAXXZ",
+      "rva": "0x850f3838",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_network_session_class_enum_table",
+      "symbol": "??__Eg_network_session_class_enum_table@@YAXXZ",
+      "rva": "0x850f3878",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_network_session_privacy_enum_table",
+      "symbol": "??__Eg_network_session_privacy_enum_table@@YAXXZ",
+      "rva": "0x850f38b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_network_session_advertisement_mode_enum_table",
+      "symbol": "??__Eg_network_session_advertisement_mode_enum_table@@YAXXZ",
+      "rva": "0x850f38f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_property_type_enum_table",
+      "symbol": "??__Eg_property_type_enum_table@@YAXXZ",
+      "rva": "0x850f3938",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_text_drop_shadow_style_enum_table",
+      "symbol": "??__Eg_text_drop_shadow_style_enum_table@@YAXXZ",
+      "rva": "0x850f3978",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_text_justification_enum_table",
+      "symbol": "??__Eg_text_justification_enum_table@@YAXXZ",
+      "rva": "0x850f39b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_look_sensitivity_enum_table",
+      "symbol": "??__Eg_look_sensitivity_enum_table@@YAXXZ",
+      "rva": "0x850f39f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_button_presets_enum_table",
+      "symbol": "??__Eg_button_presets_enum_table@@YAXXZ",
+      "rva": "0x850f3a38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_remappable_buttons_enum_table",
+      "symbol": "??__Eg_remappable_buttons_enum_table@@YAXXZ",
+      "rva": "0x850f3a78",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_gamepad_buttons_enum_table",
+      "symbol": "??__Eg_gamepad_buttons_enum_table@@YAXXZ",
+      "rva": "0x850f3ab8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_button_actions_enum_table",
+      "symbol": "??__Eg_button_actions_enum_table@@YAXXZ",
+      "rva": "0x850f3af8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_button_remapping_failure_reason_enum_table",
+      "symbol": "??__Eg_button_remapping_failure_reason_enum_table@@YAXXZ",
+      "rva": "0x850f3b38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_joystick_presets_enum_table",
+      "symbol": "??__Eg_joystick_presets_enum_table@@YAXXZ",
+      "rva": "0x850f3b78",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_camera_panning_enum_table",
+      "symbol": "??__Eg_camera_panning_enum_table@@YAXXZ",
+      "rva": "0x850f3bb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_camera_flying_movement_enum_table",
+      "symbol": "??__Eg_camera_flying_movement_enum_table@@YAXXZ",
+      "rva": "0x850f3bf8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_camera_look_sensitivity_enum_table",
+      "symbol": "??__Eg_camera_look_sensitivity_enum_table@@YAXXZ",
+      "rva": "0x850f3c38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_camera_flying_thrust_enum_table",
+      "symbol": "??__Eg_camera_flying_thrust_enum_table@@YAXXZ",
+      "rva": "0x850f3c78",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_voice_mute_setting_enum_table",
+      "symbol": "??__Eg_voice_mute_setting_enum_table@@YAXXZ",
+      "rva": "0x850f3cb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_voice_output_setting_enum_table",
+      "symbol": "??__Eg_voice_output_setting_enum_table@@YAXXZ",
+      "rva": "0x850f3cf8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_voice_matchmaking_setting_enum_table",
+      "symbol": "??__Eg_voice_matchmaking_setting_enum_table@@YAXXZ",
+      "rva": "0x850f3d38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_subtitle_setting_enum_table",
+      "symbol": "??__Eg_subtitle_setting_enum_table@@YAXXZ",
+      "rva": "0x850f3d78",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_display_brightness_enum_table",
+      "symbol": "??__Eg_display_brightness_enum_table@@YAXXZ",
+      "rva": "0x850f3db8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_team_index_campaign_enum_table",
+      "symbol": "??__Eg_team_index_campaign_enum_table@@YAXXZ",
+      "rva": "0x850f3df8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_team_index_multiplayer_enum_table",
+      "symbol": "??__Eg_team_index_multiplayer_enum_table@@YAXXZ",
+      "rva": "0x850f3e38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_user_interface_voice_state_enum_table",
+      "symbol": "??__Eg_user_interface_voice_state_enum_table@@YAXXZ",
+      "rva": "0x850f3e78",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_player_model_choice_enum_table",
+      "symbol": "??__Eg_player_model_choice_enum_table@@YAXXZ",
+      "rva": "0x850f3eb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_purchase_category_enum_table",
+      "symbol": "??__Eg_purchase_category_enum_table@@YAXXZ",
+      "rva": "0x850f3ef8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_network_game_privacy_enum_table",
+      "symbol": "??__Eg_network_game_privacy_enum_table@@YAXXZ",
+      "rva": "0x850f3f38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_mode_enum_table",
+      "symbol": "??__Eg_game_mode_enum_table@@YAXXZ",
+      "rva": "0x850f3f78",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_playback_type_enum_table",
+      "symbol": "??__Eg_game_playback_type_enum_table@@YAXXZ",
+      "rva": "0x850f3fb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_gui_error_category_enum_table",
+      "symbol": "??__Eg_gui_error_category_enum_table@@YAXXZ",
+      "rva": "0x850f3ff8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_gui_error_icon_enum_table",
+      "symbol": "??__Eg_gui_error_icon_enum_table@@YAXXZ",
+      "rva": "0x850f4038",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_gui_game_mode_enum_table",
+      "symbol": "??__Eg_gui_game_mode_enum_table@@YAXXZ",
+      "rva": "0x850f4078",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_session_game_mode_enum_table",
+      "symbol": "??__Eg_session_game_mode_enum_table@@YAXXZ",
+      "rva": "0x850f40b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_type_enum_table",
+      "symbol": "??__Eg_game_type_enum_table@@YAXXZ",
+      "rva": "0x850f40f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_activity_type_enum_table",
+      "symbol": "??__Eg_game_activity_type_enum_table@@YAXXZ",
+      "rva": "0x850f4138",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_network_game_type_enum_table",
+      "symbol": "??__Eg_network_game_type_enum_table@@YAXXZ",
+      "rva": "0x850f4178",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_network_session_quality_enum_table",
+      "symbol": "??__Eg_network_session_quality_enum_table@@YAXXZ",
+      "rva": "0x850f41b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_online_file_transfer_status_enum_table",
+      "symbol": "??__Eg_online_file_transfer_status_enum_table@@YAXXZ",
+      "rva": "0x850f41f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_online_file_transfer_type_enum_table",
+      "symbol": "??__Eg_online_file_transfer_type_enum_table@@YAXXZ",
+      "rva": "0x850f4238",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_engine_team_options_model_override_type_enum_table",
+      "symbol": "??__Eg_game_engine_team_options_model_override_type_enum_table@@YAXXZ",
+      "rva": "0x850f4278",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_engine_team_options_designator_switch_type_enum_table",
+      "symbol": "??__Eg_game_engine_team_options_designator_switch_type_enum_table@@YAXXZ",
+      "rva": "0x850f42b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_engine_timer_type_enum_table",
+      "symbol": "??__Eg_game_engine_timer_type_enum_table@@YAXXZ",
+      "rva": "0x850f42f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_engine_type_enum_table",
+      "symbol": "??__Eg_game_engine_type_enum_table@@YAXXZ",
+      "rva": "0x850f4338",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_content_item_type_enum_table",
+      "symbol": "??__Eg_content_item_type_enum_table@@YAXXZ",
+      "rva": "0x850f4378",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_content_controller_state_enum_table",
+      "symbol": "??__Eg_content_controller_state_enum_table@@YAXXZ",
+      "rva": "0x850f43b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_content_item_category_enum_table",
+      "symbol": "??__Eg_content_item_category_enum_table@@YAXXZ",
+      "rva": "0x850f43f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_commendation_progression_level_enum_table",
+      "symbol": "??__Eg_commendation_progression_level_enum_table@@YAXXZ",
+      "rva": "0x850f4438",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_campaign_difficulty_level_string_enum_table",
+      "symbol": "??__Eg_campaign_difficulty_level_string_enum_table@@YAXXZ",
+      "rva": "0x850f4478",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_campaign_metagame_scoring_string_enum_table",
+      "symbol": "??__Eg_campaign_metagame_scoring_string_enum_table@@YAXXZ",
+      "rva": "0x850f44b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_game_skull_enum_table",
+      "symbol": "??__Eg_game_skull_enum_table@@YAXXZ",
+      "rva": "0x850f44f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_challenge_category_enum_table",
+      "symbol": "??__Eg_challenge_category_enum_table@@YAXXZ",
+      "rva": "0x850f4538",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_input_event_name_enum_table",
+      "symbol": "??__Eg_input_event_name_enum_table@@YAXXZ",
+      "rva": "0x850f4578",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_saved_film_category_enum_table",
+      "symbol": "??__Eg_saved_film_category_enum_table@@YAXXZ",
+      "rva": "0x850f45b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_player_grade_enum_table",
+      "symbol": "??__Eg_player_grade_enum_table@@YAXXZ",
+      "rva": "0x850f45f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_player_sub_grade_enum_table",
+      "symbol": "??__Eg_player_sub_grade_enum_table@@YAXXZ",
+      "rva": "0x850f4638",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_hopper_player_investment_category_enum_table",
+      "symbol": "??__Eg_hopper_player_investment_category_enum_table@@YAXXZ",
+      "rva": "0x850f4678",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Eg_ringspeak_bitmap_frame_enum_table",
+      "symbol": "??__Eg_ringspeak_bitmap_frame_enum_table@@YAXXZ",
+      "rva": "0x850f46b8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_active_roster_player_detail_level_enum_table",
+      "symbol": "??__Fg_active_roster_player_detail_level_enum_table@@YAXXZ",
+      "rva": "0x851828e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_campaign_difficulty_level_enum_table",
+      "symbol": "??__Fg_campaign_difficulty_level_enum_table@@YAXXZ",
+      "rva": "0x85182910",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_campaign_metagame_scoring_enum_table",
+      "symbol": "??__Fg_campaign_metagame_scoring_enum_table@@YAXXZ",
+      "rva": "0x85182938",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_campaign_progress_enum_table",
+      "symbol": "??__Fg_campaign_progress_enum_table@@YAXXZ",
+      "rva": "0x85182960",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_controller_component_enum_table",
+      "symbol": "??__Fg_controller_component_enum_table@@YAXXZ",
+      "rva": "0x85182988",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_controller_index_enum_table",
+      "symbol": "??__Fg_controller_index_enum_table@@YAXXZ",
+      "rva": "0x851829b0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_event_type_enum_table",
+      "symbol": "??__Fg_event_type_enum_table@@YAXXZ",
+      "rva": "0x851829d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_font_id_enum_table",
+      "symbol": "??__Fg_font_id_enum_table@@YAXXZ",
+      "rva": "0x85182a00",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_network_active_roster_mode_enum_table",
+      "symbol": "??__Fg_network_active_roster_mode_enum_table@@YAXXZ",
+      "rva": "0x85182a28",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_network_session_class_enum_table",
+      "symbol": "??__Fg_network_session_class_enum_table@@YAXXZ",
+      "rva": "0x85182a50",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_network_session_privacy_enum_table",
+      "symbol": "??__Fg_network_session_privacy_enum_table@@YAXXZ",
+      "rva": "0x85182a78",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_network_session_advertisement_mode_enum_table",
+      "symbol": "??__Fg_network_session_advertisement_mode_enum_table@@YAXXZ",
+      "rva": "0x85182aa0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_property_type_enum_table",
+      "symbol": "??__Fg_property_type_enum_table@@YAXXZ",
+      "rva": "0x85182ac8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_text_drop_shadow_style_enum_table",
+      "symbol": "??__Fg_text_drop_shadow_style_enum_table@@YAXXZ",
+      "rva": "0x85182af0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_text_justification_enum_table",
+      "symbol": "??__Fg_text_justification_enum_table@@YAXXZ",
+      "rva": "0x85182b18",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_look_sensitivity_enum_table",
+      "symbol": "??__Fg_look_sensitivity_enum_table@@YAXXZ",
+      "rva": "0x85182b40",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_button_presets_enum_table",
+      "symbol": "??__Fg_button_presets_enum_table@@YAXXZ",
+      "rva": "0x85182b68",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_remappable_buttons_enum_table",
+      "symbol": "??__Fg_remappable_buttons_enum_table@@YAXXZ",
+      "rva": "0x85182b90",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_gamepad_buttons_enum_table",
+      "symbol": "??__Fg_gamepad_buttons_enum_table@@YAXXZ",
+      "rva": "0x85182bb8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_button_actions_enum_table",
+      "symbol": "??__Fg_button_actions_enum_table@@YAXXZ",
+      "rva": "0x85182be0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_button_remapping_failure_reason_enum_table",
+      "symbol": "??__Fg_button_remapping_failure_reason_enum_table@@YAXXZ",
+      "rva": "0x85182c08",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_joystick_presets_enum_table",
+      "symbol": "??__Fg_joystick_presets_enum_table@@YAXXZ",
+      "rva": "0x85182c30",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_camera_panning_enum_table",
+      "symbol": "??__Fg_camera_panning_enum_table@@YAXXZ",
+      "rva": "0x85182c58",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_camera_flying_movement_enum_table",
+      "symbol": "??__Fg_camera_flying_movement_enum_table@@YAXXZ",
+      "rva": "0x85182c80",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_camera_look_sensitivity_enum_table",
+      "symbol": "??__Fg_camera_look_sensitivity_enum_table@@YAXXZ",
+      "rva": "0x85182ca8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_camera_flying_thrust_enum_table",
+      "symbol": "??__Fg_camera_flying_thrust_enum_table@@YAXXZ",
+      "rva": "0x85182cd0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_voice_mute_setting_enum_table",
+      "symbol": "??__Fg_voice_mute_setting_enum_table@@YAXXZ",
+      "rva": "0x85182cf8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_voice_output_setting_enum_table",
+      "symbol": "??__Fg_voice_output_setting_enum_table@@YAXXZ",
+      "rva": "0x85182d20",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_voice_matchmaking_setting_enum_table",
+      "symbol": "??__Fg_voice_matchmaking_setting_enum_table@@YAXXZ",
+      "rva": "0x85182d48",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_subtitle_setting_enum_table",
+      "symbol": "??__Fg_subtitle_setting_enum_table@@YAXXZ",
+      "rva": "0x85182d70",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_display_brightness_enum_table",
+      "symbol": "??__Fg_display_brightness_enum_table@@YAXXZ",
+      "rva": "0x85182d98",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_team_index_campaign_enum_table",
+      "symbol": "??__Fg_team_index_campaign_enum_table@@YAXXZ",
+      "rva": "0x85182dc0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_team_index_multiplayer_enum_table",
+      "symbol": "??__Fg_team_index_multiplayer_enum_table@@YAXXZ",
+      "rva": "0x85182de8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_user_interface_voice_state_enum_table",
+      "symbol": "??__Fg_user_interface_voice_state_enum_table@@YAXXZ",
+      "rva": "0x85182e10",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_player_model_choice_enum_table",
+      "symbol": "??__Fg_player_model_choice_enum_table@@YAXXZ",
+      "rva": "0x85182e38",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_purchase_category_enum_table",
+      "symbol": "??__Fg_purchase_category_enum_table@@YAXXZ",
+      "rva": "0x85182e60",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_network_game_privacy_enum_table",
+      "symbol": "??__Fg_network_game_privacy_enum_table@@YAXXZ",
+      "rva": "0x85182e88",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_mode_enum_table",
+      "symbol": "??__Fg_game_mode_enum_table@@YAXXZ",
+      "rva": "0x85182eb0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_playback_type_enum_table",
+      "symbol": "??__Fg_game_playback_type_enum_table@@YAXXZ",
+      "rva": "0x85182ed8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_gui_error_category_enum_table",
+      "symbol": "??__Fg_gui_error_category_enum_table@@YAXXZ",
+      "rva": "0x85182f00",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_gui_error_icon_enum_table",
+      "symbol": "??__Fg_gui_error_icon_enum_table@@YAXXZ",
+      "rva": "0x85182f28",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_gui_game_mode_enum_table",
+      "symbol": "??__Fg_gui_game_mode_enum_table@@YAXXZ",
+      "rva": "0x85182f50",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_session_game_mode_enum_table",
+      "symbol": "??__Fg_session_game_mode_enum_table@@YAXXZ",
+      "rva": "0x85182f78",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_type_enum_table",
+      "symbol": "??__Fg_game_type_enum_table@@YAXXZ",
+      "rva": "0x85182fa0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_activity_type_enum_table",
+      "symbol": "??__Fg_game_activity_type_enum_table@@YAXXZ",
+      "rva": "0x85182fc8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_network_game_type_enum_table",
+      "symbol": "??__Fg_network_game_type_enum_table@@YAXXZ",
+      "rva": "0x85182ff0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_network_session_quality_enum_table",
+      "symbol": "??__Fg_network_session_quality_enum_table@@YAXXZ",
+      "rva": "0x85183018",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_online_file_transfer_status_enum_table",
+      "symbol": "??__Fg_online_file_transfer_status_enum_table@@YAXXZ",
+      "rva": "0x85183040",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_online_file_transfer_type_enum_table",
+      "symbol": "??__Fg_online_file_transfer_type_enum_table@@YAXXZ",
+      "rva": "0x85183068",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_engine_team_options_model_override_type_enum_table",
+      "symbol": "??__Fg_game_engine_team_options_model_override_type_enum_table@@YAXXZ",
+      "rva": "0x85183090",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_engine_team_options_designator_switch_type_enum_table",
+      "symbol": "??__Fg_game_engine_team_options_designator_switch_type_enum_table@@YAXXZ",
+      "rva": "0x851830b8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_engine_timer_type_enum_table",
+      "symbol": "??__Fg_game_engine_timer_type_enum_table@@YAXXZ",
+      "rva": "0x851830e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_engine_type_enum_table",
+      "symbol": "??__Fg_game_engine_type_enum_table@@YAXXZ",
+      "rva": "0x85183108",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_content_item_type_enum_table",
+      "symbol": "??__Fg_content_item_type_enum_table@@YAXXZ",
+      "rva": "0x85183130",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_content_controller_state_enum_table",
+      "symbol": "??__Fg_content_controller_state_enum_table@@YAXXZ",
+      "rva": "0x85183158",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_content_item_category_enum_table",
+      "symbol": "??__Fg_content_item_category_enum_table@@YAXXZ",
+      "rva": "0x85183180",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_commendation_progression_level_enum_table",
+      "symbol": "??__Fg_commendation_progression_level_enum_table@@YAXXZ",
+      "rva": "0x851831a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_campaign_difficulty_level_string_enum_table",
+      "symbol": "??__Fg_campaign_difficulty_level_string_enum_table@@YAXXZ",
+      "rva": "0x851831d0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_campaign_metagame_scoring_string_enum_table",
+      "symbol": "??__Fg_campaign_metagame_scoring_string_enum_table@@YAXXZ",
+      "rva": "0x851831f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_game_skull_enum_table",
+      "symbol": "??__Fg_game_skull_enum_table@@YAXXZ",
+      "rva": "0x85183220",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_challenge_category_enum_table",
+      "symbol": "??__Fg_challenge_category_enum_table@@YAXXZ",
+      "rva": "0x85183248",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_input_event_name_enum_table",
+      "symbol": "??__Fg_input_event_name_enum_table@@YAXXZ",
+      "rva": "0x85183270",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_saved_film_category_enum_table",
+      "symbol": "??__Fg_saved_film_category_enum_table@@YAXXZ",
+      "rva": "0x85183298",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_player_grade_enum_table",
+      "symbol": "??__Fg_player_grade_enum_table@@YAXXZ",
+      "rva": "0x851832c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_player_sub_grade_enum_table",
+      "symbol": "??__Fg_player_sub_grade_enum_table@@YAXXZ",
+      "rva": "0x851832e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_hopper_player_investment_category_enum_table",
+      "symbol": "??__Fg_hopper_player_investment_category_enum_table@@YAXXZ",
+      "rva": "0x85183310",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    },
+    {
+      "name": "__Fg_ringspeak_bitmap_frame_enum_table",
+      "symbol": "??__Fg_ringspeak_bitmap_frame_enum_table@@YAXXZ",
+      "rva": "0x85183338",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/cui_global_enum_tables.cpp"
+    }
+  ]
+}

@@ -279,6 +279,7 @@ extern float max_vmx_error;
 /* ---------- prototypes */
 
 extern float clamp_to_unit_space(float value);
+extern void matrix4x3_rotation_from_angles(real_matrix4x3 * matrix, float yaw, float pitch, float roll);
 
 /* ---------- public code */
 

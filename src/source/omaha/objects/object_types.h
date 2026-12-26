@@ -53,6 +53,11 @@ class c_object_identifier
 {
 public:
     e_object_type get_type(void) const;
+    long get_unique_id_direct(void) const;
+    short get_origin_bsp(void) const;
+    void create_from_structure(e_object_type type, short origin_bsp_index, long unique_id);
+    void create_from_legacy_scenario(e_object_type type, long unique_id);
+    bool is_equal(c_object_identifier const * other) const;
     void create_from_sky(e_object_type type, long sky_index);
     long find_object_index(void) const;
     long get_sky_identifier(void) const;
@@ -63,6 +68,22 @@ private:
     unsigned char m_type;
     unsigned char m_source;
 };
+
+struct s_tag_block_definition;
+struct s_string_list_definition;
+
+struct object_type_definition
+{
+    char const * name;
+    unsigned long group_tag;
+    unsigned char pad_08[0xBC - 0x08];
+    s_tag_block_definition * scenario_block;
+    s_tag_block_definition * scenario_palette_block;
+    s_string_list_definition * function_string_list;
+    unsigned char pad_C8[0x110 - 0xC8];
+};
+
+extern object_type_definition * object_type_definition_get(e_object_type type);
 
 /* ---------- prototypes */
 

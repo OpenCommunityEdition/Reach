@@ -1,0 +1,28 @@
+{
+  "cluster": "new_cinematic_sh_lighting",
+  "description": "source/omaha/cutscene/new_cinematic_sh_lighting.cpp (2 functions, 1436B .text)",
+  "tus": [
+    "src/source/omaha/cutscene/new_cinematic_sh_lighting.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cutscene/cinematic_lighting.h",
+    "src/source/omaha/cutscene/new_cinematic_sh_lighting.h",
+    "src/source/omaha/render/lighting_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "apply_cinematic_lighting@s_cinematic_sh_lighting_interface",
+      "symbol": "?apply_cinematic_lighting@s_cinematic_sh_lighting_interface@@SAXJPAUrender_lighting@@@Z",
+      "rva": "0x82f43320",
+      "size_bytes": 1280,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_sh_lighting.cpp"
+    },
+    {
+      "name": "get_final_render_lighting@s_cinematic_sh_lighting_interface",
+      "symbol": "?get_final_render_lighting@s_cinematic_sh_lighting_interface@@SA_NQBUrender_lighting@@PAPBU2@@Z",
+      "rva": "0x82f43820",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cutscene/new_cinematic_sh_lighting.cpp"
+    }
+  ]
+}

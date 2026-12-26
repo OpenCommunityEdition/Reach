@@ -4,11 +4,22 @@
 
 /* ---------- headers */
 
+#include "omaha\cubemaps\cubemap_sample.h"
+#include "omaha\geometry\geometry_sampling.h"
+
 /* ---------- constants */
 
 enum e_pass;
 
 /* ---------- definitions */
+
+struct render_lighting
+{
+    real_vector3d shadow_direction;
+    s_geometry_sample lightprobe_sample;
+    c_dynamic_cubemap_sample cubemap_state;
+    long cinematic_sh_light_index;
+};
 
 struct render_lighting;
 struct s_lightmap_sample;

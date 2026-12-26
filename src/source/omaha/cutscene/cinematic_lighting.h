@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\render\lighting_interface.h"
+
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\render\lightmap_sample.h"
 
@@ -24,9 +26,16 @@ struct s_cinematic_light_globals
     {
         long flags;
         long object_index;
+        union
+        {
+            render_lighting render_state;
+            struct
+            {
         unsigned char pad_008[0x20 - 0x8];
         s_lightmap_sample lighting;
         unsigned char pad_0C0[0x100 - 0xC0];
+            };
+        };
         float direct_light_scale;
         float indirect_light_scale;
         float direct_specular_scale;

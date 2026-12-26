@@ -10,6 +10,7 @@ enum e_font_id
 {
     _font_id_fallback = -2,
     _font_terminal = 0,
+    _super_large_font = 3,
     _full_screen_hud_message_font = 6,
     _subtitle_font = 9,
 };
@@ -61,6 +62,11 @@ public:
     void set_tab_stops(short const * tab_stops, short tab_stop_count);
     short get_line_height(void) const;
     void get_cursor(int16_point2d * cursor) const;
+    float get_final_adjusted_scale(void) const
+    {
+        return *reinterpret_cast<float const *>(&m_draw_string_data[56]) *
+               *reinterpret_cast<float const *>(&m_draw_string_data[60]);
+    }
 
 protected:
     unsigned char m_draw_string_data[252];

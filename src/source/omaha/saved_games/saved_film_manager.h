@@ -105,6 +105,8 @@ extern void saved_film_reference_set_display_name(
     wchar_t const * display_name);
 extern long saved_film_manager_get_current_tick(void);
 extern long saved_film_manager_get_current_tick_estimate(void);
+extern float saved_film_manager_get_playback_game_speed(void);
+extern bool saved_film_manager_seeking(long * out_seek_time_available);
 extern bool saved_film_manager_seek_to_marker_hs(long marker_index);
 extern bool saved_film_manager_should_record_film(struct s_game_options const * options);
 extern bool saved_film_manager_insert_marker(long tick_offset, c_static_string<256> * marker_name);

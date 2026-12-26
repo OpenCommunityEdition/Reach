@@ -118,6 +118,8 @@ extern long effect_new_unattached_from_markers_ex(
     long unknown,
     e_effect_deterministic deterministic);
 
+extern bool dangerous_effects_near_player(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

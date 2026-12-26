@@ -61,6 +61,9 @@ extern long simulation_register_debug_update_client(c_simulation_debug_update_cl
 extern bool simulation_debug_update_client_allocate(c_simulation_debug_update_client_interface * client, void ** out_block, long block_size);
 extern void simulation_debug_update_client_free(c_simulation_debug_update_client_interface * client, void * block);
 extern bool simulation_starting_up(void);
+extern long simulation_time_get_maximum_available(bool * out_match_network_time);
+extern bool simulation_wants_all_updates_consumed(void);
+extern float simulation_time_get_network_induced_update_rate_variance_ms(void);
 
 /* ---------- globals */
 

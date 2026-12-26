@@ -210,7 +210,15 @@ struct s_game_options
     e_game_mode game_mode;
     long simulation_protocol;
     long game_network_type;
-    long m_pad_0C;
+    union
+    {
+        long m_pad_0C;
+        struct
+        {
+            short game_tick_rate;
+            short m_pad_0E;
+        };
+    };
     unsigned __int64 game_instance;
     long random_seed;
     e_language language;
@@ -271,5 +279,7 @@ extern s_game_options const * game_options_get(void);
 extern void game_options_validate(s_game_options * options);
 extern bool game_options_valid(void);
 extern bool game_options_build_checksum(s_game_options const * options, unsigned long * checksum);
+
+extern s_game_options const * game_options_get(void);
 
 #endif // __GAME_OPTIONS_H__

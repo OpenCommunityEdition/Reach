@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\game\players.h"
 #include "omaha\math\integer_math.h"
 #include "omaha\math\real_math.h"
 
@@ -13,6 +14,11 @@
 
 struct s_observer_result;
 class c_view_stack;
+
+struct s_scenario_instance_bit_vector
+{
+    unsigned char bits[0x4000];
+};
 
 struct render_camera
 {
@@ -72,7 +78,20 @@ public:
     static s_rain_parameters g_current_view_rain_parameters;
     static c_player_view * get_global_player_view(long player_window_index);
     static c_view_stack * get_view_stack_element(void);
+    static void set_current(c_player_view * view);
+    static void render_setup(void);
+    static void frame_advance(void);
+    void setup_camera(long player_window_index, long player_window_count, long player_window_arrangement, e_output_user_index output_user_index, s_observer_result const * observer_result, bool freeze_camera);
+    e_output_user_index get_player_view_output_user_index(void) const;
+    void create_frame_textures(long player_window_index);
+    void compute_visibility(void);
+    void render(void);
+    e_output_user_index get_output_user_index_inline(void) const
+    {
+        return m_output_user_index;
+    }
     void restore_to_display_surface(void);
+    static s_scenario_instance_bit_vector scenario_instance_bit_vector;
 
     union
     {
@@ -83,11 +102,52 @@ public:
             s_window_game_state * m_window_game_state;
             float m_render_exposure;
         };
+        struct
+        {
+            unsigned char m_reserved_000[0x394];
+            e_output_user_index m_output_user_index;
+            unsigned char m_reserved_398[0xA20 - 0x398];
+            bool m_stall_cpu_to_wait_for_gpu;
+            unsigned char m_reserved_A21[3];
+        };
     };
     float m_camera_move_distance;
     unsigned char m_reserved_A28[0x8];
 
     static c_player_view x_global_player_views[4];
+};
+
+class c_command_buffer_cache
+{
+public:
+    void setup_for_frame(void);
+    void tick(void);
+    void wait_for_pending_requests(void);
+};
+
+class c_cpu_gpu_synchronizer
+{
+public:
+    static void insert_fence_at_beginning_of_frame(void);
+};
+
+struct s_performance_throttles
+{
+    unsigned char m_pad_00[0x38];
+    long max_dynamic_lights;
+};
+
+class c_performance_throttles
+{
+public:
+    static s_performance_throttles * get_current_performance_throttles(void);
+    static void update_current_performance_throttles(void);
+};
+
+class c_render_globals
+{
+public:
+    static void increment_frame_index(void);
 };
 
 /* ---------- prototypes */
@@ -99,5 +159,9 @@ extern void render_camera_build_with_z_bound(render_camera * camera, s_observer_
 extern bool render_camera_build_viewport_frustum_bounds(render_camera const * camera, real_rectangle2d * frustum_bounds);
 extern void render_camera_build_projection(render_camera const * camera, real_rectangle2d const * frustum_bounds, render_projection * projection, float desired_aspect_ratio);
 extern void render_set_camera_into_vertex_constants(render_camera const * camera, render_projection const * projection);
+
+/* ---------- globals */
+
+extern c_command_buffer_cache g_command_buffer_cache;
 
 #endif // __RENDER_CAMERAS_H__

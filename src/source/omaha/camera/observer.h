@@ -131,6 +131,7 @@ extern bool observer_command_has_finished(e_output_user_index user_index);
 extern void observer_initialize_before_saved_game(long game_state_proc_flags);
 extern void observer_initialize_for_saved_game(long game_state_proc_flags);
 extern void observer_initialize_after_load_saved_game(long game_state_proc_flags);
+extern void observer_adopt_global_update_list(void);
 
 /* ---------- globals */
 

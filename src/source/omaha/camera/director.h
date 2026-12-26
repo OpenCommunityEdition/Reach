@@ -91,6 +91,8 @@ enum e_director_perspective;
 
 extern void director_render(void);
 
+extern void director_reset(void);
+
 /* ---------- globals */
 
 extern float g_objective_dead_cam_respawning_respawn_time_on_player_seconds;

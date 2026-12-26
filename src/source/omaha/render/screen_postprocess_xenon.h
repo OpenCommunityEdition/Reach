@@ -16,6 +16,14 @@ union real_rectangle2d;
 class c_screen_postprocess
 {
 public:
+    struct s_settings
+    {
+        unsigned char m_data[0x38];
+    };
+
+    static void accept_edited_settings(void);
+    static s_settings x_settings_internal;
+    static s_settings x_editable_settings;
     static void setup_rasterizer_for_postprocess(bool use_z_buffer);
     static void copy(
         long explicit_shader_index,

@@ -78,6 +78,8 @@ class c_game_variant;
 
 /* ---------- prototypes */
 
+extern long user_interface_interactive_session_get_machine_count(void);
+
 extern bool user_interface_squad_in_matchmaking(void);
 extern c_game_variant const * user_interface_squad_get_game_variant(void);
 

@@ -16,6 +16,7 @@ public:
     static c_view_stack * top(void);
     static void begin(c_view_stack * view, void (* callback)(void));
     static void end(void);
+    static void abort_current_view_stack(void);
 
     render_camera * get_rasterizer_camera_modifiable(void);
     render_camera const * get_rasterizer_camera(void) const;

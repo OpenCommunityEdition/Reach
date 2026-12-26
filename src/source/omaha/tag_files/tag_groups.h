@@ -159,6 +159,12 @@ extern void tag_reference_set(s_tag_reference * reference, unsigned long group_t
 extern bool resolve_tag_reference(s_tag_reference * reference);
 extern bool resolve_tag_reference_tracked(long tag_index, s_tag_reference * reference);
 
+typedef void (*t_tag_progress_callback)(unsigned long group_tag, char const * name);
+
+extern void tag_load_missing_tags_reset(void);
+extern void tag_load_missing_tags_report(void);
+extern t_tag_progress_callback tag_set_progress_callback(t_tag_progress_callback callback);
+
 /* ---------- globals */
 
 /* ---------- public code */

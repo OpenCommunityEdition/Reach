@@ -8,7 +8,10 @@
 
 enum e_shell_application_type
 {
+    _shell_application_tool = 0,
+    _shell_application_editor = 1,
     _shell_application_type_game = 2,
+    k_shell_application_type_count = 3,
 };
 
 /* ---------- definitions */

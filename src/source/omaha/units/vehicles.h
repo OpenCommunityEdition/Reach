@@ -111,4 +111,7 @@ extern long vehicle_get_ultimate_parent(long vehicle_index);
 
 #define vehicle_get(vehicle_index) static_cast<vehicle_datum *>(object_get_and_verify_type((vehicle_index), _object_type_mask_vehicle))
 
+extern bool vehicle_moving_near_any_player(long * out_object_index);
+extern bool vehicle_about_to_detonate_near_any_player(long * out_object_index);
+
 #endif // __VEHICLES_H__

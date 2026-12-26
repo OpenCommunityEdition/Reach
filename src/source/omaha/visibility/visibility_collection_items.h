@@ -329,6 +329,7 @@ private:
 
 extern void render_object_info_new(s_render_object_info * info);
 extern bool visibility_render_objects_setup_render_info(long object_index, float lod_distance, bool flag, s_render_object_info * info, bool * out_add_to_list);
+extern s_cluster_reference * cluster_reference_invalidate(s_cluster_reference * reference);
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

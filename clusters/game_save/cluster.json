@@ -1,0 +1,323 @@
+{
+  "cluster": "game_save",
+  "description": "Wave 14 Batch 12: source/omaha/game/game_save.cpp (43 funcs, 6808B .text)",
+  "tus": [
+    "src/source/omaha/game/game_save.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai.h",
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/effects/effects.h",
+    "src/source/omaha/game/game_allegiance.h",
+    "src/source/omaha/game/game_engine_events.h",
+    "src/source/omaha/game/game_save.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/hs/hs_runtime.h",
+    "src/source/omaha/items/items.h",
+    "src/source/omaha/units/units.h",
+    "src/source/omaha/units/vehicles.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_game_save_globals_allocator",
+      "symbol": "?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z",
+      "rva": "0x83339AE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_initialize",
+      "symbol": "?game_save_initialize@@YAXXZ",
+      "rva": "0x83339B00",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_dispose",
+      "symbol": "?game_save_dispose@@YAXXZ",
+      "rva": "0x83339B48",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_initialize_for_new_map",
+      "symbol": "?game_save_initialize_for_new_map@@YAXXZ",
+      "rva": "0x83339B50",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_dispose_from_old_map",
+      "symbol": "?game_save_dispose_from_old_map@@YAXXZ",
+      "rva": "0x83339BD0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_safe_to_save",
+      "symbol": "?game_safe_to_save@@YA_NXZ",
+      "rva": "0x83339BD8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_safe_to_speak",
+      "symbol": "?game_safe_to_speak@@YA_NXZ",
+      "rva": "0x83339C08",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_all_quiet",
+      "symbol": "?game_all_quiet@@YA_NXZ",
+      "rva": "0x83339C60",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_saving",
+      "symbol": "?game_saving@@YA_NXZ",
+      "rva": "0x83339CF8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_cancel",
+      "symbol": "?game_save_cancel@@YAXXZ",
+      "rva": "0x83339D78",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_cinematic_skip",
+      "symbol": "?game_save_cinematic_skip@@YAXXZ",
+      "rva": "0x83339DC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_immediate",
+      "symbol": "?game_save_immediate@@YAXXZ",
+      "rva": "0x83339E08",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_no_timeout",
+      "symbol": "?game_save_no_timeout@@YAXXZ",
+      "rva": "0x83339E48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_safe",
+      "symbol": "?game_save_safe@@YAXXZ",
+      "rva": "0x83339E88",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_update",
+      "symbol": "?game_save_update@@YAXXZ",
+      "rva": "0x83339EC8",
+      "size_bytes": 1420,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save_time_since_last_save",
+      "symbol": "?game_save_time_since_last_save@@YAJXZ",
+      "rva": "0x8333A458",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_save",
+      "symbol": "?game_save@@YAXJ@Z",
+      "rva": "0x8333A4D0",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "game_safe_to_save_internal",
+      "symbol": "?game_safe_to_save_internal@@YA_N_N@Z",
+      "rva": "0x8333A630",
+      "size_bytes": 1812,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "not_enough_time_since_last_save",
+      "symbol": "?not_enough_time_since_last_save@@YA_NXZ",
+      "rva": "0x8333AD48",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_game_save_failure_reason",
+      "symbol": "??0?$c_enum@W4e_game_save_failure_reason@@D$0A@$0BB@Us_default_enum_string_resolver@@@@QAA@W4e_game_save_failure_reason@@@Z",
+      "rva": "0x8333AE88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_game_save_failure_reason",
+      "symbol": "??B?$c_enum_no_init@W4e_game_save_failure_reason@@D$0A@$0BB@Us_default_enum_string_resolver@@@@QBA?AW4e_game_save_failure_reason@@XZ",
+      "rva": "0x8333AEA8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x8333AEC0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x8333AF90",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8333B018",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x8333B070",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x8333B0C0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x8333B0F8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_game_save_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8333B1E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FB6E00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FB6E30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FB6E60",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FB6FC8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FB6FF8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FB7028",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FB7058",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FB7088",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FB70B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FB70E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84FB7118",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84FB7148",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84FB7168",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Eg_game_save_globals_allocator",
+      "symbol": "??__Eg_game_save_globals_allocator@@YAXXZ",
+      "rva": "0x84FB7180",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    },
+    {
+      "name": "__Fg_game_save_globals_allocator",
+      "symbol": "??__Fg_game_save_globals_allocator@@YAXXZ",
+      "rva": "0x85180560",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_save.cpp"
+    }
+  ]
+}

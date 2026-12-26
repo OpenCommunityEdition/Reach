@@ -15,6 +15,8 @@ enum e_overlapped_allocation_marker
 
 /* ---------- prototypes */
 
+extern void overlapped_memory_initialize(void);
+extern void overlapped_memory_dispose(void);
 extern void * overlapped_malloc_tracked(unsigned int size, char const * file, long line);
 extern void overlapped_free(void const * pointer);
 extern void * operator new(unsigned int size, char const * file, long line, e_overlapped_allocation_marker unused);

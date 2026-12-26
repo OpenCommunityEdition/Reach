@@ -9,6 +9,7 @@
 enum e_mt_color
 {
     _mt_color_visibility = 4,
+    _mt_color_render = 10,
 };
 
 /* ---------- definitions */

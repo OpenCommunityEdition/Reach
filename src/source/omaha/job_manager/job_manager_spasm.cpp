@@ -9,12 +9,6 @@
 
 /* ---------- constants */
 
-enum e_registered_threads
-{
-    _thread_job_manager_first = 12,
-    _thread_job_manager_last = 15
-};
-
 /* ---------- prototypes */
 
 extern unsigned long address_from_pointer(void const * pointer);

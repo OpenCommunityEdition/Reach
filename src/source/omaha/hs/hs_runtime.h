@@ -81,6 +81,8 @@ extern void hs_restore_from_saved_game(long game_state_proc_flags);
 
 extern bool hs_runtime_evaluate(long expression_index, long * out_result, bool deterministic);
 
+extern bool hs_runtime_nondeterministic_threads_running(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

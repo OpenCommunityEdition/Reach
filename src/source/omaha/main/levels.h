@@ -59,6 +59,7 @@ extern char * levels_get_path(e_campaign_id campaign_id, e_map_id map_id, char *
 extern bool levels_try_and_get_multiplayer_map(e_map_id map_id, s_level_datum * level);
 extern e_language levels_get_disk_language(void);
 
+extern e_campaign_id levels_get_campaign_id_from_path(char const * path);
 extern e_map_id levels_get_campaign_next_map_id(e_campaign_id campaign_id, e_map_id map_id);
 extern bool levels_try_and_get_main_menu_map(s_level_datum * out_level_data);
 extern bool levels_path_is_dlc(char const * scenario_path);

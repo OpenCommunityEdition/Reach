@@ -33,6 +33,8 @@ class c_static_wchar_string;
 
 /* ---------- prototypes */
 
+extern bool user_interface_xbox_guide_is_active(void);
+
 extern bool user_interface_global_string_get(long string_id, c_static_wchar_string<1024> * out_string);
 
 extern bool user_interface_global_string_get_and_parse_xml(e_controller_index controller_index, long screen_index, long id, wchar_t * parsed_text_buffer, long maximum_characters);

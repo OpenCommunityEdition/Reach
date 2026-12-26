@@ -185,8 +185,8 @@ extern void hs_compile_source_error(char const * file_name, char const * error_m
 extern void hs_validify_expression(char const * expression, char * out_valid_expression, long expression_length);
 extern bool hs_compile_and_evaluate(enum e_event_level, char const *, char const *, bool);
 extern bool hs_compile_and_evaluate_no_networking(enum e_event_level, char const *, char const *, bool);
-// void hs_make_interactive_scripts_deterministic(bool);
-// bool hs_get_interactive_scripts_deterministic(void);
+extern void hs_make_interactive_scripts_deterministic(bool);
+extern bool hs_get_interactive_scripts_deterministic(void);
 extern void hs_set_executing_determinized_script(bool);
 // bool hs_get_executing_determinized_script(void);
 extern bool hs_get_executing_determinized_script(void);

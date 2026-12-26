@@ -43,6 +43,8 @@ extern bool item_stowed(long item_index);
 extern void item_mark_relevance(long item_index);
 extern void item_multiplayer_at_rest_state_initialize(long item_index);
 
+extern bool dangerous_items_near_player(long * out_object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

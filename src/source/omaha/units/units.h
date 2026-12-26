@@ -379,4 +379,6 @@ extern float unit_compute_boost_fraction(long unit_index);
 
 extern bool unit_does_not_show_readied_weapon(long unit_index);
 
+extern bool any_unit_is_dangerous(long * out_object_index);
+
 #endif // __UNITS_H__

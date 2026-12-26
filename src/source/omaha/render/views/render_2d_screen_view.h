@@ -35,6 +35,7 @@ private:
 class c_fullscreen_view
 {
 public:
+    static c_fullscreen_view * get(void);
     static c_view_stack * get_view_stack_element(void);
     static void render_setup(void);
     static void render_blank_frame(rgb_color const * background_color);

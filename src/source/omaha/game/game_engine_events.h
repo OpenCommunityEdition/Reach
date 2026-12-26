@@ -8,6 +8,10 @@
 
 /* ---------- constants */
 
+#include "omaha\math\real_math.h"
+
+static float const k_longer_than_instant_event_duration = (1.0f / 30.0f) * (1.0f + k_real_epsilon);
+
 /* ---------- definitions */
 
 struct s_game_engine_event

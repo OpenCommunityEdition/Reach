@@ -108,6 +108,7 @@ extern bool sound_manager_allocate_hardware_voice_explicit(short hardware_voice_
 extern void sound_manager_free_hardware_voice(short hardware_voice_index);
 extern void sound_stop_all(long game_state_proc_flags);
 extern void sound_render_deferred_wait(bool wait);
+extern void sound_game_pause_handler(bool paused);
 
 /* ---------- globals */
 

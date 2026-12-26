@@ -5,7 +5,11 @@
 /* ---------- headers */
 
 #include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "foundation\baselib\datatypes\static_array.h"
+#include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\cseries\async_xoverlapped_memory.h"
+#include "omaha\input\controllers.h"
 #include "omaha\memory\static_arrays.h"
 
 #include <stddef.h>
@@ -15,6 +19,11 @@
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cseries\\async_xoverlapped.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_maximum_task_slots = 64,
+};
 
 enum e_overlapped_task_state
 {
@@ -28,6 +37,13 @@ enum e_overlapped_task_state
 };
 
 /* ---------- definitions */
+
+class c_async_xoverlapped_scope_lock
+{
+public:
+    c_async_xoverlapped_scope_lock(void);
+    ~c_async_xoverlapped_scope_lock(void);
+};
 
 class c_overlapped_task
 {
@@ -71,14 +87,47 @@ private:
     unsigned long m_start_time; // 0x14
 };
 
+struct s_task_slot;
+struct s_overlapped_globals;
+
+class c_virtual_keyboard_task : public c_overlapped_task
+{
+public:
+    static c_virtual_keyboard_task * get_instance(
+        char const * file,
+        long line,
+        e_controller_index controller_index,
+        wchar_t const * default_text,
+        wchar_t const * title_text,
+        wchar_t const * description_text,
+        unsigned long maximum_character_count,
+        unsigned long keyboard_type,
+        bool allow_empty_text);
+    static void dispose_instance(void);
+};
+
 /* ---------- prototypes */
 
+extern void overlapped_initialize(void);
+extern void overlapped_dispose(void);
+extern void overlapped_update(void);
+extern void overlapped_render(void);
+extern void overlapped_tasks_log_to_debug_txt(e_event_level event_level);
 extern bool overlapped_task_start_internal(c_overlapped_task * task, char const * file, long line);
 
 #define overlapped_task_start(task) overlapped_task_start_internal((task), __FILE__, __LINE__)
+extern bool overlapped_task_is_running(c_overlapped_task const * task);
 extern void overlapped_task_block_until_finished(c_overlapped_task const * task);
+extern void overlapped_task_terminate(c_overlapped_task const * task);
+extern void overlapped_task_toggle_debug_rendering(bool enable_debug_rendering);
+extern void overlapped_task_wait_for_all_tasks_to_finish(void);
+extern void overlapped_task_display_task_descriptions(void);
+extern void overlapped_task_inject_error(char const * task_description, bool inject_error);
+extern void overlapped_task_pause(char const * task_description, bool pause);
 
 /* ---------- globals */
+
+extern char const * overlapped_task_state_strings[];
 
 /* ---------- public code */
 

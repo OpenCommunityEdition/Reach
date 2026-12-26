@@ -71,6 +71,7 @@ extern bool projectile_aim_ballistic(
     float * total_distance,
     float * unused1,
     float * unused2);
+extern bool dangerous_projectiles_near_player(long * out_object_index);
 
 /* ---------- globals */
 

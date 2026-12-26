@@ -32,7 +32,10 @@
     ((k_max) <= 512 ? 9 : \
     ((k_max) <= 1024 ? 10 : \
     ((k_max) <= 2048 ? 11 : \
-    ((k_max) <= 4096 ? 12 : 16))))))))))))
+    ((k_max) <= 4096 ? 12 : \
+    ((k_max) <= 8192 ? 13 : \
+    ((k_max) <= 16384 ? 14 : \
+    ((k_max) <= 32768 ? 15 : 16)))))))))))))))
 
 /* ---------- definitions */
 
@@ -259,7 +262,7 @@ public:
         }
         else
         {
-            write_integer(name, value + 1, required_encoding_bits_for_index<k_maximum_count>());
+            write_integer(name, static_cast<t_value>(value + 1), required_encoding_bits_for_index<k_maximum_count>());
         }
     }
 

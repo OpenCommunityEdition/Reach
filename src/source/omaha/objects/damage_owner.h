@@ -28,7 +28,7 @@ extern void damage_compute_damage_owner_from_object_index(long object_index, s_d
 
 /* ---------- globals */
 
-extern s_damage_owner const *const global_damage_owner_unknown;
+extern s_damage_owner const * global_damage_owner_unknown;
 
 /* ---------- public code */
 

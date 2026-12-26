@@ -81,7 +81,7 @@ struct object_header_datum
     unsigned char type;
     unsigned char pad5[3];
     long m_unknown_08;
-    union object_datum * datum;
+    struct object_datum * datum;
 };
 
 struct s_object_data
@@ -231,16 +231,19 @@ struct s_vehicle_data_offsets
     object_header_block_reference vehicle_physics_cache;
 };
 
-union object_datum
+struct object_datum
 {
-    s_object_data object;
-    s_mover_datum_layout mover;
-    s_equipment_datum_layout equipment;
-    s_weapon_datum_layout weapon;
-    s_unit_data_offsets unit;
-    s_biped_data_offsets biped;
-    s_vehicle_data_offsets vehicle;
-    s_object_data giant;
+    union
+    {
+        s_object_data object;
+        s_mover_datum_layout mover;
+        s_equipment_datum_layout equipment;
+        s_weapon_datum_layout weapon;
+        s_unit_data_offsets unit;
+        s_biped_data_offsets biped;
+        s_vehicle_data_offsets vehicle;
+        s_object_data giant;
+    };
 };
 
 struct s_object_definition

@@ -410,7 +410,7 @@ long c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::count_set(voi
         {
             set_count++;
         }
-        flags >>= 1;
+        flags = flags >> 1;
     }
     return set_count;
 }

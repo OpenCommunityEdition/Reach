@@ -9,6 +9,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_maximum_multiplayer_players = 16
+};
+
 enum e_game_simulation_type
 {
     _game_simulation_none = 0,
@@ -37,12 +42,14 @@ extern bool game_is_multiplayer(void);
 extern bool game_is_survival(void);
 extern bool game_is_authoritative(void);
 extern bool game_is_server(void);
+extern bool game_is_synchronous_networking(void);
 extern bool game_is_predicted(void);
 extern void game_options_validate_for_saved_game(long game_state_proc_flags);
 extern unsigned long game_get_active_structure_bsp_mask(void);
 extern long game_coop_player_count(void);
 
 extern enum e_game_mode game_mode_get(void);
+extern void game_options_setup_default_players(long player_count, struct s_game_options * options);
 
 /* ---------- globals */
 

@@ -1,0 +1,124 @@
+{
+  "cluster": "game_launch",
+  "description": "launch settings read from the launch tags file into game options (16 functions, 3488B .text)",
+  "tus": [
+    "src/source/omaha/game/game_launch.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_launch.h"
+  ],
+  "functions": [
+    {
+      "name": "game_options_get_launch_settings",
+      "symbol": "?game_options_get_launch_settings@@YA_NPAUs_game_options@@_N@Z",
+      "rva": "0x83377b98",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "s_game_options_launch_settings_ctor",
+      "symbol": "??0s_game_options_launch_settings@@QAA@XZ",
+      "rva": "0x83377d78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "game_launch_get_settings",
+      "symbol": "?game_launch_get_settings@@YA_NPAUs_game_options_launch_settings@@@Z",
+      "rva": "0x83377dc0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "game_options_read_launch_settings_from_string",
+      "symbol": "?game_options_read_launch_settings_from_string@@YA_NPBDPAUs_game_options_launch_settings@@@Z",
+      "rva": "0x83377e98",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "game_launch_get_initial_script_name",
+      "symbol": "?game_launch_get_initial_script_name@@YA_NPAV?$c_static_string@$0IA@@@@Z",
+      "rva": "0x83377fa0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "copy_to@s_static_string",
+      "symbol": "?copy_to@?$s_static_string@$0IA@@@QBAPADPADI@Z",
+      "rva": "0x83378018",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fb9f28",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fb9f58",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fb9ff8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fba028",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fba208",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fba220",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fba5a0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fba6d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fba6e8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fba758",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_launch.cpp"
+    }
+  ]
+}

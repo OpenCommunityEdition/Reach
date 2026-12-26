@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\input\controllers.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern void user_interface_exit_experience_notify_challenge_completed(e_controller_index controller_index, long category_index, long challenge_index, long cookie_reward);
 
 /* ---------- globals */
 

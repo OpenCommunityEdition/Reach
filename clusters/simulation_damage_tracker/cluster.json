@@ -1,0 +1,33 @@
+{
+  "cluster": "simulation_damage_tracker",
+  "description": "Simulation tracker of when each player last damaged each other player (3 functions, 708B .text)",
+  "tus": [
+    "src/source/omaha/simulation/simulation_damage_tracker.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/simulation/simulation_damage_tracker.h"
+  ],
+  "functions": [
+    {
+      "name": "simulation_damage_tracker_initialize_for_new_map",
+      "symbol": "?simulation_damage_tracker_initialize_for_new_map@@YAXXZ",
+      "rva": "0x828263d0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/simulation/simulation_damage_tracker.cpp"
+    },
+    {
+      "name": "simulation_player_damaged_player",
+      "symbol": "?simulation_player_damaged_player@@YAXJJJ_N@Z",
+      "rva": "0x82826448",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/simulation/simulation_damage_tracker.cpp"
+    },
+    {
+      "name": "simulation_get_ticks_since_player_damaged_player",
+      "symbol": "?simulation_get_ticks_since_player_damaged_player@@YAJJJ@Z",
+      "rva": "0x82826560",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/simulation/simulation_damage_tracker.cpp"
+    }
+  ]
+}

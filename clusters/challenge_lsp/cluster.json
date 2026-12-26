@@ -1,0 +1,96 @@
+{
+  "cluster": "challenge_lsp",
+  "description": "Challenge LSP user file handler: injects the controller progress chunk from a downloaded user file (12 functions, 3336B .text)",
+  "tus": [
+    "src/source/omaha/game/challenges/challenge_lsp.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/challenges/challenge_lsp.h"
+  ],
+  "functions": [
+    {
+      "name": "challenges_notify_user_user_file_updated",
+      "symbol": "?challenges_notify_user_user_file_updated@@YA_N_K_N@Z",
+      "rva": "0x83128dd0",
+      "size_bytes": 852,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f82cd8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f82d78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f82da8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f82f88",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f82fa0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f83320",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f83450",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f83468",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f834d8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f835a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f835d0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/challenges/challenge_lsp.cpp"
+    }
+  ]
+}

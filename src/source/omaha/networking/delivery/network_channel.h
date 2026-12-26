@@ -45,6 +45,17 @@ enum e_network_read_result
     _network_read_result_corrupt = 3,
 };
 
+enum e_network_channel_client_flags
+{
+    _network_channel_client_base_client_bit = 0,
+    _network_channel_client_simulation_client_bit = 1,
+    _network_channel_client_wants_acknowledgement_events_bit = 2,
+    _network_channel_client_wants_retired_events_bit = 3,
+    _network_channel_client_can_lose_connection_bit = 4,
+    _network_channel_client_data_may_be_delayed_safely_bit = 5,
+    k_network_channel_client_flags_count = 6
+};
+
 enum e_network_channel_activity
 {
     _network_channel_activity_5 = 5,
@@ -78,6 +89,36 @@ public:
     virtual void notify_packet_retired(long packet_sequence_number, bool delivered, bool unknown) = 0;
 };
 
+struct s_network_channel_client_info
+{
+    unsigned long flags; // 0x0
+    c_network_channel_client * client; // 0x4
+};
+
+class c_network_channel_simulation_interface
+{
+public:
+    void initialize(bool simulation_is_authority, bool using_distributed_replication_model, void * simulation_context, void (* closure_callback)(void *), long client_count, unsigned long const * client_flags, c_network_channel_client ** clients);
+    void dispose(void);
+    void set_established(bool established);
+    bool established(void) const;
+    bool data_expected(void) const;
+    bool using_distributed_replication_model(void) const;
+    bool is_authority(void) const;
+    void notify_closed(void) const;
+    long get_clients(s_network_channel_client_info const ** clients);
+
+private:
+    bool m_initialized; // 0x0
+    void * m_simulation_context; // 0x4
+    void (* m_simulation_closure_callback)(void *); // 0x8
+    long m_simulation_client_count; // 0xC
+    s_network_channel_client_info m_simulation_clients[4]; // 0x10
+    bool m_simulation_is_authority; // 0x30
+    bool m_using_distributed_replication_model; // 0x31
+    bool m_established; // 0x32
+}; // 0x34
+
 class c_network_channel
 {
 public:
@@ -90,7 +131,12 @@ public:
     bool closed(void) const;
     bool established(void) const;
     bool idle(void);
-    unsigned long get_identifier(void) const;
+    unsigned long get_identifier(void) const
+    {
+        return m_identifier;
+    }
+    void attach_simulation(c_network_channel_simulation_interface * simulation_interface);
+    void detach_simulation(c_network_channel_simulation_interface * simulation_interface);
     unsigned long get_remote_identifier(void) const;
     char const * get_name(void) const;
     static char const * get_state_string(e_network_channel_state state);
@@ -115,7 +161,9 @@ private:
     unsigned char m_pad_0000[0x18];
     unsigned char m_connection_storage[0x910 - 0x18]; // c_network_connection, 0x18
     unsigned char m_message_queues_storage[2 * 0x518]; // s_static_array<c_network_message_queue, 2>, 0x910
-    unsigned char m_pad_1340[0x137C - 0x1340];
+    unsigned char m_pad_1340[0x1374 - 0x1340];
+    unsigned long m_identifier; // 0x1374
+    unsigned char m_pad_1378[0x137C - 0x1378];
     e_network_channel_state m_state; // 0x137C
     unsigned char m_pad_1380[0x1630 - 0x1380];
     c_transport_address_list m_remote_address_list;

@@ -1,0 +1,82 @@
+{
+  "cluster": "shared_region",
+  "description": "global shared and audio restricted memory regions: allocation, mirrors and disposal (10 functions, 884B .text)",
+  "tus": [
+    "src/source/omaha/game/shared_region.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/shared_region.h"
+  ],
+  "functions": [
+    {
+      "name": "shared_region_initialize",
+      "symbol": "?shared_region_initialize@@YAXXZ",
+      "rva": "0x82d4d9d0",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "shared_region_dispose",
+      "symbol": "?shared_region_dispose@@YAXXZ",
+      "rva": "0x82d4dae8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "audio_region_initialize",
+      "symbol": "?audio_region_initialize@@YAXXZ",
+      "rva": "0x82d4db40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "audio_region_dispose",
+      "symbol": "?audio_region_dispose@@YAXXZ",
+      "rva": "0x82d4dbc8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "__Eg_restricted_global_shared_memory_section",
+      "symbol": "??__Eg_restricted_global_shared_memory_section@@YAXXZ",
+      "rva": "0x84f42810",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "__Eg_restricted_global_shared_memory_mirror_sections",
+      "symbol": "??__Eg_restricted_global_shared_memory_mirror_sections@@YAXXZ",
+      "rva": "0x84f42848",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "__Eg_restricted_global_audio_memory_section",
+      "symbol": "??__Eg_restricted_global_audio_memory_section@@YAXXZ",
+      "rva": "0x84f42890",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "__Fg_restricted_global_shared_memory_section",
+      "symbol": "??__Fg_restricted_global_shared_memory_section@@YAXXZ",
+      "rva": "0x8517e638",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "__Fg_restricted_global_shared_memory_mirror_sections",
+      "symbol": "??__Fg_restricted_global_shared_memory_mirror_sections@@YAXXZ",
+      "rva": "0x8517e660",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    },
+    {
+      "name": "__Fg_restricted_global_audio_memory_section",
+      "symbol": "??__Fg_restricted_global_audio_memory_section@@YAXXZ",
+      "rva": "0x8517e698",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/shared_region.cpp"
+    }
+  ]
+}

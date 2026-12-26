@@ -1,0 +1,89 @@
+{
+  "cluster": "game_portals",
+  "description": "machine door and occluding portal references per zone set (11 functions, 2048B .text)",
+  "tus": [
+    "src/source/omaha/game/game_portals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_portals.h"
+  ],
+  "functions": [
+    {
+      "name": "game_get_machine_door_portal_reference",
+      "symbol": "?game_get_machine_door_portal_reference@@YA?AUs_portal_reference@@JJJ@Z",
+      "rva": "0x832ae698",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "game_get_machine_door_portal_references_count",
+      "symbol": "?game_get_machine_door_portal_references_count@@YAJJJ@Z",
+      "rva": "0x832ae748",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "game_get_occluding_portal_reference",
+      "symbol": "?game_get_occluding_portal_reference@@YA?AUs_portal_reference@@JJJ@Z",
+      "rva": "0x832ae7d0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "game_get_occluding_portal_references_count",
+      "symbol": "?game_get_occluding_portal_references_count@@YAJJJ@Z",
+      "rva": "0x832ae880",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "game_clear_machine_door_portal_indices_count",
+      "symbol": "?game_clear_machine_door_portal_indices_count@@YAXJ@Z",
+      "rva": "0x832ae908",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "game_add_machine_door_portal_index",
+      "symbol": "?game_add_machine_door_portal_index@@YA_NJJJPAG@Z",
+      "rva": "0x832ae990",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "game_clear_occluding_portal_indices",
+      "symbol": "?game_clear_occluding_portal_indices@@YAXJJ@Z",
+      "rva": "0x832aebb8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "game_add_occluding_portal_index",
+      "symbol": "?game_add_occluding_portal_index@@YA_NJJJ@Z",
+      "rva": "0x832aec48",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fa2870",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fa28a0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fa28d0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_portals.cpp"
+    }
+  ]
+}

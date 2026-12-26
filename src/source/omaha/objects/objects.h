@@ -44,6 +44,7 @@ enum e_object_header_flags
 {
     _object_header_active_bit = 0,
     _object_header_connected_to_map_bit = 1,
+    _object_header_being_deleted_bit = 5,
 };
 
 struct s_object_data_flags_string_resolver;
@@ -96,7 +97,8 @@ struct s_object_data
             long next_object_index;
             long first_child_object_index;
             long parent_object_index;
-            unsigned char pad_18[0x04];
+            unsigned char pad_18[0x02];
+            short scenario_datum_index; // 0x1A
             short map_variant_index;
             unsigned char pad_1E[0x02];
         };
@@ -134,7 +136,7 @@ struct s_object_data
     object_header_block_reference damage_sections;
     unsigned char pad18C[4];
     object_header_block_reference animation;
-    unsigned char pad194[4];
+    object_header_block_reference multiplayer; // 0x194
     object_header_block_reference simulation_interpolation;
     unsigned char pad19C[0x10];
 };
@@ -195,12 +197,16 @@ struct s_unit_data_offsets
     unsigned char team[2];
     unsigned char pad1CA[0x02];
     long m_unknown_1CC;
-    unsigned char pad1D0[0x32E - 0x1D0];
+    unsigned char pad1D0[0x208 - 0x1D0];
+    vector3d desired_aiming_vector; // 0x208
+    unsigned char pad214[0x32E - 0x214];
     short m_unknown_32E;
     unsigned char pad330[0x338 - 0x330];
     float m_unknown_338;
     float m_unknown_33C;
-    unsigned char pad340[0x388 - 0x340];
+    unsigned char pad340[0x37E - 0x340];
+    char desired_zoom_level; // 0x37E
+    unsigned char pad37F[0x388 - 0x37F];
     long motion_control_unit_index;
     unsigned char pad38C[0x4E4 - 0x38C];
     s_unit_recent_damage recent_damage[4];
@@ -286,6 +292,7 @@ extern void object_get_region_information(long object_index, long * out_count, c
 extern real_matrix4x3 const * object_get_node_matrices(long object_index, long * out_count);
 extern void object_delete_immediately(long object_index);
 extern char const * object_describe(long object_index);
+extern struct s_multiplayer_object_properties * object_get_multiplayer(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);

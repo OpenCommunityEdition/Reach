@@ -90,6 +90,13 @@ public:
         return *this;
     }
 
+    c_enum_no_init operator++(int)
+    {
+        c_enum_no_init previous_value = *this;
+        m_value++;
+        return previous_value;
+    }
+
 #ifdef __STATIC_STRING_H__
     c_static_string<64> to_string(void) const
     {
@@ -156,6 +163,7 @@ public:
     bool valid(void) const;
     c_flags_no_init & operator&=(c_flags_no_init const & rhs);
     c_flags_no_init & operator|=(c_flags_no_init const & rhs);
+    c_flags_no_init & operator^=(c_flags_no_init const & rhs);
     c_flags_no_init & operator<<=(long shift);
     c_flags_no_init & operator>>=(long shift);
     c_flags_no_init operator|(c_flags_no_init const & rhs) const;
@@ -476,6 +484,15 @@ c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> & c_flags_no_init<t
     m_flags |= rhs.m_flags;
 #line 1985
     assert_tag_debug_untracked_jul_11_2011(1985, valid());
+    return *this;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> & c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::operator^=(c_flags_no_init const & rhs)
+{
+    m_flags ^= rhs.m_flags;
+#line 1995
+    assert_tag_debug_untracked_jul_11_2011(1995, valid());
     return *this;
 }
 

@@ -269,11 +269,11 @@ bool c_network_session::does_peer_have_gamestate(long peer_index) const
                 client_view = world->get_client_view_by_machine_identifier(reinterpret_cast<s_machine_identifier const *>(&machine_identifier));
                 if (client_view != NULL)
                 {
-                    if (client_view->get_view_establishment_mode() == _simulation_view_establishment_mode_established)
+                    if (client_view->get_view_establishment_mode() == _simulation_view_establishment_mode_active)
                     {
                         has_gamestate = true;
                     }
-                    else if (client_view->get_view_establishment_mode() == _simulation_view_establishment_mode_4 &&
+                    else if (client_view->get_view_establishment_mode() == _simulation_view_establishment_mode_joining &&
                         client_view->client_join_is_finished() &&
                         world->view_has_acknowledged_active_players(client_view))
                     {

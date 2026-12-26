@@ -130,6 +130,31 @@ public:
         return m_elements;
     }
 
+    t_type const * get_elements(void) const
+    {
+        return m_elements;
+    }
+
+    t_type * begin(void)
+    {
+        return m_elements;
+    }
+
+    t_type * end(void)
+    {
+        return m_elements + m_count;
+    }
+
+    t_type const * begin(void) const
+    {
+        return m_elements;
+    }
+
+    t_type const * end(void) const
+    {
+        return m_elements + m_count;
+    }
+
     static long maximum_count(void)
     {
         return k_maximum_count;

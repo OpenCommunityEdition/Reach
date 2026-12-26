@@ -1,0 +1,180 @@
+{
+  "cluster": "player_cookies",
+  "description": "Player reward cookies (credits): awarding to controllers and players, totals, spent and available counts, and grade advancement notices (24 functions, 4760B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/player_cookies.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/player_cookies.h"
+  ],
+  "functions": [
+    {
+      "name": "player_rewards_reconcile_cookies_from_game_results",
+      "symbol": "?player_rewards_reconcile_cookies_from_game_results@@YAJW4e_controller_index@@JJW4e_cookie_award_host_authoritative_type@@@Z",
+      "rva": "0x834d34a8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_add_cookies_direct",
+      "symbol": "?player_rewards_add_cookies_direct@@YAJW4e_controller_index@@J_N@Z",
+      "rva": "0x834d3540",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_add_cookies_to_controller_hs",
+      "symbol": "?player_rewards_add_cookies_to_controller_hs@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x834d3678",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_add_cookies_to_controller",
+      "symbol": "?player_rewards_add_cookies_to_controller@@YA_NW4e_controller_index@@JW4e_cookie_award_client_authoritative_type@@@Z",
+      "rva": "0x834d36b0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_add_cookies_local",
+      "symbol": "?player_rewards_add_cookies_local@@YA_NW4e_controller_index@@JW4e_cookie_award_client_authoritative_type@@@Z",
+      "rva": "0x834d3780",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_add_cookies_to_player_hs",
+      "symbol": "?player_rewards_add_cookies_to_player_hs@@YA_NJJ@Z",
+      "rva": "0x834d3848",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_add_cookies_to_player",
+      "symbol": "?player_rewards_add_cookies_to_player@@YA_NJJW4e_cookie_award_host_authoritative_type@@@Z",
+      "rva": "0x834d3880",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_get_cookie_total",
+      "symbol": "?player_rewards_get_cookie_total@@YAJW4e_controller_index@@@Z",
+      "rva": "0x834d3988",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_get_spent_cookies",
+      "symbol": "?player_rewards_get_spent_cookies@@YAJW4e_controller_index@@@Z",
+      "rva": "0x834d3a70",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_get_available_cookies",
+      "symbol": "?player_rewards_get_available_cookies@@YAJW4e_controller_index@@@Z",
+      "rva": "0x834d3bd0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_notify_grade_advancement",
+      "symbol": "?player_rewards_notify_grade_advancement@@YAXW4e_controller_index@@W4e_player_grade@@1@Z",
+      "rva": "0x834d3c18",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "player_rewards_notify_sub_grade_advancement",
+      "symbol": "?player_rewards_notify_sub_grade_advancement@@YAXW4e_controller_index@@W4e_player_sub_grade@@1@Z",
+      "rva": "0x834d3cc0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fde128",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fde158",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fde1f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fde228",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fde408",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fde420",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fde7a0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fde8d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fde8e8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fde958",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fdea20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84fdea60",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookies.cpp"
+    }
+  ]
+}

@@ -384,31 +384,23 @@ struct s_sim_sub_06B0
     float m_f32_06B8; // 0x06B8 (rel +0x0008)
     float m_f32_06BC; // 0x06BC (rel +0x000C)
 }; // 0x10
-struct s_sim_sub_06C4
+struct s_net_quality_visualization_metric_range
 {
-    long m_u32_06C4; // 0x06C4 (rel +0x0000)
-    long m_u32_06C8; // 0x06C8 (rel +0x0004)
-    long m_u32_06CC; // 0x06CC (rel +0x0008)
-    long m_u32_06D0; // 0x06D0 (rel +0x000C)
-    long m_u32_06D4; // 0x06D4 (rel +0x0010)
-    long m_u32_06D8; // 0x06D8 (rel +0x0014)
-    long m_u32_06DC; // 0x06DC (rel +0x0018)
-    long m_u32_06E0; // 0x06E0 (rel +0x001C)
-    long m_u32_06E4; // 0x06E4 (rel +0x0020)
-    long m_u32_06E8; // 0x06E8 (rel +0x0024)
-}; // 0x28
-struct s_sim_sub_06EC
+    long best_value; // 0x0
+    long worst_value; // 0x4
+}; // 0x8
+enum e_net_quality_visualization_metric
 {
-    long m_u32_06EC; // 0x06EC (rel +0x0000)
-    long m_u32_06F0; // 0x06F0 (rel +0x0004)
-    long m_u32_06F4; // 0x06F4 (rel +0x0008)
-    long m_u32_06F8; // 0x06F8 (rel +0x000C)
-    long m_u32_06FC; // 0x06FC (rel +0x0010)
-    long m_u32_0700; // 0x0700 (rel +0x0014)
-    long m_u32_0704; // 0x0704 (rel +0x0018)
-    long m_u32_0708; // 0x0708 (rel +0x001C)
-    long m_u32_070C; // 0x070C (rel +0x0020)
-    long m_u32_0710; // 0x0710 (rel +0x0024)
+    _net_quality_visualization_metric_client_rtt = 0,
+    _net_quality_visualization_metric_client_packet_rate = 1,
+    _net_quality_visualization_metric_client_bandwidth = 2,
+    _net_quality_visualization_metric_client_packet_loss = 3,
+    _net_quality_visualization_metric_client_rtt_deviation = 4,
+    k_net_quality_visualization_metric_count = 5
+};
+struct s_net_quality_visualization_mode_configuration
+{
+    s_net_quality_visualization_metric_range metrics[k_net_quality_visualization_metric_count]; // 0x0
 }; // 0x28
 struct s_sim_sub_0714
 {
@@ -529,8 +521,8 @@ struct s_sim_sub_12F0
 struct s_sim_sub_06C0
 {
     long m_u32_06C0; // 0x06C0 (rel +0x0000)
-    s_sim_sub_06C4 sub_06C4;
-    s_sim_sub_06EC sub_06EC;
+    s_net_quality_visualization_mode_configuration distributed; // 0x06C4
+    s_net_quality_visualization_mode_configuration synchronous; // 0x06EC
 };
 struct s_sim_sub_0754
 {
@@ -560,6 +552,16 @@ struct s_sim_sub_0754
     float m_f32_0850; // 0x0850 (rel +0x0008)
     long m_u32_0854; // 0x0854 (rel +0x000C)
 };
+
+struct s_halt_configuration
+{
+    long m_unknown_00; // 0x0
+    long initial_countdown_ms; // 0x4
+    long maximum_countdown_ms; // 0x8
+    long countdown_recovery_rate; // 0xC
+    long m_unknown_10; // 0x10
+    long m_unknown_14; // 0x14
+}; // 0x18
 
 struct s_simulation_configuration
 {

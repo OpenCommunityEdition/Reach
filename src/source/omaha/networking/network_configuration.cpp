@@ -1110,30 +1110,30 @@ void network_configuration_initialize_simulation_constants(void)
         s_sim_sub_06C0 & sub_06C0 = simulation.sub_06C0;
         sub_06C0.m_u32_06C0 = 6;
         {
-            s_sim_sub_06C4 & sub_06C4 = sub_06C0.sub_06C4;
-            sub_06C4.m_u32_06C4 = 150;
-            sub_06C4.m_u32_06C8 = 600;
-            sub_06C4.m_u32_06CC = 10;
-            sub_06C4.m_u32_06D0 = 2;
-            sub_06C4.m_u32_06D4 = 20;
-            sub_06C4.m_u32_06D8 = 10;
-            sub_06C4.m_u32_06DC = 0;
-            sub_06C4.m_u32_06E0 = 20;
-            sub_06C4.m_u32_06E4 = 50;
-            sub_06C4.m_u32_06E8 = 100;
+            s_net_quality_visualization_mode_configuration & sub_06C4 = sub_06C0.distributed;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_rtt].best_value = 150;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_rtt].worst_value = 600;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_packet_rate].best_value = 10;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_packet_rate].worst_value = 2;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_bandwidth].best_value = 20;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_bandwidth].worst_value = 10;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_packet_loss].best_value = 0;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_packet_loss].worst_value = 20;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_rtt_deviation].best_value = 50;
+            sub_06C4.metrics[_net_quality_visualization_metric_client_rtt_deviation].worst_value = 100;
         }
         {
-            s_sim_sub_06EC & sub_06EC = sub_06C0.sub_06EC;
-            sub_06EC.m_u32_06EC = 100;
-            sub_06EC.m_u32_06F0 = 200;
-            sub_06EC.m_u32_06F4 = 29;
-            sub_06EC.m_u32_06F8 = 15;
-            sub_06EC.m_u32_06FC = 999999;
-            sub_06EC.m_u32_0700 = 1000000;
-            sub_06EC.m_u32_0704 = 0;
-            sub_06EC.m_u32_0708 = 6;
-            sub_06EC.m_u32_070C = 10;
-            sub_06EC.m_u32_0710 = 20;
+            s_net_quality_visualization_mode_configuration & sub_06EC = sub_06C0.synchronous;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_rtt].best_value = 100;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_rtt].worst_value = 200;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_packet_rate].best_value = 29;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_packet_rate].worst_value = 15;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_bandwidth].best_value = 999999;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_bandwidth].worst_value = 1000000;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_packet_loss].best_value = 0;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_packet_loss].worst_value = 6;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_rtt_deviation].best_value = 10;
+            sub_06EC.metrics[_net_quality_visualization_metric_client_rtt_deviation].worst_value = 20;
         }
     }
     {

@@ -2023,11 +2023,11 @@ void c_network_message_handler::handle_synchronous_update(
     bool destroy_update = false;
     if (view != NULL)
     {
-        if (view->view_type() == _simulation_view_type_synchronous_to_remote_client)
+        if (view->view_type() == _simulation_view_type_synchronous_to_remote_authority)
         {
             if (view->handle_synchronous_update(
-                    reinterpret_cast<simulation_update const *>(message->simulation_update_data),
-                    reinterpret_cast<s_simulation_update_metadata const *>(message->metadata_data),
+                    &message->update,
+                    &message->metadata,
                     incoming_flags,
                     &destroy_update))
             {
@@ -2038,7 +2038,7 @@ void c_network_message_handler::handle_synchronous_update(
                 generate_event(
                     _event_warning,
                     "networking:messages:synchronous-update: failed to handle #%d over channel '%s' with view mode %d/%d",
-                    *reinterpret_cast<long const *>(message->simulation_update_data),
+                    message->update.update_number,
                     channel->get_name(),
                     view->get_view_establishment_mode(),
                     view->get_view_establishment_identifier());
@@ -2049,7 +2049,7 @@ void c_network_message_handler::handle_synchronous_update(
             generate_event(
                 _event_warning,
                 "networking:messages:synchronous-update: view not authority for #%d over channel '%s' with view of type #%d",
-                *reinterpret_cast<long const *>(message->simulation_update_data),
+                message->update.update_number,
                 channel->get_name(),
                 view->view_type());
         }
@@ -2059,7 +2059,7 @@ void c_network_message_handler::handle_synchronous_update(
         generate_event(
             _event_message,
             "networking:messages:synchronous-update: no simulation view for #%d over channel '%s'",
-            *reinterpret_cast<long const *>(message->simulation_update_data),
+            message->update.update_number,
             channel->get_name());
     }
 
@@ -2068,11 +2068,11 @@ void c_network_message_handler::handle_synchronous_update(
         generate_event(
             _event_warning,
             "networking:messages:synchronous-update: failed to handle update %d in handle_synchronous_update(), so we are destroying it",
-            *reinterpret_cast<long const *>(message->simulation_update_data));
+            message->update.update_number);
     }
     if (!update_handled || destroy_update)
     {
-        simulation_destroy_update(const_cast<simulation_update *>(reinterpret_cast<simulation_update const *>(message->simulation_update_data)));
+        simulation_destroy_update(const_cast<simulation_update *>(&message->update));
     }
 }
 
@@ -2084,7 +2084,7 @@ void c_network_message_handler::handle_synchronous_playback_control(
     c_simulation_view * view = simulation_get_remote_view_by_channel(channel);
     if (view != NULL)
     {
-        if (view->view_type() == _simulation_view_type_synchronous_to_remote_client)
+        if (view->view_type() == _simulation_view_type_synchronous_to_remote_authority)
         {
             if (view->handle_synchronous_playback_control(message->type, message->identifier, message->update_number, incoming_flags))
             {
@@ -2134,9 +2134,9 @@ void c_network_message_handler::handle_synchronous_actions(
     c_simulation_view * view = simulation_get_remote_view_by_channel(channel);
     if (view != NULL)
     {
-        if (view->view_type() == _simulation_view_type_synchronous_to_remote_authority)
+        if (view->view_type() == _simulation_view_type_synchronous_to_remote_client)
         {
-            if (view->handle_synchronous_actions(message->m_unknown_00, message->m_unknown_04, message->m_unknown_08, message->actions, incoming_flags))
+            if (view->handle_synchronous_actions(message->action_number, message->current_update_number, message->valid_user_mask, message->actions, incoming_flags))
             {
             }
             else
@@ -2144,7 +2144,7 @@ void c_network_message_handler::handle_synchronous_actions(
                 generate_event(
                     _event_warning,
                     "networking:messages:synchronous-actions: failed to handle #%d over channel '%s' with view mode %d/%d",
-                    message->m_unknown_00,
+                    message->action_number,
                     channel->get_name(),
                     view->get_view_establishment_mode(),
                     view->get_view_establishment_identifier());
@@ -2155,7 +2155,7 @@ void c_network_message_handler::handle_synchronous_actions(
             generate_event(
                 _event_warning,
                 "networking:messages:synchronous-actions: view not a client for #%d over channel '%s' with view of type #%d",
-                message->m_unknown_00,
+                message->action_number,
                 channel->get_name(),
                 view->view_type());
         }
@@ -2165,7 +2165,7 @@ void c_network_message_handler::handle_synchronous_actions(
         generate_event(
             _event_message,
             "networking:messages:synchronous-actions: no view for #%d over channel '%s'",
-            message->m_unknown_00,
+            message->action_number,
             channel->get_name());
     }
 }
@@ -2178,9 +2178,9 @@ void c_network_message_handler::handle_synchronous_acknowledge(
     c_simulation_view * view = simulation_get_remote_view_by_channel(channel);
     if (view != NULL)
     {
-        if (view->view_type() == _simulation_view_type_synchronous_to_remote_authority)
+        if (view->view_type() == _simulation_view_type_synchronous_to_remote_client)
         {
-            if (view->handle_synchronous_acknowledge(message->m_unknown_00))
+            if (view->handle_synchronous_acknowledge(message->current_update_number))
             {
             }
             else
@@ -2188,7 +2188,7 @@ void c_network_message_handler::handle_synchronous_acknowledge(
                 generate_event(
                     _event_warning,
                     "networking:messages:synchronous-acknowledge: failed to handle ack of #%d over channel '%s' with view mode %d/%d",
-                    message->m_unknown_00,
+                    message->current_update_number,
                     channel->get_name(),
                     view->get_view_establishment_mode(),
                     view->get_view_establishment_identifier());
@@ -2199,7 +2199,7 @@ void c_network_message_handler::handle_synchronous_acknowledge(
             generate_event(
                 _event_warning,
                 "networking:messages:synchronous-acknowledge: view not a client for ack of #%d over channel '%s' with view of type #%d",
-                message->m_unknown_00,
+                message->current_update_number,
                 channel->get_name(),
                 view->view_type());
         }
@@ -2209,7 +2209,7 @@ void c_network_message_handler::handle_synchronous_acknowledge(
         generate_event(
             _event_message,
             "networking:messages:synchronous-acknowledge: no view for ack of #%d over channel '%s'",
-            message->m_unknown_00,
+            message->current_update_number,
             channel->get_name());
     }
 }
@@ -2266,12 +2266,12 @@ void c_network_message_handler::handle_distributed_game_results(
     s_network_message_distributed_game_results const * message)
 {
     c_simulation_view * view = simulation_get_remote_view_by_channel(channel);
-    if (view != NULL && view->view_type() == _simulation_view_type_distributed_to_remote_client)
+    if (view != NULL && view->view_type() == _simulation_view_type_distributed_to_remote_authority)
     {
         if (view->handle_distributed_game_results(
-                message->m_unknown_00,
-                message->m_unknown_04,
-                reinterpret_cast<s_game_results_incremental_update const *>(message->m_data_08)))
+                message->establishment_identifier,
+                message->update_number,
+                &message->incremental_update))
         {
         }
         else

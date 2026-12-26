@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\cseries\language.h"
 #include "omaha\game\game_engine_variant.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\game\players.h"
@@ -47,13 +48,6 @@ enum e_gui_game_mode
     _gui_game_setup_mode_matchmaking = 2,
     _gui_game_setup_mode_mapeditor = 4,
     k_gui_game_mode_count = 7
-};
-
-enum e_language
-{
-    _language_invalid = -1,
-    _language_english = 0,
-    k_language_count = 12
 };
 
 enum e_campaign_id
@@ -121,8 +115,13 @@ enum
 
 struct s_matchmaking_game_configuration_data
 {
-    long values[5];
-};
+    c_flags_no_init<e_game_set_replicated_data_flags, unsigned char, 1> flags; // 0x0
+    short game_set_entry_index; // 0x2
+    long leaderboard_column_index; // 0x4
+    float cookie_earn_scaling_factor; // 0x8
+    float cookie_winner_bonus_scaling_factor; // 0xC
+    float cookie_performance_scaling_factor; // 0x10
+}; // 0x14
 
 struct s_game_matchmaking_team_options
 {
@@ -248,5 +247,6 @@ extern bool game_options_verify(s_game_options const * options, char * error_str
 extern s_game_options const * game_options_get(void);
 extern void game_options_validate(s_game_options * options);
 extern bool game_options_valid(void);
+extern bool game_options_build_checksum(s_game_options const * options, unsigned long * checksum);
 
 #endif // __GAME_OPTIONS_H__

@@ -1,0 +1,69 @@
+{
+  "cluster": "unit_vector_quantization",
+  "description": "Variable-bit-count (6..30) cube-face unit vector quantization: runtime-generated encoding table, quantize/dequantize/compare, compile-time table validation, quantize_real_fast3<1,0>, golden-ratio/icosahedron-radius initializers (8 functions, 6652 B .text)",
+  "tus": [
+    "src/source/omaha/math/unit_vector_quantization.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/unit_vector_quantization.h",
+    "src/source/omaha/math/real_math.h"
+  ],
+  "functions": [
+    {
+      "name": "quantize_unit_vector3d",
+      "symbol": "?quantize_unit_vector3d@@YAJPBTvector3d@@J@Z",
+      "rva": "0x83106EB8",
+      "size_bytes": 1320,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    },
+    {
+      "name": "unit_vector_validate_compile_time_constants",
+      "symbol": "?unit_vector_validate_compile_time_constants@@YAXXZ",
+      "rva": "0x831073E0",
+      "size_bytes": 2128,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    },
+    {
+      "name": "dequantize_unit_vector3d",
+      "symbol": "?dequantize_unit_vector3d@@YAXJPATvector3d@@J@Z",
+      "rva": "0x83107C30",
+      "size_bytes": 776,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    },
+    {
+      "name": "compare_quantized_unit_vectors3d",
+      "symbol": "?compare_quantized_unit_vectors3d@@YA_NPBTvector3d@@0J@Z",
+      "rva": "0x83107F38",
+      "size_bytes": 684,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    },
+    {
+      "name": "??$quantize_real_fast3@$00$0A@@@YAJMMMJ@Z",
+      "symbol": "??$quantize_real_fast3@$00$0A@@@YAJMMMJ@Z",
+      "rva": "0x831081E8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    },
+    {
+      "name": "__Ek_golden_ratio",
+      "symbol": "??__Ek_golden_ratio@@YAXXZ",
+      "rva": "0x84F7A1E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    },
+    {
+      "name": "__Ek_icosahedron_outer_radius",
+      "symbol": "??__Ek_icosahedron_outer_radius@@YAXXZ",
+      "rva": "0x84F7A218",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    },
+    {
+      "name": "__Eunit_vector_encoding_generated_encoding_constants",
+      "symbol": "??__Eunit_vector_encoding_generated_encoding_constants@@YAXXZ",
+      "rva": "0x84F7A230",
+      "size_bytes": 1564,
+      "tu_file": "src/source/omaha/math/unit_vector_quantization.cpp"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\game\game_allegiance.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 
@@ -14,6 +15,7 @@ enum e_unit_control_flags
     _unit_control_bit_0 = 0,
     _unit_control_bit_3 = 3,
     _unit_control_bit_9 = 9,
+    _unit_control_laser_designation_bit = 10,
     _unit_control_bit_11 = 11,
     _unit_control_bit_12 = 12,
     _unit_control_bit_18 = 18,
@@ -95,6 +97,25 @@ struct unit_control_data
     unsigned char pad54[0x3C];
 };
 
+struct s_unit_data
+{
+    unsigned char pad_1B8[0x1BC - 0x1B8];
+    long actor_index; // 0x1BC
+    long simulation_actor_index; // 0x1C0
+    unsigned char pad_1C4[0x1C8 - 0x1C4];
+    c_game_team team; // 0x1C8
+    unsigned char pad_1CA[0x1CC - 0x1CA];
+    long player_index; // 0x1CC
+    unsigned char pad_1D0[0x1D8 - 0x1D0];
+    t_unit_control_flags_no_init control_flags; // 0x1D8
+};
+
+struct unit_datum
+{
+    unsigned char object_and_mover_data[0x1B8];
+    s_unit_data unit; // 0x1B8
+};
+
 struct unit_seat;
 
 struct unit_seat_source
@@ -120,6 +141,11 @@ public:
 };
 
 extern short unit_get_all_seats(long unit_index, unit_seat_source * out_seats, short maximum_seat_count, bool include_children);
+extern void unit_control_clear(unit_control_data * control);
+extern void unit_control_verify(unit_control_data const * control);
+extern long unit_get_current_equipment(long unit_index);
+extern long unit_get_ultimate_weapon_control_unit_index(long unit_index);
+extern long unit_get_ultimate_motion_control_unit_index(long unit_index);
 extern bool unit_seat_filled(long unit_index, short seat_index);
 extern void unit_get_camera_position(long unit_index, real_point3d * position);
 

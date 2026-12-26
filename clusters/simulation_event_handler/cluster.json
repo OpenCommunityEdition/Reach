@@ -1,0 +1,355 @@
+{
+  "cluster": "simulation_event_handler",
+  "description": "Simulation event handler: encodes, decodes, prioritises and sends simulation events through the replication event manager (49 functions, 12040B .text)",
+  "tus": [
+    "src/source/omaha/simulation/simulation_event_handler.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/simulation/simulation_event_handler.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_simulation_event_handler",
+      "symbol": "?initialize@c_simulation_event_handler@@QAAXPAVc_simulation_world@@PAVc_replication_event_manager@@PAVc_simulation_type_collection@@PAVc_simulation_entity_database@@@Z",
+      "rva": "0x827cfbd8",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "register_client@c_replication_event_manager",
+      "symbol": "?register_client@c_replication_event_manager@@QAAXPAVc_simulation_event_handler@@@Z",
+      "rva": "0x827cfdd8",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "reset@c_simulation_event_handler",
+      "symbol": "?reset@c_simulation_event_handler@@SAXXZ",
+      "rva": "0x827cfea8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "destroy@c_simulation_event_handler",
+      "symbol": "?destroy@c_simulation_event_handler@@QAAXXZ",
+      "rva": "0x827cfeb0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "deregister_client@c_replication_event_manager",
+      "symbol": "?deregister_client@c_replication_event_manager@@QAAXPBVc_simulation_event_handler@@@Z",
+      "rva": "0x827cff60",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "get_event_type_name@c_simulation_event_handler",
+      "symbol": "?get_event_type_name@c_simulation_event_handler@@QBAPBDW4e_simulation_event_type@@@Z",
+      "rva": "0x827d0030",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "get_event_definition@c_simulation_event_handler",
+      "symbol": "?get_event_definition@c_simulation_event_handler@@QBAPAVc_simulation_event_definition@@W4e_simulation_event_type@@@Z",
+      "rva": "0x827d0108",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "read_incoming_event@c_simulation_event_handler",
+      "symbol": "?read_incoming_event@c_simulation_event_handler@@QAA?AW4e_network_read_result@@JPBJJPAJPAUs_replication_allocation_block@@PAVc_bitstream@@@Z",
+      "rva": "0x827d01e0",
+      "size_bytes": 1052,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "get_event_definition_count@c_simulation_type_collection",
+      "symbol": "?get_event_definition_count@c_simulation_type_collection@@QBAJXZ",
+      "rva": "0x827d0600",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "process_incoming_event@c_simulation_event_handler",
+      "symbol": "?process_incoming_event@c_simulation_event_handler@@QAAXJPBJJPAUs_replication_allocation_block@@@Z",
+      "rva": "0x827d0678",
+      "size_bytes": 984,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "write_outgoing_event@c_simulation_event_handler",
+      "symbol": "?write_outgoing_event@c_simulation_event_handler@@QAAXJJPBXPAVc_bitstream@@PBUs_event_payload_encode_parameters@@@Z",
+      "rva": "0x827d0a50",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "calculate_requirements@c_simulation_event_handler",
+      "symbol": "?calculate_requirements@c_simulation_event_handler@@QAA_NPBVc_replication_outgoing_event@@PBXPAM2@Z",
+      "rva": "0x827d0b50",
+      "size_bytes": 788,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "get_entity_reference@c_replication_outgoing_event",
+      "symbol": "?get_entity_reference@c_replication_outgoing_event@@QBAJJ@Z",
+      "rva": "0x827d0e68",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "get_payload_size@c_replication_outgoing_event",
+      "symbol": "?get_payload_size@c_replication_outgoing_event@@QBAJXZ",
+      "rva": "0x827d0ef8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "write_description_to_string@c_simulation_event_handler",
+      "symbol": "?write_description_to_string@c_simulation_event_handler@@QAAXPBVc_replication_outgoing_event@@PBXJPAD@Z",
+      "rva": "0x827d0f08",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "get_event_entity_reference_encoding_type@c_simulation_event_handler",
+      "symbol": "?get_event_entity_reference_encoding_type@c_simulation_event_handler@@QBA?AW4e_replication_entity_encoding_type@@JJ@Z",
+      "rva": "0x827d1010",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "notify_outgoing_event_retired@c_simulation_event_handler",
+      "symbol": "?notify_outgoing_event_retired@c_simulation_event_handler@@QAAXPBVc_replication_outgoing_event@@@Z",
+      "rva": "0x827d10c0",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "send_event@c_simulation_event_handler",
+      "symbol": "?send_event@c_simulation_event_handler@@QBAXW4e_simulation_event_type@@JPBJKJPBXJ@Z",
+      "rva": "0x827d11e0",
+      "size_bytes": 1852,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "established@c_simulation_view",
+      "symbol": "?established@c_simulation_view@@QBA_NXZ",
+      "rva": "0x827d1920",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "get_machine_index@c_simulation_view",
+      "symbol": "?get_machine_index@c_simulation_view@@QBAJXZ",
+      "rva": "0x827d19c0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "set_replication_family_index@c_replication_outgoing_event",
+      "symbol": "?set_replication_family_index@c_replication_outgoing_event@@QAAXJ@Z",
+      "rva": "0x827d1aa0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "set_type@c_replication_outgoing_event",
+      "symbol": "?set_type@c_replication_outgoing_event@@QAAXJ@Z",
+      "rva": "0x827d1ab8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "set_entity_reference@c_replication_outgoing_event",
+      "symbol": "?set_entity_reference@c_replication_outgoing_event@@QAAXJJ@Z",
+      "rva": "0x827d1b40",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "set_payload@c_replication_outgoing_event",
+      "symbol": "?set_payload@c_replication_outgoing_event@@QAA_NPBEJ@Z",
+      "rva": "0x827d1bd8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "set_cancel_timer@c_replication_outgoing_event",
+      "symbol": "?set_cancel_timer@c_replication_outgoing_event@@QAAXJ@Z",
+      "rva": "0x827d1c68",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84e97f70",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84e98010",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84e98040",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84e98220",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84e98238",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84e985b8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84e986e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84e98700",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84e98770",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84e98838",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84e98868",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84e988e0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84e988f8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84e989d0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84e98a00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84e98a30",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84e98b98",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84e98bc8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84e98bf8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84e98c28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84e98c58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84e98c88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84e98cb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84e98cf8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/simulation/simulation_event_handler.cpp"
+    }
+  ]
+}

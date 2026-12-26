@@ -1193,16 +1193,16 @@ e_simulation_status c_simulation_watcher::describe_status_simple(void) const
             {
                 switch (m_world->get_state())
                 {
-                case _simulation_world_state_active:
+                case _simulation_world_state_joining:
                     status = _simulation_status_4;
                     break;
-                case _simulation_world_state_handoff:
+                case _simulation_world_state_active:
                     status = _simulation_status_3;
                     break;
-                case _simulation_world_state_leaving:
+                case _simulation_world_state_handoff:
                     status = _simulation_status_5;
                     break;
-                case _simulation_world_state_disconnected:
+                case _simulation_world_state_leaving:
                     status = _simulation_status_6;
                     break;
                 }
@@ -1211,13 +1211,13 @@ e_simulation_status c_simulation_watcher::describe_status_simple(void) const
             {
                 switch (m_world->get_state())
                 {
-                case _simulation_world_state_active:
+                case _simulation_world_state_joining:
                     status = _simulation_status_10;
                     break;
-                case _simulation_world_state_handoff:
+                case _simulation_world_state_active:
                     status = _simulation_status_3;
                     break;
-                case _simulation_world_state_disconnected:
+                case _simulation_world_state_leaving:
                     status = _simulation_status_13;
                     break;
                 }
@@ -1516,19 +1516,19 @@ bool c_simulation_watcher::setup_view(
                 e_simulation_view_type view_type;
                 switch (m_world->get_world_type())
                 {
-                case _simulation_world_type_synchronous_client:
-                case _simulation_world_type_synchronous_playback_client:
-                    view_type = _simulation_view_type_synchronous_to_remote_authority;
-                    break;
-                case _simulation_world_type_distributed_client:
-                    view_type = _simulation_view_type_distributed_to_remote_authority;
-                    break;
                 case _simulation_world_type_synchronous_authority:
                 case _simulation_world_type_synchronous_playback_authority:
                     view_type = _simulation_view_type_synchronous_to_remote_client;
                     break;
                 case _simulation_world_type_distributed_authority:
                     view_type = _simulation_view_type_distributed_to_remote_client;
+                    break;
+                case _simulation_world_type_synchronous_client:
+                case _simulation_world_type_synchronous_playback_client:
+                    view_type = _simulation_view_type_synchronous_to_remote_authority;
+                    break;
+                case _simulation_world_type_distributed_client:
+                    view_type = _simulation_view_type_distributed_to_remote_authority;
                     break;
                 default:
                     halt_tag_debug_untracked_jul_11_2011(2635, "unreachable");

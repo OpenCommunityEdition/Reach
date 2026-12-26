@@ -4,9 +4,14 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\simulation\game_interface\simulation_game_entities.h"
 #include "omaha\simulation\game_interface\simulation_game_events.h"
 #include "omaha\simulation\simulation_entity_encoding.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_type_collection.h"
 
 /* ---------- constants */
 
@@ -76,6 +81,12 @@ public:
     c_simulation_event_definition * get_event_definition(e_simulation_event_type event_type) const;
     char const * get_event_type_name(e_simulation_event_type event_type) const;
 
+    long get_event_definition_count(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(96, m_event_type_count>=0);
+        return m_event_type_count;
+    }
+
 private:
     long m_entity_type_count;
     c_simulation_entity_definition * m_entity_definitions[k_simulation_entity_type_maximum_count];
@@ -88,5 +99,7 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __SIMULATION_TYPE_COLLECTION_H__

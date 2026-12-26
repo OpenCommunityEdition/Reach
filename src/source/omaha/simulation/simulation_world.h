@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\replication\replication_entity_manager.h"
+#include "omaha\networking\replication\replication_event_manager.h"
 #include "omaha\simulation\simulation_queue.h"
 #include "omaha\simulation\simulation_view.h"
 
@@ -18,12 +20,12 @@ enum e_simulation_world_type
     _simulation_world_type_none = 0,
     _simulation_world_type_local = 1,
     _simulation_world_type_local_playback = 2,
-    _simulation_world_type_synchronous_client = 3,
-    _simulation_world_type_synchronous_authority = 4,
-    _simulation_world_type_synchronous_playback_client = 5,
-    _simulation_world_type_synchronous_playback_authority = 6,
-    _simulation_world_type_distributed_client = 7,
-    _simulation_world_type_distributed_authority = 8,
+    _simulation_world_type_synchronous_authority = 3,
+    _simulation_world_type_synchronous_client = 4,
+    _simulation_world_type_synchronous_playback_authority = 5,
+    _simulation_world_type_synchronous_playback_client = 6,
+    _simulation_world_type_distributed_authority = 7,
+    _simulation_world_type_distributed_client = 8,
     k_simulation_world_type_count = 9
 };
 
@@ -31,17 +33,18 @@ enum e_simulation_world_state
 {
     _simulation_world_state_none = 0,
     _simulation_world_state_dead = 1,
-    _simulation_world_state_joining = 2,
-    _simulation_world_state_active = 3,
-    _simulation_world_state_handoff = 4,
-    _simulation_world_state_leaving = 5,
-    _simulation_world_state_disconnected = 6,
+    _simulation_world_state_disconnected = 2,
+    _simulation_world_state_joining = 3,
+    _simulation_world_state_active = 4,
+    _simulation_world_state_handoff = 5,
+    _simulation_world_state_leaving = 6,
     k_simulation_world_state_count = 7
 };
 
 /* ---------- definitions */
 
 class c_simulation_entity_database;
+class c_simulation_event_handler;
 class c_network_time_statistics;
 class c_network_time_variance_statistics;
 struct s_game_results_game_engine_snapshot;
@@ -49,6 +52,25 @@ struct s_game_statborg_game_results_snapshot;
 struct s_machine_identifier;
 struct s_player_identifier;
 struct s_network_message_update_queue_element;
+
+struct simulation_update;
+struct s_halt_configuration;
+struct s_simulation_update_metadata;
+class c_simulation_player;
+
+struct s_simulation_update_history_element
+{
+    long update_number; // 0x0
+    long encoded_size; // 0x4
+    void * encoded_update; // 0x8
+};
+
+class c_simulation_distributed_world
+{
+public:
+    c_replication_entity_manager m_entity_manager; // 0x0
+    c_replication_event_manager m_event_manager; // 0x305C
+};
 
 struct s_simulation_world_view_iterator
 {
@@ -71,6 +93,7 @@ public:
     e_simulation_world_state get_state(void) const;
     e_simulation_world_type get_world_type(void) const;
     long get_machine_index(void) const;
+    long get_machine_index_by_identifier(s_machine_identifier const * machine_identifier) const;
     void get_machine_identifier(s_machine_identifier * out_identifier) const;
     void set_machine_index(long machine_index);
     void set_machine_identifier(s_machine_identifier const * identifier);
@@ -85,6 +108,7 @@ public:
     c_simulation_view * get_client_view_by_machine_index(long machine_index);
     c_simulation_view * get_view_by_observer(long observer_index);
     c_simulation_entity_database * get_entity_database(void);
+    c_simulation_event_handler * get_event_handler(void);
     long get_view_count(void) const;
     c_simulation_view * get_view_by_index(long view_index);
     c_network_time_statistics * get_update_queue_length_statistics(long machine_index);
@@ -111,6 +135,26 @@ public:
     void simulation_queue_free(c_simulation_queue_element * element);
     void simulation_queue_dispatch_queue_element_message(e_simulation_queue_element_type type, unsigned char const * data, long size);
     void simulation_queue_handle_queue_element_message(s_network_message_update_queue_element const * element, unsigned char * data, long size);
+    long attach_view(c_simulation_view * view);
+    void detach_view(c_simulation_view const * view, long view_index);
+    s_halt_configuration const * get_halt_configuration(void) const;
+    bool is_out_of_sync(void) const;
+    long get_time_safe(void) const;
+    long get_next_update_number(void) const;
+    void verify_player_activation(void) const;
+    c_flags_no_init<long, unsigned long, 16> get_player_exists_mask(void) const;
+    c_flags_no_init<long, unsigned long, 16> get_player_in_game_mask(void) const;
+    c_flags_no_init<long, unsigned long, 16> get_player_active_mask(void) const;
+    bool handle_synchronous_update(simulation_update const * update, s_simulation_update_metadata const * metadata, unsigned long a3, bool * a4);
+    bool handle_synchronous_join_catchup_synchronous_update(simulation_update const * update, bool * a2);
+    bool handle_synchronous_playback_control(e_network_synchronous_playback_control type, long identifier, long update_number, unsigned long a4);
+    void handle_synchronous_client_actions(s_machine_identifier const * machine_identifier, unsigned long valid_user_mask, s_static_array<s_player_action, 4> const & actions, unsigned long a4);
+    void handle_view_establishment(c_simulation_view const * view, bool established);
+    void handle_view_activation(c_simulation_view const * view, bool active);
+    s_simulation_update_history_element const * get_simulation_update_history_element(long update_number) const;
+    bool get_simulation_update_history_range(s_simulation_update_range * range) const;
+    c_simulation_player * find_player_by_machine(s_machine_identifier const * machine_identifier, e_input_user_index input_user_index);
+    long control_stream_get_unit_index(long control_index) const;
     void claim_authority_gameworld(s_game_results_game_engine_snapshot * game_engine_snapshot, s_game_statborg_game_results_snapshot const * statborg_snapshot, bool game_won);
 
     bool is_dead(void) const
@@ -124,7 +168,7 @@ public:
         bool result = true;
         if (is_synchronous() && is_authority())
         {
-            if (m_state != _simulation_world_state_handoff)
+            if (m_state != _simulation_world_state_active)
             {
                 result = false;
             }
@@ -147,8 +191,26 @@ public:
         return result;
     }
 
+    c_replication_entity_manager * get_entity_manager(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(944, exists());
+        assert_tag_debug_untracked_jul_11_2011(945, is_distributed());
+        assert_tag_debug_untracked_jul_11_2011(946, m_distributed_world);
+        return &m_distributed_world->m_entity_manager;
+    }
+
+    c_replication_event_manager * get_event_manager(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(953, exists());
+        assert_tag_debug_untracked_jul_11_2011(954, is_distributed());
+        assert_tag_debug_untracked_jul_11_2011(955, m_distributed_world);
+        return &m_distributed_world->m_event_manager;
+    }
+
 private:
-    unsigned char m_pad_00[0x18];
+    unsigned char m_pad_00[0x04];
+    c_simulation_distributed_world * m_distributed_world; // 0x04
+    unsigned char m_pad_08[0x18 - 0x08];
     e_simulation_world_state m_state;
 };
 

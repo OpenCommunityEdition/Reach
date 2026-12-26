@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool challenges_notify_user_user_file_updated(unsigned __int64 player_xuid, bool file_found);
+
 /* ---------- globals */
 
 /* ---------- public code */

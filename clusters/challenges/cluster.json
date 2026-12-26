@@ -1,0 +1,1335 @@
+{
+  "cluster": "challenges",
+  "description": "Daily and weekly challenges: active challenge sets, iterators, progress, requirements, LSP state injection and debug commands (189 functions, 28296B .text)",
+  "tus": [
+    "src/source/omaha/game/challenges/challenges.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/challenges/challenges.h"
+  ],
+  "functions": [
+    {
+      "name": "c_active_challenge_set_iterator_ctor",
+      "symbol": "??0c_active_challenge_set_iterator@@QAA@V?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830c6500",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "next@c_active_challenge_set_iterator",
+      "symbol": "?next@c_active_challenge_set_iterator@@QAA_NXZ",
+      "rva": "0x830c6548",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get@c_active_challenge_set_iterator",
+      "symbol": "?get@c_active_challenge_set_iterator@@QBA_NPAUs_active_challenge@@@Z",
+      "rva": "0x830c65e8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_active_challenge_iterator_ctor",
+      "symbol": "??0c_active_challenge_iterator@@QAA@XZ",
+      "rva": "0x830c6698",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "next@c_active_challenge_iterator",
+      "symbol": "?next@c_active_challenge_iterator@@QAA_NXZ",
+      "rva": "0x830c66e0",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get@c_active_challenge_iterator",
+      "symbol": "?get@c_active_challenge_iterator@@QBA_NPAUs_active_challenge@@@Z",
+      "rva": "0x830c67f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_challenge_set@c_active_challenge_iterator",
+      "symbol": "?get_challenge_set@c_active_challenge_iterator@@QBA?AW4e_challenge_set@@XZ",
+      "rva": "0x830c6820",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_initialize",
+      "symbol": "?challenges_initialize@@YAXXZ",
+      "rva": "0x830c6848",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_update",
+      "symbol": "?challenges_update@@YAXXZ",
+      "rva": "0x830c6880",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_dispose",
+      "symbol": "?challenges_dispose@@YAXXZ",
+      "rva": "0x830c6998",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_initialize_for_new_map",
+      "symbol": "?challenges_initialize_for_new_map@@YAXXZ",
+      "rva": "0x830c69c8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_dispose_from_old_map",
+      "symbol": "?challenges_dispose_from_old_map@@YAXXZ",
+      "rva": "0x830c6a20",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_notify_user_file_received",
+      "symbol": "?challenges_notify_user_file_received@@YAXW4e_controller_index@@@Z",
+      "rva": "0x830c6a40",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_progress",
+      "symbol": "?challenge_progress@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x830c6b00",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_can_be_progressed_this_game",
+      "symbol": "?challenge_can_be_progressed_this_game@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x830c6b38",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_can_be_progressed_now",
+      "symbol": "?challenge_can_be_progressed_now@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x830c6c68",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_get_current_progress",
+      "symbol": "?challenge_get_current_progress@@YAJW4e_controller_index@@J@Z",
+      "rva": "0x830c6d98",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_get_required_progress",
+      "symbol": "?challenge_get_required_progress@@YAJJ@Z",
+      "rva": "0x830c6e98",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_is_complete",
+      "symbol": "?challenge_is_complete@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x830c6ef0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "controller_has_valid_challenge_state",
+      "symbol": "?controller_has_valid_challenge_state@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x830c6f58",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_handle_progress_flag",
+      "symbol": "?challenge_handle_progress_flag@@YAXW4e_controller_index@@W4e_challenge_progress_flag@@@Z",
+      "rva": "0x830c6fd0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_handle_progress_flag_warn_on_failure",
+      "symbol": "?challenge_handle_progress_flag_warn_on_failure@@YAXW4e_controller_index@@W4e_challenge_progress_flag@@@Z",
+      "rva": "0x830c7008",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_notify_game_completed",
+      "symbol": "?challenges_notify_game_completed@@YAXXZ",
+      "rva": "0x830c7040",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_get_next_delivery_time",
+      "symbol": "?challenge_get_next_delivery_time@@YA_JV?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830c7120",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_are_current",
+      "symbol": "?challenges_are_current@@YA_NXZ",
+      "rva": "0x830c7188",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_get_player_state",
+      "symbol": "?challenge_get_player_state@@YAXW4e_controller_index@@PAUs_player_challenge_state@@@Z",
+      "rva": "0x830c71e8",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_active_challenge_ctor",
+      "symbol": "??0s_active_challenge@@QAA@XZ",
+      "rva": "0x830c7390",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_player_state_encode",
+      "symbol": "?challenge_player_state_encode@@YAXPAVc_bitstream@@PBUs_player_challenge_state@@@Z",
+      "rva": "0x830c73c0",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_player_state_decode",
+      "symbol": "?challenge_player_state_decode@@YAXPAVc_bitstream@@PAUs_player_challenge_state@@@Z",
+      "rva": "0x830c7488",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_inject_challenge_state",
+      "symbol": "?challenges_inject_challenge_state@@YAXW4e_controller_index@@PBUs_challenge_state_chunk@@@Z",
+      "rva": "0x830c7548",
+      "size_bytes": 1124,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "E@YA",
+      "symbol": "??E@YA?AW4e_challenge_set@@AAW40@H@Z",
+      "rva": "0x830c79b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_active_challenge_ctor",
+      "symbol": "??0c_active_challenge@@QAA@XZ",
+      "rva": "0x830c79e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_challenge_definition_ctor",
+      "symbol": "??0s_challenge_definition@@QAA@XZ",
+      "rva": "0x830c7a10",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_game_mode_flags_ctor",
+      "symbol": "??0s_game_mode_flags@@QAA@XZ",
+      "rva": "0x830c7a68",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_inject_controller_progress",
+      "symbol": "?challenges_inject_controller_progress@@YAXW4e_controller_index@@PBUs_challenge_progress_chunk@@@Z",
+      "rva": "0x830c7ab0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_get_controller_progress_chunk",
+      "symbol": "?challenges_get_controller_progress_chunk@@YA_NW4e_controller_index@@PAUs_challenge_progress_chunk@@@Z",
+      "rva": "0x830c7bb0",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_get_set_id",
+      "symbol": "?challenges_get_set_id@@YAJW4e_challenge_set@@@Z",
+      "rva": "0x830c7dd8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_would_like_any_new_challenges",
+      "symbol": "?challenges_would_like_any_new_challenges@@YA_NXZ",
+      "rva": "0x830c7e20",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_active_challenge_iterator_internal_ctor",
+      "symbol": "??0c_active_challenge_iterator_internal@@QAA@XZ",
+      "rva": "0x830c7e90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_active_challenge@c_active_challenge_iterator_internal",
+      "symbol": "?get_active_challenge@c_active_challenge_iterator_internal@@QBAPAVc_active_challenge@@XZ",
+      "rva": "0x830c7ec0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "next_active_challenge_by_name@c_active_challenge_iterator_internal",
+      "symbol": "?next_active_challenge_by_name@c_active_challenge_iterator_internal@@QAA_NJ@Z",
+      "rva": "0x830c7f20",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_challenge_definition@c_active_challenge",
+      "symbol": "?get_challenge_definition@c_active_challenge@@QBAPBUs_challenge_definition@@XZ",
+      "rva": "0x830c7fa8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "set_challenge_state_definition@c_active_challenge",
+      "symbol": "?set_challenge_state_definition@c_active_challenge@@QAAXPBUs_challenge_state_definition@@@Z",
+      "rva": "0x830c7fb8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "try_and_get_challenge_category_definition@c_active_challenge",
+      "symbol": "?try_and_get_challenge_category_definition@c_active_challenge@@QBAPBUs_challenge_category_definition@@XZ",
+      "rva": "0x830c8020",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "can_be_progressed_this_game@c_active_challenge",
+      "symbol": "?can_be_progressed_this_game@c_active_challenge@@QBA_NW4e_controller_index@@PAW4e_progression_failure_reason@@@Z",
+      "rva": "0x830c8050",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "can_be_progressed_now@c_active_challenge",
+      "symbol": "?can_be_progressed_now@c_active_challenge@@QBA_NW4e_controller_index@@PAW4e_progression_failure_reason@@@Z",
+      "rva": "0x830c8220",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "is_complete@c_active_challenge",
+      "symbol": "?is_complete@c_active_challenge@@QBA_NW4e_controller_index@@@Z",
+      "rva": "0x830c83e0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_current_progress@c_active_challenge",
+      "symbol": "?get_current_progress@c_active_challenge@@QBAJW4e_controller_index@@@Z",
+      "rva": "0x830c84a0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "handle_completion@c_active_challenge",
+      "symbol": "?handle_completion@c_active_challenge@@QBAXW4e_controller_index@@@Z",
+      "rva": "0x830c8530",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_challenge_set@c_active_challenge_iterator_internal",
+      "symbol": "?get_challenge_set@c_active_challenge_iterator_internal@@QBA?AV?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x830c8818",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_lsp_challenge_progress@c_active_challenge",
+      "symbol": "?get_lsp_challenge_progress@c_active_challenge@@QBAJW4e_controller_index@@@Z",
+      "rva": "0x830c8838",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "initialize_for_new_map@c_active_challenge",
+      "symbol": "?initialize_for_new_map@c_active_challenge@@QAAXXZ",
+      "rva": "0x830c8930",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "refresh_challenge_definition@c_active_challenge",
+      "symbol": "?refresh_challenge_definition@c_active_challenge@@AAAXXZ",
+      "rva": "0x830c8958",
+      "size_bytes": 788,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_challenge_controller_monitor_ctor",
+      "symbol": "??0c_challenge_controller_monitor@@QAA@XZ",
+      "rva": "0x830c8c70",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_challenge_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_challenge_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830c8cc8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_challenge_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_challenge_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x830c8d10",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_challenge_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_challenge_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x830c8d58",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "is_signed_in@c_challenge_controller_monitor",
+      "symbol": "?is_signed_in@c_challenge_controller_monitor@@QAA_NW4e_controller_index@@@Z",
+      "rva": "0x830c8da0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_globals_get",
+      "symbol": "?challenge_globals_get@@YAPAUs_challenge_globals@@XZ",
+      "rva": "0x830c8dd8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_required_game_type",
+      "symbol": "?challenge_test_required_game_type@@YA_NPBUs_challenge_definition@@@Z",
+      "rva": "0x830c8de8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_required_level",
+      "symbol": "?challenge_test_required_level@@YA_NPBUs_challenge_definition@@@Z",
+      "rva": "0x830c8e18",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_required_skulls",
+      "symbol": "?challenge_test_required_skulls@@YA_NPBUs_challenge_definition@@@Z",
+      "rva": "0x830c8e98",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_required_minimum_score",
+      "symbol": "?challenge_test_required_minimum_score@@YA_NPBUs_challenge_definition@@W4e_controller_index@@@Z",
+      "rva": "0x830c8f38",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_required_minimum_score_possible",
+      "symbol": "?challenge_test_required_minimum_score_possible@@YA_NPBUs_challenge_definition@@W4e_controller_index@@@Z",
+      "rva": "0x830c9030",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_required_maximum_player_deaths",
+      "symbol": "?challenge_test_required_maximum_player_deaths@@YA_NPBUs_challenge_definition@@W4e_controller_index@@@Z",
+      "rva": "0x830c9108",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_required_maximum_level_seconds",
+      "symbol": "?challenge_test_required_maximum_level_seconds@@YA_NPBUs_challenge_definition@@W4e_controller_index@@@Z",
+      "rva": "0x830c9208",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_test_minimum_sets_completed",
+      "symbol": "?challenge_test_minimum_sets_completed@@YA_NPBUs_challenge_definition@@@Z",
+      "rva": "0x830c9328",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_update_disqualification",
+      "symbol": "?challenges_update_disqualification@@YAXXZ",
+      "rva": "0x830c93b0",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_reset_disqualification",
+      "symbol": "?challenges_reset_disqualification@@YAXXZ",
+      "rva": "0x830c9588",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_would_like_new_challenges",
+      "symbol": "?challenges_would_like_new_challenges@@YA_NW4e_challenge_set@@@Z",
+      "rva": "0x830c9610",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_clear_controller_state",
+      "symbol": "?challenge_clear_controller_state@@YAXW4e_controller_index@@@Z",
+      "rva": "0x830c9620",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_controller_signed_in",
+      "symbol": "?challenge_controller_signed_in@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x830c96a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_inject_controller_progress_internal",
+      "symbol": "?challenges_inject_controller_progress_internal@@YAXW4e_controller_index@@PBUs_challenge_progress_chunk@@@Z",
+      "rva": "0x830c96d8",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "find_first_active_challenge",
+      "symbol": "?find_first_active_challenge@@YAPAVc_active_challenge@@J@Z",
+      "rva": "0x830c99f0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_handle_progress_flag_internal",
+      "symbol": "?challenge_handle_progress_flag_internal@@YAXW4e_controller_index@@W4e_challenge_progress_flag@@_N@Z",
+      "rva": "0x830c9ae0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_progress_with_warn_option",
+      "symbol": "?challenge_progress_with_warn_option@@YA_NW4e_controller_index@@J_N@Z",
+      "rva": "0x830c9c18",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_progress_internal",
+      "symbol": "?challenge_progress_internal@@YA_NW4e_controller_index@@J_N1@Z",
+      "rva": "0x830c9e60",
+      "size_bytes": 1144,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_failure_reason_string",
+      "symbol": "?get_failure_reason_string@@YAPBDW4e_progression_failure_reason@@@Z",
+      "rva": "0x830ca2d8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_enable_lsp_synchronization_hs",
+      "symbol": "?challenges_enable_lsp_synchronization_hs@@YAX_N@Z",
+      "rva": "0x830ca320",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_clear_hs",
+      "symbol": "?challenges_clear_hs@@YAXXZ",
+      "rva": "0x830ca360",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_activate_challenge_hs",
+      "symbol": "?challenges_activate_challenge_hs@@YAXJJJ@Z",
+      "rva": "0x830ca388",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenges_list_active_challenges_for_controller_hs",
+      "symbol": "?challenges_list_active_challenges_for_controller_hs@@YAXW4e_controller_index@@@Z",
+      "rva": "0x830ca5a0",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_advance_for_controller_hs",
+      "symbol": "?challenge_advance_for_controller_hs@@YAXW4e_controller_index@@J_N@Z",
+      "rva": "0x830ca900",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_complete_for_controller_hs",
+      "symbol": "?challenge_complete_for_controller_hs@@YAXW4e_controller_index@@J_N@Z",
+      "rva": "0x830caa48",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_advance_for_controller_by_indices_hs",
+      "symbol": "?challenge_advance_for_controller_by_indices_hs@@YAXW4e_controller_index@@JJ_N@Z",
+      "rva": "0x830cac10",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "challenge_complete_for_controller_by_indices_hs",
+      "symbol": "?challenge_complete_for_controller_by_indices_hs@@YAXW4e_controller_index@@JJ_N@Z",
+      "rva": "0x830cacf0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830cadd0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_challenge_set@@@Z",
+      "rva": "0x830cade0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_challenge_set@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_challenge_set@@XZ",
+      "rva": "0x830cae00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_challenge_set@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_challenge_set@@@Z",
+      "rva": "0x830cae18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??E?$c_enum_no_init@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QAA?AV0@H@Z",
+      "symbol": "??E?$c_enum_no_init@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@QAA?AV0@H@Z",
+      "rva": "0x830cae48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@Us_challenge_state_definition@@$09@@QBAPBUs_challenge_state_definition@@XZ",
+      "rva": "0x830cae88",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@Us_challenge_progress@@$09@@QBAPBUs_challenge_progress@@XZ",
+      "rva": "0x830cae98",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@Vc_active_challenge@@$09@@QBA_NXZ",
+      "rva": "0x830caea8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Vc_active_challenge@@$09@@QBAJXZ",
+      "rva": "0x830caf38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "clear@c_static_stack",
+      "symbol": "?clear@?$c_static_stack@Vc_active_challenge@@$09@@QAAXXZ",
+      "rva": "0x830caf48",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "push_back@c_static_stack",
+      "symbol": "?push_back@?$c_static_stack@Vc_active_challenge@@$09@@QAAXABVc_active_challenge@@@Z",
+      "rva": "0x830caf60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??A?$c_static_stack@Vc_active_challenge@@$09@@QBAABVc_active_challenge@@J@Z",
+      "symbol": "??A?$c_static_stack@Vc_active_challenge@@$09@@QBAABVc_active_challenge@@J@Z",
+      "rva": "0x830cafb0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??A?$c_static_stack@Vc_active_challenge@@$09@@QAAAAVc_active_challenge@@J@Z",
+      "symbol": "??A?$c_static_stack@Vc_active_challenge@@$09@@QAAAAVc_active_challenge@@J@Z",
+      "rva": "0x830cb040",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Vc_active_challenge@@$09@@QBAPBVc_active_challenge@@J@Z",
+      "rva": "0x830cb0d0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Vc_active_challenge@@$09@@QAAPAVc_active_challenge@@J@Z",
+      "rva": "0x830cb160",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@_N$03@@QAAXAB_N@Z",
+      "rva": "0x830cb1f0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Vc_active_challenge@@$09@@QBA_NXZ",
+      "rva": "0x830cb238",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Vc_active_challenge@@$09@@QBA_NJ@Z",
+      "rva": "0x830cb280",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@Vc_active_challenge@@$09@@QAAJXZ",
+      "rva": "0x830cb338",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_game_type@@E$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830cb3d0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_game_activity_type@@E$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830cb450",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_campaign_difficulty_level@@E$03Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830cb4d0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_campaign_difficulty_level@@E$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830cb550",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_challenge_definition_flag@@@Z",
+      "rva": "0x830cb5a0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830cb658",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@QBA_NW4e_challenge_progress_flag@@@Z",
+      "rva": "0x830cb6d8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830cb780",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "set_all@c_flags_no_init",
+      "symbol": "?set_all@?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830cb800",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??I?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??I?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x830cb840",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_player_challenge_state_flags@@@Z",
+      "rva": "0x830cb898",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_player_challenge_state_flags@@_N@Z",
+      "rva": "0x830cb950",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??$?AV?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@?$s_static_array@Us_active_challenge_set@@$01@@QAAAAUs_active_challenge_set@@V?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??$?AV?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@?$s_static_array@Us_active_challenge_set@@$01@@QAAAAUs_active_challenge_set@@V?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830cba28",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??$?AV?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@?$s_static_array@Us_active_challenge_set@@$01@@QBAABUs_active_challenge_set@@V?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??$?AV?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@?$s_static_array@Us_active_challenge_set@@$01@@QBAABUs_active_challenge_set@@V?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830cbab8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "zero_and_reconstruct@Us_challenge_globals",
+      "symbol": "??$zero_and_reconstruct@Us_challenge_globals@@@@YAXPAUs_challenge_globals@@@Z",
+      "rva": "0x830cbb48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_challenge_progress_chunk@@$03@@QAAAAUs_challenge_progress_chunk@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_challenge_progress_chunk@@$03@@QAAAAUs_challenge_progress_chunk@@W4e_controller_index@@@Z",
+      "rva": "0x830cbb80",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "write_flags@V",
+      "symbol": "??$write_flags@V?$c_flags@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830cbc08",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "read_flags@V",
+      "symbol": "??$read_flags@V?$c_flags@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830cbc50",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??$?AW4e_challenge_set@@@?$s_static_array@Us_active_challenge_set@@$01@@QAAAAUs_active_challenge_set@@W4e_challenge_set@@@Z",
+      "symbol": "??$?AW4e_challenge_set@@@?$s_static_array@Us_active_challenge_set@@$01@@QAAAAUs_active_challenge_set@@W4e_challenge_set@@@Z",
+      "rva": "0x830cbc98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_challenge_progress@@$09@@QAAAAUs_challenge_progress@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_challenge_progress@@$09@@QAAAAUs_challenge_progress@@J@Z",
+      "rva": "0x830cbd20",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@_N$03@@QAAAA_NW4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@_N$03@@QAAAA_NW4e_controller_index@@@Z",
+      "rva": "0x830cbda8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_game_type@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830cbe30",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_game_type@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830cbe48",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_game_activity_type@@E$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830cbe98",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_game_activity_type@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830cbeb0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_campaign_difficulty_level@@E$03Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830cbf00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_campaign_difficulty_level@@E$03Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x830cbf18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830cbf48",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830cbf60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_challenge_definition_flag@@@Z",
+      "rva": "0x830cbfb0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@CAEW4e_challenge_definition_flag@@@Z",
+      "rva": "0x830cbff8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830cc018",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830cc030",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@SA_NW4e_challenge_progress_flag@@@Z",
+      "rva": "0x830cc070",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@CAKW4e_challenge_progress_flag@@@Z",
+      "rva": "0x830cc0b8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_mask_from_range@c_flags_no_init",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@SA?AV1@W4e_game_skulls@@0@Z",
+      "rva": "0x830cc0d8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_player_challenge_state_flags@@@Z",
+      "rva": "0x830cc1c0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "get_unsafe@c_flags_no_init",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x830cc208",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x830cc218",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_player_challenge_state_flags@@@Z",
+      "rva": "0x830cc2a0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@V",
+      "symbol": "??$valid@V?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@?$s_static_array@Us_active_challenge_set@@$01@@SA_NV?$c_enum@W4e_challenge_set@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830cc2c0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "reconstruct@Us_challenge_globals",
+      "symbol": "??$reconstruct@Us_challenge_globals@@@@YAXPAUs_challenge_globals@@@Z",
+      "rva": "0x830cc320",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_challenge_globals_ctor",
+      "symbol": "??0s_challenge_globals@@QAA@XZ",
+      "rva": "0x830cc378",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_active_challenge_set@@$01@@QAA@XZ",
+      "rva": "0x830cc3d8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_challenge_progress_chunk@@$03@@QAA@XZ",
+      "rva": "0x830cc418",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_challenge_progress_chunk_ctor",
+      "symbol": "??0s_challenge_progress_chunk@@QAA@XZ",
+      "rva": "0x830cc458",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "s_active_challenge_set_ctor",
+      "symbol": "??0s_active_challenge_set@@QAA@XZ",
+      "rva": "0x830cc498",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@Vc_active_challenge@@$09@@QAA@XZ",
+      "rva": "0x830cc4c8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_challenge_progress_chunk@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x830cc518",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@W4e_challenge_set",
+      "symbol": "??$valid@W4e_challenge_set@@@?$s_static_array@Us_active_challenge_set@@$01@@SA_NW4e_challenge_set@@@Z",
+      "rva": "0x830cc558",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_challenge_progress@@$09@@SA_NJ@Z",
+      "rva": "0x830cc598",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@_N$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x830cc5d8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_game_type@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x830cc618",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_game_activity_type@@E$01Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x830cc648",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_campaign_difficulty_level@@E$03Us_default_enum_string_resolver@@@@CAEW4e_campaign_difficulty_level@@@Z",
+      "rva": "0x830cc678",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x830cc6a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x830cc6d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_player_challenge_state_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830cc708",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_game_type@@E$02Us_default_enum_string_resolver@@@@CAEW4e_game_type@@@Z",
+      "rva": "0x830cc770",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_game_activity_type@@E$01Us_default_enum_string_resolver@@@@CAEW4e_game_activity_type@@@Z",
+      "rva": "0x830cc7a0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_challenge_definition_flag@@E$00Us_default_enum_string_resolver@@@@CAEW4e_challenge_definition_flag@@@Z",
+      "rva": "0x830cc7d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_challenge_progress_flag@@K$0L@Us_default_enum_string_resolver@@@@CAKW4e_challenge_progress_flag@@@Z",
+      "rva": "0x830cc800",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f6fe18",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f6feb8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f6fee8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f700c8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f700e0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f70460",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f70590",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f705a8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f70618",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f706e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f70710",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f707f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f70820",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f70850",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f709b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f709e8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f70a18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f70a48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f70a78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f70aa8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f70ad8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    },
+    {
+      "name": "__Eg_challenge_globals",
+      "symbol": "??__Eg_challenge_globals@@YAXXZ",
+      "rva": "0x84f70b18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/challenges/challenges.cpp"
+    }
+  ]
+}

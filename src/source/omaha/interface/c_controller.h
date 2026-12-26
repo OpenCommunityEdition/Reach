@@ -27,12 +27,14 @@ public:
     bool in_use(void) const;
     e_output_user_index get_output_user_index(void) const;
     bool is_signed_in_to_live(void) const;
+    bool is_signed_in_to_machine(void) const;
     bool is_gold_live(void) const;
     bool is_guest(void) const;
     unsigned __int64 const get_player_xuid(void) const;
     wchar_t const * get_display_name(void) const;
     c_player_profile_interface * get_player_profile_interface_writable(void);
     c_player_profile_interface const * get_player_profile_interface(void) const;
+    bool player_profile_interface_has_valid_contents(void) const;
 };
 
 class c_controller_monitor

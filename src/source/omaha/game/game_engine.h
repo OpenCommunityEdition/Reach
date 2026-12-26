@@ -17,6 +17,8 @@ enum e_game_engine_end_condition
 
 /* ---------- definitions */
 
+class c_game_engine;
+
 /* ---------- prototypes */
 
 extern e_network_game_simulation_protocol game_engine_get_desired_simulation_protocol(e_game_engine_type game_engine_type);
@@ -25,6 +27,7 @@ extern long game_engine_get_betrayal_points(void);
 extern float game_engine_calculate_player_probability_of_winning(long player_index);
 extern bool incident_get_paused(void);
 extern bool game_engine_running(void);
+extern c_game_engine const * current_game_engine(void);
 extern bool game_engine_has_teams(void);
 extern bool game_engine_is_sandbox(void);
 extern void game_engine_end_round_with_winner(long team_index, bool end_game, e_game_engine_end_condition end_condition);

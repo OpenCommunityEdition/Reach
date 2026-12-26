@@ -9,6 +9,7 @@
 #include "omaha\game\players.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\messages\network_messages_simulation.h"
+#include "omaha\simulation\simulation_encoding.h"
 #include "omaha\simulation\simulation_view.h"
 
 /* ---------- constants */
@@ -84,8 +85,8 @@ public:
 
 struct s_network_message_synchronous_update
 {
-    unsigned char simulation_update_data[32072];
-    unsigned char metadata_data[16];
+    simulation_update update; // 0x0
+    s_simulation_update_metadata metadata; // 0x7D48
 };
 
 struct s_network_message_synchronous_playback_control
@@ -97,15 +98,15 @@ struct s_network_message_synchronous_playback_control
 
 struct s_network_message_synchronous_actions
 {
-    long m_unknown_00; // action number
-    long m_unknown_04; // current update number
-    unsigned long m_unknown_08; // valid user mask
+    long action_number;
+    long current_update_number;
+    unsigned long valid_user_mask;
     s_static_array<s_player_action, 4> actions;
 };
 
 struct s_network_message_synchronous_acknowledge
 {
-    long m_unknown_00; // current update number
+    long current_update_number;
 };
 
 struct s_network_message_synchronous_join_catchup
@@ -113,8 +114,8 @@ struct s_network_message_synchronous_join_catchup
     c_enum<e_network_message_synchronous_join_catchup_source, unsigned char, 0, k_network_message_synchronous_join_catchup_source_count, s_default_enum_string_resolver> m_source;
     c_enum<e_network_message_synchronous_join_catchup_type, unsigned char, 0, k_network_message_synchronous_join_catchup_type_count, s_default_enum_string_resolver> m_type;
     unsigned char m_pad_02[0x04 - 0x02];
-    s_simulation_update_range m_update_range;
-    long m_update_number;
+    s_simulation_update_range simulation_update_range;
+    long simulation_update_number;
     long m_encoded_size;
     void * m_buffer;
 };

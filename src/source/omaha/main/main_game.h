@@ -43,6 +43,7 @@ extern void main_game_change(s_game_options const * options);
 extern void main_save_and_exit_campaign_immediately(void);
 extern bool map_memory_configuration_is_main_menu(e_map_memory_configuration configuration);
 extern void main_menu_launch(void);
+extern void game_load_variant_and_reset_map(char const * variant_name);
 
 extern bool game_in_progress(void);
 extern bool game_is_campaign(void);

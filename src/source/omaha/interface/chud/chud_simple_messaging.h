@@ -7,6 +7,7 @@
 #include "foundation\baselib\datatypes\static_array.h"
 #include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\game\players.h"
+#include "omaha\input\controllers.h"
 #include "omaha\text\static_wchar_string.h"
 
 /* ---------- constants */
@@ -16,15 +17,22 @@
 class c_chud_simple_messaging_message_parameters
 {
 public:
-    c_chud_simple_messaging_message_parameters(void);
-    ~c_chud_simple_messaging_message_parameters(void);
+    c_chud_simple_messaging_message_parameters(void)
+    {
+        initialize();
+    }
 
-    float position_x;
-    float position_y;
-    float duration;
-    long color;
-    float scale;
-    float fade_time;
+    ~c_chud_simple_messaging_message_parameters(void)
+    {
+        dispose();
+    }
+
+    float x; // 0x0
+    float y; // 0x4
+    float duration_seconds; // 0x8
+    unsigned long color; // 0xC
+    float scale; // 0x10
+    float field_14; // 0x14
 
 private:
     void initialize(void);

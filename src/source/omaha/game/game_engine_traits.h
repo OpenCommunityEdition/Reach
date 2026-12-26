@@ -10,8 +10,10 @@
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\cache\security_functions.h"
 #include "omaha\cseries\cseries.h"
+#include "omaha\game\game_globals.h"
 #include "omaha\game\materials.h"
 #include "omaha\game\megalogamengine\string_table.h"
+#include "omaha\game\multiplayer_definitions.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
 #include "omaha\saved_games\content\content_item_metadata.h"
@@ -319,29 +321,6 @@ private:
     c_game_engine_map_override_options m_map_override_options;
     c_game_engine_team_options m_team_options;
     c_game_engine_loadout_traits m_loadout_traits;
-};
-
-struct s_game_globals
-{
-    unsigned char m_pad[0xBC];
-    s_tag_block sound_globals;
-    unsigned char m_pad_C8[0x230 - 0xC8];
-    s_tag_reference multiplayer_globals;
-    unsigned char m_pad_240[0x620 - 0x240];
-    c_global_material_type global_water_material_type;
-    c_global_material_type global_air_material_type;
-};
-
-struct s_multiplayer_universal_globals_definition
-{
-    unsigned char m_pad[0x2c];
-    s_tag_reference multiplayer_text;
-    unsigned char m_pad2[0x20];
-};
-
-struct s_multiplayer_globals_definition
-{
-    s_tag_block universal;
 };
 
 /* ---------- prototypes */

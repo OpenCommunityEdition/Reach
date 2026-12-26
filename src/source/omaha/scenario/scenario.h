@@ -34,14 +34,16 @@ struct s_scenario_objective_datum
 
 struct scenario
 {
-    unsigned char pad_000[0x28];
+    unsigned char pad_000[0x10];
+    long map_name;
+    unsigned char pad_014[0x28 - 0x14];
     vector3d world_offset;
     unsigned char pad_034[0x4C - 0x34];
     s_tag_block structure_bsp_references;
     s_tag_block structure_design_references;
     unsigned char pad_064[0x84 - 0x64];
     s_tag_block sky_references;
-    unsigned char pad_090[0x9C - 0x90];
+    s_tag_block zone_set_pvs;
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
     unsigned char pad_0B4[0x224 - 0xB4];
@@ -97,7 +99,9 @@ struct s_scenario_atmosphere_palette_entry
 
 struct s_scenario_zone_set
 {
-    unsigned char pad_000[0x114];
+    unsigned char pad_000[0x104];
+    long zone_set_pvs_index;
+    unsigned char pad_108[0x114 - 0x108];
     unsigned long bsp_zone_flags;
     unsigned char pad_118[0x11C - 0x118];
     unsigned long required_designer_zone_flags;
@@ -134,6 +138,7 @@ extern long global_structure_bsp_next_active_index_get(long structure_bsp_index)
 extern class c_collision_bsp_reference global_collision_bsp_get(long structure_bsp_index);
 extern long global_structure_bsp_tag_index_get(scenario const * scenario, long structure_bsp_index);
 extern struct s_game_globals * scenario_get_game_globals(void);
+extern long global_scenario_game_globals_index_get(void);
 extern long global_structure_design_first_active_index_get(void);
 extern long global_structure_design_next_active_index_get(long structure_design_index);
 extern bool global_structure_design_is_active(long structure_design_index);

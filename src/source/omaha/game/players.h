@@ -64,7 +64,8 @@ struct player_datum
     e_controller_index machine_controller_index;
     unsigned char pad_24[0x04];
     long unit_index;
-    unsigned char pad_2C[0xAC - 0x2C];
+    long dead_unit_index; // 0x2C
+    unsigned char pad_30[0xAC - 0x30];
     c_game_team team;
     unsigned char pad_AE[0x198 - 0xAE];
     s_player_configuration configuration;
@@ -74,7 +75,9 @@ struct player_datum
     long m_unknown_2A0;
     unsigned char pad_2A4[0x2A8 - 0x2A4];
     bool m_unknown_2A8;
-    unsigned char pad_2A9[0x3BE - 0x2A9];
+    unsigned char pad_2A9[0x2B0 - 0x2A9];
+    long aim_assist_object_index; // 0x2B0
+    unsigned char pad_2B4[0x3BE - 0x2B4];
     short remaining_lives;
     unsigned char pad_3C0[0x4D4 - 0x3C0];
     real_point3d desired_respawn_position;
@@ -103,6 +106,7 @@ private:
 extern bool player_get_female_voice(long player_index);
 
 extern long player_index_from_absolute_player_index(long absolute_player_index);
+extern long player_try_and_get_player_index_from_absolute_player_index(long absolute_player_index);
 extern long player_get_unit_index_even_if_dead(long player_index);
 extern bool player_identifier_compare(s_player_identifier const * a, s_player_identifier const * b);
 extern long players_find_by_player_xuid(unsigned __int64 * player_xuid);
@@ -116,6 +120,7 @@ extern void player_delete(long player_index);
 extern void player_swap(long player1_index, long player2_index);
 extern void player_set_configuration(long player_index, s_player_configuration const * configuration);
 extern void players_get_machines(unsigned long * out_machine_valid_mask, s_machine_identifier * out_machine_identifiers);
+extern s_machine_identifier const * players_get_machine_identifier(long machine_index);
 extern bool players_get_local_machine(s_machine_identifier * out_machine_identifier);
 extern void players_set_local_machine(s_machine_identifier const * machine_identifier);
 extern void players_set_machines(unsigned long machine_valid_mask, s_machine_identifier const * machine_identifiers);

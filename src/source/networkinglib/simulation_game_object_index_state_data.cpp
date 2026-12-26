@@ -120,7 +120,7 @@ bool c_simulation_object_index_state_data::update_possible(s_simulation_view_tel
 
     if (use_entity_index && m_simulation_object_glue_index != NONE)
     {
-        possible = telemetry_data->telemetry_provider->entity_is_active(m_entity_index);
+        possible = telemetry_data->provider->entity_is_active(m_entity_index);
     }
 
     return possible;

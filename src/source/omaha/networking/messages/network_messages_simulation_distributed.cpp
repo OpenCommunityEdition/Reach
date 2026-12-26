@@ -29,9 +29,9 @@ void c_network_message_distributed_game_results::encode(c_bitstream * packet, lo
 
     assert_decomp(message_storage_size==sizeof(struct s_network_message_distributed_game_results), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\messages\\network_messages_simulation_distributed.cpp", 30);
 
-    packet->write_raw_data("establishment-identifier", &message->m_unknown_00, sizeof(message->m_unknown_00) * 8);
-    packet->write_raw_data("update-number", &message->m_unknown_04, sizeof(message->m_unknown_04) * 8);
-    game_results_incremental_update_encode(packet, reinterpret_cast<s_game_results_incremental_update const *>(message->m_data_08));
+    packet->write_raw_data("establishment-identifier", &message->establishment_identifier, sizeof(message->establishment_identifier) * 8);
+    packet->write_raw_data("update-number", &message->update_number, sizeof(message->update_number) * 8);
+    game_results_incremental_update_encode(packet, &message->incremental_update);
 }
 
 bool c_network_message_distributed_game_results::decode(c_bitstream * packet, long message_storage_size, void * message_storage)
@@ -41,9 +41,9 @@ bool c_network_message_distributed_game_results::decode(c_bitstream * packet, lo
 
     assert_decomp(message_storage_size==sizeof(s_network_message_distributed_game_results), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\messages\\network_messages_simulation_distributed.cpp", 48);
 
-    packet->read_raw_data("establishment-identifier", &message->m_unknown_00, sizeof(message->m_unknown_00) * 8);
-    packet->read_raw_data("update-number", &message->m_unknown_04, sizeof(message->m_unknown_04) * 8);
-    message_success = message_success && game_results_incremental_update_decode(packet, reinterpret_cast<s_game_results_incremental_update *>(message->m_data_08));
+    packet->read_raw_data("establishment-identifier", &message->establishment_identifier, sizeof(message->establishment_identifier) * 8);
+    packet->read_raw_data("update-number", &message->update_number, sizeof(message->update_number) * 8);
+    message_success = message_success && game_results_incremental_update_decode(packet, &message->incremental_update);
 
     return message_success;
 }
@@ -56,7 +56,7 @@ bool c_network_message_distributed_game_results::compare(long message_storage_si
 
     assert_decomp(message_storage_size==sizeof(s_network_message_distributed_game_results), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\messages\\network_messages_simulation_distributed.cpp", 66);
 
-    match = match && game_results_incremental_update_clear_for_comparison(reinterpret_cast<s_game_results_incremental_update *>(message_a->m_data_08), reinterpret_cast<s_game_results_incremental_update *>(message_b->m_data_08));
+    match = match && game_results_incremental_update_clear_for_comparison(&message_a->incremental_update, &message_b->incremental_update);
 
     return match;
 }

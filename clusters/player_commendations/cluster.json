@@ -1,0 +1,187 @@
+{
+  "cluster": "player_commendations",
+  "description": "Player commendations: progress increments per controller and player, level rewards, next level goals and percent completed (25 functions, 5808B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/player_commendations.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/player_commendations.h"
+  ],
+  "functions": [
+    {
+      "name": "player_rewards_commendation_progress_increment_for_controller",
+      "symbol": "?player_rewards_commendation_progress_increment_for_controller@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x834d27d8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "player_rewards_commendation_progress_increment_local",
+      "symbol": "?player_rewards_commendation_progress_increment_local@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x834d28d0",
+      "size_bytes": 816,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "E@YAAAW4e_commendation_progression_level",
+      "symbol": "??E@YAAAW4e_commendation_progression_level@@AAW40@@Z",
+      "rva": "0x834d2c00",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "commendation_get_cookie_reward_cap_level",
+      "symbol": "?commendation_get_cookie_reward_cap_level@@YA?AW4e_commendation_progression_level@@PBUs_commendation_globals_definition@@PBUs_commendation_definition@@@Z",
+      "rva": "0x834d2c20",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "player_rewards_commendation_progress_increment_for_player",
+      "symbol": "?player_rewards_commendation_progress_increment_for_player@@YA_NJJ@Z",
+      "rva": "0x834d2c80",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "player_rewards_commendation_get_progress",
+      "symbol": "?player_rewards_commendation_get_progress@@YAJW4e_controller_index@@J@Z",
+      "rva": "0x834d2ea0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "player_rewards_commendation_get_next_level_goal",
+      "symbol": "?player_rewards_commendation_get_next_level_goal@@YAJW4e_controller_index@@J@Z",
+      "rva": "0x834d2f98",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "player_rewards_commendation_calculate_percent_completed",
+      "symbol": "?player_rewards_commendation_calculate_percent_completed@@YAEW4e_controller_index@@@Z",
+      "rva": "0x834d3098",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "player_rewards_commendation_progress_increment_hs",
+      "symbol": "?player_rewards_commendation_progress_increment_hs@@YAXW4e_controller_index@@J@Z",
+      "rva": "0x834d32f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "player_rewards_commendation_set_progress_for_controller_hs",
+      "symbol": "?player_rewards_commendation_set_progress_for_controller_hs@@YA_NW4e_controller_index@@JJ@Z",
+      "rva": "0x834d3328",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@QBA?AW4e_commendation_progression_level@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@QBA?AW4e_commendation_progression_level@@XZ",
+      "rva": "0x834d3428",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "??$?9W4e_commendation_progression_level@@@@YA_NABW4e_commendation_progression_level@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?9W4e_commendation_progression_level@@@@YA_NABW4e_commendation_progression_level@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x834d3440",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "??$?8W4e_commendation_progression_level@@@@YA_NABW4e_commendation_progression_level@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?8W4e_commendation_progression_level@@@@YA_NABW4e_commendation_progression_level@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x834d3480",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fdd710",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fdd740",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fdd7e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fdd810",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fdd9f0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fdda08",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fddd88",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fddeb8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fdded0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fddf40",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fde008",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84fde048",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/player_rewards/player_commendations.cpp"
+    }
+  ]
+}

@@ -18,6 +18,15 @@
 
 enum
 {
+    k_game_state_header_region = 0,
+    k_game_state_update_region = 1,
+    k_game_state_audio_region = 2,
+    k_game_state_render_region = 3,
+    k_game_state_shared_region = 4,
+    k_game_state_update_film_persisted_region = 5,
+    k_global_render_data_region = 6,
+    k_global_shared_data_region = 7,
+    k_global_audio_data_region = 8,
     k_total_restricted_memory_regions = 9,
 };
 

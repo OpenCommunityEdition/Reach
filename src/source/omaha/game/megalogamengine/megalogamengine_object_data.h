@@ -19,6 +19,8 @@ struct s_megalo_object_datum
 
 /* ---------- prototypes */
 
+extern s_megalo_object_datum * megalo_object_datum_get(long object_index, bool create_if_missing);
+
 /* ---------- globals */
 
 /* ---------- public code */

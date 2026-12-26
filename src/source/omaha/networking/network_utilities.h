@@ -11,6 +11,7 @@ enum e_bandwidth_usage_type
     _bandwidth_usage_type_0 = 0,
     _bandwidth_usage_type_1 = 1,
     _bandwidth_usage_type_message_queue = 2,
+    _bandwidth_usage_type_first_simulation_event = 3,
     k_bandwidth_usage_type_count = 87
 };
 

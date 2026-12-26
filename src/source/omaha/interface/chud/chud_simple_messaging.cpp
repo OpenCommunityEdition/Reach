@@ -48,7 +48,7 @@ void c_chud_simple_messaging_manager::post(
             message->checksum = checksum;
             message->parameters = *parameters;
             memset(&message->state, 0, sizeof(message->state));
-            message->state.remaining_ticks = static_cast<float>(game_seconds_to_ticks_round(parameters->duration));
+            message->state.remaining_ticks = static_cast<float>(game_seconds_to_ticks_round(parameters->duration_seconds));
         }
     }
     else
@@ -56,7 +56,7 @@ void c_chud_simple_messaging_manager::post(
         s_chud_simple_messaging_message * message = &m_messages[message_index];
         message->parameters = *parameters;
         memset(&message->state, 0, sizeof(message->state));
-        message->state.remaining_ticks = static_cast<float>(game_seconds_to_ticks_round(parameters->duration));
+        message->state.remaining_ticks = static_cast<float>(game_seconds_to_ticks_round(parameters->duration_seconds));
     }
 }
 
@@ -91,12 +91,12 @@ void c_chud_simple_messaging_manager::reset(void)
 void c_chud_simple_messaging_message_parameters::initialize(void)
 {
     memset(this, 0, sizeof(*this));
-    position_x = 0.0f;
-    position_y = 0.0f;
-    duration = 1.0f;
-    color = NONE;
+    x = 0.0f;
+    y = 0.0f;
+    duration_seconds = 1.0f;
+    color = static_cast<unsigned long>(NONE);
     scale = 1.0f;
-    fade_time = 0.0f;
+    field_14 = 0.0f;
 }
 
 void c_chud_simple_messaging_message_parameters::dispose(void)

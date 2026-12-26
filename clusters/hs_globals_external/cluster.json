@@ -1,6 +1,6 @@
 {
   "cluster": "hs_globals_external",
-  "description": "Script-visible external global table (1,680 entries): name, script type and address of every engine global exposed to HaloScript, plus the header-static initializers (32 functions, 3640B .text)",
+  "description": "Script-visible external global table (1,680 entries): name and script type of every engine global exposed to HaloScript, with 1,108 of the addresses filled in and 534 left as todo, plus the header-static initializers (32 functions, 3640B .text)",
   "tus": [
     "src/source/omaha/hs/hs_globals_external.cpp"
   ],

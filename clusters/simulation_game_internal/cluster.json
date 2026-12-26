@@ -1,0 +1,215 @@
+{
+  "cluster": "simulation_game_internal",
+  "description": "Simulation relevance calculations for entities, events and positions, plus the unit glue index to player index lookup (29 functions, 7832B .text)",
+  "tus": [
+    "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/simulation/game_interface/simulation_game_internal.h"
+  ],
+  "functions": [
+    {
+      "name": "simulation_calculate_entity_relevance",
+      "symbol": "?simulation_calculate_entity_relevance@@YAMJPBJMPBUs_simulation_view_telemetry_data@@PA_N@Z",
+      "rva": "0x829f3cb0",
+      "size_bytes": 2624,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "get_multiplayer_team@c_game_team",
+      "symbol": "?get_multiplayer_team@c_game_team@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x829f46f0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "simulation_calculate_event_relevance",
+      "symbol": "?simulation_calculate_event_relevance@@YAMPAVc_simulation_event_definition@@PBVc_replication_outgoing_event@@MPBUs_simulation_view_telemetry_data@@PA_N@Z",
+      "rva": "0x829f4780",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "simulation_calculate_position_relevance",
+      "symbol": "?simulation_calculate_position_relevance@@YAMPBTreal_point3d@@MPBUs_simulation_view_telemetry_data@@@Z",
+      "rva": "0x829f4920",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "simulation_get_player_index_from_unit_object_glue_index",
+      "symbol": "?simulation_get_player_index_from_unit_object_glue_index@@YAJJ@Z",
+      "rva": "0x829f4b18",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84ef2790",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84ef27c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84ef27f0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84ef2958",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84ef2988",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84ef29b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84ef29e8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84ef2a18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84ef2a48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ef2a78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ef2aa8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ef2b48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ef2b78",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ef2d58",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ef2d70",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ef30f0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ef3220",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ef3238",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ef32a8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ef3370",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ef33b0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ef3428",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ef3440",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84ef3518",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_internal.cpp"
+    }
+  ]
+}

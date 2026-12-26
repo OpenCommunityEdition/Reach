@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\memory\static_arrays.h"
 
@@ -39,5 +40,18 @@ extern bool game_team_is_enemy(c_game_team const & a, c_game_team const & b);
 /* ---------- globals */
 
 /* ---------- public code */
+
+// the target compiles this accessor from game_constants.h
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\game_constants.h"
+
+inline c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum, s_default_enum_string_resolver> c_game_team::get_multiplayer_team(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(279, m_multiplayer_team.in_range());
+    return m_multiplayer_team;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __GAME_ALLEGIANCE_H__

@@ -75,7 +75,9 @@ struct player_datum
     long m_unknown_2A0;
     unsigned char pad_2A4[0x2A8 - 0x2A4];
     bool m_unknown_2A8;
-    unsigned char pad_2A9[0x3BE - 0x2A9];
+    unsigned char pad_2A9[0x2B0 - 0x2A9];
+    long aim_assist_object_index; // 0x2B0
+    unsigned char pad_2B4[0x3BE - 0x2B4];
     short remaining_lives;
     unsigned char pad_3C0[0x4D4 - 0x3C0];
     real_point3d desired_respawn_position;

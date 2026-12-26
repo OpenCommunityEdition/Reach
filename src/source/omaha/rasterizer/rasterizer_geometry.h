@@ -14,7 +14,10 @@
 
 enum e_vertex_buffer_declaration
 {
+#ifndef __VERTEX_BUFFER_DECLARATION_NONE_DEFINED__
+#define __VERTEX_BUFFER_DECLARATION_NONE_DEFINED__
     _vertex_buffer_declaration_none = 0,
+#endif
     _vertex_buffer_declaration_world = 1,
     _vertex_buffer_declaration_rigid = 2,
     _vertex_buffer_declaration_skinned = 3,
@@ -52,7 +55,10 @@ enum e_vertex_buffer_declaration
     _vertex_buffer_declaration_unknown_35 = 35,
     _vertex_buffer_declaration_unknown_36 = 36,
     _vertex_buffer_declaration_unknown_37 = 37,
+#ifndef __VERTEX_BUFFER_DECLARATION_COUNT_DEFINED__
+#define __VERTEX_BUFFER_DECLARATION_COUNT_DEFINED__
     k_number_of_vertex_buffer_declarations = 38,
+#endif
 };
 
 /* ---------- definitions */

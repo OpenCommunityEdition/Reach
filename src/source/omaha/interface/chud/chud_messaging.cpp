@@ -58,10 +58,13 @@
 
 static float const k_maximum_state_timer_msec = k_real_max / 2.0f;
 
+#ifndef __WEAPON_DEFINITION_TAG_DEFINED__
+#define __WEAPON_DEFINITION_TAG_DEFINED__
 enum
 {
     WEAPON_DEFINITION_TAG = 'weap',
 };
+#endif
 
 /* ---------- prototypes */
 

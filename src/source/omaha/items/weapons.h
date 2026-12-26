@@ -10,10 +10,13 @@
 
 /* ---------- constants */
 
+#ifndef __WEAPON_DEFINITION_TAG_DEFINED__
+#define __WEAPON_DEFINITION_TAG_DEFINED__
 enum
 {
     WEAPON_DEFINITION_TAG = 'weap',
 };
+#endif
 
 enum e_weapon_purchase_slot
 {

@@ -58,8 +58,14 @@ enum e_rasterizer_vertex_format
 enum
 {
     k_maximum_vertex_register_mappings = 12,
+#ifndef __VERTEX_BUFFER_DECLARATION_COUNT_DEFINED__
+#define __VERTEX_BUFFER_DECLARATION_COUNT_DEFINED__
     k_number_of_vertex_buffer_declarations = 38,
+#endif
+#ifndef __VERTEX_BUFFER_DECLARATION_NONE_DEFINED__
+#define __VERTEX_BUFFER_DECLARATION_NONE_DEFINED__
     _vertex_buffer_declaration_none = 0,
+#endif
 };
 
 /* ---------- definitions */

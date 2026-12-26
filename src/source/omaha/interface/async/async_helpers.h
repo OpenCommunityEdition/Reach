@@ -114,7 +114,7 @@ struct s_async_indirect_function1
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
     }
 
-    enum e_async_completion operator()(t_arg0 arg0)
+    typename t_class::t_async_result operator()(t_arg0 arg0)
     {
         return (*function)(arg0);
     }
@@ -131,6 +131,8 @@ public:
         m_arg0(arg0)
     {
     }
+
+    typedef t_result t_function_result;
 
     t_result operator()(void)
     {
@@ -171,6 +173,8 @@ public:
     {
     }
 
+    typedef t_result t_function_result;
+
     t_result operator()(void)
     {
         return m_function();
@@ -189,6 +193,8 @@ public:
         m_arg1(arg1)
     {
     }
+
+    typedef t_result t_function_result;
 
     t_result operator()(void)
     {
@@ -234,6 +240,8 @@ public:
     {
     }
 
+    typedef t_result t_function_result;
+
     t_result operator()(void)
     {
         return m_function(m_arg0, m_arg1, m_arg2, m_arg3);
@@ -258,9 +266,9 @@ struct s_async_callback_context
     static e_async_completion callback(void * context_ptr)
     {
         s_async_callback_context<t_result, t_func> * context = static_cast<s_async_callback_context<t_result, t_func> *>(context_ptr);
-        t_result value = context->m_function();
-        e_async_completion completion = s_async_result_traits<t_result>::get_completion(value);
-        context->m_task->set_result(value);
+        typename t_func::t_function_result value = context->m_function();
+        e_async_completion completion = s_async_result_traits<typename t_func::t_function_result>::get_completion(value);
+        context->m_task->set_result(static_cast<t_result>(value));
         return completion;
     }
 
@@ -307,11 +315,11 @@ struct s_async_task_functions
 /* ---------- prototypes */
 
 template<typename t_class, typename t_arg0>
-c_async_function1<enum e_async_completion, s_async_indirect_function1<t_class, t_arg0>, t_arg0> async_function_make(
+c_async_function1<typename t_class::t_async_result, s_async_indirect_function1<t_class, t_arg0>, t_arg0> async_function_make(
     t_class * object,
     t_arg0 arg0)
 {
-    return c_async_function1<enum e_async_completion, s_async_indirect_function1<t_class, t_arg0>, t_arg0>(
+    return c_async_function1<typename t_class::t_async_result, s_async_indirect_function1<t_class, t_arg0>, t_arg0>(
         s_async_indirect_function1<t_class, t_arg0>(object),
         arg0);
 }

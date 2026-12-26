@@ -135,10 +135,10 @@ void fire_team_handle_removed_actor(long fire_team_index, long actor_index)
 
 void fire_teams_handle_deleted_object(long object_index)
 {
-    union object_datum * unit_obj;
+    struct object_datum * unit_obj;
     if (TEST_BIT(_object_type_mask_unit, object_get_type(object_index)))
     {
-        unit_obj = static_cast<union object_datum *>(object_get_and_verify_type(object_index, _object_type_mask_unit));
+        unit_obj = static_cast<struct object_datum *>(object_get_and_verify_type(object_index, _object_type_mask_unit));
         if (unit_obj->unit.m_unknown_1BC != NONE)
         {
             fire_teams_handle_deleted_actor(unit_obj->unit.m_unknown_1BC);
@@ -305,7 +305,7 @@ void fire_team_notify_actor_joined(long fire_team_index, long actor_index)
             long leader_unit_index = fire_team_get_leader_unit_index(fire_team_index);
             actor_dialogue_event(actor_index, 103, leader_unit_index, NULL);
 
-            union object_datum * unit_ptr = static_cast<union object_datum *>(object_try_and_get_and_verify_type(actor->unit_index, _object_type_mask_unit));
+            struct object_datum * unit_ptr = static_cast<struct object_datum *>(object_try_and_get_and_verify_type(actor->unit_index, _object_type_mask_unit));
             s_object_definition * unit = static_cast<s_object_definition *>(tag_get('unit', unit_ptr->object.definition_index));
             real_point3d actor_position = { 0.0f };
             unit_get_body_position(actor->unit_index, &actor_position);
@@ -348,7 +348,7 @@ void fire_team_notify_actor_died(long fire_team_index, long actor_index)
     actor_datum * actor = static_cast<actor_datum *>(datum_get(actor_data, actor_index));
     if (actor->unit_index)
     {
-        union object_datum * unit = static_cast<union object_datum *>(object_get_and_verify_type(actor->unit_index, _object_type_mask_unit));
+        struct object_datum * unit = static_cast<struct object_datum *>(object_get_and_verify_type(actor->unit_index, _object_type_mask_unit));
         long latest_time = NONE;
         for (long i = 0; i < 4; i++)
         {
@@ -383,8 +383,8 @@ void data_mine_insert_fireteam_member_death(long victim_unit_index, long killer_
 {
     if (victim_unit_index != NONE)
     {
-        union object_datum * target_unit = static_cast<union object_datum *>(object_try_and_get_and_verify_type(victim_unit_index, _object_type_mask_unit));
-        union object_datum * killer_unit = static_cast<union object_datum *>(object_try_and_get_and_verify_type(killer_unit_index, _object_type_mask_unit));
+        struct object_datum * target_unit = static_cast<struct object_datum *>(object_try_and_get_and_verify_type(victim_unit_index, _object_type_mask_unit));
+        struct object_datum * killer_unit = static_cast<struct object_datum *>(object_try_and_get_and_verify_type(killer_unit_index, _object_type_mask_unit));
         long victim_vehicle = NONE;
         long attacker_ride_def = NONE;
         real_point3d killer_pos_3d = { 0.0f };
@@ -400,7 +400,7 @@ void data_mine_insert_fireteam_member_death(long victim_unit_index, long killer_
             unit_get_body_position(victim_unit_index, &victim_position);
             if (target_unit->unit.m_unknown_32E != NONE && target_unit->object.parent_object_index != NONE)
             {
-                union object_datum * parent_obj = static_cast<union object_datum *>(object_get_and_verify_type(target_unit->object.parent_object_index, -1));
+                struct object_datum * parent_obj = static_cast<struct object_datum *>(object_get_and_verify_type(target_unit->object.parent_object_index, -1));
                 victim_vehicle = parent_obj->object.definition_index;
             }
         }
@@ -409,7 +409,7 @@ void data_mine_insert_fireteam_member_death(long victim_unit_index, long killer_
             unit_get_body_position(killer_unit_index, &killer_pos_3d);
             if (killer_unit->unit.m_unknown_32E != NONE && killer_unit->object.parent_object_index != NONE)
             {
-                union object_datum * parent_obj = static_cast<union object_datum *>(object_get_and_verify_type(killer_unit->object.parent_object_index, -1));
+                struct object_datum * parent_obj = static_cast<struct object_datum *>(object_get_and_verify_type(killer_unit->object.parent_object_index, -1));
                 attacker_ride_def = parent_obj->object.definition_index;
             }
             killer_player_index = killer_unit->unit.m_unknown_1CC;
@@ -934,7 +934,7 @@ long unit_get_fire_team_index(long unit_index)
     long fire_team_index = NONE;
 #line 1458
     assert_tag_debug_untracked_jul_11_2011(1458, unit_index!=NONE);
-    union object_datum * unit = static_cast<union object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
+    struct object_datum * unit = static_cast<struct object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
     if (unit->unit.m_unknown_1CC != NONE)
     {
         fire_team_index = ai_player_get_fire_team_index(unit->unit.m_unknown_1CC);
@@ -1104,7 +1104,7 @@ void fire_team_issue_directive(long fire_team_index, e_directive_types directive
             assert_tag_debug_untracked_jul_11_2011(1708, directive_data->target_object_index!=NONE);
             if (TEST_BIT(_object_type_mask_vehicle, object_get_type(directive_data->target_object_index)))
             {
-                union object_datum * target_vehicle = static_cast<union object_datum *>(object_get_and_verify_type(directive_data->target_object_index, NONE));
+                struct object_datum * target_vehicle = static_cast<struct object_datum *>(object_get_and_verify_type(directive_data->target_object_index, NONE));
                 c_datamine datamine(0, "fireteam enter vehicle", 2, "fireteam", "directives");
                 data_mine_usability_add_basic_information(&datamine);
                 datamine.add_point("leader position", &leader_position);
@@ -1112,7 +1112,7 @@ void fire_team_issue_directive(long fire_team_index, e_directive_types directive
             }
             else if (TEST_BIT(_object_type_mask_weapon, object_get_type(directive_data->target_object_index)) || TEST_BIT(FLAG(_object_type_control), object_get_type(directive_data->target_object_index)))
             {
-                union object_datum * target_weapon = static_cast<union object_datum *>(object_get_and_verify_type(directive_data->target_object_index, NONE));
+                struct object_datum * target_weapon = static_cast<struct object_datum *>(object_get_and_verify_type(directive_data->target_object_index, NONE));
                 c_datamine datamine(0, "fireteam pickup weapon", 2, "fireteam", "directives");
                 data_mine_usability_add_basic_information(&datamine);
                 datamine.add_point("leader position", &leader_position);
@@ -1196,7 +1196,7 @@ void fire_team_scripting_add_player_squad(long unit_index, long ai_index)
     bool can_add = true;
     if (unit_index != NONE)
     {
-        union object_datum * unit = static_cast<union object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
+        struct object_datum * unit = static_cast<struct object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
         if (unit->unit.m_unknown_1CC != NONE)
         {
             long player_index = unit->unit.m_unknown_1CC;
@@ -1251,7 +1251,7 @@ void fire_team_scripting_remove_player_squad(long unit_index, long ai_index)
 {
     if (unit_index != NONE)
     {
-        union object_datum * unit = static_cast<union object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
+        struct object_datum * unit = static_cast<struct object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
         if (unit->unit.m_unknown_1CC != NONE)
         {
             long player_index = unit->unit.m_unknown_1CC;
@@ -1365,7 +1365,7 @@ fire_team_datum * get_fire_team_from_player_unit_index(long unit_index, char con
     fire_team_datum * fire_team = NULL;
     if (unit_index != NONE)
     {
-        union object_datum * unit = static_cast<union object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
+        struct object_datum * unit = static_cast<struct object_datum *>(object_get_and_verify_type(unit_index, _object_type_mask_unit));
         if (unit->unit.m_unknown_1CC != NONE)
         {
             long player_id = unit->unit.m_unknown_1CC;

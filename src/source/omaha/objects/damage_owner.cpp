@@ -37,7 +37,7 @@ static s_damage_owner const private_damage_owner_unknown =
     0,
     {}
 };
-s_damage_owner const *const global_damage_owner_unknown = &private_damage_owner_unknown;
+s_damage_owner const * global_damage_owner_unknown = &private_damage_owner_unknown;
 
 /* ---------- public code */
 

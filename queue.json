@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T04:48:32Z",
+  "updated_at": "2026-12-26T05:32:54Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -12787,6 +12787,69 @@
       "text_bytes": 364,
       "commit": "203cbf98",
       "batch": "codex-36"
+    },
+    {
+      "cluster": "bink_definitions",
+      "tu_file": "src/source/omaha/bink/bink_definitions.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 312,
+      "commit": "ded780f",
+      "batch": "claude-remote-batch-23"
+    },
+    {
+      "cluster": "scenario_faux_data_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_faux_data_definitions.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "text_bytes": 1512,
+      "commit": "ded780f",
+      "batch": "claude-remote-batch-23"
+    },
+    {
+      "cluster": "structure_seam_definitions",
+      "tu_file": "src/source/omaha/structures/structure_seam_definitions.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "text_bytes": 960,
+      "commit": "ded780f",
+      "batch": "claude-remote-batch-23"
+    },
+    {
+      "cluster": "multiplayer_scenario_description",
+      "tu_file": "src/source/omaha/scenario/multiplayer_scenario_description.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 176,
+      "commit": "ded780f",
+      "batch": "claude-remote-batch-23"
+    },
+    {
+      "cluster": "sky_atm_definitions",
+      "tu_file": "src/source/omaha/sky_atm/sky_atm_definitions.cpp",
+      "matched_functions": 30,
+      "total_functions": 30,
+      "text_bytes": 4604,
+      "commit": "ded780f",
+      "batch": "claude-remote-batch-23"
+    },
+    {
+      "cluster": "item_definitions",
+      "tu_file": "src/source/omaha/items/item_definitions.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "text_bytes": 740,
+      "commit": "ded780f",
+      "batch": "claude-remote-batch-23"
+    },
+    {
+      "cluster": "weather_control",
+      "tu_file": "src/source/omaha/weather/weather_control.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 4824,
+      "commit": "ded780f",
+      "batch": "claude-remote-batch-23"
     }
   ],
   "purviews": {

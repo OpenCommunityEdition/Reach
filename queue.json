@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T01:03:27Z",
+  "updated_at": "2026-12-26T01:25:39Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1299,6 +1299,50 @@
       "tu_file": "src/source/omaha/networking/network_utilities.cpp",
       "category": "oracle_local_text_reloc",
       "reason": "81/82 (13,804 of 13,864B) with a header split (branch claude/u09 plus scratch patch): 4 functions (0x827a4558, 0x827a46e8, 0x827a4878, 0x827a4ea0) need s_game_globals moved out of game_engine_traits.h. The last, s_static_array<c_network_time_statistics,87>'s constructor at 0x827a6c90, takes the address of a constructor in the same TU whose body has REFHI/REFLO relocations, which ppc_coff_oracle.py rejects (reloc type 0x10 at +0x20); no instruction differs."
+    },
+    {
+      "tu_file": "src/source/omaha/cseries/async_xoverlapped.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "52/55 BYTE_MATCH (11,316/11,668 B), pinned /Z7 preflight with SCRATCH/swarm/async_xoverlapped headers",
+      "blocked_function": "??0c_overlapped_task@@QAA@PBDJ@Z / merged_82E22480 / ??1c_overlapped_task@@UAA@XZ",
+      "rva": "0x82E223B8 / 0x82E22480 / 0x82E224C8",
+      "size_bytes": 352,
+      "reason": "Frozen oracle finds no COFF definition named merged_82E22480 (72 B). Vtable ??_7c_overlapped_task@@6B@ slot 0 uses weak external ??_Ec_overlapped_task@@UAAPAXI@Z (scl=105, alias to ??_Gc_overlapped_task@@UAAPAXI@Z), which fails against PE 0x82E22480 for constructor +0x18 (132 B) and destructor +0x10 (148 B)."
+    },
+    {
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp",
+      "category": "shared_header_dependency",
+      "reason": "The XDK 9328 probe matched 24/32 functions (2,340/2,892 B). The shared wrapped_arrays.h lacks non-const get_bit_storage() on c_wrapped_flags and c_bit_vector_operator_interface. The older scratch object matches 31/32, with set() at 328 B vs 312 B."
+    },
+    {
+      "tu_file": "src/source/omaha/data_mining/data_mining.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "reason": "The saved probe matched 39/49 functions (7,488/9,748 B). Ten grade and network initializers reference 0x85E63BC8 through 0x85E63C10, assigned to main_render.cpp. The data_mining.cpp .bss span starts at 0x85E63C18. The previous scratch headers also duplicate c_static_wchar_string in the current build."
+    },
+    {
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "The saved probe matched 56/57 functions (12,456/12,664 B). reserve_memory fails REFHI/REFLO at +0x7C on a local TLS SECRELLO relocation (0x0F) at setter +0x8. Current headers lack required s_unit_data_offsets fields and c_player_profile_interface methods."
+    },
+    {
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "A fresh /Z7 probe matched 49/50 functions (11,680/11,860 B). input_abstraction_update_device_changes at 0x83120E10 is 180 B on both sides. Register allocation diverges at +0x78 (r7 vs r5) after bink_playback_stop_due_to_input_device_change, with additional differences at +0x88/+0x8C and +0x9C/+0xA0."
+    },
+    {
+      "tu_file": "src/source/omaha/profiler/profiler_render.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "reason": "A fresh /Z7 probe with scratch headers matched 16/29 functions (4,528/11,708 B). Ten functions reference profile_render_globals at 0x85EEA9D8 in animation_debug.cpp. The profiler_render.cpp .bss span starts at 0x85F5EAD8. profile_summary_effects_fetch and profile_render have frame mismatches. The k_longer_than_instant_event_duration initializer fails relocation of __real@3d088889."
+    },
+    {
+      "tu_file": "src/source/omaha/text/text_group.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "matched_without_blocker": "57/64 BYTE_MATCH (9704/10096 B) using the supplied SCRATCH/swarm/text_group probe and scratch headers, fresh XDK 9328 /Od /Z7 compile",
+      "blocked_function": "Seven consecutive 56-byte tag struct shim initializers, from ??__Edata_hash_definition_struct_definition_vtable_shim@@YAXXZ through ??__Emultilingual_unicode_string_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F6B3F8 through 0x84F6B57F",
+      "size_bytes": 392,
+      "reason": "Each initializer fails REFHI/REFLO at +0xC and +0x14 for its local manual_fixup and vtable. Their target addresses 0x860D1A08 through 0x860D1AFC are assigned to source/omaha/effects/effect_definitions.cpp by the frozen splits.txt. The text_group.cpp .bss span starts at 0x860D1B04.",
+      "integration": "The probe also relies on scratch-only declarations, including CUI parser types missing from the out-of-scope omaha/interface/cui/cui_string_parse.h. The probe header differs non-additively from the shared c_language_pack definition. No promotion or credit."
     }
   ],
   "sprint_clusters": [
@@ -5478,6 +5522,36 @@
       "text_bytes": 1592,
       "commit": "407d553e",
       "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "cseries",
+      "tu_file": "src/source/omaha/cseries/cseries.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "unique_bodies": 22,
+      "text_bytes": 1568,
+      "commit": "dfa4134f",
+      "batch": "chatgpt-utilities-2"
+    },
+    {
+      "cluster": "profiler_datamine",
+      "tu_file": "src/source/omaha/profiler/profiler_datamine.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 10,
+      "text_bytes": 2292,
+      "commit": "dfa4134f",
+      "batch": "chatgpt-utilities-2"
+    },
+    {
+      "cluster": "font_fallback",
+      "tu_file": "src/source/omaha/text/font_fallback.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 2276,
+      "commit": "dfa4134f",
+      "batch": "chatgpt-utilities-2"
     }
   ],
   "purviews": {

@@ -9,6 +9,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_maximum_multiplayer_players = 16
+};
+
 enum e_game_simulation_type
 {
     _game_simulation_none = 0,

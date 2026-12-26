@@ -17,9 +17,14 @@ public:
     bool is_valid(s_custom_game_engine_definition const * definition) const;
     void encode(c_bitstream * packet) const;
     void decode(c_bitstream * packet);
+    bool evaluate(void) const;
 
 private:
-    unsigned char m_data[0x10];
+    friend class c_trigger;
+
+    unsigned char m_data[0x0E];
+    unsigned char m_union_group; // 0xE
+    unsigned char m_execute_before_action; // 0xF
 };
 
 /* ---------- prototypes */

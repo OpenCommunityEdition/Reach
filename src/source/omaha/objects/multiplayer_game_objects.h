@@ -4,15 +4,159 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\game\game_constants.h"
+#include "omaha\math\color_math.h"
+#include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
+#include "omaha\objects\multiplayer_game_objects_boundary.h"
+#include "omaha\objects\object_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_multiplayer_object_type_mask =
+        FLAG(_object_type_biped) |
+        FLAG(_object_type_vehicle) |
+        FLAG(_object_type_weapon) |
+        FLAG(_object_type_equipment) |
+        FLAG(_object_type_scenery) |
+        FLAG(_object_type_machine) |
+        FLAG(_object_type_control) |
+        FLAG(_object_type_crate)
+};
+
+enum e_multiplayer_object_type
+{
+    _multiplayer_object_type_ordinary = 0,
+    _multiplayer_object_type_weapon,
+    _multiplayer_object_type_grenade,
+    _multiplayer_object_type_projectile,
+    _multiplayer_object_type_powerup,
+    _multiplayer_object_type_equipment,
+    _multiplayer_object_type_ammo_pack,
+    _multiplayer_object_type_light_land_vehicle,
+    _multiplayer_object_type_heavy_land_vehicle,
+    _multiplayer_object_type_flying_vehicle,
+    _multiplayer_object_type_turret,
+    _multiplayer_object_type_device,
+    _multiplayer_object_type_teleporter_2way,
+    _multiplayer_object_type_teleporter_sender,
+    _multiplayer_object_type_teleporter_receiver,
+    _multiplayer_object_type_player_spawn_location,
+    _multiplayer_object_type_player_respawn_zone,
+    _multiplayer_object_type_secondary_objective,
+    _multiplayer_object_type_primary_objective,
+    _multiplayer_object_type_named_location_area,
+    _multiplayer_object_type_danger_zone,
+    _multiplayer_object_type_fireteam_1_respawn_zone,
+    _multiplayer_object_type_fireteam_2_respawn_zone,
+    _multiplayer_object_type_fireteam_3_respawn_zone,
+    _multiplayer_object_type_fireteam_4_respawn_zone,
+    _multiplayer_object_type_safe_volume,
+    _multiplayer_object_type_kill_volume,
+    _multiplayer_object_type_cinematic_camera_position,
+    k_multiplayer_object_type_count = 28
+};
+
+enum e_game_engine_type;
+
+enum e_multiplayer_object_data_flags
+{
+    _multiplayer_object_data_soft_volume_bit = 6,
+    _multiplayer_object_respawn_zone_disabled_bit = 14,
+    k_multiplayer_object_data_flag_count = 15,
+};
+
+enum e_multiplayer_object_remapping_policy
+{
+    k_multiplayer_object_remapping_policy_count = 3,
+};
+
+enum e_teleporter_channel
+{
+    k_teleporter_channel_count = 26,
+};
+
+enum e_teleporter_passability
+{
+    k_teleporter_passability_count = 5,
+};
+
+enum e_game_engine_symmetric_placement
+{
+    k_game_engine_symmetric_placement_count = 3,
+};
+
+enum e_multiplayer_object_spawn_timer_type
+{
+    k_multiplayer_object_spawn_timer_type_count = 2,
+};
 
 /* ---------- definitions */
 
+struct s_multiplayer_object_type_string_resolver;
+struct s_game_engine_type_string_resolver;
+
+struct s_multiplayer_object_boundary_geometry_data :
+    public s_multiplayer_object_boundary
+{
+    long shader_definition_index; // 0x14
+    real_matrix4x3 boundary_transform; // 0x18
+    float bounding_sphere_radius; // 0x4C
+};
+
+struct s_multiplayer_object_properties
+{
+    c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver> get_team_designator(void) const
+    {
+        return team_designator;
+    }
+
+    void set_team_designator(long object_index, e_multiplayer_team_designator team_designator);
+    void validate_and_report(long object_definition_index);
+
+    s_multiplayer_object_boundary boundary; // 0x0
+    c_enum<e_multiplayer_object_type, char, 0, k_multiplayer_object_type_count, s_multiplayer_object_type_string_resolver> type; // 0x11
+    c_flags<e_multiplayer_object_data_flags, unsigned short, k_multiplayer_object_data_flag_count> flags; // 0x12
+    c_enum<e_multiplayer_object_remapping_policy, char, 0, k_multiplayer_object_remapping_policy_count> remapping_policy; // 0x14
+    c_enum_no_init<e_teleporter_channel, unsigned char, 0, k_teleporter_channel_count> teleporter_channel; // 0x15
+    c_flags_no_init<e_teleporter_passability, unsigned char, k_teleporter_passability_count> teleporter_passability; // 0x16
+    c_enum<e_game_engine_symmetric_placement, unsigned char, 0, k_game_engine_symmetric_placement_count> symmetric_placement; // 0x17
+    c_flags<e_game_engine_type, unsigned char, 5, s_game_engine_type_string_resolver> game_engine_flags; // 0x18
+    c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver> team_designator; // 0x19
+    char spawn_order; // 0x1A
+    char quota_minimum; // 0x1B
+    char quota_maximum; // 0x1C
+    unsigned char location_name_index; // 0x1D
+    c_enum<e_multiplayer_object_spawn_timer_type, char, 0, k_multiplayer_object_spawn_timer_type_count> spawn_timer_type; // 0x1E
+    unsigned char pad_1F; // 0x1F
+    short spawn_time; // 0x20
+    short abandonment_time; // 0x22
+    float normal_scale; // 0x24
+    float flag_away_scale; // 0x28
+    long boundary_center_marker_name; // 0x2C
+    long spawned_object_marker_name; // 0x30
+    unsigned char data_34[0x3C - 0x34]; // 0x34
+    long boundary_shader_definition_index; // 0x3C
+    long opaque_boundary_shader_definition_index; // 0x40
+    s_static_array<long, 16> next_filtered_object_indices; // 0x44
+    long megalo_label_index; // 0x84
+};
+
 /* ---------- prototypes */
+
+extern s_multiplayer_object_properties * object_get_multiplayer(long object_index);
+extern bool point_in_multiplayer_object_boundary(real_point3d const * point, s_multiplayer_object_boundary_geometry_data const * geometry_data);
+extern bool player_in_multiplayer_object_boundary(long player_index, s_multiplayer_object_boundary_geometry_data const * geometry_data);
+extern void multiplayer_object_submit_boundary(s_multiplayer_object_boundary_geometry_data const * geometry_data, argb_color const * color, long object_index, unsigned long player_mask);
+extern void multiplayer_object_calculate_boundary_geometry(long object_index, s_multiplayer_object_boundary_geometry_data * geometry_data, bool use_opaque_shader);
+
+extern void multiplayer_object_calculate_boundary_geometry_from_properties(long object_index, s_multiplayer_object_properties const * properties, s_multiplayer_object_boundary_geometry_data * geometry_data, bool use_opaque_shader);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __MULTIPLAYER_GAME_OBJECTS_H__
-

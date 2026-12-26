@@ -97,7 +97,8 @@ struct s_object_data
             long next_object_index;
             long first_child_object_index;
             long parent_object_index;
-            unsigned char pad_18[0x04];
+            unsigned char pad_18[0x02];
+            short scenario_datum_index; // 0x1A
             short map_variant_index;
             unsigned char pad_1E[0x02];
         };
@@ -135,7 +136,7 @@ struct s_object_data
     object_header_block_reference damage_sections;
     unsigned char pad18C[4];
     object_header_block_reference animation;
-    unsigned char pad194[4];
+    object_header_block_reference multiplayer; // 0x194
     object_header_block_reference simulation_interpolation;
     unsigned char pad19C[0x10];
 };
@@ -291,6 +292,7 @@ extern void object_get_region_information(long object_index, long * out_count, c
 extern real_matrix4x3 const * object_get_node_matrices(long object_index, long * out_count);
 extern void object_delete_immediately(long object_index);
 extern char const * object_describe(long object_index);
+extern struct s_multiplayer_object_properties * object_get_multiplayer(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);

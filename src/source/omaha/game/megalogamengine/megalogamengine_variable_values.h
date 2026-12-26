@@ -6,9 +6,11 @@
 
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\datatypes\data_array.h"
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\game\game_constants.h"
 #include "omaha\game\game_engine_timer.h"
+#include "omaha\game\players.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\simulation\simulation_entity_update_throttler.h"
 
@@ -44,12 +46,22 @@ struct s_variable_metadata;
 template<typename t_traits>
 struct s_variable_values
 {
-    s_static_array<long, t_traits::k_maximum_object_variables> m_object_variables;
-    s_static_array<c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver>, t_traits::k_maximum_team_variables> m_team_variables;
-    s_static_array<short, t_traits::k_maximum_numeric_variables> m_numeric_variables;
-    s_static_array<c_game_engine_timer, t_traits::k_maximum_timer_variables> m_timer_variables;
-    s_static_array<char, t_traits::k_maximum_player_variables> m_player_variables;
+    s_static_array<long, t_traits::k_number_of_object_variables> m_object_variables;
+    s_static_array<c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver>, t_traits::k_number_of_team_variables> m_team_variables;
+    s_static_array<short, t_traits::k_number_of_numeric_variables> m_numeric_variables;
+    s_static_array<c_game_engine_timer, t_traits::k_number_of_timer_variables> m_timer_variables;
+    s_static_array<char, t_traits::k_number_of_player_variables> m_player_variables;
     c_entity_update_throttler<15> m_low_priority_update_throttler;
+
+    long get_player_variable(long variable_index) const
+    {
+        return player_index_from_absolute_player_index(m_player_variables[variable_index]);
+    }
+
+    void set_player_variable(long variable_index, long player_index)
+    {
+        m_player_variables[variable_index] = static_cast<char>(DATUM_INDEX_TO_ABSOLUTE_INDEX(player_index));
+    }
 
     void variable_updated(e_variable_type variable_type, long variable_index, s_variable_metadata<t_traits> const * metadata, bool * high_priority_updated, bool * low_priority_updated);
 };

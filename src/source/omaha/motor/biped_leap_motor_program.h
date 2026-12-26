@@ -12,6 +12,20 @@
 
 /* ---------- definitions */
 
+struct s_biped_leap_unit_view
+{
+    unsigned char pad_000[0x1BC];
+    long actor_index; // 0x1BC
+    unsigned char pad_1C0[0x1E4 - 0x1C0];
+    vector3d desired_facing_vector; // 0x1E4
+    unsigned char pad_1F0[0x208 - 0x1F0];
+    vector3d looking_vector; // 0x208
+    vector3d desired_looking_vector; // 0x214
+    unsigned char pad_220[0x22C - 0x220];
+    vector3d aiming_vector; // 0x22C
+    vector3d desired_aiming_vector; // 0x238
+};
+
 /* ---------- prototypes */
 
 extern bool leap_build_trajectory(

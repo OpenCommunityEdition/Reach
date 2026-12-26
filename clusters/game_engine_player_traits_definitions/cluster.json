@@ -1,0 +1,166 @@
+{
+  "cluster": "game_engine_player_traits_definitions",
+  "description": "Player traits tag definitions: the option value tables, the struct definition shims and the weapon traits postprocess (22 functions, 3516B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_player_traits_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_player_trait_weapons_block",
+      "symbol": "?postprocess_player_trait_weapons_block@@YA_NJPAX_N@Z",
+      "rva": "0x8325f9c8",
+      "size_bytes": 628,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "??__E?values@s_damage_resistance_option_metadata@@2QBMB@@YAXXZ",
+      "symbol": "??__E?values@s_damage_resistance_option_metadata@@2QBMB@@YAXXZ",
+      "rva": "0x84f9b230",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "??__E?values@s_body_multiplier_option_metadata@@2QBMB@@YAXXZ",
+      "symbol": "??__E?values@s_body_multiplier_option_metadata@@2QBMB@@YAXXZ",
+      "rva": "0x84f9b248",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "??__E?values@s_damage_modifier_option_metadata@@2QBMB@@YAXXZ",
+      "symbol": "??__E?values@s_damage_modifier_option_metadata@@2QBMB@@YAXXZ",
+      "rva": "0x84f9b2c8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f9b2e0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f9b310",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f9b3b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f9b3e0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f9b5c0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f9b5d8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f9b958",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f9ba88",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f9baa0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f9bb10",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f9bbd8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_trait_shield_vitality_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_trait_shield_vitality_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9bc18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_trait_weapons_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_trait_weapons_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9bc50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_trait_movement_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_trait_movement_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9bc88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_trait_sensors_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_trait_sensors_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9bcc0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_trait_appearance_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_trait_appearance_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9bcf8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Egame_engine_player_traits_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_engine_player_traits_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9bd30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    },
+    {
+      "name": "__Egame_engine_player_traits_list_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_engine_player_traits_list_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9bd68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp"
+    }
+  ]
+}

@@ -1,8 +1,147 @@
 /* ---------- headers */
 
 #include "blamlib\sound_xaudio_xenon_output_manager.h"
+#include "omaha\sound\sound_xaudio_xenon_dsp_manager.h"
+#include "omaha\sound\sound_xaudio_xenon_reverb_manager.h"
 
 /* ---------- constants */
+
+static float const k_mono_speaker_gain = 0.70710677f;
+
+static XAUDIOCHANNELMAPENTRY k_mono_channel_map_entry_storage[6] =
+{
+    { 0, 0, k_mono_speaker_gain },
+    { 0, 1, k_mono_speaker_gain },
+    { 0, 2, 0.0f },
+    { 0, 3, 0.0f },
+    { 0, 4, 0.0f },
+    { 0, 5, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_stereo_channel_map_entry_storage[12] =
+{
+    { 0, 0, 1.0f }, { 1, 0, 0.0f },
+    { 0, 1, 0.0f }, { 1, 1, 1.0f },
+    { 0, 2, 0.0f }, { 1, 2, 0.0f },
+    { 0, 3, 0.0f }, { 1, 3, 0.0f },
+    { 0, 4, 0.0f }, { 1, 4, 0.0f },
+    { 0, 5, 0.0f }, { 1, 5, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_quad_channel_map_entry_storage[24] =
+{
+    { 0, 0, 1.0f }, { 1, 0, 0.0f }, { 2, 0, 0.0f }, { 3, 0, 0.0f },
+    { 0, 1, 0.0f }, { 1, 1, 1.0f }, { 2, 1, 0.0f }, { 3, 1, 0.0f },
+    { 0, 2, 0.0f }, { 1, 2, 0.0f }, { 2, 2, 0.0f }, { 3, 2, 0.0f },
+    { 0, 3, 0.0f }, { 1, 3, 0.0f }, { 2, 3, 0.0f }, { 3, 3, 0.0f },
+    { 0, 4, 0.0f }, { 1, 4, 0.0f }, { 2, 4, 1.0f }, { 3, 4, 0.0f },
+    { 0, 5, 0.0f }, { 1, 5, 0.0f }, { 2, 5, 0.0f }, { 3, 5, 1.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_5_dot_1_channel_map_entry_storage[36] =
+{
+    { 0, 0, 1.0f }, { 1, 0, 0.0f }, { 2, 0, 0.0f }, { 3, 0, 0.0f }, { 4, 0, 0.0f }, { 5, 0, 0.0f },
+    { 0, 1, 0.0f }, { 1, 1, 1.0f }, { 2, 1, 0.0f }, { 3, 1, 0.0f }, { 4, 1, 0.0f }, { 5, 1, 0.0f },
+    { 0, 2, 0.0f }, { 1, 2, 0.0f }, { 2, 2, 0.0f }, { 3, 2, 0.0f }, { 4, 2, 1.0f }, { 5, 2, 0.0f },
+    { 0, 3, 0.0f }, { 1, 3, 0.0f }, { 2, 3, 0.0f }, { 3, 3, 0.0f }, { 4, 3, 0.0f }, { 5, 3, 1.0f },
+    { 0, 4, 0.0f }, { 1, 4, 0.0f }, { 2, 4, 1.0f }, { 3, 4, 0.0f }, { 4, 4, 0.0f }, { 5, 4, 0.0f },
+    { 0, 5, 0.0f }, { 1, 5, 0.0f }, { 2, 5, 0.0f }, { 3, 5, 1.0f }, { 4, 5, 0.0f }, { 5, 5, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_mono_reverb_channel_map_entry_storage[1] =
+{
+    { 0, 0, 1.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_stereo_reverb_channel_map_entry_storage[2] =
+{
+    { 0, 0, 1.0f }, { 1, 0, 1.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_mono_headset_channel_map_entry_storage[4] =
+{
+    { 0, 0, 0.0f }, { 0, 1, 0.0f }, { 0, 2, 0.0f }, { 0, 3, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_stereo_headset_channel_map_entry_storage[8] =
+{
+    { 0, 0, 0.0f }, { 1, 0, 0.0f },
+    { 0, 1, 0.0f }, { 1, 1, 0.0f },
+    { 0, 2, 0.0f }, { 1, 2, 0.0f },
+    { 0, 3, 0.0f }, { 1, 3, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_quad_headset_channel_map_entry_storage[16] =
+{
+    { 0, 0, 0.0f }, { 1, 0, 0.0f }, { 2, 0, 0.0f }, { 3, 0, 0.0f },
+    { 0, 1, 0.0f }, { 1, 1, 0.0f }, { 2, 1, 0.0f }, { 3, 1, 0.0f },
+    { 0, 2, 0.0f }, { 1, 2, 0.0f }, { 2, 2, 0.0f }, { 3, 2, 0.0f },
+    { 0, 3, 0.0f }, { 1, 3, 0.0f }, { 2, 3, 0.0f }, { 3, 3, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_5_dot_1_headset_channel_map_entry_storage[24] =
+{
+    { 0, 0, 0.0f }, { 1, 0, 0.0f }, { 2, 0, 0.0f }, { 3, 0, 0.0f }, { 4, 0, 0.0f }, { 5, 0, 0.0f },
+    { 0, 1, 0.0f }, { 1, 1, 0.0f }, { 2, 1, 0.0f }, { 3, 1, 0.0f }, { 4, 1, 0.0f }, { 5, 1, 0.0f },
+    { 0, 2, 0.0f }, { 1, 2, 0.0f }, { 2, 2, 0.0f }, { 3, 2, 0.0f }, { 4, 2, 0.0f }, { 5, 2, 0.0f },
+    { 0, 3, 0.0f }, { 1, 3, 0.0f }, { 2, 3, 0.0f }, { 3, 3, 0.0f }, { 4, 3, 0.0f }, { 5, 3, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_mono_radio_channel_map_entry_storage[1] =
+{
+    { 0, 0, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_stereo_radio_channel_map_entry_storage[2] =
+{
+    { 0, 0, 0.0f }, { 1, 0, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_quad_radio_channel_map_entry_storage[4] =
+{
+    { 0, 0, 0.0f }, { 1, 0, 0.0f }, { 2, 0, 0.0f }, { 3, 0, 0.0f },
+};
+
+static XAUDIOCHANNELMAPENTRY k_5_dot_1_radio_channel_map_entry_storage[6] =
+{
+    { 0, 0, 0.0f }, { 1, 0, 0.0f }, { 2, 0, 0.0f }, { 3, 0, 0.0f }, { 4, 0, 0.0f }, { 5, 0, 0.0f },
+};
+
+static XAUDIOCHANNELMAP k_speaker_channel_maps[k_number_of_sound_channel_types] =
+{
+    { 6, k_mono_channel_map_entry_storage },
+    { 12, k_stereo_channel_map_entry_storage },
+    { 24, k_quad_channel_map_entry_storage },
+    { 36, k_5_dot_1_channel_map_entry_storage },
+    { 0, NULL },
+};
+
+static XAUDIOCHANNELMAP k_reverb_channel_maps[k_number_of_sound_channel_types] =
+{
+    { 1, k_mono_reverb_channel_map_entry_storage },
+    { 2, k_stereo_reverb_channel_map_entry_storage },
+    { 4, k_quad_channel_map_entry_storage },
+    { 6, k_5_dot_1_channel_map_entry_storage },
+    { 0, NULL },
+};
+
+static XAUDIOCHANNELMAP k_headset_channel_maps[k_number_of_sound_channel_types] =
+{
+    { 4, k_mono_headset_channel_map_entry_storage },
+    { 8, k_stereo_headset_channel_map_entry_storage },
+    { 16, k_quad_headset_channel_map_entry_storage },
+    { 24, k_5_dot_1_headset_channel_map_entry_storage },
+    { 0, NULL },
+};
+
+static XAUDIOCHANNELMAP k_radio_channel_maps[k_number_of_sound_channel_types] =
+{
+    { 1, k_mono_radio_channel_map_entry_storage },
+    { 2, k_stereo_radio_channel_map_entry_storage },
+    { 4, k_quad_radio_channel_map_entry_storage },
+    { 6, k_5_dot_1_radio_channel_map_entry_storage },
+    { 0, NULL },
+};
 
 /* ---------- definitions */
 
@@ -12,104 +151,46 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+XAUDIOVOICEOUTPUTENTRY make_xaudio_voice_output_entry(IXAudioVoice * voice, XAUDIOCHANNELMAP * channel_map)
+{
+    XAUDIOVOICEOUTPUTENTRY result;
+    result.pDestVoice = voice;
+    result.pChannelMap = channel_map;
+    return result;
+}
 
-/* ---------- reverse engineering */
+void c_xenon_audio_output_manager::initialize(
+    c_xenon_audio_reverb_manager * reverb_manager,
+    c_xenon_audio_dsp_manager * dsp_manager)
+{
+    IXAudioVoice * first_reverb = reverb_manager->m_submix_voices[0];
+    IXAudioVoice * second_reverb = reverb_manager->m_submix_voices[1];
+    IXAudioVoice * headset = dsp_manager->get_global_dsp_effect(_sound_xaudio_dsp_effect_headset);
+    IXAudioVoice * obstruction = dsp_manager->get_global_dsp_effect(_sound_xaudio_dsp_effect_obstruction);
+    IXAudioVoice * occlusion = dsp_manager->get_global_dsp_effect(_sound_xaudio_dsp_effect_occlusion);
+    IXAudioVoice * radio = dsp_manager->get_global_dsp_effect(_sound_xaudio_dsp_effect_radio_distortion);
+    IXAudioVoice * global_mix = dsp_manager->get_global_dsp_effect(_sound_xaudio_dsp_effect_mix);
 
-// struct XAUDIOVOICEOUTPUTENTRY make_xaudio_voice_output_entry(struct IXAudioVoice *, struct XAUDIOCHANNELMAP *);
-// public: void c_xenon_audio_output_manager::initialize(class c_xenon_audio_reverb_manager *, class c_xenon_audio_dsp_manager *);
-// public: class c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY> c_xenon_audio_output_manager::get_source_output(enum e_sound_channel_type);
-// public: struct XAUDIOVOICEOUTPUTENTRY * s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::get_elements(void);
-// public: static long s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::get_count(void);
-// public: struct IXAudioSubmixVoice *& s_static_array<struct IXAudioSubmixVoice *, 2>::operator[]<int>(int);
-// public: class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7> & s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::operator[]<long>(long);
-// public: struct XAUDIOVOICEOUTPUTENTRY & s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::operator[]<enum e_xenon_audio_source_output>(enum e_xenon_audio_source_output);
-// public: class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7> & s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::operator[]<enum e_sound_channel_type>(enum e_sound_channel_type);
-// class c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY> make_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY>(struct XAUDIOVOICEOUTPUTENTRY *, long);
-// public: c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY>::c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY>(struct XAUDIOVOICEOUTPUTENTRY *, long);
-// public: void c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>::set_elements(struct XAUDIOVOICEOUTPUTENTRY *, long);
-// public: static bool s_static_array<struct IXAudioSubmixVoice *, 2>::valid<int>(int);
-// public: static bool s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::valid<long>(long);
-// public: static bool s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::valid<enum e_xenon_audio_source_output>(enum e_xenon_audio_source_output);
-// public: static bool s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::valid<enum e_sound_channel_type>(enum e_sound_channel_type);
+    for (long channel_type = 0; channel_type < k_number_of_sound_channel_types; channel_type++)
+    {
+        m_source_outputs[channel_type][_xenon_audio_source_output_speakers] =
+            make_xaudio_voice_output_entry(global_mix, &k_speaker_channel_maps[channel_type]);
+        m_source_outputs[channel_type][_xenon_audio_source_output_first_reverb] =
+            make_xaudio_voice_output_entry(first_reverb, &k_reverb_channel_maps[channel_type]);
+        m_source_outputs[channel_type][_xenon_audio_source_output_second_reverb] =
+            make_xaudio_voice_output_entry(second_reverb, &k_reverb_channel_maps[channel_type]);
+        m_source_outputs[channel_type][_xenon_audio_source_output_headset] =
+            make_xaudio_voice_output_entry(headset, &k_headset_channel_maps[channel_type]);
+        m_source_outputs[channel_type][_xenon_audio_source_output_obstruction] =
+            make_xaudio_voice_output_entry(obstruction, &k_speaker_channel_maps[channel_type]);
+        m_source_outputs[channel_type][_xenon_audio_source_output_occlusion] =
+            make_xaudio_voice_output_entry(occlusion, &k_reverb_channel_maps[channel_type]);
+        m_source_outputs[channel_type][_xenon_audio_source_output_radio] =
+            make_xaudio_voice_output_entry(radio, &k_radio_channel_maps[channel_type]);
+    }
+}
 
-//struct XAUDIOVOICEOUTPUTENTRY make_xaudio_voice_output_entry(struct IXAudioVoice *, struct XAUDIOCHANNELMAP *)
-//{
-//    mangled_ppc("?make_xaudio_voice_output_entry@@YA?AUXAUDIOVOICEOUTPUTENTRY@@PAUIXAudioVoice@@PAUXAUDIOCHANNELMAP@@@Z");
-//};
-
-//public: void c_xenon_audio_output_manager::initialize(class c_xenon_audio_reverb_manager *, class c_xenon_audio_dsp_manager *)
-//{
-//    mangled_ppc("?initialize@c_xenon_audio_output_manager@@QAAXPAVc_xenon_audio_reverb_manager@@PAVc_xenon_audio_dsp_manager@@@Z");
-//};
-
-//public: class c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY> c_xenon_audio_output_manager::get_source_output(enum e_sound_channel_type)
-//{
-//    mangled_ppc("?get_source_output@c_xenon_audio_output_manager@@QAA?AV?$c_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@W4e_sound_channel_type@@@Z");
-//};
-
-//public: struct XAUDIOVOICEOUTPUTENTRY * s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@QAAPAUXAUDIOVOICEOUTPUTENTRY@@XZ");
-//};
-
-//public: static long s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@SAJXZ");
-//};
-
-//public: struct IXAudioSubmixVoice *& s_static_array<struct IXAudioSubmixVoice *, 2>::operator[]<int>(int)
-//{
-//    mangled_ppc("??$?AH@?$s_static_array@PAUIXAudioSubmixVoice@@$01@@QAAAAPAUIXAudioSubmixVoice@@H@Z");
-//};
-
-//public: class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7> & s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@QAAAAV?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@J@Z");
-//};
-
-//public: struct XAUDIOVOICEOUTPUTENTRY & s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::operator[]<enum e_xenon_audio_source_output>(enum e_xenon_audio_source_output)
-//{
-//    mangled_ppc("??$?AW4e_xenon_audio_source_output@@@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@QAAAAUXAUDIOVOICEOUTPUTENTRY@@W4e_xenon_audio_source_output@@@Z");
-//};
-
-//public: class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7> & s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::operator[]<enum e_sound_channel_type>(enum e_sound_channel_type)
-//{
-//    mangled_ppc("??$?AW4e_sound_channel_type@@@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@QAAAAV?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@W4e_sound_channel_type@@@Z");
-//};
-
-//class c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY> make_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY>(struct XAUDIOVOICEOUTPUTENTRY *, long)
-//{
-//    mangled_ppc("??$make_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@YA?AV?$c_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@PAUXAUDIOVOICEOUTPUTENTRY@@J@Z");
-//};
-
-//public: c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY>::c_wrapped_array<struct XAUDIOVOICEOUTPUTENTRY>(struct XAUDIOVOICEOUTPUTENTRY *, long)
-//{
-//    mangled_ppc("??0?$c_wrapped_array@UXAUDIOVOICEOUTPUTENTRY@@@@QAA@PAUXAUDIOVOICEOUTPUTENTRY@@J@Z");
-//};
-
-//public: void c_wrapped_array_no_init<struct XAUDIOVOICEOUTPUTENTRY>::set_elements(struct XAUDIOVOICEOUTPUTENTRY *, long)
-//{
-//    mangled_ppc("?set_elements@?$c_wrapped_array_no_init@UXAUDIOVOICEOUTPUTENTRY@@@@QAAXPAUXAUDIOVOICEOUTPUTENTRY@@J@Z");
-//};
-
-//public: static bool s_static_array<struct IXAudioSubmixVoice *, 2>::valid<int>(int)
-//{
-//    mangled_ppc("??$valid@H@?$s_static_array@PAUIXAudioSubmixVoice@@$01@@SA_NH@Z");
-//};
-
-//public: static bool s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>::valid<enum e_xenon_audio_source_output>(enum e_xenon_audio_source_output)
-//{
-//    mangled_ppc("??$valid@W4e_xenon_audio_source_output@@@?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@SA_NW4e_xenon_audio_source_output@@@Z");
-//};
-
-//public: static bool s_static_array<class s_static_array<struct XAUDIOVOICEOUTPUTENTRY, 7>, 5>::valid<enum e_sound_channel_type>(enum e_sound_channel_type)
-//{
-//    mangled_ppc("??$valid@W4e_sound_channel_type@@@?$s_static_array@V?$s_static_array@UXAUDIOVOICEOUTPUTENTRY@@$06@@$04@@SA_NW4e_sound_channel_type@@@Z");
-//};
-
+c_wrapped_array<XAUDIOVOICEOUTPUTENTRY> c_xenon_audio_output_manager::get_source_output(e_sound_channel_type channel_type)
+{
+    return make_wrapped_array(m_source_outputs[channel_type].get_elements(), m_source_outputs[channel_type].get_count());
+}

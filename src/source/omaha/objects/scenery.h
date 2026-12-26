@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    SCENERY_DEFINITION_TAG = 'scen',
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

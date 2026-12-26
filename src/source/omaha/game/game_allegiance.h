@@ -14,6 +14,7 @@ enum e_campaign_team
 {
     k_campaign_team_none = -1,
     _campaign_team_first = 0,
+    _campaign_team_player = 1,
     k_campaign_team_count = 8
 };
 
@@ -23,6 +24,7 @@ class c_game_team
 {
 public:
     c_game_team(void);
+    c_game_team build_from_campaign_team(e_campaign_team campaign_team);
     void clear(void);
     bool is_valid(void) const;
     bool multiplayer_team_valid(void) const;

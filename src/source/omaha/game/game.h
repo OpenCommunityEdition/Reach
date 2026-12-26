@@ -51,6 +51,7 @@ extern enum e_campaign_difficulty_level game_difficulty_level_get(void);
 
 enum e_multiplayer_team;
 extern long game_get_recently_spawned_grace_period_seconds(e_multiplayer_team team);
+extern long game_coop_player_count_of_team(class c_game_team const & team);
 
 extern enum e_game_mode game_mode_get(void);
 extern void game_options_setup_default_players(long player_count, struct s_game_options * options);

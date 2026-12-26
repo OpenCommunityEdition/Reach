@@ -17,6 +17,26 @@ enum
     MAXIMUM_STRUCTURE_BSPS_PER_SCENARIO = 16,
 };
 
+enum e_scenario_flags
+{
+    _scenario_always_draw_sky_bit = 0,
+    _scenario_dont_strip_pathfinding_bit,
+    _scenario_symmetric_multiplayer_map_bit,
+    _scenario_quick_loading_bit,
+    _scenario_characters_use_previous_mission_weapons_bit,
+    _scenario_lightmaps_smooth_palettes_with_neighbors_bit,
+    _scenario_snap_to_white_at_start_bit,
+    _scenario_override_globals_bit,
+    _scenario_big_vehicle_use_center_point_for_light_sampling_bit,
+    _scenario_dont_use_campaign_sharing_bit,
+    _scenario_ignore_size_and_cant_ship_bit,
+    _scenario_always_run_lightmaps_per_bsp_bit,
+    _scenario_in_space_bit,
+    _scenario_survival_bit,
+    _scenario_do_not_strip_variants_bit,
+    k_number_of_scenario_flags,
+};
+
 /* ---------- definitions */
 
 struct s_scenario_squad_datum
@@ -161,6 +181,8 @@ extern class c_collision_bsp_reference global_collision_bsp_get(long structure_b
 extern long global_structure_bsp_tag_index_get(scenario const * scenario, long structure_bsp_index);
 extern struct s_game_globals * scenario_get_game_globals(void);
 extern long global_scenario_game_globals_index_get(void);
+extern scenario * global_scenario_try_and_get(void);
+extern bool scenario_is_quick_loading(void);
 extern long global_structure_design_first_active_index_get(void);
 extern long global_structure_design_next_active_index_get(long structure_design_index);
 extern bool global_structure_design_is_active(long structure_design_index);
@@ -517,6 +539,11 @@ extern bool scenario_position_inside_safe_zone(real_point3d const * position, bo
 extern struct s_game_globals * scenario_try_and_get_game_globals(void);
 
 /* ---------- globals */
+
+extern unsigned short global_scenario_flags;
+extern bool global_scenario_has_first_person_spartan;
+extern bool global_scenario_has_first_person_elite;
+extern bool global_scenario_has_first_person_monitor;
 
 /* ---------- public code */
 

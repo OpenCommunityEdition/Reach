@@ -25,6 +25,7 @@ enum e_tag_field
     _field_byte_flags = 15,
     _field_point_2d = 16,
     _field_real = 20,
+    _field_real_fraction = 21,
     _field_tag_reference = 39,
     _field_block = 40,
     _field_char_block_index = 44,

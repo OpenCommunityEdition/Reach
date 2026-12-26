@@ -138,6 +138,13 @@ extern void verify_block_field_definitions(s_tag_block_definition * block_defini
 extern bool reference_points_somewhere(s_tag_reference const * reference);
 extern void tag_reference_copy(s_tag_reference const * source_reference, s_tag_reference * destination_reference);
 extern bool tag_rename(long tag_index, char const * name);
+extern long tag_new(unsigned long group_tag, char const * name);
+extern long tag_new_explicit(unsigned long group_tag, char const * name, unsigned long flags);
+extern bool tag_exists(unsigned long group_tag, char const * name);
+extern bool tag_is_editing(long tag_index);
+extern void tag_reference_set(s_tag_reference * reference, unsigned long group_tag, char const * name);
+extern bool resolve_tag_reference(s_tag_reference * reference);
+extern bool resolve_tag_reference_tracked(long tag_index, s_tag_reference * reference);
 
 /* ---------- globals */
 

@@ -41,6 +41,18 @@ enum e_scene_reset_object_lighting
 
 /* ---------- definitions */
 
+struct s_cinematics_globals_definition
+{
+    s_tag_reference cinematic_anchor;
+    float cinematic_film_aperture;
+    float cinematic_skip_ui_up_time;
+    float subtitle_rect_width[2];
+    float subtitle_rect_height[2];
+    float default_subtitle_color[3];
+    float default_subtitle_shadow_color[3];
+    s_tag_block cinematic_characters;
+};
+
 struct s_cinematic_scene_reference
 {
     s_tag_reference scene_reference;

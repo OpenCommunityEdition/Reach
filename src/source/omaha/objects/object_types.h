@@ -38,6 +38,11 @@ enum e_object_type
     _object_type_mask_physically_simulated = _object_type_mask_unit | FLAG(_object_type_weapon) | FLAG(_object_type_equipment) | FLAG(_object_type_terminal) | FLAG(_object_type_scenery) | FLAG(_object_type_machine) | FLAG(_object_type_crate) | FLAG(_object_type_creature),
 };
 
+enum
+{
+    NUMBER_OF_OBJECT_TYPES = 14,
+};
+
 /* ---------- definitions */
 
 class c_object_identifier

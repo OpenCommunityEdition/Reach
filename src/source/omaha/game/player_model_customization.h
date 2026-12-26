@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 enum e_player_model_customization_area
@@ -30,9 +32,12 @@ enum
     k_maximum_player_customization_selections = 128
 };
 
-/* ---------- definitions */
+enum
+{
+    PLAYER_MODEL_CUSTOMIZATION_GLOBALS_DEFINITION_TAG = 'pmcg',
+};
 
-struct s_player_model_customization_globals_definition;
+/* ---------- definitions */
 
 struct s_player_customization_description
 {
@@ -48,6 +53,26 @@ struct s_player_customization_description
         e_player_model_customization_area model_area;
         e_player_non_model_customization non_model_customization;
     };
+};
+
+struct s_player_model_customization_globals_definition
+{
+    s_tag_reference spartan_render_model;
+    s_tag_reference elite_render_model;
+    s_tag_block helmet_selections;
+    s_tag_block left_shoulder_selections;
+    s_tag_block right_shoulder_selections;
+    s_tag_block chest_selections;
+    s_tag_block wrist_selections;
+    s_tag_block utility_selections;
+    s_tag_block paint_scheme_selections;
+    s_tag_block elite_selections;
+    s_tag_block spartan_armor_effect_selections;
+    s_tag_block elite_armor_effect_selections;
+    s_tag_block male_spartan_selections;
+    s_tag_block female_spartan_selections;
+    s_tag_block spartan_model_defaults;
+    s_tag_block elite_model_defaults;
 };
 
 /* ---------- prototypes */

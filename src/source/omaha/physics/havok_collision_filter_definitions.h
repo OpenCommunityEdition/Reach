@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    HAVOK_COLLISION_FILTER_DEFINITION_TAG = 'hcfd',
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

@@ -13,8 +13,6 @@ class c_cui_update_context;
 class c_cui_component
 {
 public:
-    virtual ~c_cui_component(void);
-
     void initialize(c_cui_update_context * update_context);
     void pre_update(c_cui_update_context * update_context);
     void update(c_cui_update_context * update_context);

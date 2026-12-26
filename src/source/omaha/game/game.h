@@ -32,18 +32,12 @@ struct s_game_cluster_bit_vectors
 extern void game_finish(void);
 extern void game_get_determinism_versions(long * out_determinism_version, long * out_compatible_determinism_version);
 extern void game_simulation_set(e_game_simulation_type simulation_type);
-extern bool game_options_valid(void);
-extern bool game_in_progress(void);
-extern bool game_is_ui_shell(void);
-extern bool game_is_playback(void);
-extern bool game_is_finished(void);
 extern bool game_is_campaign_or_survival(void);
 extern bool game_is_multiplayer(void);
 extern bool game_is_survival(void);
 extern bool game_is_authoritative(void);
 extern bool game_is_server(void);
 extern bool game_is_predicted(void);
-extern bool game_in_editor(void);
 extern void game_options_validate_for_saved_game(long game_state_proc_flags);
 extern unsigned long game_get_active_structure_bsp_mask(void);
 extern long game_coop_player_count(void);

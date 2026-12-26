@@ -133,7 +133,6 @@ enum e_network_game_start_mode
 enum e_network_session_request_campaign_quit_reason
 {
     _network_session_request_campaign_quit_reason_none = 0,
-    _network_session_request_campaign_quit_reason_fade_out = 1,
     k_network_session_request_campaign_quit_reason_count = 4
 };
 

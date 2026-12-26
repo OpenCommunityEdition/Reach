@@ -14,8 +14,6 @@ class c_custom_bitmap;
 
 extern void custom_bitmap_acquire(c_custom_bitmap *bitmap);
 extern void custom_bitmap_release(c_custom_bitmap *bitmap);
-extern void custom_bitmap_manager_initialize_for_new_map(void);
-extern void custom_bitmap_manager_dispose_from_old_map(void);
 
 /* ---------- globals */
 

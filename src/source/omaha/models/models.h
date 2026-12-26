@@ -11,22 +11,6 @@
 /* ---------- definitions */
 
 struct render_model_definition;
-struct object_region_information;
-
-struct s_model_customization_region_permutation
-{
-    long region;
-    long permutation;
-};
-
-struct s_model_permutation_possibility
-{
-    long region_permutation_index;
-    long variant_permutation_index;
-    long state;
-    long state_property_flags;
-    float probability;
-};
 
 struct s_model_definition
 {

@@ -25,9 +25,7 @@ class c_controller_interface
 {
 public:
     bool in_use(void) const;
-    bool is_zombie(void) const;
     e_output_user_index get_output_user_index(void) const;
-    e_output_user_index get_or_create_output_user_index(void);
     bool is_signed_in_to_live(void) const;
     bool is_gold_live(void) const;
     bool is_guest(void) const;

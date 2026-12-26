@@ -9,11 +9,6 @@
 
 /* ---------- constants */
 
-enum e_sound_class_gain_modifier
-{
-    _sound_class_gain_modifier_ui_fade = 3
-};
-
 /* ---------- definitions */
 
 struct s_sound_azimuth_image
@@ -75,7 +70,6 @@ enum e_campaign_unspatialized_sound
 };
 
 extern long unspatialized_campaign_impulse_sound_new(e_campaign_unspatialized_sound sound, float volume);
-extern void game_sound_class_set_gain_modifier_queue(float gain, e_sound_class_gain_modifier modifier);
 
 extern void scripted_sound_new(long sound_index, long object_index, float scale);
 extern void scripted_looping_sound_start(long looping_sound_index, long object_index, float scale);

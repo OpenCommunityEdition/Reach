@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T01:27:38Z",
+  "updated_at": "2026-12-26T01:38:14Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5873,6 +5873,60 @@
       "text_bytes": 2276,
       "commit": "dfa4134f",
       "batch": "chatgpt-utilities-2"
+    },
+    {
+      "cluster": "game_engine_candy_monitor",
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp",
+      "matched_functions": 97,
+      "total_functions": 97,
+      "text_bytes": 22684,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_coop_spawning",
+      "tu_file": "src/source/omaha/game/game_engine_coop_spawning.cpp",
+      "matched_functions": 86,
+      "total_functions": 86,
+      "text_bytes": 13628,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_events",
+      "tu_file": "src/source/omaha/game/game_engine_events.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "text_bytes": 7972,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_notifications",
+      "tu_file": "src/source/omaha/game/game_engine_notifications.cpp",
+      "matched_functions": 62,
+      "total_functions": 62,
+      "text_bytes": 11676,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_spawn_influencer",
+      "tu_file": "src/source/omaha/game/game_engine_spawn_influencer.cpp",
+      "matched_functions": 114,
+      "total_functions": 114,
+      "text_bytes": 29820,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "incident_handler",
+      "tu_file": "src/source/omaha/game/incidents/incident_handler.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 6388,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
     }
   ],
   "purviews": {

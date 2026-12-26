@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T04:24:04Z",
+  "updated_at": "2026-12-26T04:39:27Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5257,6 +5257,111 @@
       "blocked_function": "?biped_ground_default_event@@YA_NJPAVc_motor_task@@W4e_motor_event@@@Z",
       "rva": "0x82D09998",
       "reason": "At beeb9af3, s_motor_task_definition in omaha/motor/motor_programs.h:63-64 declares void-returning motor_event and interrupted pointers. The supplied PE default task slot 0x8525D1B8 holds 0x82D09998 (bool biped_ground_default_event), and jump slot 0x8525D1DC holds 0x82D09DA0 (bool biped_ground_jump_interrupted). Locked XDK 9328 /Od /Z7 emits C2440 twice at probe lines 110 and 116 initializing those slots. Correcting the signatures requires edits to existing header lines outside the additive-only scope. No incompatible pointer casts used."
+    },
+    {
+      "tu_file": "src/source/omaha/physics/character_physics_mode_melee.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "?update_internal@c_character_physics_mode_melee_datum@@AAAXPAUs_character_physics_update_output_datum@@MM_NPBTvector3d@@PBTreal_point3d@@223@Z",
+      "rva": "0x83240E58",
+      "reason": "The full 5156-byte update_internal matches 99.22% with FLOOR(-speed_scale * closing_speed, 0.0f). The first difference is +0x918 (retail 0x3D208200, candidate 0x7D200026). Retail loads zero at +0x918/+0x91C before mfcr +0x920 and lfsx +0x938, then emits fsel f0,f1,f3,f2 at +0x93C. Locked XDK 9328 /Od emits mfcr +0x918 and lfsx +0x930 before loading zero at +0x934/+0x938, then fsel f0,f2,f3,f1 at +0x93C. The oracle flags REFHI/REFLO opcode or register mismatches at +0x928/+0x92C and +0x934/+0x938. The earlier stack-slot discrepancy is resolved."
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_local_game_engine_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82F2DBC0",
+      "reason": "The frozen oracle rejects the REFHI/REFLO pair at +0x7C in each 208-byte reserve_memory specialization at 0x82F2DBC0, 0x82F2DC90 and 0x82F2DD60. During local .text verification it rejects relocation type 0xF at +0x08 in the referenced TLS setter. All three 24-byte setters pass BYTE_MATCH individually at 0x82F1DD00, 0x82F1DD18 and 0x82F1DD30."
+    },
+    {
+      "tu_file": "src/source/omaha/networking/tools/network_webstats.cpp",
+      "category": "header_review",
+      "blocked_function": "??0c_game_results@@QAA@XZ",
+      "rva": "0x8294CB08",
+      "reason": "63 of 64 functions match (15,332 of 15,376 bytes). The 44-byte retail c_game_results constructor calls s_game_results at +0x14 and begins its epilogue at +0x18. With the overlapping anonymous structs in game_results.h, the 92-byte constructor diverges at +0x18 and repeats initialization of matchmaking_options at +0x20 and the 16-player array at +0x44. The matching 176-byte s_game_results constructor already initializes both."
+    },
+    {
+      "tu_file": "src/source/omaha/game/players.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_players_per_map_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82F0F578",
+      "reason": "The oracle cannot verify the REFHI/REFLO pair at reserve_memory+0x7C because it rejects relocation type 0xF at offset +0x08 in __tls_set_g_players_per_map_globals_allocator. The 24-byte callback at 0x82EEBF58 matches independently. Both reserve_memory bodies are 208 bytes, with 11 other relocations verified."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/components/emblem_info_component_base.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "??0c_emblem_info_component_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BCD4D8",
+      "reason": "42 of 43 functions match byte for byte (4,752 bytes). The 96-byte constructor first differs at +0x28, where the verifier cannot resolve the REFHI/REFLO pair for the emblem component vtable. Slot 0 uses the weak external ??_Ec_emblem_info_component_base@@UAAPAXI@Z with a fallback to the scalar deleting destructor. The verifier reports a mismatch against the retail slot value 0x84A7FDF8."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/user_interface_error_manager.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "?get_category@c_cui_alert_reference@@QBA?AV?$c_enum@W4e_gui_error_category@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x8495EF00",
+      "reason": "The other 74 functions match byte for byte. The compiled getter is 112 bytes versus 124 in retail. The first difference at +0x08 is a 96-byte stack frame versus 112 bytes in retail. After both add 8 to the pipe address at +0x30, retail adds 12 at +0x34 and saves the category address at 92(r1). The compiled getter saves the parameter address at 84(r1), reloads it and reads the category with lbz r7,12(r8)."
+    },
+    {
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp",
+      "category": "header_layout_conflict",
+      "blocked_function": "?initialize@c_user_interface_jpeg_allocator@@UAAIXZ",
+      "rva": "0x84BD7620",
+      "reason": "The retail symbol requires unsigned int c_user_interface_jpeg_allocator::initialize(). The inherited virtual c_jpeg_allocator::initialize() returns long. The compiler rejects the override with C2555 because the return types differ. Adding declarations to the derived class cannot change the base return type."
+    },
+    {
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_control_manager.cpp",
+      "category": "frozen_oracle_limitation",
+      "blocked_function": "?test_resource@c_cache_file_tag_resource_combined_set@@QBA_NJ@Z",
+      "rva": "0x8361E960",
+      "reason": "57 of 58 functions match exactly (5,368 bytes), including the 44-byte c_const_wrapped_flags constructor at 0x8361EA28. The only difference in the 196-byte test_resource is its REL24 call at +0xA4. Eight of nine relocations verify. The compiled call selects c_bit_vector_operator_interface<c_const_wrapped_flags>::test, while the retail target at 0x83328600 is c_bit_vector_operator_interface<c_wrapped_flags>::test. Inheriting privately matches the caller and all nine relocations but adds a base constructor call at +0x24, expanding the constructor to 60 bytes."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/actor_moving_giant_scarab.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "__unwind$232549",
+      "rva": "0x8395A7EC",
+      "reason": "The 32-byte retail handler clears bit 0 of the static profiler guard at 0x86C3D8AC. The XDK 9328 /Od movement routine compiled to 4208 bytes versus 4268 in retail. Its COFF relocations reference the guard at +0x94 through +0xB8 and call profiler_add_new_definition at +0xD4. The object contains no __unwind symbols. The frozen oracle found zero definitions for this handler."
+    },
+    {
+      "tu_file": "src/source/omaha/units/vehicles.cpp",
+      "category": "fsel_false_before_mfcr",
+      "blocked_function": "?vehicle_compute_function_value@@YA_NJJJPAMPA_N1@Z",
+      "rva": "0x82C1F040",
+      "reason": "The throttle sign comparison first differs at +0x23C. Retail starts loading 1.0f and 0.0f with lis r11, 0x8200 (0x3D608200) and reads the condition register with mfcr r9 at +0x24C. The compiler emits mfcr r11 (0x7D600026) at +0x23C before those loads. At +0x268, retail uses fsel f1, f2, f3, f4 and the compiler uses fsel f1, f4, f3, f2."
+    },
+    {
+      "tu_file": "src/source/omaha/ai/prop_dialogue.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?prop_calculate_dialogue_flags@@YAXJJ@Z",
+      "rva": "0x8390AF08",
+      "reason": "The combined XDK 9328 /Od probe matches 14 of 18 functions (4,828 B). prop_calculate_dialogue_flags emits 460 B versus 484 B in retail. The first difference at +0x08 allocates 272 bytes versus 288. Retail spills the flag byte at +0xD4, +0x100, +0x13C, +0x168, +0x190 and +0x1BC. On the first branch, retail stores r10 at 260(r1) and reloads it at +0xDC and +0xE4. The probe stores r9 directly at 58(r10) at +0xD8 and reloads the field at +0xE0. clump_dialogue_update at 0x83909BD0 emits 2,752 B versus 2,748 B. The object has no definitions for __unwind$143297 at 0x8390A68C or __unwind$143298 at 0x8390A6AC."
+    },
+    {
+      "tu_file": "src/source/omaha/units/vehicle_type_jackal_glider.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "?glider_update_physics@@YAXJPBUs_havok_vehicle_physics_instance@@W4e_flight_stage@c_vehicle_type_jackal_glider@@PBTvector3d@@2MMPAT4@3@Z",
+      "rva": "0x82CEB9B0",
+      "reason": "The full XDK 9328 /Od /Z7 probe matched 19 of 23 functions. glider_update_physics is 4480 bytes in both builds, with 212 verified relocations. At +0x10 the compiled frame is 608 bytes versus 624 in retail. Retail loads the forward speed and bank fraction before mfcr at operand offsets +0x5E8 and +0x984. XDK loads them after lfsx at +0x604 and +0x9A0, changing the fsel source registers. The selector address pairs move one instruction earlier, failing REFHI/REFLO at +0x5F8/+0x5FC and +0x994/+0x998."
+    },
+    {
+      "tu_file": "src/source/omaha/models/render_model_definitions.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?render_model_postprocess@@YA_NJ_N@Z",
+      "rva": "0x831FBA60",
+      "reason": "The combined build matches 138 of 139 functions (8476 of 12244 bytes). The SET_FLAG implementation emits 3688 bytes against 3768 in retail. The first difference at +0x8 allocates a 288-byte stack frame instead of 320 bytes. For bit 7, retail spills the halfword to 244(r1) at +0x3BC and reloads it twice to update part->flags and 246(r1). The compiled code stores to part->flags at +0x3C0, reads the field back and writes it to 244(r1) at +0x3CC."
+    },
+    {
+      "tu_file": "src/source/omaha/motor/motor_system_biped.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?biped_physics_update_crouch@@YAXJPAUs_character_physics_update_output_datum@@PA_N@Z",
+      "rva": "0x82C7AFE8",
+      "reason": "The first difference at +0xC is a 656-byte stack frame instead of 672 bytes. In the final motor-state flag update, the target stores each branch result as a 16-bit temporary at 640(r1) or 644(r1), then reloads it for both the field write and the conditional result at 642(r1). The explicit short assignments write directly to the field and read it back for the result at 632(r1). The compiled function is 2488 bytes versus 2496 bytes in the target."
+    },
+    {
+      "tu_file": "src/source/omaha/motor/motor_tasks_common.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?biped_force_heavy_submit@@YA?AW4e_motor_result@@JPBVc_motor_request_base@@@Z",
+      "rva": "0x82CDB028",
+      "reason": "The locked XDK 9328 /Od probe emits 340 bytes for biped_force_heavy_submit against 348 in retail. At +0x20 the probe stores r3 at 88(r1) and retail at 92(r1). Retail spills the two short flag results to 96(r1) and 100(r1) at +0xF8 and +0x128, then copies each to 98(r1). The probe places the REL24 call to havok_object_rebuild_immediate at +0x13C, where retail still stores r10 to 98(r1) (0xB1410062). The retail call is at +0x144."
     }
   ],
   "sprint_clusters": [
@@ -12487,6 +12592,66 @@
       "text_bytes": 9820,
       "commit": "1a3c3d75",
       "batch": "codex-34"
+    },
+    {
+      "cluster": "user_interface_utilities",
+      "tu_file": "src/source/omaha/interface/user_interface_utilities.cpp",
+      "matched_functions": 46,
+      "total_functions": 46,
+      "unique_bodies": 40,
+      "text_bytes": 11540,
+      "commit": "16d469a7",
+      "batch": "codex-35"
+    },
+    {
+      "cluster": "ai_object_interaction",
+      "tu_file": "src/source/omaha/ai/ai_object_interaction.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 1080,
+      "commit": "16d469a7",
+      "batch": "codex-35"
+    },
+    {
+      "cluster": "imposter_snapshot",
+      "tu_file": "src/source/graphicslib/imposter_snapshot.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "unique_bodies": 9,
+      "text_bytes": 2832,
+      "commit": "16d469a7",
+      "batch": "codex-35"
+    },
+    {
+      "cluster": "screen_effect",
+      "tu_file": "src/source/omaha/effects/screen_effect.cpp",
+      "matched_functions": 87,
+      "total_functions": 87,
+      "unique_bodies": 71,
+      "text_bytes": 18756,
+      "commit": "16d469a7",
+      "batch": "codex-35"
+    },
+    {
+      "cluster": "camo_effect_definition",
+      "tu_file": "src/source/omaha/effects/camo_effect_definition.cpp",
+      "matched_functions": 9,
+      "total_functions": 9,
+      "unique_bodies": 8,
+      "text_bytes": 980,
+      "commit": "16d469a7",
+      "batch": "codex-35"
+    },
+    {
+      "cluster": "user_interface_networking",
+      "tu_file": "src/source/omaha/interface/user_interface_networking.cpp",
+      "matched_functions": 133,
+      "total_functions": 133,
+      "unique_bodies": 91,
+      "text_bytes": 23224,
+      "commit": "16d469a7",
+      "batch": "codex-35"
     }
   ],
   "purviews": {

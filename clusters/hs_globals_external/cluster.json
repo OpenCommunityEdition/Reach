@@ -1,0 +1,236 @@
+{
+  "cluster": "hs_globals_external",
+  "description": "Script-visible external global table (1,680 entries): name, script type and address of every engine global exposed to HaloScript, plus the header-static initializers (32 functions, 3640B .text)",
+  "tus": [
+    "src/source/omaha/hs/hs_globals_external.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/hs/hs_globals_external.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84fc75b8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fc75d0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fc7670",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fc76a0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fc7880",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fc7898",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fc7c18",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fc7d48",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fc7d60",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fc7dd0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fc7e98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fc7ec8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fc7ef8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fc7f28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fc7f58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fc7f88",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84fc80f0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84fc81d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fc8200",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84fc8240",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_leader_ideal_fraction",
+      "symbol": "??__Ek_leader_ideal_fraction@@YAXXZ",
+      "rva": "0x84fc8260",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_leader_combat_range_scale",
+      "symbol": "??__Ek_leader_combat_range_scale@@YAXXZ",
+      "rva": "0x84fc8278",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fc8290",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84fc82c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84fc82f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84fc8320",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84fc8350",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84fc8380",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84fc83b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84fc83e0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84fc8400",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    },
+    {
+      "name": "__Econsole_status_string_render_definition",
+      "symbol": "??__Econsole_status_string_render_definition@@YAXXZ",
+      "rva": "0x84fc8420",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp"
+    }
+  ]
+}

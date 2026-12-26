@@ -39,6 +39,8 @@ extern bool debugging_system_has_focus(void);
 
 /* ---------- globals */
 
+extern bool * console_status_render;
+
 /* ---------- public code */
 
 #endif // __CONSOLE_H__

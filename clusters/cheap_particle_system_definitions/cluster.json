@@ -1,0 +1,133 @@
+{
+  "cluster": "cheap_particle_system_definitions",
+  "description": "source/omaha/effects/cheap_particle_system_definitions.cpp (17 functions, 4060B .text)",
+  "tus": [
+    "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/cheap_particle_system_definitions.h",
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/math/real_math.h"
+  ],
+  "functions": [
+    {
+      "name": "type_library_compile_callback",
+      "symbol": "?type_library_compile_callback@@YAXJJPADJ@Z",
+      "rva": "0x832b4060",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "on_new@s_cheap_particle_emitter",
+      "symbol": "?on_new@s_cheap_particle_emitter@@SA_NPAX@Z",
+      "rva": "0x832b40c8",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "on_save@s_cheap_particle_emitter",
+      "symbol": "?on_save@s_cheap_particle_emitter@@SAXJ@Z",
+      "rva": "0x832b42f0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "get_modifiable@s_cheap_particle_emitter",
+      "symbol": "?get_modifiable@s_cheap_particle_emitter@@SAPAU1@J@Z",
+      "rva": "0x832b4338",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "find_type_by_name@s_cheap_particle_type_library",
+      "symbol": "?find_type_by_name@s_cheap_particle_type_library@@QBAJJ@Z",
+      "rva": "0x832b4368",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "get_type@s_cheap_particle_type_library",
+      "symbol": "?get_type@s_cheap_particle_type_library@@QBAPBUs_cheap_particle_type@@J@Z",
+      "rva": "0x832b43f8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "postprocess@s_cheap_particle_emitter",
+      "symbol": "?postprocess@s_cheap_particle_emitter@@SA_NJ_N@Z",
+      "rva": "0x832b4430",
+      "size_bytes": 2288,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "postprocess@s_cheap_particle_type",
+      "symbol": "?postprocess@s_cheap_particle_type@@SA_NJPAX_N@Z",
+      "rva": "0x832b4d20",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "on_new@s_cheap_particle_type",
+      "symbol": "?on_new@s_cheap_particle_type@@SA_NPAX@Z",
+      "rva": "0x832b4d38",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "calculate_LOD_scale@s_cheap_particle_emitter",
+      "symbol": "?calculate_LOD_scale@s_cheap_particle_emitter@@QBAMM@Z",
+      "rva": "0x832b4e68",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "__Echeap_particle_scalar_object_function_struct_vtable_shim",
+      "symbol": "??__Echeap_particle_scalar_object_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fa3f98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "__Echeap_particle_emitter_struct_definition_vtable_shim",
+      "symbol": "??__Echeap_particle_emitter_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa3fd0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cheap_particle_emitter_vtable_shim",
+      "symbol": "??__Elegacy_cheap_particle_emitter_vtable_shim@@YAXXZ",
+      "rva": "0x84fa4008",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "__Echeap_particle_bitmap_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Echeap_particle_bitmap_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa4048",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "__Echeap_particle_type_block_struct_definition_vtable_shim",
+      "symbol": "??__Echeap_particle_type_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa4080",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "__Echeap_particle_type_library_struct_definition_vtable_shim",
+      "symbol": "??__Echeap_particle_type_library_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa40b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cheap_particle_type_library_vtable_shim",
+      "symbol": "??__Elegacy_cheap_particle_type_library_vtable_shim@@YAXXZ",
+      "rva": "0x84fa40f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system_definitions.cpp"
+    }
+  ]
+}

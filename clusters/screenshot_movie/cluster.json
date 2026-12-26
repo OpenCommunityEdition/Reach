@@ -1,0 +1,72 @@
+{
+  "cluster": "screenshot_movie",
+  "description": "source/omaha/main/screenshot_movie.cpp (8 functions, 1228B .text)",
+  "tus": [
+    "src/source/omaha/main/screenshot_movie.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_time.h",
+    "src/source/omaha/main/main_screenshot.h",
+    "src/source/omaha/main/screenshot_movie.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/tag_files/files.h"
+  ],
+  "functions": [
+    {
+      "name": "movie_record_distributed",
+      "symbol": "?movie_record_distributed@@YAXFJFJJ@Z",
+      "rva": "0x83348c60",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    },
+    {
+      "name": "movie_record",
+      "symbol": "?movie_record@@YAXFMFF@Z",
+      "rva": "0x83348da8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    },
+    {
+      "name": "movie_stop",
+      "symbol": "?movie_stop@@YAXXZ",
+      "rva": "0x83348f18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    },
+    {
+      "name": "movie_recording",
+      "symbol": "?movie_recording@@YA_NXZ",
+      "rva": "0x83348f28",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    },
+    {
+      "name": "movie_record_this_frame",
+      "symbol": "?movie_record_this_frame@@YA_NXZ",
+      "rva": "0x83348f38",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    },
+    {
+      "name": "movie_recording_timestep",
+      "symbol": "?movie_recording_timestep@@YAMXZ",
+      "rva": "0x83348fe0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    },
+    {
+      "name": "movie_advance_frame",
+      "symbol": "?movie_advance_frame@@YA_NXZ",
+      "rva": "0x83349030",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    },
+    {
+      "name": "movie_build_filename",
+      "symbol": "?movie_build_filename@@YAXPADJ@Z",
+      "rva": "0x833490b0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/main/screenshot_movie.cpp"
+    }
+  ]
+}

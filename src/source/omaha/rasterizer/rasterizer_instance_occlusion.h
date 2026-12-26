@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern long rasterizer_instance_occlusions_retrieve(long player_window_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

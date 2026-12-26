@@ -269,6 +269,8 @@ extern real_matrix4x3 const * global_identity4x3;
 extern real_matrix4x3 const * global_negative_identity4x3;
 extern real_orientation const * global_identity_orientation;
 extern real_rectangle2d const * global_null_rectangle2d;
+extern real_rectangle3d * real_rectangle3d_enclose_rectangle(real_rectangle3d * rectangle, real_rectangle3d const * other);
+
 extern real_rectangle3d const * global_null_rectangle3d;
 extern real_rectangle2d const * global_zero_rectangle2d;
 extern real_rectangle3d const * global_zero_rectangle3d;
@@ -609,5 +611,7 @@ extern bool real_rectangle2d_compute_intersection(real_rectangle2d const * a, re
 extern long rectangle3d_build_vertices(real_rectangle3d const * bounds, long count, real_point3d * const vertices);
 extern euler_angles2d * euler_angles2d_from_vector3d(euler_angles2d * angles, vector3d const * vector);
 extern bool valid_world_real_point3d(real_point3d const * point);
+
+extern vector4d * set_real_vector4d(vector4d * v, real i, real j, real k, real l);
 
 #endif // __REAL_MATH_H__

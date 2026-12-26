@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void lens_flares_garbage_collect(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -1,0 +1,93 @@
+{
+  "cluster": "chocalate_mountain_definitions",
+  "description": "source/omaha/render/chocalate_mountain_definitions.cpp (11 functions, 1956B .text)",
+  "tus": [
+    "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/camera_fx_settings.h",
+    "src/source/omaha/render/chocalate_mountain_definitions.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/visibility/visibility_collection_render.h"
+  ],
+  "functions": [
+    {
+      "name": "on_new@s_per_object_type_mountain_data",
+      "symbol": "?on_new@s_per_object_type_mountain_data@@SA_NPAX@Z",
+      "rva": "0x8275c020",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "postprocess@c_chocolate_mountain",
+      "symbol": "?postprocess@c_chocolate_mountain@@SA_NJ_N@Z",
+      "rva": "0x8275c088",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "get_modifiable@c_chocolate_mountain",
+      "symbol": "?get_modifiable@c_chocolate_mountain@@SAPAV1@J@Z",
+      "rva": "0x8275c210",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "get_object_type_data@c_chocolate_mountain",
+      "symbol": "?get_object_type_data@c_chocolate_mountain@@QBAPBUs_per_object_type_mountain_data@@J@Z",
+      "rva": "0x8275c240",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "get_chocolate_mountain_params@c_chocolate_mountain",
+      "symbol": "?get_chocolate_mountain_params@c_chocolate_mountain@@SAXJMPAM000@Z",
+      "rva": "0x8275c2d8",
+      "size_bytes": 532,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "get@c_chocolate_mountain",
+      "symbol": "?get@c_chocolate_mountain@@SAPBV1@J@Z",
+      "rva": "0x8275c4f0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "apply_chocolate_mountain@c_chocolate_mountain",
+      "symbol": "?apply_chocolate_mountain@c_chocolate_mountain@@SAXJMPAUs_lightmap_sample@@PAM@Z",
+      "rva": "0x8275c520",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84e91430",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "__Eper_object_type_relative_min_luminance_block_struct_definition_vtable_shim",
+      "symbol": "??__Eper_object_type_relative_min_luminance_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e91470",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "__Echocolate_mountain_new_struct_definition_vtable_shim",
+      "symbol": "??__Echocolate_mountain_new_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e914a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_chocolate_mountain_new_vtable_shim",
+      "symbol": "??__Elegacy_chocolate_mountain_new_vtable_shim@@YAXXZ",
+      "rva": "0x84e914e0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/chocalate_mountain_definitions.cpp"
+    }
+  ]
+}

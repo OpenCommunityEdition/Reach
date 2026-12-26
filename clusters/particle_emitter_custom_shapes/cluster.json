@@ -1,0 +1,41 @@
+{
+  "cluster": "particle_emitter_custom_shapes",
+  "description": "Particle emitter custom points import callback and tag definitions (4 functions, 360B .text)",
+  "tus": [
+    "src/source/omaha/effects/particle_emitter_custom_shapes.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/particle_emitter_custom_shapes.h",
+    "src/source/omaha/tag_files/tag_group_series.h"
+  ],
+  "functions": [
+    {
+      "name": "particle_emitter_custom_points_import_callback",
+      "symbol": "?particle_emitter_custom_points_import_callback@@YAXJJPADJ@Z",
+      "rva": "0x833b31a0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/effects/particle_emitter_custom_shapes.cpp"
+    },
+    {
+      "name": "__Eparticle_emitter_custom_point_block_struct_definition_vtable_shim",
+      "symbol": "??__Eparticle_emitter_custom_point_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2e48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle_emitter_custom_shapes.cpp"
+    },
+    {
+      "name": "__Eparticle_emitter_custom_points_struct_definition_vtable_shim",
+      "symbol": "??__Eparticle_emitter_custom_points_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2e80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle_emitter_custom_shapes.cpp"
+    },
+    {
+      "name": "__Elegacy_particle_emitter_custom_points_vtable_shim",
+      "symbol": "??__Elegacy_particle_emitter_custom_points_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2eb8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/particle_emitter_custom_shapes.cpp"
+    }
+  ]
+}

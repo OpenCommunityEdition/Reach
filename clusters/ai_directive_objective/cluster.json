@@ -1,0 +1,48 @@
+{
+  "cluster": "ai_directive_objective",
+  "description": "source/omaha/ai/ai_directives/ai_directive_objective.cpp (5 functions, 980B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_directives/ai_directive_objective.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_directives/ai_directive_objective.h",
+    "src/source/omaha/objects/objects.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_directive_objective_evaluate",
+      "symbol": "?ai_directive_objective_evaluate@@YAXJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839affe0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_objective.cpp"
+    },
+    {
+      "name": "ai_directive_objective_activate",
+      "symbol": "?ai_directive_objective_activate@@YAXJ@Z",
+      "rva": "0x839b0098",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_objective.cpp"
+    },
+    {
+      "name": "ai_directive_objective_deactivate",
+      "symbol": "?ai_directive_objective_deactivate@@YAXJW4e_ai_directive_types@@@Z",
+      "rva": "0x839b0178",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_objective.cpp"
+    },
+    {
+      "name": "ai_directive_objective_handle_object_deletion",
+      "symbol": "?ai_directive_objective_handle_object_deletion@@YAXJJ@Z",
+      "rva": "0x839b0258",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_objective.cpp"
+    },
+    {
+      "name": "ai_directive_get_data@Uai_directive_objective",
+      "symbol": "??$ai_directive_get_data@Uai_directive_objective@@@@YAPAUai_directive_objective@@PAUai_directive_datum@@@Z",
+      "rva": "0x839b0348",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_objective.cpp"
+    }
+  ]
+}

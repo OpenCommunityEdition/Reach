@@ -1,0 +1,215 @@
+{
+  "cluster": "emblem_library",
+  "description": "source/omaha/interface/emblem/emblem_library.cpp (29 functions, 6488B .text)",
+  "tus": [
+    "src/source/omaha/interface/emblem/emblem_library.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/emblem/emblem_library.h"
+  ],
+  "functions": [
+    {
+      "name": "on_new@s_bitmap",
+      "symbol": "?on_new@s_bitmap@s_emblem_library@@SA_NPAX@Z",
+      "rva": "0x8494bc18",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "on_new@s_transform",
+      "symbol": "?on_new@s_transform@s_emblem_library@@QAA_NXZ",
+      "rva": "0x8494bc58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "on_new@s_shape",
+      "symbol": "?on_new@s_shape@s_emblem_library@@SA_NPAX@Z",
+      "rva": "0x8494bc88",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "on_new@s_layer",
+      "symbol": "?on_new@s_layer@s_emblem_library@@QAA_NXZ",
+      "rva": "0x8494bcd8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "on_new@s_emblem_front",
+      "symbol": "?on_new@s_emblem_front@s_emblem_library@@SA_NPAX@Z",
+      "rva": "0x8494bd38",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "on_new@s_emblem_back",
+      "symbol": "?on_new@s_emblem_back@s_emblem_library@@SA_NPAX@Z",
+      "rva": "0x8494bd88",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "on_new@s_emblem_library",
+      "symbol": "?on_new@s_emblem_library@@SA_NPAX@Z",
+      "rva": "0x8494bdd0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "init@s_transform_descriptor",
+      "symbol": "?init@s_transform_descriptor@s_emblem_library@@QAAXXZ",
+      "rva": "0x8494be40",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "append@s_transform_descriptor",
+      "symbol": "?append@s_transform_descriptor@s_emblem_library@@QAAXPBUs_transform@2@@Z",
+      "rva": "0x8494bed0",
+      "size_bytes": 900,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "generate@s_transform_descriptor",
+      "symbol": "?generate@s_transform_descriptor@s_emblem_library@@QAAMPATvector4d@@PAM1@Z",
+      "rva": "0x8494c258",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "evaluate_and_append@s_transform",
+      "symbol": "?evaluate_and_append@s_transform@s_emblem_library@@QAAXPATvector4d@@PAM1@Z",
+      "rva": "0x8494c4c0",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "init_2d_transform",
+      "symbol": "?init_2d_transform@@YAXPATvector4d@@PAM1@Z",
+      "rva": "0x8494c768",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "postprocess@s_emblem_runtime",
+      "symbol": "?postprocess@s_emblem_runtime@s_emblem_library@@QAAXPAU2@PAUs_layer@2@@Z",
+      "rva": "0x8494c7e8",
+      "size_bytes": 1384,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "get_bitmap@s_emblem_library",
+      "symbol": "?get_bitmap@s_emblem_library@@QAAPAUs_bitmap@1@J@Z",
+      "rva": "0x8494cd50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "get_shape@s_emblem_library",
+      "symbol": "?get_shape@s_emblem_library@@QAAPAUs_shape@1@J@Z",
+      "rva": "0x8494cd88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "postprocess@s_emblem_library",
+      "symbol": "?postprocess@s_emblem_library@@SA_NJPAX_N@Z",
+      "rva": "0x8494cdc0",
+      "size_bytes": 956,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "get_front_emblem@s_emblem_library",
+      "symbol": "?get_front_emblem@s_emblem_library@@QAAPAUs_emblem_front@1@J@Z",
+      "rva": "0x8494d180",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "get_back_emblem@s_emblem_library",
+      "symbol": "?get_back_emblem@s_emblem_library@@QAAPAUs_emblem_back@1@J@Z",
+      "rva": "0x8494d1b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "XMMatrixSet",
+      "symbol": "?XMMatrixSet@@YA?AU_XMMATRIX@@MMMMMMMMMMMMMMMM@Z",
+      "rva": "0x8494d1f0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_bitmap_list_struct_definition_vtable_shim",
+      "symbol": "??__Eemblem_bitmap_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8502fa30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_transform_vtable_shim",
+      "symbol": "??__Eemblem_transform_vtable_shim@@YAXXZ",
+      "rva": "0x8502fa68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_shape_list_struct_definition_vtable_shim",
+      "symbol": "??__Eemblem_shape_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8502faa0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_layer_vtable_shim",
+      "symbol": "??__Eemblem_layer_vtable_shim@@YAXXZ",
+      "rva": "0x8502fad8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_front_list_struct_definition_vtable_shim",
+      "symbol": "??__Eemblem_front_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8502fb10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_back_list_struct_definition_vtable_shim",
+      "symbol": "??__Eemblem_back_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8502fb48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_runtime_back_list_struct_definition_vtable_shim",
+      "symbol": "??__Eemblem_runtime_back_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8502fb80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_runtime_front_list_struct_definition_vtable_shim",
+      "symbol": "??__Eemblem_runtime_front_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8502fbb8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Eemblem_library_struct_definition_vtable_shim",
+      "symbol": "??__Eemblem_library_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8502fbf0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    },
+    {
+      "name": "__Elegacy_emblem_library_vtable_shim",
+      "symbol": "??__Elegacy_emblem_library_vtable_shim@@YAXXZ",
+      "rva": "0x8502fc28",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/emblem/emblem_library.cpp"
+    }
+  ]
+}

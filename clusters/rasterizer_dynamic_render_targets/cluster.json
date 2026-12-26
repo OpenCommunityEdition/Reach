@@ -1,0 +1,169 @@
+{
+  "cluster": "rasterizer_dynamic_render_targets",
+  "description": "Dynamic render target allocation and temporary surfaces (22 functions, 3660B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.h",
+    "src/source/omaha/rasterizer/rasterizer_surface_declarations.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/rasterizer/rasterizer_textures.h"
+  ],
+  "functions": [
+    {
+      "name": "shell_initialize@c_dynamic_render_targets",
+      "symbol": "?shell_initialize@c_dynamic_render_targets@@SAXXZ",
+      "rva": "0x826a60a0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "initialize@c_dynamic_render_targets",
+      "symbol": "?initialize@c_dynamic_render_targets@@SAXXZ",
+      "rva": "0x826a6140",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "dispose@c_dynamic_render_targets",
+      "symbol": "?dispose@c_dynamic_render_targets@@SAXXZ",
+      "rva": "0x826a6188",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "shell_dispose@c_dynamic_render_targets",
+      "symbol": "?shell_dispose@c_dynamic_render_targets@@SAXXZ",
+      "rva": "0x826a61e8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "idle@c_dynamic_render_targets",
+      "symbol": "?idle@c_dynamic_render_targets@@SAXXZ",
+      "rva": "0x826a6238",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "allocate_target@c_dynamic_render_targets",
+      "symbol": "?allocate_target@c_dynamic_render_targets@@SAJW4e_render_target_type@@JJJJPBD@Z",
+      "rva": "0x826a6240",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "target_allocated@c_dynamic_render_targets",
+      "symbol": "?target_allocated@c_dynamic_render_targets@@SA_NW4e_render_target_type@@@Z",
+      "rva": "0x826a6660",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "get_target_index_from_type@c_dynamic_render_targets",
+      "symbol": "?get_target_index_from_type@c_dynamic_render_targets@@SAJW4e_render_target_type@@@Z",
+      "rva": "0x826a66b0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "get_target_from_target_type@c_dynamic_render_targets",
+      "symbol": "?get_target_from_target_type@c_dynamic_render_targets@@SAPAUs_dynamic_render_target@@W4e_render_target_type@@@Z",
+      "rva": "0x826a66e8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "get_target@c_dynamic_render_targets",
+      "symbol": "?get_target@c_dynamic_render_targets@@SAPAUs_dynamic_render_target@@J@Z",
+      "rva": "0x826a67a0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "allocate_global_temporary_buffers@c_dynamic_render_targets",
+      "symbol": "?allocate_global_temporary_buffers@c_dynamic_render_targets@@SAXXZ",
+      "rva": "0x826a67d0",
+      "size_bytes": 1132,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "set_all@s_static_array",
+      "symbol": "?set_all@?$s_static_array@J$05@@QAAXABJ@Z",
+      "rva": "0x826a6c40",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "??$?AW4e_render_target_type@@@?$s_static_array@J$05@@QAAAAJW4e_render_target_type@@@Z",
+      "symbol": "??$?AW4e_render_target_type@@@?$s_static_array@J$05@@QAAAAJW4e_render_target_type@@@Z",
+      "rva": "0x826a6c90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@J$05@@QAAAAJJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@J$05@@QAAAAJJ@Z",
+      "rva": "0x826a6d18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "valid@W4e_render_target_type",
+      "symbol": "??$valid@W4e_render_target_type@@@?$s_static_array@J$05@@SA_NW4e_render_target_type@@@Z",
+      "rva": "0x826a6da0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@J$05@@SA_NJ@Z",
+      "rva": "0x826a6de0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "ceil",
+      "symbol": "?ceil@@YAMM@Z",
+      "rva": "0x826a6e20",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "ceilf",
+      "symbol": "ceilf",
+      "rva": "0x826a6e48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "__Ex_global_depth_texture",
+      "symbol": "??__Ex_global_depth_texture@@YAXXZ",
+      "rva": "0x84e89a30",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "__Ex_global_accumulation_texture",
+      "symbol": "??__Ex_global_accumulation_texture@@YAXXZ",
+      "rva": "0x84e89a58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "__Ex_global_albedo_texture",
+      "symbol": "??__Ex_global_albedo_texture@@YAXXZ",
+      "rva": "0x84e89a80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    },
+    {
+      "name": "__Ex_global_normal_texture",
+      "symbol": "??__Ex_global_normal_texture@@YAXXZ",
+      "rva": "0x84e89aa8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_dynamic_render_targets.cpp"
+    }
+  ]
+}

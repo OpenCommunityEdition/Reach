@@ -1,0 +1,41 @@
+{
+  "cluster": "rasterizer_textures_xenon_formats",
+  "description": "source/omaha/rasterizer/rasterizer_textures_xenon_formats.cpp (4 functions, 880B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_textures_xenon_formats.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/rasterizer/rasterizer_textures_xenon_formats.h"
+  ],
+  "functions": [
+    {
+      "name": "bitmap_format_to_hardware_format_xenon_unchecked@c_rasterizer",
+      "symbol": "?bitmap_format_to_hardware_format_xenon_unchecked@c_rasterizer@@SAKF_N00@Z",
+      "rva": "0x826d4170",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_formats.cpp"
+    },
+    {
+      "name": "bitmap_clear_special_flags",
+      "symbol": "?bitmap_clear_special_flags@@YAKK@Z",
+      "rva": "0x826d4278",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_formats.cpp"
+    },
+    {
+      "name": "bitmap_guess_raw_format_from_xenon_d3d_format@c_rasterizer",
+      "symbol": "?bitmap_guess_raw_format_from_xenon_d3d_format@c_rasterizer@@SAFK@Z",
+      "rva": "0x826d42c8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_formats.cpp"
+    },
+    {
+      "name": "get_bitmap_size@c_rasterizer",
+      "symbol": "?get_bitmap_size@c_rasterizer@@SAJJJPAJ@Z",
+      "rva": "0x826d4378",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_textures_xenon_formats.cpp"
+    }
+  ]
+}

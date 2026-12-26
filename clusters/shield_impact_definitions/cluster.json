@@ -1,0 +1,70 @@
+{
+  "cluster": "shield_impact_definitions",
+  "description": "source/omaha/effects/shield_impact_definitions.cpp (8 functions, 2168B .text)",
+  "tus": [
+    "src/source/omaha/effects/shield_impact_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/shield_impact_definitions.h",
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/math/real_math.h"
+  ],
+  "functions": [
+    {
+      "name": "on_new@s_shield_parameters",
+      "symbol": "?on_new@s_shield_parameters@@SA_NPAX@Z",
+      "rva": "0x833b1398",
+      "size_bytes": 748,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    },
+    {
+      "name": "init_color_function",
+      "symbol": "?init_color_function@@YAXPAUs_shield_function@@K@Z",
+      "rva": "0x833b1688",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    },
+    {
+      "name": "init_scalar_function",
+      "symbol": "?init_scalar_function@@YAXPAUs_shield_function@@MM@Z",
+      "rva": "0x833b1700",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    },
+    {
+      "name": "postprocess@s_shield_parameters",
+      "symbol": "?postprocess@s_shield_parameters@@SA_NJPAX_N@Z",
+      "rva": "0x833b17a0",
+      "size_bytes": 912,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    },
+    {
+      "name": "__Eshield_scalar_function_struct_vtable_shim",
+      "symbol": "??__Eshield_scalar_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2628",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    },
+    {
+      "name": "__Eshield_color_function_struct_vtable_shim",
+      "symbol": "??__Eshield_color_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2660",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    },
+    {
+      "name": "__Eshield_impact_struct_definition_vtable_shim",
+      "symbol": "??__Eshield_impact_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc2698",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_shield_impact_vtable_shim",
+      "symbol": "??__Elegacy_shield_impact_vtable_shim@@YAXXZ",
+      "rva": "0x84fc26d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/shield_impact_definitions.cpp"
+    }
+  ]
+}

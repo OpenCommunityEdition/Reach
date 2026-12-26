@@ -37,6 +37,7 @@ struct s_file_last_modification_date
 
 /* ---------- prototypes */
 
+extern bool file_references_equal(s_file_reference const * first, s_file_reference const * second);
 extern s_file_reference * file_reference_create_from_path(s_file_reference * reference, char const * path, bool is_directory);
 extern s_file_reference * file_reference_add_directory(s_file_reference * reference, char const * directory);
 extern s_file_reference * file_reference_set_name(s_file_reference * reference, char const * name);
@@ -64,6 +65,8 @@ extern void find_files_start_with_search_spec(s_find_file_data * data, unsigned 
 extern int file_compare_last_modification_dates(s_file_last_modification_date const * date0, s_file_last_modification_date const * date1);
 extern void find_files_end(s_find_file_data * data);
 extern bool find_files_next(s_find_file_data * data, s_file_reference * out_reference, s_file_last_modification_date * out_date);
+
+extern void directory_create_or_delete_contents(char const * path);
 
 extern char * file_reference_get_path(s_file_reference const * reference, char * path, long maximum_length);
 

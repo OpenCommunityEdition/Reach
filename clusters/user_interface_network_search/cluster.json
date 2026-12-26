@@ -1,0 +1,148 @@
+{
+  "cluster": "user_interface_network_search",
+  "description": "source/omaha/interface/user_interface_network_search.cpp (19 functions, 3620B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_network_search.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/interface/user_interface_memory.h",
+    "src/source/omaha/interface/user_interface_network_search.h",
+    "src/source/omaha/networking/logic/network_life_cycle.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_available_squads_initialize",
+      "symbol": "?user_interface_available_squads_initialize@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x84a1ee18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squads_dispose",
+      "symbol": "?user_interface_available_squads_dispose@@YAXXZ",
+      "rva": "0x84a1ee58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squads_ready",
+      "symbol": "?user_interface_available_squads_ready@@YA_NXZ",
+      "rva": "0x84a1ee88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squads_set_active",
+      "symbol": "?user_interface_available_squads_set_active@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x84a1eea8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squads_is_search_complete",
+      "symbol": "?user_interface_available_squads_is_search_complete@@YA_NXZ",
+      "rva": "0x84a1eee8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squads_iterate",
+      "symbol": "?user_interface_available_squads_iterate@@YAJJ@Z",
+      "rva": "0x84a1ef28",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squads_find_by_player",
+      "symbol": "?user_interface_available_squads_find_by_player@@YAJPB_KPBUs_player_identifier@@@Z",
+      "rva": "0x84a1efe0",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squad_exists",
+      "symbol": "?user_interface_available_squad_exists@@YA_NJ@Z",
+      "rva": "0x84a1f1b0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squad_get_status",
+      "symbol": "?user_interface_available_squad_get_status@@YAPBUs_network_session_status_data@@J@Z",
+      "rva": "0x84a1f208",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "user_interface_available_squad_get",
+      "symbol": "?user_interface_available_squad_get@@YAPAUs_available_session@@J@Z",
+      "rva": "0x84a1f370",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850528f0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85052990",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850529c0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85052ba0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85052bb8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85052f38",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85053068",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85053080",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850530f0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_network_search.cpp"
+    }
+  ]
+}

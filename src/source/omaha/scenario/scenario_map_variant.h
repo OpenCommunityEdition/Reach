@@ -7,6 +7,7 @@
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\objects\multiplayer_game_objects_boundary.h"
+#include "omaha\game\megalogamengine\string_table.h"
 #include <string.h>
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "core\corelib\cseries\cseries_macros.h"
@@ -31,6 +32,8 @@ enum
 
 enum e_variant_placement_flags
 {
+    _variant_placement_is_shortcut_bit = 4,
+    _variant_placement_hide_unless_required_bit = 5,
     _variant_placement_fixed_bit = 6,
     _variant_placement_phased_bit = 7,
     k_variant_placement_flag_count = 8
@@ -76,6 +79,11 @@ struct s_variant_quota
     unsigned char minimum_count; // 0x0
     unsigned char maximum_count; // 0x1
     unsigned char placed_on_map; // 0x2
+};
+
+struct s_variant_placement_flags_string_resolver
+{
+    static void to_string(e_variant_placement_flags value, c_static_string<64> * buffer);
 };
 
 class c_map_variant
@@ -150,13 +158,32 @@ public:
     }
 
 private:
+    friend class c_debug_menu_item_type_sandbox_megalo_label;
+    friend class c_object_filter;
+    typedef s_static_array<s_variant_object_datum, k_maximum_map_variant_objects> t_variant_objects;
+
     unsigned char m_data_00[0x2B0];
     short m_version;
     unsigned char m_data_2B2[2];
     e_map_id m_map_id;
     unsigned char m_data_2B8[0x2D8 - 0x2B8];
     bool m_showing_helpers; // 0x2D8
+    union
+    {
     unsigned char m_data_2D9[0xD930 - 0x2D9];
+#pragma pack(push, 1)
+        struct
+        {
+            unsigned char m_data_before_labels[0x2E4 - 0x2D9];
+            c_single_language_string_table<256, 4096> m_megalo_labels; // 0x2E4
+        };
+#pragma pack(pop)
+        struct
+        {
+            unsigned char m_data_before_variant_objects[0x14EC - 0x2D9];
+            unsigned char m_variant_objects[0x4C * k_maximum_map_variant_objects]; // 0x14EC
+        };
+    };
     s_static_array<long, k_number_of_map_variant_simulation_entities> m_chunk_simulation_object_glue_indices; // 0xD930
 };
 
@@ -171,16 +198,48 @@ struct s_variant_multiplayer_object_properties_definition
     void encode(c_bitstream * bitstream) const;
     void decode(c_bitstream * bitstream);
 
+#pragma pack(push, 1)
+    union
+    {
+        struct
+        {
     unsigned short flags; // 0x0
     unsigned char data_02[0x10 - 0x2];
+        };
+        struct
+        {
+            float width_or_radius;
+            float box_length;
+            float positive_height;
+            float negative_height;
+        };
+    };
+#pragma pack(pop)
     c_multiplayer_object_boundary_shape boundary_shape; // 0x10
+    union
+    {
     unsigned char data_11[0x12 - 0x11];
+        char spawn_order; // 0x11
+        char user_data;
+    };
     unsigned char spawn_time_in_seconds; // 0x12
     c_enum<e_multiplayer_object_type, char, 0, 28, s_multiplayer_object_type_string_resolver> type; // 0x13
+    union
+    {
     short team; // 0x14
+        short megalo_label_index;
+    };
     c_flags<e_variant_placement_flags, unsigned char, k_variant_placement_flag_count, s_variant_placement_flags_string_resolver> placement_flags; // 0x16
     c_enum<e_multiplayer_team_designator, char, -1, 9, s_multiplayer_team_designator_string_resolver> team_designator; // 0x17
+    union
+    {
     unsigned char data_18[0x1C - 0x18];
+        struct
+        {
+            unsigned char data_18_before_color[2];
+            char primary_change_color_index;
+        };
+    };
 };
 
 struct s_variant_object_datum

@@ -1,8 +1,23 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\chud\\chud_globals_definitions.cpp"
+
 /* ---------- headers */
 
-#include "omaha\interface\chud\chud_globals_definitions.h"
+#include "omaha/cseries/cseries.h"
+#include "omaha/game/player_rewards/player_medals.h"
+#include "omaha/interface/chud/chud_globals_definitions.h"
+#include "omaha/tag_files/tag_group_definitions.h"
+#include "omaha/units/units.h"
+#include "core/corelib/cseries/cseries_asserts.h"
+#include "core/corelib/cseries/cseries_events.h"
+#include "core/corelib/cseries/cseries_macros.h"
+
+#include <math.h>
 
 /* ---------- constants */
+
+static float const k_game_tick_length = 1.0f / 30.0f;
+static float const k_maximum_state_timer_msec = k_real_max / 2.0f;
+static float const k_longer_than_instant_event_duration = k_game_tick_length * (1.0f + k_real_epsilon);
 
 /* ---------- definitions */
 
@@ -10,311 +25,347 @@
 
 /* ---------- globals */
 
+s_tag_group_legacy_vtable legacy_chud_globals_definition_vtable;
+s_tag_group_stream_definition legacy_chud_globals_definition_stream_definition;
+s_tag_group_sync_definition legacy_chud_globals_definition_xsync_declaration;
+
+static s_tag_struct_legacy_vtable const screen_transform_basis_array_definition_struct_definition_vtable = {};
+static s_tag_struct_manual_fixup_definition const screen_transform_basis_array_definition_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim screen_transform_basis_array_definition_struct_definition_vtable_shim(
+    &screen_transform_basis_array_definition_struct_definition_vtable,
+    &screen_transform_basis_array_definition_struct_definition_fixup);
+
+static s_tag_struct_legacy_vtable chud_curvature_info_block_struct_definition_vtable =
+{
+    0,
+    chud_curvature_info_postprocess,
+    0,
+    0,
+    0,
+    0,
+    0
+};
+static s_tag_struct_manual_fixup_definition const chud_curvature_info_block_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_curvature_info_block_struct_definition_vtable_shim(
+    &chud_curvature_info_block_struct_definition_vtable,
+    &chud_curvature_info_block_struct_definition_fixup);
+
+static s_tag_struct_legacy_vtable const chud_sound_block_struct_definition_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_sound_block_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_sound_block_struct_definition_vtable_shim(
+    &chud_sound_block_struct_definition_vtable,
+    &chud_sound_block_struct_definition_fixup);
+
+static s_tag_struct_legacy_vtable const chud_config_info_block_struct_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_config_info_block_struct_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_config_info_block_struct_vtable_shim(
+    &chud_config_info_block_struct_vtable,
+    &chud_config_info_block_struct_fixup);
+
+static s_tag_struct_legacy_vtable const chud_damage_tracker_struct_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_damage_tracker_struct_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_damage_tracker_struct_vtable_shim(
+    &chud_damage_tracker_struct_vtable,
+    &chud_damage_tracker_struct_fixup);
+
+static s_tag_struct_legacy_vtable const chud_scripted_object_priority_definition_struct_definition_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_scripted_object_priority_definition_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_scripted_object_priority_definition_struct_definition_vtable_shim(
+    &chud_scripted_object_priority_definition_struct_definition_vtable,
+    &chud_scripted_object_priority_definition_struct_definition_fixup);
+
+static s_tag_struct_legacy_vtable const chud_globals_color_function_struct_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_globals_color_function_struct_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_globals_color_function_struct_vtable_shim(
+    &chud_globals_color_function_struct_vtable,
+    &chud_globals_color_function_struct_fixup);
+
+c_tag_struct_vtable<c_chud_skin_info_block_vtable> chud_skin_info_block_struct_struct_vtable;
+
+static s_tag_struct_legacy_vtable const chud_shader_block_struct_definition_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_shader_block_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_shader_block_struct_definition_vtable_shim(
+    &chud_shader_block_struct_definition_vtable,
+    &chud_shader_block_struct_definition_fixup);
+
+static s_tag_struct_legacy_vtable const chud_suck_profile_block_struct_definition_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_suck_profile_block_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_suck_profile_block_struct_definition_vtable_shim(
+    &chud_suck_profile_block_struct_definition_vtable,
+    &chud_suck_profile_block_struct_definition_fixup);
+
+static s_tag_struct_legacy_vtable const chud_state_category_block_struct_definition_vtable = {};
+static s_tag_struct_manual_fixup_definition const chud_state_category_block_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_state_category_block_struct_definition_vtable_shim(
+    &chud_state_category_block_struct_definition_vtable,
+    &chud_state_category_block_struct_definition_fixup);
+
+static s_tag_struct_legacy_vtable chud_globals_definition_struct_definition_vtable =
+{
+    0,
+    postprocess_chud_globals_definition_block,
+    0,
+    0,
+    0,
+    0,
+    0
+};
+static s_tag_struct_manual_fixup_definition const chud_globals_definition_struct_definition_fixup = {};
+static c_legacy_tag_struct_vtable_shim chud_globals_definition_struct_definition_vtable_shim(
+    &chud_globals_definition_struct_definition_vtable,
+    &chud_globals_definition_struct_definition_fixup);
+
+c_legacy_tag_group_vtable_shim legacy_chud_globals_definition_vtable_shim(
+    &legacy_chud_globals_definition_vtable,
+    &legacy_chud_globals_definition_stream_definition,
+    &legacy_chud_globals_definition_xsync_declaration);
+
 /* ---------- public code */
 
+bool chud_curvature_info_postprocess(long tag_index, void * block, bool on_load)
+{
+    s_chud_curvature_info * curvature_info = static_cast<s_chud_curvature_info *>(block);
+    if (curvature_info->points[8].x < k_real_epsilon &&
+        curvature_info->points[8].y < k_real_epsilon &&
+        curvature_info->points[0].x < k_real_epsilon &&
+        curvature_info->points[0].y < k_real_epsilon)
+    {
+        generate_event(_event_warning, "Curvature points are invalid.  Defaulting to no curvature");
+        set_real_point2d(&curvature_info->points[0], -1.0f, -1.0f);
+        set_real_point2d(&curvature_info->points[1], -1.0f, 0.0f);
+        set_real_point2d(&curvature_info->points[2], -1.0f, 1.0f);
+        set_real_point2d(&curvature_info->points[3], 0.0f, -1.0f);
+        set_real_point2d(&curvature_info->points[4], 0.0f, 0.0f);
+        set_real_point2d(&curvature_info->points[5], 0.0f, 1.0f);
+        set_real_point2d(&curvature_info->points[6], 1.0f, -1.0f);
+        set_real_point2d(&curvature_info->points[7], 1.0f, 0.0f);
+        set_real_point2d(&curvature_info->points[8], 1.0f, 1.0f);
+    }
+
+    curvature_info->coefficients[0].x =
+        0.25f * curvature_info->points[0].x -
+        0.5f * curvature_info->points[1].x +
+        0.25f * curvature_info->points[2].x -
+        0.5f * curvature_info->points[3].x +
+        1.0f * curvature_info->points[4].x -
+        0.5f * curvature_info->points[5].x +
+        0.25f * curvature_info->points[6].x -
+        0.5f * curvature_info->points[7].x +
+        0.25f * curvature_info->points[8].x;
+    curvature_info->coefficients[1].x =
+        -0.25f * curvature_info->points[0].x +
+        0.25f * curvature_info->points[2].x +
+        0.5f * curvature_info->points[3].x -
+        0.5f * curvature_info->points[5].x -
+        0.25f * curvature_info->points[6].x +
+        0.25f * curvature_info->points[8].x;
+    curvature_info->coefficients[2].x =
+        0.5f * curvature_info->points[1].x -
+        1.0f * curvature_info->points[4].x +
+        0.5f * curvature_info->points[7].x;
+    curvature_info->coefficients[3].x =
+        -0.25f * curvature_info->points[0].x +
+        0.5f * curvature_info->points[1].x -
+        0.25f * curvature_info->points[2].x +
+        0.25f * curvature_info->points[6].x -
+        0.5f * curvature_info->points[7].x +
+        0.25f * curvature_info->points[8].x;
+    curvature_info->coefficients[4].x =
+        0.25f * curvature_info->points[0].x -
+        0.25f * curvature_info->points[2].x -
+        0.25f * curvature_info->points[6].x +
+        0.25f * curvature_info->points[8].x;
+    curvature_info->coefficients[5].x =
+        -0.5f * curvature_info->points[1].x +
+        0.5f * curvature_info->points[7].x;
+    curvature_info->coefficients[6].x =
+        0.5f * curvature_info->points[3].x -
+        1.0f * curvature_info->points[4].x +
+        0.5f * curvature_info->points[5].x;
+    curvature_info->coefficients[7].x =
+        -0.5f * curvature_info->points[3].x +
+        0.5f * curvature_info->points[5].x;
+    curvature_info->coefficients[8].x =
+        1.0f * curvature_info->points[4].x;
+
+    curvature_info->coefficients[0].y =
+        0.25f * curvature_info->points[0].y -
+        0.5f * curvature_info->points[1].y +
+        0.25f * curvature_info->points[2].y -
+        0.5f * curvature_info->points[3].y +
+        1.0f * curvature_info->points[4].y -
+        0.5f * curvature_info->points[5].y +
+        0.25f * curvature_info->points[6].y -
+        0.5f * curvature_info->points[7].y +
+        0.25f * curvature_info->points[8].y;
+    curvature_info->coefficients[1].y =
+        -0.25f * curvature_info->points[0].y +
+        0.25f * curvature_info->points[2].y +
+        0.5f * curvature_info->points[3].y -
+        0.5f * curvature_info->points[5].y -
+        0.25f * curvature_info->points[6].y +
+        0.25f * curvature_info->points[8].y;
+    curvature_info->coefficients[2].y =
+        0.5f * curvature_info->points[1].y -
+        1.0f * curvature_info->points[4].y +
+        0.5f * curvature_info->points[7].y;
+    curvature_info->coefficients[3].y =
+        -0.25f * curvature_info->points[0].y +
+        0.5f * curvature_info->points[1].y -
+        0.25f * curvature_info->points[2].y +
+        0.25f * curvature_info->points[6].y -
+        0.5f * curvature_info->points[7].y +
+        0.25f * curvature_info->points[8].y;
+    curvature_info->coefficients[4].y =
+        0.25f * curvature_info->points[0].y -
+        0.25f * curvature_info->points[2].y -
+        0.25f * curvature_info->points[6].y +
+        0.25f * curvature_info->points[8].y;
+    curvature_info->coefficients[5].y =
+        -0.5f * curvature_info->points[1].y +
+        0.5f * curvature_info->points[7].y;
+    curvature_info->coefficients[6].y =
+        0.5f * curvature_info->points[3].y -
+        1.0f * curvature_info->points[4].y +
+        0.5f * curvature_info->points[5].y;
+    curvature_info->coefficients[7].y =
+        -0.5f * curvature_info->points[3].y +
+        0.5f * curvature_info->points[5].y;
+    curvature_info->coefficients[8].y =
+        1.0f * curvature_info->points[4].y;
+
+    return true;
+}
+
+bool postprocess_chud_globals_definition_block(long tag_index, void * block, bool on_load)
+{
+    if (!on_load)
+    {
+        s_chud_globals_definition * definition = static_cast<s_chud_globals_definition *>(block);
+        if (definition->shaders.count != k_chud_shader_type_count)
+        {
+            generate_event(_event_error, "Shader in the chud_global_definition does not match the code!!!");
+        }
+    }
+    return true;
+}
+
+s_chud_shader const * s_chud_globals_definition::get_shaders(e_chud_shader_type shader_type)
+{
+    return static_cast<s_chud_shader const *>(tag_block_get_element_with_size(&shaders, shader_type, sizeof(s_chud_shader)));
+}
+
+s_tag_reference const * s_chud_globals_definition::get_vertex_shader_ref(e_chud_shader_type shader_type)
+{
+    s_tag_reference const * result = 0;
+    if (VALID_INDEX(shader_type, shaders.count))
+    {
+        result = &get_shaders(shader_type)->vertex_shader;
+    }
+    return result;
+}
+
+s_tag_reference const * s_chud_globals_definition::get_pixel_shader_ref(e_chud_shader_type shader_type)
+{
+    s_tag_reference const * result = 0;
+    if (VALID_INDEX(shader_type, shaders.count))
+    {
+        result = &get_shaders(shader_type)->pixel_shader;
+    }
+    return result;
+}
+
+s_game_medal_definition const * s_chud_globals_definition::get_medal_definition(long medal_name)
+{
+    s_game_medal_definition const * result = 0;
+    long medal_index = game_medal_definition_find(medal_name);
+    if (medal_index != NONE)
+    {
+        result = game_medal_definition_get(medal_index);
+    }
+    return result;
+}
+
+void s_chud_globals_definition::get_skin_color(long skin_index, e_chud_skin_color color_index, argb_color * out_skin_color)
+{
+    assert_tag_debug_untracked_jul_11_2011(1004, out_skin_color);
+    assert_tag_debug_untracked_jul_11_2011(1005, VALID_INDEX(skin_index, skins.count));
+    assert_tag_debug_untracked_jul_11_2011(1006, VALID_INDEX(skin_index, k_chud_skin_color_count));
+    assert_tag_debug_untracked_jul_11_2011(1008, skins.count>0);
+
+    s_chud_skin_info * skin_info = static_cast<s_chud_skin_info *>(tag_block_get_element_with_size(&skins, skin_index, sizeof(s_chud_skin_info)));
+    *out_skin_color = skin_info->colors[color_index];
+}
+
+argb_color const * s_chud_globals_definition::get_skin_color_reference(long skin_index, e_chud_skin_color color_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(1023, VALID_INDEX(skin_index, skins.count));
+    assert_tag_debug_untracked_jul_11_2011(1024, VALID_INDEX(skin_index, k_chud_skin_color_count));
+    assert_tag_debug_untracked_jul_11_2011(1026, skins.count>0);
+
+    s_chud_skin_info * skin_info = static_cast<s_chud_skin_info *>(tag_block_get_element_with_size(&skins, skin_index, sizeof(s_chud_skin_info)));
+    return &skin_info->colors[color_index];
+}
+
+float s_chud_globals_definition::reparameterize_motion_sensor_height_offset(long skin_index, float height_offset)
+{
+    s_chud_skin_info * skin_info = static_cast<s_chud_skin_info *>(tag_block_get_element_with_size(&skins, skin_index, sizeof(s_chud_skin_info)));
+    float parameter = (PIN(height_offset, skin_info->min_height_offset, skin_info->max_height_offset) - skin_info->min_height_offset) / (skin_info->max_height_offset - skin_info->min_height_offset);
+    float result = skin_info->motion_sensor_height_curve.evaluate_scalar(parameter, 0.0f);
+    return result;
+}
+
+unsigned long s_chud_globals_definition::get_skin_motion_sensor_blip_color(long skin_index, e_chud_motion_sensor_blip_color color_index, float height_offset)
+{
+    unsigned long result = 0;
+    assert_tag_debug_untracked_jul_11_2011(1054, VALID_INDEX(skin_index, skins.count));
+    assert_tag_debug_untracked_jul_11_2011(1055, VALID_INDEX(color_index, k_chud_motion_sensor_blip_color_count));
+    assert_tag_debug_untracked_jul_11_2011(1057, skins.count>0);
+
+    s_chud_skin_info * skin = static_cast<s_chud_skin_info *>(tag_block_get_element_with_size(&skins, skin_index, sizeof(s_chud_skin_info)));
+    float t = reparameterize_motion_sensor_height_offset(skin_index, height_offset);
+    result = skin->motion_sensor_blip_color_functions[color_index].evaluate_color(t, 0.0f);
+    return result;
+}
+
+float s_chud_suck_dial::eval(float t_in)
+{
+    float t = pow(t_in, dial_power == 0.0f ? 1.0f : dial_power);
+    float result = static_cast<float>((1.0 - t) * dial_min + t * dial_max);
+    return result;
+}
+
+bool c_chud_skin_info_block_vtable::postprocess_proc(long tag_index, void * block, bool on_load)
+{
+    s_chud_skin_info * skin_info = static_cast<s_chud_skin_info *>(block);
+    for (long index = 0; index < k_chud_motion_sensor_blip_color_count; index++)
+    {
+        c_function_definition_editor editor(&skin_info->motion_sensor_blip_color_functions[index]);
+        if (editor.get_color_graph_type() == c_function_definition::_color_graph_type_scalar)
+        {
+            set_defaults(&editor);
+        }
+    }
+    return true;
+}
+
+void c_chud_skin_info_block_vtable::set_defaults(c_function_definition_editor * editor)
+{
+    editor->set_color_graph_type(c_function_definition::_color_graph_three_colors);
+    editor->set_function_type(c_function_definition::_function_type_linear);
+    editor->set_clamped(true);
+    editor->calc_default_values();
+}
+
+bool c_chud_skin_info_block_vtable::on_new_proc(void * block)
+{
+    s_chud_skin_info * skin_info = static_cast<s_chud_skin_info *>(block);
+    for (long index = 0; index < k_chud_motion_sensor_blip_color_count; index++)
+    {
+        c_function_definition_editor editor(&skin_info->motion_sensor_blip_color_functions[index]);
+        set_defaults(&editor);
+    }
+    return true;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_tag_reference_definition global_chud_globals_reference; // "?global_chud_globals_reference@@3Us_tag_reference_definition@@A"
-// char const **global_chud_blip_type_definition_strings; // "?global_chud_blip_type_definition_strings@@3PAPBDA"
-// struct s_string_list_definition global_chud_blip_type_definition; // "?global_chud_blip_type_definition@@3Us_string_list_definition@@A"
-// char const **chud_curvature_res_flags_strings; // "?chud_curvature_res_flags_strings@@3PAPBDA"
-// struct s_string_list_definition chud_curvature_res_flags; // "?chud_curvature_res_flags@@3Us_string_list_definition@@A"
-// struct s_tag_block_definition chud_globals_definition_block; // "?chud_globals_definition_block@@3Us_tag_block_definition@@A"
-// struct s_tag_group chud_globals_definition_group; // "?chud_globals_definition_group@@3Us_tag_group@@A"
-// struct s_tag_group_legacy_vtable legacy_chud_globals_definition_vtable; // "?legacy_chud_globals_definition_vtable@@3Us_tag_group_legacy_vtable@@A"
-// struct s_tag_group_stream_definition legacy_chud_globals_definition_stream_definition; // "?legacy_chud_globals_definition_stream_definition@@3Us_tag_group_stream_definition@@A"
-// struct s_tag_group_sync_definition legacy_chud_globals_definition_xsync_declaration; // "?legacy_chud_globals_definition_xsync_declaration@@3Us_tag_group_sync_definition@@A"
-// class c_tag_struct_vtable<class c_chud_skin_info_block_vtable> chud_skin_info_block_struct_struct_vtable; // "?chud_skin_info_block_struct_struct_vtable@@3V?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@A"
-// class c_legacy_tag_group_vtable_shim legacy_chud_globals_definition_vtable_shim; // "?legacy_chud_globals_definition_vtable_shim@@3Vc_legacy_tag_group_vtable_shim@@A"
-
-// bool chud_curvature_info_postprocess(long, void *, bool);
-// bool postprocess_chud_globals_definition_block(long, void *, bool);
-// public: struct s_chud_shader const * s_chud_globals_definition::get_shaders(enum e_chud_shader_type);
-// public: struct s_tag_reference const * s_chud_globals_definition::get_vertex_shader_ref(enum e_chud_shader_type);
-// public: struct s_tag_reference const * s_chud_globals_definition::get_pixel_shader_ref(enum e_chud_shader_type);
-// public: struct s_game_medal_definition const * s_chud_globals_definition::get_medal_definition(long);
-// public: void s_chud_globals_definition::get_skin_color(long, enum e_chud_skin_color, union argb_color *);
-// public: union argb_color const * s_chud_globals_definition::get_skin_color_reference(long, enum e_chud_skin_color);
-// public: float s_chud_globals_definition::reparameterize_motion_sensor_height_offset(long, float);
-// public: unsigned long s_chud_globals_definition::get_skin_motion_sensor_blip_color(long, enum e_chud_motion_sensor_blip_color, float);
-// public: float s_chud_suck_dial::eval(float);
-// public: c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::c_tag_struct_vtable<class c_chud_skin_info_block_vtable>(void);
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_byte_swap_proc(void) const;
-// public: virtual void c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::byte_swap_block_proc(void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_postprocess_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::postprocess_thunk(long, void *, bool) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_format_proc(void) const;
-// public: virtual char * c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::format_thunk(long, __int64, struct s_tag_block *, long, char *, long) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_on_delete_proc(void) const;
-// public: virtual void c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::on_delete_thunk(void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_on_new_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::on_new_thunk(void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_on_copy_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::on_copy_thunk(void const *, void *) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_write_to_cache_file_proc(void) const;
-// public: virtual void c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::write_to_cache_file_thunk(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_block_does_not_exist_in_cache_file_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::block_does_not_exist_in_cache_file_thunk(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_fixup_old_struct_definition(void) const;
-// public: virtual struct s_tag_struct_definition * c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::get_fixup_source_definition_thunk(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_fixup_old_struct_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::fixup_old_struct_thunk(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_fixup_old_struct_from_disk_proc(void) const;
-// public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::fixup_old_struct_from_disk_thunk(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const;
-// public: static void s_tag_vtable_has_byte_swap_proc<class c_chud_skin_info_block_vtable>::call(void *);
-// public: static bool s_tag_vtable_has_postprocess_proc<class c_chud_skin_info_block_vtable>::call(long, void *, bool);
-// public: static bool c_chud_skin_info_block_vtable::postprocess_proc(long, void *, bool);
-// public: static void c_chud_skin_info_block_vtable::set_defaults(class c_function_definition_editor *);
-// public: static char * s_tag_vtable_has_format_proc<class c_chud_skin_info_block_vtable>::call(long, __int64, struct s_tag_block *, long, char *, long);
-// public: static void s_tag_vtable_has_on_delete_proc<class c_chud_skin_info_block_vtable>::call(void *);
-// public: static bool s_tag_vtable_has_on_new_proc<class c_chud_skin_info_block_vtable>::call(void *);
-// public: static bool c_chud_skin_info_block_vtable::on_new_proc(void *);
-// public: static bool s_tag_vtable_has_on_copy_proc<class c_chud_skin_info_block_vtable>::call(void const *, void *);
-// public: static void s_tag_vtable_has_write_to_cache_file_proc<class c_chud_skin_info_block_vtable>::call(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **);
-// public: static bool s_tag_vtable_has_block_does_not_exist_in_cache_file<class c_chud_skin_info_block_vtable>::call(void);
-// public: static struct s_tag_struct_definition * s_tag_vtable_has_get_fixup_source_definition_proc<class c_chud_skin_info_block_vtable>::call(void);
-// public: static bool s_tag_vtable_has_fixup_old_struct_proc<class c_chud_skin_info_block_vtable>::call(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool);
-// public: static bool s_tag_vtable_has_fixup_old_struct_from_disk_proc<class c_chud_skin_info_block_vtable>::call(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool);
-
-//bool chud_curvature_info_postprocess(long, void *, bool)
-//{
-//    mangled_ppc("?chud_curvature_info_postprocess@@YA_NJPAX_N@Z");
-//};
-
-//bool postprocess_chud_globals_definition_block(long, void *, bool)
-//{
-//    mangled_ppc("?postprocess_chud_globals_definition_block@@YA_NJPAX_N@Z");
-//};
-
-//public: struct s_chud_shader const * s_chud_globals_definition::get_shaders(enum e_chud_shader_type)
-//{
-//    mangled_ppc("?get_shaders@s_chud_globals_definition@@QAAPBUs_chud_shader@@W4e_chud_shader_type@@@Z");
-//};
-
-//public: struct s_tag_reference const * s_chud_globals_definition::get_vertex_shader_ref(enum e_chud_shader_type)
-//{
-//    mangled_ppc("?get_vertex_shader_ref@s_chud_globals_definition@@QAAPBUs_tag_reference@@W4e_chud_shader_type@@@Z");
-//};
-
-//public: struct s_tag_reference const * s_chud_globals_definition::get_pixel_shader_ref(enum e_chud_shader_type)
-//{
-//    mangled_ppc("?get_pixel_shader_ref@s_chud_globals_definition@@QAAPBUs_tag_reference@@W4e_chud_shader_type@@@Z");
-//};
-
-//public: struct s_game_medal_definition const * s_chud_globals_definition::get_medal_definition(long)
-//{
-//    mangled_ppc("?get_medal_definition@s_chud_globals_definition@@QAAPBUs_game_medal_definition@@J@Z");
-//};
-
-//public: void s_chud_globals_definition::get_skin_color(long, enum e_chud_skin_color, union argb_color *)
-//{
-//    mangled_ppc("?get_skin_color@s_chud_globals_definition@@QAAXJW4e_chud_skin_color@@PATargb_color@@@Z");
-//};
-
-//public: union argb_color const * s_chud_globals_definition::get_skin_color_reference(long, enum e_chud_skin_color)
-//{
-//    mangled_ppc("?get_skin_color_reference@s_chud_globals_definition@@QAAPBTargb_color@@JW4e_chud_skin_color@@@Z");
-//};
-
-//public: float s_chud_globals_definition::reparameterize_motion_sensor_height_offset(long, float)
-//{
-//    mangled_ppc("?reparameterize_motion_sensor_height_offset@s_chud_globals_definition@@QAAMJM@Z");
-//};
-
-//public: unsigned long s_chud_globals_definition::get_skin_motion_sensor_blip_color(long, enum e_chud_motion_sensor_blip_color, float)
-//{
-//    mangled_ppc("?get_skin_motion_sensor_blip_color@s_chud_globals_definition@@QAAKJW4e_chud_motion_sensor_blip_color@@M@Z");
-//};
-
-//public: float s_chud_suck_dial::eval(float)
-//{
-//    mangled_ppc("?eval@s_chud_suck_dial@@QAAMM@Z");
-//};
-
-//public: c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::c_tag_struct_vtable<class c_chud_skin_info_block_vtable>(void)
-//{
-//    mangled_ppc("??0?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@QAA@XZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_byte_swap_proc(void) const
-//{
-//    mangled_ppc("?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::byte_swap_block_proc(void *) const
-//{
-//    mangled_ppc("?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBAXPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_postprocess_proc(void) const
-//{
-//    mangled_ppc("?has_postprocess_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::postprocess_thunk(long, void *, bool) const
-//{
-//    mangled_ppc("?postprocess_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NJPAX_N@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_format_proc(void) const
-//{
-//    mangled_ppc("?has_format_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual char * c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::format_thunk(long, __int64, struct s_tag_block *, long, char *, long) const
-//{
-//    mangled_ppc("?format_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_on_delete_proc(void) const
-//{
-//    mangled_ppc("?has_on_delete_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::on_delete_thunk(void *) const
-//{
-//    mangled_ppc("?on_delete_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBAXPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_on_new_proc(void) const
-//{
-//    mangled_ppc("?has_on_new_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::on_new_thunk(void *) const
-//{
-//    mangled_ppc("?on_new_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_on_copy_proc(void) const
-//{
-//    mangled_ppc("?has_on_copy_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::on_copy_thunk(void const *, void *) const
-//{
-//    mangled_ppc("?on_copy_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NPBXPAX@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_write_to_cache_file_proc(void) const
-//{
-//    mangled_ppc("?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual void c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::write_to_cache_file_thunk(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **) const
-//{
-//    mangled_ppc("?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_block_does_not_exist_in_cache_file_proc(void) const
-//{
-//    mangled_ppc("?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::block_does_not_exist_in_cache_file_thunk(void) const
-//{
-//    mangled_ppc("?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_fixup_old_struct_definition(void) const
-//{
-//    mangled_ppc("?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual struct s_tag_struct_definition * c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::get_fixup_source_definition_thunk(void) const
-//{
-//    mangled_ppc("?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBAPAUs_tag_struct_definition@@XZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_fixup_old_struct_proc(void) const
-//{
-//    mangled_ppc("?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::fixup_old_struct_thunk(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const
-//{
-//    mangled_ppc("?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::has_fixup_old_struct_from_disk_proc(void) const
-//{
-//    mangled_ppc("?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NXZ");
-//};
-
-//public: virtual bool c_tag_struct_vtable<class c_chud_skin_info_block_vtable>::fixup_old_struct_from_disk_thunk(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool) const
-//{
-//    mangled_ppc("?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_chud_skin_info_block_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z");
-//};
-
-//public: static void s_tag_vtable_has_byte_swap_proc<class c_chud_skin_info_block_vtable>::call(void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_byte_swap_proc@Vc_chud_skin_info_block_vtable@@@@SAXPAX@Z");
-//};
-
-//public: static bool s_tag_vtable_has_postprocess_proc<class c_chud_skin_info_block_vtable>::call(long, void *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_postprocess_proc@Vc_chud_skin_info_block_vtable@@@@SA_NJPAX_N@Z");
-//};
-
-//public: static bool c_chud_skin_info_block_vtable::postprocess_proc(long, void *, bool)
-//{
-//    mangled_ppc("?postprocess_proc@c_chud_skin_info_block_vtable@@SA_NJPAX_N@Z");
-//};
-
-//public: static void c_chud_skin_info_block_vtable::set_defaults(class c_function_definition_editor *)
-//{
-//    mangled_ppc("?set_defaults@c_chud_skin_info_block_vtable@@SAXPAVc_function_definition_editor@@@Z");
-//};
-
-//public: static char * s_tag_vtable_has_format_proc<class c_chud_skin_info_block_vtable>::call(long, __int64, struct s_tag_block *, long, char *, long)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_format_proc@Vc_chud_skin_info_block_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z");
-//};
-
-//public: static void s_tag_vtable_has_on_delete_proc<class c_chud_skin_info_block_vtable>::call(void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_delete_proc@Vc_chud_skin_info_block_vtable@@@@SAXPAX@Z");
-//};
-
-//public: static bool s_tag_vtable_has_on_new_proc<class c_chud_skin_info_block_vtable>::call(void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_new_proc@Vc_chud_skin_info_block_vtable@@@@SA_NPAX@Z");
-//};
-
-//public: static bool c_chud_skin_info_block_vtable::on_new_proc(void *)
-//{
-//    mangled_ppc("?on_new_proc@c_chud_skin_info_block_vtable@@SA_NPAX@Z");
-//};
-
-//public: static bool s_tag_vtable_has_on_copy_proc<class c_chud_skin_info_block_vtable>::call(void const *, void *)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_on_copy_proc@Vc_chud_skin_info_block_vtable@@@@SA_NPBXPAX@Z");
-//};
-
-//public: static void s_tag_vtable_has_write_to_cache_file_proc<class c_chud_skin_info_block_vtable>::call(long, struct s_tag_block *, struct s_cache_file_builder_stream_context const *, void **, void **)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_chud_skin_info_block_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z");
-//};
-
-//public: static bool s_tag_vtable_has_block_does_not_exist_in_cache_file<class c_chud_skin_info_block_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_chud_skin_info_block_vtable@@@@SA_NXZ");
-//};
-
-//public: static struct s_tag_struct_definition * s_tag_vtable_has_get_fixup_source_definition_proc<class c_chud_skin_info_block_vtable>::call(void)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_chud_skin_info_block_vtable@@@@SAPAUs_tag_struct_definition@@XZ");
-//};
-
-//public: static bool s_tag_vtable_has_fixup_old_struct_proc<class c_chud_skin_info_block_vtable>::call(class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_chud_skin_info_block_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z");
-//};
-
-//public: static bool s_tag_vtable_has_fixup_old_struct_from_disk_proc<class c_chud_skin_info_block_vtable>::call(struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_basic_buffer<void> &, struct s_tag_struct_definition const *, class c_tag_allocator *, bool)
-//{
-//    mangled_ppc("?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_chud_skin_info_block_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z");
-//};
-

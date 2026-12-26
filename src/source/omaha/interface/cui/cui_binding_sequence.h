@@ -4,7 +4,17 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
+
+enum e_cui_property_binding_definition_flags
+{
+    _cui_property_binding_definition_source_is_in_external_screen,
+    k_cui_property_binding_definition_flags_count
+};
+
+enum e_cui_property_binding_flags;
 
 /* ---------- definitions */
 
@@ -13,8 +23,23 @@ struct s_cui_component_screen_definition;
 
 struct s_cui_property_binding_definition
 {
+    union
+    {
     long data[4];
+        struct
+        {
+            c_flags_no_init<e_cui_property_binding_definition_flags, unsigned short, 1> definition_flags;
+            short conversion_function;
+            long source_component_name;
+            long source_property_name;
+            long target_component_name;
+        };
+    };
+    union
+    {
     long target_property_index;
+        long target_property_name;
+    };
 };
 
 struct s_cui_property_binding
@@ -22,11 +47,23 @@ struct s_cui_property_binding
     s_cui_property_binding_definition const * definition;
     c_cui_component * source_component;
     long source_property_index;
+    union
+    {
     long source_value;
+        s_cui_component_screen_definition const * screen_definition;
+    };
     c_cui_component * target_component;
+    union
+    {
     void * target_property;
+        long target_property_index;
+    };
     long update_sequence;
+    union
+    {
     unsigned short flags;
+        c_flags_no_init<e_cui_property_binding_flags, unsigned short, 3> binding_flags;
+    };
     short reserved;
 };
 

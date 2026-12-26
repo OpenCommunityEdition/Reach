@@ -12,6 +12,14 @@
 
 struct s_havok_vehicle_physics_definition;
 
+struct s_anti_gravity_vehicle_physics_point_datum
+{
+    unsigned char pad0[0x5C];
+    float antigrav_fraction;
+    float antigrav_error;
+    float antigrav_height_fraction;
+};
+
 struct s_havok_vehicle_physics_instance
 {
     unsigned char m_pad_000[0x04];                       // 0x000
@@ -21,7 +29,13 @@ struct s_havok_vehicle_physics_instance
     real_point3d center_of_mass;                         // 0x060
     float inverse_mass;                                  // 0x06C
     unsigned char m_pad_070[0x80 - 0x70];                // 0x070
+    union
+    {
     real_matrix4x3 transform;                            // 0x080
+        float steering;
+    };
+    unsigned char m_pad_0B4[0xC4 - 0xB4];
+    s_anti_gravity_vehicle_physics_point_datum anti_gravity_points[16]; // 0xC4
 };
 
 /* ---------- prototypes */

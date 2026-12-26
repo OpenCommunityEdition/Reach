@@ -26,6 +26,7 @@ public:
     {
         _color_graph_type_scalar = 0,
         _color_graph_one_color = 1,
+        _color_graph_three_colors = 3,
         _color_graph_two_colors = 2
     };
 
@@ -34,6 +35,7 @@ public:
     float evaluate_legacy(float input, float range) const;
     float map_to_output_range_legacy(float value) const;
     void evaluate_color(float input, float range, union rgb_color *color) const;
+    unsigned long evaluate_color(float input, float range) const;
     void rescale(float scale);
     float get_exponent() const;
     void set_exponent(float value);
@@ -53,6 +55,8 @@ public:
 
     void set_function_type(c_function_definition::e_function_type type);
     void set_ranged(bool ranged);
+    void set_clamped(bool clamped);
+    c_function_definition::e_color_graph_type get_color_graph_type(void) const;
     void calc_default_values(void);
     void set_control_point_y(unsigned char curve_index, unsigned char point_index, float value);
     void set_function_index(unsigned char index, unsigned char function_index);

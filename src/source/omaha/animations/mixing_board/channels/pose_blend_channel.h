@@ -15,6 +15,8 @@ class c_pose_blend_channel :
 {
 public:
     void initialize(void);
+    long get_blend_screen_index(void) const;
+    void set_euler_angles(euler_angles2d const & angles);
 };
 
 /* ---------- prototypes */

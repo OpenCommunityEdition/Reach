@@ -1,0 +1,556 @@
+{
+  "cluster": "debug_menu_sandbox_object_properties",
+  "description": "source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp (77 functions, 11196B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_sandbox_traits.h",
+    "src/source/omaha/game/megalogamengine/string_table.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_item_type.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/scenario/scenario_map_variant.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_sandbox_object_properties_ctor",
+      "symbol": "??0c_debug_menu_sandbox_object_properties@@QAA@XZ",
+      "rva": "0x84bb8e08",
+      "size_bytes": 1052,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_sandbox_megalo_label_ctor",
+      "symbol": "??0c_debug_menu_item_type_sandbox_megalo_label@@QAA@PAVc_debug_menu@@PAF@Z",
+      "rva": "0x84bb9228",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_item_type_sandbox_megalo_label",
+      "symbol": "?notify_selected@c_debug_menu_item_type_sandbox_megalo_label@@UAAXXZ",
+      "rva": "0x84bb9280",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_sandbox_object_properties",
+      "symbol": "?notify_left@c_debug_menu_sandbox_object_properties@@MAAXXZ",
+      "rva": "0x84bb92b8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_sandbox_object_properties",
+      "symbol": "?notify_right@c_debug_menu_sandbox_object_properties@@MAAXXZ",
+      "rva": "0x84bb92d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_sandbox_object_properties",
+      "symbol": "?notify_selected@c_debug_menu_sandbox_object_properties@@MAAXXZ",
+      "rva": "0x84bb92e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "initialize@c_debug_menu_sandbox_object_properties",
+      "symbol": "?initialize@c_debug_menu_sandbox_object_properties@@QAAXJJPBUs_variant_multiplayer_object_properties_definition@@@Z",
+      "rva": "0x84bb9300",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "update@c_debug_menu_sandbox_object_properties",
+      "symbol": "?update@c_debug_menu_sandbox_object_properties@@UAAXXZ",
+      "rva": "0x84bb93f0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "render@c_debug_menu_sandbox_object_properties",
+      "symbol": "?render@c_debug_menu_sandbox_object_properties@@UAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z",
+      "rva": "0x84bb9448",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_closed@c_debug_menu_sandbox_object_properties",
+      "symbol": "?notify_closed@c_debug_menu_sandbox_object_properties@@UAAXXZ",
+      "rva": "0x84bb94c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "get_num_items_to_render@c_debug_menu_sandbox_object_properties",
+      "symbol": "?get_num_items_to_render@c_debug_menu_sandbox_object_properties@@MAAFXZ",
+      "rva": "0x84bb94e8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "render_active_items@c_debug_menu_sandbox_object_properties",
+      "symbol": "?render_active_items@c_debug_menu_sandbox_object_properties@@IAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z",
+      "rva": "0x84bb9578",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "check_for_shape_change@c_debug_menu_sandbox_object_properties",
+      "symbol": "?check_for_shape_change@c_debug_menu_sandbox_object_properties@@AAAXXZ",
+      "rva": "0x84bb97d8",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "apply_properties@c_debug_menu_sandbox_object_properties",
+      "symbol": "?apply_properties@c_debug_menu_sandbox_object_properties@@AAAXXZ",
+      "rva": "0x84bb9980",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@s_sandbox_physics_mode_string_resolver",
+      "symbol": "?to_string@s_sandbox_physics_mode_string_resolver@@SAXW4e_sandbox_physics_mode@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x84bb9a90",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_sandbox_megalo_label",
+      "symbol": "?notify_left@c_debug_menu_item_type_sandbox_megalo_label@@UAAXXZ",
+      "rva": "0x84bb9bd0",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "find_current_filter_index",
+      "symbol": "?find_current_filter_index@@YAJPBD@Z",
+      "rva": "0x84bb9d30",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_sandbox_megalo_label",
+      "symbol": "?notify_right@c_debug_menu_item_type_sandbox_megalo_label@@UAAXXZ",
+      "rva": "0x84bb9dd0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_sandbox_megalo_label",
+      "symbol": "?to_string@c_debug_menu_item_type_sandbox_megalo_label@@MAAXPADJ@Z",
+      "rva": "0x84bb9f20",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "count@c_single_language_string_table",
+      "symbol": "?count@?$c_single_language_string_table@$0BAA@$0BAAA@@@QBAJXZ",
+      "rva": "0x84bba018",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_template_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@QAA@PAVc_debug_menu@@PBDPAF_N@Z",
+      "rva": "0x84bba028",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_item_type_template",
+      "symbol": "?notify_selected@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@UAAXXZ",
+      "rva": "0x84bba090",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_template",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@UAAXXZ",
+      "rva": "0x84bba0e8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_template",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@UAAXXZ",
+      "rva": "0x84bba140",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_template",
+      "symbol": "?to_string@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@MAAXPADJ@Z",
+      "rva": "0x84bba198",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QAA@XZ",
+      "rva": "0x84bba1d8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QAA@W4e_sandbox_physics_mode@@@Z",
+      "rva": "0x84bba1e8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QBA?AW4e_sandbox_physics_mode@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QBA?AW4e_sandbox_physics_mode@@XZ",
+      "rva": "0x84bba208",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_template_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@QAA@PAVc_debug_menu@@PBDPAM_N@Z",
+      "rva": "0x84bba218",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_item_type_template",
+      "symbol": "?notify_selected@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@UAAXXZ",
+      "rva": "0x84bba280",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_template",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@UAAXXZ",
+      "rva": "0x84bba2f0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_template",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@UAAXXZ",
+      "rva": "0x84bba360",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_template",
+      "symbol": "?to_string@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@MAAXPADJ@Z",
+      "rva": "0x84bba3d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@s_shape_dimension_type_traits",
+      "symbol": "?to_string@s_shape_dimension_type_traits@@SAXPADJM@Z",
+      "rva": "0x84bba410",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_template_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@QAA@PAVc_debug_menu@@PBDPAE_N@Z",
+      "rva": "0x84bba458",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_item_type_template",
+      "symbol": "?notify_selected@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@UAAXXZ",
+      "rva": "0x84bba4c0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_template",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@UAAXXZ",
+      "rva": "0x84bba510",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_template",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@UAAXXZ",
+      "rva": "0x84bba560",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_template",
+      "symbol": "?to_string@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@MAAXPADJ@Z",
+      "rva": "0x84bba5b0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_template_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@QAA@PAVc_debug_menu@@PBDPAD_N@Z",
+      "rva": "0x84bba5f0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_item_type_template",
+      "symbol": "?notify_selected@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@UAAXXZ",
+      "rva": "0x84bba658",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_template",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@UAAXXZ",
+      "rva": "0x84bba6b0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_template",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@UAAXXZ",
+      "rva": "0x84bba708",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_template",
+      "symbol": "?to_string@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@MAAXPADJ@Z",
+      "rva": "0x84bba760",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@t_type_traits",
+      "symbol": "?to_string@?$t_type_traits@D@@SAXPADJD@Z",
+      "rva": "0x84bba7a0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_flags_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@QAA@PAVc_debug_menu@@PAV?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@W4e_variant_placement_flags@@@Z",
+      "rva": "0x84bba7e8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_flags",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bba890",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_flags",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bba8c8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_flags",
+      "symbol": "?to_string@?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@MAAXPADJ@Z",
+      "rva": "0x84bba900",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@t_type_traits",
+      "symbol": "?to_string@?$t_type_traits@F@@SAXPADJF@Z",
+      "rva": "0x84bba978",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@t_type_traits",
+      "symbol": "?to_string@?$t_type_traits@E@@SAXPADJE@Z",
+      "rva": "0x84bba9c0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "toggle@c_flags_no_init",
+      "symbol": "?toggle@?$c_flags_no_init@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@QAAXW4e_variant_placement_flags@@@Z",
+      "rva": "0x84bbaa00",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_enum_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@QAA@PAVc_debug_menu@@PBDPAV?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@_N@Z",
+      "rva": "0x84bbaaa0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_enum",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bbab08",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_enum",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bbab68",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_enum",
+      "symbol": "?to_string@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@MAAXPADJ@Z",
+      "rva": "0x84bbabc8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_enum_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@QAA@PAVc_debug_menu@@PBDPAV?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@_N@Z",
+      "rva": "0x84bbac28",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_enum",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bbac90",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_enum",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bbacf0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_enum",
+      "symbol": "?to_string@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@MAAXPADJ@Z",
+      "rva": "0x84bbad50",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "c_debug_menu_item_type_enum_ctor",
+      "symbol": "??0?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@QAA@PAVc_debug_menu@@PBDPAV?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@_N@Z",
+      "rva": "0x84bbadb0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_left@c_debug_menu_item_type_enum",
+      "symbol": "?notify_left@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bbae18",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "notify_right@c_debug_menu_item_type_enum",
+      "symbol": "?notify_right@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@UAAXXZ",
+      "rva": "0x84bbae70",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_debug_menu_item_type_enum",
+      "symbol": "?to_string@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@MAAXPADJ@Z",
+      "rva": "0x84bbaec8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_enum_no_init",
+      "symbol": "?to_string@?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ",
+      "rva": "0x84bbaf28",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QAAXJ@Z",
+      "rva": "0x84bbaff8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "to_string@c_enum_no_init",
+      "symbol": "?to_string@?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ",
+      "rva": "0x84bbb080",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84bbb150",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850f6460",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850f6500",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850f6530",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850f6710",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850f6728",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850f6aa8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850f6bd8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850f6bf0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850f6c60",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_sandbox_object_properties.cpp"
+    }
+  ]
+}

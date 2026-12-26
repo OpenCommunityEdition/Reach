@@ -85,6 +85,8 @@ extern char * string_id_get_string(long id, char * output_buffer, long buffer_le
 extern char * string_id_get_string(long id, char (&buffer)[k_tag_string_id_length]);
 extern char const * string_id_get_string_const(long id);
 extern char const * string_id_get(long id);
+extern long string_id_get_from_string(char const * string);
+
 extern long string_id_new(char const * string);
 extern long string_id_add_to_string_id_table(char const * string);
 extern bool string_id_is_string(long id, char const * string);

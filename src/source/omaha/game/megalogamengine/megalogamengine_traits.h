@@ -41,6 +41,8 @@ class c_game_engine_custom_variant :
     public c_game_engine_base_variant
 {
 protected:
+    friend class c_object_filter;
+
     virtual long get_game_engine_name_string_id(void) const;
     virtual long get_game_engine_default_description_string_id(void) const;
 

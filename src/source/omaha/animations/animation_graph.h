@@ -7,7 +7,16 @@
 #include "omaha\animations\animation_id.h"
 #include "omaha\math\real_math.h"
 
+#include "omaha\memory\static_arrays.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
+
+enum e_animation_function_overlay_flags
+{
+    _animation_function_overlay_strict_looping_bit = 0,
+    k_animation_function_overlay_flag_count
+};
 
 /* ---------- definitions */
 
@@ -16,6 +25,34 @@ class c_animation_graph_search_cache;
 class c_animation_set;
 class c_model_animation;
 struct s_animation_graph_node;
+
+struct s_new_animation_blend_screen
+{
+    long name;
+    unsigned long flags;
+    float weight;
+    float interpolation_rate;
+    unsigned char pad_10[2];
+    short yaw_source;
+    short pitch_source;
+    short weight_source;
+    long yaw_source_object_function;
+    long pitch_source_object_function;
+    long weight_source_object_function;
+    short weight_function;
+    unsigned char pad_26[2];
+    c_animation_id animation;
+};
+
+struct s_new_animation_function_overlay
+{
+    long name;
+    c_flags_no_init<e_animation_function_overlay_flags, unsigned long, k_animation_function_overlay_flag_count> flags;
+    long frame_ratio_object_function;
+    long playback_speed_object_function;
+    long blend_weight_object_function;
+    c_animation_id animation;
+};
 
 struct s_additional_node_data
 {
@@ -57,6 +94,14 @@ public:
     c_animation_mode const * find_mode(long mode_name, c_animation_graph_search_cache * search_cache) const;
     static c_model_animation_graph const * get(long graph_index);
     bool find_next_vehicle_suspension(suspension_animation_iterator * iterator) const;
+
+    // Prefix of s_animation_graph_definitions through the two data-driven blocks.
+    struct
+    {
+        unsigned char pad_00[0xA0];
+        s_tag_block dda_blend_screens;
+        s_tag_block dda_function_overlays;
+    } definitions;
 };
 
 /* ---------- prototypes */

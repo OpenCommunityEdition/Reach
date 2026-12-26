@@ -1,0 +1,36 @@
+{
+  "cluster": "scenario_zone_debugger",
+  "description": "source/blamlib/scenario_zone_debugger.cpp (3 functions, 316B .text)",
+  "tus": [
+    "src/source/blamlib/scenario_zone_debugger.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/scenario_zone_debugger.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/objects/object_placement.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_zone_debugger_initialize",
+      "symbol": "?scenario_zone_debugger_initialize@@YAXXZ",
+      "rva": "0x83683c28",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/scenario_zone_debugger.cpp"
+    },
+    {
+      "name": "scenario_zone_debugger_update",
+      "symbol": "?scenario_zone_debugger_update@@YAXXZ",
+      "rva": "0x83683cb8",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/scenario_zone_debugger.cpp"
+    },
+    {
+      "name": "scenario_zone_debugger_synchronize",
+      "symbol": "?scenario_zone_debugger_synchronize@@YAXXZ",
+      "rva": "0x83683d48",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/scenario_zone_debugger.cpp"
+    }
+  ]
+}

@@ -8,6 +8,21 @@
 
 /* ---------- definitions */
 
+class c_user_interface_main_menu_music
+{
+public:
+    c_user_interface_main_menu_music(void);
+    void reset(void);
+    void update(void);
+    void render(void);
+    static long get_fade_time(void);
+    void set_render_debug_enabled(bool enabled);
+
+private:
+    long m_music_state[9];
+    bool m_render_debug_enabled;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,0 +1,302 @@
+{
+  "cluster": "user_interface_multiplayer_game_settings_group",
+  "description": "source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp (41 functions, 10672B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/multiplayer_definitions.h",
+    "src/source/omaha/interface/user_interface.h",
+    "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.h",
+    "src/source/omaha/interface/user_interface_widget_group.h"
+  ],
+  "functions": [
+    {
+      "name": "text_value_pair_definition_try_and_get",
+      "symbol": "?text_value_pair_definition_try_and_get@@YAPBUs_text_value_pair_definition@@W4e_game_variant_parameter@@@Z",
+      "rva": "0x849a7018",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "variant_setting_edit_reference_try_and_get_by_setting",
+      "symbol": "?variant_setting_edit_reference_try_and_get_by_setting@@YAPBUs_variant_setting_edit_reference@@W4e_game_engine_category@@@Z",
+      "rva": "0x849a7078",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "variant_setting_edit_reference_try_and_get_by_name",
+      "symbol": "?variant_setting_edit_reference_try_and_get_by_name@@YAPBUs_variant_setting_edit_reference@@J@Z",
+      "rva": "0x849a70d8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "multiplayer_variant_settings_interface_definition_try_and_get_master",
+      "symbol": "?multiplayer_variant_settings_interface_definition_try_and_get_master@@YAPBUs_multiplayer_variant_settings_interface_definition@@XZ",
+      "rva": "0x849a7138",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "get_sandbox_object_property_values",
+      "symbol": "?get_sandbox_object_property_values@@YAPBUs_object_properties_tag_block_definition@@XZ",
+      "rva": "0x849a71b0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "text_value_pair_try_and_get_by_index",
+      "symbol": "?text_value_pair_try_and_get_by_index@@YAPBUs_text_value_pair@@PBUs_text_value_pair_definition@@F@Z",
+      "rva": "0x849a7258",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "text_value_pair_try_and_get_by_value",
+      "symbol": "?text_value_pair_try_and_get_by_value@@YAPBUs_text_value_pair@@PBUs_text_value_pair_definition@@PBU1@@Z",
+      "rva": "0x849a7320",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "text_value_pair_try_and_get_default",
+      "symbol": "?text_value_pair_try_and_get_default@@YAPBUs_text_value_pair@@PBUs_text_value_pair_definition@@@Z",
+      "rva": "0x849a7500",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "set_variant_parameter_value_from_text_value_pair_value",
+      "symbol": "?set_variant_parameter_value_from_text_value_pair_value@@YA_NPAVc_game_variant@@W4e_game_variant_parameter@@PBUs_text_value_pair@@@Z",
+      "rva": "0x849a7610",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "get_text_value_pair_value_from_variant_parameter_value",
+      "symbol": "?get_text_value_pair_value_from_variant_parameter_value@@YA_NPBVc_game_variant@@W4e_game_variant_parameter@@PBUs_text_value_pair_definition@@PAUs_text_value_pair@@PAF@Z",
+      "rva": "0x849a7860",
+      "size_bytes": 968,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "get_player_trait_category_from_template_category",
+      "symbol": "?get_player_trait_category_from_template_category@@YA?AW4e_game_engine_category@@W41@0@Z",
+      "rva": "0x849a7c28",
+      "size_bytes": 1128,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "get_player_trait_parameter_from_template_parameter",
+      "symbol": "?get_player_trait_parameter_from_template_parameter@@YA?AW4e_game_variant_parameter@@W4e_game_engine_category@@W41@@Z",
+      "rva": "0x849a8090",
+      "size_bytes": 1840,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "text_value_pair_definition_try_and_get_recursive",
+      "symbol": "?text_value_pair_definition_try_and_get_recursive@@YAPBUs_text_value_pair_definition@@PBUs_multiplayer_variant_settings_interface_definition@@W4e_game_variant_parameter@@@Z",
+      "rva": "0x849a87c0",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "variant_setting_edit_reference_try_and_get_by_setting_recursive",
+      "symbol": "?variant_setting_edit_reference_try_and_get_by_setting_recursive@@YAPBUs_variant_setting_edit_reference@@PBUs_multiplayer_variant_settings_interface_definition@@W4e_game_engine_category@@@Z",
+      "rva": "0x849a8a48",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "variant_setting_edit_reference_try_and_get_by_name_recursive",
+      "symbol": "?variant_setting_edit_reference_try_and_get_by_name_recursive@@YAPBUs_variant_setting_edit_reference@@PBUs_multiplayer_variant_settings_interface_definition@@J@Z",
+      "rva": "0x849a8c00",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "get_game_variant_parameter_string",
+      "symbol": "?get_game_variant_parameter_string@@YAPBDW4e_game_variant_parameter@@@Z",
+      "rva": "0x849a8d48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_text_value_pair_parameter_type@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_text_value_pair_parameter_type@@@Z",
+      "rva": "0x849a8d90",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_text_value_pair_parameter_type@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_text_value_pair_parameter_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_text_value_pair_parameter_type@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_text_value_pair_parameter_type@@XZ",
+      "rva": "0x849a8db0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_text_value_pair_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x849a8dc8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_text_value_pair_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_text_value_pair_flags@@@Z",
+      "rva": "0x849a8de0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_text_value_pair_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_text_value_pair_flags@@@Z",
+      "rva": "0x849a8e98",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_text_value_pair_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_text_value_pair_flags@@@Z",
+      "rva": "0x849a8ee0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85041480",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85041520",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85041550",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85041730",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85041748",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85041ac8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85041bf8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85041c10",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85041c80",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Etext_value_pair_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Etext_value_pair_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041d48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Etext_value_pair_definition_struct_definition_vtable_shim",
+      "symbol": "??__Etext_value_pair_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041d80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Elegacy_text_value_pair_definition_vtable_shim",
+      "symbol": "??__Elegacy_text_value_pair_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041db8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Esandbox_property_allowed_values_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Esandbox_property_allowed_values_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041df8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Esandbox_text_value_pair_definition_struct_definition_vtable_shim",
+      "symbol": "??__Esandbox_text_value_pair_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041e30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Elegacy_sandbox_text_value_pair_definition_vtable_shim",
+      "symbol": "??__Elegacy_sandbox_text_value_pair_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041e68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Evariant_option_block_struct_definition_vtable_shim",
+      "symbol": "??__Evariant_option_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041ea8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Evariant_setting_edit_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Evariant_setting_edit_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041ee0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Emultiplayer_variant_settings_interface_definition_struct_definition_vtable_shim",
+      "symbol": "??__Emultiplayer_variant_settings_interface_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041f18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    },
+    {
+      "name": "__Elegacy_multiplayer_variant_settings_interface_definition_vtable_shim",
+      "symbol": "??__Elegacy_multiplayer_variant_settings_interface_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041f50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_multiplayer_game_settings_group.cpp"
+    }
+  ]
+}

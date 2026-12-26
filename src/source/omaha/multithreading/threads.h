@@ -6,6 +6,8 @@
 
 /* ---------- constants */
 
+enum e_registered_threads;
+
 #define update_stack_high_water_mark() current_thread_update_stack_high_water_mark_internal(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, __LINE__)
 
 /* ---------- definitions */
@@ -14,7 +16,13 @@
 
 extern bool current_thread_update_stack_high_water_mark_internal(char const * file, long line);
 extern long get_current_thread_index(void);
+extern bool is_render_thread(void);
+extern char const * get_registered_thread_name(long thread_index);
 extern bool is_main_thread(void);
+extern void start_thread(e_registered_threads thread);
+extern void stop_thread(e_registered_threads thread);
+extern bool current_thread_should_exit(void);
+extern void current_thread_update_test_functions(void);
 
 /* ---------- globals */
 

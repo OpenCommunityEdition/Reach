@@ -16,6 +16,7 @@ struct gamepad_state;
 
 extern void debug_menu_set_active_menu(c_debug_menu * menu, bool reset_selection);
 extern long debug_menu_get_time(void);
+extern long debug_menu_memory_available(void);
 extern void * debug_menu_malloc(long size);
 extern bool is_debug_menu_address(void * address);
 extern void debug_menu_close(void);
@@ -30,6 +31,7 @@ extern bool debug_menu_get_active(void);
 
 /* ---------- globals */
 
+extern long const k_debug_menu_reserved_size;
 extern union argb_color const * debug_real_argb_grey;
 extern union argb_color const * debug_real_argb_white;
 extern union argb_color const * debug_real_argb_tv_white;

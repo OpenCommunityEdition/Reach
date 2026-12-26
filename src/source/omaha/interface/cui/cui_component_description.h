@@ -48,6 +48,7 @@ inline t_target cui_dynamic_cast(c_cui_component * component)
     return s_cui_dynamic_cast<t_target>::cast(component);
 }
 
+c_cui_component * cui_component_description_create_component(long type);
 void cui_component_description_destroy_component(c_cui_component * component);
 
 /* ---------- globals */

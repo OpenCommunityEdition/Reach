@@ -107,7 +107,14 @@ struct structure_bsp
     s_tag_block super_node_recursable_masks;
     s_tag_block super_node_traversal_geometry;
     c_opaque_data<s_collision_kd_hierarchy_static, 76, 4> collision_kd_hierarchy;
+    union
+    {
     unsigned char unknown_EC[0x11C - 0xEC];
+        struct
+        {
+            real_rectangle3d world_bounds;
+        };
+    };
     s_tag_block cluster_portals;
     unsigned char unknown_128[0x134 - 0x128];
     s_tag_block clusters;

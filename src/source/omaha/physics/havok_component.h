@@ -154,6 +154,10 @@ public:
     bool get_rigid_body_is_dynamic(long rigid_body_index) const;
     float rigid_body_calculate_radius(long rigid_body_index) const;
     bool is_active(void) const;
+    void scale_constraint_motor_power(long constraint_index, float scale);
+    void keyframe_limited_hinge_constraint(long constraint_index, float angle, bool wrap_angle);
+    void disable_limited_hinge_constraint_limits(long constraint_index);
+    float get_limited_hinge_constraint_angle(long constraint_index) const;
     bool is_active(long rigid_body_index) const;
     void get_bodies_in_phantom_info(long index, long * out1, long * out2, long * out3) const;
     s_physics_model_constraint_reference get_physics_model_constraint_reference(long constraint_index) const;

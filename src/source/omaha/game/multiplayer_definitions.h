@@ -88,7 +88,15 @@ struct s_multiplayer_universal_globals_definition
 {
     unsigned char m_pad[0x2c];
     s_tag_reference multiplayer_text;
+    union
+    {
     unsigned char m_pad2[0x20];
+        struct
+        {
+            unsigned char m_pad3C[0x10];
+            s_tag_reference sandbox_object_properties_values;
+        };
+    };
 };
 
 struct s_multiplayer_runtime_globals_definition
@@ -129,6 +137,8 @@ struct s_multiplayer_globals_definition
 
 extern s_multiplayer_runtime_globals_definition * scenario_multiplayer_globals_try_and_get_runtime_data(void);
 extern void multiplayer_globals_clean_for_mainmenu(s_multiplayer_globals_definition * multiplayer_globals);
+
+extern s_multiplayer_universal_globals_definition * multiplayer_globals_try_and_get_universal_data(s_multiplayer_globals_definition const * multiplayer_globals);
 
 /* ---------- globals */
 

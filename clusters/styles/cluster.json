@@ -1,0 +1,64 @@
+{
+  "cluster": "styles",
+  "description": "source/omaha/ai/styles.cpp (7 functions, 1824B .text)",
+  "tus": [
+    "src/source/omaha/ai/styles.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/behavior.h",
+    "src/source/omaha/ai/character_definitions.h",
+    "src/source/omaha/ai/styles.h"
+  ],
+  "functions": [
+    {
+      "name": "style_postprocess",
+      "symbol": "?style_postprocess@@YA_NJ_N@Z",
+      "rva": "0x838ccf90",
+      "size_bytes": 1092,
+      "tu_file": "src/source/omaha/ai/styles.cpp"
+    },
+    {
+      "name": "style_get_by_name",
+      "symbol": "?style_get_by_name@@YAJPBD@Z",
+      "rva": "0x838cd3d8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/ai/styles.cpp"
+    },
+    {
+      "name": "style_get_valid",
+      "symbol": "?style_get_valid@@YAJJ@Z",
+      "rva": "0x838cd498",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/ai/styles.cpp"
+    },
+    {
+      "name": "__Ebehavior_names_block_struct_definition_vtable_shim",
+      "symbol": "??__Ebehavior_names_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004df8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/styles.cpp"
+    },
+    {
+      "name": "__Estyle_struct_definition_vtable_shim",
+      "symbol": "??__Estyle_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004e30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/styles.cpp"
+    },
+    {
+      "name": "__Elegacy_style_vtable_shim",
+      "symbol": "??__Elegacy_style_vtable_shim@@YAXXZ",
+      "rva": "0x85004e68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/ai/styles.cpp"
+    },
+    {
+      "name": "__Estyle_palette_block_struct_definition_vtable_shim",
+      "symbol": "??__Estyle_palette_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85004ea8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/styles.cpp"
+    }
+  ]
+}

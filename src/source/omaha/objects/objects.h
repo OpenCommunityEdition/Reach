@@ -56,6 +56,12 @@ enum e_object_physics_flags
     k_object_physics_flag_count = 28,
 };
 
+enum e_object_ai_flags
+{
+    _object_ai_flag_reserved_bit = 3,
+    k_object_ai_flag_count = 4,
+};
+
 enum e_object_simulation_flags
 {
     _object_simulation_requires_interpolation_bit = 0,
@@ -156,7 +162,15 @@ struct s_object_data
     c_flags_no_init<e_object_physics_flags, unsigned long, k_object_physics_flag_count> physics_flags;
     unsigned char padE0[0xE4 - 0xE0];
     short water_ticks;
+    union
+    {
     unsigned char padE6[0x100 - 0xE6];
+        struct
+        {
+            unsigned char padE6_to_EB[0xEB - 0xE6];
+            c_flags_no_init<e_object_ai_flags, unsigned char, k_object_ai_flag_count> ai_flags;
+        };
+    };
     long simulation_object_glue_index; // 0x100
     c_flags_no_init<e_object_simulation_flags, unsigned char, k_object_simulation_flag_count, s_default_enum_string_resolver> simulation_flags; // 0x104
     unsigned char pad105[0x108 - 0x105];

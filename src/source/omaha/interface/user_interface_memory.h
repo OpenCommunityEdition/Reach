@@ -19,10 +19,15 @@ enum e_ui_allocation_marker
 
 /* ---------- definitions */
 
+class c_allocation_interface;
+
 /* ---------- prototypes */
 
 void *operator new(unsigned int size, char const *file, long line, e_ui_allocation_marker marker);
+void *user_interface_malloc_tracked(unsigned int size, char const *file, long line);
 void user_interface_free(void const *memory);
+extern c_allocation_interface * user_interface_memory_allocation(void);
+void user_interface_memory_set_aggressive(bool aggressive);
 
 /* ---------- globals */
 

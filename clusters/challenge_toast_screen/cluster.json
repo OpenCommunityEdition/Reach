@@ -1,0 +1,368 @@
+{
+  "cluster": "challenge_toast_screen",
+  "description": "source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp (50 functions, 5964B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/interface/cui/cui_challenge_toast.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.h",
+    "src/source/omaha/interface/interface.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/interface/user_interface_window_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_challenge_toast_queue_initialize",
+      "symbol": "?user_interface_challenge_toast_queue_initialize@@YAXXZ",
+      "rva": "0x849aa690",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_challenge_toast_queue_initialize_for_new_map",
+      "symbol": "?user_interface_challenge_toast_queue_initialize_for_new_map@@YAXXZ",
+      "rva": "0x849aa6b8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_challenge_toast_queue_dispose",
+      "symbol": "?user_interface_challenge_toast_queue_dispose@@YAXXZ",
+      "rva": "0x849aa6e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_challenge_toast_queue_dispose_from_old_map",
+      "symbol": "?user_interface_challenge_toast_queue_dispose_from_old_map@@YAXXZ",
+      "rva": "0x849aa708",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_challenge_toast_queue_update",
+      "symbol": "?user_interface_challenge_toast_queue_update@@YAXXZ",
+      "rva": "0x849aa710",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_challenge_toast_queue_suppress_challenge_toasts",
+      "symbol": "?user_interface_challenge_toast_queue_suppress_challenge_toasts@@YAX_N@Z",
+      "rva": "0x849aa738",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "suppress_challenge_toasts@c_user_interface_challenge_toast_queue",
+      "symbol": "?suppress_challenge_toasts@c_user_interface_challenge_toast_queue@@QAAX_N@Z",
+      "rva": "0x849aa768",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_handle_challenge_progress",
+      "symbol": "?user_interface_handle_challenge_progress@@YAXW4e_controller_index@@JJW4e_challenge_set@@JJ@Z",
+      "rva": "0x849aa780",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_handle_challenge_completion",
+      "symbol": "?user_interface_handle_challenge_completion@@YAXW4e_controller_index@@JJW4e_challenge_set@@JJ@Z",
+      "rva": "0x849aa850",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_handle_challenge_disqualification",
+      "symbol": "?user_interface_handle_challenge_disqualification@@YAXW4e_controller_index@@JJW4e_challenge_set@@@Z",
+      "rva": "0x849aa920",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "user_interface_handle_new_challenges",
+      "symbol": "?user_interface_handle_new_challenges@@YAXW4e_challenge_set@@_N@Z",
+      "rva": "0x849aa9e8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "initialize@c_user_interface_challenge_toast_queue",
+      "symbol": "?initialize@c_user_interface_challenge_toast_queue@@QAAXXZ",
+      "rva": "0x849aa9f8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "update@c_user_interface_challenge_toast_queue",
+      "symbol": "?update@c_user_interface_challenge_toast_queue@@QAAXXZ",
+      "rva": "0x849aaa10",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "dispose@c_user_interface_challenge_toast_queue",
+      "symbol": "?dispose@c_user_interface_challenge_toast_queue@@QAAXXZ",
+      "rva": "0x849aabb8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "add_challenge_toast_to_queue@c_user_interface_challenge_toast_queue",
+      "symbol": "?add_challenge_toast_to_queue@c_user_interface_challenge_toast_queue@@QAAXPBUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x849aabc0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "is_window_available@c_user_interface_challenge_toast_queue",
+      "symbol": "?is_window_available@c_user_interface_challenge_toast_queue@@ABA_NW4e_window_index@@@Z",
+      "rva": "0x849aacc0",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "recover_challenge_name@c_user_interface_challenge_toast_queue",
+      "symbol": "?recover_challenge_name@c_user_interface_challenge_toast_queue@@ABAJJJ@Z",
+      "rva": "0x849aadb8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "empty@c_cui_static_vector",
+      "symbol": "?empty@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBA_NXZ",
+      "rva": "0x849aae18",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "full@c_cui_static_vector",
+      "symbol": "?full@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBA_NXZ",
+      "rva": "0x849aae50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "begin@c_cui_static_vector",
+      "symbol": "?begin@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@XZ",
+      "rva": "0x849aae88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "front@c_cui_static_vector",
+      "symbol": "?front@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAAAUs_cui_challenge_toast_parameters@@XZ",
+      "rva": "0x849aaeb0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "data@c_cui_static_vector",
+      "symbol": "?data@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@XZ",
+      "rva": "0x849aaf30",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "size@c_cui_static_vector",
+      "symbol": "?size@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAIXZ",
+      "rva": "0x849aaf40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "push_back@c_cui_static_vector",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAXABUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x849aaf50",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "erase@c_cui_static_vector",
+      "symbol": "?erase@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@PBU2@@Z",
+      "rva": "0x849ab078",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "get@c_cui_static_vector",
+      "symbol": "?get@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@AAAPAUs_cui_challenge_toast_parameters@@I@Z",
+      "rva": "0x849ab108",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "position_valid@c_cui_static_vector",
+      "symbol": "?position_valid@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@ABA_NPBUs_cui_challenge_toast_parameters@@@Z",
+      "rva": "0x849ab140",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "begin@c_cui_static_vector",
+      "symbol": "?begin@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAPBUs_cui_challenge_toast_parameters@@XZ",
+      "rva": "0x849ab1a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "end@c_cui_static_vector",
+      "symbol": "?end@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAPBUs_cui_challenge_toast_parameters@@XZ",
+      "rva": "0x849ab1d0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "data@c_cui_static_vector",
+      "symbol": "?data@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAPBUs_cui_challenge_toast_parameters@@XZ",
+      "rva": "0x849ab218",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "collapse@c_cui_static_vector",
+      "symbol": "?collapse@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@AAAPAUs_cui_challenge_toast_parameters@@PBU2@0@Z",
+      "rva": "0x849ab228",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "end@c_cui_static_vector",
+      "symbol": "?end@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@XZ",
+      "rva": "0x849ab338",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "get_mutable_iterator@c_cui_static_vector",
+      "symbol": "?get_mutable_iterator@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@AAAPAUs_cui_challenge_toast_parameters@@PBU2@@Z",
+      "rva": "0x849ab380",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "pop_back@c_cui_static_vector",
+      "symbol": "?pop_back@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAXXZ",
+      "rva": "0x849ab390",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "c_user_interface_challenge_toast_queue_ctor",
+      "symbol": "??0c_user_interface_challenge_toast_queue@@QAA@XZ",
+      "rva": "0x849ab438",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "c_cui_static_vector_ctor",
+      "symbol": "??0?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAA@XZ",
+      "rva": "0x849ab468",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "c_user_interface_challenge_toast_queue_dtor",
+      "symbol": "??1c_user_interface_challenge_toast_queue@@QAA@XZ",
+      "rva": "0x849ab480",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "c_cui_static_vector_dtor",
+      "symbol": "??1?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAA@XZ",
+      "rva": "0x849ab4a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "clear@c_cui_static_vector",
+      "symbol": "?clear@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAXXZ",
+      "rva": "0x849ab4d0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85042008",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850420a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850420d8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850422b8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850422d0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85042650",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85042780",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85042798",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85042808",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Eg_user_interface_challenge_toast_queue",
+      "symbol": "??__Eg_user_interface_challenge_toast_queue@@YAXXZ",
+      "rva": "0x850428d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    },
+    {
+      "name": "__Fg_user_interface_challenge_toast_queue",
+      "symbol": "??__Fg_user_interface_challenge_toast_queue@@YAXXZ",
+      "rva": "0x85181650",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui_screens/challenge_toast_screen/challenge_toast_screen.cpp"
+    }
+  ]
+}

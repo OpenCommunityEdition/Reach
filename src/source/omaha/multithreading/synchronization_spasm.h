@@ -62,6 +62,7 @@ enum e_critical_sections
     _critical_section_job_manager_1 = 80,
     _critical_section_job_manager_2 = 81,
     _critical_section_levels_dlc = 82,
+    _critical_section_damaged_media = 83,
     k_critical_section_count = 84
 };
 
@@ -72,6 +73,7 @@ enum e_synchronization_mutexes
 
 enum e_synchronization_events
 {
+    _synchronization_event_block_detection = 7,
     k_synchronization_event_count = 8
 };
 

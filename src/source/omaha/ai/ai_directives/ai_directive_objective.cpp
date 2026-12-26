@@ -2,50 +2,81 @@
 
 #include "omaha\ai\ai_directives\ai_directive_objective.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\ai\ai_fire_teams.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\fire_teams.h"
+#include "omaha\objects\objects.h"
+
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#define k_ai_directive_objective_file "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\ai\\ai_directives\\ai_directive_objective.cpp"
 
 /* ---------- globals */
 
+s_ai_directive_program g_ai_directive_objective =
+{
+    _ai_directive_objective,
+    ai_directive_objective_evaluate,
+    ai_directive_objective_activate,
+    ai_directive_objective_deactivate,
+    NULL,
+    ai_directive_objective_handle_object_deletion,
+    NULL,
+    NULL,
+};
+
 /* ---------- public code */
 
-/* ---------- private code */
+void ai_directive_objective_evaluate(long ai_directive_index, fire_team_directive_data const * directive_data)
+{
+    assert_decomp(ai_directive_index!=NONE, k_ai_directive_objective_file, 11);
 
-/* ---------- reverse engineering */
+    ai_directive_datum * directive = static_cast<ai_directive_datum *>(datum_get(ai_directive_data, ai_directive_index));
+    ai_directive_objective * data = ai_directive_get_data<ai_directive_objective>(directive);
 
-// struct s_ai_directive_program g_ai_directive_objective; // "?g_ai_directive_objective@@3Us_ai_directive_program@@A"
+    data->object_index = directive_data->target_object_index;
+}
 
-// void ai_directive_objective_evaluate(long, struct fire_team_directive_data const *);
-// void ai_directive_objective_activate(long);
-// void ai_directive_objective_deactivate(long, enum e_ai_directive_types);
-// void ai_directive_objective_handle_object_deletion(long, long);
-// struct ai_directive_objective * ai_directive_get_data<struct ai_directive_objective>(struct ai_directive_datum *);
+void ai_directive_objective_activate(long ai_directive_index)
+{
+    assert_decomp(ai_directive_index!=NONE, k_ai_directive_objective_file, 21);
 
-//void ai_directive_objective_evaluate(long, struct fire_team_directive_data const *)
-//{
-//    mangled_ppc("?ai_directive_objective_evaluate@@YAXJPBUfire_team_directive_data@@@Z");
-//};
+    ai_directive_datum * directive = static_cast<ai_directive_datum *>(datum_get(ai_directive_data, ai_directive_index));
+    ai_directive_objective * objective_data = ai_directive_get_data<ai_directive_objective>(directive);
 
-//void ai_directive_objective_activate(long)
-//{
-//    mangled_ppc("?ai_directive_objective_activate@@YAXJ@Z");
-//};
+    if (objective_data->object_index)
+    {
+        object_datum * object = static_cast<object_datum *>(object_get(objective_data->object_index));
+        object->object.ai_flags.set(_object_ai_flag_reserved_bit, true);
+    }
+}
 
-//void ai_directive_objective_deactivate(long, enum e_ai_directive_types)
-//{
-//    mangled_ppc("?ai_directive_objective_deactivate@@YAXJW4e_ai_directive_types@@@Z");
-//};
+void ai_directive_objective_deactivate(long ai_directive_index, e_ai_directive_types new_directive_type)
+{
+    assert_decomp(ai_directive_index!=NONE, k_ai_directive_objective_file, 37);
 
-//void ai_directive_objective_handle_object_deletion(long, long)
-//{
-//    mangled_ppc("?ai_directive_objective_handle_object_deletion@@YAXJJ@Z");
-//};
+    ai_directive_datum * directive = static_cast<ai_directive_datum *>(datum_get(ai_directive_data, ai_directive_index));
+    ai_directive_objective * objective_data = ai_directive_get_data<ai_directive_objective>(directive);
 
-//struct ai_directive_objective * ai_directive_get_data<struct ai_directive_objective>(struct ai_directive_datum *)
-//{
-//    mangled_ppc("??$ai_directive_get_data@Uai_directive_objective@@@@YAPAUai_directive_objective@@PAUai_directive_datum@@@Z");
-//};
+    if (objective_data->object_index)
+    {
+        object_datum * object = static_cast<object_datum *>(object_get(objective_data->object_index));
+        object->object.ai_flags.set(_object_ai_flag_reserved_bit, false);
+    }
+}
 
+void ai_directive_objective_handle_object_deletion(long ai_directive_index, long object_index)
+{
+    assert_decomp(ai_directive_index!=NONE, k_ai_directive_objective_file, 53);
+
+    ai_directive_datum * directive = static_cast<ai_directive_datum *>(datum_get(ai_directive_data, ai_directive_index));
+    ai_directive_objective * objective_data = ai_directive_get_data<ai_directive_objective>(directive);
+
+    if (objective_data->object_index == object_index)
+    {
+        object_datum * object = static_cast<object_datum *>(object_get(object_index));
+        object->object.ai_flags.set(_object_ai_flag_reserved_bit, false);
+        objective_data->object_index = NONE;
+    }
+}

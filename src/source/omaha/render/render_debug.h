@@ -52,7 +52,12 @@ extern void render_debug_screenspace_quad(bool immediate, union real_point2d con
 extern union argb_color const * render_debug_unique_color(long index, union argb_color * color);
 extern void render_pretty_arrow(union real_point3d const * start, union real_point3d const * end, union vector3d const * up, float scale, float width, float head_scale, union argb_color const * color, bool immediate);
 
+extern void render_debug_initialize(void);
+extern void render_debug_dispose(void);
+
 /* ---------- globals */
+
+extern bool debug_render_freeze;
 
 /* ---------- public code */
 

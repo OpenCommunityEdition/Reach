@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+struct s_geometry_sample
+{
+    unsigned char data[0xD4];
+};
+
+class c_geometry_sampler
+{
+public:
+    static s_geometry_sample m_default_lightprobe_sample;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+class c_gui_pregame_setup_manager
+{
+public:
+    static c_gui_pregame_setup_manager * get(void);
+    void update(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

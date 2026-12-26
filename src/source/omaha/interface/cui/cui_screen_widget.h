@@ -18,9 +18,17 @@ class c_cui_screen_widget :
     public c_cui_widget
 {
 public:
+    c_cui_screen_widget(long tag_index, long resolution, long theme);
+    void set_screen_name(long name);
+    bool on_load_complete();
     bool evaluate_string(c_cui_component const * component, long string_id, wchar_t * buffer, unsigned int buffer_size);
     void set_controller_index_input(e_controller_index controller_index, bool value);
     void transition_in(void);
+
+private:
+    unsigned char m_screen_data[0xE8 - sizeof(c_cui_widget)];
+    long m_screen_name;
+    unsigned char m_screen_state[0x160 - 0xEC];
 };
 
 /* ---------- prototypes */

@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool init_screenshot(short width, short height, char const * path_prefix);
+
 /* ---------- globals */
 
 /* ---------- public code */

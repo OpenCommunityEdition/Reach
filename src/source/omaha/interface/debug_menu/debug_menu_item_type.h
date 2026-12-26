@@ -94,6 +94,7 @@ protected:
     }
 
 private:
+    friend class c_debug_menu_item_type_sandbox_megalo_label;
     t_type * m_value;
 };
 
@@ -137,6 +138,60 @@ protected:
 
 private:
     t_enum * m_value;
+};
+
+class c_debug_menu_item_type_short :
+    public c_debug_menu_item_type
+{
+public:
+    c_debug_menu_item_type_short(c_debug_menu * menu, char const * name, bool readonly, char const * variable, short minimum, short maximum, short increment);
+    virtual void notify_left(void);
+    virtual void notify_right(void);
+
+protected:
+    virtual void to_string(char * buffer, long buffer_size);
+
+private:
+    c_debug_menu_value_hs_global_external<short> m_value;
+    short m_minimum;
+    short m_maximum;
+    short m_increment;
+};
+
+class c_debug_menu_item_type_long :
+    public c_debug_menu_item_type
+{
+public:
+    c_debug_menu_item_type_long(c_debug_menu * menu, char const * name, bool readonly, char const * variable, long minimum, long maximum, long increment);
+    virtual void notify_left(void);
+    virtual void notify_right(void);
+
+protected:
+    virtual void to_string(char * buffer, long buffer_size);
+
+private:
+    c_debug_menu_value_hs_global_external<long> m_value;
+    long m_minimum;
+    long m_maximum;
+    long m_increment;
+};
+
+class c_debug_menu_item_type_real :
+    public c_debug_menu_item_type
+{
+public:
+    c_debug_menu_item_type_real(c_debug_menu * menu, char const * name, bool readonly, char const * variable, float minimum, float maximum, float increment);
+    virtual void notify_left(void);
+    virtual void notify_right(void);
+
+protected:
+    virtual void to_string(char * buffer, long buffer_size);
+
+private:
+    c_debug_menu_value_hs_global_external<float> m_value;
+    float m_minimum;
+    float m_maximum;
+    float m_increment;
 };
 
 /* ---------- prototypes */

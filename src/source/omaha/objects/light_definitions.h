@@ -4,9 +4,20 @@
 
 /* ---------- headers */
 
+#include "omaha\math\function_definitions.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct light_function
+{
+    long input_variable;
+    long range_variable;
+    short output_modifier;
+    long output_modifier_input;
+    c_function_definition mapping;
+};
 
 /* ---------- prototypes */
 

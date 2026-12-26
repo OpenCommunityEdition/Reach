@@ -37,6 +37,8 @@ extern void cinematic_screen_effect_new(long scene_index, long shot_index, long 
 extern void cinematic_screen_effect_destroy(long scene_index, long shot_index, long screen_effect_index);
 extern void hs_subtitle(long subtitle, float duration, long character);
 
+extern void cinematic_render_prepare_for_window(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

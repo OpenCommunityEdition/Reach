@@ -5,6 +5,8 @@
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 
+#include "omaha\units\vehicle_type_component.h"
+
 /* ---------- constants */
 
 static float const k_vehicle_suspension_ray_test_overcast_factor = 2.0f;
@@ -60,6 +62,8 @@ struct vehicle_datum
     float boost;                                    // 0x544
     unsigned char m_pad_548[0x9B8 - 0x548];                 // 0x548
     c_flags_no_init<e_vehicle_flags, unsigned short, k_vehicle_flag_count> flags; // 0x9B8
+    unsigned char m_pad_9BA[0x9C8 - 0x9BA];
+    c_vehicle_type_component type_component;                 // 0x9C8
 };
 
 struct s_vehicle_physics_cache

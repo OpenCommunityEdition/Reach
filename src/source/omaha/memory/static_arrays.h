@@ -151,6 +151,7 @@ public:
     bool test_range(t_enum first_bit, t_enum last_bit) const;
     bool any_flagged_outside_range(t_enum first_bit, t_enum last_bit) const;
     c_flags_no_init get_flagged_inside_range(t_enum first_bit, t_enum last_bit) const;
+    void toggle(t_enum bit);
     void set(t_enum bit, bool enable);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
     long count_set(void) const;
@@ -289,6 +290,13 @@ void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::set(t_enum bi
     {
         m_flags &= ~flag_size_type(bit);
     }
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::toggle(t_enum bit)
+{
+    assert_tag_debug_untracked_jul_11_2011(1770, valid_bit(bit));
+    m_flags ^= flag_size_type(bit);
 }
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>

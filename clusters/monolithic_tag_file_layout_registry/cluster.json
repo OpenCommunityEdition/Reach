@@ -1,0 +1,337 @@
+{
+  "cluster": "monolithic_tag_file_layout_registry",
+  "description": "source/blamlib/monolithic_tag_file_layout_registry.cpp (46 functions, 7048B .text)",
+  "tus": [
+    "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/monolithic_tag_file_layout_registry.h",
+    "src/source/omaha/memory/array.h",
+    "src/source/omaha/tag_files/single_tag_file_layout.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "c_monolithic_tag_file_layout_registry_ctor",
+      "symbol": "??0c_monolithic_tag_file_layout_registry@@QAA@XZ",
+      "rva": "0x83703e98",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "any_resources_potentially_invalidated@c_monolithic_tag_file_layout_registry",
+      "symbol": "?any_resources_potentially_invalidated@c_monolithic_tag_file_layout_registry@@QAA_NXZ",
+      "rva": "0x83703ed8",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "resources_still_valid@c_monolithic_tag_file_layout_registry",
+      "symbol": "?resources_still_valid@c_monolithic_tag_file_layout_registry@@QAA_NK@Z",
+      "rva": "0x83703ee8",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "save@c_monolithic_tag_file_layout_registry",
+      "symbol": "?save@c_monolithic_tag_file_layout_registry@@QAA_NPAVc_persist_stream@@PAVc_tag_group_dictionary@@PAVc_single_tag_file_layout_writer@@@Z",
+      "rva": "0x83703f48",
+      "size_bytes": 316,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "load@c_monolithic_tag_file_layout_registry",
+      "symbol": "?load@c_monolithic_tag_file_layout_registry@@QAA_NPAVc_persist_stream@@PAVc_tag_group_dictionary@@PAVc_single_tag_file_layout_reader@@PAVc_allocation_interface@@@Z",
+      "rva": "0x83704088",
+      "size_bytes": 568,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "new_element@array_template",
+      "symbol": "?new_element@?$array_template@K@@QAAAAKXZ",
+      "rva": "0x837042c0",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "begin@array_template",
+      "symbol": "?begin@?$array_template@K@@QAAPAKXZ",
+      "rva": "0x837042f8",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "end@array_template",
+      "symbol": "?end@?$array_template@K@@QAAPAKXZ",
+      "rva": "0x83704348",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "get_element@array_template",
+      "symbol": "?get_element@?$array_template@K@@QAAPAKJ@Z",
+      "rva": "0x83704390",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "new_element_index@array_template",
+      "symbol": "?new_element_index@?$array_template@K@@QAAJXZ",
+      "rva": "0x837043c8",
+      "size_bytes": 124,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "size@array_template",
+      "symbol": "?size@?$array_template@K@@QBAIXZ",
+      "rva": "0x83704448",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "binary_search@PAKK",
+      "symbol": "??$binary_search@PAKK@std@@YA_NPAK0ABK@Z",
+      "rva": "0x83704458",
+      "size_bytes": 128,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "sort@PAK",
+      "symbol": "??$sort@PAK@std@@YAXPAK0@Z",
+      "rva": "0x837044d8",
+      "size_bytes": 124,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "lower_bound@PAKK",
+      "symbol": "??$lower_bound@PAKK@std@@YAPAKPAK0ABK@Z",
+      "rva": "0x83704558",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Sort@PAKH",
+      "symbol": "??$_Sort@PAKH@std@@YAXPAK0H@Z",
+      "rva": "0x837045c0",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Dist_type@PAK",
+      "symbol": "??$_Dist_type@PAK@std@@YAPAHPAK@Z",
+      "rva": "0x837046f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Lower_bound@PAKKH",
+      "symbol": "??$_Lower_bound@PAKKH@std@@YAPAKPAK0ABKPAH@Z",
+      "rva": "0x83704700",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Checked_assign_from_base@PAK",
+      "symbol": "??$_Checked_assign_from_base@PAK@std@@YAXAAPAKABQAK@Z",
+      "rva": "0x83704810",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Unguarded_partition@PAK",
+      "symbol": "??$_Unguarded_partition@PAK@std@@YA?AU?$pair@PAKPAK@0@PAK0@Z",
+      "rva": "0x83704830",
+      "size_bytes": 916,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "make_heap@PAK",
+      "symbol": "??$make_heap@PAK@std@@YAXPAK0@Z",
+      "rva": "0x83704bc8",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "sort_heap@PAK",
+      "symbol": "??$sort_heap@PAK@std@@YAXPAK0@Z",
+      "rva": "0x83704c50",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Insertion_sort@PAK",
+      "symbol": "??$_Insertion_sort@PAK@std@@YAXPAK0@Z",
+      "rva": "0x83704ca8",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "pair_ctor",
+      "symbol": "??0?$pair@PAKPAK@std@@QAA@ABQAK0@Z",
+      "rva": "0x83704ce8",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Debug_order_single@PAK",
+      "symbol": "??$_Debug_order_single@PAK@std@@YAXPAK0_NPB_WI@Z",
+      "rva": "0x83704d20",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Distance@PAKH",
+      "symbol": "??$_Distance@PAKH@std@@YAXPAK0AAH@Z",
+      "rva": "0x83704d78",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "advance@PAKH",
+      "symbol": "??$advance@PAKH@std@@YAXAAPAKH@Z",
+      "rva": "0x83704dc0",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Debug_lt@KK",
+      "symbol": "??$_Debug_lt@KK@std@@YA_NAAKABKPB_WI@Z",
+      "rva": "0x83704e00",
+      "size_bytes": 128,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Median@PAK",
+      "symbol": "??$_Median@PAK@std@@YAXPAK00@Z",
+      "rva": "0x83704e80",
+      "size_bytes": 284,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Debug_lt@KK",
+      "symbol": "??$_Debug_lt@KK@std@@YA_NAAK0PB_WI@Z",
+      "rva": "0x83704fa0",
+      "size_bytes": 128,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "iter_swap@PAKPAK",
+      "symbol": "??$iter_swap@PAKPAK@std@@YAXPAK0@Z",
+      "rva": "0x83705020",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Val_type@PAK",
+      "symbol": "??$_Val_type@PAK@std@@YAPAKPAK@Z",
+      "rva": "0x83705050",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Make_heap@PAKHK",
+      "symbol": "??$_Make_heap@PAKHK@std@@YAXPAK0PAH0@Z",
+      "rva": "0x83705060",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Debug_heap@PAK",
+      "symbol": "??$_Debug_heap@PAK@std@@YAXPAK0@Z",
+      "rva": "0x837050f0",
+      "size_bytes": 268,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Sort_heap@PAK",
+      "symbol": "??$_Sort_heap@PAK@std@@YAXPAK0@Z",
+      "rva": "0x83705200",
+      "size_bytes": 128,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Insertion_sort1@PAKK",
+      "symbol": "??$_Insertion_sort1@PAKK@std@@YAXPAK00@Z",
+      "rva": "0x83705280",
+      "size_bytes": 296,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Debug_order_single2@PAK",
+      "symbol": "??$_Debug_order_single2@PAK@std@@YAXPAK0_NPB_WIUforward_iterator_tag@0@@Z",
+      "rva": "0x837053a8",
+      "size_bytes": 160,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Distance2@PAKH",
+      "symbol": "??$_Distance2@PAKH@std@@YAXPAK0AAHUrandom_access_iterator_tag@0@@Z",
+      "rva": "0x83705448",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Advance@PAKH",
+      "symbol": "??$_Advance@PAKH@std@@YAXAAPAKHUrandom_access_iterator_tag@0@@Z",
+      "rva": "0x837054d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Med3@PAK",
+      "symbol": "??$_Med3@PAK@std@@YAXPAK00@Z",
+      "rva": "0x83705500",
+      "size_bytes": 184,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Adjust_heap@PAKHK",
+      "symbol": "??$_Adjust_heap@PAKHK@std@@YAXPAKHHK@Z",
+      "rva": "0x837055b8",
+      "size_bytes": 308,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "pop_heap@PAK",
+      "symbol": "??$pop_heap@PAK@std@@YAXPAK0@Z",
+      "rva": "0x837056f0",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "unchecked_copy_backward@PAKPAK",
+      "symbol": "??$unchecked_copy_backward@PAKPAK@stdext@@YAPAKPAK00@Z",
+      "rva": "0x83705790",
+      "size_bytes": 152,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Push_heap@PAKHK",
+      "symbol": "??$_Push_heap@PAKHK@std@@YAXPAKHHK@Z",
+      "rva": "0x83705828",
+      "size_bytes": 216,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Pop_heap_0@PAKK",
+      "symbol": "??$_Pop_heap_0@PAKK@std@@YAXPAK00@Z",
+      "rva": "0x83705900",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Copy_backward_opt@PAKPAKUrandom_access_iterator_tag",
+      "symbol": "??$_Copy_backward_opt@PAKPAKUrandom_access_iterator_tag@std@@@std@@YAPAKPAK00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+      "rva": "0x83705958",
+      "size_bytes": 196,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    },
+    {
+      "name": "_Pop_heap@PAKHK",
+      "symbol": "??$_Pop_heap@PAKHK@std@@YAXPAK00KPAH@Z",
+      "rva": "0x83705a20",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/monolithic_tag_file_layout_registry.cpp"
+    }
+  ]
+}

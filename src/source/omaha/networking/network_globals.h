@@ -39,7 +39,11 @@ struct s_network_globals
     bool m_matchmaking_force_disband; // 0x03F
     unsigned char m_pad_040[0x044 - 0x040];
     long m_test_loop_count; // 0x044
+    union
+    {
     unsigned char m_pad_048[0x04C - 0x048];
+        bool m_force_host_migration;
+    };
     long m_online_nat_type_override; // 0x04C
     long experience_base_override; // 0x050
     long ranked_games_played_override; // 0x054

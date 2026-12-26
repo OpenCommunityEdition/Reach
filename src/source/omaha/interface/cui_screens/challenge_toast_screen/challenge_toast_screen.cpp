@@ -2,6 +2,14 @@
 
 #include "omaha\interface\cui_screens\challenge_toast_screen\challenge_toast_screen.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\game\challenges\challenge_definitions.h"
+#include "omaha\game\game.h"
+#include "omaha\interface\cui\cui_screen_manager.h"
+#include "omaha\interface\interface.h"
+#include "omaha\interface\user_interface_networking.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,252 +18,169 @@
 
 /* ---------- globals */
 
+static c_user_interface_challenge_toast_queue g_user_interface_challenge_toast_queue;
+
 /* ---------- public code */
+
+void user_interface_challenge_toast_queue_initialize(void)
+{
+    g_user_interface_challenge_toast_queue.initialize();
+}
+
+void user_interface_challenge_toast_queue_initialize_for_new_map(void)
+{
+    user_interface_challenge_toast_queue_suppress_challenge_toasts(false);
+}
+
+void user_interface_challenge_toast_queue_dispose(void)
+{
+    g_user_interface_challenge_toast_queue.dispose();
+}
+
+void user_interface_challenge_toast_queue_dispose_from_old_map(void)
+{
+}
+
+void user_interface_challenge_toast_queue_update(void)
+{
+    g_user_interface_challenge_toast_queue.update();
+}
+
+void user_interface_challenge_toast_queue_suppress_challenge_toasts(bool suppress)
+{
+    g_user_interface_challenge_toast_queue.suppress_challenge_toasts(suppress);
+}
+
+void c_user_interface_challenge_toast_queue::suppress_challenge_toasts(bool suppress)
+{
+    m_suppress_challenge_toasts = suppress;
+}
+
+void user_interface_handle_challenge_progress(e_controller_index controller_index, long category_index, long challenge_index, e_challenge_set challenge_set, long current_progress, long required_progress)
+{
+    c_cui_challenge_toast_screen_reference * screen_reference = VALID_CONTROLLER(controller_index) ? user_interface_networking_get_challenge_toast_screen_reference(controller_index) : NULL;
+    if (screen_reference)
+    {
+        s_cui_challenge_toast_parameters parameters;
+        parameters.challenge_name = 0;
+        parameters.category_index = category_index;
+        parameters.challenge_index = challenge_index;
+        parameters.challenge_set = challenge_set;
+        parameters.controller_index = controller_index;
+        parameters.cookie_reward = 0;
+        parameters.current_progress = current_progress;
+        parameters.required_progress = required_progress;
+        parameters.type = _cui_challenge_toast_progress;
+        g_user_interface_challenge_toast_queue.add_challenge_toast_to_queue(&parameters);
+    }
+}
+
+void user_interface_handle_challenge_completion(e_controller_index controller_index, long category_index, long challenge_index, e_challenge_set challenge_set, long required_progress, long cookie_reward)
+{
+    c_cui_challenge_toast_screen_reference * screen_reference = VALID_CONTROLLER(controller_index) ? user_interface_networking_get_challenge_toast_screen_reference(controller_index) : NULL;
+    if (screen_reference)
+    {
+        s_cui_challenge_toast_parameters parameters;
+        parameters.challenge_name = 0;
+        parameters.category_index = category_index;
+        parameters.challenge_index = challenge_index;
+        parameters.challenge_set = challenge_set;
+        parameters.controller_index = controller_index;
+        parameters.cookie_reward = cookie_reward;
+        parameters.current_progress = required_progress;
+        parameters.required_progress = required_progress;
+        parameters.type = _cui_challenge_toast_completion;
+        g_user_interface_challenge_toast_queue.add_challenge_toast_to_queue(&parameters);
+    }
+}
+
+void user_interface_handle_challenge_disqualification(e_controller_index controller_index, long category_index, long challenge_index, e_challenge_set challenge_set)
+{
+    c_cui_challenge_toast_screen_reference * screen_reference = VALID_CONTROLLER(controller_index) ? user_interface_networking_get_challenge_toast_screen_reference(controller_index) : NULL;
+    if (screen_reference)
+    {
+        s_cui_challenge_toast_parameters parameters;
+        parameters.challenge_name = 0;
+        parameters.category_index = category_index;
+        parameters.challenge_index = challenge_index;
+        parameters.challenge_set = challenge_set;
+        parameters.controller_index = controller_index;
+        parameters.cookie_reward = 0;
+        parameters.current_progress = 0;
+        parameters.required_progress = 0;
+        parameters.type = _cui_challenge_toast_disqualification;
+        g_user_interface_challenge_toast_queue.add_challenge_toast_to_queue(&parameters);
+    }
+}
+
+void user_interface_handle_new_challenges(e_challenge_set challenge_set, bool challenges_already_received)
+{
+}
+
+void c_user_interface_challenge_toast_queue::initialize(void)
+{
+    m_suppress_challenge_toasts = false;
+}
+
+void c_user_interface_challenge_toast_queue::update(void)
+{
+    if (!m_suppress_challenge_toasts && !m_queue.empty() && (game_is_ui_shell() || !interface_is_split_screen()))
+    {
+        s_cui_challenge_toast_parameters * parameters = &m_queue.front();
+        e_controller_index controller_index = parameters->controller_index;
+        c_cui_challenge_toast_screen_reference * screen_reference = user_interface_networking_get_challenge_toast_screen_reference(controller_index);
+        if (screen_reference && !screen_reference->is_valid())
+        {
+            e_window_index window_index = user_interface_get_window_for_controller(controller_index);
+            bool window_available = window_index == _console_window
+                ? is_window_available(_console_window)
+                : is_window_available(_console_window) && is_window_available(window_index);
+            if (window_available && !window_manager_get()->get_fading() && !user_interface_networking_xbox_guide_was_active_recently())
+            {
+                parameters->challenge_name = recover_challenge_name(parameters->category_index, parameters->challenge_index);
+                cui_challenge_toast_reference_create(screen_reference, controller_index, parameters);
+                m_queue.erase(m_queue.begin());
+            }
+        }
+    }
+}
+
+void c_user_interface_challenge_toast_queue::dispose(void)
+{
+}
+
+void c_user_interface_challenge_toast_queue::add_challenge_toast_to_queue(s_cui_challenge_toast_parameters const * parameters)
+{
+    assert_decomp(parameters, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui_screens\\challenge_toast_screen\\challenge_toast_screen.cpp", 227);
+    if (!m_queue.full())
+    {
+        m_queue.push_back(*parameters);
+    }
+    else
+    {
+        generate_event(_event_warning, "ui:user_interface_challenge_toast_queue: failed to enqueue new challenge toast; no room in queue");
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+bool c_user_interface_challenge_toast_queue::is_window_available(e_window_index window_index) const
+{
+    bool result = false;
+    if (cui_screen_manager_available())
+    {
+        c_cui_screen_manager * screen_manager = cui_screen_manager_get();
+        result = !screen_manager->category_active(window_index, _cui_screen_category_2)
+            && !screen_manager->category_active(window_index, _cui_screen_category_3)
+            && !screen_manager->category_active(window_index, static_cast<e_cui_screen_category>(7))
+            && !screen_manager->category_active(window_index, static_cast<e_cui_screen_category>(8))
+            && !screen_manager->category_active(window_index, static_cast<e_cui_screen_category>(13));
+    }
+    return result;
+}
 
-// private: static unsigned int const c_user_interface_challenge_toast_queue::k_challenge_toast_queue_size; // "?k_challenge_toast_queue_size@c_user_interface_challenge_toast_queue@@0IB"
-
-// void user_interface_challenge_toast_queue_initialize(void);
-// void user_interface_challenge_toast_queue_initialize_for_new_map(void);
-// void user_interface_challenge_toast_queue_dispose(void);
-// void user_interface_challenge_toast_queue_dispose_from_old_map(void);
-// void user_interface_challenge_toast_queue_update(void);
-// void user_interface_challenge_toast_queue_suppress_challenge_toasts(bool);
-// public: void c_user_interface_challenge_toast_queue::suppress_challenge_toasts(bool);
-// void user_interface_handle_challenge_progress(enum e_controller_index, long, long, enum e_challenge_set, long, long);
-// void user_interface_handle_challenge_completion(enum e_controller_index, long, long, enum e_challenge_set, long, long);
-// void user_interface_handle_challenge_disqualification(enum e_controller_index, long, long, enum e_challenge_set);
-// void user_interface_handle_new_challenges(enum e_challenge_set, bool);
-// public: void c_user_interface_challenge_toast_queue::initialize(void);
-// public: void c_user_interface_challenge_toast_queue::update(void);
-// public: void c_user_interface_challenge_toast_queue::dispose(void);
-// public: void c_user_interface_challenge_toast_queue::add_challenge_toast_to_queue(struct s_cui_challenge_toast_parameters const *);
-// private: bool c_user_interface_challenge_toast_queue::is_window_available(enum e_window_index) const;
-// private: long c_user_interface_challenge_toast_queue::recover_challenge_name(long, long) const;
-// public: bool c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::empty(void) const;
-// public: bool c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::full(void) const;
-// public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::begin(void);
-// public: struct s_cui_challenge_toast_parameters & c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::front(void);
-// public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::data(void);
-// public: unsigned int c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::size(void) const;
-// public: void c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::push_back(struct s_cui_challenge_toast_parameters const &);
-// public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::erase(struct s_cui_challenge_toast_parameters const *);
-// private: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::get(unsigned int);
-// private: bool c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::position_valid(struct s_cui_challenge_toast_parameters const *) const;
-// public: struct s_cui_challenge_toast_parameters const * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::begin(void) const;
-// public: struct s_cui_challenge_toast_parameters const * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::end(void) const;
-// public: struct s_cui_challenge_toast_parameters const * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::data(void) const;
-// private: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::collapse(struct s_cui_challenge_toast_parameters const *, struct s_cui_challenge_toast_parameters const *);
-// public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::end(void);
-// private: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::get_mutable_iterator(struct s_cui_challenge_toast_parameters const *);
-// public: void c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::pop_back(void);
-// public: c_user_interface_challenge_toast_queue::c_user_interface_challenge_toast_queue(void);
-// public: c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>(void);
-// public: c_user_interface_challenge_toast_queue::~c_user_interface_challenge_toast_queue(void);
-// public: c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::~c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>(void);
-// public: void c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::clear(void);
-// void g_user_interface_challenge_toast_queue::`dynamic atexit destructor'(void);
-
-//void user_interface_challenge_toast_queue_initialize(void)
-//{
-//    mangled_ppc("?user_interface_challenge_toast_queue_initialize@@YAXXZ");
-//};
-
-//void user_interface_challenge_toast_queue_initialize_for_new_map(void)
-//{
-//    mangled_ppc("?user_interface_challenge_toast_queue_initialize_for_new_map@@YAXXZ");
-//};
-
-//void user_interface_challenge_toast_queue_dispose(void)
-//{
-//    mangled_ppc("?user_interface_challenge_toast_queue_dispose@@YAXXZ");
-//};
-
-//void user_interface_challenge_toast_queue_dispose_from_old_map(void)
-//{
-//    mangled_ppc("?user_interface_challenge_toast_queue_dispose_from_old_map@@YAXXZ");
-//};
-
-//void user_interface_challenge_toast_queue_update(void)
-//{
-//    mangled_ppc("?user_interface_challenge_toast_queue_update@@YAXXZ");
-//};
-
-//void user_interface_challenge_toast_queue_suppress_challenge_toasts(bool)
-//{
-//    mangled_ppc("?user_interface_challenge_toast_queue_suppress_challenge_toasts@@YAX_N@Z");
-//};
-
-//public: void c_user_interface_challenge_toast_queue::suppress_challenge_toasts(bool)
-//{
-//    mangled_ppc("?suppress_challenge_toasts@c_user_interface_challenge_toast_queue@@QAAX_N@Z");
-//};
-
-//void user_interface_handle_challenge_progress(enum e_controller_index, long, long, enum e_challenge_set, long, long)
-//{
-//    mangled_ppc("?user_interface_handle_challenge_progress@@YAXW4e_controller_index@@JJW4e_challenge_set@@JJ@Z");
-//};
-
-//void user_interface_handle_challenge_completion(enum e_controller_index, long, long, enum e_challenge_set, long, long)
-//{
-//    mangled_ppc("?user_interface_handle_challenge_completion@@YAXW4e_controller_index@@JJW4e_challenge_set@@JJ@Z");
-//};
-
-//void user_interface_handle_challenge_disqualification(enum e_controller_index, long, long, enum e_challenge_set)
-//{
-//    mangled_ppc("?user_interface_handle_challenge_disqualification@@YAXW4e_controller_index@@JJW4e_challenge_set@@@Z");
-//};
-
-//void user_interface_handle_new_challenges(enum e_challenge_set, bool)
-//{
-//    mangled_ppc("?user_interface_handle_new_challenges@@YAXW4e_challenge_set@@_N@Z");
-//};
-
-//public: void c_user_interface_challenge_toast_queue::initialize(void)
-//{
-//    mangled_ppc("?initialize@c_user_interface_challenge_toast_queue@@QAAXXZ");
-//};
-
-//public: void c_user_interface_challenge_toast_queue::update(void)
-//{
-//    mangled_ppc("?update@c_user_interface_challenge_toast_queue@@QAAXXZ");
-//};
-
-//public: void c_user_interface_challenge_toast_queue::dispose(void)
-//{
-//    mangled_ppc("?dispose@c_user_interface_challenge_toast_queue@@QAAXXZ");
-//};
-
-//public: void c_user_interface_challenge_toast_queue::add_challenge_toast_to_queue(struct s_cui_challenge_toast_parameters const *)
-//{
-//    mangled_ppc("?add_challenge_toast_to_queue@c_user_interface_challenge_toast_queue@@QAAXPBUs_cui_challenge_toast_parameters@@@Z");
-//};
-
-//private: bool c_user_interface_challenge_toast_queue::is_window_available(enum e_window_index) const
-//{
-//    mangled_ppc("?is_window_available@c_user_interface_challenge_toast_queue@@ABA_NW4e_window_index@@@Z");
-//};
-
-//private: long c_user_interface_challenge_toast_queue::recover_challenge_name(long, long) const
-//{
-//    mangled_ppc("?recover_challenge_name@c_user_interface_challenge_toast_queue@@ABAJJJ@Z");
-//};
-
-//public: bool c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBA_NXZ");
-//};
-
-//public: bool c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBA_NXZ");
-//};
-
-//public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@XZ");
-//};
-
-//public: struct s_cui_challenge_toast_parameters & c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::front(void)
-//{
-//    mangled_ppc("?front@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAAAUs_cui_challenge_toast_parameters@@XZ");
-//};
-
-//public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::data(void)
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@XZ");
-//};
-
-//public: unsigned int c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::size(void) const
-//{
-//    mangled_ppc("?size@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAIXZ");
-//};
-
-//public: void c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::push_back(struct s_cui_challenge_toast_parameters const &)
-//{
-//    mangled_ppc("?push_back@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAXABUs_cui_challenge_toast_parameters@@@Z");
-//};
-
-//public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::erase(struct s_cui_challenge_toast_parameters const *)
-//{
-//    mangled_ppc("?erase@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@PBU2@@Z");
-//};
-
-//private: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::get(unsigned int)
-//{
-//    mangled_ppc("?get@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@AAAPAUs_cui_challenge_toast_parameters@@I@Z");
-//};
-
-//private: bool c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::position_valid(struct s_cui_challenge_toast_parameters const *) const
-//{
-//    mangled_ppc("?position_valid@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@ABA_NPBUs_cui_challenge_toast_parameters@@@Z");
-//};
-
-//public: struct s_cui_challenge_toast_parameters const * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAPBUs_cui_challenge_toast_parameters@@XZ");
-//};
-
-//public: struct s_cui_challenge_toast_parameters const * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::end(void) const
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAPBUs_cui_challenge_toast_parameters@@XZ");
-//};
-
-//public: struct s_cui_challenge_toast_parameters const * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::data(void) const
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QBAPBUs_cui_challenge_toast_parameters@@XZ");
-//};
-
-//private: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::collapse(struct s_cui_challenge_toast_parameters const *, struct s_cui_challenge_toast_parameters const *)
-//{
-//    mangled_ppc("?collapse@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@AAAPAUs_cui_challenge_toast_parameters@@PBU2@0@Z");
-//};
-
-//public: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::end(void)
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAPAUs_cui_challenge_toast_parameters@@XZ");
-//};
-
-//private: struct s_cui_challenge_toast_parameters * c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::get_mutable_iterator(struct s_cui_challenge_toast_parameters const *)
-//{
-//    mangled_ppc("?get_mutable_iterator@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@AAAPAUs_cui_challenge_toast_parameters@@PBU2@@Z");
-//};
-
-//public: void c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::pop_back(void)
-//{
-//    mangled_ppc("?pop_back@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAXXZ");
-//};
-
-//public: c_user_interface_challenge_toast_queue::c_user_interface_challenge_toast_queue(void)
-//{
-//    mangled_ppc("??0c_user_interface_challenge_toast_queue@@QAA@XZ");
-//};
-
-//public: c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>(void)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAA@XZ");
-//};
-
-//public: c_user_interface_challenge_toast_queue::~c_user_interface_challenge_toast_queue(void)
-//{
-//    mangled_ppc("??1c_user_interface_challenge_toast_queue@@QAA@XZ");
-//};
-
-//public: c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::~c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>(void)
-//{
-//    mangled_ppc("??1?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAA@XZ");
-//};
-
-//public: void c_cui_static_vector<struct s_cui_challenge_toast_parameters, 8>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_cui_static_vector@Us_cui_challenge_toast_parameters@@$07@@QAAXXZ");
-//};
-
-//void g_user_interface_challenge_toast_queue::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_user_interface_challenge_toast_queue@@YAXXZ");
-//};
-
+long c_user_interface_challenge_toast_queue::recover_challenge_name(long category_index, long challenge_index) const
+{
+    s_challenge_definition const * definition = challenge_definition_try_and_get(category_index, challenge_index);
+    return definition ? definition->challenge_name : 312;
+}

@@ -8,6 +8,7 @@
 
 enum e_font_id
 {
+    _font_id_fallback = -2,
     _font_terminal = 0,
 };
 
@@ -29,6 +30,7 @@ enum e_text_drop_shadow_style
 
 /* ---------- definitions */
 
+struct utf32;
 union argb_color;
 union short_rectangle2d;
 class c_font_cache_base;
@@ -39,6 +41,12 @@ public:
     c_draw_string(void);
     virtual ~c_draw_string(void);
 
+    virtual bool draw(c_font_cache_base * font_cache, char const * string);
+    virtual bool draw(c_font_cache_base * font_cache, wchar_t const * string);
+    virtual bool draw(c_font_cache_base * font_cache, utf32 const * string);
+
+    bool draw_more(c_font_cache_base * font_cache, char const * string);
+    void set_scale(float scale);
     void set_font(e_font_id font);
     void set_color(argb_color const * color);
     void set_shadow_color(argb_color const * color);

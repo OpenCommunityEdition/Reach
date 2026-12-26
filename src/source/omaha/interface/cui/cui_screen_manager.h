@@ -34,6 +34,8 @@ public:
 
 extern c_cui_screen_manager * cui_screen_manager_get(void);
 
+extern bool cui_screen_manager_available(void);
+
 extern void cui_screen_initialize(c_cui_screen_manager * screen_manager, c_cui_screen_widget * screen_widget, s_cui_screen_parameters const * screen_parameters);
 
 /* ---------- globals */

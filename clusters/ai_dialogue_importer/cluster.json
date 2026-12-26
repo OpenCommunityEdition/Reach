@@ -1,0 +1,28 @@
+{
+  "cluster": "ai_dialogue_importer",
+  "description": "source/omaha/ai/ai_dialogue_importer.cpp (2 functions, 916B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_dialogue_importer.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_dialogue_definitions.h",
+    "src/source/omaha/ai/ai_dialogue_importer.h",
+    "src/source/omaha/units/dialogue_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_fix_dialogue_tag",
+      "symbol": "?ai_fix_dialogue_tag@@YAXJ@Z",
+      "rva": "0x84c3b7a8",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_importer.cpp"
+    },
+    {
+      "name": "ai_fix_dialogue_vocalization",
+      "symbol": "?ai_fix_dialogue_vocalization@@YAXPAUai_dialogue_definitions@@PAUs_dialogue_definition@@PAUs_tag_block@@@Z",
+      "rva": "0x84c3ba00",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_importer.cpp"
+    }
+  ]
+}

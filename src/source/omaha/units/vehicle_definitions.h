@@ -60,6 +60,15 @@ struct s_vehicle_steering_animation_definition
     float interpolation_max_angle;
 };
 
+struct s_vehicle_guardian_definition
+{
+    s_vehicle_steering_control_definition steering; // 0x00
+    physics_variable_speed speed;                  // 0x08
+    physics_variable_speed slide;                  // 0x18
+    float torque_scale;                            // 0x28
+    float anti_gravity_force_center_of_mass_z_offset; // 0x2C
+};
+
 struct s_vehicle_human_tank_definition
 {
     float forward_arc;
@@ -160,6 +169,25 @@ struct s_vehicle_alien_fighter_definition
     float dive_speed_scale;
 };
 
+struct s_vehicle_turret_definition
+{
+    enum e_flag
+    {
+        _powered_by_parent_bit = 0,
+        _idles_in_default_position_bit = 1,
+        _invert_yaw_bit = 2,
+        _invert_pitch_bit = 3,
+        _invert_elevate_bit = 4,
+        k_flag_count = 5,
+    };
+
+    c_flags_no_init<e_flag, unsigned short, k_flag_count> flags;
+    long yaw_node_name;
+    long pitch_node_name;
+    long elevate_node_name;
+    float operating_elevation_angle;
+};
+
 struct s_vehicle_physics_types
 {
     s_static_array<s_tag_block, k_vehicle_type_count> tag_blocks;
@@ -206,7 +234,11 @@ struct vehicle_definition
 
 /* ---------- prototypes */
 
+extern s_vehicle_guardian_definition const * vehicle_get_guardian_definition(long vehicle_definition_index);
+
 extern s_vehicle_revenant_definition const * vehicle_get_revenant_definition(long vehicle_definition_index);
+
+extern s_vehicle_turret_definition const * vehicle_get_turret_definition(long definition_index);
 
 /* ---------- globals */
 

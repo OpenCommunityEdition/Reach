@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void get_analytical_light_cloud_texture_parameter(float * scale, float * speed, float * direction);
+extern void fill_analytical_light_cloud_constant(union vector4d * constant, float scale, float speed, float direction);
+
 /* ---------- globals */
 
 /* ---------- public code */

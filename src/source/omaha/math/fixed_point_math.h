@@ -29,6 +29,10 @@ public:
     t_short_fixed & operator=(t_short_fixed const & source);
     t_short_fixed & operator=(int raw_input);
     bool operator==(t_short_fixed const & rhs) const;
+    bool operator==(int rhs) const
+    {
+        return raw_bits == rhs;
+    }
     bool operator!=(t_short_fixed const & rhs) const;
     bool operator>(t_short_fixed const & rhs) const;
     bool operator>(int rhs) const;

@@ -97,6 +97,8 @@ public:
         return m_flags.test(_sandbox_variant_open_channel_voice_bit);
     }
 
+    long get_label_string_count(void) const;
+    char const * get_label_string(long label_index) const;
     void set_open_channel_voice(bool enabled);
     bool get_requires_all_objects(void) const
     {

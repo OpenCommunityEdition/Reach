@@ -149,6 +149,24 @@ private:
 };
 
 template<long k_maximum_string_count, long k_buffer_size>
+class c_single_language_string_table
+{
+public:
+    long count(void) const
+    {
+        return m_string_count;
+    }
+
+    utf8 const * get(long string_index) const;
+    long find(utf8 const * string) const;
+
+private:
+    c_string_buffer<k_buffer_size> m_buffer;
+    s_static_array<short, k_maximum_string_count> m_offsets;
+    long m_string_count;
+};
+
+template<long k_maximum_string_count, long k_buffer_size>
 class c_string_table
 {
 public:

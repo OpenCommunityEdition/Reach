@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+class c_visibility_collection;
+extern c_visibility_collection * get_global_camera_collection(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

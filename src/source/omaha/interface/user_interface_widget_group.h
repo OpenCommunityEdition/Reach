@@ -42,6 +42,12 @@ struct s_pgcr_enemy_to_category_entry
     c_enum<e_campaign_metagame_bucket_class, char, 0, k_campaign_metagame_bucket_class_count, s_default_enum_string_resolver> bucket_class;
 };
 
+struct s_cui_pgcr_incident
+{
+    long incident_name;
+    long maximum_stat_count;
+};
+
 struct s_pgcr_incident
 {
     long incident_name;
@@ -65,6 +71,13 @@ struct s_user_interface_shared_globals
     union
     {
     unsigned char pad_0[0x84];
+        struct
+        {
+            float reserved_00;
+            float near_clip_plane_distance;
+            float projection_plane_distance;
+            float far_clip_plane_distance;
+        };
         struct
         {
             unsigned char pad_00[0x10];
@@ -94,6 +107,8 @@ struct s_user_interface_shared_globals
     long navigation_tab_delay;
     unsigned long navigation_tab_fast_wait;
     unsigned long navigation_tab_fast_delay;
+    unsigned char reserved_13C[0x158 - 0x13C];
+    s_tag_block pgcr_incidents;
 };
 
 struct s_gui_alert_description_design_mode_comparator

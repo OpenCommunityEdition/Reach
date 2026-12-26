@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_camera_fx_values
+{
+public:
+    float get_render_exposure(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

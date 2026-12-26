@@ -1,0 +1,61 @@
+{
+  "cluster": "ai_sector_structures",
+  "description": "source/omaha/ai/ai_sector_structures.cpp (7 functions, 868B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_sector_structures.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_sector_structures.h"
+  ],
+  "functions": [
+    {
+      "name": "valid@c_sector_ref",
+      "symbol": "?valid@c_sector_ref@@QBA_NXZ",
+      "rva": "0x838ada28",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp"
+    },
+    {
+      "name": "valid@c_hint_ref",
+      "symbol": "?valid@c_hint_ref@@QBA_NXZ",
+      "rva": "0x838adb40",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp"
+    },
+    {
+      "name": "get_hint@c_hint_ref",
+      "symbol": "?get_hint@c_hint_ref@@QBAPAUpathfinding_hint_data@@XZ",
+      "rva": "0x838adc40",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp"
+    },
+    {
+      "name": "set@c_hint_ref",
+      "symbol": "?set@c_hint_ref@@QAAXFF@Z",
+      "rva": "0x838adcd8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x85003cb8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x85003ce8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x85003d18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_sector_structures.cpp"
+    }
+  ]
+}

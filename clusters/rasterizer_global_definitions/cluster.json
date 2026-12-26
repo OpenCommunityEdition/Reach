@@ -1,0 +1,69 @@
+{
+  "cluster": "rasterizer_global_definitions",
+  "description": "source/omaha/rasterizer/rasterizer_global_definitions.cpp (8 functions, 728B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_global_definitions.h",
+    "src/source/omaha/render/render_blurs.h"
+  ],
+  "functions": [
+    {
+      "name": "get_explicit_shader_name@c_rasterizer_globals",
+      "symbol": "?get_explicit_shader_name@c_rasterizer_globals@@SAPBDJ@Z",
+      "rva": "0x827284d0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    },
+    {
+      "name": "rasterizer_globals_postprocess@c_rasterizer_globals",
+      "symbol": "?rasterizer_globals_postprocess@c_rasterizer_globals@@SA_NJ_N@Z",
+      "rva": "0x82728598",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    },
+    {
+      "name": "__Edefault_textures_refs_block_struct_definition_vtable_shim",
+      "symbol": "??__Edefault_textures_refs_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ea08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_textures_refs_block_struct_definition_vtable_shim",
+      "symbol": "??__Ematerial_textures_refs_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ea40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    },
+    {
+      "name": "__Eatmosphere_textures_refs_block_struct_definition_vtable_shim",
+      "symbol": "??__Eatmosphere_textures_refs_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8ea78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    },
+    {
+      "name": "__Eexplicit_shader_refs_block_struct_definition_vtable_shim",
+      "symbol": "??__Eexplicit_shader_refs_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8eab0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    },
+    {
+      "name": "__Erasterizer_globals_struct_definition_vtable_shim",
+      "symbol": "??__Erasterizer_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84e8eae8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_rasterizer_globals_vtable_shim",
+      "symbol": "??__Elegacy_rasterizer_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84e8eb20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_global_definitions.cpp"
+    }
+  ]
+}

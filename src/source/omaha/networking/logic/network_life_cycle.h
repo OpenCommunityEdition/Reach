@@ -179,6 +179,16 @@ struct s_network_session_find_host_results;
 
 struct s_matchmaking_search_party_properties;
 
+struct s_network_session_status_data_player
+{
+    unsigned char m_pad_00;
+    s_player_identifier player_identifier; // 0x01
+    unsigned char m_pad_09[0x30 - 0x09];
+    unsigned __int64 xuid; // 0x30
+    unsigned char m_pad_38[0xF8 - 0x38];
+};
+typedef char s_network_session_status_data_player_size_check[sizeof(s_network_session_status_data_player) == 0xF8 ? 1 : -1];
+
 struct s_network_session_status_data_game_details
 {
     unsigned char m_pad_00[2];                                                              // 0x00
@@ -187,7 +197,17 @@ struct s_network_session_status_data_game_details
     unsigned char m_pad_07[3];                                                              // 0x07
     s_transport_session_description description;                                            // 0x0A
     unsigned char m_pad_46[0x58 - 0x46];                                                    // 0x46
+    union
+    {
     unsigned __int64 m_optional_game_details[(0x1078 - 0x58) / sizeof(unsigned __int64)];   // 0x58
+        struct
+        {
+            unsigned char m_pad_58[0x7A - 0x58];
+            short player_count; // 0x7A
+            unsigned char m_pad_7C[0x80 - 0x7C];
+            s_static_array<s_network_session_status_data_player, k_network_maximum_players_per_session> players; // 0x80
+        };
+    };
 };
 
 struct s_network_session_status_data

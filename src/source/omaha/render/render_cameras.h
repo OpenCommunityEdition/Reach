@@ -7,6 +7,8 @@
 #include "omaha\math\integer_math.h"
 #include "omaha\math\real_math.h"
 
+#include "omaha\render\camera_fx_settings.h"
+
 /* ---------- definitions */
 
 struct render_camera
@@ -43,12 +45,28 @@ struct render_projection
     vector2d world_to_screen_size; // 0xB8
 };
 
+struct s_window_game_state
+{
+    unsigned char m_reserved_00[0xDC];
+    c_camera_fx_values m_camera_fx_values;
+};
+
 class c_player_view
 {
 public:
+    static unsigned long last_static_instance_bsp_mask;
     static c_player_view * get_global_player_view(long player_window_index);
 
+    union
+    {
     unsigned char pad0[0xA24];
+        struct
+        {
+            unsigned char m_reserved_00[4];
+            s_window_game_state * m_window_game_state;
+            float m_render_exposure;
+        };
+    };
     float m_camera_move_distance;
 };
 

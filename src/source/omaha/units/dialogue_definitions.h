@@ -8,6 +8,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    DIALOGUE_DEFINITION_TAG = 'udlg',
+};
+
 /* ---------- definitions */
 
 struct s_vocalization_sound_v1
@@ -59,6 +64,8 @@ public:
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern s_tag_block_definition sound_references_block;
 
 /* ---------- public code */
 

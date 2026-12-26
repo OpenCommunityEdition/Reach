@@ -95,6 +95,7 @@ public:
     void resize_fill(long new_count, long fill);
     long grow(long add_count);
     long grow_fill(long add_count, long fill);
+    t_type & new_element(void);
     long new_element_index(void);
     long append(t_type const & element);
     void append(t_type const * source, long add_count);
@@ -213,6 +214,12 @@ long array_template<t_type>::grow_fill(long add_count, long fill)
     resize_fill(count + add_count, fill);
 
     return old_count;
+}
+
+template<typename t_type>
+t_type & array_template<t_type>::new_element(void)
+{
+    return element(new_element_index());
 }
 
 template<typename t_type>

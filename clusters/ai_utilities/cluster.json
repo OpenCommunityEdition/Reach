@@ -1,0 +1,146 @@
+{
+  "cluster": "ai_utilities",
+  "description": "source/omaha/ai/ai_utilities.cpp (18 functions, 10696B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_utilities.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_utilities.h",
+    "src/source/omaha/ai/cs_scenario_definitions.h",
+    "src/source/omaha/ai/sector.h",
+    "src/source/omaha/ai/squad_definitions.h",
+    "src/source/omaha/ai/squads.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h",
+    "src/source/omaha/tag_files/string_ids.h"
+  ],
+  "functions": [
+    {
+      "name": "create_runtime_point_set",
+      "symbol": "?create_runtime_point_set@@YA_NPBD@Z",
+      "rva": "0x839378a8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "add_runtime_point_to_set",
+      "symbol": "?add_runtime_point_to_set@@YA_NPBD0MMMM@Z",
+      "rva": "0x83937988",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "add_runtime_point_to_set_from_camera",
+      "symbol": "?add_runtime_point_to_set_from_camera@@YA_NPBD0MM@Z",
+      "rva": "0x83937d70",
+      "size_bytes": 1184,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "add_spawn_point_to_squad_from_pointref",
+      "symbol": "?add_spawn_point_to_squad_from_pointref@@YA_NPBD0JJ@Z",
+      "rva": "0x83938210",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "add_spawn_point_to_squad_from_camera",
+      "symbol": "?add_spawn_point_to_squad_from_camera@@YA_NPBD0JM@Z",
+      "rva": "0x83938328",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "add_spawn_point_to_squad",
+      "symbol": "?add_spawn_point_to_squad@@YA_NPBD0JPBTreal_point3d@@@Z",
+      "rva": "0x839384c8",
+      "size_bytes": 704,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "create_runtime_squad",
+      "symbol": "?create_runtime_squad@@YA_NPBD@Z",
+      "rva": "0x83938788",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "add_cell_to_runtime_squad",
+      "symbol": "?add_cell_to_runtime_squad@@YAJPBDJ@Z",
+      "rva": "0x839389c0",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "set_squad_team_index",
+      "symbol": "?set_squad_team_index@@YA_NPBDF@Z",
+      "rva": "0x83938d18",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "set_spawn_point_variants",
+      "symbol": "?set_spawn_point_variants@@YA_NJJJ@Z",
+      "rva": "0x83938f50",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "get_squad_cell_count",
+      "symbol": "?get_squad_cell_count@@YAJPBD@Z",
+      "rva": "0x839392e8",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "set_cell_spawn_count",
+      "symbol": "?set_cell_spawn_count@@YA_NPBDJJ@Z",
+      "rva": "0x83939400",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "set_spawn_point_weapons",
+      "symbol": "?set_spawn_point_weapons@@YA_NJJJ@Z",
+      "rva": "0x83939658",
+      "size_bytes": 1592,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "set_spawn_point_vehicle",
+      "symbol": "?set_spawn_point_vehicle@@YA_NJJ@Z",
+      "rva": "0x83939c90",
+      "size_bytes": 1172,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_squad_flags@@K$08Us_default_enum_string_resolver@@@@QAAXW4e_squad_flags@@_N@Z",
+      "rva": "0x8393a128",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x85008b00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x85008b30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x85008b60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_utilities.cpp"
+    }
+  ]
+}

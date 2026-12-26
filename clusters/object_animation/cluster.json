@@ -1,0 +1,221 @@
+{
+  "cluster": "object_animation",
+  "description": "source/omaha/objects/object_animation.cpp (29 functions, 10292B .text)",
+  "tus": [
+    "src/source/omaha/objects/object_animation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_graph.h",
+    "src/source/omaha/animations/animation_manager.h",
+    "src/source/omaha/animations/mixing_board/channels/animation_channel.h",
+    "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.h",
+    "src/source/omaha/math/fixed_point_math.h",
+    "src/source/omaha/objects/object_animation.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "object_animation_update_data_driven_mixing_board",
+      "symbol": "?object_animation_update_data_driven_mixing_board@@YAXJPBVc_animation_manager@@V?$c_enum@W4e_mixing_board_indices@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82c711b0",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_update_data_driven_blend_screen",
+      "symbol": "?object_animation_update_data_driven_blend_screen@@YAXJPBVc_animation_manager@@PAVc_pose_blend_channel@@@Z",
+      "rva": "0x82c71480",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_update_data_driven_function_overlay",
+      "symbol": "?object_animation_update_data_driven_function_overlay@@YAXJPBVc_animation_manager@@PAVc_animation_channel@@P6AXPBUs_animation_event_data@@J@ZJ@Z",
+      "rva": "0x82c71760",
+      "size_bytes": 1044,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "set_playback_speed@c_animation_channel",
+      "symbol": "?set_playback_speed@c_animation_channel@@QAAXM@Z",
+      "rva": "0x82c71b78",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_set_target_object",
+      "symbol": "?object_animation_capture_set_target_object@@YAXJ@Z",
+      "rva": "0x82c71c28",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_set_target_player",
+      "symbol": "?object_animation_capture_set_target_player@@YAXJ@Z",
+      "rva": "0x82c71c40",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_set_target_input_user",
+      "symbol": "?object_animation_capture_set_target_input_user@@YAXW4e_input_user_index@@@Z",
+      "rva": "0x82c71d40",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_set_file_name",
+      "symbol": "?object_animation_capture_set_file_name@@YAXPBD@Z",
+      "rva": "0x82c71e00",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_set_origin_name",
+      "symbol": "?object_animation_capture_set_origin_name@@YAXJ@Z",
+      "rva": "0x82c71e40",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_start_recording",
+      "symbol": "?object_animation_capture_start_recording@@YAXXZ",
+      "rva": "0x82c720c0",
+      "size_bytes": 860,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_begin_file",
+      "symbol": "?object_animation_capture_begin_file@@YA_NXZ",
+      "rva": "0x82c72420",
+      "size_bytes": 860,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_record_frame",
+      "symbol": "?object_animation_capture_record_frame@@YAXXZ",
+      "rva": "0x82c72780",
+      "size_bytes": 2100,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_get_cutscene_flag_origin",
+      "symbol": "?object_animation_capture_get_cutscene_flag_origin@@YA_NPATreal_point3d@@@Z",
+      "rva": "0x82c72fb8",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_stop_recording",
+      "symbol": "?object_animation_capture_stop_recording@@YAXXZ",
+      "rva": "0x82c731f0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "object_animation_capture_end_file",
+      "symbol": "?object_animation_capture_end_file@@YAXXZ",
+      "rva": "0x82c73440",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_animation_function_overlay_flags@@K$00Us_default_enum_string_resolver@@@@QBA_NW4e_animation_function_overlay_flags@@@Z",
+      "rva": "0x82c735e0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_animation_function_overlay_flags@@K$00Us_default_enum_string_resolver@@@@SA_NW4e_animation_function_overlay_flags@@@Z",
+      "rva": "0x82c73688",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_animation_function_overlay_flags@@K$00Us_default_enum_string_resolver@@@@CAKW4e_animation_function_overlay_flags@@@Z",
+      "rva": "0x82c736d0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x82c736f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f306b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f306e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f30710",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f30878",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f308a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f308d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f30908",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f30938",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f30968",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f30998",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/object_animation.cpp"
+    }
+  ]
+}

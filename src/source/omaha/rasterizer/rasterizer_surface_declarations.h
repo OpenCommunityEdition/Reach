@@ -9,6 +9,8 @@
 enum e_surface
 {
     _surface_none = -1,
+    _surface_depth_stencil = 8,
+    _surface_normal = 28,
 };
 
 /* ---------- definitions */

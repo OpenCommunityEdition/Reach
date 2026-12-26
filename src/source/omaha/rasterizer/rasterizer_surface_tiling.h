@@ -11,6 +11,15 @@
 class c_surface_tiling
 {
 public:
+    static void force_4x_msaa_enable(bool enable)
+    {
+        g_tiling_force_4x_msaa = enable;
+    }
+
+    static void update_tiling_configuration(void);
+
+    static bool g_tiling_force_4x_msaa;
+
     static bool get_is_tiling_bracket_active(void);
 };
 

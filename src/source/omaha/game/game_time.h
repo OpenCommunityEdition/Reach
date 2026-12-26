@@ -17,6 +17,7 @@ extern float game_seconds_to_ticks_real(float seconds);
 extern bool game_time_initialized(void);
 extern bool game_time_get_paused(void);
 extern float game_time_get_speed(void);
+extern void game_time_set_speed(float speed);
 extern float game_tick_length(void);
 extern long game_tick_rate(void);
 extern long game_ticks_to_seconds_ceil(long ticks);

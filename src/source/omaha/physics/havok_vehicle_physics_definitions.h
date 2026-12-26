@@ -33,11 +33,18 @@ struct s_anti_gravity_point_definition
     c_global_material_type runtime_global_material_type; // 0x2C
     short runtime_damage_source_region_index;       // 0x2E
     long damage_source_region_name;                 // 0x30
+    union
+    {
+        struct
+        {
     float default_state_error;                      // 0x34
     float minor_damage_error;                       // 0x38
     float medium_damage_error;                      // 0x3C
     float major_damage_error;                       // 0x40
     float destroyed_state_error;                    // 0x44
+        };
+        float damage_error[5];
+    };
 };
 
 struct s_friction_point_definition

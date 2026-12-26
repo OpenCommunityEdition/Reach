@@ -1,0 +1,128 @@
+{
+  "cluster": "vehicle_type_guardian",
+  "description": "source/omaha/units/vehicle_type_guardian.cpp (16 functions, 3536B .text)",
+  "tus": [
+    "src/source/omaha/units/vehicle_type_guardian.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_vehicle_physics.h",
+    "src/source/omaha/physics/havok_vehicle_physics_definitions.h",
+    "src/source/omaha/units/vehicle_auto_turret.h",
+    "src/source/omaha/units/vehicle_definitions.h",
+    "src/source/omaha/units/vehicle_type_guardian.h"
+  ],
+  "functions": [
+    {
+      "name": "reset@c_vehicle_type_guardian",
+      "symbol": "?reset@c_vehicle_type_guardian@@QAAXJ@Z",
+      "rva": "0x82ce5c80",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "update_control@c_vehicle_type_guardian",
+      "symbol": "?update_control@c_vehicle_type_guardian@@QAAXJ@Z",
+      "rva": "0x82ce5cc0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "should_override_deactivation@c_vehicle_type_guardian",
+      "symbol": "?should_override_deactivation@c_vehicle_type_guardian@@QAA_NJ@Z",
+      "rva": "0x82ce5d78",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "deplete_function_variables@c_vehicle_type_guardian",
+      "symbol": "?deplete_function_variables@c_vehicle_type_guardian@@QAAXJ@Z",
+      "rva": "0x82ce5df8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "update_physics@c_vehicle_type_guardian",
+      "symbol": "?update_physics@c_vehicle_type_guardian@@QAAXJPAUs_havok_vehicle_physics_instance@@@Z",
+      "rva": "0x82ce5e28",
+      "size_bytes": 2356,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "kills_riders_at_terminal_velocity@c_vehicle_type_guardian",
+      "symbol": "?kills_riders_at_terminal_velocity@c_vehicle_type_guardian@@SA_NXZ",
+      "rva": "0x82ce6760",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "physics_disabled@c_vehicle_type_guardian",
+      "symbol": "?physics_disabled@c_vehicle_type_guardian@@QAA_NJ@Z",
+      "rva": "0x82ce6768",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "vector_is_upsides_down@c_vehicle_type_guardian",
+      "symbol": "?vector_is_upsides_down@c_vehicle_type_guardian@@QAA_NJPBTvector3d@@@Z",
+      "rva": "0x82ce67b0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "compute_function_value@c_vehicle_type_guardian",
+      "symbol": "?compute_function_value@c_vehicle_type_guardian@@QAA_NJJPAMPA_N@Z",
+      "rva": "0x82ce67c8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "get_type_definition@c_vehicle_type_guardian",
+      "symbol": "?get_type_definition@c_vehicle_type_guardian@@CAPBUs_vehicle_guardian_definition@@J@Z",
+      "rva": "0x82ce67e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "handle_deleted_object@c_vehicle_type_guardian",
+      "symbol": "?handle_deleted_object@c_vehicle_type_guardian@@QAAXJJ@Z",
+      "rva": "0x82ce6830",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "__Ek_quarter_circle",
+      "symbol": "??__Ek_quarter_circle@@YAXXZ",
+      "rva": "0x84f39760",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f39778",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f397a8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f397d8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84f39940",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/vehicle_type_guardian.cpp"
+    }
+  ]
+}

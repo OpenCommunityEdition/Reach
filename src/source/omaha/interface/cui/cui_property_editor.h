@@ -25,7 +25,12 @@ enum e_cui_property_type
     k_cui_property_type_count,
 };
 
+#include "omaha\math\color_math.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- definitions */
+
+class c_cui_component;
 
 struct s_cui_property_value
 {
@@ -38,6 +43,9 @@ struct s_cui_property_value
         float real_value;
         long string_id_value;
         unsigned char storage[16];
+        c_cui_component * component_ptr_value;
+        s_tag_reference tag_reference_value;
+        argb_color argb_color_value;
     };
 };
 

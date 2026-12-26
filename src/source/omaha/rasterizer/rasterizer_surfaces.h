@@ -74,12 +74,14 @@ class c_render_surfaces_interface
 {
 public:
     static c_render_surface * get_render_surface(e_surface surface);
+    static c_render_surface * get_surface_default(e_surface surface);
 };
 
 class c_surface
 {
 public:
     static long get_surface_width(e_surface surface);
+    static void set(long target_index, e_surface surface);
     static long get_surface_height(e_surface surface);
 };
 

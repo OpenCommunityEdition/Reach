@@ -21,10 +21,13 @@ enum e_controller_monitor_flags
 
 /* ---------- definitions */
 
+enum e_window_index;
+
 class c_controller_interface
 {
 public:
     bool in_use(void) const;
+    unsigned __int64 get_hash_bits(long bit_count);
     e_output_user_index get_output_user_index(void) const;
     bool is_signed_in_to_live(void) const;
     bool is_signed_in_to_machine(void) const;
@@ -78,6 +81,8 @@ private:
 extern e_controller_index controller_get_first_signed_in_controller_with_real_profile(void);
 
 extern c_controller_interface * controller_get(e_controller_index controller_index);
+extern e_controller_index controller_index_from_output_user_index(e_output_user_index user_index);
+extern e_window_index controller_get_game_render_window(e_controller_index controller_index);
 extern e_controller_index get_controller_index_from_xuid(unsigned __int64 player_xuid);
 extern bool controller_change_notification_register(c_controller_monitor * controller_monitor);
 extern bool controller_change_notification_unregister(c_controller_monitor * controller_monitor);

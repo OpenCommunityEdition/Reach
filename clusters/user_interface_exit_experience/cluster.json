@@ -1,0 +1,221 @@
+{
+  "cluster": "user_interface_exit_experience",
+  "description": "source/omaha/interface/user_interface_exit_experience.cpp (29 functions, 7488B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_exit_experience.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/gui_location_manager.h",
+    "src/source/omaha/interface/user_interface_exit_experience.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/main/levels.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_exit_experience_initialize",
+      "symbol": "?user_interface_exit_experience_initialize@@YAXXZ",
+      "rva": "0x849849d8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_dispose",
+      "symbol": "?user_interface_exit_experience_dispose@@YAXXZ",
+      "rva": "0x849849f8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_initialize_for_new_map",
+      "symbol": "?user_interface_exit_experience_initialize_for_new_map@@YAXXZ",
+      "rva": "0x84984a00",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_dispose_from_old_map",
+      "symbol": "?user_interface_exit_experience_dispose_from_old_map@@YAXXZ",
+      "rva": "0x84984a50",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_update",
+      "symbol": "?user_interface_exit_experience_update@@YAXXZ",
+      "rva": "0x84984a58",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_notify_challenge_completed",
+      "symbol": "?user_interface_exit_experience_notify_challenge_completed@@YAXW4e_controller_index@@JJJ@Z",
+      "rva": "0x84984a60",
+      "size_bytes": 580,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_notify_auto_display",
+      "symbol": "?user_interface_exit_experience_notify_auto_display@@YAXXZ",
+      "rva": "0x84984ca8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_notify_achievement_achieved",
+      "symbol": "?user_interface_exit_experience_notify_achievement_achieved@@YAXW4e_controller_index@@@Z",
+      "rva": "0x84984cc0",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "user_interface_exit_experience_state_get",
+      "symbol": "?user_interface_exit_experience_state_get@@YAPBUs_exit_experience_result@@XZ",
+      "rva": "0x84984de0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "exit_experience_commendation_sort_proc",
+      "symbol": "?exit_experience_commendation_sort_proc@@YAHPBX0@Z",
+      "rva": "0x84984e18",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "exit_experience_challenge_sort_proc",
+      "symbol": "?exit_experience_challenge_sort_proc@@YAHPBX0@Z",
+      "rva": "0x84984ef8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "exit_experience_state_clear",
+      "symbol": "?exit_experience_state_clear@@YAXXZ",
+      "rva": "0x84984fd8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "exit_experience_state_init",
+      "symbol": "?exit_experience_state_init@@YAXXZ",
+      "rva": "0x84984ff8",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "exit_experience_state_finalize",
+      "symbol": "?exit_experience_state_finalize@@YA_NXZ",
+      "rva": "0x84985258",
+      "size_bytes": 2556,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "set_show_postgame_stats_upon_lobby_entrance@c_gui_location_manager",
+      "symbol": "?set_show_postgame_stats_upon_lobby_entrance@c_gui_location_manager@@QAAX_N@Z",
+      "rva": "0x84985c58",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "exit_experience_state_award_achievements",
+      "symbol": "?exit_experience_state_award_achievements@@YAXXZ",
+      "rva": "0x84985c70",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "s_user_interface_exit_experience_globals_ctor",
+      "symbol": "??0s_user_interface_exit_experience_globals@@QAA@XZ",
+      "rva": "0x84985d38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "s_exit_experience_result_ctor",
+      "symbol": "??0s_exit_experience_result@@QAA@XZ",
+      "rva": "0x84985d68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8503b110",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8503b1b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8503b1e0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8503b3c0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8503b3d8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8503b758",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8503b888",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8503b8a0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8503b910",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8503b9d8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    },
+    {
+      "name": "__Eg_user_interface_exit_experience_globals",
+      "symbol": "??__Eg_user_interface_exit_experience_globals@@YAXXZ",
+      "rva": "0x8503bab8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_exit_experience.cpp"
+    }
+  ]
+}

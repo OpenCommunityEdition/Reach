@@ -1,0 +1,27 @@
+{
+  "cluster": "render_cloud",
+  "description": "source/graphicslib/render_cloud.cpp (2 functions, 516B .text)",
+  "tus": [
+    "src/source/graphicslib/render_cloud.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/render_cloud.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "get_analytical_light_cloud_texture_parameter",
+      "symbol": "?get_analytical_light_cloud_texture_parameter@@YAXPAM00@Z",
+      "rva": "0x82799b08",
+      "size_bytes": 212,
+      "tu_file": "src/source/graphicslib/render_cloud.cpp"
+    },
+    {
+      "name": "fill_analytical_light_cloud_constant",
+      "symbol": "?fill_analytical_light_cloud_constant@@YAXPATvector4d@@MMM@Z",
+      "rva": "0x82799be0",
+      "size_bytes": 304,
+      "tu_file": "src/source/graphicslib/render_cloud.cpp"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "cluster": "rasterizer_cache_file_globals",
+  "description": "source/omaha/rasterizer/rasterizer_cache_file_globals.cpp (3 functions, 404B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_cache_file_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_cache_file_globals.h",
+    "src/source/omaha/rasterizer/rasterizer_textures.h"
+  ],
+  "functions": [
+    {
+      "name": "rasterizer_cache_file_globals_allocate_texture_header",
+      "symbol": "?rasterizer_cache_file_globals_allocate_texture_header@@YA?AVc_rasterizer_texture_ref@@PAVc_cache_file_global_tag_registry@@@Z",
+      "rva": "0x84c092c0",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_cache_file_globals.cpp"
+    },
+    {
+      "name": "__Erasterizer_cache_file_globals_struct_definition_vtable_shim",
+      "symbol": "??__Erasterizer_cache_file_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106bb0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_cache_file_globals.cpp"
+    },
+    {
+      "name": "__Elegacy_rasterizer_cache_file_globals_vtable_shim",
+      "symbol": "??__Elegacy_rasterizer_cache_file_globals_vtable_shim@@YAXXZ",
+      "rva": "0x85106be8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_cache_file_globals.cpp"
+    }
+  ]
+}

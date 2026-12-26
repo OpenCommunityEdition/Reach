@@ -13,16 +13,61 @@ enum
     RASTERIZER_GLOBALS_TAG = 'rasg'
 };
 
+enum e_global_bitmap_flags
+{
+    _global_bitmap_dont_load_by_default_bit = 0,
+};
+
 /* ---------- definitions */
+
+struct s_global_bitmaps
+{
+    long options;
+    s_tag_reference bitmap;
+};
 
 class c_rasterizer_globals
 {
 public:
+    struct s_explicit_shader
+    {
+        long name;
+        s_tag_reference vertex_shader;
+        s_tag_reference pixel_shader;
+    };
+
+    s_explicit_shader const * get_explicit_shaders(long shader_index) const;
+    static char const * get_explicit_shader_name(long shader_index);
+    static bool rasterizer_globals_postprocess(long tag_index, bool new_tag);
+
     s_tag_reference const * get_default_performance_throttles_ref(void) const;
 
 private:
+    union
+    {
     unsigned char m_pad_00[0x58];
+        struct
+        {
+            s_tag_block m_default_bitmaps;
+            s_tag_block m_material_textures;
+            s_tag_reference m_default_vertex_shader;
+            s_tag_reference m_default_pixel_shader;
+            s_tag_block m_explicit_shaders;
+            s_tag_block m_atmosphere_lookup_tables;
+            long m_max_vs_gprs;
+            long m_max_ps_gprs;
+        };
+    };
     s_tag_reference m_default_performance_throttles;
+    s_tag_reference m_vision_mode_settings;
+    s_tag_reference m_cheap_particle_type_library;
+    s_tag_reference m_emblem_library;
+    float m_max_blur;
+    float m_blur_scale;
+    float m_center_falloff_x;
+    float m_center_falloff_y;
+    float m_expected_dt;
+    float m_cheap_albedo_blend;
 };
 
 /* ---------- prototypes */

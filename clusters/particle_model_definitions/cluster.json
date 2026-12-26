@@ -1,0 +1,56 @@
+{
+  "cluster": "particle_model_definitions",
+  "description": "source/omaha/effects/particle_model_definitions.cpp (6 functions, 1088B .text)",
+  "tus": [
+    "src/source/omaha/effects/particle_model_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/particle_model_definitions.h",
+    "src/source/omaha/geometry/geometry_definitions.h",
+    "src/source/omaha/render/render_mesh.h"
+  ],
+  "functions": [
+    {
+      "name": "get_has_mesh@c_particle_model_definition",
+      "symbol": "?get_has_mesh@c_particle_model_definition@@QBA_NXZ",
+      "rva": "0x82ed4008",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/effects/particle_model_definitions.cpp"
+    },
+    {
+      "name": "get_bounding_radius@c_particle_model_definition",
+      "symbol": "?get_bounding_radius@c_particle_model_definition@@QBAMXZ",
+      "rva": "0x82ed40e0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/effects/particle_model_definitions.cpp"
+    },
+    {
+      "name": "set_vertex_stream@c_particle_model_definition",
+      "symbol": "?set_vertex_stream@c_particle_model_definition@@QBAXXZ",
+      "rva": "0x82ed4290",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/effects/particle_model_definitions.cpp"
+    },
+    {
+      "name": "__Egpu_data_struct_vtable_shim",
+      "symbol": "??__Egpu_data_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f57a88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle_model_definitions.cpp"
+    },
+    {
+      "name": "__Eparticle_model_struct_definition_vtable_shim",
+      "symbol": "??__Eparticle_model_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f57ac0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle_model_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_particle_model_vtable_shim",
+      "symbol": "??__Elegacy_particle_model_vtable_shim@@YAXXZ",
+      "rva": "0x84f57af8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/particle_model_definitions.cpp"
+    }
+  ]
+}

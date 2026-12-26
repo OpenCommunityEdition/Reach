@@ -1,0 +1,61 @@
+{
+  "cluster": "cui_screen_pipe",
+  "description": "source/omaha/interface/cui/cui_screen_pipe.cpp (7 functions, 956B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_screen_pipe.h"
+  ],
+  "functions": [
+    {
+      "name": "connect@c_cui_screen_pipe_endpoint",
+      "symbol": "?connect@c_cui_screen_pipe_endpoint@@SA_NPAV1@0@Z",
+      "rva": "0x8495a830",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+    },
+    {
+      "name": "acquire_pipe@c_cui_screen_pipe_endpoint",
+      "symbol": "?acquire_pipe@c_cui_screen_pipe_endpoint@@AAAXXZ",
+      "rva": "0x8495a950",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+    },
+    {
+      "name": "release_pipe@c_cui_screen_pipe_endpoint",
+      "symbol": "?release_pipe@c_cui_screen_pipe_endpoint@@AAAXXZ",
+      "rva": "0x8495a9e0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+    },
+    {
+      "name": "ui_track_delete@Vc_cui_screen_pipe",
+      "symbol": "??$ui_track_delete@Vc_cui_screen_pipe@@@@YAXPAVc_cui_screen_pipe@@@Z",
+      "rva": "0x8495aa88",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+    },
+    {
+      "name": "increment_reference_count@c_cui_screen_pipe",
+      "symbol": "?increment_reference_count@c_cui_screen_pipe@@AAAJXZ",
+      "rva": "0x8495ab18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+    },
+    {
+      "name": "decrement_reference_count@c_cui_screen_pipe",
+      "symbol": "?decrement_reference_count@c_cui_screen_pipe@@AAAJXZ",
+      "rva": "0x8495ab40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+    },
+    {
+      "name": "connect@c_cui_screen_pipe_endpoint",
+      "symbol": "?connect@c_cui_screen_pipe_endpoint@@QAAXPAVc_cui_screen_pipe@@@Z",
+      "rva": "0x8495ab68",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_pipe.cpp"
+    }
+  ]
+}

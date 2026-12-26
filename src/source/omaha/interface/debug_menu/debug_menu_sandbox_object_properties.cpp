@@ -1,436 +1,330 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\debug_menu\\debug_menu_sandbox_object_properties.cpp"
+
 /* ---------- headers */
 
 #include "omaha\interface\debug_menu\debug_menu_sandbox_object_properties.h"
 
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game_engine_sandbox_traits.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\scenario\scenario_map_variant_action.h"
+
 /* ---------- constants */
 
-/* ---------- definitions */
+float const s_shape_dimension_type_traits::k_minimum_value = 0.0f;
+float const s_shape_dimension_type_traits::k_maximum_value = 100.0f;
+float const s_shape_dimension_type_traits::k_increment = 0.5f;
+float const s_shape_dimension_type_traits::k_large_increment = 5.0f;
 
 /* ---------- prototypes */
 
+long find_current_filter_index(char const * label_string);
+
 /* ---------- globals */
+
+static char const * g_sandbox_physics_mode_strings[] =
+{
+    "normal",
+    "fixed",
+    "phased"
+};
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static float const s_shape_dimension_type_traits::k_minimum_value; // "?k_minimum_value@s_shape_dimension_type_traits@@2MB"
-// public: static float const s_shape_dimension_type_traits::k_maximum_value; // "?k_maximum_value@s_shape_dimension_type_traits@@2MB"
-// public: static float const s_shape_dimension_type_traits::k_increment; // "?k_increment@s_shape_dimension_type_traits@@2MB"
-// public: static float const s_shape_dimension_type_traits::k_large_increment; // "?k_large_increment@s_shape_dimension_type_traits@@2MB"
-// public: static unsigned char const t_type_traits<unsigned char>::k_minimum_value; // "?k_minimum_value@?$t_type_traits@E@@2EB"
-// public: static unsigned char const t_type_traits<unsigned char>::k_maximum_value; // "?k_maximum_value@?$t_type_traits@E@@2EB"
-// public: static unsigned char const t_type_traits<unsigned char>::k_increment; // "?k_increment@?$t_type_traits@E@@2EB"
-// public: static unsigned char const t_type_traits<unsigned char>::k_large_increment; // "?k_large_increment@?$t_type_traits@E@@2EB"
-
-// public: c_debug_menu_sandbox_object_properties::c_debug_menu_sandbox_object_properties(void);
-// public: c_debug_menu_item_type_sandbox_megalo_label::c_debug_menu_item_type_sandbox_megalo_label(class c_debug_menu *, short *);
-// public: virtual void c_debug_menu_item_type_sandbox_megalo_label::notify_selected(void);
-// protected: virtual void c_debug_menu_sandbox_object_properties::notify_left(void);
-// protected: virtual void c_debug_menu_sandbox_object_properties::notify_right(void);
-// protected: virtual void c_debug_menu_sandbox_object_properties::notify_selected(void);
-// public: void c_debug_menu_sandbox_object_properties::initialize(long, long, struct s_variant_multiplayer_object_properties_definition const *);
-// public: virtual void c_debug_menu_sandbox_object_properties::update(void);
-// public: virtual void c_debug_menu_sandbox_object_properties::render(class c_font_cache_base *, union int16_point2d const &);
-// public: virtual void c_debug_menu_sandbox_object_properties::notify_closed(void);
-// protected: virtual short c_debug_menu_sandbox_object_properties::get_num_items_to_render(void);
-// protected: void c_debug_menu_sandbox_object_properties::render_active_items(class c_font_cache_base *, union int16_point2d const &);
-// private: void c_debug_menu_sandbox_object_properties::check_for_shape_change(void);
-// private: void c_debug_menu_sandbox_object_properties::apply_properties(void);
-// public: static void s_sandbox_physics_mode_string_resolver::to_string(enum e_sandbox_physics_mode, class c_static_string<64> *);
-// public: virtual void c_debug_menu_item_type_sandbox_megalo_label::notify_left(void);
-// long find_current_filter_index(char const *);
-// public: virtual void c_debug_menu_item_type_sandbox_megalo_label::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_sandbox_megalo_label::to_string(char *, long);
-// public: long c_single_language_string_table<256, 4096>::count(void) const;
-// public: c_debug_menu_item_type_template<short, struct t_type_traits<short> >::c_debug_menu_item_type_template<short, struct t_type_traits<short> >(class c_debug_menu *, char const *, short *, bool);
-// public: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::notify_selected(void);
-// public: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::notify_left(void);
-// public: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::to_string(char *, long);
-// public: c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>(void);
-// public: c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>(enum e_sandbox_physics_mode);
-// public: enum e_sandbox_physics_mode c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::operator enum e_sandbox_physics_mode(void) const;
-// public: c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>(class c_debug_menu *, char const *, float *, bool);
-// public: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::notify_selected(void);
-// public: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::notify_left(void);
-// public: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::to_string(char *, long);
-// public: static void s_shape_dimension_type_traits::to_string(char *, long, float);
-// public: c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >(class c_debug_menu *, char const *, unsigned char *, bool);
-// public: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::notify_selected(void);
-// public: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::notify_left(void);
-// public: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::to_string(char *, long);
-// public: c_debug_menu_item_type_template<char, struct t_type_traits<char> >::c_debug_menu_item_type_template<char, struct t_type_traits<char> >(class c_debug_menu *, char const *, char *, bool);
-// public: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::notify_selected(void);
-// public: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::notify_left(void);
-// public: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::to_string(char *, long);
-// public: static void t_type_traits<char>::to_string(char *, long, char);
-// public: c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >(class c_debug_menu *, class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> *, enum e_variant_placement_flags);
-// public: virtual void c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::notify_left(void);
-// public: virtual void c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::to_string(char *, long);
-// public: static void t_type_traits<short>::to_string(char *, long, short);
-// public: static void t_type_traits<unsigned char>::to_string(char *, long, unsigned char);
-// public: void c_flags_no_init<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver>::toggle(enum e_variant_placement_flags);
-// public: c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >(class c_debug_menu *, char const *, class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> *, bool);
-// public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::notify_left(void);
-// public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::to_string(char *, long);
-// public: c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >(class c_debug_menu *, char const *, class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> *, bool);
-// public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::notify_left(void);
-// public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::to_string(char *, long);
-// public: c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >(class c_debug_menu *, char const *, class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> *, bool);
-// public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::notify_left(void);
-// public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::notify_right(void);
-// protected: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::to_string(char *, long);
-// public: class c_static_string<64> c_enum_no_init<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver>::to_string(void) const;
-// public: void c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::set_raw_value(long);
-// public: class c_static_string<64> c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::to_string(void) const;
-// public: bool c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::in_range(void) const;
-
-//public: c_debug_menu_sandbox_object_properties::c_debug_menu_sandbox_object_properties(void)
-//{
-//    mangled_ppc("??0c_debug_menu_sandbox_object_properties@@QAA@XZ");
-//};
-
-//public: c_debug_menu_item_type_sandbox_megalo_label::c_debug_menu_item_type_sandbox_megalo_label(class c_debug_menu *, short *)
-//{
-//    mangled_ppc("??0c_debug_menu_item_type_sandbox_megalo_label@@QAA@PAVc_debug_menu@@PAF@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_sandbox_megalo_label::notify_selected(void)
-//{
-//    mangled_ppc("?notify_selected@c_debug_menu_item_type_sandbox_megalo_label@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_sandbox_object_properties::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@c_debug_menu_sandbox_object_properties@@MAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_sandbox_object_properties::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@c_debug_menu_sandbox_object_properties@@MAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_sandbox_object_properties::notify_selected(void)
-//{
-//    mangled_ppc("?notify_selected@c_debug_menu_sandbox_object_properties@@MAAXXZ");
-//};
-
-//public: void c_debug_menu_sandbox_object_properties::initialize(long, long, struct s_variant_multiplayer_object_properties_definition const *)
-//{
-//    mangled_ppc("?initialize@c_debug_menu_sandbox_object_properties@@QAAXJJPBUs_variant_multiplayer_object_properties_definition@@@Z");
-//};
-
-//public: virtual void c_debug_menu_sandbox_object_properties::update(void)
-//{
-//    mangled_ppc("?update@c_debug_menu_sandbox_object_properties@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_sandbox_object_properties::render(class c_font_cache_base *, union int16_point2d const &)
-//{
-//    mangled_ppc("?render@c_debug_menu_sandbox_object_properties@@UAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z");
-//};
-
-//public: virtual void c_debug_menu_sandbox_object_properties::notify_closed(void)
-//{
-//    mangled_ppc("?notify_closed@c_debug_menu_sandbox_object_properties@@UAAXXZ");
-//};
-
-//protected: virtual short c_debug_menu_sandbox_object_properties::get_num_items_to_render(void)
-//{
-//    mangled_ppc("?get_num_items_to_render@c_debug_menu_sandbox_object_properties@@MAAFXZ");
-//};
-
-//protected: void c_debug_menu_sandbox_object_properties::render_active_items(class c_font_cache_base *, union int16_point2d const &)
-//{
-//    mangled_ppc("?render_active_items@c_debug_menu_sandbox_object_properties@@IAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z");
-//};
-
-//private: void c_debug_menu_sandbox_object_properties::check_for_shape_change(void)
-//{
-//    mangled_ppc("?check_for_shape_change@c_debug_menu_sandbox_object_properties@@AAAXXZ");
-//};
-
-//private: void c_debug_menu_sandbox_object_properties::apply_properties(void)
-//{
-//    mangled_ppc("?apply_properties@c_debug_menu_sandbox_object_properties@@AAAXXZ");
-//};
-
-//public: static void s_sandbox_physics_mode_string_resolver::to_string(enum e_sandbox_physics_mode, class c_static_string<64> *)
-//{
-//    mangled_ppc("?to_string@s_sandbox_physics_mode_string_resolver@@SAXW4e_sandbox_physics_mode@@PAV?$c_static_string@$0EA@@@@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_sandbox_megalo_label::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@c_debug_menu_item_type_sandbox_megalo_label@@UAAXXZ");
-//};
-
-//long find_current_filter_index(char const *)
-//{
-//    mangled_ppc("?find_current_filter_index@@YAJPBD@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_sandbox_megalo_label::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@c_debug_menu_item_type_sandbox_megalo_label@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_sandbox_megalo_label::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@c_debug_menu_item_type_sandbox_megalo_label@@MAAXPADJ@Z");
-//};
-
-//public: long c_single_language_string_table<256, 4096>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_single_language_string_table@$0BAA@$0BAAA@@@QBAJXZ");
-//};
-
-//public: c_debug_menu_item_type_template<short, struct t_type_traits<short> >::c_debug_menu_item_type_template<short, struct t_type_traits<short> >(class c_debug_menu *, char const *, short *, bool)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@QAA@PAVc_debug_menu@@PBDPAF_N@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::notify_selected(void)
-//{
-//    mangled_ppc("?notify_selected@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_template<short, struct t_type_traits<short> >::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_template@FU?$t_type_traits@F@@@@MAAXPADJ@Z");
-//};
-
-//public: c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>(enum e_sandbox_physics_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QAA@W4e_sandbox_physics_mode@@@Z");
-//};
-
-//public: enum e_sandbox_physics_mode c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::operator enum e_sandbox_physics_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QBA?AW4e_sandbox_physics_mode@@XZ");
-//};
-
-//public: c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>(class c_debug_menu *, char const *, float *, bool)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@QAA@PAVc_debug_menu@@PBDPAM_N@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::notify_selected(void)
-//{
-//    mangled_ppc("?notify_selected@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_template<float, struct s_shape_dimension_type_traits>::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_template@MUs_shape_dimension_type_traits@@@@MAAXPADJ@Z");
-//};
-
-//public: static void s_shape_dimension_type_traits::to_string(char *, long, float)
-//{
-//    mangled_ppc("?to_string@s_shape_dimension_type_traits@@SAXPADJM@Z");
-//};
-
-//public: c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >(class c_debug_menu *, char const *, unsigned char *, bool)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@QAA@PAVc_debug_menu@@PBDPAE_N@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::notify_selected(void)
-//{
-//    mangled_ppc("?notify_selected@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_template<unsigned char, struct t_type_traits<unsigned char> >::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_template@EU?$t_type_traits@E@@@@MAAXPADJ@Z");
-//};
-
-//public: c_debug_menu_item_type_template<char, struct t_type_traits<char> >::c_debug_menu_item_type_template<char, struct t_type_traits<char> >(class c_debug_menu *, char const *, char *, bool)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@QAA@PAVc_debug_menu@@PBDPAD_N@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::notify_selected(void)
-//{
-//    mangled_ppc("?notify_selected@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_template<char, struct t_type_traits<char> >::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_template@DU?$t_type_traits@D@@@@MAAXPADJ@Z");
-//};
-
-//public: static void t_type_traits<char>::to_string(char *, long, char)
-//{
-//    mangled_ppc("?to_string@?$t_type_traits@D@@SAXPADJD@Z");
-//};
-
-//public: c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >(class c_debug_menu *, class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> *, enum e_variant_placement_flags)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@QAA@PAVc_debug_menu@@PAV?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@W4e_variant_placement_flags@@@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_flags<class c_flags<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver> >::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_flags@V?$c_flags@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@@@MAAXPADJ@Z");
-//};
-
-//public: static void t_type_traits<short>::to_string(char *, long, short)
-//{
-//    mangled_ppc("?to_string@?$t_type_traits@F@@SAXPADJF@Z");
-//};
-
-//public: static void t_type_traits<unsigned char>::to_string(char *, long, unsigned char)
-//{
-//    mangled_ppc("?to_string@?$t_type_traits@E@@SAXPADJE@Z");
-//};
-
-//public: void c_flags_no_init<enum e_variant_placement_flags, unsigned char, 8, struct s_variant_placement_flags_string_resolver>::toggle(enum e_variant_placement_flags)
-//{
-//    mangled_ppc("?toggle@?$c_flags_no_init@W4e_variant_placement_flags@@E$07Us_variant_placement_flags_string_resolver@@@@QAAXW4e_variant_placement_flags@@@Z");
-//};
-
-//public: c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >(class c_debug_menu *, char const *, class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> *, bool)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@QAA@PAVc_debug_menu@@PBDPAV?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@_N@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver> >::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@MAAXPADJ@Z");
-//};
-
-//public: c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >(class c_debug_menu *, char const *, class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> *, bool)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@QAA@PAVc_debug_menu@@PBDPAV?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@_N@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver> >::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@@@MAAXPADJ@Z");
-//};
-
-//public: c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >(class c_debug_menu *, char const *, class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> *, bool)
-//{
-//    mangled_ppc("??0?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@QAA@PAVc_debug_menu@@PBDPAV?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@_N@Z");
-//};
-
-//public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::notify_left(void)
-//{
-//    mangled_ppc("?notify_left@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@UAAXXZ");
-//};
-
-//public: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::notify_right(void)
-//{
-//    mangled_ppc("?notify_right@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@UAAXXZ");
-//};
-
-//protected: virtual void c_debug_menu_item_type_enum<class c_enum<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver> >::to_string(char *, long)
-//{
-//    mangled_ppc("?to_string@?$c_debug_menu_item_type_enum@V?$c_enum@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@@@MAAXPADJ@Z");
-//};
-
-//public: class c_static_string<64> c_enum_no_init<enum e_multiplayer_object_boundary_shape, char, 0, 4, struct s_multiplayer_object_boundary_shape_string_resolver>::to_string(void) const
-//{
-//    mangled_ppc("?to_string@?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ");
-//};
-
-//public: void c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::set_raw_value(long)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QAAXJ@Z");
-//};
-
-//public: class c_static_string<64> c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::to_string(void) const
-//{
-//    mangled_ppc("?to_string@?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum e_sandbox_physics_mode, long, 0, 3, struct s_sandbox_physics_mode_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_sandbox_physics_mode@@J$0A@$02Us_sandbox_physics_mode_string_resolver@@@@QBA_NXZ");
-//};
-
+c_debug_menu_sandbox_object_properties::c_debug_menu_sandbox_object_properties(void) :
+    c_debug_menu(NULL, "Object Properties"),
+    m_properties(),
+    m_physics_mode(),
+    m_shape(this, "shape", &m_properties.boundary_shape, true),
+    m_radius(this, "radius", &m_properties.width_or_radius, true),
+    m_width(this, "width", &m_properties.width_or_radius, true),
+    m_top(this, "top", &m_properties.positive_height, true),
+    m_bottom(this, "bottom", &m_properties.negative_height, true),
+    m_length(this, "length", &m_properties.box_length, true)
+{
+    typedef c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver> t_team_designator;
+    typedef c_flags<e_variant_placement_flags, unsigned char, k_variant_placement_flag_count, s_variant_placement_flags_string_resolver> t_placement_flags;
+
+    add_item(new c_debug_menu_item_type_sandbox_megalo_label(this, &m_properties.megalo_label_index));
+    add_item(new c_debug_menu_item_type_enum<t_team_designator>(this, "team", &m_properties.team_designator, true));
+    add_item(new c_debug_menu_item_type_enum<c_sandbox_physics_mode>(this, "physics", &m_physics_mode, true));
+    add_item(new c_debug_menu_item_type_template<unsigned char, t_type_traits<unsigned char> >(this, "respawn rate", &m_properties.spawn_time_in_seconds, true));
+    add_item(new c_debug_menu_item_type_template<char, t_type_traits<char> >(this, "user data", &m_properties.user_data, true));
+    add_item(new c_debug_menu_item_type_template<char, t_type_traits<char> >(this, "primary change color index", &m_properties.primary_change_color_index, true));
+    add_item(new c_debug_menu_item_type_flags<t_placement_flags>(this, &m_properties.placement_flags, _variant_placement_is_shortcut_bit));
+    add_item(new c_debug_menu_item_type_flags<t_placement_flags>(this, &m_properties.placement_flags, _variant_placement_hide_unless_required_bit));
+
+    add_item(&m_shape);
+    add_item(&m_radius);
+    add_item(&m_width);
+    add_item(&m_top);
+    add_item(&m_bottom);
+    add_item(&m_length);
+}
+
+c_debug_menu_item_type_sandbox_megalo_label::c_debug_menu_item_type_sandbox_megalo_label(c_debug_menu * menu, short * label_index) :
+    c_debug_menu_item_type_template<short, t_type_traits<short> >(menu, "label", label_index, true)
+{
+}
+
+void c_debug_menu_item_type_sandbox_megalo_label::notify_selected(void)
+{
+    notify_right();
+}
+
+void c_debug_menu_sandbox_object_properties::notify_left(void)
+{
+    m_properties_changed = true;
+}
+
+void c_debug_menu_sandbox_object_properties::notify_right(void)
+{
+    m_properties_changed = true;
+}
+
+void c_debug_menu_sandbox_object_properties::notify_selected(void)
+{
+    m_properties_changed = true;
+}
+
+void c_debug_menu_sandbox_object_properties::initialize(long player_index, long object_index, s_variant_multiplayer_object_properties_definition const * properties)
+{
+    m_player_index = player_index;
+    m_object_index = object_index;
+    m_properties = *properties;
+    if (m_properties.placement_flags.test(_variant_placement_phased_bit))
+    {
+        m_physics_mode = _sandbox_physics_mode_phased;
+    }
+    else if (m_properties.placement_flags.test(_variant_placement_fixed_bit))
+    {
+        m_physics_mode = _sandbox_physics_mode_fixed;
+    }
+    else
+    {
+        m_physics_mode = _sandbox_physics_mode_normal;
+    }
+    m_properties_changed = false;
+}
+
+void c_debug_menu_sandbox_object_properties::update(void)
+{
+    c_debug_menu::update();
+    check_for_shape_change();
+    if (m_properties_changed)
+    {
+        apply_properties();
+        m_properties_changed = false;
+    }
+}
+
+void c_debug_menu_sandbox_object_properties::render(c_font_cache_base * font_cache, int16_point2d const & position)
+{
+    render_background(font_cache, position);
+    render_title(font_cache, position);
+    render_caption(font_cache, position);
+    render_global_caption(font_cache, position);
+    render_active_items(font_cache, position);
+}
+
+void c_debug_menu_sandbox_object_properties::notify_closed(void)
+{
+    apply_properties();
+}
+
+short c_debug_menu_sandbox_object_properties::get_num_items_to_render(void)
+{
+    long count = 0;
+    for (long item_index = 0; item_index < get_num_items(); item_index++)
+    {
+        c_debug_menu_item * item = get_item(static_cast<short>(item_index));
+        count += item->get_active();
+    }
+    return static_cast<short>(count);
+}
+
+void c_debug_menu_sandbox_object_properties::render_active_items(c_font_cache_base * font_cache, int16_point2d const & position)
+{
+    long active_index = 0;
+    for (short item_index = 0; item_index < get_num_items(); item_index++)
+    {
+        c_debug_menu_item * item = get_item(item_index);
+        if (item->get_active())
+        {
+            float const alpha = get_enabled() ? 0.7f : 0.1f;
+            debug_menu_draw_rect(
+                position.x,
+                static_cast<short>(position.y + get_title_height() + active_index * get_item_height() + debug_menu_get_item_indent_y()),
+                static_cast<short>(position.x + debug_menu_get_item_width()),
+                static_cast<short>(position.y + get_title_height() + (active_index + 1) * get_item_height() - 2.0f * debug_menu_get_item_indent_y()),
+                alpha,
+                item->get_background_color());
+
+            int16_point2d render_position;
+            set_point2d(&render_position, position.x, static_cast<short>(position.y + get_title_height() + active_index * get_item_height()));
+            item->render(font_cache, render_position);
+            active_index++;
+        }
+    }
+}
+
+void c_debug_menu_sandbox_object_properties::check_for_shape_change(void)
+{
+    switch (m_properties.boundary_shape)
+    {
+    case _multiplayer_object_boundary_shape_unused:
+        m_radius.set_active(false);
+        m_width.set_active(false);
+        m_top.set_active(false);
+        m_bottom.set_active(false);
+        m_length.set_active(false);
+        break;
+    case _multiplayer_object_boundary_shape_sphere:
+        m_radius.set_active(true);
+        m_width.set_active(false);
+        m_top.set_active(false);
+        m_bottom.set_active(false);
+        m_length.set_active(false);
+        break;
+    case _multiplayer_object_boundary_shape_cylinder:
+        m_radius.set_active(true);
+        m_width.set_active(false);
+        m_top.set_active(true);
+        m_bottom.set_active(true);
+        m_length.set_active(false);
+        break;
+    case _multiplayer_object_boundary_shape_box:
+        m_radius.set_active(false);
+        m_width.set_active(true);
+        m_top.set_active(true);
+        m_bottom.set_active(true);
+        m_length.set_active(true);
+        break;
+    }
+}
+
+void c_debug_menu_sandbox_object_properties::apply_properties(void)
+{
+    c_sandbox_action action;
+    switch (m_physics_mode)
+    {
+    case _sandbox_physics_mode_normal:
+        m_properties.placement_flags.set(_variant_placement_fixed_bit, false);
+        m_properties.placement_flags.set(_variant_placement_phased_bit, false);
+        break;
+    case _sandbox_physics_mode_fixed:
+        m_properties.placement_flags.set(_variant_placement_fixed_bit, true);
+        m_properties.placement_flags.set(_variant_placement_phased_bit, false);
+        break;
+    case _sandbox_physics_mode_phased:
+        m_properties.placement_flags.set(_variant_placement_fixed_bit, true);
+        m_properties.placement_flags.set(_variant_placement_phased_bit, true);
+        break;
+    }
+
+    action.construct_edit_object_properties(m_player_index, m_object_index, &m_properties);
+    action.execute();
+}
+
+void s_sandbox_physics_mode_string_resolver::to_string(e_sandbox_physics_mode value, c_static_string<64> * buffer)
+{
+    assert_tag_debug_untracked_jul_11_2011(249, (long)value >= (long)c_sandbox_physics_mode::k_minimum_value);
+    assert_tag_debug_untracked_jul_11_2011(249, (long)value < (long)c_sandbox_physics_mode::k_maximum_value_plus_one);
+    value = static_cast<e_sandbox_physics_mode>(PIN(value, 0, k_sandbox_physics_mode_count - 1));
+    buffer->set(g_sandbox_physics_mode_strings[value]);
+}
+
+void c_debug_menu_item_type_sandbox_megalo_label::notify_left(void)
+{
+    c_game_engine_sandbox_variant const * variant = current_game_variant()->get_sandbox_variant();
+    if (variant->get_label_string_count() == 0)
+    {
+        *m_value = NONE;
+    }
+    else
+    {
+        long filter_index = *m_value == NONE ? NONE : find_current_filter_index(reinterpret_cast<char const *>(game_engine_get_runtime_map_variant()->m_megalo_labels.get(*m_value)));
+        if (filter_index == NONE)
+        {
+            filter_index = variant->get_label_string_count() - 1;
+        }
+        else
+        {
+            filter_index--;
+        }
+
+        if (filter_index != NONE)
+        {
+            char const * label = variant->get_label_string(filter_index);
+            *m_value = static_cast<short>(game_engine_get_runtime_map_variant()->m_megalo_labels.find(reinterpret_cast<utf8 const *>(label)));
+        }
+        else
+        {
+            *m_value = NONE;
+        }
+    }
+}
+
+long find_current_filter_index(char const * label_string)
+{
+    c_game_engine_sandbox_variant const * sandbox_variant = current_game_variant()->get_sandbox_variant();
+    long result = NONE;
+    for (long index = 0; index < sandbox_variant->get_label_string_count(); index++)
+    {
+        char const * label = sandbox_variant->get_label_string(index);
+        if (strncmp(label_string, label, 32) == 0)
+        {
+            result = index;
+            break;
+        }
+    }
+    return result;
+}
+
+void c_debug_menu_item_type_sandbox_megalo_label::notify_right(void)
+{
+    c_game_engine_sandbox_variant const * variant = current_game_variant()->get_sandbox_variant();
+    if (variant->get_label_string_count() == 0)
+    {
+        *m_value = NONE;
+    }
+    else
+    {
+        long filter_index = *m_value == NONE ? NONE : find_current_filter_index(reinterpret_cast<char const *>(game_engine_get_runtime_map_variant()->m_megalo_labels.get(*m_value)));
+        if (filter_index == variant->get_label_string_count() - 1)
+        {
+            filter_index = NONE;
+        }
+        else
+        {
+            filter_index++;
+        }
+
+        if (filter_index != NONE)
+        {
+            char const * label = variant->get_label_string(filter_index);
+            *m_value = static_cast<short>(game_engine_get_runtime_map_variant()->m_megalo_labels.find(reinterpret_cast<utf8 const *>(label)));
+        }
+        else
+        {
+            *m_value = NONE;
+        }
+    }
+}
+
+void c_debug_menu_item_type_sandbox_megalo_label::to_string(char * buffer, long buffer_size)
+{
+    c_map_variant const * map_variant = game_engine_get_runtime_map_variant();
+    if (*m_value == NONE)
+    {
+        csnzprintf(buffer, buffer_size, "NONE");
+    }
+    else if (VALID_INDEX(*m_value, map_variant->m_megalo_labels.count()))
+    {
+        csnzprintf(buffer, buffer_size, "%s", map_variant->m_megalo_labels.get(*m_value));
+    }
+    else
+    {
+        csnzprintf(buffer, buffer_size, "INVALID");
+    }
+}

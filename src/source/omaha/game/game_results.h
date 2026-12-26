@@ -52,6 +52,14 @@ enum e_game_results_statistic
 
 /* ---------- definitions */
 
+struct s_game_results_game_description
+{
+    unsigned char m_pad_00[9];
+    bool metagame_enabled;
+    e_game_mode game_mode;
+    c_flags_no_init<e_game_skulls, unsigned long, k_game_skulls_count> active_skulls;
+};
+
 class c_bitstream;
 struct s_machine_identifier;
 
@@ -70,10 +78,21 @@ struct s_game_results_player_data
 {
     s_game_results_player_data(void);
 
+    union
+    {
+        struct
+        {
     bool exists; // 0x0
     unsigned char m_pad_001[0x30 - 0x01];
     unsigned __int64 xuid; // 0x30
     unsigned char m_pad_038[0x140 - 0x38];
+        };
+        struct
+        {
+            unsigned char m_pad_before_configuration[0x10];
+            unsigned char configuration_data[sizeof(s_player_configuration)];
+        };
+    };
 }; // 0x140
 
 struct s_game_results_player_statistics
@@ -151,7 +170,17 @@ public:
     unsigned char m_pad_00006[0x18 - 0x06];
     bool is_matchmade_game; // 0x18
     s_game_matchmaking_options matchmaking_options; // 0x1C
+    union
+    {
     unsigned char m_pad_after_matchmaking_options[0xFB08 - 0x1C - sizeof(s_game_matchmaking_options)];
+        struct
+        {
+            unsigned char m_pad_before_description[0xC8 - 0x1C - sizeof(s_game_matchmaking_options)];
+            s_game_results_game_description game_description;
+            unsigned char m_pad_before_variant[0x160 - 0xC8 - sizeof(s_game_results_game_description)];
+            unsigned char game_variant_data[sizeof(c_game_variant)];
+        };
+    };
     s_game_results_player_data players[k_maximum_players]; // 0xFB08
     unsigned char m_pad_10F08[0x110C8 - 0x10F08];
     s_game_results_player_statistics player_statistics[k_maximum_players]; // 0x110C8
@@ -160,6 +189,13 @@ public:
 struct s_damage_reporting_info;
 
 /* ---------- prototypes */
+
+extern void game_results_get_visible_model_and_team(
+    c_game_results const * results,
+    e_multiplayer_team team,
+    c_enum_no_init<e_player_model_choice, char, 0, k_player_model_choice_count> model,
+    e_multiplayer_team * visible_team,
+    c_enum_no_init<e_player_model_choice, char, 0, k_player_model_choice_count> * visible_model);
 
 extern void game_results_notify_player_indices_changed(void);
 extern void game_results_statistic_set(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);

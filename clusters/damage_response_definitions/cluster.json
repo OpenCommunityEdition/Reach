@@ -1,0 +1,342 @@
+{
+  "cluster": "damage_response_definitions",
+  "description": "source/omaha/objects/damage_response_definitions.cpp (47 functions, 2848B .text)",
+  "tus": [
+    "src/source/omaha/objects/damage_response_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/objects/damage_response_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_damage_response_directional_flash",
+      "symbol": "?postprocess_damage_response_directional_flash@@YA_NJPAX_N@Z",
+      "rva": "0x82c864a0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "c_tag_struct_vtable_ctor",
+      "symbol": "??0?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@QAA@XZ",
+      "rva": "0x82c86570",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_byte_swap_proc@c_tag_struct_vtable",
+      "symbol": "?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c865b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "byte_swap_block_proc@c_tag_struct_vtable",
+      "symbol": "?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBAXPAX@Z",
+      "rva": "0x82c865c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_postprocess_proc@c_tag_struct_vtable",
+      "symbol": "?has_postprocess_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c865f0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "postprocess_thunk@c_tag_struct_vtable",
+      "symbol": "?postprocess_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NJPAX_N@Z",
+      "rva": "0x82c86600",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_format_proc@c_tag_struct_vtable",
+      "symbol": "?has_format_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c86640",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "format_thunk@c_tag_struct_vtable",
+      "symbol": "?format_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82c86650",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_on_delete_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_delete_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c866a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "on_delete_thunk@c_tag_struct_vtable",
+      "symbol": "?on_delete_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBAXPAX@Z",
+      "rva": "0x82c866b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_on_new_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_new_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c866e8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "on_new_thunk@c_tag_struct_vtable",
+      "symbol": "?on_new_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NPAX@Z",
+      "rva": "0x82c866f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_on_copy_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_copy_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c86728",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "on_copy_thunk@c_tag_struct_vtable",
+      "symbol": "?on_copy_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NPBXPAX@Z",
+      "rva": "0x82c86738",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c86770",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "write_to_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x82c86780",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_block_does_not_exist_in_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c867d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "block_does_not_exist_in_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c867e0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_definition@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c86808",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_thunk@c_tag_struct_vtable",
+      "symbol": "?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x82c86818",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c86840",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x82c86850",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_from_disk_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NXZ",
+      "rva": "0x82c868a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "fixup_old_struct_from_disk_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_area_control_definition_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x82c868b8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_byte_swap_proc",
+      "symbol": "?call@?$s_tag_vtable_has_byte_swap_proc@Vc_area_control_definition_vtable@@@@SAXPAX@Z",
+      "rva": "0x82c86918",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_postprocess_proc",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_proc@Vc_area_control_definition_vtable@@@@SA_NJPAX_N@Z",
+      "rva": "0x82c86940",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "postprocess_proc@c_area_control_definition_vtable",
+      "symbol": "?postprocess_proc@c_area_control_definition_vtable@@SA_NJPAX_N@Z",
+      "rva": "0x82c86978",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_format_proc",
+      "symbol": "?call@?$s_tag_vtable_has_format_proc@Vc_area_control_definition_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82c869e0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_delete_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_delete_proc@Vc_area_control_definition_vtable@@@@SAXPAX@Z",
+      "rva": "0x82c86a30",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_new_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_new_proc@Vc_area_control_definition_vtable@@@@SA_NPAX@Z",
+      "rva": "0x82c86a58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "on_new_proc@c_area_control_definition_vtable",
+      "symbol": "?on_new_proc@c_area_control_definition_vtable@@SA_NPAX@Z",
+      "rva": "0x82c86a80",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_copy_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_copy_proc@Vc_area_control_definition_vtable@@@@SA_NPBXPAX@Z",
+      "rva": "0x82c86c00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_write_to_cache_file_proc",
+      "symbol": "?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_area_control_definition_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x82c86c30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_block_does_not_exist_in_cache_file",
+      "symbol": "?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_area_control_definition_vtable@@@@SA_NXZ",
+      "rva": "0x82c86c78",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_fixup_source_definition_proc",
+      "symbol": "?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_area_control_definition_vtable@@@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x82c86c98",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_area_control_definition_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x82c86cb8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_from_disk_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_area_control_definition_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x82c86d08",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f337a8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_response_directional_flash_struct_vtable_shim",
+      "symbol": "??__Edamage_response_directional_flash_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f33888",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_response_motion_sensor_ping_vtable_shim",
+      "symbol": "??__Edamage_response_motion_sensor_ping_vtable_shim@@YAXXZ",
+      "rva": "0x84f338c0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Earea_control_scalar_function_struct_vtable_shim",
+      "symbol": "??__Earea_control_scalar_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f338f8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Earea_control_scalar_object_function_struct_vtable_shim",
+      "symbol": "??__Earea_control_scalar_object_function_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f33930",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Earea_control_block_struct_struct_vtable",
+      "symbol": "??__Earea_control_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84f33968",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_response_global_sound_effect_block_struct_struct_vtable",
+      "symbol": "??__Edamage_response_global_sound_effect_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84f33990",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_response_class_block_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_response_class_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f339b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Edamage_response_definition_struct_definition_vtable_shim",
+      "symbol": "??__Edamage_response_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f339f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_damage_response_definition_vtable_shim",
+      "symbol": "??__Elegacy_damage_response_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f33a28",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/damage_response_definitions.cpp"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "cluster": "damaged_media",
+  "description": "Damaged media error handling and network session mask initializers (14 functions, 3504B .text)",
+  "tus": [
+    "src/source/omaha/interface/damaged_media.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/system/system_time.h",
+    "src/source/omaha/interface/damaged_media.h",
+    "src/source/omaha/multithreading/synchronization_spasm.h",
+    "src/source/omaha/multithreading/threads.h",
+    "src/source/omaha/networking/online/online_guide_xenon.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/shell/shell_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "damaged_media_halt_and_display_error",
+      "symbol": "?damaged_media_halt_and_display_error@@YAXPBDZZ",
+      "rva": "0x84981bb0",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "damaged_media_display_error",
+      "symbol": "?damaged_media_display_error@@YAXXZ",
+      "rva": "0x84981e90",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "damaged_media_update",
+      "symbol": "?damaged_media_update@@YAXXZ",
+      "rva": "0x84981fc0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "damaged_media_halted",
+      "symbol": "?damaged_media_halted@@YA_NXZ",
+      "rva": "0x84982050",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "damaged_media_get_global_memory",
+      "symbol": "?damaged_media_get_global_memory@@YA_NPAKPAPBX@Z",
+      "rva": "0x84982060",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85039e68",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85039f08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85039f38",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8503a118",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8503a130",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8503a4b0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8503a5e0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8503a5f8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8503a668",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/damaged_media.cpp"
+    }
+  ]
+}

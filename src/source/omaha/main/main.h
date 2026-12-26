@@ -26,6 +26,7 @@ private:
 /* ---------- prototypes */
 
 extern void main_deactivate_cinematic_zone(long cinematic_zone_index);
+extern void main_set_active_designer_zone_mask(unsigned long designer_zone_mask);
 
 extern bool render_thread_is_halted_waiting_for_lock(void);
 extern void main_lights_reset(void);

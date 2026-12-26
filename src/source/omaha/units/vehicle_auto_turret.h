@@ -9,6 +9,8 @@ struct s_damage_owner;
 class c_vehicle_auto_turret
 {
 public:
+    void reset(void);
+    void handle_deleted_object(long vehicle_index, long deleted_object_index);
     bool init(long vehicle_index, long trigger_volume, float min_range, float alt_range, float alt_time, long creator_object_index);
     bool control(long vehicle_index);
     bool get_damage_owner(long vehicle_index, s_damage_owner * damage_owner);

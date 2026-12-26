@@ -239,6 +239,7 @@ extern long player_index_from_absolute_player_index(long absolute_player_index);
 extern long player_try_and_get_player_index_from_absolute_player_index(long absolute_player_index);
 extern void player_copy_object_appearance(long player_index, long object_index);
 extern long player_get_unit_index_even_if_dead(long player_index);
+extern bool player_identifier_is_valid(s_player_identifier const * player_identifier);
 extern bool player_identifier_compare(s_player_identifier const * a, s_player_identifier const * b);
 extern long players_find_by_player_xuid(unsigned __int64 * player_xuid);
 extern bool game_engine_boot_player_safe(long booting_player_index, long booted_player_index);

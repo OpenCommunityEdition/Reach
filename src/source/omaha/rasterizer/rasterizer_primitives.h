@@ -56,6 +56,14 @@ private:
     D3DIndexBuffer * m_d3d_buffer;
 };
 
+struct s_rasterizer_render_globals
+{
+    long k_render_resolution_x;
+    long k_render_resolution_y;
+    unsigned char m_data_08[0x10 - 0x08];
+    long m_unknown_10;
+};
+
 class c_rasterizer
 {
 public:
@@ -70,8 +78,15 @@ public:
         k_number_of_presentation_intervals,
     };
 
+    static bool rasterizer_thread_owns_device(void);
+    static void rasterizer_device_release_thread(void);
+    static void prepare_for_fatal_guide_ui(void);
+    static void window_reset(void);
+    static s_rasterizer_render_globals render_globals;
+
     static void prepare_for_tag_reload(void);
     static D3DDevice * get_device(void);
+    static bool get_is_widescreen(void);
     static e_platform get_runtime_platform(void);
     static bool end_frame(void);
     static void block_on_last_fence(void);
@@ -91,6 +106,8 @@ public:
     static void * texture_lock(c_rasterizer_texture_ref texture, long level, long * pitch);
     static void texture_unlock(c_rasterizer_texture_ref texture);
     static unsigned long bitmap_format_to_hardware_format_xenon_unchecked(short format, bool tiled, bool color_srgb, bool alpha_srgb);
+    static short bitmap_guess_raw_format_from_xenon_d3d_format(unsigned long format);
+    static long get_bitmap_size(long bitmap_group_index, long bitmap_index, long * format);
     static unsigned long bitmap_format_to_hardware_format_pc_unchecked(short format, bool tiled, bool color_srgb, bool alpha_srgb);
     static unsigned long bitmap_format_to_hardware_format(short format, bool tiled, bool color_srgb, bool alpha_srgb);
 

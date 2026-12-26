@@ -23,7 +23,9 @@ struct _XCONTENT_DATA;
 
 struct s_content_item_platform_handle
 {
+    bool operator==(s_content_item_platform_handle const & other) const;
     s_content_item_platform_handle(void);
+    bool is_valid(void) const;
 
     __declspec(align(4)) c_opaque_data<_XCONTENT_DATA, 308, 4> content_data;
 };

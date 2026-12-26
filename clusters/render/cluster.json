@@ -1,0 +1,155 @@
+{
+  "cluster": "render",
+  "description": "Render initialization, frame and window setup, shader defaults and fullscreen text (18 functions, 2200B .text)",
+  "tus": [
+    "src/source/omaha/render/render.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cubemaps/cubemap_sample.h",
+    "src/source/omaha/cutscene/cinematics.h",
+    "src/source/omaha/geometry/geometry_sampling.h",
+    "src/source/omaha/interface/chud/chud.h",
+    "src/source/omaha/rasterizer/rasterizer_instance_occlusion.h",
+    "src/source/omaha/rasterizer/rasterizer_occlusion_queries.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/rasterizer/rasterizer_surface_tiling.h",
+    "src/source/omaha/render/render.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/render/render_flags.h",
+    "src/source/omaha/render/render_information.h",
+    "src/source/omaha/render/render_lens_flares.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/render/render_structure.h",
+    "src/source/omaha/render/render_visibility.h",
+    "src/source/omaha/text/draw_string.h"
+  ],
+  "functions": [
+    {
+      "name": "render_initialize",
+      "symbol": "?render_initialize@@YAXXZ",
+      "rva": "0x82754c20",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_initialize_for_new_map",
+      "symbol": "?render_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82754ce0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_initialize_for_new_structure_bsp",
+      "symbol": "?render_initialize_for_new_structure_bsp@@YAXK@Z",
+      "rva": "0x82754d38",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_dispose_from_old_structure_bsp",
+      "symbol": "?render_dispose_from_old_structure_bsp@@YAXK@Z",
+      "rva": "0x82754d60",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_dispose_from_old_map",
+      "symbol": "?render_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82754d68",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_dispose",
+      "symbol": "?render_dispose@@YAXXZ",
+      "rva": "0x82754d90",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_prepare_for_window",
+      "symbol": "?render_prepare_for_window@@YAXJW4e_output_user_index@@@Z",
+      "rva": "0x82754df0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "prepare_for_player_window@c_render_flags",
+      "symbol": "?prepare_for_player_window@c_render_flags@@SAXJ@Z",
+      "rva": "0x82754e70",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_frame_begin",
+      "symbol": "?render_frame_begin@@YAXXZ",
+      "rva": "0x82754f40",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "force_4x_msaa_enable@c_surface_tiling",
+      "symbol": "?force_4x_msaa_enable@c_surface_tiling@@SAX_N@Z",
+      "rva": "0x82755038",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "prepare_for_frame@c_render_flags",
+      "symbol": "?prepare_for_frame@c_render_flags@@SAXXZ",
+      "rva": "0x82755050",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_window_reset",
+      "symbol": "?render_window_reset@@YAXW4e_output_user_index@@@Z",
+      "rva": "0x82755070",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "initialize_default_shader_extern_info",
+      "symbol": "?initialize_default_shader_extern_info@@YAXPAUs_shader_extern_info@@@Z",
+      "rva": "0x82755110",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_fullscreen_text",
+      "symbol": "?render_fullscreen_text@@YAXPBUs_render_fullscreen_text_context@@_N@Z",
+      "rva": "0x82755218",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "render_fullscreen_text_internal",
+      "symbol": "?render_fullscreen_text_internal@@YAXPBUs_render_fullscreen_text_context@@PAVc_draw_string@@PAVc_font_cache_base@@@Z",
+      "rva": "0x827552a8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84e91290",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "__Eg_restricted_render_memory_section",
+      "symbol": "??__Eg_restricted_render_memory_section@@YAXXZ",
+      "rva": "0x84e912c0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    },
+    {
+      "name": "__Fg_restricted_render_memory_section",
+      "symbol": "??__Fg_restricted_render_memory_section@@YAXXZ",
+      "rva": "0x8517d7f0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/render.cpp"
+    }
+  ]
+}

@@ -30,12 +30,22 @@ struct s_level_datum
     c_flags_no_init<e_level_flags, unsigned short, k_level_flags_count> flags; // 0x002
     e_map_id map_id; // 0x004
     wchar_t name[32]; // 0x008
+    union
+    {
     unsigned char m_data_048[0x35C - 0x48];
+        struct
+        {
+            unsigned char m_reserved_048[0x148 - 0x48];
+            char scenario_file[256];
+        };
+    };
     c_big_flags_typed_no_init<long, 2048> multiplayer_object_types; // 0x35C
     unsigned char m_data_45C[0x46C - 0x45C];
 };
 
 /* ---------- prototypes */
+
+extern long levels_get_campaign_level_index(e_campaign_id campaign_id, e_map_id map_id);
 
 extern bool levels_is_dlc_ready(void);
 extern unsigned __int64 levels_get_available_map_mask(void);

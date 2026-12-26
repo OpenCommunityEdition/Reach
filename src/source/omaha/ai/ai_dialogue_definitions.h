@@ -4,11 +4,18 @@
 
 /* ---------- headers */
 
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 enum
 {
     k_dialogue_type_count = 156,
+};
+
+enum
+{
+    AI_DIALOGUE_GLOBALS_TAG = 'adlg',
 };
 
 /* ---------- definitions */
@@ -40,6 +47,18 @@ struct vocalization_pattern
     short subject_actor_type;
     short subject_type;
     long subject_ai_type_name;
+};
+
+struct vocalization_definition
+{
+    long name;
+    unsigned char pad_04[0x64 - 0x04];
+};
+
+struct ai_dialogue_definitions
+{
+    unsigned char pad_00[0x34];
+    s_tag_block vocalizations;
 };
 
 /* ---------- prototypes */

@@ -1,0 +1,190 @@
+{
+  "cluster": "debug_menu_parse",
+  "description": "source/omaha/interface/debug_menu/debug_menu_parse.cpp (25 functions, 13600B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/debug_menu/debug_menu_item_type.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_main.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_parse.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_zone_sets.h"
+  ],
+  "functions": [
+    {
+      "name": "debug_menu_parse",
+      "symbol": "?debug_menu_parse@@YAXPAVc_debug_menu@@PBD@Z",
+      "rva": "0x84a027e0",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_build_recursive",
+      "symbol": "?debug_menu_build_recursive@@YAPBDPAU_iobuf@@AAJPAVc_debug_menu@@PAJPADJ@Z",
+      "rva": "0x84a028f8",
+      "size_bytes": 5568,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "reset@s_parser_state",
+      "symbol": "?reset@s_parser_state@@QAAXXZ",
+      "rva": "0x84a03eb8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_look_ahead_read_token",
+      "symbol": "?debug_menu_look_ahead_read_token@@YAXPAU_iobuf@@JPADJ@Z",
+      "rva": "0x84a03f38",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_display_error",
+      "symbol": "?debug_menu_display_error@@YAXPBD_N@Z",
+      "rva": "0x84a04058",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_store_string_property",
+      "symbol": "?debug_menu_store_string_property@@YAXPAV?$c_static_stack@W4e_parse_state@@$09@@@Z",
+      "rva": "0x84a04128",
+      "size_bytes": 820,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_store_number_property",
+      "symbol": "?debug_menu_store_number_property@@YAXPAV?$c_static_stack@W4e_parse_state@@$09@@@Z",
+      "rva": "0x84a04460",
+      "size_bytes": 756,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "token_to_item_type",
+      "symbol": "?token_to_item_type@@YA?AW4e_item_types@@W4e_tokens@@@Z",
+      "rva": "0x84a04758",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_build_item",
+      "symbol": "?debug_menu_build_item@@YAPBDPAVc_debug_menu@@PADJ@Z",
+      "rva": "0x84a04800",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_build_item_hs_variable_global",
+      "symbol": "?debug_menu_build_item_hs_variable_global@@YAPBDPAVc_debug_menu@@PADJ@Z",
+      "rva": "0x84a04908",
+      "size_bytes": 1452,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "find_hs_global_by_name",
+      "symbol": "?find_hs_global_by_name@@YAJPBDPA_N@Z",
+      "rva": "0x84a04eb8",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_build_item_command",
+      "symbol": "?debug_menu_build_item_command@@YAPBDPAVc_debug_menu@@PADJ@Z",
+      "rva": "0x84a050f0",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "debug_menu_build_menu",
+      "symbol": "?debug_menu_build_menu@@YAPAVc_debug_menu@@W4e_property_owners@@PAV1@PADJ@Z",
+      "rva": "0x84a05200",
+      "size_bytes": 1008,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "string_in_string_case_insensitive",
+      "symbol": "?string_in_string_case_insensitive@@YA_NPBD0@Z",
+      "rva": "0x84a055f0",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "push_back@c_static_stack",
+      "symbol": "?push_back@?$c_static_stack@W4e_parse_state@@$09@@QAAXABW4e_parse_state@@@Z",
+      "rva": "0x84a05850",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "pop@c_static_stack",
+      "symbol": "?pop@?$c_static_stack@W4e_parse_state@@$09@@QAAXXZ",
+      "rva": "0x84a05898",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "get_top@c_static_stack",
+      "symbol": "?get_top@?$c_static_stack@W4e_parse_state@@$09@@QAAPAW4e_parse_state@@XZ",
+      "rva": "0x84a05920",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@W4e_parse_state@@$09@@QAA@XZ",
+      "rva": "0x84a05958",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@W4e_parse_state@@$09@@QBA_NXZ",
+      "rva": "0x84a05970",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@W4e_parse_state@@$09@@QBAJXZ",
+      "rva": "0x84a059f8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@W4e_parse_state@@$09@@QAAJXZ",
+      "rva": "0x84a05a78",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@W4e_parse_state@@$09@@QAAPAW4e_parse_state@@J@Z",
+      "rva": "0x84a05b10",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@W4e_parse_state@@$09@@QBA_NXZ",
+      "rva": "0x84a05ba0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@W4e_parse_state@@$09@@QBA_NJ@Z",
+      "rva": "0x84a05be8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@W4e_parse_state@@$09@@QBA_NXZ",
+      "rva": "0x84a05ca0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_parse.cpp"
+    }
+  ]
+}

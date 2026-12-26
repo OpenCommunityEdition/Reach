@@ -46,13 +46,55 @@ enum e_scenario_split_resource_bit
 
 /* ---------- definitions */
 
+struct scenario_object_name
+{
+    long name;
+    union
+    {
+    unsigned char pad_04[4];
+        struct
+        {
+            short object_type;
+            short runtime_scenario_datum_index;
+        };
+    };
+};
+
+struct scenario_cutscene_flag
+{
+    unsigned char pad_00[4];
+    long name;
+    real_point3d position;
+    euler_angles2d facing;
+    short editor_folder_index;
+    unsigned char pad_1E[2];
+};
+
+struct s_ai_spawn_point_definition
+{
+    unsigned char pad_00[0x0C];
+    long name;
+    unsigned char pad_10[0x7C - 0x10];
+};
+
 struct s_scenario_squad_datum
 {
     char name[32];
     unsigned char pad_20[0x0A];
     short initial_objective_index;
+    union
+    {
+        struct
+        {
     short initial_objective_task_index;
     unsigned char pad_2E[0x6C - 0x2E];
+        };
+        struct
+        {
+            unsigned char pad_2C[0x3C - 0x2C];
+            s_tag_block spawn_points;
+        };
+    };
 };
 
 struct s_scenario_objective_datum
@@ -84,6 +126,13 @@ struct s_scenario_split_resource
     s_tag_block hs_source_files;
     s_tag_block ai_resources;
     s_tag_block references;
+};
+
+struct scenario_player_starting_location
+{
+    real_point3d position;
+    float facing;
+    unsigned char pad_10[0x1C - 0x10];
 };
 
 struct scenario
@@ -147,7 +196,11 @@ struct scenario
         };
     };
     s_tag_block starting_profiles; // 0x270
+    union
+    {
+        s_tag_block starting_locations; // 0x27C
     unsigned char pad_27C[0x2AC - 0x27C];
+    };
     s_tag_block atmosphere_dumplings;
     s_tag_block weather_dumplings;
     s_tag_block recorded_animations;
@@ -258,6 +311,11 @@ struct scenario
     unsigned char pad_694[0x760 - 0x694];
         struct
         {
+            unsigned char pad_694_to_724[0x724 - 0x694];
+            s_tag_reference chocolate_mountain_settings; // 0x724
+        };
+        struct
+        {
             unsigned char pad_694_prefix[0x69C - 0x694];
             s_tag_block ai_mission_dialogue;
             s_tag_reference objectives_reference;
@@ -271,6 +329,7 @@ struct scenario
     s_tag_block designer_zones;
     union
     {
+        s_tag_block designer_zone_debugger;
     unsigned char pad_778[0x7A8 - 0x778];
         struct
         {
@@ -320,7 +379,16 @@ struct scenario_structure_bsp_reference
 struct s_scenario_sky_reference
 {
     s_tag_reference sky;
+    union
+    {
     unsigned char pad_010[0x2C - 0x10];
+        struct
+        {
+            float cloud_texture_scale;
+            float cloud_texture_speed;
+            float cloud_texture_direction;
+        };
+    };
     short name_index;
     unsigned char pad_02E[0x30 - 0x2E];
 };
@@ -449,6 +517,7 @@ extern bool global_structure_bsp_is_active(long structure_bsp_index);
 // bool global_cinematic_zone_is_active(long);
 // unsigned long scenario_get_touched_bsp_mask_internal(void);
 // unsigned long global_designer_zone_active_mask_get(void);
+extern unsigned long global_designer_zone_active_mask_get(void);
 // unsigned long global_cinematic_zone_active_mask_get(void);
 // unsigned long scenario_get_touched_cinematics_mask_internal(void);
 // class c_collision_bsp_reference global_collision_bsp_get(long);

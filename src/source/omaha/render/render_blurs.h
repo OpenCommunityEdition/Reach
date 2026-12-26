@@ -8,6 +8,7 @@
 
 /* ---------- definitions */
 
+class c_rasterizer_globals;
 struct render_projection;
 
 class c_blur
@@ -17,6 +18,8 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern void update_motion_blur_globals(c_rasterizer_globals * globals);
 
 /* ---------- globals */
 

@@ -1,0 +1,42 @@
+{
+  "cluster": "cheap_light_definitions",
+  "description": "source/omaha/objects/cheap_light_definitions.cpp (4 functions, 700B .text)",
+  "tus": [
+    "src/source/omaha/objects/cheap_light_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/objects/cheap_light_definitions.h",
+    "src/source/omaha/objects/light_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "new_cheap_light_tag_proc",
+      "symbol": "?new_cheap_light_tag_proc@@YA_NPAX@Z",
+      "rva": "0x84c26d28",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/objects/cheap_light_definitions.cpp"
+    },
+    {
+      "name": "cheap_light_postprocess",
+      "symbol": "?cheap_light_postprocess@@YA_NJ_N@Z",
+      "rva": "0x84c26e90",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/objects/cheap_light_definitions.cpp"
+    },
+    {
+      "name": "__Echeap_light_struct_definition_vtable_shim",
+      "symbol": "??__Echeap_light_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85113b90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/cheap_light_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cheap_light_vtable_shim",
+      "symbol": "??__Elegacy_cheap_light_vtable_shim@@YAXXZ",
+      "rva": "0x85113bc8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/cheap_light_definitions.cpp"
+    }
+  ]
+}

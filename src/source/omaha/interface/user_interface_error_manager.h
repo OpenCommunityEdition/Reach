@@ -30,6 +30,11 @@ enum e_controller_index;
 class c_gui_error_manager
 {
 public:
+    void initialize(void);
+    void dispose(void);
+    void initialize_for_new_map(void);
+    void dispose_from_old_map(void);
+    void update(unsigned long current_milliseconds);
     bool post_toast(long toast_name);
     bool post_error(long error_name, e_controller_index controller_index, bool a3);
 };

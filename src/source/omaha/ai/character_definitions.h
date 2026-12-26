@@ -8,10 +8,23 @@
 
 enum
 {
+    CHARACTER_DEFINITION_TAG = 'char',
     k_character_engage_properties_offset = 0x120,
 };
 
 /* ---------- definitions */
+
+struct character_definition
+{
+    unsigned char pad_00[0x40];
+    long style_index;
+};
+
+struct s_character_definition_iterator
+{
+    unsigned char pad_00[0x20];
+    long character_definition_index;
+};
 
 class c_character_weapon_properties_internal
 {
@@ -44,6 +57,9 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern void character_definition_iterator_new(s_character_definition_iterator * iterator, long actor_index);
+extern long character_definition_iterator_next(s_character_definition_iterator * iterator);
 
 extern void actor_weapon_properties_get(long actor_index, c_character_runtime_properties<c_character_weapon_properties_internal> & properties);
 extern void actor_weapon_properties_get(long actor_index, long weapon_definition_index, c_character_runtime_properties<c_character_weapon_properties_internal> & properties);

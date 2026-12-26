@@ -67,6 +67,13 @@ public:
 
     operator long(void) const;
     c_synchronized_int32 & operator=(bool value);
+    c_synchronized_int32 & operator=(long value);
+    c_synchronized_int32 & operator+=(long value)
+    {
+        add(value);
+        return *this;
+    }
+
     long peek(void) const volatile;
     long set(long value);
     long set_if_equal(long new_value, long comparand);

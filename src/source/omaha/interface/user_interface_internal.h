@@ -1,0 +1,108 @@
+#pragma once
+#ifndef __USER_INTERFACE_INTERNAL_H__
+#define __USER_INTERFACE_INTERNAL_H__
+
+/* ---------- headers */
+
+#include "baselib\synchronized_value_windows.h"
+#include "omaha\game\players.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_main_menu_music.h"
+#include "omaha\math\integer_math.h"
+#include "omaha\saved_games\content\content.h"
+
+/* ---------- constants */
+
+enum e_user_interface_show_busy_state
+{
+    _user_interface_show_busy_state_none = 0,
+    _user_interface_show_busy_state_simulation_paused = 1,
+    _user_interface_show_busy_state_start_game = 2,
+    _user_interface_show_busy_state_end_game_writing_stats = 3,
+    _user_interface_show_busy_state_selecting_new_host = 4,
+    _user_interface_show_busy_state_connecting_to_new_host = 5,
+    _user_interface_show_busy_state_other = 6,
+    _user_interface_show_busy_state_loading = 7
+};
+
+enum e_online_guide_toast_position
+{
+    _toast_position_top_right = 2,
+    _toast_position_bottom_center = 7
+};
+
+enum e_cross_title_launch_type
+{
+    _cross_title_launch_none = -1,
+    _cross_title_launch_dashboard = 0,
+    _cross_title_launch_image = 1
+};
+
+/* ---------- definitions */
+
+struct s_content_cross_title_enumeration_result
+{
+    s_content_cross_title_enumeration_result(void);
+
+    s_content_item_platform_handle platform_handle;
+    unsigned long title_id;
+};
+
+struct s_user_interface_globals
+{
+    enum e_ui_global_flags
+    {
+        _render_title_safe_bounds_bit = 0,
+        _display_element_bounds_bit = 1,
+        _bad_download_bit = 2,
+        _defer_storage_device_selector_ui_bit = 3
+    };
+
+    s_user_interface_globals(void);
+    ~s_user_interface_globals(void);
+
+    c_synchronized_int32 m_flags; // 0x00
+    c_synchronized_int32 m_reload_from_persistent_storage_controller_at_next_map_load; // 0x04
+    c_synchronized_int32 m_current_milliseconds; // 0x08
+    c_synchronized_int32 m_last_event_handled_milliseconds; // 0x0C
+    c_synchronized_int32 m_last_scenario_load_time_milliseconds; // 0x10
+    long m_show_game_end_scoreboard_at_game_time; // 0x14
+    c_synchronized_int32 m_selected_campaign_id; // 0x18
+    c_synchronized_int32 m_selected_campaign_map_id; // 0x1C
+    c_synchronized_int32 m_selected_campaign_difficulty; // 0x20
+    c_user_interface_main_menu_music m_music_manager; // 0x24
+    c_synchronized_int32 m_last_fancy_render_time; // 0x4C
+    long m_user_interface_shutdown_start_time; // 0x50
+    e_cross_title_launch_type m_cross_title_launch_type; // 0x54
+    s_content_cross_title_enumeration_result shutdown_content_cross_title_enumeration_result; // 0x58
+    long m_active_user_count; // 0x190
+    bool m_disable_claw_button_combo_actions; // 0x194
+    bool m_campaign_custom_music_warning_shown; // 0x195
+};
+
+struct s_safe_bounds
+{
+    float fraction;
+    unsigned long color;
+};
+
+struct s_owned_content_item
+{
+    s_owned_content_item(void);
+    __declspec(align(8)) s_player_identifier owner;
+    s_content_item_platform_handle platform_handle;
+};
+
+class c_rasterizer_dynamic_geometry
+{
+public:
+    static void draw_debug_linestrip2d(int16_point2d const * points, long point_count, unsigned long color);
+};
+
+/* ---------- prototypes */
+
+/* ---------- globals */
+
+/* ---------- public code */
+
+#endif // __USER_INTERFACE_INTERNAL_H__

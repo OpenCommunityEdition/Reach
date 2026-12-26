@@ -4,11 +4,152 @@
 
 /* ---------- headers */
 
+#include <xtl.h>
+#include <d3d9.h>
+#include "baselib/synchronized_value_windows.h"
+#include "omaha/rasterizer/rasterizer_textures.h"
+#include "omaha/saved_games/content/content.h"
+#include "omaha/tag_files/files.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 class c_custom_bitmap;
+
+class c_custom_bitmap_storage
+{
+public:
+    c_custom_bitmap_storage(void);
+    c_custom_bitmap_storage(unsigned char * buffer, unsigned char * texture_buffer, unsigned int texture_size);
+    ~c_custom_bitmap_storage(void);
+    void swap(c_custom_bitmap_storage & other);
+    bool is_valid(void) const;
+    unsigned char * get_texture_buffer(void) const;
+
+private:
+    unsigned char * m_buffer;
+    unsigned char * m_texture_buffer;
+    unsigned int m_texture_size;
+};
+
+class c_custom_bitmap_size
+{
+public:
+    c_custom_bitmap_size(void);
+    bool is_valid(void) const;
+    unsigned int get_width(void) const;
+    unsigned int get_height(void) const;
+
+private:
+    unsigned int m_width;
+    unsigned int m_height;
+};
+
+class c_custom_bitmap_source
+{
+public:
+    c_custom_bitmap_source(void);
+    bool is_valid(void) const;
+    bool operator==(c_custom_bitmap_source const & other) const;
+
+private:
+    enum e_type
+    {
+        _type_invalid = -1,
+        _type_file,
+        _type_content,
+        _type_file_id,
+        _type_url,
+        _type_user_image = 4
+    };
+
+    e_type m_type;
+    union
+    {
+        s_file_reference m_file;
+        c_opaque_data<s_content_item_platform_handle, 308, 4> m_content;
+        unsigned __int64 m_file_id;
+        s_static_string<256> m_url;
+    };
+};
+
+class __declspec(align(8)) c_custom_bitmap_key
+{
+public:
+    c_custom_bitmap_key(void) {}
+    c_custom_bitmap_source const & get_source(void) const;
+    unsigned int get_width(void) const;
+    unsigned int get_height(void) const;
+    bool is_valid(void) const;
+
+private:
+    c_custom_bitmap_source m_source;
+    c_custom_bitmap_size m_size;
+};
+
+struct s_jpeg_argb_image;
+
+class c_custom_bitmap
+{
+    friend class c_custom_bitmap_manager;
+
+public:
+    c_custom_bitmap(void);
+    ~c_custom_bitmap(void);
+    bool is_valid(void) const;
+    void get_jpeg_argb_image(s_jpeg_argb_image * out_jpeg_argb_image) const;
+    c_custom_bitmap_key const & get_key(void) const;
+    long get_reference_count(void) const;
+
+private:
+    void acquire(void);
+    void release(void);
+    void release_rendered(void);
+
+    long m_reference_count;
+    c_rasterizer_texture_ref m_texture_ref;
+    D3DTexture m_texture;
+    c_custom_bitmap_key m_key;
+    c_custom_bitmap_storage m_storage;
+    c_synchronized_int32 m_ready;
+    unsigned int m_min_width;
+    unsigned int m_max_width;
+    unsigned int m_min_height;
+    unsigned int m_max_height;
+};
+
+class c_custom_bitmap_manager
+{
+public:
+    c_custom_bitmap * acquire(c_custom_bitmap_key const & key, c_custom_bitmap_size const & request_size);
+    c_custom_bitmap * allocate(c_custom_bitmap_key const & key, c_custom_bitmap_size const & request_size);
+    void acquire(c_custom_bitmap * custom_bitmap);
+    void release(c_custom_bitmap * custom_bitmap);
+    void release_rendererd(c_custom_bitmap * custom_bitmap);
+
+private:
+    c_custom_bitmap * find(c_custom_bitmap_key const & key, c_custom_bitmap_size const & request_size);
+
+    static unsigned int const k_maximum_bitmap_count = 32;
+    s_static_array<c_custom_bitmap, k_maximum_bitmap_count> m_custom_bitmaps;
+};
+
+class c_custom_bitmap_ptr
+{
+private:
+    void acquire(void);
+    void release(void);
+
+    c_custom_bitmap * m_custom_bitmap;
+};
+
+extern void custom_bitmap_manager_initialize_for_new_map(void);
+extern void custom_bitmap_manager_dispose_from_old_map(void);
+extern c_custom_bitmap_manager * custom_bitmap_manager_get(void);
+extern c_custom_bitmap * custom_bitmap_acquire(c_custom_bitmap_key const & key, c_custom_bitmap_size const & request_size);
+extern c_custom_bitmap * custom_bitmap_allocate(c_custom_bitmap_key const & key, c_custom_bitmap_size const & request_size);
+extern void custom_bitmap_release_rendererd(c_custom_bitmap * custom_bitmap);
 
 /* ---------- prototypes */
 

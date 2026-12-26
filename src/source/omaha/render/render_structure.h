@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_structure_renderer
+{
+public:
+    static void reset(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

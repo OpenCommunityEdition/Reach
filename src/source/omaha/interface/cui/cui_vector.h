@@ -12,6 +12,46 @@
 
 /* ---------- definitions */
 
+template<typename t_element, typename t_allocator>
+class c_cui_vector
+{
+public:
+    unsigned int capacity() const;
+    unsigned int size() const;
+    t_element * data();
+    void push_back(t_element const & value);
+    void pop_back();
+
+    t_element & at(unsigned int index)
+    {
+        assert_decomp(index < size(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 177);
+        return data()[index];
+    }
+
+    template<typename t_iterator>
+    void assign(t_iterator first, t_iterator last)
+    {
+        assert_decomp(first <= last, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 351);
+        unsigned int count = last - first;
+        assert_decomp(count <= capacity(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 355);
+        unsigned int copy_count = int_min(size(), count);
+        unsigned int copy_index;
+        for (copy_index = 0; copy_index < copy_count; copy_index++)
+        {
+            at(copy_index) = *first;
+            first++;
+        }
+        for (; copy_index < count; copy_index++)
+        {
+            push_back(*first++);
+        }
+        while (size() > count)
+        {
+            pop_back();
+        }
+    }
+};
+
 template<typename t_element, unsigned int k_maximum_count>
 class c_cui_static_vector
 {

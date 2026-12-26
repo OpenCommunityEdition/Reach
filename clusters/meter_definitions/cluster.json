@@ -1,0 +1,56 @@
+{
+  "cluster": "meter_definitions",
+  "description": "source/omaha/interface/meter_definitions.cpp (6 functions, 2944B .text)",
+  "tus": [
+    "src/source/omaha/interface/meter_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmap_tag_definition.h",
+    "src/source/omaha/interface/meter_definitions.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "byte_swap_meter_stencil_data",
+      "symbol": "?byte_swap_meter_stencil_data@@YAXPAUmeter_definition@@PAXJ@Z",
+      "rva": "0x849a8f00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/meter_definitions.cpp"
+    },
+    {
+      "name": "meter_definition_postprocess",
+      "symbol": "?meter_definition_postprocess@@YA_NJ_N@Z",
+      "rva": "0x849a8f10",
+      "size_bytes": 1580,
+      "tu_file": "src/source/omaha/interface/meter_definitions.cpp"
+    },
+    {
+      "name": "meter_encode_stencil",
+      "symbol": "?meter_encode_stencil@@YA_NPAUbitmap_data@@0PAEPAJ@Z",
+      "rva": "0x849a9540",
+      "size_bytes": 1212,
+      "tu_file": "src/source/omaha/interface/meter_definitions.cpp"
+    },
+    {
+      "name": "texture_cache_bitmap_load",
+      "symbol": "?texture_cache_bitmap_load@@YAPAXPAUbitmap_data@@M@Z",
+      "rva": "0x849a9a00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/meter_definitions.cpp"
+    },
+    {
+      "name": "__Emeter_struct_definition_vtable_shim",
+      "symbol": "??__Emeter_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85041f90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/meter_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_meter_vtable_shim",
+      "symbol": "??__Elegacy_meter_vtable_shim@@YAXXZ",
+      "rva": "0x85041fc8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/meter_definitions.cpp"
+    }
+  ]
+}

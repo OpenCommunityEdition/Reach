@@ -50,6 +50,15 @@ struct s_tag_reference
     long index;
 };
 
+class c_tag_group_dictionary
+{
+public:
+    virtual s_tag_group const * find_tag_group_by_name(char const * name) = 0;
+    virtual s_tag_group const * find_tag_group_by_tag(unsigned long group_tag) = 0;
+    virtual s_tag_group const * get_next_tag_group(s_tag_group const * group) = 0;
+    virtual char const * get_tag_group_name(unsigned long group_tag) = 0;
+};
+
 class c_tag_allocator
 {
 public:
@@ -95,6 +104,7 @@ extern long tag_iterator_next(tag_iterator * iterator);
 extern void tag_groups_clear_changes(enum e_tag_reload_stage reload_stage);
 extern void * tag_get(unsigned long group_tag, long tag_index);
 extern long tag_load(unsigned long group_tag, char const * name, unsigned long flags);
+extern void tag_unload(long tag_index);
 extern unsigned long tag_get_group_tag(long tag_index);
 extern bool tag_has_changed(long tag_index);
 extern bool reference_is_valid(s_tag_reference const * reference);

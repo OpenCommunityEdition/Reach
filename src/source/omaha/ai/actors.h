@@ -88,6 +88,11 @@ struct actor_datum
                 };
             };
         };
+        struct
+        {
+            unsigned char pad_000[0x6C];
+            long character_definition_index;
+        };
     };
     s_actor_activity_data activity;
     long m_unknown_578;

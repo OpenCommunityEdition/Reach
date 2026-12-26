@@ -19,6 +19,8 @@ enum e_date_and_time_print_format
 
 extern void system_print_date_and_time(e_date_and_time_print_format format, char * buffer, long buffer_size);
 
+extern void sleep(unsigned long milliseconds);
+
 /* ---------- globals */
 
 /* ---------- public code */

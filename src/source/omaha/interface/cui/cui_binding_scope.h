@@ -24,6 +24,7 @@ public:
 
     c_cui_component * get_replicator() const;
     void set_replicator(c_cui_component * replicator);
+    c_cui_component * get_root() const;
     void set_root(c_cui_component * root);
     c_cui_binding_context * get_binding_context() const;
     void set_binding_context(c_cui_binding_context * binding_context);
@@ -38,6 +39,8 @@ private:
 };
 
 /* ---------- prototypes */
+
+long cui_binding_scope_compare(c_cui_binding_scope const * a, c_cui_binding_scope const * b);
 
 bool cui_binding_scope_compare_sort(c_cui_binding_scope const * scope_a, c_cui_binding_scope const * scope_b);
 

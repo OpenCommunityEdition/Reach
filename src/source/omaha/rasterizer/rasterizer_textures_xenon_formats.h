@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+extern unsigned long MAKE_GOOD_SRGB_FMT(unsigned long format);
+extern unsigned long bitmap_clear_special_flags(unsigned long format);
+extern unsigned long const g_gputextureformat_to_srgb_gputextureformat_table[64];
+
 /* ---------- globals */
 
 /* ---------- public code */

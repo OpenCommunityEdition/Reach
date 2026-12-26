@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -13,10 +15,30 @@ class c_cui_screen_pipe;
 class c_cui_screen_pipe_endpoint
 {
 public:
+    static bool connect(c_cui_screen_pipe_endpoint * left_endpoint, c_cui_screen_pipe_endpoint * right_endpoint);
     void connect(c_cui_screen_pipe * pipe);
 
 private:
+    void acquire_pipe(void);
+    void release_pipe(void);
+
     c_cui_screen_pipe * m_pipe;
+};
+
+class c_cui_screen_pipe
+{
+    friend class c_cui_screen_pipe_endpoint;
+
+public:
+    c_cui_screen_pipe(void);
+    virtual ~c_cui_screen_pipe(void);
+
+private:
+    long get_reference_count(void) const;
+    long increment_reference_count(void);
+    long decrement_reference_count(void);
+
+    long m_reference_count;
 };
 
 /* ---------- prototypes */
@@ -24,6 +46,28 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline long c_cui_screen_pipe::increment_reference_count(void)
+{
+    long reference_count = m_reference_count + 1;
+    m_reference_count = reference_count;
+    return reference_count;
+}
+
+inline long c_cui_screen_pipe::decrement_reference_count(void)
+{
+    long reference_count = m_reference_count - 1;
+    m_reference_count = reference_count;
+    return reference_count;
+}
+
+inline void c_cui_screen_pipe_endpoint::connect(c_cui_screen_pipe * pipe)
+{
+    assert_decomp(pipe, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_screen_pipe.h", 94);
+    release_pipe();
+    m_pipe = pipe;
+    acquire_pipe();
+}
 
 #endif // __CUI_SCREEN_PIPE_H__
 

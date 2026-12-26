@@ -1,0 +1,348 @@
+{
+  "cluster": "player_avatar_awards",
+  "description": "source/omaha/game/player_rewards/player_avatar_awards.cpp (48 functions, 7764B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/player_avatar_awards.h"
+  ],
+  "functions": [
+    {
+      "name": "player_avatar_awards_initialize",
+      "symbol": "?player_avatar_awards_initialize@@YAXXZ",
+      "rva": "0x83395280",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "player_avatar_awards_dispose",
+      "symbol": "?player_avatar_awards_dispose@@YAXXZ",
+      "rva": "0x833952b8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "player_avatar_awards_update",
+      "symbol": "?player_avatar_awards_update@@YAXXZ",
+      "rva": "0x83395340",
+      "size_bytes": 1092,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "player_avatar_awards_add_award_to_list",
+      "symbol": "?player_avatar_awards_add_award_to_list@@YA_NV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@W4e_online_avatar_award@@PAUs_online_avatar_award_list@@@Z",
+      "rva": "0x83395788",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "s_online_avatar_award_list_ctor",
+      "symbol": "??0s_online_avatar_award_list@@QAA@XZ",
+      "rva": "0x83395888",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_online_avatar_award@@$03@@QAA@XZ",
+      "rva": "0x833958b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "s_online_avatar_award_ctor",
+      "symbol": "??0s_online_avatar_award@@QAA@XZ",
+      "rva": "0x833958f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "player_avatar_awards_grant_by_name",
+      "symbol": "?player_avatar_awards_grant_by_name@@YAXJJ@Z",
+      "rva": "0x83395928",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "avatar_award_get_by_name",
+      "symbol": "?avatar_award_get_by_name@@YA?AW4e_online_avatar_award@@J@Z",
+      "rva": "0x83395c98",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "game_avatar_awards_find_award_by_name",
+      "symbol": "?game_avatar_awards_find_award_by_name@@YAPAUs_single_avatar_award_definition@@J@Z",
+      "rva": "0x83395ce8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_player_avatar_award_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_player_avatar_award_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83395de0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_player_avatar_award_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_player_avatar_award_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x83395e68",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_player_avatar_award_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_player_avatar_award_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x83395f18",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "player_avatar_award_initialize_controller_state",
+      "symbol": "?player_avatar_award_initialize_controller_state@@YAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83395fc8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x83396008",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83396018",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@QBA_NW4e_online_avatar_award@@@Z",
+      "rva": "0x83396068",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@QAAXW4e_online_avatar_award@@_N@Z",
+      "rva": "0x83396120",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_avatar_award@@$03@@QAAAAUs_online_avatar_award@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_avatar_award@@$03@@QAAAAUs_online_avatar_award@@J@Z",
+      "rva": "0x833961f8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_player_avatar_award_controller_state@@$03@@QAAAAUs_player_avatar_award_controller_state@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_player_avatar_award_controller_state@@$03@@QAAAAUs_player_avatar_award_controller_state@@W4e_controller_index@@@Z",
+      "rva": "0x83396280",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "??$?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_player_avatar_award_controller_state@@$03@@QAAAAUs_player_avatar_award_controller_state@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??$?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_player_avatar_award_controller_state@@$03@@QAAAAUs_player_avatar_award_controller_state@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83396308",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@SA_NW4e_online_avatar_award@@@Z",
+      "rva": "0x83396398",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@CAEW4e_online_avatar_award@@@Z",
+      "rva": "0x833963e0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x83396400",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_player_avatar_award_controller_state@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x83396430",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "valid@V",
+      "symbol": "??$valid@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_player_avatar_award_controller_state@@$03@@SA_NV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83396470",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@CAEW4e_online_avatar_award@@@Z",
+      "rva": "0x833964d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "s_player_avatar_award_globals_ctor",
+      "symbol": "??0s_player_avatar_award_globals@@QAA@XZ",
+      "rva": "0x83396500",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "c_player_avatar_award_controller_monitor_ctor",
+      "symbol": "??0c_player_avatar_award_controller_monitor@@QAA@XZ",
+      "rva": "0x83396538",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_player_avatar_award_controller_state@@$03@@QAA@XZ",
+      "rva": "0x83396578",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "s_player_avatar_award_controller_state_ctor",
+      "symbol": "??0s_player_avatar_award_controller_state@@QAA@XZ",
+      "rva": "0x833965b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x833965f0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_online_avatar_award@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83396670",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fbc7c8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fbc868",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fbc898",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fbca78",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fbca90",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fbce10",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fbcf40",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fbcf58",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fbcfc8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fbd090",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84fbd0c0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Eplayer_avatar_award_globals",
+      "symbol": "??__Eplayer_avatar_award_globals@@YAXXZ",
+      "rva": "0x84fbd1a0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Esingle_avatar_award_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Esingle_avatar_award_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd1c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Eavatar_awards_struct_definition_vtable_shim",
+      "symbol": "??__Eavatar_awards_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd200",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    },
+    {
+      "name": "__Elegacy_avatar_awards_vtable_shim",
+      "symbol": "??__Elegacy_avatar_awards_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd238",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_avatar_awards.cpp"
+    }
+  ]
+}

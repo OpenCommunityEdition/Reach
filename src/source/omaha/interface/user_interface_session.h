@@ -6,11 +6,35 @@
 
 /* ---------- constants */
 
+enum e_user_interface_session_leave_type
+{
+    _user_interface_session_leave_to_pre_game_lobby = 0,
+    _user_interface_session_leave_to_main_menu = 1,
+    k_user_interface_session_leave_type_count
+};
+
+enum e_user_interface_session_leave_reason
+{
+    _user_interface_session_leaving_all_controllers_signed_out = 0,
+    _user_interface_session_leaving_booted,
+    _user_interface_session_leaving_failed_to_start,
+    _user_interface_session_leaving_game,
+    _user_interface_session_leaving_backing_out_of_searching,
+    _user_interface_session_leaving_backing_out_of_post_game,
+    _user_interface_session_leaving_backing_out_of_pre_game,
+    _user_interface_session_leaving_whitelist_violation = 7,
+    k_user_interface_session_leave_reason_count
+};
+
+enum e_gui_game_mode;
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
 extern bool user_interface_in_matchmaking_pre_game_lobby(void);
+extern void user_interface_leave_sessions(e_user_interface_session_leave_type leave_type, e_user_interface_session_leave_reason leave_reason);
+extern e_gui_game_mode user_interface_squad_get_ui_game_mode(void);
 
 /* ---------- globals */
 

@@ -1,0 +1,300 @@
+{
+  "cluster": "cache_file_tag_resource_codec_library",
+  "description": "Swarm Batch 9: source/omaha/cache/cache_file_tag_resource_codec_library.cpp (41 funcs, 3096B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_tag_resource_codec_library.h",
+    "src/source/omaha/toolbox/stl_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "add_codec@c_cache_file_tag_resource_codec_library",
+      "symbol": "?add_codec@c_cache_file_tag_resource_codec_library@@QAAXABUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360C618",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "create_uncompressed_identifier@c_cache_file_tag_resource_codec_library",
+      "symbol": "?create_uncompressed_identifier@c_cache_file_tag_resource_codec_library@@QBAJXZ",
+      "rva": "0x8360C6B0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "is_uncompressed@c_cache_file_tag_resource_codec_library",
+      "symbol": "?is_uncompressed@c_cache_file_tag_resource_codec_library@@QBA_NJ@Z",
+      "rva": "0x8360C6C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "get_codec_index@c_cache_file_tag_resource_codec_library",
+      "symbol": "?get_codec_index@c_cache_file_tag_resource_codec_library@@QBAJABUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360C6E0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "create_codec_identifier@c_cache_file_tag_resource_codec_library",
+      "symbol": "?create_codec_identifier@c_cache_file_tag_resource_codec_library@@QBAJABUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360C730",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "get_codec_index@c_cache_file_tag_resource_codec_library",
+      "symbol": "?get_codec_index@c_cache_file_tag_resource_codec_library@@QBAJJ@Z",
+      "rva": "0x8360C7D0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "is_codec_index@c_cache_file_tag_resource_codec_library",
+      "symbol": "?is_codec_index@c_cache_file_tag_resource_codec_library@@QBA_NJ@Z",
+      "rva": "0x8360C858",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "create_sublocation_table_identifier@c_cache_file_tag_resource_codec_library",
+      "symbol": "?create_sublocation_table_identifier@c_cache_file_tag_resource_codec_library@@QBAJXZ",
+      "rva": "0x8360C8A0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "is_sublocation_table@c_cache_file_tag_resource_codec_library",
+      "symbol": "?is_sublocation_table@c_cache_file_tag_resource_codec_library@@QBA_NJ@Z",
+      "rva": "0x8360C8B0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "get_codec_definition@c_cache_file_tag_resource_codec_library",
+      "symbol": "?get_codec_definition@c_cache_file_tag_resource_codec_library@@QBAABUs_cache_file_codec_definition@@J@Z",
+      "rva": "0x8360C8F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "get_codec_count@c_cache_file_tag_resource_codec_library",
+      "symbol": "?get_codec_count@c_cache_file_tag_resource_codec_library@@QBAJXZ",
+      "rva": "0x8360C928",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "count@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?count@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@QBAJXZ",
+      "rva": "0x8360C950",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@Us_cache_file_codec_definition@@@@QBAABUs_cache_file_codec_definition@@J@Z",
+      "rva": "0x8360C960",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "begin@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?begin@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@QBAPBUs_cache_file_codec_definition@@XZ",
+      "rva": "0x8360C9F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@Us_cache_file_codec_definition@@@@QBA_NJ@Z",
+      "rva": "0x8360CA20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@@@QBAPBV?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@XZ",
+      "rva": "0x8360CA60",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@Us_cache_file_codec_definition@@@@QBAJXZ",
+      "rva": "0x8360CA70",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "begin@?$s_static_array@Us_cache_file_codec_definition",
+      "symbol": "?begin@?$s_static_array@Us_cache_file_codec_definition@@$0HP@@@QBAPBUs_cache_file_codec_definition@@XZ",
+      "rva": "0x8360CAA0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$find_or_add_container_value@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "??$find_or_add_container_value@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@Us_cache_file_codec_definition@@@@YAJPAV?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@ABUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360CAB0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$find_container_value_index@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "??$find_container_value_index@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@Us_cache_file_codec_definition@@@@YA_NABV?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@ABUs_cache_file_codec_definition@@PAJ@Z",
+      "rva": "0x8360CB98",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "new_element_index@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?new_element_index@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@QAAJXZ",
+      "rva": "0x8360CC70",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "begin@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?begin@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@QAAPAUs_cache_file_codec_definition@@XZ",
+      "rva": "0x8360CD08",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@Us_cache_file_codec_definition@@@@QAAAAUs_cache_file_codec_definition@@J@Z",
+      "rva": "0x8360CD30",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@@@QAAPAV?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@XZ",
+      "rva": "0x8360CDC8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "begin@?$s_static_array@Us_cache_file_codec_definition",
+      "symbol": "?begin@?$s_static_array@Us_cache_file_codec_definition@@$0HP@@@QAAPAUs_cache_file_codec_definition@@XZ",
+      "rva": "0x8360CDD8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$value_compare@Us_cache_file_codec_definition",
+      "symbol": "??$value_compare@Us_cache_file_codec_definition@@@@YA?AV?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@ABUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360CDE8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$find_if_container_value@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "??$find_if_container_value@V?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@V?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@PBUs_cache_file_codec_definition@@@@YA_NABV?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@V?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@PAPBUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360CE20",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_cache_file_codec_definition",
+      "symbol": "??$valid@J@?$s_static_array@Us_cache_file_codec_definition@@$0HP@@@SA_NJ@Z",
+      "rva": "0x8360CF00",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "end@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition",
+      "symbol": "?end@?$c_static_sized_dynamic_array@Us_cache_file_codec_definition@@$0HP@@@QBAPBUs_cache_file_codec_definition@@XZ",
+      "rva": "0x8360CF40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "0?$c_memcmp_value_compare@Us_cache_file_codec_definition",
+      "symbol": "??0?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@QAA@ABUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360CF78",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$find_if@PBUs_cache_file_codec_definition",
+      "symbol": "??$find_if@PBUs_cache_file_codec_definition@@V?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@@std@@YAPBUs_cache_file_codec_definition@@PBU1@0V?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@@Z",
+      "rva": "0x8360CF98",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Checked_base@PBUs_cache_file_codec_definition",
+      "symbol": "??$_Checked_base@PBUs_cache_file_codec_definition@@@std@@YAPBUs_cache_file_codec_definition@@AAPBU1@@Z",
+      "rva": "0x8360D008",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Find_if@PBUs_cache_file_codec_definition",
+      "symbol": "??$_Find_if@PBUs_cache_file_codec_definition@@V?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@@std@@YAPBUs_cache_file_codec_definition@@PBU1@0V?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@@Z",
+      "rva": "0x8360D038",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Checked_assign_from_base@PBUs_cache_file_codec_definition",
+      "symbol": "??$_Checked_assign_from_base@PBUs_cache_file_codec_definition@@@std@@YAXAAPBUs_cache_file_codec_definition@@ABQBU1@@Z",
+      "rva": "0x8360D0D0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "R?$c_memcmp_value_compare@Us_cache_file_codec_definition",
+      "symbol": "??R?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@QBA_NABUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360D0F0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Checked_base@PBUs_cache_file_codec_definition",
+      "symbol": "??$_Checked_base@PBUs_cache_file_codec_definition@@@std@@YAPBUs_cache_file_codec_definition@@AAPBU1@U_Unchanged_checked_iterator_base_type_tag@0@@Z",
+      "rva": "0x8360D138",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Debug_range@PBUs_cache_file_codec_definition",
+      "symbol": "??$_Debug_range@PBUs_cache_file_codec_definition@@@std@@YAXPBUs_cache_file_codec_definition@@0PB_WI@Z",
+      "rva": "0x8360D150",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Debug_pointer@V?$c_memcmp_value_compare@Us_cache_file_codec_definition",
+      "symbol": "??$_Debug_pointer@V?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@@std@@YAXAAV?$c_memcmp_value_compare@Us_cache_file_codec_definition@@@@PB_WI@Z",
+      "rva": "0x8360D1A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Iter_cat@PBUs_cache_file_codec_definition",
+      "symbol": "??$_Iter_cat@PBUs_cache_file_codec_definition@@@std@@YA?AUrandom_access_iterator_tag@0@ABQBUs_cache_file_codec_definition@@@Z",
+      "rva": "0x8360D1B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Debug_range2@PBUs_cache_file_codec_definition",
+      "symbol": "??$_Debug_range2@PBUs_cache_file_codec_definition@@@std@@YAXPBUs_cache_file_codec_definition@@0PB_WIUrandom_access_iterator_tag@0@@Z",
+      "rva": "0x8360D1C0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    },
+    {
+      "name": "$_Debug_pointer@Us_cache_file_codec_definition",
+      "symbol": "??$_Debug_pointer@Us_cache_file_codec_definition@@@std@@YAXPBUs_cache_file_codec_definition@@PB_WI@Z",
+      "rva": "0x8360D248",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_codec_library.cpp"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "cluster": "xenon_minidump_endian",
+  "description": "Swarm Batch 9: source/blamlib/xenon_minidump_endian.cpp (10 funcs, 1988B .text)",
+  "tus": [
+    "src/source/blamlib/xenon_minidump_endian.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/minidump_helper.h",
+    "src/source/blamlib/xenon_minidump_endian.h"
+  ],
+  "functions": [
+    {
+      "name": "change_system_info_struct_endianness",
+      "symbol": "?change_system_info_struct_endianness@@YAXPAU_MINIDUMP_SYSTEM_INFO@@@Z",
+      "rva": "0x836DC490",
+      "size_bytes": 304,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_header_struct_endianness",
+      "symbol": "?change_header_struct_endianness@@YAXPAU_MINIDUMP_HEADER@@@Z",
+      "rva": "0x836DC5C0",
+      "size_bytes": 184,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_directory_struct_endianness",
+      "symbol": "?change_directory_struct_endianness@@YAXPAU_MINIDUMP_DIRECTORY@@@Z",
+      "rva": "0x836DC678",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_thread_struct_endianness",
+      "symbol": "?change_thread_struct_endianness@@YAXPAU_MINIDUMP_THREAD@@@Z",
+      "rva": "0x836DC6E0",
+      "size_bytes": 244,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_misc_info_struct_endianness",
+      "symbol": "?change_misc_info_struct_endianness@@YAXPAU_MINIDUMP_MISC_INFO@@@Z",
+      "rva": "0x836DC7D8",
+      "size_bytes": 164,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_thread_context_struct_endianness",
+      "symbol": "?change_thread_context_struct_endianness@@YAXPBU_MINIDUMP_CONTEXT@@@Z",
+      "rva": "0x836DC880",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_exception_stream_endianness",
+      "symbol": "?change_exception_stream_endianness@@YAXPAUMINIDUMP_EXCEPTION_STREAM@@@Z",
+      "rva": "0x836DC888",
+      "size_bytes": 308,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_module_struct_endianness",
+      "symbol": "?change_module_struct_endianness@@YAXPAU_MINIDUMP_MODULE@@@Z",
+      "rva": "0x836DC9C0",
+      "size_bytes": 484,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_memory_descriptor_struct_endianness",
+      "symbol": "?change_memory_descriptor_struct_endianness@@YAXPAU_MINIDUMP_MEMORY_DESCRIPTOR@@@Z",
+      "rva": "0x836DCBA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    },
+    {
+      "name": "change_memory_descriptor_struct_endianness",
+      "symbol": "?change_memory_descriptor_struct_endianness@@YAXPAU_MINIDUMP_MEMORY_DESCRIPTOR64@@@Z",
+      "rva": "0x836DCC10",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/xenon_minidump_endian.cpp"
+    }
+  ]
+}

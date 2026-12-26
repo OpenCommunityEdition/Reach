@@ -1,0 +1,83 @@
+{
+  "cluster": "whitelist_enforcement",
+  "description": "Swarm Batch 9: source/omaha/interface/whitelist_enforcement.cpp (10 funcs, 2672B .text)",
+  "tus": [
+    "src/source/omaha/interface/whitelist_enforcement.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface.h",
+    "src/source/omaha/interface/user_interface_session.h"
+  ],
+  "functions": [
+    {
+      "name": "whitelist_enforcement_update",
+      "symbol": "?whitelist_enforcement_update@@YAXXZ",
+      "rva": "0x84A0D598",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85050E10",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85050EB0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85050EE0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850510C0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850510D8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85051458",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85051588",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850515A0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85051610",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/whitelist_enforcement.cpp"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "cluster": "visibility_projections_and_volumes",
+  "description": "Swarm Batch 9: source/omaha/visibility/visibility_projections_and_volumes.cpp (13 funcs, 11552B .text)",
+  "tus": [
+    "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/convex_hulls.h",
+    "src/source/omaha/math/matrix_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/math/xboxmath_collision.h",
+    "src/source/omaha/structures/structures.h",
+    "src/source/omaha/visibility/visibility.h",
+    "src/source/omaha/visibility/visibility_projections_and_volumes.h"
+  ],
+  "functions": [
+    {
+      "name": "visibility_volume_build",
+      "symbol": "?visibility_volume_build@@YA_NPBUvisibility_projection@@JPBTreal_rectangle2d@@PAUvisibility_volume@@@Z",
+      "rva": "0x8303E270",
+      "size_bytes": 3716,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "visibility_volumes_intersect",
+      "symbol": "?visibility_volumes_intersect@@YA_NPBUvisibility_projection@@PBUvisibility_volume@@01PAUvisibility_volume_intersection@@_N@Z",
+      "rva": "0x8303F0F8",
+      "size_bytes": 1960,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "visibility_region_test_sphere",
+      "symbol": "?visibility_region_test_sphere@@YA_NPBUs_visibility_region@@JPBTreal_point3d@@MPA_N@Z",
+      "rva": "0x8303F8A0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "FastIntersectSpherePlane",
+      "symbol": "?FastIntersectSpherePlane@@YAXU__vector4@@00AAU1@1@Z",
+      "rva": "0x8303FA50",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "visibility_region_test_box",
+      "symbol": "?visibility_region_test_box@@YA_NPBUs_visibility_region@@JPBTreal_rectangle3d@@_N@Z",
+      "rva": "0x8303FB28",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "visibility_project_sphere",
+      "symbol": "?visibility_project_sphere@@YA_NPBUvisibility_projection@@PBTreal_point3d@@MPATreal_rectangle3d@@@Z",
+      "rva": "0x8303FC88",
+      "size_bytes": 968,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "visibility_project_box",
+      "symbol": "?visibility_project_box@@YA_NPBUvisibility_projection@@PBTreal_rectangle3d@@PAT2@@Z",
+      "rva": "0x83040050",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "visibility_project_connected_points_clipped",
+      "symbol": "?visibility_project_connected_points_clipped@@YA_NPBUvisibility_projection@@MPBTreal_point3d@@JPAT2@PAFJPATreal_rectangle3d@@_N55@Z",
+      "rva": "0x830402B0",
+      "size_bytes": 2320,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "visibility_draw_projected_box",
+      "symbol": "?visibility_draw_projected_box@@YA_NPBUvisibility_projection@@PBTreal_rectangle3d@@PBTargb_color@@@Z",
+      "rva": "0x83040BC0",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "real_rectangle2d_scale_about_origin",
+      "symbol": "?real_rectangle2d_scale_about_origin@@YAPATreal_rectangle2d@@PBT1@MPAT1@@Z",
+      "rva": "0x83040E98",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F6A228",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F6A258",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F6A288",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_projections_and_volumes.cpp"
+    }
+  ]
+}

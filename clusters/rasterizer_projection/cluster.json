@@ -1,0 +1,132 @@
+{
+  "cluster": "rasterizer_projection",
+  "description": "Swarm Batch 9: source/omaha/rasterizer/rasterizer_projection.cpp (17 funcs, 3972B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_hue_saturation.h",
+    "src/source/omaha/rasterizer/rasterizer_projection.h"
+  ],
+  "functions": [
+    {
+      "name": "get_texture_to_camera@s_rasterizer_projection",
+      "symbol": "?get_texture_to_camera@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E360",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_camera_to_texture@s_rasterizer_projection",
+      "symbol": "?get_camera_to_texture@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E3A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_camera_to_pixel@s_rasterizer_projection",
+      "symbol": "?get_camera_to_pixel@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E3E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_world_to_texture@s_rasterizer_projection",
+      "symbol": "?get_world_to_texture@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E420",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_texture_to_world@s_rasterizer_projection",
+      "symbol": "?get_texture_to_world@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E460",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_shifted_to_world@s_rasterizer_projection",
+      "symbol": "?get_shifted_to_world@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E4A0",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_world_to_pixel@s_rasterizer_projection",
+      "symbol": "?get_world_to_pixel@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E578",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_projective_to_pixel@s_rasterizer_projection",
+      "symbol": "?get_projective_to_pixel@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E5B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_pixel_to_camera@s_rasterizer_projection",
+      "symbol": "?get_pixel_to_camera@s_rasterizer_projection@@QBA?AU_XMMATRIX@@XZ",
+      "rva": "0x8273E5F8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_pixel_to_world_relative_to@s_rasterizer_projection",
+      "symbol": "?get_pixel_to_world_relative_to@s_rasterizer_projection@@QBA?AU_XMMATRIX@@PBTreal_point3d@@@Z",
+      "rva": "0x8273E638",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "get_projective_to_world_relative_to@s_rasterizer_projection",
+      "symbol": "?get_projective_to_world_relative_to@s_rasterizer_projection@@QBA?AU_XMMATRIX@@PBTreal_point3d@@@Z",
+      "rva": "0x8273E6F8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "build@s_rasterizer_projection",
+      "symbol": "?build@s_rasterizer_projection@@QAAXPBUreal_matrix4x3@@QAY03$$CBMPBTshort_rectangle2d@@PBTvector2d@@@Z",
+      "rva": "0x8273E7B8",
+      "size_bytes": 1228,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "XMMatrixTranslation",
+      "symbol": "?XMMatrixTranslation@@YA?AU_XMMATRIX@@MMM@Z",
+      "rva": "0x8273EC88",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "XMMatrixScaling",
+      "symbol": "?XMMatrixScaling@@YA?AU_XMMATRIX@@MMM@Z",
+      "rva": "0x8273EDF0",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "0_XMMATRIX",
+      "symbol": "??0_XMMATRIX@@QAA@MMMMMMMMMMMMMMMM@Z",
+      "rva": "0x8273F078",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "__E?projective_to_texture@s_rasterizer_projection",
+      "symbol": "??__E?projective_to_texture@s_rasterizer_projection@@2U_XMMATRIX@@B@@YAXXZ",
+      "rva": "0x84E901E8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    },
+    {
+      "name": "__E?texture_to_projective@s_rasterizer_projection",
+      "symbol": "??__E?texture_to_projective@s_rasterizer_projection@@2U_XMMATRIX@@B@@YAXXZ",
+      "rva": "0x84E902A0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_projection.cpp"
+    }
+  ]
+}

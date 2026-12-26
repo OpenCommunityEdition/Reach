@@ -17,6 +17,7 @@
 /* ---------- public code */
 
 extern real_point3d * matrix4x3_transform_point(real_matrix4x3 const * m, real_point3d const * p, real_point3d * result);
+extern void matrix4x3_transform_points(real_matrix4x3 const * m, long count, real_point3d const * const points, real_point3d * const results);
 extern real_point3d * matrix4x3_inverse_transform_point(real_matrix4x3 const * m, real_point3d const * p, real_point3d * result);
 extern vector3d * matrix4x3_inverse_transform_vector(real_matrix4x3 const * m, vector3d const * v, vector3d * result);
 extern matrix3x3 * matrix3x3_multiply(matrix3x3 const * a, matrix3x3 const * b, matrix3x3 * result);

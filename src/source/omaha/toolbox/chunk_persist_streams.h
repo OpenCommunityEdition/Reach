@@ -68,6 +68,21 @@ private:
     c_reference_count<unsigned char> m_chunk_stream_reference_count;
 };
 
+class c_scoped_variable_chunk
+{
+public:
+    c_scoped_variable_chunk(c_persist_chunk_writer * chunk_writer);
+    ~c_scoped_variable_chunk(void);
+    bool create_chunk(void);
+    c_persist_stream * get_chunk_stream(void);
+    bool commit_chunk(unsigned long chunk_tag, long chunk_version);
+
+private:
+    bool m_chunk_created;
+    c_persist_chunk_writer * m_chunk_writer;
+    c_persist_stream * m_chunk_stream;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -44,6 +44,7 @@ struct cluster_portal;
 union real_point3d;
 
 extern float structure_distance_to_portal(structure_bsp const * structure, cluster_portal const * portal, real_point3d const * point);
+extern structure_bsp const * global_structure_bsp_get(long structure_bsp_index);
 
 /* ---------- globals */
 

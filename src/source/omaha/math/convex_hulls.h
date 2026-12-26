@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern long convex_hull2d_create_from_points3d(long point_count, real_point3d const * points, real_point2d * hull_points);
 
 /* ---------- globals */
 

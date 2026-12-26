@@ -1,0 +1,89 @@
+{
+  "cluster": "game_engine_campaign_traits",
+  "description": "Swarm Batch 9: source/blamlib/game_engine_campaign_traits.cpp (11 funcs, 2340B .text)",
+  "tus": [
+    "src/source/blamlib/game_engine_campaign_traits.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/game_engine_campaign_traits.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_game_engine_campaign_variant",
+      "symbol": "?initialize@c_game_engine_campaign_variant@@UAAXXZ",
+      "rva": "0x83443408",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "set@c_game_engine_campaign_variant",
+      "symbol": "?set@c_game_engine_campaign_variant@@QAAXPBUs_game_engine_campaign_variant_definition@@@Z",
+      "rva": "0x83443450",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FD1C20",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FD1CC0",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FD1CF0",
+      "size_bytes": 476,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FD1ED0",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FD1EE8",
+      "size_bytes": 892,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FD2268",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FD2398",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FD23B0",
+      "size_bytes": 108,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FD2420",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/game_engine_campaign_traits.cpp"
+    }
+  ]
+}

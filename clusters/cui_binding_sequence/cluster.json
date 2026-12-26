@@ -1,0 +1,92 @@
+{
+  "cluster": "cui_binding_sequence",
+  "description": "Swarm Batch 9: source/omaha/interface/cui/cui_binding_sequence.cpp (11 funcs, 2092B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_binding_scope.h",
+    "src/source/omaha/interface/cui/cui_binding_sequence.h",
+    "src/source/omaha/interface/cui/cui_component.h",
+    "src/source/omaha/interface/cui/cui_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "compare@s_compare_property_binding_search_by_target",
+      "symbol": "?compare@s_compare_property_binding_search_by_target@@SAJABUs_cui_property_binding_target_key@@PBUs_cui_property_binding@@@Z",
+      "rva": "0x84BB1B60",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "cui_binding_sequence_sort_by_target",
+      "symbol": "?cui_binding_sequence_sort_by_target@@YAXPAUs_cui_property_binding@@0@Z",
+      "rva": "0x84BB1C30",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "cui_binding_sequence_find_by_target",
+      "symbol": "?cui_binding_sequence_find_by_target@@YAPBUs_cui_property_binding@@PBU1@0PBUs_cui_component_screen_definition@@JJPAJ@Z",
+      "rva": "0x84BB1CE0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "cui_binding_sequence_find_by_target",
+      "symbol": "?cui_binding_sequence_find_by_target@@YAPAUs_cui_property_binding@@PAU1@0PBUs_cui_component_screen_definition@@JJPAJ@Z",
+      "rva": "0x84BB1E00",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "cui_binding_sequence_sort_by_update_sequence",
+      "symbol": "?cui_binding_sequence_sort_by_update_sequence@@YAXPAUs_cui_property_binding@@0@Z",
+      "rva": "0x84BB1F20",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "cui_binding_sequence_sort_by_scope",
+      "symbol": "?cui_binding_sequence_sort_by_scope@@YAXPAUs_cui_property_binding@@0@Z",
+      "rva": "0x84BB1FD0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "property_binding_compare_sort_by_target",
+      "symbol": "?property_binding_compare_sort_by_target@@YA_NPBX00@Z",
+      "rva": "0x84BB2080",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "property_binding_compare_sort_by_update_sequence",
+      "symbol": "?property_binding_compare_sort_by_update_sequence@@YA_NPBX00@Z",
+      "rva": "0x84BB21B8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "property_binding_compare_sort_by_scope",
+      "symbol": "?property_binding_compare_sort_by_scope@@YA_NPBX00@Z",
+      "rva": "0x84BB2210",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "$binary_search_elements_fast@Us_compare_property_binding_search_by_target",
+      "symbol": "??$binary_search_elements_fast@Us_compare_property_binding_search_by_target@@Us_cui_property_binding_target_key@@Us_cui_property_binding@@@@YAJUs_cui_property_binding_target_key@@PBUs_cui_property_binding@@J@Z",
+      "rva": "0x84BB2278",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    },
+    {
+      "name": "$binary_search_elements_fast_inlined@Us_compare_property_binding_search_by_target",
+      "symbol": "??$binary_search_elements_fast_inlined@Us_compare_property_binding_search_by_target@@Us_cui_property_binding_target_key@@Us_cui_property_binding@@@@YAJUs_cui_property_binding_target_key@@PBUs_cui_property_binding@@J@Z",
+      "rva": "0x84BB22C0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/cui/cui_binding_sequence.cpp"
+    }
+  ]
+}

@@ -7,6 +7,7 @@
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "core\corelib\cseries\cseries_macros.h"
 #include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\animation\cui_animation.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -95,6 +96,109 @@ bool cui_active_animation_compare_sort(
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void c_cui_active_animation::set_name(long name)
+{
+    m_name = name;
+}
+
+inline void c_cui_active_animation::set_definition(struct s_cui_animation_component_definition const * definition)
+{
+    m_definition = definition;
+}
+
+inline void c_cui_active_animation::set_start_milliseconds(unsigned long start_milliseconds)
+{
+    m_start_milliseconds = start_milliseconds;
+}
+
+inline void c_cui_active_animation::set_allow_looping(bool allow_looping)
+{
+    m_flags.set(_flag_allow_looping, allow_looping);
+}
+
+inline void c_cui_active_animation::set_auto_stop(bool auto_stop)
+{
+    m_flags.set(_flag_auto_stop, auto_stop);
+}
+
+inline void c_cui_active_animation::set_finished(bool finished)
+{
+    m_flags.set(_flag_finished, finished);
+}
+
+inline void c_cui_active_animation::set_looping(bool looping)
+{
+    m_flags.set(_flag_looping, looping);
+}
+
+inline bool c_cui_active_animation::should_stop(void) const
+{
+    return get_auto_stop() && is_terminal();
+}
+
+inline bool c_cui_active_animation::get_auto_stop(void) const
+{
+    return m_flags.test(_flag_auto_stop);
+}
+
+inline bool c_cui_active_animation::is_terminal(void) const
+{
+    return is_finished() && !is_looping();
+}
+
+inline bool c_cui_active_animation::is_finished(void) const
+{
+    return m_flags.test(_flag_finished);
+}
+
+inline bool c_cui_active_animation::is_looping(void) const
+{
+    return m_flags.test(_flag_looping);
+}
+
+inline void c_cui_active_animation::animate(
+    unsigned long current_milliseconds,
+    class c_cui_property_animator * const * animators,
+    unsigned int animator_count)
+{
+    if (m_definition != NULL)
+    {
+        bool finished = is_finished();
+        bool looping = is_looping();
+        cui_component_animation_animate(
+            m_definition,
+            m_start_milliseconds,
+            current_milliseconds,
+            m_flags.test(_flag_allow_looping),
+            animators,
+            animator_count,
+            &finished,
+            &looping);
+        set_finished(finished);
+        set_looping(looping);
+    }
+    else
+    {
+        set_finished(true);
+        set_looping(false);
+    }
+}
+
+inline class c_cui_active_animation * c_cui_active_animation_collection::add(void)
+{
+    return (m_size < k_maximum_count) ? &m_elements[m_size++] : NULL;
+}
+
+inline class c_cui_active_animation * c_cui_active_animation_collection::begin(void)
+{
+    return m_elements;
+}
+
+inline class c_cui_active_animation * c_cui_active_animation_collection::end(void)
+{
+    return &m_elements[m_size];
+}
 
 template<typename t_comparator, typename t_key, typename t_element>
 long binary_search_elements_fast_inlined(t_key key, t_element const * elements, long count)

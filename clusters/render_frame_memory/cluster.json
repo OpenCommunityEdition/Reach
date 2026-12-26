@@ -1,0 +1,76 @@
+{
+  "cluster": "render_frame_memory",
+  "description": "Swarm Batch 9: source/omaha/render/render_frame_memory.cpp (9 funcs, 1628B .text)",
+  "tus": [
+    "src/source/omaha/render/render_frame_memory.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/render_globals.h",
+    "src/source/omaha/render/render_frame_memory.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_render_frame_memory",
+      "symbol": "?initialize@c_render_frame_memory@@SAXXZ",
+      "rva": "0x826610D0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "reset@c_render_frame_memory",
+      "symbol": "?reset@c_render_frame_memory@@SAXXZ",
+      "rva": "0x82661170",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "allocate@c_render_frame_memory",
+      "symbol": "?allocate@c_render_frame_memory@@SAJJW4e_render_frame_parameter@@@Z",
+      "rva": "0x826611F8",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "get@c_render_frame_memory",
+      "symbol": "?get@c_render_frame_memory@@SAPAXJ@Z",
+      "rva": "0x82661340",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "bytes_remaining@c_render_frame_memory",
+      "symbol": "?bytes_remaining@c_render_frame_memory@@SAJW4e_render_frame_parameter@@@Z",
+      "rva": "0x826614B8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "memory_info@c_render_frame_memory",
+      "symbol": "?memory_info@c_render_frame_memory@@SAXPAJ00@Z",
+      "rva": "0x82661568",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "utilization_check",
+      "symbol": "?utilization_check@@YAXXZ",
+      "rva": "0x826615A8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "construct_index_and_frame_designator",
+      "symbol": "?construct_index_and_frame_designator@@YAKKK@Z",
+      "rva": "0x82661670",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    },
+    {
+      "name": "deconstruct_index_and_frame_designator",
+      "symbol": "?deconstruct_index_and_frame_designator@@YAXKPAK0@Z",
+      "rva": "0x82661710",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/render/render_frame_memory.cpp"
+    }
+  ]
+}

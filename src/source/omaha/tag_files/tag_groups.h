@@ -90,6 +90,7 @@ extern unsigned long tag_get_group_tag(long tag_index);
 extern bool reference_is_valid(s_tag_reference const * reference);
 extern void tag_block_initialize(s_tag_block * block, s_tag_block_definition const * definition);
 extern s_tag_group const * tag_group_get(unsigned long group_tag);
+extern s_tag_group const * tag_group_get_next(s_tag_group const * group);
 extern s_tag_block * tag_get_root_block(long tag_index);
 extern c_string_builder tag_dump_name(long tag_index);
 extern s_tag_block * tag_try_and_get_alternate_stream_block(long tag_index, unsigned long stream_name);

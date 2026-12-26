@@ -1,0 +1,100 @@
+{
+  "cluster": "debug_menu_tag_browser",
+  "description": "Swarm Batch 9: source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp (12 funcs, 3400B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/cheats.h",
+    "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.h",
+    "src/source/omaha/main/main_game_launch.h",
+    "src/source/omaha/tag_files/tag_file_index.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_debug_menu_tag_browser",
+      "symbol": "??0c_debug_menu_tag_browser@@QAA@PAVc_debug_menu@@FPBDK@Z",
+      "rva": "0x84BB5290",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "open@c_debug_menu_tag_browser",
+      "symbol": "?open@c_debug_menu_tag_browser@@UAAXXZ",
+      "rva": "0x84BB5328",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "close@c_debug_menu_tag_browser",
+      "symbol": "?close@c_debug_menu_tag_browser@@UAAX_N@Z",
+      "rva": "0x84BB5380",
+      "size_bytes": 732,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "notify_selected@c_debug_menu_tag_browser",
+      "symbol": "?notify_selected@c_debug_menu_tag_browser@@UAAXF@Z",
+      "rva": "0x84BB5660",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "get_caption@c_debug_menu_tag_browser",
+      "symbol": "?get_caption@c_debug_menu_tag_browser@@UAAPBDXZ",
+      "rva": "0x84BB5890",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "include_extension@c_debug_menu_tag_browser",
+      "symbol": "?include_extension@c_debug_menu_tag_browser@@AAA_NPBD@Z",
+      "rva": "0x84BB5908",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "0c_debug_menu_scenario_loader",
+      "symbol": "??0c_debug_menu_scenario_loader@@QAA@PAVc_debug_menu@@FPBD@Z",
+      "rva": "0x84BB5A40",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "tag_selected@c_debug_menu_scenario_loader",
+      "symbol": "?tag_selected@c_debug_menu_scenario_loader@@MAAXPBD@Z",
+      "rva": "0x84BB5AA0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "0c_debug_menu_object_dropper",
+      "symbol": "??0c_debug_menu_object_dropper@@QAA@PAVc_debug_menu@@FPBD@Z",
+      "rva": "0x84BB5B40",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "tag_selected@c_debug_menu_object_dropper",
+      "symbol": "?tag_selected@c_debug_menu_object_dropper@@MAAXPBD@Z",
+      "rva": "0x84BB5BA0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "allocate_item@c_debug_menu_tag_browser",
+      "symbol": "?allocate_item@c_debug_menu_tag_browser@@AAA_NPBD@Z",
+      "rva": "0x84BB5BD0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    },
+    {
+      "name": "rebuild_menu@c_debug_menu_tag_browser",
+      "symbol": "?rebuild_menu@c_debug_menu_tag_browser@@AAAXXZ",
+      "rva": "0x84BB5D10",
+      "size_bytes": 748,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_tag_browser.cpp"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "cluster": "cui_animation_manager",
+  "description": "Swarm Batch 9: source/omaha/interface/cui/animation/cui_animation_manager.cpp (26 funcs, 3040B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/animation/cui_active_animation_collection.h",
+    "src/source/omaha/interface/cui/animation/cui_animation.h",
+    "src/source/omaha/interface/cui/animation/cui_animation_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "start@c_cui_animation_manager",
+      "symbol": "?start@c_cui_animation_manager@@QAA_NJPBUs_cui_animation_component_definition@@K_N1@Z",
+      "rva": "0x84A262B0",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set_name@c_cui_active_animation",
+      "symbol": "?set_name@c_cui_active_animation@@QAAXJ@Z",
+      "rva": "0x84A26438",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set_definition@c_cui_active_animation",
+      "symbol": "?set_definition@c_cui_active_animation@@QAAXPBUs_cui_animation_component_definition@@@Z",
+      "rva": "0x84A26450",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set_start_milliseconds@c_cui_active_animation",
+      "symbol": "?set_start_milliseconds@c_cui_active_animation@@QAAXK@Z",
+      "rva": "0x84A26468",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set_allow_looping@c_cui_active_animation",
+      "symbol": "?set_allow_looping@c_cui_active_animation@@QAAX_N@Z",
+      "rva": "0x84A26480",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set_auto_stop@c_cui_active_animation",
+      "symbol": "?set_auto_stop@c_cui_active_animation@@QAAX_N@Z",
+      "rva": "0x84A264B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set_finished@c_cui_active_animation",
+      "symbol": "?set_finished@c_cui_active_animation@@QAAX_N@Z",
+      "rva": "0x84A264F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set_looping@c_cui_active_animation",
+      "symbol": "?set_looping@c_cui_active_animation@@QAAX_N@Z",
+      "rva": "0x84A26528",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "end@c_cui_active_animation_collection",
+      "symbol": "?end@c_cui_active_animation_collection@@QAAPAVc_cui_active_animation@@XZ",
+      "rva": "0x84A26560",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "add@c_cui_active_animation_collection",
+      "symbol": "?add@c_cui_active_animation_collection@@QAAPAVc_cui_active_animation@@XZ",
+      "rva": "0x84A26580",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "restart@c_cui_animation_manager",
+      "symbol": "?restart@c_cui_animation_manager@@QAA_NJK_N0@Z",
+      "rva": "0x84A265D8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "start_or_restart@c_cui_animation_manager",
+      "symbol": "?start_or_restart@c_cui_animation_manager@@QAA_NJPBUs_cui_animation_component_definition@@K_N1@Z",
+      "rva": "0x84A266E0",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "stop@c_cui_animation_manager",
+      "symbol": "?stop@c_cui_animation_manager@@QAA_NJ@Z",
+      "rva": "0x84A268B0",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "prepare_frame@c_cui_animation_manager",
+      "symbol": "?prepare_frame@c_cui_animation_manager@@QAAXK@Z",
+      "rva": "0x84A26980",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "should_stop@c_cui_active_animation",
+      "symbol": "?should_stop@c_cui_active_animation@@QBA_NXZ",
+      "rva": "0x84A26A10",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "get_auto_stop@c_cui_active_animation",
+      "symbol": "?get_auto_stop@c_cui_active_animation@@QBA_NXZ",
+      "rva": "0x84A26A78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "is_terminal@c_cui_active_animation",
+      "symbol": "?is_terminal@c_cui_active_animation@@QBA_NXZ",
+      "rva": "0x84A26AA8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "is_finished@c_cui_active_animation",
+      "symbol": "?is_finished@c_cui_active_animation@@QBA_NXZ",
+      "rva": "0x84A26B10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "is_looping@c_cui_active_animation",
+      "symbol": "?is_looping@c_cui_active_animation@@QBA_NXZ",
+      "rva": "0x84A26B40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "begin@c_cui_active_animation_collection",
+      "symbol": "?begin@c_cui_active_animation_collection@@QAAPAVc_cui_active_animation@@XZ",
+      "rva": "0x84A26B70",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "animate@c_cui_animation_manager",
+      "symbol": "?animate@c_cui_animation_manager@@QAAXKPBQAVc_cui_property_animator@@I@Z",
+      "rva": "0x84A26B80",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "animate@c_cui_active_animation",
+      "symbol": "?animate@c_cui_active_animation@@QAAXKPBQAVc_cui_property_animator@@I@Z",
+      "rva": "0x84A26BF8",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_flags@c_cui_active_animation",
+      "symbol": "?test@?$c_flags_no_init@W4e_flags@c_cui_active_animation@@E$03Us_default_enum_string_resolver@@@@QBA_NW4e_flags@c_cui_active_animation@@@Z",
+      "rva": "0x84A26CC8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_flags@c_cui_active_animation",
+      "symbol": "?set@?$c_flags_no_init@W4e_flags@c_cui_active_animation@@E$03Us_default_enum_string_resolver@@@@QAAXW4e_flags@c_cui_active_animation@@_N@Z",
+      "rva": "0x84A26D80",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_flags@c_cui_active_animation",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flags@c_cui_active_animation@@E$03Us_default_enum_string_resolver@@@@SA_NW4e_flags@c_cui_active_animation@@@Z",
+      "rva": "0x84A26E58",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_flags@c_cui_active_animation",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flags@c_cui_active_animation@@E$03Us_default_enum_string_resolver@@@@CAEW4e_flags@c_cui_active_animation@@@Z",
+      "rva": "0x84A26EA0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_animation_manager.cpp"
+    }
+  ]
+}

@@ -151,6 +151,7 @@ struct s_tag_struct_definition
 
     s_tag_field const *get_fields(void) const;
     long get_struct_size(void) const;
+    byte_swap_definition *get_byte_swap_definition(void) const;
     __int64 get_exploded_struct_size(void) const;
     long get_alignment_bits(void) const;
     c_tag_struct_vtable_interface const *get_struct_vtable(void) const;

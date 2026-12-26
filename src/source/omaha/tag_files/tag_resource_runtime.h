@@ -165,6 +165,7 @@ public:
 
 /* ---------- prototypes */
 
+extern void tag_resource_initialize(s_tag_resource * resource, s_tag_resource_definition const * definition);
 extern bool tag_resource_untracked_available(s_tag_resource const * resource);
 extern void * tag_resource_get_untracked_data(s_tag_resource const * resource);
 extern bool tag_resource_allocate_uninitialized(s_tag_resource * resource);

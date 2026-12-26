@@ -1,0 +1,154 @@
+{
+  "cluster": "cache_files_windows",
+  "description": "Swarm Batch 9: source/omaha/cache/cache_files_windows.cpp (20 funcs, 3192B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_files_windows.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_files.h",
+    "src/source/omaha/cache/cache_files_windows.h",
+    "src/source/omaha/cseries/cseries_strings.h"
+  ],
+  "functions": [
+    {
+      "name": "cache_file_map_should_open_directly",
+      "symbol": "?cache_file_map_should_open_directly@@YA_NPBD@Z",
+      "rva": "0x83439B78",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "cache_file_round_up_read_size",
+      "symbol": "?cache_file_round_up_read_size@@YAJJ@Z",
+      "rva": "0x83439B88",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "cache_file_get_canonical_path",
+      "symbol": "?cache_file_get_canonical_path@@YA?AV?$c_static_string@$0BAA@@@PBD@Z",
+      "rva": "0x83439BE8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "canonicalize_map_path",
+      "symbol": "?canonicalize_map_path@@YAXPBDPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x83439C38",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "copy_and_strip_suffix",
+      "symbol": "?copy_and_strip_suffix@@YAXPBDPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x83439C98",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "cache_file_get_maximum_size",
+      "symbol": "?cache_file_get_maximum_size@@YAJW4e_scenario_type@@@Z",
+      "rva": "0x83439CF8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "cache_file_get_absolute_maximum_size",
+      "symbol": "?cache_file_get_absolute_maximum_size@@YAJXZ",
+      "rva": "0x83439DF0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "cache_files_get_estimated_dvd_speed",
+      "symbol": "?cache_files_get_estimated_dvd_speed@@YAKXZ",
+      "rva": "0x83439E00",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "cache_file_shared_get_file_name",
+      "symbol": "?cache_file_shared_get_file_name@@YAPBDW4e_cache_file_shared_file_type@@@Z",
+      "rva": "0x83439E08",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "cache_file_shared_get_file_path",
+      "symbol": "?cache_file_shared_get_file_path@@YA?AV?$c_static_string@$0BAA@@@W4e_cache_file_shared_file_type@@@Z",
+      "rva": "0x83439E98",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FCDCE8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FCDD88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FCDDB8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FCDF98",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FCDFB0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FCE330",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FCE460",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FCE478",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FCE4E8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FCE5B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/cache_files_windows.cpp"
+    }
+  ]
+}

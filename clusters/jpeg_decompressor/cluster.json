@@ -1,0 +1,104 @@
+{
+  "cluster": "jpeg_decompressor",
+  "description": "Swarm Batch 9: source/omaha/interface/jpeg/jpeg_decompressor.cpp (13 funcs, 2352B .text)",
+  "tus": [
+    "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/jpeg/jpeg_decompression_source.h",
+    "src/source/omaha/interface/jpeg/jpeg_decompressor.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_jpeg_decompressor",
+      "symbol": "??0c_jpeg_decompressor@@IAA@PAVc_jpeg_allocator@@@Z",
+      "rva": "0x84BD9FF0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "0c_jpeg_operator",
+      "symbol": "??0c_jpeg_operator@@QAA@PAVc_jpeg_allocator@@@Z",
+      "rva": "0x84BDA068",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "1c_jpeg_decompressor",
+      "symbol": "??1c_jpeg_decompressor@@IAA@XZ",
+      "rva": "0x84BDA088",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "read_header@c_jpeg_decompressor",
+      "symbol": "?read_header@c_jpeg_decompressor@@QAA_NPAUs_jpeg_image_details@@@Z",
+      "rva": "0x84BDA0B8",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "get_image_details@c_jpeg_decompressor",
+      "symbol": "?get_image_details@c_jpeg_decompressor@@QAA_NPAUs_jpeg_image_details@@@Z",
+      "rva": "0x84BDA1B0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "decompress@c_jpeg_decompressor",
+      "symbol": "?decompress@c_jpeg_decompressor@@QAA_NPAUs_jpeg_argb_image@@@Z",
+      "rva": "0x84BDA2A0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "start@c_jpeg_decompressor",
+      "symbol": "?start@c_jpeg_decompressor@@QAA_NXZ",
+      "rva": "0x84BDA380",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "decompress_partial@c_jpeg_decompressor",
+      "symbol": "?decompress_partial@c_jpeg_decompressor@@QAA_NPAUs_jpeg_argb_image@@@Z",
+      "rva": "0x84BDA478",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "finish@c_jpeg_decompressor",
+      "symbol": "?finish@c_jpeg_decompressor@@QAA_NXZ",
+      "rva": "0x84BDA5C0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "initialize@c_jpeg_source_decompressor",
+      "symbol": "?initialize@c_jpeg_source_decompressor@@QAA_NXZ",
+      "rva": "0x84BDA6B0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "0c_jpeg_file_decompressor",
+      "symbol": "??0c_jpeg_file_decompressor@@QAA@PAVc_jpeg_allocator@@PBD@Z",
+      "rva": "0x84BDA790",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "1c_jpeg_file_decompressor",
+      "symbol": "??1c_jpeg_file_decompressor@@QAA@XZ",
+      "rva": "0x84BDA838",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    },
+    {
+      "name": "initialize@c_jpeg_file_decompressor",
+      "symbol": "?initialize@c_jpeg_file_decompressor@@QAA_NXZ",
+      "rva": "0x84BDA880",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_decompressor.cpp"
+    }
+  ]
+}

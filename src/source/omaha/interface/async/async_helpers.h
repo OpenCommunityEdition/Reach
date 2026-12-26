@@ -180,6 +180,35 @@ public:
     t_arg1 m_arg1;
 };
 
+template<typename t_result, typename t_member_function, typename t_object, typename t_arg0, typename t_arg1>
+class c_async_member_function2
+{
+public:
+    c_async_member_function2(t_member_function member_function, t_object * object, t_arg0 arg0, t_arg1 arg1) :
+        m_member_function(member_function),
+        m_object(object),
+        m_arg0(arg0),
+        m_arg1(arg1)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+        assert_tag_debug_untracked_jul_11_2011(681, m_member_function);
+        assert_tag_debug_untracked_jul_11_2011(682, m_object);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    }
+
+    t_result operator()(void)
+    {
+        return (m_object->*m_member_function)(m_arg0, m_arg1);
+    }
+
+    t_member_function m_member_function;
+    t_object * m_object;
+    t_arg0 m_arg0;
+    t_arg1 m_arg1;
+};
+
 template<typename t_result, typename t_func>
 struct s_async_callback_context
 {
@@ -270,6 +299,20 @@ c_async_function2<enum e_async_pending_bool, s_async_indirect_function2<t_class,
 {
     return c_async_function2<enum e_async_pending_bool, s_async_indirect_function2<t_class, t_arg0, t_arg1>, t_arg0, t_arg1>(
         s_async_indirect_function2<t_class, t_arg0, t_arg1>(object),
+        arg0,
+        arg1);
+}
+
+template<typename t_result, typename t_object, typename t_param0, typename t_param1, typename t_arg0, typename t_arg1>
+c_async_member_function2<t_result, t_result (t_object::*)(t_param0, t_param1), t_object, t_arg0, t_arg1> async_function_make(
+    t_result (t_object::*member_function)(t_param0, t_param1),
+    t_object * object,
+    t_arg0 arg0,
+    t_arg1 arg1)
+{
+    return c_async_member_function2<t_result, t_result (t_object::*)(t_param0, t_param1), t_object, t_arg0, t_arg1>(
+        member_function,
+        object,
         arg0,
         arg1);
 }

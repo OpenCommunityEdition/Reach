@@ -597,4 +597,12 @@ extern bool limit3d(vector3d * vector, float maximum_magnitude);
 extern bool valid_real_vector2d(vector2d const * v);
 extern bool valid_real_euler_angles3d(euler_angles3d const * angles);
 
+extern plane3d * plane3d_negate(plane3d const * plane, plane3d * result);
+extern bool valid_real_vector3d_right_handed_axes3(vector3d const * forward, vector3d const * left, vector3d const * up);
+extern real_rectangle3d * real_rectangle3d_enclose_points(real_rectangle3d * bounds, long count, real_point3d const * const points);
+extern bool real_rectangle2d_compute_intersection(real_rectangle2d const * a, real_rectangle2d const * b, real_rectangle2d * result);
+extern long rectangle3d_build_vertices(real_rectangle3d const * bounds, long count, real_point3d * const vertices);
+extern euler_angles2d * euler_angles2d_from_vector3d(euler_angles2d * angles, vector3d const * vector);
+extern bool valid_world_real_point3d(real_point3d const * point);
+
 #endif // __REAL_MATH_H__

@@ -9,8 +9,11 @@
 
 /* ---------- constants */
 
+#ifndef __HORIZONTAL_FIELD_OF_VIEW_LIMITS_DEFINED__
+#define __HORIZONTAL_FIELD_OF_VIEW_LIMITS_DEFINED__
 static float const k_horizontal_field_of_view_min = 1.0f * k_degrees_to_radians;
 static float const k_horizontal_field_of_view_max = 150.0f * k_degrees_to_radians;
+#endif
 
 enum e_adjust_for_fov_scale
 {

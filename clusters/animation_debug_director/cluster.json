@@ -1,0 +1,162 @@
+{
+  "cluster": "animation_debug_director",
+  "description": "Swarm Batch 9: source/blamlib/animation_debug_director.cpp (21 funcs, 2540B .text)",
+  "tus": [
+    "src/source/blamlib/animation_debug_director.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/animation_debug_director.h",
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/camera/orbiting_camera.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_animation_debug_director",
+      "symbol": "??0c_animation_debug_director@@QAA@XZ",
+      "rva": "0x8349C440",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "get_type@c_animation_debug_director",
+      "symbol": "?get_type@c_animation_debug_director@@UBA?AW4e_director_mode@@XZ",
+      "rva": "0x8349C488",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "0c_animation_debug_director",
+      "symbol": "??0c_animation_debug_director@@QAA@W4e_output_user_index@@@Z",
+      "rva": "0x8349C498",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "initialize@c_animation_debug_director",
+      "symbol": "?initialize@c_animation_debug_director@@AAAXXZ",
+      "rva": "0x8349C4E8",
+      "size_bytes": 188,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "update@c_animation_debug_director",
+      "symbol": "?update@c_animation_debug_director@@UAAXM@Z",
+      "rva": "0x8349C5A8",
+      "size_bytes": 1120,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "get_orientation@c_orbiting_camera",
+      "symbol": "?get_orientation@c_orbiting_camera@@QAAXPATeuler_angles2d@@@Z",
+      "rva": "0x8349CA08",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "should_draw_hud_normal@c_animation_debug_director",
+      "symbol": "?should_draw_hud_normal@c_animation_debug_director@@UBA_NXZ",
+      "rva": "0x8349CA28",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "should_draw_hud_saved_film@c_animation_debug_director",
+      "symbol": "?should_draw_hud_saved_film@c_animation_debug_director@@UBA_NXZ",
+      "rva": "0x8349CA38",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "inhibits_facing@c_animation_debug_director",
+      "symbol": "?inhibits_facing@c_animation_debug_director@@UBA_NXZ",
+      "rva": "0x8349CA48",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "inhibits_input@c_animation_debug_director",
+      "symbol": "?inhibits_input@c_animation_debug_director@@UBA_NXZ",
+      "rva": "0x8349CA58",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84FDB810",
+      "size_bytes": 224,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FDB8F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FDB920",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FDB950",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FDBAB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FDBAE8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FDBB18",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FDBB48",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FDBB78",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FDBBA8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FDBBD8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/animation_debug_director.cpp"
+    }
+  ]
+}

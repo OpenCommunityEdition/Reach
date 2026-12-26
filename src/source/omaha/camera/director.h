@@ -4,7 +4,21 @@
 
 /* ---------- headers */
 
+#include "omaha\camera\camera.h"
+
 /* ---------- constants */
+
+enum e_director_mode
+{
+    _director_mode_game = 0,
+    _director_mode_saved_film,
+    _director_mode_observer,
+    _director_mode_debug,
+    _director_mode_unused,
+    _director_mode_editor,
+    _director_mode_animation_debug,
+    k_number_of_director_modes
+};
 
 enum e_director_perspective
 {
@@ -12,8 +26,47 @@ enum e_director_perspective
 };
 
 enum e_output_user_index;
+enum e_controller_index;
 
 /* ---------- definitions */
+
+struct s_observer_result;
+
+class c_director
+{
+public:
+    c_director(void);
+    c_director(e_output_user_index output_user_index);
+    virtual e_director_mode get_type(void) const = 0;
+    virtual void update(float dt);
+    virtual bool should_draw_hud_normal(void) const;
+    virtual bool should_draw_hud_saved_film(void) const;
+    virtual bool should_draw_reticule(void) const;
+    virtual bool should_apply_player_effects(void) const;
+    virtual bool inhibits_facing(void) const;
+    virtual bool inhibits_input(void) const;
+    virtual void handle_deleted_player(long player_index);
+    virtual void handle_deleted_object(long object_index);
+    virtual bool can_use_camera_mode(e_camera_mode camera_mode) const;
+
+    e_output_user_index get_output_user_index(void) const;
+    c_camera * get_camera(void);
+    c_camera const * get_camera(void) const;
+    bool get_camera_as(e_camera_mode camera_mode, c_camera ** out_camera);
+    bool set_camera_mode(e_camera_mode camera_mode, float transition_time);
+
+protected:
+    e_controller_index get_controller_index(void) const;
+
+private:
+    unsigned char m_camera_storage[0x68];             // 0x004
+    unsigned char m_last_observer_command[0x104];     // 0x06C
+    float m_change_camera_pause;                      // 0x170
+    e_output_user_index m_output_user_index;          // 0x174
+    long m_watched_player_index;                      // 0x178
+    long m_currently_viewed_player_index;             // 0x17C
+    bool m_player_switch_gui_activated;               // 0x180
+};
 
 /* ---------- prototypes */
 
@@ -27,4 +80,3 @@ extern void director_initialize_for_saved_game(long game_state_proc_flags);
 /* ---------- public code */
 
 #endif // __DIRECTOR_H__
-

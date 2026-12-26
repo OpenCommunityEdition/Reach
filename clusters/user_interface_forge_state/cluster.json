@@ -1,0 +1,174 @@
+{
+  "cluster": "user_interface_forge_state",
+  "description": "Swarm Batch 9: source/omaha/interface/user_interface_forge_state.cpp (23 funcs, 3252B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_forge_state.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/forge_pipe_component.h",
+    "src/source/omaha/interface/user_interface_forge_state.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_forge_state_initialize",
+      "symbol": "?user_interface_forge_state_initialize@@YAXXZ",
+      "rva": "0x84A0BB10",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "user_interface_forge_state_dispose",
+      "symbol": "?user_interface_forge_state_dispose@@YAXXZ",
+      "rva": "0x84A0BB18",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "user_interface_forge_state_initialize_for_new_map",
+      "symbol": "?user_interface_forge_state_initialize_for_new_map@@YAXXZ",
+      "rva": "0x84A0BB20",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "user_interface_forge_state_dispose_from_old_map",
+      "symbol": "?user_interface_forge_state_dispose_from_old_map@@YAXXZ",
+      "rva": "0x84A0BB80",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "user_interface_forge_state_update",
+      "symbol": "?user_interface_forge_state_update@@YAXXZ",
+      "rva": "0x84A0BBE0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "user_interface_forge_state_get",
+      "symbol": "?user_interface_forge_state_get@@YAPAVc_user_interface_forge_state@@W4e_controller_index@@@Z",
+      "rva": "0x84A0BBE8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "user_interface_forge_state_try_and_get",
+      "symbol": "?user_interface_forge_state_try_and_get@@YAPAVc_user_interface_forge_state@@W4e_controller_index@@@Z",
+      "rva": "0x84A0BCA0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "0c_user_interface_forge_state",
+      "symbol": "??0c_user_interface_forge_state@@QAA@XZ",
+      "rva": "0x84A0BCE8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "initialize@c_user_interface_forge_state",
+      "symbol": "?initialize@c_user_interface_forge_state@@QAA_NXZ",
+      "rva": "0x84A0BCF8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "dispose@c_user_interface_forge_state",
+      "symbol": "?dispose@c_user_interface_forge_state@@QAAXXZ",
+      "rva": "0x84A0BD58",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "clear@c_user_interface_forge_state",
+      "symbol": "?clear@c_user_interface_forge_state@@QAAXW4e_forge_menu_type@c_forge_pipe@@@Z",
+      "rva": "0x84A0BD60",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "get_stack_item_name@c_user_interface_forge_state",
+      "symbol": "?get_stack_item_name@c_user_interface_forge_state@@QAAJW4e_forge_menu_type@c_forge_pipe@@J@Z",
+      "rva": "0x84A0BDA0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "set_stack_item_name@c_user_interface_forge_state",
+      "symbol": "?set_stack_item_name@c_user_interface_forge_state@@QAAXW4e_forge_menu_type@c_forge_pipe@@JJ@Z",
+      "rva": "0x84A0BE10",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8504FC20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8504FCC0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8504FCF0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8504FED0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8504FEE8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85050268",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85050398",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850503B0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85050420",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    },
+    {
+      "name": "__Eg_user_interface_controller_forge_state_instance",
+      "symbol": "??__Eg_user_interface_controller_forge_state_instance@@YAXXZ",
+      "rva": "0x850504E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_forge_state.cpp"
+    }
+  ]
+}

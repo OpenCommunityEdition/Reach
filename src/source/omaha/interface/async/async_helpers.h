@@ -6,6 +6,7 @@
 
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "foundation\threadlib\async\async.h"
+#include "omaha\cseries\async_spasm.h"
 
 /* ---------- constants */
 
@@ -23,6 +24,15 @@ struct s_async_result_traits<e_async_completion>
     static e_async_completion get_completion(e_async_completion result)
     {
         return result;
+    }
+};
+
+template<>
+struct s_async_result_traits<bool>
+{
+    static e_async_completion get_completion(bool const & result)
+    {
+        return _async_completion_retry;
     }
 };
 
@@ -50,6 +60,16 @@ public:
     void set_result(t_result const & result)
     {
         m_result = result;
+    }
+
+    t_result const & get_result(void) const
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+        assert_tag_debug_untracked_jul_11_2011(118, is_complete());
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+        return m_result;
     }
 
     t_result m_result;
@@ -180,6 +200,52 @@ public:
     t_arg1 m_arg1;
 };
 
+template<typename t_class, typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3>
+struct s_async_indirect_function4
+{
+    s_async_indirect_function4(t_class * in_function) :
+        function(in_function)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+        assert_tag_debug_untracked_jul_11_2011(1217, function);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    }
+
+    enum e_async_pending_bool operator()(t_arg0 arg0, t_arg1 arg1, t_arg2 arg2, t_arg3 arg3)
+    {
+        return (*function)(arg0, arg1, arg2, arg3);
+    }
+
+    t_class * function;
+};
+
+template<typename t_result, typename t_func, typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3>
+class c_async_function4
+{
+public:
+    c_async_function4(t_func function, t_arg0 arg0, t_arg1 arg1, t_arg2 arg2, t_arg3 arg3) :
+        m_function(function),
+        m_arg0(arg0),
+        m_arg1(arg1),
+        m_arg2(arg2),
+        m_arg3(arg3)
+    {
+    }
+
+    t_result operator()(void)
+    {
+        return m_function(m_arg0, m_arg1, m_arg2, m_arg3);
+    }
+
+    t_func m_function;
+    t_arg0 m_arg0;
+    t_arg1 m_arg1;
+    t_arg2 m_arg2;
+    t_arg3 m_arg3;
+};
+
 template<typename t_result, typename t_func>
 struct s_async_callback_context
 {
@@ -274,6 +340,30 @@ c_async_function2<enum e_async_pending_bool, s_async_indirect_function2<t_class,
         arg1);
 }
 
+template<typename t_result, typename t_arg0, typename t_function_arg0>
+c_async_function1<t_result, t_result (*)(t_function_arg0), t_arg0> async_function_make(
+    t_result (*function)(t_function_arg0),
+    t_arg0 arg0)
+{
+    return c_async_function1<t_result, t_result (*)(t_function_arg0), t_arg0>(function, arg0);
+}
+
+template<typename t_class, typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3>
+c_async_function4<enum e_async_pending_bool, s_async_indirect_function4<t_class, t_arg0, t_arg1, t_arg2, t_arg3>, t_arg0, t_arg1, t_arg2, t_arg3> async_function_make(
+    t_class * object,
+    t_arg0 arg0,
+    t_arg1 arg1,
+    t_arg2 arg2,
+    t_arg3 arg3)
+{
+    return c_async_function4<enum e_async_pending_bool, s_async_indirect_function4<t_class, t_arg0, t_arg1, t_arg2, t_arg3>, t_arg0, t_arg1, t_arg2, t_arg3>(
+        s_async_indirect_function4<t_class, t_arg0, t_arg1, t_arg2, t_arg3>(object),
+        arg0,
+        arg1,
+        arg2,
+        arg3);
+}
+
 template<typename t_result, typename t_func>
 bool async_function_submit(
     t_func const & function,
@@ -287,5 +377,53 @@ bool async_function_submit(
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_async_task_base::c_async_task_base(void) :
+    m_task_id(k_invalid_async_task_id)
+{
+}
+
+inline c_async_task_base::~c_async_task_base(void)
+{
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+    assert_tag_debug_untracked_jul_11_2011(75, !is_valid() || is_complete());
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+}
+
+inline bool c_async_task_base::is_valid(void) const
+{
+    return async_task_id_is_valid(m_task_id);
+}
+
+inline bool c_async_task_base::is_busy(void) const
+{
+    return is_valid() && !m_completion_flag.is_done();
+}
+
+inline bool c_async_task_base::is_complete(void) const
+{
+    return is_valid() && m_completion_flag.is_done();
+}
+
+inline void c_async_task_base::yield_until_done(void)
+{
+    if (is_valid())
+    {
+        async_yield_until_done_internal(&m_completion_flag, true, false);
+    }
+}
+
+inline void c_async_task_base::reset(void)
+{
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+    assert_tag_debug_untracked_jul_11_2011(85, !is_valid() || is_complete());
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    m_task_id = k_invalid_async_task_id;
+    m_completion_flag.set(false);
+}
 
 #endif // __ASYNC_HELPERS_H__

@@ -156,6 +156,22 @@ public:
     {
         return m_id.type == _type_download;
     }
+    bool is_owner_system(void) const
+    {
+        return m_id.owner == _owner_system;
+    }
+    bool is_owner_user(void) const
+    {
+        return m_id.owner == _owner_user;
+    }
+    unsigned __int64 get_user_xuid(void) const
+    {
+        return m_id.user_xuid;
+    }
+    long get_priority(void) const
+    {
+        return m_priority;
+    }
     bool is_upload_source_file(void) const
     {
 #line 337
@@ -173,6 +189,18 @@ public:
 #line 397
         assert_tag_debug_untracked_jul_11_2011(397, is_download());
         return m_id.download.target == _download_target_file;
+    }
+    void set_status_failed(void)
+    {
+#line 471
+        assert_tag_debug_untracked_jul_11_2011(471, is_upload() || is_download());
+        m_status = _status_failed;
+    }
+    bool get_delete_upload_source_file(void) const
+    {
+#line 485
+        assert_tag_debug_untracked_jul_11_2011(485, is_upload());
+        return m_flags.test(_flag_delete_upload_source_file);
     }
 
     void get_upload_source_filename(s_static_string<256> * out_filename) const;

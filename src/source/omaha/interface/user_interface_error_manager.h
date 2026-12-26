@@ -19,6 +19,7 @@ enum
     _string_id_toast_active_roster_incoming_join_cancelled = 0x400BD,
     _string_id_toast_active_roster_incoming_join_failed_privacy = 0x400BE,
     _string_id_toast_active_roster_queued_join_failed = 0x400BF,
+    _string_id_toast_too_many_file_transfers = 0x400D0,
     _string_id_toast_matchmaking_bad_nat = 0x400A2
 };
 

@@ -105,6 +105,12 @@ public:
         return data()[index];
     }
 
+    t_element & front(void)
+    {
+        assert_decomp(!empty(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 701);
+        return *data();
+    }
+
     void push_back(t_element const & value)
     {
         assert_decomp(!full(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 870);

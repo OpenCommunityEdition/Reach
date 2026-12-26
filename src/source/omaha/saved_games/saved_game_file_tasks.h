@@ -19,6 +19,15 @@ enum e_async_pending_bool
 
 /* ---------- definitions */
 
+template<>
+struct s_async_result_traits<e_async_pending_bool>
+{
+    static e_async_completion get_completion(e_async_pending_bool result)
+    {
+        return result == _async_pending_bool_pending ? _async_completion_done : _async_completion_retry;
+    }
+};
+
 class c_synchronized_int32;
 struct s_content_item_metadata;
 struct s_content_item_mini_metadata;

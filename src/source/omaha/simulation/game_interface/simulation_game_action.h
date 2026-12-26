@@ -34,6 +34,9 @@ extern bool simulation_query_control(long object_index, long a2, long * out_play
 extern void simulation_action_debug_globals_create(void);
 extern void simulation_action_debug_globals_update(c_flags<long, unsigned __int64, 64> update_flags);
 extern void simulation_action_debug_globals_delete(void);
+extern void simulation_action_unit_debug_teleport(long unit_index, union real_point3d const * position);
+extern void simulation_request_unit_debug_teleport(long unit_index, union real_point3d const * position);
+extern void simulation_request_player_loadout(long player_index, long loadout_index);
 
 extern bool simulation_object_is_attached_to_distributed_networking(long object_index);
 extern void simulation_action_game_engine_globals_force_update(c_flags<long, unsigned __int64, 64> update_flags);

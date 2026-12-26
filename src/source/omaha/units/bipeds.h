@@ -2,6 +2,10 @@
 #ifndef __BIPEDS_H__
 #define __BIPEDS_H__
 
+/* ---------- headers */
+
+#include "omaha\units\units.h"
+
 /* ---------- constants */
 
 enum e_biped_flag
@@ -9,6 +13,16 @@ enum e_biped_flag
     _biped_flag_bit_0 = 0,
     _biped_flag_bit_7 = 7,
     k_biped_flag_count = 17,
+};
+
+/* ---------- definitions */
+
+struct biped_datum :
+    public unit_datum
+{
+    unsigned char pad_548[0xA2C - 0x548];
+    long laser_designation_index; // 0xA2C
+    bool laser_designation_control_was_pressed; // 0xA30
 };
 
 /* ---------- prototypes */

@@ -501,6 +501,8 @@ extern vector3d * scale_vector3d(vector3d const * v, real scale, vector3d * resu
 extern float distance_squared3d(real_point3d const * a, real_point3d const * b);
 extern real point_to_line_distance_squared3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction, real * out_t);
 extern bool fast_vector_intersects_sphere(real_point3d const * origin, vector3d const * ray, real_point3d const * point, real radius);
+extern real cosine(real angle);
+extern real sine(real angle);
 extern real arctangent(real y, real x);
 extern real cosine(real angle);
 extern bool point_in_cone3d(real_point3d const * point, real_point3d const * cone_origin, vector3d const * cone_axis, real cone_length, real cone_cos_angle);

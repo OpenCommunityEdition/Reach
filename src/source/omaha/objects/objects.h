@@ -8,6 +8,7 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\game\game_allegiance.h"
 #include "omaha\math\real_math.h"
+#include "omaha\objects\model_customization.h"
 #include "omaha\objects\object_types.h"
 #include "omaha\tag_files\tag_groups.h"
 #include "baselib\synchronized_value_windows.h"
@@ -25,6 +26,7 @@ enum e_object_data_flags
     _object_attached_to_early_mover_bit = 25,
     _object_hidden_bit = 0,
     _object_has_havok_component_bit = 29,
+    _object_can_be_laser_designated_bit = 31,
     k_object_data_flag_count = 32,
 };
 
@@ -277,8 +279,9 @@ struct object_datum
 
 struct s_object_definition
 {
-    unsigned char pad0[0x08];
-    float bounding_radius; // 0x08
+    short object_type; // 0x0
+    unsigned char pad2[0x08 - 0x02];
+    float bounding_radius; // 0x8
     unsigned char pad0C[0x70 - 0x0C];
     long model_definition_index;
     unsigned char pad74[0x150 - 0x74];
@@ -304,7 +307,10 @@ struct s_object_placement_data
     real_point3d position; // 0x1C
     vector3d forward; // 0x28
     vector3d up; // 0x34
-    unsigned char pad_40[0x1A4 - 0x40];
+    unsigned char pad_40[0xA8 - 0x40];
+    long region_permutation_count; // 0xA8
+    s_model_customization_region_permutation region_permutations[k_maximum_model_customization_region_permutations]; // 0xAC
+    unsigned char pad_12C[0x1A4 - 0x12C];
 };
 
 struct object_cluster_iterator
@@ -334,7 +340,6 @@ extern void * object_header_block_get_with_count(long object_index, object_heade
 extern void object_get_region_information(long object_index, long * out_count, char ** out_permutations, object_region_information ** out_information);
 extern real_matrix4x3 const * object_get_node_matrices(long object_index, long * out_count);
 extern void object_delete_immediately(long object_index);
-extern void object_delete(long object_index);
 extern bool object_get_game_engine_event_name(long object_index, wchar_t * buffer, long buffer_size);
 extern char const * object_describe(long object_index);
 extern struct s_multiplayer_object_properties * object_get_multiplayer(long object_index);
@@ -352,6 +357,10 @@ extern void * object_try_and_get_and_verify_type(long object_index, unsigned lon
 extern void object_get_damage_owner(long object_index, s_damage_owner * damage_owner);
 extern e_object_source object_get_root_source(long object_index);
 extern void object_get_velocities(long object_index, vector3d * linear_velocity, vector3d * angular_velocity);
+extern void object_delete(long object_index);
+extern bool object_force_inside_bsp(long object_index, real_point3d const * known_valid_point, long owner_object_index);
+extern void object_override_set_shader(long object_index, long shader_definition_index);
+extern void object_set_region_permutation_direct(long object_index, long region_name, long permutation_name, bool recursive);
 extern void object_set_velocities(long object_index, vector3d const * linear_velocity, vector3d const * angular_velocity);
 extern long objects_in_sphere_attached(long object_index, unsigned long search_flags, unsigned long type_mask, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
 extern long unit_get_current_or_last_weak_player_index(long unit_index);

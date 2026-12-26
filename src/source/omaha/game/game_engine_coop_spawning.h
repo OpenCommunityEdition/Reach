@@ -13,6 +13,7 @@ class c_coop_spawning
 public:
     static void player_changed_respawn_target(long player_index);
     static bool should_show_marker(void);
+    static long get_loadout_menu_suppression_time_ticks(void);
 };
 
 /* ---------- prototypes */

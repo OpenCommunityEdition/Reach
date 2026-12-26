@@ -26,6 +26,8 @@ private:
 
 /* ---------- prototypes */
 
+extern e_input_user_index player_mapping_first_active_input_user(void);
+extern long player_mapping_get_player_by_input_user(e_input_user_index user_index);
 extern long player_mapping_get_unit_by_output_user(e_output_user_index user_index);
 extern e_input_user_index player_mapping_get_input_user(long player_index);
 extern long player_mapping_get_player_by_output_user(e_output_user_index user_index);

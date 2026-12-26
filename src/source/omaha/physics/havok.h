@@ -409,6 +409,8 @@ extern void havok_recover_from_tag_reload(bool rebuild_environment);
 extern long havok_last_state_reset_time_get(void);
 extern void havok_component_force_acquire(long object_index);
 extern void havok_object_rebuild_immediate(long object_index);
+extern void havok_can_modify_state_allow(void);
+extern void havok_can_modify_state_disallow(void);
 
 /* ---------- globals */
 

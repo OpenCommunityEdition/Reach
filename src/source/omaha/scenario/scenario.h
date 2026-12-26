@@ -225,6 +225,7 @@ extern short scenario_object_name_index_from_string(scenario const * scenario, l
 extern e_scenario_type global_scenario_try_and_get_type(unsigned short * out_flags);
 extern void global_scenario_handle_tag_reloads(void);
 // long scenario_tag_load(unsigned long, char const *);
+extern long scenario_tag_load(unsigned long group_tag, char const * tag_path);
 // void scenario_reconnect_active_zone_set(void);
 // public: c_tag_resources_game_lock::c_tag_resources_game_lock(void);
 // public: c_tag_resources_game_lock::~c_tag_resources_game_lock(void);

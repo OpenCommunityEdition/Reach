@@ -20,6 +20,7 @@ extern void chud_initialize_for_saved_game(long game_state_proc_flags);
 extern void chud_picked_up_survival_mode_lives(enum e_campaign_team campaign_team, long life_count);
 extern void chud_handle_tag_changes(void);
 extern void chud_awarded_cookies(long player_index, long cookie_count);
+extern void chud_submit_navpoint(enum e_output_user_index user_index, struct c_chud_navpoint const * navpoint);
 
 /* ---------- globals */
 

@@ -43,6 +43,8 @@ extern c_game_engine const * current_game_engine(void);
 extern bool game_engine_round_condition_test(e_game_engine_round_condition condition);
 extern long game_engine_get_player_respawn_time_seconds(long player_index);
 extern bool game_engine_adjust_player_score(long player_index, long adjustment);
+extern bool game_engine_in_round(void);
+extern enum e_multiplayer_team_designator game_engine_get_player_team_designator(long player_index);
 extern bool game_engine_has_teams(void);
 extern bool game_engine_is_sandbox(void);
 extern bool game_engine_limited_lives_active(e_multiplayer_team team_index);

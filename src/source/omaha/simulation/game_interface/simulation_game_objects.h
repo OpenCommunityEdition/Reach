@@ -20,6 +20,7 @@ enum e_simulation_object_update_flag
 
 extern long simulation_object_get_authoritative_entity(long object_index);
 extern long simulation_object_get_predictive_entity(long object_index);
+extern long simulation_object_get_authoritative_entity_safe(long object_index);
 extern long simulation_object_get_predictive_entity_safe(long object_index);
 extern long simulation_object_get_replicated_object_from_entity(long entity_index);
 

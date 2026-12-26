@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\location.h"
+#include "omaha\math\real_math.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 enum e_match_all_markers

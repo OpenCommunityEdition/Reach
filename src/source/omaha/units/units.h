@@ -88,6 +88,11 @@ enum e_unit_map_editor_helper_flags
     k_unit_map_editor_helper_flag_count
 };
 
+struct s_unit_weapon_set
+{
+    char weapon_indices[k_unit_weapon_set_count];
+};
+
 struct s_unit_data
 {
     unsigned char pad_1B8[0x1BC - 0x1B8];
@@ -107,7 +112,9 @@ struct s_unit_data
     vector3d aiming_vector; // 0x214
     unsigned char pad_220[0x260 - 0x220];
     vector3d control_direction; // 0x260
-    unsigned char pad_26C[0x348 - 0x26C];
+    unsigned char pad_26C[0x342 - 0x26C];
+    s_unit_weapon_set current_weapon_set; // 0x342
+    unsigned char pad_344[0x348 - 0x344];
     long weapon_object_indices[4]; // 0x348
     unsigned char pad_358[0x4AC - 0x358];
     c_flags_no_init<e_unit_map_editor_helper_flags, unsigned char, k_unit_map_editor_helper_flag_count, s_default_enum_string_resolver> map_editor_helper_flags; // 0x4AC
@@ -123,15 +130,7 @@ struct unit_datum
     s_unit_data unit; // 0x1B8
 };
 
-struct biped_datum :
-    public unit_datum
-{
-};
-
-struct s_unit_weapon_set
-{
-    char weapon_indices[k_unit_weapon_set_count];
-};
+struct biped_datum;
 
 struct unit_control_data
 {
@@ -182,6 +181,7 @@ extern void unit_control_verify(unit_control_data const * control);
 extern long unit_get_current_equipment(long unit_index);
 extern long unit_get_ultimate_weapon_control_unit_index(long unit_index);
 extern long unit_get_ultimate_motion_control_unit_index(long unit_index);
+extern bool unit_desires_blocked_tracking(long unit_index);
 extern bool unit_seat_filled(long unit_index, short seat_index);
 extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);
 extern bool unit_has_weapon_definition_index(long unit_index, long weapon_definition_index);

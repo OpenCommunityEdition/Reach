@@ -1,0 +1,110 @@
+{
+  "cluster": "materials_definitions",
+  "description": "Global material tag definitions: material and drag override formatting, looping effect validation, physics properties struct (14 functions, 1792B .text)",
+  "tus": [
+    "src/source/omaha/game/materials_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/materials_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "global_material_object_drag_properties_format",
+      "symbol": "?global_material_object_drag_properties_format@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x834d4530",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "material_physics_properties_postprocess",
+      "symbol": "?material_physics_properties_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x834d45e0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "global_material_format",
+      "symbol": "?global_material_format@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x834d4638",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "postprocess_material_block",
+      "symbol": "?postprocess_material_block@@YA_NJPAX_N@Z",
+      "rva": "0x834d4718",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84fdf438",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Eobject_type_drag_properties_block_struct_definition_vtable_shim",
+      "symbol": "??__Eobject_type_drag_properties_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf468",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_physics_properties_field_set",
+      "symbol": "??__Ematerial_physics_properties_field_set@@YAXXZ",
+      "rva": "0x84fdf4a0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_physics_properties_struct_vtable_shim",
+      "symbol": "??__Ematerial_physics_properties_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf518",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Ematerial_physics_properties_struct",
+      "symbol": "??__Ematerial_physics_properties_struct@@YAXXZ",
+      "rva": "0x84fdf550",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Ematerials_sweeteners_struct_vtable_shim",
+      "symbol": "??__Ematerials_sweeteners_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf698",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Eunderwater_proxies_block_struct_definition_vtable_shim",
+      "symbol": "??__Eunderwater_proxies_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf6d0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Ewet_proxies_struct_vtable_shim",
+      "symbol": "??__Ewet_proxies_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf708",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Ematerials_block_struct_definition_vtable_shim",
+      "symbol": "??__Ematerials_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf740",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    },
+    {
+      "name": "__Eruntime_materials_block_struct_definition_vtable_shim",
+      "symbol": "??__Eruntime_materials_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fdf778",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp"
+    }
+  ]
+}

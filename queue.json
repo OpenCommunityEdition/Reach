@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T01:42:02Z",
+  "updated_at": "2026-12-26T02:07:45Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -5936,6 +5936,33 @@
       "text_bytes": 56272,
       "commit": "e9739739",
       "batch": "claude-batch-27"
+    },
+    {
+      "cluster": "game_option_component_base",
+      "tu_file": "src/source/interfacelib/game_option_component_base.cpp",
+      "matched_functions": 61,
+      "total_functions": 61,
+      "text_bytes": 7560,
+      "commit": "eb17d86",
+      "batch": "claude-remote-batch-22"
+    },
+    {
+      "cluster": "game_options_component_base",
+      "tu_file": "src/source/interfacelib/game_options_component_base.cpp",
+      "matched_functions": 23,
+      "total_functions": 23,
+      "text_bytes": 4556,
+      "commit": "eb17d86",
+      "batch": "claude-remote-batch-22"
+    },
+    {
+      "cluster": "array",
+      "tu_file": "src/source/omaha/memory/array.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "text_bytes": 8364,
+      "commit": "4254cb9",
+      "batch": "claude-remote-batch-22"
     }
   ],
   "purviews": {

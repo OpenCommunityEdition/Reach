@@ -299,6 +299,7 @@ extern void object_delete(long object_index);
 extern bool object_get_game_engine_event_name(long object_index, wchar_t * buffer, long buffer_size);
 extern char const * object_describe(long object_index);
 extern struct s_multiplayer_object_properties * object_get_multiplayer(long object_index);
+extern struct s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);

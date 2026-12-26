@@ -37,6 +37,7 @@ public:
     }
     bool is_empty(void) const;
     wchar_t const * print(wchar_t const * format, ...);
+    wchar_t const * append_print(wchar_t const * format, ...);
     void trim(void);
     void trim_start(void);
     void trim_end(void);
@@ -107,6 +108,25 @@ wchar_t const * c_static_wchar_string<k_maximum_count>::print(wchar_t const * fo
     uvsnzprintf(m_string, k_maximum_count, format, arglist);
     va_end(arglist);
     return m_string;
+}
+
+template<long k_maximum_count>
+wchar_t const * c_static_wchar_string<k_maximum_count>::append_print(wchar_t const * format, ...)
+{
+    long current_length = length();
+    assert_tag_debug_untracked_jul_11_2011(1426, format);
+    assert_tag_debug_untracked_jul_11_2011(1427, current_length>=0 && current_length<NUMBEROF(m_string));
+    va_list arglist;
+    va_start(arglist, format);
+    uvsnzprintf(m_string + current_length, k_maximum_count - current_length, format, arglist);
+    va_end(arglist);
+    return m_string;
+}
+
+template<long k_maximum_count>
+void c_static_wchar_string<k_maximum_count>::set_char(char const * string)
+{
+    ascii_string_to_wchar_string(string, m_string, k_maximum_count, NULL);
 }
 
 template<long k_maximum_count>

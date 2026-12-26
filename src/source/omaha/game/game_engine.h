@@ -19,6 +19,7 @@ enum e_game_engine_end_condition
 /* ---------- definitions */
 
 class c_game_engine;
+class c_game_results;
 class c_game_statborg;
 
 template<long k_maximum_count>
@@ -47,6 +48,9 @@ extern void game_engine_get_score_string(long score, c_static_wchar_string<256> 
 extern e_multiplayer_team game_engine_get_winning_team(void);
 extern long game_engine_get_winning_player(void);
 extern bool game_engine_player_is_playing(long player_index);
+extern long game_engine_get_player_rating(long player_index, c_game_results const * results, bool a3);
+extern bool game_engine_in_round(void);
+extern bool game_engine_adjust_player_score(long player_index, long score_delta);
 extern void game_engine_end_round_with_winner(long team_index, bool end_game, e_game_engine_end_condition end_condition);
 
 extern bool game_engine_load_variant(long variant_name, enum e_game_mode * out_game_mode, class c_game_variant * out_variant);

@@ -1,6 +1,22 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\megalogamengine\\megalogamengine_explicit_object.cpp"
+
+#define BITSTREAM_H_INCLUDE_PATH "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory/bitstream.h"
+
 /* ---------- headers */
 
 #include "omaha\game\megalogamengine\megalogamengine_explicit_object.h"
+
+#include "blamlib\megalogamengine.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game.h"
+#include "omaha\game\game_engine_megalo.h"
+#include "omaha\game\megalogamengine\megalogamengine_internal.h"
+#include "omaha\game\players.h"
+#include "omaha\memory\bitstream.h"
+#include "networkinglib\simulation_game_action_megalo.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -12,110 +28,80 @@
 
 /* ---------- public code */
 
+long c_explicit_object::get_object_index(void) const
+{
+    long object_index = NONE;
+    if (m_type == _explicit_object_type_none)
+    {
+        object_index = NONE;
+    }
+    else if (is_global_object_variable())
+    {
+        long variable_index = get_global_object_variable_index();
+        object_index = get_custom_game_engine_globals()->m_global_variables.m_object_variables[variable_index];
+    }
+    else if (m_type == _explicit_object_type_current_object)
+    {
+        object_index = get_custom_game_engine_globals()->current_object;
+    }
+    else if (m_type == _explicit_object_type_hud_target_object)
+    {
+        object_index = get_custom_game_engine_globals()->current_target_object;
+    }
+    else if (m_type == _explicit_object_type_killed_object)
+    {
+        object_index = get_custom_game_engine_globals()->m_object_death_info.m_dead_object_index;
+    }
+    else if (m_type == _explicit_object_type_killer_object)
+    {
+        object_index = get_custom_game_engine_globals()->m_object_death_info.m_killer_object_index;
+    }
+    return object_index;
+}
+
+void c_explicit_object::set_value(long object_index) const
+{
+#line 57
+    assert_tag_debug_untracked_jul_11_2011(57, is_writeable());
+    assert_tag_debug_untracked_jul_11_2011(58, game_is_authoritative() || !is_networked(get_custom_game_engine_definition()));
+    if (is_global_object_variable())
+    {
+        long variable_index = get_global_object_variable_index();
+        get_custom_game_engine_globals()->m_global_variables.m_object_variables[variable_index] = object_index;
+        simulation_update_global_megalo_variable(_variable_type_object, variable_index);
+    }
+}
+
+void c_explicit_object::initialize_from_global_variable(long variable_index)
+{
+#line 75
+    assert_tag_debug_untracked_jul_11_2011(75, VALID_INDEX(variable_index, s_global_variable_traits::k_number_of_object_variables));
+    m_type = static_cast<e_explicit_object_type>(_explicit_object_type_global_object_variable_0 + variable_index);
+}
+
+bool c_explicit_object::is_writeable(void) const
+{
+    return is_global_object_variable();
+}
+
+bool c_explicit_object::is_networked(s_custom_game_engine_definition const * definition) const
+{
+    bool networked = false;
+    if (is_global_object_variable())
+    {
+        networked = definition->m_global_variables.get_variable_network_state(_variable_type_object, static_cast<unsigned char>(get_global_object_variable_index())) != _megalo_variable_network_state_0;
+    }
+    return networked;
+}
+
+void c_explicit_object::encode(c_bitstream * packet) const
+{
+    packet->write_enum("explicit-object-type", m_type);
+}
+
+void c_explicit_object::decode(c_bitstream * packet)
+{
+    packet->read_enum("explicit-object-type", &m_type);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: long c_explicit_object::get_object_index(void) const;
-// private: bool c_explicit_object::is_global_object_variable(void) const;
-// private: long c_explicit_object::get_global_object_variable_index(void) const;
-// public: void c_explicit_object::set_value(long) const;
-// public: void c_explicit_object::initialize_from_global_variable(long);
-// public: bool c_explicit_object::is_writeable(void) const;
-// public: bool c_explicit_object::is_networked(struct s_custom_game_engine_definition const *) const;
-// public: void c_explicit_object::encode(class c_bitstream *) const;
-// public: void c_explicit_object::decode(class c_bitstream *);
-// public: class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> & c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::operator=(enum c_explicit_object::e_explicit_object_type);
-// public: void c_bitstream::write_enum<class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::read_enum<class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: void c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::set_raw_value(char);
-// long required_encoding_bits_for_enum<class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>);
-// public: static enum c_explicit_object::e_explicit_object_type c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static char c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
-
-//public: long c_explicit_object::get_object_index(void) const
-//{
-//    mangled_ppc("?get_object_index@c_explicit_object@@QBAJXZ");
-//};
-
-//private: bool c_explicit_object::is_global_object_variable(void) const
-//{
-//    mangled_ppc("?is_global_object_variable@c_explicit_object@@ABA_NXZ");
-//};
-
-//private: long c_explicit_object::get_global_object_variable_index(void) const
-//{
-//    mangled_ppc("?get_global_object_variable_index@c_explicit_object@@ABAJXZ");
-//};
-
-//public: void c_explicit_object::set_value(long) const
-//{
-//    mangled_ppc("?set_value@c_explicit_object@@QBAXJ@Z");
-//};
-
-//public: void c_explicit_object::initialize_from_global_variable(long)
-//{
-//    mangled_ppc("?initialize_from_global_variable@c_explicit_object@@QAAXJ@Z");
-//};
-
-//public: bool c_explicit_object::is_writeable(void) const
-//{
-//    mangled_ppc("?is_writeable@c_explicit_object@@QBA_NXZ");
-//};
-
-//public: bool c_explicit_object::is_networked(struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?is_networked@c_explicit_object@@QBA_NPBUs_custom_game_engine_definition@@@Z");
-//};
-
-//public: void c_explicit_object::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_explicit_object@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_explicit_object::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_explicit_object@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> & c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::operator=(enum c_explicit_object::e_explicit_object_type)
-//{
-//    mangled_ppc("??4?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@QAAAAV0@W4e_explicit_object_type@c_explicit_object@@@Z");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::set_raw_value(char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@QAAXD@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static enum c_explicit_object::e_explicit_object_type c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@SA?AW4e_explicit_object_type@c_explicit_object@@H@Z");
-//};
-
-//public: static char c_enum_no_init<enum c_explicit_object::e_explicit_object_type, char, 0, 21, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_explicit_object_type@c_explicit_object@@D$0A@$0BF@Us_default_enum_string_resolver@@@@SADK@Z");
-//};
-

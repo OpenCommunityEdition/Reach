@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern void * runtime_state_allocate_buffer(long size);
+extern void runtime_state_free_buffer(void * buffer);
+
 /* ---------- globals */
 
 /* ---------- public code */

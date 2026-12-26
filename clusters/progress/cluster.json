@@ -1,0 +1,61 @@
+{
+  "cluster": "progress",
+  "description": "source/omaha/cseries/progress.cpp (7 functions, 1592 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/progress.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/progress.h"
+  ],
+  "functions": [
+    {
+      "name": "progress_set_default_callbacks",
+      "symbol": "?progress_set_default_callbacks@@YAXPBUprogress_callbacks@@@Z",
+      "rva": "0x82F59C98",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cseries/progress.cpp"
+    },
+    {
+      "name": "progress_set_custom_callbacks",
+      "symbol": "?progress_set_custom_callbacks@@YAXPBUprogress_callbacks@@@Z",
+      "rva": "0x82F59D30",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cseries/progress.cpp"
+    },
+    {
+      "name": "progress_disable_callbacks",
+      "symbol": "?progress_disable_callbacks@@YAX_N@Z",
+      "rva": "0x82F59DD0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cseries/progress.cpp"
+    },
+    {
+      "name": "progress_new",
+      "symbol": "?progress_new@@YAXPBD@Z",
+      "rva": "0x82F59DE8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/cseries/progress.cpp"
+    },
+    {
+      "name": "progress_update",
+      "symbol": "?progress_update@@YAJJJ@Z",
+      "rva": "0x82F59EF8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cseries/progress.cpp"
+    },
+    {
+      "name": "progress_update_with_description",
+      "symbol": "?progress_update_with_description@@YAJJJPBD@Z",
+      "rva": "0x82F59F30",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/cseries/progress.cpp"
+    },
+    {
+      "name": "progress_done",
+      "symbol": "?progress_done@@YAXXZ",
+      "rva": "0x82F5A150",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/cseries/progress.cpp"
+    }
+  ]
+}

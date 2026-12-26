@@ -1,0 +1,110 @@
+{
+  "cluster": "runtime_platform",
+  "description": "source/omaha/cseries/runtime_platform.cpp (14 functions, 452 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/runtime_platform.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/runtime_platform.h"
+  ],
+  "functions": [
+    {
+      "name": "get_runtime_platform_type",
+      "symbol": "?get_runtime_platform_type@@YA?AW4e_runtime_platform_type@@XZ",
+      "rva": "0x82EC13C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "set_runtime_platform_type",
+      "symbol": "?set_runtime_platform_type@@YA?AW4e_runtime_platform_type@@W41@@Z",
+      "rva": "0x82EC13D8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "runtime_platform_needs_byteswapping(void)",
+      "symbol": "?runtime_platform_needs_byteswapping@@YA_NXZ",
+      "rva": "0x82EC1400",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "runtime_platform_needs_byteswapping(e_runtime_platform_type)",
+      "symbol": "?runtime_platform_needs_byteswapping@@YA_NW4e_runtime_platform_type@@@Z",
+      "rva": "0x82EC1428",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "runtime_platform_building_for_cache_file",
+      "symbol": "?runtime_platform_building_for_cache_file@@YA_NXZ",
+      "rva": "0x82EC1458",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "set_runtime_platform_building_for_cache_file",
+      "symbol": "?set_runtime_platform_building_for_cache_file@@YAX_N@Z",
+      "rva": "0x82EC1468",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "runtime_platform_building_for_cache_file_cache",
+      "symbol": "?runtime_platform_building_for_cache_file_cache@@YA_NXZ",
+      "rva": "0x82EC1480",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "set_runtime_platform_building_for_cache_file_cache",
+      "symbol": "?set_runtime_platform_building_for_cache_file_cache@@YAX_N@Z",
+      "rva": "0x82EC1490",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "runtime_platform_building_cache_file_for_ship",
+      "symbol": "?runtime_platform_building_cache_file_for_ship@@YA_NXZ",
+      "rva": "0x82EC14A8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "set_runtime_platform_building_cache_file_for_ship",
+      "symbol": "?set_runtime_platform_building_cache_file_for_ship@@YAX_N@Z",
+      "rva": "0x82EC14B8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "runtime_platform_building_for_cache_file_language_specific_cache",
+      "symbol": "?runtime_platform_building_for_cache_file_language_specific_cache@@YA_NXZ",
+      "rva": "0x82EC14D0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "set_runtime_platform_building_for_cache_file_language_specific_cache",
+      "symbol": "?set_runtime_platform_building_for_cache_file_language_specific_cache@@YAX_N@Z",
+      "rva": "0x82EC14E0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "describe_runtime_platform_type",
+      "symbol": "?describe_runtime_platform_type@@YAPBDW4e_runtime_platform_type@@@Z",
+      "rva": "0x82EC14F8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    },
+    {
+      "name": "runtime_platform_on_target_platform",
+      "symbol": "?runtime_platform_on_target_platform@@YA_NXZ",
+      "rva": "0x82EC1598",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp"
+    }
+  ]
+}

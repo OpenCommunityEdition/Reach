@@ -1,0 +1,47 @@
+{
+  "cluster": "game_player_globals",
+  "description": "Player globals: character block names, pruning of player tags, struct vtable shims (5 functions, 532B .text)",
+  "tus": [
+    "src/source/omaha/game/game_player_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_player_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "format_player_character_block_names",
+      "symbol": "?format_player_character_block_names@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83299570",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/game_player_globals.cpp"
+    },
+    {
+      "name": "prune_player_information",
+      "symbol": "?prune_player_information@@YAXPAUs_game_globals_player_information@@@Z",
+      "rva": "0x83299620",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_player_globals.cpp"
+    },
+    {
+      "name": "prune_player_representation",
+      "symbol": "?prune_player_representation@@YAXPAUs_game_globals_player_representation@@@Z",
+      "rva": "0x832996b0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_player_globals.cpp"
+    },
+    {
+      "name": "__Eplayer_information_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_information_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa1b20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_player_globals.cpp"
+    },
+    {
+      "name": "__Eplayer_representation_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_representation_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa1b58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_player_globals.cpp"
+    }
+  ]
+}

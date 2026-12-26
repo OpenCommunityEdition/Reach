@@ -1,0 +1,502 @@
+{
+  "cluster": "game_laser_designation",
+  "description": "Laser designation: lasing data, lock-on table, laser point tracking and navpoints (70 functions, 10280B .text)",
+  "tus": [
+    "src/source/omaha/game/game_laser_designation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_laser_designation.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_lasing_data_allocator",
+      "symbol": "?__tls_set_g_lasing_data_allocator@@YAXPAX@Z",
+      "rva": "0x8314cc48",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_initialize",
+      "symbol": "?laser_designation_initialize@@YAXXZ",
+      "rva": "0x8314cc80",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_dispose",
+      "symbol": "?laser_designation_dispose@@YAXXZ",
+      "rva": "0x8314ccd8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_initialize_for_new_map",
+      "symbol": "?laser_designation_initialize_for_new_map@@YAXXZ",
+      "rva": "0x8314cd10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_dispose_from_old_map",
+      "symbol": "?laser_designation_dispose_from_old_map@@YAXXZ",
+      "rva": "0x8314cd40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_enable_laser",
+      "symbol": "?laser_designation_enable_laser@@YAXJ_N@Z",
+      "rva": "0x8314cd70",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_notify_locked_on",
+      "symbol": "?laser_designation_notify_locked_on@@YAXJJ@Z",
+      "rva": "0x8314ce38",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "find_unit_locked_on_index",
+      "symbol": "?find_unit_locked_on_index@@YAJPAUs_lasing_datum@@J@Z",
+      "rva": "0x8314cff8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_biped_update",
+      "symbol": "?laser_designation_biped_update@@YAXJ@Z",
+      "rva": "0x8314d068",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_state_request",
+      "symbol": "?laser_designation_state_request@@YAXJ_N@Z",
+      "rva": "0x8314d150",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "handle_laser_designation_objective_selection",
+      "symbol": "?handle_laser_designation_objective_selection@@YA_NJ_N@Z",
+      "rva": "0x8314d1c8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_biped_is_laser_equipped",
+      "symbol": "?laser_designation_biped_is_laser_equipped@@YA_NJ@Z",
+      "rva": "0x8314d270",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_pre_object_update",
+      "symbol": "?laser_designation_pre_object_update@@YAXXZ",
+      "rva": "0x8314d318",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_post_object_update",
+      "symbol": "?laser_designation_post_object_update@@YAXXZ",
+      "rva": "0x8314d378",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_handle_deleted_object",
+      "symbol": "?laser_designation_handle_deleted_object@@YAXJ@Z",
+      "rva": "0x8314d508",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_info_add",
+      "symbol": "?laser_designation_info_add@@YAXJ@Z",
+      "rva": "0x8314d5b8",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_info_delete",
+      "symbol": "?laser_designation_info_delete@@YAXJ@Z",
+      "rva": "0x8314d730",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_submit_navpoints",
+      "symbol": "?laser_designation_submit_navpoints@@YAXW4e_output_user_index@@@Z",
+      "rva": "0x8314d7c8",
+      "size_bytes": 684,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "c_chud_navpoint_ctor",
+      "symbol": "??0c_chud_navpoint@@QAA@XZ",
+      "rva": "0x8314da78",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_is_laser_on",
+      "symbol": "?laser_designation_is_laser_on@@YA_NJ@Z",
+      "rva": "0x8314db20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_is_lasing_button_pressed",
+      "symbol": "?laser_designation_is_lasing_button_pressed@@YA_NJ@Z",
+      "rva": "0x8314db60",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_get_laser_radius",
+      "symbol": "?laser_designation_get_laser_radius@@YAMXZ",
+      "rva": "0x8314dc18",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_get_laser_point",
+      "symbol": "?laser_designation_get_laser_point@@YA_NJPATreal_point3d@@@Z",
+      "rva": "0x8314dc28",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_get_laser_object",
+      "symbol": "?laser_designation_get_laser_object@@YA_NJPAJ@Z",
+      "rva": "0x8314dd98",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "hs_laser_designation_allow_object_to_be_lased",
+      "symbol": "?hs_laser_designation_allow_object_to_be_lased@@YAXJ_N@Z",
+      "rva": "0x8314dea0",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "hs_laser_designation_is_object_being_lased",
+      "symbol": "?hs_laser_designation_is_object_being_lased@@YA_NJ@Z",
+      "rva": "0x8314dfa0",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "begin@c_lasing_iterator",
+      "symbol": "?begin@c_lasing_iterator@@QAAXXZ",
+      "rva": "0x8314e0c8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "next@c_lasing_iterator",
+      "symbol": "?next@c_lasing_iterator@@QAA_NXZ",
+      "rva": "0x8314e100",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "laser_designation_info_get_index",
+      "symbol": "?laser_designation_info_get_index@@YAJJ@Z",
+      "rva": "0x8314e180",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "begin@c_data_iterator",
+      "symbol": "?begin@?$c_data_iterator@Us_lasing_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x8314e1e8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "next@c_data_iterator",
+      "symbol": "?next@?$c_data_iterator@Us_lasing_datum@@@@QAA_NXZ",
+      "rva": "0x8314e220",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "get_index@c_data_iterator",
+      "symbol": "?get_index@?$c_data_iterator@Us_lasing_datum@@@@QBAJXZ",
+      "rva": "0x8314e270",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8314e280",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@QAAXW4e_chud_navpoint_flags@@_N@Z",
+      "rva": "0x8314e298",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8314e370",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "copy_to@c_static_wchar_string",
+      "symbol": "?copy_to@?$c_static_wchar_string@$0BA@@@QBAPA_WPA_WI@Z",
+      "rva": "0x8314e3f0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8314e450",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@SA_NW4e_chud_navpoint_flags@@@Z",
+      "rva": "0x8314e4a0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@CAGW4e_chud_navpoint_flags@@@Z",
+      "rva": "0x8314e4e8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@CAGXZ",
+      "rva": "0x8314e508",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_chud_navpoint_flags@@G$08Us_default_enum_string_resolver@@@@CAGW4e_chud_navpoint_flags@@@Z",
+      "rva": "0x8314e538",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_ctor",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_lasing_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8314e568",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "allocate@t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_lasing_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x8314e5c0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "deallocate@t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_lasing_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x8314e610",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "reserve_memory@t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_lasing_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x8314e648",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "free_memory@t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_lasing_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x8314e718",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "valid@t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_lasing_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x8314e800",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_dtor",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_lasing_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x8314e888",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f89080",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f890b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f890e0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f89248",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f89278",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f892a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f892d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f89308",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f89338",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f89368",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f89398",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f89438",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f89468",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f89648",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f89660",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f899e0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f89b10",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f89b28",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f89b98",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f89c60",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Eg_lasing_data_allocator",
+      "symbol": "??__Eg_lasing_data_allocator@@YAXXZ",
+      "rva": "0x84f89ca0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    },
+    {
+      "name": "__Fg_lasing_data_allocator",
+      "symbol": "??__Fg_lasing_data_allocator@@YAXXZ",
+      "rva": "0x8517fde8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp"
+    }
+  ]
+}

@@ -32,7 +32,10 @@
     ((k_max) <= 512 ? 9 : \
     ((k_max) <= 1024 ? 10 : \
     ((k_max) <= 2048 ? 11 : \
-    ((k_max) <= 4096 ? 12 : 16))))))))))))
+    ((k_max) <= 4096 ? 12 : \
+    ((k_max) <= 8192 ? 13 : \
+    ((k_max) <= 16384 ? 14 : \
+    ((k_max) <= 32768 ? 15 : 16)))))))))))))))
 
 /* ---------- definitions */
 
@@ -126,6 +129,8 @@ public:
     void read_string(char const * name, char * string, long maximum_length);
     void write_string_wchar(char const * name, wchar_t const * string, long maximum_length);
     void read_string_wchar(char const * name, wchar_t * string, long maximum_length);
+    void write_string_id(char const * name, long string_id);
+    void read_string_id(char const * name, long * out_string_id);
     void write_string_utf8(char const * name, utf8 const * string, long maximum_length);
     void read_string_utf8(char const * name, utf8 * string, long maximum_length);
     void write_quantized_real(char const * name, float value, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints);
@@ -152,6 +157,26 @@ public:
             read_integer(name, required_encoding_bits_for_enum(*enum_value)) + t_enum::cast_to_enum(t_enum::k_minimum_value)));
 #line 327
         assert_tag_debug_untracked_jul_11_2011(327, enum_value->in_range());
+    }
+
+    template<typename t_enum>
+    bool read_enum_with_default(char const * name, t_enum * enum_value, typename t_enum::t_enum_type default_value)
+    {
+        bool succeeded = true;
+        long raw_value = read_integer(name, required_encoding_bits_for_enum(*enum_value)) + t_enum::cast_to_enum(t_enum::k_minimum_value);
+        t_enum value(t_enum::cast_to_enum(raw_value));
+        if (!value.in_range())
+        {
+            generate_event(_event_warning, "bitstream: decoding enum %s was out of range - value=%d, range=[%d,%d]",
+                name, *enum_value, t_enum::k_minimum_value, t_enum::k_maximum_value_plus_one - 1);
+            *enum_value = default_value;
+            succeeded = false;
+        }
+        else
+        {
+            *enum_value = value;
+        }
+        return succeeded;
     }
 
     template<unsigned long k_maximum_count, typename t_value>
@@ -239,7 +264,7 @@ public:
         }
         else
         {
-            write_integer(name, value + 1, required_encoding_bits_for_index<k_maximum_count>());
+            write_integer(name, static_cast<t_value>(value + 1), required_encoding_bits_for_index<k_maximum_count>());
         }
     }
 

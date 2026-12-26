@@ -29,6 +29,8 @@ enum e_vehicle_type
 
 /* ---------- definitions */
 
+struct vehicle_datum;
+
 struct s_vehicle_physics_cache
 {
     unsigned char pad[32];
@@ -43,5 +45,9 @@ extern e_vehicle_type vehicle_get_type(long vehicle_index);
 extern e_vehicle_type vehicle_definition_get_default_type(long vehicle_definition_index);
 extern void vehicle_try_to_join_local_physics(long vehicle_index, s_havok_vehicle_physics_instance const * instance);
 extern bool vehicle_get_auto_turret_damage_owner(long object_index, s_damage_owner * damage_owner);
+extern long vehicle_unit_occupant(long vehicle_index, long * unit_index, bool include_passengers, bool include_children);
+extern void vehicle_eject_all_players(long vehicle_index);
+
+extern long vehicle_get_ultimate_parent(long vehicle_index);
 
 #endif // __VEHICLES_H__

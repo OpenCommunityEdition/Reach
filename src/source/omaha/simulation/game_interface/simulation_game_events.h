@@ -65,6 +65,7 @@ enum e_simulation_event_type
 
 	k_simulation_event_type_count,
 };
+#include "omaha\memory\static_arrays.h"
 
 /* ---------- definitions */
 

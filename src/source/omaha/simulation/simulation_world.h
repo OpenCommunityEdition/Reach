@@ -102,6 +102,9 @@ public:
     bool player_is_active(long player_index) const;
     void mark_player_pending_deletion(long player_index);
     void deactivate_all_players(void);
+    bool actor_exists(long simulation_actor_index) const;
+    long create_actor(long simulation_actor_index, long unit_index);
+    void delete_actor(long simulation_actor_index);
     void get_player_machine(long player_index, s_machine_identifier * out_identifier) const;
     c_simulation_view * get_authority_view(void) const;
     c_simulation_view * get_client_view_by_machine_identifier(s_machine_identifier const * machine_identifier);

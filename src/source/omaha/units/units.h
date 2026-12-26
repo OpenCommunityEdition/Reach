@@ -7,8 +7,18 @@
 #include "omaha\game\game_allegiance.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\objects\damage_reporting.h"
 
 /* ---------- constants */
+
+enum e_weapon_addition_method
+{
+    _unit_add_weapon_normally = 0,
+    _unit_add_weapon_silently = 1,
+    _unit_add_weapon_as_only_weapon = 2,
+    _unit_add_weapon_as_primary_weapon = 3,
+    k_unit_add_weapon_modes_count = 8
+};
 
 enum e_unit_control_flags
 {
@@ -44,6 +54,19 @@ enum
     k_unit_weapon_set_count
 };
 
+enum e_unit_drop_type
+{
+    _unit_drop_type_default = 0,
+    _unit_drop_type_delete = 1
+};
+
+enum
+{
+    _unit_grenade_type_frag = 0,
+    _unit_grenade_type_plasma,
+    k_unit_grenade_types_count
+};
+
 /* ---------- definitions */
 
 enum e_unit_animation_flags
@@ -73,10 +96,122 @@ struct s_unit_speech
 
 typedef c_flags_no_init<e_unit_control_flags, unsigned __int64, k_unit_control_flag_count> t_unit_control_flags_no_init;
 
+enum e_unit_map_editor_helper_flags
+{
+    _unit_map_editor_detached_from_world = 0,
+    k_unit_map_editor_helper_flag_count
+};
+
 struct s_unit_weapon_set
 {
     char weapon_indices[k_unit_weapon_set_count];
 };
+
+struct s_unit_identified_weapon_set
+{
+    short weapon_set_identifier;
+    char weapon_indices[k_unit_weapon_set_count];
+};
+
+struct s_aim_assist_targeting_result;
+
+enum
+{
+    k_maximum_weapon_objects_per_unit = 4,
+    k_recent_damage_sources_per_unit = 4
+};
+
+struct s_unit_recent_damage_source
+{
+    long game_time; // 0x0
+    float body_damage; // 0x4
+    float shield_damage; // 0x8
+    long object_index; // 0xC
+    long player_index; // 0x10
+    s_damage_reporting_info damage_reporting_info; // 0x14
+}; // 0x18
+
+struct s_unit_data
+{
+    unsigned char pad_1B8[0x1BC - 0x1B8];
+    long actor_index; // 0x1BC
+    long simulation_actor_index; // 0x1C0
+    unsigned char pad_1C4[0x1C8 - 0x1C4];
+    c_game_team team; // 0x1C8
+    unsigned char pad_1CA[0x1CC - 0x1CA];
+    long player_index; // 0x1CC
+    long last_player_index; // 0x1D0
+    unsigned char pad_1D4[0x1D8 - 0x1D4];
+    t_unit_control_flags_no_init control_flags; // 0x1D8
+    unsigned char pad_1E0[0x1E4 - 0x1E0];
+    vector3d throttle; // 0x1E4
+    unsigned char pad_1F0[0x208 - 0x1F0];
+    vector3d desired_aiming_vector; // 0x208
+    vector3d aiming_vector; // 0x214
+    unsigned char pad_220[0x238 - 0x220];
+    vector3d looking_vector; // 0x238
+    unsigned char pad_244[0x260 - 0x244];
+    vector3d control_direction; // 0x260
+    unsigned char pad_26C[0x2B4 - 0x26C];
+#ifdef __WRAPPED_ARRAYS_H__
+    c_opaque_data<s_aim_assist_targeting_result, 40, 4> aim_assist_targeting_result; // 0x2B4
+#else
+    unsigned char aim_assist_targeting_result[0x2DC - 0x2B4]; // 0x2B4, typed for units that include wrapped_arrays.h before this header
+#endif
+    unsigned char pad_2DC[0x32E - 0x2DC];
+    short parent_seat_index; // 0x32E
+    unsigned char pad_330[0x340 - 0x330];
+    union
+    {
+        s_unit_identified_weapon_set identified_current_weapon_set; // 0x340
+        struct
+        {
+            short current_weapon_set_identifier; // 0x340
+    s_unit_weapon_set current_weapon_set; // 0x342
+        };
+    };
+    unsigned char pad_344[0x348 - 0x344];
+    long weapon_object_indices[4]; // 0x348
+    unsigned char pad_358[0x36C - 0x358];
+    long equipment_object_index; // 0x36C
+    unsigned char pad_370[0x376 - 0x370];
+    char current_grenade_index; // 0x376
+    unsigned char pad_377[0x388 - 0x377];
+    long motion_control_unit_index; // 0x388
+    long weapon_control_unit_index; // 0x38C
+    unsigned char pad_390[0x4AC - 0x390];
+    c_flags_no_init<e_unit_map_editor_helper_flags, unsigned char, k_unit_map_editor_helper_flag_count, s_default_enum_string_resolver> map_editor_helper_flags; // 0x4AC
+    unsigned char pad_4AD[0x4B0 - 0x4AD];
+    short emp_timer; // 0x4B0
+    long emp_player_index; // 0x4B4
+    unsigned char pad_4B8[0x4D8 - 0x4B8];
+    long time_of_death; // 0x4D8
+    unsigned char pad_4DC[0x4E4 - 0x4DC];
+    s_unit_recent_damage_source recent_damage_sources[k_recent_damage_sources_per_unit]; // 0x4E4
+    float boost; // 0x544
+    unsigned char pad_548[0x554 - 0x548];
+    long last_teammate_damage_time; // 0x554
+};
+
+struct unit_datum
+{
+    union
+    {
+#ifdef __OBJECTS_H__
+        s_object_data object; // 0x0, for units that include objects.h before this header
+#endif
+        struct
+        {
+    long definition_index; // 0x0
+    unsigned char pad_004[0x14 - 0x04];
+    long parent_object_index; // 0x14
+    unsigned char object_and_mover_data[0x1B8 - 0x18];
+        };
+    };
+    s_unit_data unit; // 0x1B8
+};
+
+struct biped_datum;
 
 struct unit_control_data
 {
@@ -95,25 +230,6 @@ struct unit_control_data
     vector3d aiming_vector;
     vector3d looking_vector;
     unsigned char pad54[0x3C];
-};
-
-struct s_unit_data
-{
-    unsigned char pad_1B8[0x1BC - 0x1B8];
-    long actor_index; // 0x1BC
-    long simulation_actor_index; // 0x1C0
-    unsigned char pad_1C4[0x1C8 - 0x1C4];
-    c_game_team team; // 0x1C8
-    unsigned char pad_1CA[0x1CC - 0x1CA];
-    long player_index; // 0x1CC
-    unsigned char pad_1D0[0x1D8 - 0x1D0];
-    t_unit_control_flags_no_init control_flags; // 0x1D8
-};
-
-struct unit_datum
-{
-    unsigned char object_and_mover_data[0x1B8];
-    s_unit_data unit; // 0x1B8
 };
 
 struct unit_seat;
@@ -140,13 +256,17 @@ public:
     bool next(void);
 };
 
+extern long unit_seat_get_occupant(long unit_index, short seat_index);
 extern short unit_get_all_seats(long unit_index, unit_seat_source * out_seats, short maximum_seat_count, bool include_children);
 extern void unit_control_clear(unit_control_data * control);
 extern void unit_control_verify(unit_control_data const * control);
 extern long unit_get_current_equipment(long unit_index);
 extern long unit_get_ultimate_weapon_control_unit_index(long unit_index);
 extern long unit_get_ultimate_motion_control_unit_index(long unit_index);
+extern bool unit_desires_blocked_tracking(long unit_index);
 extern bool unit_seat_filled(long unit_index, short seat_index);
+extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);
+extern bool unit_has_weapon_definition_index(long unit_index, long weapon_definition_index);
 extern void unit_get_camera_position(long unit_index, real_point3d * position);
 
 static t_unit_control_flags_no_init const k_unit_control_motion_mask =
@@ -170,5 +290,32 @@ static t_unit_control_flags_no_init const k_unit_control_latch_mask =
 extern void unit_euler_aiming_update(real_matrix4x3 const * parent_matrix, float interpolation, vector3d * vector, vector3d const * desired_vector, float dt, vector3d * angular_velocity, real_rectangle2d const * bounds, float maximum_angular_velocity, float maximum_angular_acceleration, float * remaining_angle);
 extern bool unit_start_user_animation_relative(long unit_index, long animation_graph_index, long animation_name, bool interpolate, long relative_object_index);
 extern struct unit_datum * object_try_and_dynamic_cast_to_unit(long object_index);
+extern class c_game_team unit_get_team_index(long unit_index);
+extern bool unit_is_flying_through_air(long unit_index);
+extern bool unit_is_sprinting(long unit_index);
+extern bool unit_is_really_armor_locked(long unit_index);
+extern bool unit_is_reloading(long unit_index);
+extern bool unit_is_using_jetpack(long unit_index);
+extern bool unit_seat_is_driver(long unit_index, short seat_index);
+extern short unit_get_driver_seat(long unit_index);
+
+#define unit_get(unit_index) static_cast<unit_datum *>(object_get_and_verify_type((unit_index), _object_type_mask_unit))
+#define unit_get_const(unit_index) static_cast<unit_datum const *>(object_get_and_verify_type_const((unit_index), _object_type_mask_unit))
+#define unit_try_and_get(unit_index) static_cast<unit_datum *>(object_try_and_get_and_verify_type((unit_index), _object_type_mask_unit))
+
+extern void unit_force_detach_from_parent_object(long unit_index);
+extern void unit_force_drop_weapon(long unit_index, long weapon_index, bool drop_ammunition, bool delete_weapon);
+extern void unit_get_aiming_vector(long unit_index, vector3d * aiming_vector);
+extern void unit_set_actively_controlled(long unit_index, bool actively_controlled);
+extern void unit_inventory_weapon_simulation_update(long unit_index, long unit_inventory_index);
+extern void unit_get_facing_vector(long unit_index, vector3d * facing_vector);
+extern bool unit_is_fancy_assassinating(long unit_index);
+extern void unit_set_aiming_vectors(long unit_index, vector3d const * facing_vector, vector3d const * aiming_vector);
+extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);
+extern void unit_drop_weapon(long unit_index, long weapon_index, e_unit_drop_type drop_type);
+extern long unit_get_current_backpack_weapon(long unit_index);
+extern long unit_get_current_equipment(long unit_index);
+extern long unit_inventory_get_weapon(long unit_index, short inventory_index);
+extern void unit_networking_handle_grenade_count_change(long unit_index);
 
 #endif // __UNITS_H__

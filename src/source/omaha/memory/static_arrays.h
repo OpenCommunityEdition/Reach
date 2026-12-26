@@ -41,6 +41,8 @@ template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_p
 class c_enum_no_init
 {
 public:
+    typedef t_enum t_enum_type;
+
     enum
     {
         k_enum_min_value = k_min,
@@ -148,10 +150,15 @@ public:
     bool test(t_enum bit) const;
     bool test_range(t_enum first_bit, t_enum last_bit) const;
     bool any_flagged_outside_range(t_enum first_bit, t_enum last_bit) const;
+    c_flags_no_init get_flagged_inside_range(t_enum first_bit, t_enum last_bit) const;
     void set(t_enum bit, bool enable);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
     long count_set(void) const;
     t_enum get_lowest_bit_set(void) const;
+    t_enum get_highest_bit_set(void) const;
+    t_enum get_highest_bit_set_in_range(t_enum first_bit, t_enum last_bit) const;
+    void and_not(c_flags_no_init const * rsa);
+    void and_not_range(c_flags_no_init const * rsa, t_enum first_bit, t_enum last_bit);
 #ifdef __STATIC_STRING_H__
     c_static_string<1024> to_string(void) const;
 #endif
@@ -257,6 +264,16 @@ bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::test_range(t_
     mask = make_mask_from_range(first_bit, last_bit);
     masked = *this & mask;
     return !masked.is_clear();
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::get_flagged_inside_range(t_enum first_bit, t_enum last_bit) const
+{
+#line 1813
+    assert_tag_debug_untracked_jul_11_2011(1813, valid_bit(first_bit) && valid_bit(last_bit) && (first_bit <= last_bit));
+    c_flags_no_init mask = make_mask_from_range(first_bit, last_bit);
+    c_flags_no_init result = *this & mask;
+    return result;
 }
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
@@ -404,7 +421,7 @@ long c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::count_set(voi
         {
             set_count++;
         }
-        flags >>= 1;
+        flags = flags >> 1;
     }
     return set_count;
 }
@@ -427,6 +444,48 @@ t_enum c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::get_lowest_
         }
     }
     return result;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+t_enum c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::get_highest_bit_set(void) const
+{
+    return get_highest_bit_set_in_range(static_cast<t_enum>(0), static_cast<t_enum>(k_max - 1));
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+t_enum c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::get_highest_bit_set_in_range(t_enum first_bit, t_enum last_bit) const
+{
+    t_enum result = static_cast<t_enum>(NONE);
+#line 1860
+    assert_tag_debug_untracked_jul_11_2011(1860, valid_bit(first_bit) && valid_bit(last_bit) && (first_bit <= last_bit));
+    generate_event(_event_verbose, "PERF WARNING: Inefficient get_highest_bit_set_in_range call - if this is happening a lot, talk to daldridge.");
+    if (test_range(first_bit, last_bit))
+    {
+        long bit_index = last_bit;
+        while (!test(static_cast<t_enum>(bit_index)) && bit_index >= first_bit)
+        {
+            bit_index--;
+        }
+        if (bit_index >= first_bit)
+        {
+            result = static_cast<t_enum>(bit_index);
+        }
+    }
+    return result;
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::and_not(c_flags_no_init const * rsa)
+{
+    and_not_range(rsa, static_cast<t_enum>(0), static_cast<t_enum>(k_max - 1));
+}
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::and_not_range(c_flags_no_init const * rsa, t_enum first_bit, t_enum last_bit)
+{
+    c_flags_no_init mask = make_mask_from_range(first_bit, last_bit);
+    c_flags_no_init kept_flags = *rsa | ~mask;
+    *this &= ~kept_flags;
 }
 
 #ifdef __STATIC_STRING_H__

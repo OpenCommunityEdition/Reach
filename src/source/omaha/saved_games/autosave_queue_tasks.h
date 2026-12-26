@@ -33,6 +33,8 @@ struct s_autosave_queue_item
 class c_autosave_queue_enumerate_async
 {
 public:
+    typedef e_async_completion t_async_result;
+
     static unsigned int const k_max_item_count = 75;
 
     enum e_state

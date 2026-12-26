@@ -6,9 +6,16 @@
 
 /* ---------- constants */
 
+enum e_equipment_type
+{
+    _equipment_type_laser_designation = 12
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern bool equipment_definition_has_type(long equipment_definition_index, e_equipment_type type);
 
 /* ---------- globals */
 

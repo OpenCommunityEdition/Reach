@@ -40,7 +40,14 @@ enum e_machine_data_update_bit
 enum e_game_results_statistic
 {
     _game_results_statistic_games_played = 0,
-    _game_results_statistic_deaths = 10
+    _game_results_statistic_in_round_score = 6,
+    _game_results_statistic_deaths = 10,
+    _game_results_statistic_custom_first = 15,
+    _game_results_statistic_custom_last = 18,
+    _game_results_statistic_spartan_kills_by_spartan = 15,
+    _game_results_statistic_elite_kills_by_spartan = 16,
+    _game_results_statistic_spartan_kills_by_elite = 17,
+    _game_results_statistic_elite_kills_by_elite = 18
 };
 
 /* ---------- definitions */
@@ -150,9 +157,15 @@ public:
     s_game_results_player_statistics player_statistics[k_maximum_players]; // 0x110C8
 };
 
+struct s_damage_reporting_info;
+
 /* ---------- prototypes */
 
+extern void game_results_notify_player_indices_changed(void);
+extern void game_results_statistic_set(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
+
 extern c_game_results const * game_results_get_final_results(void);
+extern void game_results_statistic_set(long player_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);
 extern void game_results_notify_only_machine_with_full_connectivity(s_machine_identifier const * machine_identifier);
 extern void game_results_notify_machine_on_only_team_with_full_connectivity(s_machine_identifier const * machine_identifier);
@@ -174,6 +187,11 @@ extern void game_results_local_cookies_add(e_controller_index controller_index, 
 extern void game_results_commendation_increment(long player_absolute_index, long commendation_index);
 extern void game_results_local_commendation_increment(e_controller_index controller_index, long commendation_index);
 extern long game_results_statistic_get_current(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic);
+extern void game_results_notify_active_teams_changed(void);
+extern void game_results_statistic_increment(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long amount);
+
+extern void game_results_medal_increment(long player_index, long medal_index, long count);
+extern void game_results_handle_incident(long incident_name, long cause_player_index, long cause_object_index, long effect_player_index, long effect_object_index, s_damage_reporting_info const & damage_reporting_info);
 
 /* ---------- globals */
 

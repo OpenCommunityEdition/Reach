@@ -8,6 +8,18 @@
 
 /* ---------- definitions */
 
+class c_aim_target_object;
+
+class c_target_tracking_system
+{
+public:
+    bool is_locked(void) const;
+    c_aim_target_object const * get_target(void) const;
+
+private:
+    unsigned long m_data[60 / 4];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

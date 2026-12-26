@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\cseries\cseries.h"
+#include "omaha\game\megalogamengine\megalogamengine_traits.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 

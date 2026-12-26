@@ -1,0 +1,516 @@
+{
+  "cluster": "game_variant_macro_hell_set",
+  "description": "c_game_variant::set_game_engine_setting, the macro-generated switch that writes a game variant parameter (1168 of the 1273 have a case), with the inline setters it uses (72 functions, 156792B .text)",
+  "tus": [
+    "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_variant_macro_hell_set.h"
+  ],
+  "functions": [
+    {
+      "name": "set_game_engine_setting@c_game_variant",
+      "symbol": "?set_game_engine_setting@c_game_variant@@IAA_NW4e_game_variant_parameter@@W4e_text_value_pair_parameter_type@@J@Z",
+      "rva": "0x834f9188",
+      "size_bytes": 150888,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_survival_variant_writeable@c_game_variant",
+      "symbol": "?get_survival_variant_writeable@c_game_variant@@QAAPAVc_game_engine_survival_variant@@XZ",
+      "rva": "0x8351def0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_enabled@c_loadout_traits",
+      "symbol": "?set_enabled@c_loadout_traits@@QAAX_N@Z",
+      "rva": "0x8351df68",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_loadout_writeable@c_loadout_palette_traits",
+      "symbol": "?get_loadout_writeable@c_loadout_palette_traits@@QAAPAVc_loadout_traits@@J@Z",
+      "rva": "0x8351dfa0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_spartan_loadouts_enabled@c_game_engine_loadout_traits",
+      "symbol": "?set_spartan_loadouts_enabled@c_game_engine_loadout_traits@@QAAX_N@Z",
+      "rva": "0x8351dfd0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_elite_loadouts_enabled@c_game_engine_loadout_traits",
+      "symbol": "?set_elite_loadouts_enabled@c_game_engine_loadout_traits@@QAAX_N@Z",
+      "rva": "0x8351e008",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_loadout_palette_writeable@c_game_engine_loadout_traits",
+      "symbol": "?get_loadout_palette_writeable@c_game_engine_loadout_traits@@QAAPAVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z",
+      "rva": "0x8351e040",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_vision_traits_setting@c_ai_traits",
+      "symbol": "?set_vision_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e078",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_sound_traits_setting@c_ai_traits",
+      "symbol": "?set_sound_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e090",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_luck_traits_setting@c_ai_traits",
+      "symbol": "?set_luck_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e0a8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_weapon_traits_setting@c_ai_traits",
+      "symbol": "?set_weapon_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e0c0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_grenade_traits_setting@c_ai_traits",
+      "symbol": "?set_grenade_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e0d8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_equipment_drop_setting@c_ai_traits",
+      "symbol": "?set_equipment_drop_setting@c_ai_traits@@QAAXV?$c_enum@W4e_boolean_trait@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e0f0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_assassination_immunity_setting@c_ai_traits",
+      "symbol": "?set_assassination_immunity_setting@c_ai_traits@@QAAXV?$c_enum@W4e_boolean_trait@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e108",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_headshot_immunity_setting@c_ai_traits",
+      "symbol": "?set_headshot_immunity_setting@c_ai_traits@@QAAXV?$c_enum@W4e_boolean_trait@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e120",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_damage_resistance_percentage_setting@c_ai_traits",
+      "symbol": "?set_damage_resistance_percentage_setting@c_ai_traits@@QAAXW4e_damage_resistance_percentage_setting@@@Z",
+      "rva": "0x8351e138",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_damage_modifier_percentage_setting@c_ai_traits",
+      "symbol": "?set_damage_modifier_percentage_setting@c_ai_traits@@QAAXW4e_damage_modifier_percentage_setting@@@Z",
+      "rva": "0x8351e170",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_sudden_death_time_limit@c_game_engine_miscellaneous_options",
+      "symbol": "?set_sudden_death_time_limit@c_game_engine_miscellaneous_options@@QAAXJ@Z",
+      "rva": "0x8351e1a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_respawn_player_traits_writeable@c_game_engine_respawn_options",
+      "symbol": "?get_respawn_player_traits_writeable@c_game_engine_respawn_options@@QAAPAVc_player_traits@@XZ",
+      "rva": "0x8351e1e0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_grenades_on_map_enabled@c_game_engine_map_override_options",
+      "symbol": "?set_grenades_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z",
+      "rva": "0x8351e1f0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_shortcuts_on_map_enabled@c_game_engine_map_override_options",
+      "symbol": "?set_shortcuts_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z",
+      "rva": "0x8351e228",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_equipment_on_map_enabled@c_game_engine_map_override_options",
+      "symbol": "?set_equipment_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z",
+      "rva": "0x8351e260",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_powerups_on_map_enabled@c_game_engine_map_override_options",
+      "symbol": "?set_powerups_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z",
+      "rva": "0x8351e298",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_turrets_on_map_enabled@c_game_engine_map_override_options",
+      "symbol": "?set_turrets_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z",
+      "rva": "0x8351e2d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_indestructible_vehicles_enabled@c_game_engine_map_override_options",
+      "symbol": "?set_indestructible_vehicles_enabled@c_game_engine_map_override_options@@QAAX_N@Z",
+      "rva": "0x8351e308",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_respawn_options_writeable@c_game_engine_base_variant",
+      "symbol": "?get_respawn_options_writeable@c_game_engine_base_variant@@QAAPAVc_game_engine_respawn_options@@XZ",
+      "rva": "0x8351e340",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_social_options_writeable@c_game_engine_base_variant",
+      "symbol": "?get_social_options_writeable@c_game_engine_base_variant@@QAAPAVc_game_engine_social_options@@XZ",
+      "rva": "0x8351e350",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_loadout_traits_writeable@c_game_engine_base_variant",
+      "symbol": "?get_loadout_traits_writeable@c_game_engine_base_variant@@QAAPAVc_game_engine_loadout_traits@@XZ",
+      "rva": "0x8351e360",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_player_traits@c_game_engine_custom_variant",
+      "symbol": "?get_player_traits@c_game_engine_custom_variant@@QAAPAVc_player_traits@@J@Z",
+      "rva": "0x8351e370",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_spartan_traits_writeable@s_custom_skull",
+      "symbol": "?get_spartan_traits_writeable@s_custom_skull@@QAAPAVc_player_traits@@XZ",
+      "rva": "0x8351e3a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_elite_traits_writeable@s_custom_skull",
+      "symbol": "?get_elite_traits_writeable@s_custom_skull@@QAAPAVc_player_traits@@XZ",
+      "rva": "0x8351e3b8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_ai_traits_writeable@s_custom_skull",
+      "symbol": "?get_ai_traits_writeable@s_custom_skull@@QAAPAVc_ai_traits@@XZ",
+      "rva": "0x8351e3c8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_set_count@c_game_engine_survival_variant",
+      "symbol": "?set_set_count@c_game_engine_survival_variant@@QAAXE@Z",
+      "rva": "0x8351e3d8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_maximum_lives@c_game_engine_survival_variant",
+      "symbol": "?set_maximum_lives@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8351e410",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_elite_life_count@c_game_engine_survival_variant",
+      "symbol": "?set_elite_life_count@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8351e448",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_extra_life_score_target@c_game_engine_survival_variant",
+      "symbol": "?set_extra_life_score_target@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8351e480",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_spartan_traits_writeable@c_game_engine_survival_variant",
+      "symbol": "?get_spartan_traits_writeable@c_game_engine_survival_variant@@QAAPAVc_player_traits@@XZ",
+      "rva": "0x8351e4b8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_elite_traits_writeable@c_game_engine_survival_variant",
+      "symbol": "?get_elite_traits_writeable@c_game_engine_survival_variant@@QAAPAVc_player_traits@@XZ",
+      "rva": "0x8351e4c8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_ai_traits_writeable@c_game_engine_survival_variant",
+      "symbol": "?get_ai_traits_writeable@c_game_engine_survival_variant@@QAAPAVc_ai_traits@@XZ",
+      "rva": "0x8351e4d8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_round_skull@c_game_engine_survival_variant",
+      "symbol": "?set_round_skull@c_game_engine_survival_variant@@QAAXJW4e_game_skulls@@_N@Z",
+      "rva": "0x8351e4e8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_custom_skull_traits_writeable@c_game_engine_survival_variant",
+      "symbol": "?get_custom_skull_traits_writeable@c_game_engine_survival_variant@@QAAPAUs_custom_skull@@J@Z",
+      "rva": "0x8351e5b0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_bonus_round_skull@c_game_engine_survival_variant",
+      "symbol": "?set_bonus_round_skull@c_game_engine_survival_variant@@QAAXJW4e_game_skulls@@_N@Z",
+      "rva": "0x8351e5e8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_wave_squad_advance_type@c_game_engine_survival_variant",
+      "symbol": "?set_wave_squad_advance_type@c_game_engine_survival_variant@@QAAXJV?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8351e6a0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_wave_squad_type_name@c_game_engine_survival_variant",
+      "symbol": "?set_wave_squad_type_name@c_game_engine_survival_variant@@QAAXJJJ@Z",
+      "rva": "0x8351e6e8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_generator_count@c_game_engine_survival_variant",
+      "symbol": "?set_generator_count@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8351e748",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_bonus_round_duration@c_game_engine_survival_variant",
+      "symbol": "?set_bonus_round_duration@c_game_engine_survival_variant@@QAAXF@Z",
+      "rva": "0x8351e780",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_wave_uses_dropship@c_game_engine_survival_variant",
+      "symbol": "?set_wave_uses_dropship@c_game_engine_survival_variant@@QAAXJ_N@Z",
+      "rva": "0x8351e7b8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_generator_defend_all@c_game_engine_survival_variant",
+      "symbol": "?set_generator_defend_all@c_game_engine_survival_variant@@QAAX_N@Z",
+      "rva": "0x8351e808",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_generator_random_spawn@c_game_engine_survival_variant",
+      "symbol": "?set_generator_random_spawn@c_game_engine_survival_variant@@QAAX_N@Z",
+      "rva": "0x8351e840",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_campaign_difficulty_level@c_game_engine_survival_variant",
+      "symbol": "?set_campaign_difficulty_level@c_game_engine_survival_variant@@QAAXW4e_campaign_difficulty_level@@@Z",
+      "rva": "0x8351e878",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_elite_respawn_options_writeable@c_game_engine_survival_variant",
+      "symbol": "?get_elite_respawn_options_writeable@c_game_engine_survival_variant@@QAAPAVc_game_engine_respawn_options@@XZ",
+      "rva": "0x8351e8b0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set_equipment_usage_setting",
+      "symbol": "?set_equipment_usage_setting@@YAXPAVc_player_traits@@J@Z",
+      "rva": "0x8351e8c0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_vision@@@Z",
+      "rva": "0x8351e950",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_sound@@@Z",
+      "rva": "0x8351e970",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_luck@@@Z",
+      "rva": "0x8351e990",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_weapon@@@Z",
+      "rva": "0x8351e9b0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_grenade@@@Z",
+      "rva": "0x8351e9d0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_flags@s_game_engine_loadout_definition@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_flags@s_game_engine_loadout_definition@@_N@Z",
+      "rva": "0x8351e9f0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_flags@c_loadout_traits@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_flags@c_loadout_traits@@_N@Z",
+      "rva": "0x8351eac8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_loadout_traits@@$04@@QAAAAVc_loadout_traits@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_loadout_traits@@$04@@QAAAAVc_loadout_traits@@J@Z",
+      "rva": "0x8351eba0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "??$?AW4e_loadout_palette_type@@@?$s_static_array@Vc_loadout_palette_traits@@$05@@QAAAAVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z",
+      "symbol": "??$?AW4e_loadout_palette_type@@@?$s_static_array@Vc_loadout_palette_traits@@$05@@QAAAAVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z",
+      "rva": "0x8351ec28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_survival_wave_flags@@_N@Z",
+      "rva": "0x8351ecb0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "get_value_writeable@c_game_engine_option",
+      "symbol": "?get_value_writeable@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QAAAAKXZ",
+      "rva": "0x8351ed88",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fe02d0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fe0370",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fe03a0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fe0580",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fe0598",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fe0918",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fe0a48",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fe0a60",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fe0ad0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp"
+    }
+  ]
+}

@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+struct weapon_definition
+{
+    unsigned char pad_000[0x3E0];
+    long weapon_class; // 0x3E0
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

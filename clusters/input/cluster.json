@@ -1,0 +1,33 @@
+{
+  "cluster": "input",
+  "description": "source/omaha/input/input.cpp (3 functions, 688 bytes of .text)",
+  "tus": [
+    "src/source/omaha/input/input.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/input/input.h"
+  ],
+  "functions": [
+    {
+      "name": "input_any_controller_button_down",
+      "symbol": "?input_any_controller_button_down@@YA_NW4e_gamepad_button@@@Z",
+      "rva": "0x83373F08",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/input/input.cpp"
+    },
+    {
+      "name": "input_any_controller_button_down_this_frame",
+      "symbol": "?input_any_controller_button_down_this_frame@@YA_NW4e_gamepad_button@@@Z",
+      "rva": "0x83373FF0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/input/input.cpp"
+    },
+    {
+      "name": "gamepad_from_memory_unit",
+      "symbol": "?gamepad_from_memory_unit@@YA?AW4e_controller_index@@W4e_memory_unit@@@Z",
+      "rva": "0x833740D8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/input/input.cpp"
+    }
+  ]
+}

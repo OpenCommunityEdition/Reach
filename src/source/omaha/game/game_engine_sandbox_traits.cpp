@@ -137,7 +137,7 @@ void c_game_engine_sandbox_variant::set_player_traits(c_player_traits const * tr
 
 void c_game_engine_sandbox_variant::set(s_game_engine_sandbox_variant_definition const * variant_definition)
 {
-    c_game_engine_base_variant::set(variant_definition, _game_engine_type_campaign);
+    c_game_engine_base_variant::set(variant_definition, _game_engine_type_sandbox);
 
     m_flags.set_unsafe(static_cast<unsigned char>(variant_definition->flags));
     set_edit_mode(static_cast<e_sandbox_edit_mode_settings>(variant_definition->edit_mode));

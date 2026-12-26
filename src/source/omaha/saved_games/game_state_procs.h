@@ -11,6 +11,8 @@
 enum e_game_state_proc_flags
 {
     _flush_networking_bit = 1,
+    _restored_by_scripting_bit = 4,
+    _game_state_proc_flag_5_bit = 5,
     _use_insecure_signature_bit = 11,
     _defer_writing_signature_bit = 12,
 };

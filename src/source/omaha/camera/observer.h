@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\game\players.h"
+#include "omaha\cseries\location.h"
 #include "omaha\math\real_math.h"
 
 /* ---------- constants */
@@ -26,7 +27,8 @@ enum e_adjust_for_fov_scale
 struct s_observer_result
 {
     real_point3d position;
-    unsigned char m_data_0C[0x10 - 0x0C];
+    s_location location;
+    unsigned char m_data_0E[0x10 - 0x0E];
     vector3d translational_velocity;
     vector3d velocity;
     vector3d forward;

@@ -75,7 +75,10 @@ public:
     bool operator==(c_global_material_type const & material_type) const;
     bool operator!=(c_global_material_type const & material_type) const;
     bool valid(void) const;
-    short get_raw_material_index(void) const;
+    short get_raw_material_index(void) const
+    {
+        return m_index;
+    }
     void set_raw_material_index(s_game_globals const * game_globals, short material_index);
     s_global_material_definition * get_material(s_game_globals const * game_globals) const;
 
@@ -142,6 +145,8 @@ struct s_global_material_definition
 
 extern c_global_material_type global_material_name_resolve(long material_name, e_material_usage_type usage_type);
 extern c_global_material_type global_material_name_resolve_internal(s_game_globals const * game_globals, long material_name, e_material_usage_type usage_type);
+
+extern e_global_material_sweetener_types operator++(e_global_material_sweetener_types & value, int);
 
 /* ---------- globals */
 

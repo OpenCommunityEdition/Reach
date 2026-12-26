@@ -23,6 +23,14 @@ enum
     _hs_syntax_node_permanent_bit,
 };
 
+enum e_hs_script_type
+{
+    _hs_script_startup = 0,
+    _hs_script_dormant,
+    _hs_script_continuous,
+    _hs_script_static,
+};
+
 /* ---------- definitions */
 
 struct s_hs_unit_seat_mapping
@@ -64,6 +72,15 @@ struct hs_syntax_node
     short line_number;
     short pad16;
 };
+
+struct hs_script
+{
+    long name; // 0x0
+    short script_type; // 0x4, e_hs_script_type
+    short return_type; // 0x6
+    long root_expression_index; // 0x8
+    s_tag_block parameters; // 0xC
+}; // 0x18
 
 /* ---------- prototypes */
 

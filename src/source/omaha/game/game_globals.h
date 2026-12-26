@@ -18,7 +18,7 @@ enum
     k_game_globals_definition_version = 3,
 };
 
-enum
+enum e_grenade_type
 {
     _grenade_type_human_fragmentation = 0,
     _grenade_type_covenant_plasma,

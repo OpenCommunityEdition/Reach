@@ -40,7 +40,10 @@ struct s_file_last_modification_date
 extern s_file_reference * file_reference_create_from_path(s_file_reference * reference, char const * path, bool is_directory);
 extern s_file_reference * file_reference_add_directory(s_file_reference * reference, char const * directory);
 extern s_file_reference * file_reference_set_name(s_file_reference * reference, char const * name);
+extern s_file_reference * file_reference_remove_directory(s_file_reference * reference);
+extern s_file_reference * file_reference_remove_name(s_file_reference * reference);
 extern char * file_reference_get_filename(s_file_reference const * reference, char * filename, long maximum_length);
+extern s_file_reference * file_reference_copy(s_file_reference * destination, s_file_reference const * source);
 extern bool file_create(s_file_reference * reference);
 extern bool file_open(s_file_reference * reference, unsigned long open_flags, unsigned long * error_code);
 extern bool file_close(s_file_reference * reference);
@@ -53,6 +56,7 @@ extern bool file_get_last_modification_date(s_file_reference const * reference, 
 extern bool file_get_size(s_file_reference const * reference, unsigned long * out_file_size);
 extern void file_printf(s_file_reference * reference, char const * format, ...);
 extern bool file_delete(s_file_reference * reference);
+extern bool file_delete_and_remove_empty_directories(s_file_reference const * reference);
 extern bool file_copy_to(s_file_reference const * source, s_file_reference const * destination, bool overwrite);
 extern bool file_create_parent_directories_if_not_present(s_file_reference const * reference);
 extern void find_files_start(s_find_file_data * data, unsigned long flags, s_file_reference const * directory);

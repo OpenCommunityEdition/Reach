@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void player_award_heat(long player_index, long heat_award);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -27,6 +27,8 @@ enum e_game_simulation_type
 
 /* ---------- definitions */
 
+enum e_game_skulls;
+
 struct s_game_cluster_bit_vectors
 {
     s_static_array<c_big_flags_typed_no_init<long, 255>, 16> bit_vectors;
@@ -44,14 +46,28 @@ extern bool game_is_authoritative(void);
 extern bool game_is_server(void);
 extern bool game_is_synchronous_networking(void);
 extern bool game_is_predicted(void);
+extern bool game_is_playback(void);
 extern void game_options_validate_for_saved_game(long game_state_proc_flags);
 extern unsigned long game_get_active_structure_bsp_mask(void);
 extern long game_coop_player_count(void);
+extern enum e_campaign_difficulty_level game_difficulty_level_get(void);
+
+enum e_multiplayer_team;
+extern long game_get_recently_spawned_grace_period_seconds(e_multiplayer_team team);
+extern long game_coop_player_count_of_team(class c_game_team const & team);
 
 extern enum e_game_mode game_mode_get(void);
 extern void game_options_setup_default_players(long player_count, struct s_game_options * options);
+extern bool game_skull_is_active(e_game_skulls skull);
+extern void game_set_active_skulls(c_flags<e_game_skulls, unsigned long, 17> const & active_skulls);
+extern c_flags<e_game_skulls, unsigned long, 17> game_get_active_skulls(void);
+
+extern bool game_is_available(void);
 
 /* ---------- globals */
+
+extern char const * global_campaign_difficulty_level_names[];
+extern struct s_string_list_definition global_campaign_difficulty_flags;
 
 /* ---------- public code */
 

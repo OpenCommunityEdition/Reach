@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern long megalo_string_id_table_get_string_id(long string_id_table_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

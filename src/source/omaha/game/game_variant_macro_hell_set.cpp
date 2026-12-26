@@ -1,10 +1,125 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\game_variant_macro_hell_set.cpp"
+
 /* ---------- headers */
 
 #include "omaha\game\game_variant_macro_hell_set.h"
+#include "blamlib\game_engine_survival_traits.h"
+#include "blamlib\game_variant_macro_hell.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\game\game_engine_loadout_traits.h"
+#include "omaha\game\game_engine_player_traits_structures.h"
+#include "omaha\game\game_engine_sandbox_traits.h"
+#include "omaha\game\game_engine_traits_structures.h"
+#include "omaha\game\game_engine_variant.h"
+#include "omaha\game\game_variant.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\scenario\scenario_map_variant_utilities.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
+
+#define GAME_VARIANT_BOOLEAN_PARAMETER(type, parameter, object, getter, setter) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        (object)->setter(value != 0); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_INTEGER_PARAMETER(type, parameter, object, getter, setter, setting_type) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        (object)->setter(static_cast<setting_type>(value)); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_STRING_ID_PARAMETER(type, parameter, object, getter, setter) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_string_id_value); \
+        (object)->setter(value); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_PLAYER_TRAIT_INTEGER_PARAMETER(type, parameter, player_traits, trait_group, getter, setter, setting_type) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        (player_traits)->get_##trait_group##_traits_writeable()->setter(static_cast<setting_type>(value), true); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_PLAYER_TRAIT_STRING_ID_PARAMETER(type, parameter, player_traits, trait_group, getter, setter) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_string_id_value); \
+        (player_traits)->get_##trait_group##_traits_writeable()->setter(value, true); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_EQUIPMENT_USAGE_PARAMETER(type, parameter, player_traits) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        set_equipment_usage_setting(player_traits, value); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_ROUND_SKULL_PARAMETER(type, parameter, survival_variant, round_index, skull) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        (survival_variant)->set_round_skull(round_index, static_cast<e_game_skulls>(skull), value != 0); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_BONUS_ROUND_SKULL_PARAMETER(type, parameter, survival_variant, round_index, skull) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        (survival_variant)->set_bonus_round_skull(round_index, static_cast<e_game_skulls>(skull), value != 0); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_WAVE_DROPSHIP_PARAMETER(type, parameter, survival_variant, wave_index) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        (survival_variant)->set_wave_uses_dropship(wave_index, value != 0); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_WAVE_SQUAD_ADVANCE_TYPE_PARAMETER(type, parameter, survival_variant, wave_index) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_integer_value); \
+        (survival_variant)->set_wave_squad_advance_type(wave_index, static_cast<e_wave_squad_advance_type>(value)); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_WAVE_SQUAD_TYPE_PARAMETER(type, parameter, survival_variant, wave_index, squad_index) \
+    case parameter: \
+    { \
+        assert_tag_debug_untracked_jul_11_2011(__LINE__, (type)==_string_id_value); \
+        (survival_variant)->set_wave_squad_type_name(wave_index, squad_index, value); \
+        success = true; \
+        break; \
+    }
+
+#define GAME_VARIANT_LOADOUT(loadout_palette, loadout_index) (loadout_palette)->get_loadout_writeable(loadout_index)
 
 /* ---------- prototypes */
 
@@ -12,386 +127,122 @@
 
 /* ---------- public code */
 
+void set_equipment_usage_setting(c_player_traits * player_traits, long value)
+{
+    if (value == k_equipment_usage_parameter_infinite)
+    {
+        player_traits->get_weapons_traits_writeable()->set_equipment_usage_setting(_equipment_usage_on, true);
+        player_traits->get_weapons_traits_writeable()->set_infinite_equipment(true, true);
+    }
+    else
+    {
+        player_traits->get_weapons_traits_writeable()->set_equipment_usage_setting(static_cast<e_equipment_usage_setting>(value), true);
+        player_traits->get_weapons_traits_writeable()->set_infinite_equipment(false, true);
+    }
+}
+
+bool c_game_variant::set_game_engine_setting(e_game_variant_parameter parameter, e_text_value_pair_parameter_type type, long value)
+{
+    bool success = false;
+    switch (parameter)
+    {
+#line 311
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_misc_score_to_win_round, get_active_variant_writeable(), get_score_to_win_round, set_score_to_win_round, long)
+
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_misc_teams, get_active_variant_writeable()->get_miscellaneous_options_writeable(), get_teams_enabled, set_teams_enabled)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_misc_round_reset_map, get_active_variant_writeable()->get_miscellaneous_options_writeable(), get_round_reset_setting, set_round_reset_setting, c_game_engine_miscellaneous_options::e_round_reset)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_misc_round_time_limit, get_active_variant_writeable()->get_miscellaneous_options_writeable(), get_round_time_limit_minutes, set_round_time_limit_minutes, unsigned char)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_misc_sudden_death_time_limit, get_active_variant_writeable()->get_miscellaneous_options_writeable(), get_sudden_death_time_limit, set_sudden_death_time_limit, long)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_misc_perfection_enabled, get_active_variant_writeable()->get_miscellaneous_options_writeable(), get_perfection_enabled, set_perfection_enabled)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_misc_round_limit, get_active_variant_writeable()->get_miscellaneous_options_writeable(), get_round_limit, set_round_limit, unsigned char)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_misc_early_win_count, get_active_variant_writeable()->get_miscellaneous_options_writeable(), get_early_victory_win_count, set_early_victory_win_count, unsigned char)
+
+    GAME_VARIANT_RESPAWN_OPTIONS_PARAMETERS(type, respawn, get_active_variant_writeable()->get_respawn_options_writeable(), get_active_variant_writeable()->get_respawn_options_writeable()->get_respawn_player_traits_writeable())
+
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_social_observers, get_active_variant_writeable()->get_social_options_writeable(), get_observers_enabled, set_observers_enabled)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_social_team_changing, get_active_variant_writeable()->get_social_options_writeable(), get_team_changing_setting, set_team_changing_setting, e_team_changing_type)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_social_friendly_fire, get_active_variant_writeable()->get_social_options_writeable(), get_friendly_fire_enabled, set_friendly_fire_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_social_betrayal_booting, get_active_variant_writeable()->get_social_options_writeable(), get_betrayal_booting_enabled, set_betrayal_booting_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_social_enemy_voice, get_active_variant_writeable()->get_social_options_writeable(), get_enemy_voice_enabled, set_enemy_voice_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_social_open_channel_voice, get_active_variant_writeable()->get_social_options_writeable(), get_open_channel_voice_enabled, set_open_channel_voice_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_social_dead_player_voice, get_active_variant_writeable()->get_social_options_writeable(), get_dead_player_voice_enabled, set_dead_player_voice_enabled)
+
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_map_grenades, get_active_variant_writeable()->get_map_override_options_writeable(), get_grenades_on_map_enabled, set_grenades_on_map_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_map_equipment, get_active_variant_writeable()->get_map_override_options_writeable(), get_equipment_on_map_enabled, set_equipment_on_map_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_map_turrets, get_active_variant_writeable()->get_map_override_options_writeable(), get_turrets_on_map_enabled, set_turrets_on_map_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_map_shortcuts, get_active_variant_writeable()->get_map_override_options_writeable(), get_shortcuts_on_map_enabled, set_shortcuts_on_map_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_map_powerups, get_active_variant_writeable()->get_map_override_options_writeable(), get_powerups_on_map_enabled, set_powerups_on_map_enabled)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_game_map_indestructible_vehicles, get_active_variant_writeable()->get_map_override_options_writeable(), get_indestructible_vehicles_enabled, set_indestructible_vehicles_enabled)
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, player, get_active_variant_writeable()->get_map_override_options_writeable()->get_base_player_traits_writeable())
+    GAME_VARIANT_STRING_ID_PARAMETER(type, _game_variant_parameter_game_map_weapon_set, get_active_variant_writeable()->get_map_override_options_writeable(), get_weapon_set, set_weapon_set)
+    GAME_VARIANT_STRING_ID_PARAMETER(type, _game_variant_parameter_game_map_vehicle_set, get_active_variant_writeable()->get_map_override_options_writeable(), get_vehicle_set, set_vehicle_set)
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, red_powerup, get_active_variant_writeable()->get_map_override_options_writeable()->get_red_powerup_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, blue_powerup, get_active_variant_writeable()->get_map_override_options_writeable()->get_blue_powerup_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, yellow_powerup, get_active_variant_writeable()->get_map_override_options_writeable()->get_yellow_powerup_traits_writeable())
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_map_red_powerup_duration, get_active_variant_writeable()->get_map_override_options_writeable(), get_red_powerup_duration_seconds, set_red_powerup_duration_seconds, unsigned char)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_map_blue_powerup_duration, get_active_variant_writeable()->get_map_override_options_writeable(), get_blue_powerup_duration_seconds, set_blue_powerup_duration_seconds, unsigned char)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_game_map_yellow_powerup_duration, get_active_variant_writeable()->get_map_override_options_writeable(), get_yellow_powerup_duration_seconds, set_yellow_powerup_duration_seconds, unsigned char)
+
+    // sandbox
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_sandbox_open_voice_channel, get_sandbox_variant_writeable(), get_open_channel_voice, set_open_channel_voice)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_sandbox_enter_editor_mode, get_sandbox_variant_writeable(), get_edit_mode, set_edit_mode, c_game_engine_sandbox_variant::e_sandbox_edit_mode_settings)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_sandbox_respawn_time, get_sandbox_variant_writeable(), get_respawn_time, set_respawn_time, short)
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, sandbox_editor, get_sandbox_variant_writeable()->get_player_traits_writeable())
+
+    // megalo
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, megalo_custom_1, get_custom_variant_writeable()->get_player_traits(0))
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, megalo_custom_2, get_custom_variant_writeable()->get_player_traits(1))
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, megalo_custom_3, get_custom_variant_writeable()->get_player_traits(2))
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, megalo_custom_4, get_custom_variant_writeable()->get_player_traits(3))
+
+    // survival
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_survival_enable_scenario_hazards, get_survival_variant_writeable(), get_enable_scenario_hazards, set_enable_scenario_hazards)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_survival_enable_weapon_drops, get_survival_variant_writeable(), get_enable_weapon_drops, set_enable_weapon_drops)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_survival_enable_ammo_crates, get_survival_variant_writeable(), get_enable_ammo_crates, set_enable_ammo_crates)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_survival_generator_defend_all, get_survival_variant_writeable(), get_generator_defend_all, set_generator_defend_all)
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_survival_generator_random_spawn, get_survival_variant_writeable(), get_generator_random_spawn, set_generator_random_spawn)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_game_difficulty, get_survival_variant_writeable(), get_campaign_difficulty_level, set_campaign_difficulty_level, e_campaign_difficulty_level)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_set_count, get_survival_variant_writeable(), get_set_count, set_set_count, unsigned char)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_bonus_lives_awarded, get_survival_variant_writeable(), get_bonus_lives_awarded, set_bonus_lives_awarded, char)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_bonus_target, get_survival_variant_writeable(), get_bonus_target, set_bonus_target, short)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_spartan_lives_on_elite_death, get_survival_variant_writeable(), get_bonus_lives_on_elite_player_death, set_bonus_lives_on_elite_player_death, short)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_extra_life_score_target, get_survival_variant_writeable(), get_extra_life_score_target, set_extra_life_score_target, short)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_shared_team_life_count, get_survival_variant_writeable(), get_shared_team_life_count, set_shared_team_life_count, short)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_elite_life_count, get_survival_variant_writeable(), get_elite_life_count, set_elite_life_count, short)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_maximum_lives, get_survival_variant_writeable(), get_maximum_lives, set_maximum_lives, short)
+    GAME_VARIANT_INTEGER_PARAMETER(type, _game_variant_parameter_survival_generator_count, get_survival_variant_writeable(), get_generator_count, set_generator_count, short)
+    GAME_VARIANT_RESPAWN_OPTIONS_PARAMETERS(type, elite_respawn, get_survival_variant_writeable()->get_elite_respawn_options_writeable(), get_survival_variant_writeable()->get_elite_respawn_options_writeable()->get_respawn_player_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, spartan_player_traits, get_survival_variant_writeable()->get_spartan_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, elite_player_traits, get_survival_variant_writeable()->get_elite_traits_writeable())
+    GAME_VARIANT_AI_TRAITS_PARAMETERS(type, survival_ai_traits, get_survival_variant_writeable()->get_ai_traits_writeable())
+    GAME_VARIANT_ROUND_PARAMETERS(type, survival_round_0, get_survival_variant_writeable(), 0)
+    GAME_VARIANT_ROUND_PARAMETERS(type, survival_round_1, get_survival_variant_writeable(), 1)
+    GAME_VARIANT_ROUND_PARAMETERS(type, survival_round_2, get_survival_variant_writeable(), 2)
+    GAME_VARIANT_BONUS_ROUND_PARAMETERS(type, survival_bonus_wave, get_survival_variant_writeable(), 0)
+    // survival custom skulls
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, red_skull_spartan_player_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(0)->get_spartan_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, red_skull_elite_player_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(0)->get_elite_traits_writeable())
+    GAME_VARIANT_AI_TRAITS_PARAMETERS(type, red_skull_ai_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(0)->get_ai_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, yellow_skull_spartan_player_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(1)->get_spartan_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, yellow_skull_elite_player_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(1)->get_elite_traits_writeable())
+    GAME_VARIANT_AI_TRAITS_PARAMETERS(type, yellow_skull_ai_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(1)->get_ai_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, blue_skull_spartan_player_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(2)->get_spartan_traits_writeable())
+    GAME_VARIANT_PLAYER_TRAITS_PARAMETERS(type, blue_skull_elite_player_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(2)->get_elite_traits_writeable())
+    GAME_VARIANT_AI_TRAITS_PARAMETERS(type, blue_skull_ai_traits, get_survival_variant_writeable()->get_custom_skull_traits_writeable(2)->get_ai_traits_writeable())
+    // loadouts
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_spartan_loadouts_enabled, get_active_variant_writeable()->get_loadout_traits_writeable(), get_spartan_loadouts_enabled, set_spartan_loadouts_enabled)
+    GAME_VARIANT_LOADOUT_PALETTE_PARAMETERS(type, spartan_loadouts_tier1, get_active_variant_writeable()->get_loadout_traits_writeable()->get_loadout_palette_writeable(_loadout_palette_type_spartan_tier_1))
+    GAME_VARIANT_LOADOUT_PALETTE_PARAMETERS(type, spartan_loadouts_tier2, get_active_variant_writeable()->get_loadout_traits_writeable()->get_loadout_palette_writeable(_loadout_palette_type_spartan_tier_2))
+    GAME_VARIANT_LOADOUT_PALETTE_PARAMETERS(type, spartan_loadouts_tier3, get_active_variant_writeable()->get_loadout_traits_writeable()->get_loadout_palette_writeable(_loadout_palette_type_spartan_tier_3))
+    GAME_VARIANT_BOOLEAN_PARAMETER(type, _game_variant_parameter_elite_loadouts_enabled, get_active_variant_writeable()->get_loadout_traits_writeable(), get_elite_loadouts_enabled, set_elite_loadouts_enabled)
+    GAME_VARIANT_LOADOUT_PALETTE_PARAMETERS(type, elite_loadouts_tier1, get_active_variant_writeable()->get_loadout_traits_writeable()->get_loadout_palette_writeable(_loadout_palette_type_elite_tier_1))
+    GAME_VARIANT_LOADOUT_PALETTE_PARAMETERS(type, elite_loadouts_tier2, get_active_variant_writeable()->get_loadout_traits_writeable()->get_loadout_palette_writeable(_loadout_palette_type_elite_tier_2))
+    GAME_VARIANT_LOADOUT_PALETTE_PARAMETERS(type, elite_loadouts_tier3, get_active_variant_writeable()->get_loadout_traits_writeable()->get_loadout_palette_writeable(_loadout_palette_type_elite_tier_3))
+    default:
+        generate_event(_event_warning, "game_engine: no code support for game variant parameter '%d'", parameter);
+        break;
+    }
+    return success;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// protected: bool c_game_variant::set_game_engine_setting(enum e_game_variant_parameter, enum e_text_value_pair_parameter_type, long);
-// public: class c_game_engine_survival_variant * c_game_variant::get_survival_variant_writeable(void);
-// public: void c_loadout_traits::set_enabled(bool);
-// public: class c_loadout_traits * c_loadout_palette_traits::get_loadout_writeable(long);
-// public: void c_game_engine_loadout_traits::set_spartan_loadouts_enabled(bool);
-// public: void c_game_engine_loadout_traits::set_elite_loadouts_enabled(bool);
-// public: class c_loadout_palette_traits * c_game_engine_loadout_traits::get_loadout_palette_writeable(enum e_loadout_palette_type);
-// public: void c_ai_traits::set_vision_traits_setting(class c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_sound_traits_setting(class c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_luck_traits_setting(class c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_weapon_traits_setting(class c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_grenade_traits_setting(class c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_equipment_drop_setting(class c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_assassination_immunity_setting(class c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_headshot_immunity_setting(class c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>);
-// public: void c_ai_traits::set_damage_resistance_percentage_setting(enum e_damage_resistance_percentage_setting);
-// public: void c_ai_traits::set_damage_modifier_percentage_setting(enum e_damage_modifier_percentage_setting);
-// public: void c_game_engine_miscellaneous_options::set_sudden_death_time_limit(long);
-// public: class c_player_traits * c_game_engine_respawn_options::get_respawn_player_traits_writeable(void);
-// public: void c_game_engine_map_override_options::set_grenades_on_map_enabled(bool);
-// public: void c_game_engine_map_override_options::set_shortcuts_on_map_enabled(bool);
-// public: void c_game_engine_map_override_options::set_equipment_on_map_enabled(bool);
-// public: void c_game_engine_map_override_options::set_powerups_on_map_enabled(bool);
-// public: void c_game_engine_map_override_options::set_turrets_on_map_enabled(bool);
-// public: void c_game_engine_map_override_options::set_indestructible_vehicles_enabled(bool);
-// public: class c_game_engine_respawn_options * c_game_engine_base_variant::get_respawn_options_writeable(void);
-// public: class c_game_engine_social_options * c_game_engine_base_variant::get_social_options_writeable(void);
-// public: class c_game_engine_loadout_traits * c_game_engine_base_variant::get_loadout_traits_writeable(void);
-// public: class c_player_traits * c_game_engine_custom_variant::get_player_traits(long);
-// public: class c_player_traits * s_custom_skull::get_spartan_traits_writeable(void);
-// public: class c_player_traits * s_custom_skull::get_elite_traits_writeable(void);
-// public: class c_ai_traits * s_custom_skull::get_ai_traits_writeable(void);
-// public: void c_game_engine_survival_variant::set_set_count(unsigned char);
-// public: void c_game_engine_survival_variant::set_maximum_lives(short);
-// public: void c_game_engine_survival_variant::set_elite_life_count(short);
-// public: void c_game_engine_survival_variant::set_extra_life_score_target(short);
-// public: class c_player_traits * c_game_engine_survival_variant::get_spartan_traits_writeable(void);
-// public: class c_player_traits * c_game_engine_survival_variant::get_elite_traits_writeable(void);
-// public: class c_ai_traits * c_game_engine_survival_variant::get_ai_traits_writeable(void);
-// public: void c_game_engine_survival_variant::set_round_skull(long, enum e_game_skulls, bool);
-// public: struct s_custom_skull * c_game_engine_survival_variant::get_custom_skull_traits_writeable(long);
-// public: void c_game_engine_survival_variant::set_bonus_round_skull(long, enum e_game_skulls, bool);
-// public: void c_game_engine_survival_variant::set_wave_squad_advance_type(long, class c_enum<enum e_wave_squad_advance_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>);
-// public: void c_game_engine_survival_variant::set_wave_squad_type_name(long, long, long);
-// public: void c_game_engine_survival_variant::set_generator_count(short);
-// public: void c_game_engine_survival_variant::set_bonus_round_duration(short);
-// public: void c_game_engine_survival_variant::set_wave_uses_dropship(long, bool);
-// public: void c_game_engine_survival_variant::set_generator_defend_all(bool);
-// public: void c_game_engine_survival_variant::set_generator_random_spawn(bool);
-// public: void c_game_engine_survival_variant::set_campaign_difficulty_level(enum e_campaign_difficulty_level);
-// public: class c_game_engine_respawn_options * c_game_engine_survival_variant::get_elite_respawn_options_writeable(void);
-// void set_equipment_usage_setting(class c_player_traits *, long);
-// public: c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>(enum e_ai_trait_vision);
-// public: c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum e_ai_trait_sound);
-// public: c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>(enum e_ai_trait_luck);
-// public: c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum e_ai_trait_weapon);
-// public: c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum e_ai_trait_grenade);
-// public: void c_flags_no_init<enum s_game_engine_loadout_definition::e_flags, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum s_game_engine_loadout_definition::e_flags, bool);
-// public: void c_flags_no_init<enum c_loadout_traits::e_flags, unsigned char, 1, struct s_default_enum_string_resolver>::set(enum c_loadout_traits::e_flags, bool);
-// public: class c_loadout_traits & s_static_array<class c_loadout_traits, 5>::operator[]<long>(long);
-// public: class c_loadout_palette_traits & s_static_array<class c_loadout_palette_traits, 6>::operator[]<enum e_loadout_palette_type>(enum e_loadout_palette_type);
-// public: void c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::set(enum e_survival_wave_flags, bool);
-// public: unsigned long & c_game_engine_option<struct c_skull_flags_game_engine_option_metadata>::get_value_writeable(void);
-
-//protected: bool c_game_variant::set_game_engine_setting(enum e_game_variant_parameter, enum e_text_value_pair_parameter_type, long)
-//{
-//    mangled_ppc("?set_game_engine_setting@c_game_variant@@IAA_NW4e_game_variant_parameter@@W4e_text_value_pair_parameter_type@@J@Z");
-//};
-
-//public: class c_game_engine_survival_variant * c_game_variant::get_survival_variant_writeable(void)
-//{
-//    mangled_ppc("?get_survival_variant_writeable@c_game_variant@@QAAPAVc_game_engine_survival_variant@@XZ");
-//};
-
-//public: void c_loadout_traits::set_enabled(bool)
-//{
-//    mangled_ppc("?set_enabled@c_loadout_traits@@QAAX_N@Z");
-//};
-
-//public: class c_loadout_traits * c_loadout_palette_traits::get_loadout_writeable(long)
-//{
-//    mangled_ppc("?get_loadout_writeable@c_loadout_palette_traits@@QAAPAVc_loadout_traits@@J@Z");
-//};
-
-//public: void c_game_engine_loadout_traits::set_spartan_loadouts_enabled(bool)
-//{
-//    mangled_ppc("?set_spartan_loadouts_enabled@c_game_engine_loadout_traits@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_loadout_traits::set_elite_loadouts_enabled(bool)
-//{
-//    mangled_ppc("?set_elite_loadouts_enabled@c_game_engine_loadout_traits@@QAAX_N@Z");
-//};
-
-//public: class c_loadout_palette_traits * c_game_engine_loadout_traits::get_loadout_palette_writeable(enum e_loadout_palette_type)
-//{
-//    mangled_ppc("?get_loadout_palette_writeable@c_game_engine_loadout_traits@@QAAPAVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z");
-//};
-
-//public: void c_ai_traits::set_vision_traits_setting(class c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_vision_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_sound_traits_setting(class c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_sound_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_luck_traits_setting(class c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_luck_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_weapon_traits_setting(class c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_weapon_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_grenade_traits_setting(class c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_grenade_traits_setting@c_ai_traits@@QAAXV?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_equipment_drop_setting(class c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_equipment_drop_setting@c_ai_traits@@QAAXV?$c_enum@W4e_boolean_trait@@E$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_assassination_immunity_setting(class c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_assassination_immunity_setting@c_ai_traits@@QAAXV?$c_enum@W4e_boolean_trait@@E$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_headshot_immunity_setting(class c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_headshot_immunity_setting@c_ai_traits@@QAAXV?$c_enum@W4e_boolean_trait@@E$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_ai_traits::set_damage_resistance_percentage_setting(enum e_damage_resistance_percentage_setting)
-//{
-//    mangled_ppc("?set_damage_resistance_percentage_setting@c_ai_traits@@QAAXW4e_damage_resistance_percentage_setting@@@Z");
-//};
-
-//public: void c_ai_traits::set_damage_modifier_percentage_setting(enum e_damage_modifier_percentage_setting)
-//{
-//    mangled_ppc("?set_damage_modifier_percentage_setting@c_ai_traits@@QAAXW4e_damage_modifier_percentage_setting@@@Z");
-//};
-
-//public: void c_game_engine_miscellaneous_options::set_sudden_death_time_limit(long)
-//{
-//    mangled_ppc("?set_sudden_death_time_limit@c_game_engine_miscellaneous_options@@QAAXJ@Z");
-//};
-
-//public: class c_player_traits * c_game_engine_respawn_options::get_respawn_player_traits_writeable(void)
-//{
-//    mangled_ppc("?get_respawn_player_traits_writeable@c_game_engine_respawn_options@@QAAPAVc_player_traits@@XZ");
-//};
-
-//public: void c_game_engine_map_override_options::set_grenades_on_map_enabled(bool)
-//{
-//    mangled_ppc("?set_grenades_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_map_override_options::set_shortcuts_on_map_enabled(bool)
-//{
-//    mangled_ppc("?set_shortcuts_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_map_override_options::set_equipment_on_map_enabled(bool)
-//{
-//    mangled_ppc("?set_equipment_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_map_override_options::set_powerups_on_map_enabled(bool)
-//{
-//    mangled_ppc("?set_powerups_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_map_override_options::set_turrets_on_map_enabled(bool)
-//{
-//    mangled_ppc("?set_turrets_on_map_enabled@c_game_engine_map_override_options@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_map_override_options::set_indestructible_vehicles_enabled(bool)
-//{
-//    mangled_ppc("?set_indestructible_vehicles_enabled@c_game_engine_map_override_options@@QAAX_N@Z");
-//};
-
-//public: class c_game_engine_respawn_options * c_game_engine_base_variant::get_respawn_options_writeable(void)
-//{
-//    mangled_ppc("?get_respawn_options_writeable@c_game_engine_base_variant@@QAAPAVc_game_engine_respawn_options@@XZ");
-//};
-
-//public: class c_game_engine_social_options * c_game_engine_base_variant::get_social_options_writeable(void)
-//{
-//    mangled_ppc("?get_social_options_writeable@c_game_engine_base_variant@@QAAPAVc_game_engine_social_options@@XZ");
-//};
-
-//public: class c_game_engine_loadout_traits * c_game_engine_base_variant::get_loadout_traits_writeable(void)
-//{
-//    mangled_ppc("?get_loadout_traits_writeable@c_game_engine_base_variant@@QAAPAVc_game_engine_loadout_traits@@XZ");
-//};
-
-//public: class c_player_traits * c_game_engine_custom_variant::get_player_traits(long)
-//{
-//    mangled_ppc("?get_player_traits@c_game_engine_custom_variant@@QAAPAVc_player_traits@@J@Z");
-//};
-
-//public: class c_player_traits * s_custom_skull::get_spartan_traits_writeable(void)
-//{
-//    mangled_ppc("?get_spartan_traits_writeable@s_custom_skull@@QAAPAVc_player_traits@@XZ");
-//};
-
-//public: class c_player_traits * s_custom_skull::get_elite_traits_writeable(void)
-//{
-//    mangled_ppc("?get_elite_traits_writeable@s_custom_skull@@QAAPAVc_player_traits@@XZ");
-//};
-
-//public: class c_ai_traits * s_custom_skull::get_ai_traits_writeable(void)
-//{
-//    mangled_ppc("?get_ai_traits_writeable@s_custom_skull@@QAAPAVc_ai_traits@@XZ");
-//};
-
-//public: void c_game_engine_survival_variant::set_set_count(unsigned char)
-//{
-//    mangled_ppc("?set_set_count@c_game_engine_survival_variant@@QAAXE@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_maximum_lives(short)
-//{
-//    mangled_ppc("?set_maximum_lives@c_game_engine_survival_variant@@QAAXF@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_elite_life_count(short)
-//{
-//    mangled_ppc("?set_elite_life_count@c_game_engine_survival_variant@@QAAXF@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_extra_life_score_target(short)
-//{
-//    mangled_ppc("?set_extra_life_score_target@c_game_engine_survival_variant@@QAAXF@Z");
-//};
-
-//public: class c_player_traits * c_game_engine_survival_variant::get_spartan_traits_writeable(void)
-//{
-//    mangled_ppc("?get_spartan_traits_writeable@c_game_engine_survival_variant@@QAAPAVc_player_traits@@XZ");
-//};
-
-//public: class c_player_traits * c_game_engine_survival_variant::get_elite_traits_writeable(void)
-//{
-//    mangled_ppc("?get_elite_traits_writeable@c_game_engine_survival_variant@@QAAPAVc_player_traits@@XZ");
-//};
-
-//public: class c_ai_traits * c_game_engine_survival_variant::get_ai_traits_writeable(void)
-//{
-//    mangled_ppc("?get_ai_traits_writeable@c_game_engine_survival_variant@@QAAPAVc_ai_traits@@XZ");
-//};
-
-//public: void c_game_engine_survival_variant::set_round_skull(long, enum e_game_skulls, bool)
-//{
-//    mangled_ppc("?set_round_skull@c_game_engine_survival_variant@@QAAXJW4e_game_skulls@@_N@Z");
-//};
-
-//public: struct s_custom_skull * c_game_engine_survival_variant::get_custom_skull_traits_writeable(long)
-//{
-//    mangled_ppc("?get_custom_skull_traits_writeable@c_game_engine_survival_variant@@QAAPAUs_custom_skull@@J@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_bonus_round_skull(long, enum e_game_skulls, bool)
-//{
-//    mangled_ppc("?set_bonus_round_skull@c_game_engine_survival_variant@@QAAXJW4e_game_skulls@@_N@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_wave_squad_advance_type(long, class c_enum<enum e_wave_squad_advance_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_wave_squad_advance_type@c_game_engine_survival_variant@@QAAXJV?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_wave_squad_type_name(long, long, long)
-//{
-//    mangled_ppc("?set_wave_squad_type_name@c_game_engine_survival_variant@@QAAXJJJ@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_generator_count(short)
-//{
-//    mangled_ppc("?set_generator_count@c_game_engine_survival_variant@@QAAXF@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_bonus_round_duration(short)
-//{
-//    mangled_ppc("?set_bonus_round_duration@c_game_engine_survival_variant@@QAAXF@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_wave_uses_dropship(long, bool)
-//{
-//    mangled_ppc("?set_wave_uses_dropship@c_game_engine_survival_variant@@QAAXJ_N@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_generator_defend_all(bool)
-//{
-//    mangled_ppc("?set_generator_defend_all@c_game_engine_survival_variant@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_generator_random_spawn(bool)
-//{
-//    mangled_ppc("?set_generator_random_spawn@c_game_engine_survival_variant@@QAAX_N@Z");
-//};
-
-//public: void c_game_engine_survival_variant::set_campaign_difficulty_level(enum e_campaign_difficulty_level)
-//{
-//    mangled_ppc("?set_campaign_difficulty_level@c_game_engine_survival_variant@@QAAXW4e_campaign_difficulty_level@@@Z");
-//};
-
-//public: class c_game_engine_respawn_options * c_game_engine_survival_variant::get_elite_respawn_options_writeable(void)
-//{
-//    mangled_ppc("?get_elite_respawn_options_writeable@c_game_engine_survival_variant@@QAAPAVc_game_engine_respawn_options@@XZ");
-//};
-
-//void set_equipment_usage_setting(class c_player_traits *, long)
-//{
-//    mangled_ppc("?set_equipment_usage_setting@@YAXPAVc_player_traits@@J@Z");
-//};
-
-//public: c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>(enum e_ai_trait_vision)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_vision@@@Z");
-//};
-
-//public: c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum e_ai_trait_sound)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_sound@@@Z");
-//};
-
-//public: c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>(enum e_ai_trait_luck)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_luck@@@Z");
-//};
-
-//public: c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum e_ai_trait_weapon)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_weapon@@@Z");
-//};
-
-//public: c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum e_ai_trait_grenade)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_ai_trait_grenade@@@Z");
-//};
-
-//public: void c_flags_no_init<enum s_game_engine_loadout_definition::e_flags, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum s_game_engine_loadout_definition::e_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_flags@s_game_engine_loadout_definition@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_flags@s_game_engine_loadout_definition@@_N@Z");
-//};
-
-//public: void c_flags_no_init<enum c_loadout_traits::e_flags, unsigned char, 1, struct s_default_enum_string_resolver>::set(enum c_loadout_traits::e_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_flags@c_loadout_traits@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_flags@c_loadout_traits@@_N@Z");
-//};
-
-//public: class c_loadout_traits & s_static_array<class c_loadout_traits, 5>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Vc_loadout_traits@@$04@@QAAAAVc_loadout_traits@@J@Z");
-//};
-
-//public: class c_loadout_palette_traits & s_static_array<class c_loadout_palette_traits, 6>::operator[]<enum e_loadout_palette_type>(enum e_loadout_palette_type)
-//{
-//    mangled_ppc("??$?AW4e_loadout_palette_type@@@?$s_static_array@Vc_loadout_palette_traits@@$05@@QAAAAVc_loadout_palette_traits@@W4e_loadout_palette_type@@@Z");
-//};
-
-//public: void c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::set(enum e_survival_wave_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_survival_wave_flags@@_N@Z");
-//};
-
-//public: unsigned long & c_game_engine_option<struct c_skull_flags_game_engine_option_metadata>::get_value_writeable(void)
-//{
-//    mangled_ppc("?get_value_writeable@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QAAAAKXZ");
-//};
-

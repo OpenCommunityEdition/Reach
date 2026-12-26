@@ -21,6 +21,8 @@ enum e_unit_seat_flags
     _unit_seat_is_locked_bit,
     _unit_seat_is_driver_bit,
     _unit_seat_is_gunner_bit,
+    _unit_seat_allows_weapons_bit = 5,
+    _unit_seat_boarding_bit = 10,
     k_unit_seat_flag_count = 32,
 };
 
@@ -39,6 +41,8 @@ struct _unit_definition
 {
     unsigned char pad_000[0x488];
     s_tag_block seats; // 0x488
+    unsigned char pad_494[0x4C4 - 0x494];
+    float boost_peak_power; // 0x4C4
 };
 
 struct unit_definition

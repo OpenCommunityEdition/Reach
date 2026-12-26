@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:39:15Z",
+  "updated_at": "2026-12-26T01:42:02Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1299,6 +1299,110 @@
       "tu_file": "src/source/omaha/networking/network_utilities.cpp",
       "category": "oracle_local_text_reloc",
       "reason": "81/82 (13,804 of 13,864B) with a header split (branch claude/u09 plus scratch patch): 4 functions (0x827a4558, 0x827a46e8, 0x827a4878, 0x827a4ea0) need s_game_globals moved out of game_engine_traits.h. The last, s_static_array<c_network_time_statistics,87>'s constructor at 0x827a6c90, takes the address of a constructor in the same TU whose body has REFHI/REFLO relocations, which ppc_coff_oracle.py rejects (reloc type 0x10 at +0x20); no instruction differs."
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_megalo.cpp",
+      "category": "discarded_compare",
+      "reason": "187/191 with main's headers. The four print_variables<> instances (0x83158580, 0x83158b08, 0x83158f60, 0x831593f8) evaluate object_index != NONE at +0x130 and drop the result with no branch; only an empty if reproduces it, which our rules ban. Source on local branch claude/g05 @ c6b25cfc"
+    },
+    {
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_trigger.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "53/54. c_trigger::update @ 0x835201e0 passes the address of megalo_random_player_generator (0x83520190), defined in the same TU; the frozen oracle rejects the REL24 in the referenced body, no instruction differs. Source on local branch claude/g10 @ 74eaa08e"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_default.cpp",
+      "category": "constant_false_condition",
+      "reason": "161/162. c_game_engine::build_interface_fireteam_member_status @ 0x83535a28 has beq/b followed by an unreachable store: a second condition folded to false at compile time. Only a literal && false reproduces it, which our rules ban. Source on local branch claude/g11 @ f6f1eb29"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_engine_sandbox.cpp",
+      "category": "discarded_compare",
+      "reason": "191/192 with held header edits (wrapped_arrays.h get_const alignment, k_cosine60 moved out of real_math.h). c_sandbox_engine::update_player @ 0x830d7fa0 only matches with an empty if. Source on local branch claude/g04 @ 0c411fd9"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_globals.cpp",
+      "category": "missing_crt_symbol",
+      "reason": "54/55 (13,428 of 14,480B). game_globals_postprocess_materials @ 0x830b9998 calls 0x839BD100 and 0x839BD14C, which are __savefpr_26/__restfpr_26 but have no names in the frozen symbols.txt. Source on local branch claude/g21 @ 80994152"
+    },
+    {
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "193/194 (43,396 of 43,604B). t_restricted_allocation_manager::reserve_memory @ 0x830f26e8 takes the address of __tls_set_g_incident_globals_allocator (0x830ea130) in the same TU; the frozen oracle rejects the TLS relocation in the referenced body, no instruction differs. Source on local branch claude/g03 @ 89ab8e55"
+    },
+    {
+      "tu_file": "src/source/omaha/simulation/simulation_debug_globals.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "60/61 (8,728 of 8,936B). reserve_memory @ 0x827f9aa8 takes the address of __tls_set_g_simulation_debug_globals_allocator (0x827f8950) in the same TU; the frozen oracle rejects the TLS relocation in the referenced body, no instruction differs. Source on local branch claude/g27 @ b9b512e6"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_heat.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "27/28 (3,496 of 3,704B). reserve_memory @ 0x83432d18 takes the address of __tls_set_g_game_heat_globals_allocator (0x83432490) in the same TU; the frozen oracle rejects the TLS relocation in the referenced body, no instruction differs. Source on local branch claude/g28 @ 88028abd"
+    },
+    {
+      "tu_file": "src/source/omaha/game/game_currency.cpp",
+      "category": "discarded_call",
+      "reason": "49/50. game_currency_purchase @ 0x83146bc8 calls game_is_predicted() at +0x67c and drops the result; only an empty if gives the target's register numbering, which our rules ban. Source on local branch claude/g28 @ 629acc12"
+    },
+    {
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp",
+      "category": "oracle_function_pointer",
+      "reason": "163/164 with main's headers. reward_persistence_initialize @ 0x8352a260 takes the address of lsp_sync_completed_callback (0x8352d268) in the same TU; the frozen oracle rejects the REL24 in the referenced body, no instruction differs. Source on local branch claude/g12 @ d76b7436"
+    },
+    {
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_position_updates.cpp",
+      "category": "constant_condition",
+      "reason": "105/106 with a held scenario_map_variant.h edit. simulation_nudge_object_with_velocity @ 0x82a67878 builds a short-circuit result for a single test, so another term folded at compile time; only a literal true && reproduces it, which our rules ban. Source on local branch claude/g25 @ 9070eaf1"
+    },
+    {
+      "tu_file": "src/source/omaha/sound/xenon/dsp/waves_effect_helpers.cpp",
+      "category": "increment_value_spill",
+      "reason": "26/28 (5,492 of 5,680B). CWavesEffect::AddRef @ 0x836d9588 and Release @ 0x836d95b0 spill the ++/-- value to a compiler temp; 9328 reloads the member. ??_G matches. Partial source in SCRATCH/claude/scratch/h02"
+    },
+    {
+      "tu_file": "src/source/omaha/cseries/async_xoverlapped.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "52/55 BYTE_MATCH (11,316/11,668 B), pinned /Z7 preflight with SCRATCH/swarm/async_xoverlapped headers",
+      "blocked_function": "??0c_overlapped_task@@QAA@PBDJ@Z / merged_82E22480 / ??1c_overlapped_task@@UAA@XZ",
+      "rva": "0x82E223B8 / 0x82E22480 / 0x82E224C8",
+      "size_bytes": 352,
+      "reason": "Frozen oracle finds no COFF definition named merged_82E22480 (72 B). Vtable ??_7c_overlapped_task@@6B@ slot 0 uses weak external ??_Ec_overlapped_task@@UAAPAXI@Z (scl=105, alias to ??_Gc_overlapped_task@@UAAPAXI@Z), which fails against PE 0x82E22480 for constructor +0x18 (132 B) and destructor +0x10 (148 B)."
+    },
+    {
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp",
+      "category": "shared_header_dependency",
+      "reason": "The XDK 9328 probe matched 24/32 functions (2,340/2,892 B). The shared wrapped_arrays.h lacks non-const get_bit_storage() on c_wrapped_flags and c_bit_vector_operator_interface. The older scratch object matches 31/32, with set() at 328 B vs 312 B."
+    },
+    {
+      "tu_file": "src/source/omaha/data_mining/data_mining.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "reason": "The saved probe matched 39/49 functions (7,488/9,748 B). Ten grade and network initializers reference 0x85E63BC8 through 0x85E63C10, assigned to main_render.cpp. The data_mining.cpp .bss span starts at 0x85E63C18. The previous scratch headers also duplicate c_static_wchar_string in the current build."
+    },
+    {
+      "tu_file": "src/source/omaha/data_mining/data_mine_usability.cpp",
+      "category": "frozen_oracle_limitation",
+      "reason": "The saved probe matched 56/57 functions (12,456/12,664 B). reserve_memory fails REFHI/REFLO at +0x7C on a local TLS SECRELLO relocation (0x0F) at setter +0x8. Current headers lack required s_unit_data_offsets fields and c_player_profile_interface methods."
+    },
+    {
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp",
+      "category": "time_boxed_partial_probe",
+      "reason": "A fresh /Z7 probe matched 49/50 functions (11,680/11,860 B). input_abstraction_update_device_changes at 0x83120E10 is 180 B on both sides. Register allocation diverges at +0x78 (r7 vs r5) after bink_playback_stop_due_to_input_device_change, with additional differences at +0x88/+0x8C and +0x9C/+0xA0."
+    },
+    {
+      "tu_file": "src/source/omaha/profiler/profiler_render.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "reason": "A fresh /Z7 probe with scratch headers matched 16/29 functions (4,528/11,708 B). Ten functions reference profile_render_globals at 0x85EEA9D8 in animation_debug.cpp. The profiler_render.cpp .bss span starts at 0x85F5EAD8. profile_summary_effects_fetch and profile_render have frame mismatches. The k_longer_than_instant_event_duration initializer fails relocation of __real@3d088889."
+    },
+    {
+      "tu_file": "src/source/omaha/text/text_group.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "matched_without_blocker": "57/64 BYTE_MATCH (9704/10096 B) using the supplied SCRATCH/swarm/text_group probe and scratch headers, fresh XDK 9328 /Od /Z7 compile",
+      "blocked_function": "Seven consecutive 56-byte tag struct shim initializers, from ??__Edata_hash_definition_struct_definition_vtable_shim@@YAXXZ through ??__Emultilingual_unicode_string_list_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F6B3F8 through 0x84F6B57F",
+      "size_bytes": 392,
+      "reason": "Each initializer fails REFHI/REFLO at +0xC and +0x14 for its local manual_fixup and vtable. Their target addresses 0x860D1A08 through 0x860D1AFC are assigned to source/omaha/effects/effect_definitions.cpp by the frozen splits.txt. The text_group.cpp .bss span starts at 0x860D1B04.",
+      "integration": "The probe also relies on scratch-only declarations, including CUI parser types missing from the out-of-scope omaha/interface/cui/cui_string_parse.h. The probe header differs non-additively from the shared c_language_pack definition. No promotion or credit."
     }
   ],
   "sprint_clusters": [
@@ -5254,6 +5358,584 @@
       "text_bytes": 7380,
       "commit": "c62b0c8e",
       "batch": "claude-batch-20"
+    },
+    {
+      "cluster": "game_engine_list",
+      "tu_file": "src/source/omaha/game/game_engine_list.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "text_bytes": 556,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_loadout_traits",
+      "tu_file": "src/source/omaha/game/game_engine_loadout_traits.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "text_bytes": 3972,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_rating_parameters",
+      "tu_file": "src/source/omaha/game/game_engine_player_rating_parameters.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "text_bytes": 1872,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_traits",
+      "tu_file": "src/source/omaha/game/game_engine_player_traits.cpp",
+      "matched_functions": 53,
+      "total_functions": 53,
+      "text_bytes": 8620,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_traits_definitions",
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_definitions.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 3516,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_player_traits_structures",
+      "tu_file": "src/source/omaha/game/game_engine_player_traits_structures.cpp",
+      "matched_functions": 357,
+      "total_functions": 357,
+      "text_bytes": 46304,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_timer",
+      "tu_file": "src/source/omaha/game/game_engine_timer.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 6936,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_traits_metadata",
+      "tu_file": "src/source/omaha/game/game_engine_traits_metadata.cpp",
+      "matched_functions": 12,
+      "total_functions": 12,
+      "text_bytes": 2956,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_traits_structures",
+      "tu_file": "src/source/omaha/game/game_engine_traits_structures.cpp",
+      "matched_functions": 187,
+      "total_functions": 187,
+      "text_bytes": 23784,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_util",
+      "tu_file": "src/source/omaha/game/game_engine_util.cpp",
+      "matched_functions": 54,
+      "total_functions": 54,
+      "text_bytes": 14028,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_variant",
+      "tu_file": "src/source/omaha/game/game_engine_variant.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "text_bytes": 6852,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_mode_definitions",
+      "tu_file": "src/source/omaha/game/game_mode_definitions.cpp",
+      "matched_functions": 53,
+      "total_functions": 53,
+      "text_bytes": 8640,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_variant",
+      "tu_file": "src/source/omaha/game/game_variant.cpp",
+      "matched_functions": 187,
+      "total_functions": 187,
+      "text_bytes": 18864,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "hs_globals_external",
+      "tu_file": "src/source/omaha/hs/hs_globals_external.cpp",
+      "matched_functions": 32,
+      "total_functions": 32,
+      "text_bytes": 3640,
+      "commit": "04c09d5e",
+      "batch": "claude-batch-21"
+    },
+    {
+      "cluster": "game_engine_team",
+      "tu_file": "src/source/omaha/game/game_engine_team.cpp",
+      "matched_functions": 120,
+      "total_functions": 120,
+      "text_bytes": 22336,
+      "commit": "6fa19f1c",
+      "batch": "claude-batch-22"
+    },
+    {
+      "cluster": "online_file_transfer_tracker",
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_tracker.cpp",
+      "matched_functions": 143,
+      "total_functions": 143,
+      "text_bytes": 18328,
+      "commit": "6fa19f1c",
+      "batch": "claude-batch-22"
+    },
+    {
+      "cluster": "runtime_state_windows",
+      "tu_file": "src/source/omaha/cseries/runtime_state_windows.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 108,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "runtime_platform",
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 8,
+      "text_bytes": 452,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "cseries_errors",
+      "tu_file": "src/source/omaha/cseries/cseries_errors.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 3,
+      "text_bytes": 464,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "xenon_string",
+      "tu_file": "src/source/omaha/text/xenon_string.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 556,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "async_io_profile",
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 9,
+      "text_bytes": 700,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "input",
+      "tu_file": "src/source/omaha/input/input.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 688,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "cseries_events",
+      "tu_file": "src/source/omaha/cseries/cseries_events.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 356,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "progress",
+      "tu_file": "src/source/omaha/cseries/progress.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 7,
+      "text_bytes": 1592,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "game_engine_area_set",
+      "tu_file": "src/source/omaha/game/game_engine_area_set.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "text_bytes": 1292,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "game_engine_interface_state",
+      "tu_file": "src/source/omaha/game/game_engine_interface_state.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 7184,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_conditions",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_conditions.cpp",
+      "matched_functions": 85,
+      "total_functions": 85,
+      "text_bytes": 7168,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_custom_timer_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_custom_timer_reference.cpp",
+      "matched_functions": 44,
+      "total_functions": 44,
+      "text_bytes": 6672,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_custom_variable_reference",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_custom_variable_reference.cpp",
+      "matched_functions": 55,
+      "total_functions": 55,
+      "text_bytes": 12228,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "megalogamengine_hud_widgets",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_hud_widgets.cpp",
+      "matched_functions": 49,
+      "total_functions": 49,
+      "text_bytes": 6724,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "simulation_game_engine_sandbox",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_engine_sandbox.cpp",
+      "matched_functions": 35,
+      "total_functions": 35,
+      "text_bytes": 6236,
+      "commit": "a7550ef9",
+      "batch": "claude-batch-23"
+    },
+    {
+      "cluster": "aim_target",
+      "tu_file": "src/source/omaha/game/aim_target.cpp",
+      "matched_functions": 88,
+      "total_functions": 88,
+      "text_bytes": 12348,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "campaign_metagame_definitions",
+      "tu_file": "src/source/omaha/game/campaign_metagame_definitions.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 860,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "cheats",
+      "tu_file": "src/source/omaha/game/cheats.cpp",
+      "matched_functions": 57,
+      "total_functions": 57,
+      "text_bytes": 11912,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_active_camo_globals",
+      "tu_file": "src/source/omaha/game/game_active_camo_globals.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "text_bytes": 376,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_constants",
+      "tu_file": "src/source/omaha/game/game_constants.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 168,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_controller_globals",
+      "tu_file": "src/source/omaha/game/game_controller_globals.cpp",
+      "matched_functions": 6,
+      "total_functions": 6,
+      "text_bytes": 420,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_damage_globals",
+      "tu_file": "src/source/omaha/game/game_damage_globals.cpp",
+      "matched_functions": 10,
+      "total_functions": 10,
+      "text_bytes": 688,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_engine_campaign",
+      "tu_file": "src/source/omaha/game/game_engine_campaign.cpp",
+      "matched_functions": 27,
+      "total_functions": 27,
+      "text_bytes": 3020,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_engine_survival",
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp",
+      "matched_functions": 200,
+      "total_functions": 200,
+      "text_bytes": 22768,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_laser_designation",
+      "tu_file": "src/source/omaha/game/game_laser_designation.cpp",
+      "matched_functions": 70,
+      "total_functions": 70,
+      "text_bytes": 10280,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_player_globals",
+      "tu_file": "src/source/omaha/game/game_player_globals.cpp",
+      "matched_functions": 5,
+      "total_functions": 5,
+      "text_bytes": 532,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_ui_globals",
+      "tu_file": "src/source/omaha/game/game_ui_globals.cpp",
+      "matched_functions": 1,
+      "total_functions": 1,
+      "text_bytes": 56,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_variant_macro_hell_get",
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_get.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 146744,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "game_variant_macro_hell_set",
+      "tu_file": "src/source/omaha/game/game_variant_macro_hell_set.cpp",
+      "matched_functions": 72,
+      "total_functions": 72,
+      "text_bytes": 156792,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "materials_definitions",
+      "tu_file": "src/source/omaha/game/materials_definitions.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "text_bytes": 1792,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_actions",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions.cpp",
+      "matched_functions": 262,
+      "total_functions": 262,
+      "text_bytes": 28380,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_conditions_evaluation",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_conditions_evaluation.cpp",
+      "matched_functions": 50,
+      "total_functions": 50,
+      "text_bytes": 9236,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_text",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_text.cpp",
+      "matched_functions": 91,
+      "total_functions": 91,
+      "text_bytes": 13496,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_traits",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_traits.cpp",
+      "matched_functions": 162,
+      "total_functions": 162,
+      "text_bytes": 27392,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "player_loadout_utilities",
+      "tu_file": "src/source/omaha/game/player_loadout_utilities.cpp",
+      "matched_functions": 52,
+      "total_functions": 52,
+      "text_bytes": 7496,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "tag_group_layout_writer",
+      "tu_file": "src/source/omaha/tag_files/tag_group_layout_writer.cpp",
+      "matched_functions": 523,
+      "total_functions": 523,
+      "text_bytes": 60016,
+      "commit": "b983e4db",
+      "batch": "claude-batch-24"
+    },
+    {
+      "cluster": "megalogamengine_actions_execution",
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_actions_execution.cpp",
+      "matched_functions": 157,
+      "total_functions": 157,
+      "text_bytes": 37064,
+      "commit": "d98cde26",
+      "batch": "claude-batch-25"
+    },
+    {
+      "cluster": "cseries",
+      "tu_file": "src/source/omaha/cseries/cseries.cpp",
+      "matched_functions": 24,
+      "total_functions": 24,
+      "unique_bodies": 22,
+      "text_bytes": 1568,
+      "commit": "dfa4134f",
+      "batch": "chatgpt-utilities-2"
+    },
+    {
+      "cluster": "profiler_datamine",
+      "tu_file": "src/source/omaha/profiler/profiler_datamine.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 10,
+      "text_bytes": 2292,
+      "commit": "dfa4134f",
+      "batch": "chatgpt-utilities-2"
+    },
+    {
+      "cluster": "font_fallback",
+      "tu_file": "src/source/omaha/text/font_fallback.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 2276,
+      "commit": "dfa4134f",
+      "batch": "chatgpt-utilities-2"
+    },
+    {
+      "cluster": "game_engine_candy_monitor",
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp",
+      "matched_functions": 97,
+      "total_functions": 97,
+      "text_bytes": 22684,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_coop_spawning",
+      "tu_file": "src/source/omaha/game/game_engine_coop_spawning.cpp",
+      "matched_functions": 86,
+      "total_functions": 86,
+      "text_bytes": 13628,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_events",
+      "tu_file": "src/source/omaha/game/game_engine_events.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "text_bytes": 7972,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_notifications",
+      "tu_file": "src/source/omaha/game/game_engine_notifications.cpp",
+      "matched_functions": 62,
+      "total_functions": 62,
+      "text_bytes": 11676,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "game_engine_spawn_influencer",
+      "tu_file": "src/source/omaha/game/game_engine_spawn_influencer.cpp",
+      "matched_functions": 114,
+      "total_functions": 114,
+      "text_bytes": 29820,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "incident_handler",
+      "tu_file": "src/source/omaha/game/incidents/incident_handler.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "text_bytes": 6388,
+      "commit": "a9288535",
+      "batch": "claude-batch-26"
+    },
+    {
+      "cluster": "simulation_game_action",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_action.cpp",
+      "matched_functions": 227,
+      "total_functions": 227,
+      "text_bytes": 56272,
+      "commit": "e9739739",
+      "batch": "claude-batch-27"
     }
   ],
   "purviews": {

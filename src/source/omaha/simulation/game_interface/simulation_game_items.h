@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum e_simulation_item_update_flag
+{
+    _simulation_item_update_first_bit = 17,
+};
+
 /* ---------- definitions */
 
 class c_bitstream;

@@ -4,9 +4,16 @@
 
 /* ---------- headers */
 
+#include "omaha\game\incidents\incident.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct s_simulation_event_incident_data
+{
+    s_incident_networked incident; // 0x0
+};
 
 /* ---------- prototypes */
 

@@ -4,11 +4,56 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
+#include "omaha\objects\multiplayer_game_objects_boundary.h"
+#include <string.h>
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\datatypes\static_array.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\scenario\\scenario_map_variant.h"
+
 /* ---------- constants */
 
 enum
 {
     k_map_variant_version = 31
+};
+
+enum
+{
+    k_maximum_map_variant_objects = 651,
+    k_map_variant_chunk_count = 31
+};
+
+enum e_variant_placement_flags
+{
+    _variant_placement_fixed_bit = 6,
+    _variant_placement_phased_bit = 7,
+    k_variant_placement_flag_count = 8
+};
+
+enum e_variant_object_placement_flags
+{
+    _variant_object_placement_occupied_slot_bit = 0,
+    k_variant_object_placement_flag_count = 2
+};
+
+enum e_simulation_map_variant_update_flags
+{
+    _simulation_map_variant_update_multiplayer_properties_bit = 0,
+    _simulation_map_variant_update_position_bit = 1,
+    _simulation_map_variant_update_object_bit = 2,
+    k_simulation_map_variant_update_flag_count
+};
+
+enum
+{
+    k_number_of_map_variant_simulation_entities = 31,
+    k_number_of_map_variant_slots_per_simulation_entity = 21,
 };
 
 /* ---------- definitions */
@@ -17,6 +62,21 @@ class c_bitstream;
 struct s_content_item_metadata;
 enum e_map_id;
 struct s_variant_object_datum;
+struct s_map_variant_palette_entry;
+struct s_variant_placement_flags_string_resolver;
+struct s_variant_object_placement_flags_string_resolver;
+struct s_multiplayer_object_type_string_resolver;
+struct s_multiplayer_team_designator_string_resolver;
+enum e_multiplayer_object_type;
+enum e_multiplayer_team_designator;
+enum e_object_type;
+
+struct s_variant_quota
+{
+    unsigned char minimum_count; // 0x0
+    unsigned char maximum_count; // 0x1
+    unsigned char placed_on_map; // 0x2
+};
 
 class c_map_variant
 {
@@ -38,33 +98,114 @@ public:
     unsigned __int64 get_unique_id(void) const;
     bool is_built_from_scenario(void) const;
     void create_default(e_map_id map_id);
+    void unregister_all_objects(void);
+    void reregister_all_objects(void);
     s_variant_object_datum const * get_variant_object_datum(long variant_object_index) const;
     bool get_built_in(void) const;
+    char const * get_megalo_label_string(long label_index) const;
+
+    static bool collect_object_type(e_object_type object_type);
+    void update(void);
+    void initialize_from_loaded_scenario(void);
+    void reset_objects(void);
+    bool get_variant_object_datum(long variant_object_index, s_variant_object_datum * datum) const;
+    void set_variant_object_datum(long variant_object_index, s_variant_object_datum const * datum);
+    void set_object_transform_from_variant_if_appropriate(long object_index) const;
+    void clamp_position_to_scenario_bounds(real_point3d * position) const;
+    void snapshot_object_position(long object_index);
+    long add_new_object(long palette_index, long palette_entry_index, long variant_index, real_point3d const * position);
+    long create_object(long variant_object_index, bool creating_new_object) const;
+    void remove_object(long variant_object_index);
+    void remove_all_objects_of_type(long quota_index, long variant_index, long label_index);
+    long find_quota_index(long object_definition_index) const;
+    long find_quota_index_from_palette_indices(long palette_index, long palette_entry_index) const;
+    void get_palette_indices_from_quota_index(long quota_index, long * palette_index, long * palette_entry_index) const;
+    s_map_variant_palette_entry const * get_palette_entry_from_quota_index(long quota_index) const;
+    s_variant_quota const * get_object_quota_datum(long quota_index) const;
+    s_variant_quota * get_writable_object_quota_datum(long quota_index);
+    long get_variant_object_definition_index(long variant_object_index, long * out_quota_index) const;
+    void get_variant_object_spawn_location(long variant_object_index, real_point3d * position, vector3d * forward, vector3d * up);
+    float get_budget_fraction(long * out_spent_budget, long * out_maximum_budget) const;
+    void recalculate_budget(void);
+    void recalculate_quota(long quota_index, bool adjust_maximum);
+    void set_client_spent_budget(long spent_budget);
+    void show_helpers(bool show);
+
+    bool is_showing_helpers(void)
+    {
+        return m_showing_helpers;
+    }
+    long find_megalo_label_string(char const * label_string);
+
+    void set_chunk_simulation_object_glue_index(long chunk, long simulation_object_glue_index)
+    {
+        assert_tag_debug_untracked_jul_11_2011(329, VALID_INDEX(chunk, k_number_of_map_variant_simulation_entities));
+        m_chunk_simulation_object_glue_indices[chunk] = simulation_object_glue_index;
+    }
+
+    long get_chunk_simulation_object_glue_index(long chunk)
+    {
+        assert_tag_debug_untracked_jul_11_2011(330, VALID_INDEX(chunk, k_number_of_map_variant_simulation_entities));
+        return m_chunk_simulation_object_glue_indices[chunk];
+    }
 
 private:
     unsigned char m_data_00[0x2B0];
     short m_version;
     unsigned char m_data_2B2[2];
     e_map_id m_map_id;
-    unsigned char m_data_2B8[0xD9AC - 0x2B8];
+    unsigned char m_data_2B8[0x2D8 - 0x2B8];
+    bool m_showing_helpers; // 0x2D8
+    unsigned char m_data_2D9[0xD930 - 0x2D9];
+    s_static_array<long, k_number_of_map_variant_simulation_entities> m_chunk_simulation_object_glue_indices; // 0xD930
 };
 
 struct s_variant_multiplayer_object_properties_definition
 {
+    s_variant_multiplayer_object_properties_definition(void)
+    {
+        initialize_to_default();
+    }
+
+    void initialize_to_default(void);
     void encode(c_bitstream * bitstream) const;
     void decode(c_bitstream * bitstream);
 
     unsigned short flags; // 0x0
-    unsigned char data_02[0x14 - 0x2];
+    unsigned char data_02[0x10 - 0x2];
+    c_multiplayer_object_boundary_shape boundary_shape; // 0x10
+    unsigned char data_11[0x12 - 0x11];
+    unsigned char spawn_time_in_seconds; // 0x12
+    c_enum<e_multiplayer_object_type, char, 0, 28, s_multiplayer_object_type_string_resolver> type; // 0x13
     short team; // 0x14
-    unsigned char data_16[0x1C - 0x16];
+    c_flags<e_variant_placement_flags, unsigned char, k_variant_placement_flag_count, s_variant_placement_flags_string_resolver> placement_flags; // 0x16
+    c_enum<e_multiplayer_team_designator, char, -1, 9, s_multiplayer_team_designator_string_resolver> team_designator; // 0x17
+    unsigned char data_18[0x1C - 0x18];
 };
 
 struct s_variant_object_datum
 {
-    unsigned char data_00[0x02];
+    s_variant_object_datum(void)
+    {
+        initialize_to_default();
+    }
+
+    void initialize_to_default(void)
+    {
+        memset(this, 0, sizeof(*this));
+        definition_index = -1;
+        helper_object_index = -1;
+        spawn_relative_to = -1;
+        multiplayer_properties.initialize_to_default();
+    }
+
+    c_flags<e_variant_object_placement_flags, unsigned short, k_variant_object_placement_flag_count, s_variant_object_placement_flags_string_resolver> flags; // 0x0
     short definition_index; // 0x2
-    unsigned char data_04[0x2E - 0x04];
+    long helper_object_index; // 0x4
+    real_point3d position; // 0x8
+    vector3d forward; // 0x14
+    vector3d up; // 0x20
+    short spawn_relative_to; // 0x2C
     unsigned char object_type; // 0x2E
     unsigned char data_2F[0x30 - 0x2F];
     s_variant_multiplayer_object_properties_definition multiplayer_properties; // 0x30
@@ -73,6 +214,8 @@ struct s_variant_object_datum
 /* ---------- prototypes */
 
 extern c_map_variant * game_engine_get_runtime_map_variant(void);
+extern c_map_variant * game_engine_try_and_get_runtime_map_variant(void);
+extern struct s_scenario_multiplayer_object_properties const * scenario_multiplayer_object_properties_try_and_get(e_object_type object_type, long scenario_datum_index);
 
 /* ---------- public code */
 
@@ -80,5 +223,7 @@ inline e_map_id c_map_variant::get_map_id(void) const
 {
     return m_map_id;
 }
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __SCENARIO_MAP_VARIANT_H__

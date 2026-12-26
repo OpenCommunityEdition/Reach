@@ -1,0 +1,33 @@
+{
+  "cluster": "font_fallback",
+  "description": "source/omaha/text/font_fallback.cpp (3 functions, 2276 bytes of .text)",
+  "tus": [
+    "src/source/omaha/text/font_fallback.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/text/font_fallback.h"
+  ],
+  "functions": [
+    {
+      "name": "fallback_font_initialize",
+      "symbol": "?fallback_font_initialize@@YAXXZ",
+      "rva": "0x83310770",
+      "size_bytes": 1264,
+      "tu_file": "src/source/omaha/text/font_fallback.cpp"
+    },
+    {
+      "name": "fallback_font_get_header",
+      "symbol": "?fallback_font_get_header@@YAPBUs_font_header@@XZ",
+      "rva": "0x83310C60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/font_fallback.cpp"
+    },
+    {
+      "name": "fallback_font_get_character",
+      "symbol": "?fallback_font_get_character@@YA_NW4e_utf32@@PAPBUs_font_character@@PAPBX@Z",
+      "rva": "0x83310C98",
+      "size_bytes": 956,
+      "tu_file": "src/source/omaha/text/font_fallback.cpp"
+    }
+  ]
+}

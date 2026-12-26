@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+template<long k_maximum_count>
+class c_static_wchar_string;
+
+enum e_controller_index;
+
 typedef bool (*t_magic_string_game_tag_parser_callback)(void * data, wchar_t * buffer, long buffer_length);
 
 class c_game_tag_parser
@@ -47,6 +52,8 @@ protected:
 };
 
 /* ---------- prototypes */
+
+extern void user_interface_parse_interface_string(e_controller_index controller_index, c_static_wchar_string<1024> * text);
 
 extern void user_interface_text_parser_register(c_game_tag_parser * parser, long screen_index);
 extern void user_interface_text_parser_unregister(c_game_tag_parser * parser, long screen_index);

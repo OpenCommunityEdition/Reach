@@ -6,6 +6,7 @@
 
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\objects\damage_reporting.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- definitions */
@@ -22,7 +23,9 @@ struct s_model_definition
     s_tag_block variants;               // 0x84 (132)
     unsigned char pad90[0x0C];
     s_tag_block instance_groups;        // 0x9C (156)
-    unsigned char padA8[0x78];
+    unsigned char padA8[0xDD - 0xA8];
+    c_enum_no_init<e_damage_reporting_type, unsigned char, 0, k_damage_reporting_type_count> damage_reporting_type; // 0xDD
+    unsigned char padDE[0x120 - 0xDE];
     s_tag_block runtime_regions;        // 0x120 (288)
     s_tag_block runtime_nodes;          // 0x12C (300)
     unsigned char pad138[0x2C];
@@ -42,5 +45,6 @@ struct s_model_node
 
 extern render_model_definition * model_get_render_model(long model_index);
 extern void model_adjust_node_matrices_children_recursive(render_model_definition const * render_model, real_matrix4x3 const * change_matrix, long node_index, long node_matrices_count, real_matrix4x3 * node_matrices);
+extern long model_find_variant_by_name(long model_index, long variant_name);
 
 #endif // __MODELS_H__

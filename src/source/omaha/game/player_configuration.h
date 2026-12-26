@@ -20,6 +20,7 @@ enum e_multiplayer_team
     _multiplayer_team_red = 0,
     _multiplayer_team_last = 7,
     k_multiplayer_team_count = 8,
+    k_multiplayer_team_game_team_count = 8,
     k_network_multiplayer_team_maximum = 16
 };
 
@@ -154,6 +155,7 @@ extern void player_configuration_client_clear_for_comparison(
     s_player_configuration_from_client * configuration,
     e_player_configuration_encoding_type encoding_type,
     c_flags<e_player_configuration_from_client_update_bit, unsigned long, k_player_configuration_from_client_update_bit_count> update_flags);
+extern e_multiplayer_team & operator++(e_multiplayer_team & team_index);
 
 /* ---------- globals */
 

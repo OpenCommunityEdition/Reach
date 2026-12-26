@@ -42,7 +42,13 @@ extern void render_debug_sphere(bool immediate, union real_point3d const * cente
 extern void render_debug_string_at_point(union real_point3d const * point, char const * string, union argb_color const * color);
 extern void render_debug_convex_shape(bool immediate, struct plane3d const * planes, long plane_count, union real_point3d const * center, union argb_color const * color);
 extern void render_debug_cylinder(bool immediate, union real_point3d const * base, union vector3d const * height, float radius, union argb_color const * color);
+extern void render_debug_pill(bool immediate, union real_point3d const * base, union vector3d const * height, float radius, union argb_color const * color);
+extern void render_debug_cone_outline(bool immediate, union real_point3d const * apex, union vector3d const * axis, float length, float angle, union argb_color const * color);
+extern void render_debug_box_outline_oriented(bool immediate, union real_rectangle3d const * bounds, struct real_matrix4x3 const * matrix, union argb_color const * color);
 extern void render_debug_screenspace_quad(bool immediate, union real_point2d const * points, unsigned long const * colors);
+
+extern union argb_color const * render_debug_unique_color(long index, union argb_color * color);
+extern void render_pretty_arrow(union real_point3d const * start, union real_point3d const * end, union vector3d const * up, float scale, float width, float head_scale, union argb_color const * color, bool immediate);
 
 /* ---------- globals */
 

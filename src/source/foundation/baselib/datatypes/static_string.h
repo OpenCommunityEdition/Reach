@@ -70,6 +70,7 @@ public:
     char const * print(char const * format, ...);
     void print_va(char const * format, va_list list);
     char const * append_print(char const * format, ...);
+    char const * append_print_va(char const * format, va_list list);
     char const * get_string(void) const
     {
         return m_string;
@@ -148,6 +149,17 @@ char const * s_static_string<k_maximum_count>::append_print(char const * format,
     va_start(arglist, format);
     cvsnzprintf(m_string + current_length, k_maximum_count - current_length, format, arglist);
     va_end(arglist);
+    return m_string;
+}
+
+template<long k_maximum_count>
+char const * s_static_string<k_maximum_count>::append_print_va(char const * format, va_list list)
+{
+    long current_length = length();
+#line 182
+    assert_tag_debug_untracked_jul_11_2011(182, format);
+    assert_tag_debug_untracked_jul_11_2011(183, current_length>=0 && current_length<NUMBEROF(m_string));
+    cvsnzprintf(m_string + current_length, k_maximum_count - current_length, format, list);
     return m_string;
 }
 

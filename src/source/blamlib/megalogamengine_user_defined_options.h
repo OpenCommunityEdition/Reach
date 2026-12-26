@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "foundation\baselib\datatypes\static_stack.h"
+#include "omaha\game\game_engine_player_traits_structures.h"
 
 /* ---------- constants */
 
@@ -15,6 +16,19 @@ enum
 };
 
 /* ---------- definitions */
+
+class c_bitstream;
+
+struct s_player_trait_option
+{
+    c_player_traits player_traits;
+    unsigned char name_string_index; // 0x2C
+    unsigned char description_string_index; // 0x2D
+
+    bool is_valid(void) const;
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
+};
 
 struct s_user_defined_option_value
 {
@@ -31,6 +45,12 @@ struct s_user_defined_option
     unsigned char default_value_index;
     long default_value;
     c_static_stack<s_user_defined_option_value, k_maximum_user_defined_option_values> values;
+
+    void initialize(void);
+    bool is_valid(void) const;
+    bool value_or_index_is_valid(long value_or_index) const;
+    void encode(c_bitstream * packet) const;
+    void decode(c_bitstream * packet);
 };
 
 /* ---------- prototypes */

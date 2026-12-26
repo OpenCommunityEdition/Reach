@@ -1,0 +1,40 @@
+{
+  "cluster": "cseries_errors",
+  "description": "source/omaha/cseries/cseries_errors.cpp (4 functions, 464 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/cseries_errors.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries_errors.h"
+  ],
+  "functions": [
+    {
+      "name": "errors_initialize",
+      "symbol": "?errors_initialize@@YAXXZ",
+      "rva": "0x82D7FA40",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cseries/cseries_errors.cpp"
+    },
+    {
+      "name": "errors_dispose",
+      "symbol": "?errors_dispose@@YAXXZ",
+      "rva": "0x82D7FA60",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cseries/cseries_errors.cpp"
+    },
+    {
+      "name": "errors_add_fatal_error_callback",
+      "symbol": "?errors_add_fatal_error_callback@@YA_NP6AXXZ@Z",
+      "rva": "0x82D7FA80",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/cseries/cseries_errors.cpp"
+    },
+    {
+      "name": "call_fatal_error_callbacks",
+      "symbol": "?call_fatal_error_callbacks@@YAXXZ",
+      "rva": "0x82D7FB88",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/cseries/cseries_errors.cpp"
+    }
+  ]
+}

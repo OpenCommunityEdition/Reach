@@ -232,6 +232,8 @@ extern s_location object_get_location(long object_index);
 
 /* ---------- globals */
 
+extern struct s_tag_reference_definition water_physics_drag_properties_reference;
+
 extern __declspec(thread) s_data_array * g_water_physics_cache_data;
 extern t_restricted_allocation_manager<1, NULL, NULL, &__tls_set_g_water_physics_cache_data_allocator> g_water_physics_cache_data_allocator;
 extern bool water_physics_debug;

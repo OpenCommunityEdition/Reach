@@ -78,12 +78,25 @@ enum e_campaign_metagame_scoring
 
 enum e_game_skulls
 {
+    _skull_iron = 0,
+    _skull_black_eye,
+    _skull_tough_luck,
+    _skull_catch,
+    _skull_fog,
+    _skull_famine,
+    _skull_thunderstorm,
+    _skull_tilt,
+    _skull_mythic,
+    _skull_assassin,
+    _skull_blind,
+    _skull_superman,
+    _skull_birthday_party,
+    _skull_daddy,
+    _skull_red,
+    _skull_yellow,
+    _skull_blue,
+    k_game_skull_count = 17,
     k_game_skulls_count = 17
-};
-
-enum e_game_engine_team_options_model_override_type
-{
-    k_game_engine_team_options_model_override_type_count = 5
 };
 
 enum e_game_matchmaking_options_flags
@@ -242,6 +255,7 @@ struct s_game_options
 
 extern c_flags_no_init<e_multiplayer_team, unsigned long, 16> const & matchmaking_valid_teams_mask(void); // placeholder if needed
 extern e_multiplayer_team operator++(e_multiplayer_team & value, int);
+extern e_multiplayer_team & operator++(e_multiplayer_team & value);
 extern void game_options_new(s_game_options * options);
 extern bool game_options_verify(s_game_options const * options, char * error_string, long error_string_length);
 extern s_game_options const * game_options_get(void);

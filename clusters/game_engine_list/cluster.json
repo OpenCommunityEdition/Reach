@@ -1,0 +1,40 @@
+{
+  "cluster": "game_engine_list",
+  "description": "game engine type registry: engine pointer table, type names and string ids (4 functions, 556B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_list.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_list.h"
+  ],
+  "functions": [
+    {
+      "name": "to_string@s_game_engine_type_string_resolver",
+      "symbol": "?to_string@s_game_engine_type_string_resolver@@SAXW4e_game_engine_type@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x830d5070",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/game_engine_list.cpp"
+    },
+    {
+      "name": "game_engine_type_get_string",
+      "symbol": "?game_engine_type_get_string@@YAPBDW4e_game_engine_type@@@Z",
+      "rva": "0x830d51b0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/game_engine_list.cpp"
+    },
+    {
+      "name": "game_engine_type_get_string_id",
+      "symbol": "?game_engine_type_get_string_id@@YAJW4e_game_engine_type@@@Z",
+      "rva": "0x830d51f8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/game_engine_list.cpp"
+    },
+    {
+      "name": "__Egame_engines",
+      "symbol": "??__Egame_engines@@YAXXZ",
+      "rva": "0x84f72ce0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_list.cpp"
+    }
+  ]
+}

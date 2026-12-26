@@ -20,6 +20,9 @@ struct c_status_line
     c_status_line(void);
     char const * printf(char const * format, ...);
     char const * appendf(char const * format, ...);
+    char const * printf_va(char const * format, char * argument_list);
+    void set_flag(enum e_status_line_flags flag, bool value);
+    void set_color(union rgb_color const & color);
 
     unsigned long m_storage[73];
 };
@@ -38,6 +41,8 @@ extern void status_line_clear_text(struct c_status_line * line);
 extern bool debugging_system_has_focus(void);
 
 /* ---------- globals */
+
+extern bool * console_status_render;
 
 /* ---------- public code */
 

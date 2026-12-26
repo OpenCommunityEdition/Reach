@@ -37,6 +37,11 @@ enum e_simulation_update_metadata_flags
     k_simulation_update_metadata_flags_count = 3
 };
 
+enum e_simulation_node_space_encoding_type
+{
+    _simulation_node_space_encoding_type_object = 0,
+};
+
 /* ---------- definitions */
 
 class c_bitstream;
@@ -103,6 +108,8 @@ extern void simulation_read_position(c_bitstream * bitstream, real_point3d * pos
 extern bool unit_throttle_encode(c_bitstream * packet, vector2d const * throttle, float trigger);
 extern bool unit_throttle_decode(c_bitstream * packet, vector2d * throttle, float * trigger);
 extern bool unit_throttle_compare(vector2d const * throttle1, float trigger1, vector2d * throttle2, float * trigger2);
+
+extern e_simulation_node_space_encoding_type simulation_get_node_space_encoding_type(long object_index);
 
 /* ---------- globals */
 

@@ -13,6 +13,9 @@ enum e_achievement
     _achievement_complete_all_daily_challenges = 35,
     _achievement_commendation_silver = 38,
     _achievement_complete_weekly_challenge = 39,
+    _achievement_dlc1 = 49,
+    _achievement_dlc4 = 52,
+    _achievement_dlc7 = 55,
     k_achievement_count = 79
 };
 

@@ -6,6 +6,7 @@
 
 #include "omaha\models\models.h"
 
+#include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -15,7 +16,20 @@ enum
     MODEL_DEFINITION_TAG = 'hlmt',
 };
 
+enum e_model_target_flags
+{
+    _model_target_headshot_bit = 2,
+    k_model_target_flag_count
+};
+
 /* ---------- definitions */
+
+struct s_model_target
+{
+    c_flags_no_init<e_model_target_flags, unsigned char, k_model_target_flag_count, s_default_enum_string_resolver> flags; // 0x0
+    unsigned char pad_01[3];
+    long marker_name; // 0x4
+};
 
 struct s_model_variant_state
 {
@@ -83,6 +97,9 @@ struct s_model_region
 
 
 /* ---------- prototypes */
+
+extern long model_definition_get_target_count(struct s_model_definition const * definition);
+extern s_model_target const * model_definition_get_target(struct s_model_definition const * definition, long target_index);
 
 /* ---------- globals */
 

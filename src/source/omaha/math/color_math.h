@@ -243,6 +243,7 @@ extern unsigned long real_alpha_to_pixel32(float alpha);
 extern unsigned long real_intensity_to_pixel32(float intensity);
 extern unsigned long real_alpha_intensity_to_pixel32(float alpha, float intensity);
 extern bool valid_real_rgb_color(union rgb_color const * color);
+extern union argb_color * set_real_argb_color(union argb_color * color, float alpha, float red, float green, float blue);
 extern bool valid_real_argb_color(union argb_color const * color);
 extern float logluv_L16_to_Y(long l16);
 extern long logluv_Y_to_L16(float Y);

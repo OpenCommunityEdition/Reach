@@ -10,9 +10,31 @@
 
 /* ---------- constants */
 
+static float const k_maximum_world_coordinate = 32768.0f;
+
 enum
 {
     MAXIMUM_STRUCTURE_BSPS_PER_SCENARIO = 16,
+};
+
+enum e_scenario_flags
+{
+    _scenario_always_draw_sky_bit = 0,
+    _scenario_dont_strip_pathfinding_bit,
+    _scenario_symmetric_multiplayer_map_bit,
+    _scenario_quick_loading_bit,
+    _scenario_characters_use_previous_mission_weapons_bit,
+    _scenario_lightmaps_smooth_palettes_with_neighbors_bit,
+    _scenario_snap_to_white_at_start_bit,
+    _scenario_override_globals_bit,
+    _scenario_big_vehicle_use_center_point_for_light_sampling_bit,
+    _scenario_dont_use_campaign_sharing_bit,
+    _scenario_ignore_size_and_cant_ship_bit,
+    _scenario_always_run_lightmaps_per_bsp_bit,
+    _scenario_in_space_bit,
+    _scenario_survival_bit,
+    _scenario_do_not_strip_variants_bit,
+    k_number_of_scenario_flags,
 };
 
 /* ---------- definitions */
@@ -50,27 +72,58 @@ struct scenario
     s_tag_block lights;
     s_tag_block light_palette;
     s_tag_block map_variant_palettes;
-    unsigned char pad_248[0x2AC - 0x248];
+    unsigned char pad_248[0x270 - 0x248];
+    s_tag_block starting_profiles; // 0x270
+    unsigned char pad_27C[0x2AC - 0x27C];
     s_tag_block atmosphere_dumplings;
     s_tag_block weather_dumplings;
     s_tag_block recorded_animations;
-    unsigned char pad_2D0[0x3AC - 0x2D0];
+    unsigned char pad_2D0[0x2F8 - 0x2D0];
+    s_tag_block enemy_forbid_influence;
+    s_tag_block enemy_bias_influence;
+    s_tag_block ally_bias_influence;
+    s_tag_block selected_ally_bias_influence;
+    s_tag_block dead_teammate_influence;
+    s_tag_block weapon_spawn_influencers;
+    s_tag_block vehicle_spawn_influencers;
+    s_tag_block projectile_spawn_influencers;
+    s_tag_block equipment_spawn_influencers;
+    unsigned char pad_364[0x3AC - 0x364];
     s_tag_block squads;
     unsigned char pad_3B8[0x430 - 0x3B8];
     s_tag_data hs_string_constants;
-    unsigned char pad_444[0x4D0 - 0x444];
+    s_tag_block scripts; // 0x444
+    unsigned char pad_450[0x4D0 - 0x450];
     s_tag_block hs_unit_seats;
     unsigned char pad_4DC[0x548 - 0x4DC];
     s_tag_block atmosphere;
     unsigned char pad_554[0x604 - 0x554];
     s_tag_reference sound_effect_collection;
-    unsigned char pad_614[0x760 - 0x614];
+    unsigned char pad_614[0x684 - 0x614];
+    s_tag_reference game_engine_strings; // 0x684
+    unsigned char pad_694[0x760 - 0x694];
     s_tag_block objectives;
     s_tag_block designer_zones;
     unsigned char pad_778[0x7A8 - 0x778];
     s_tag_block cinematics;
     unsigned char pad_7B4[0x7E4 - 0x7B4];
     s_tag_block cubemaps;
+};
+
+struct scenario_starting_weapon
+{
+    s_tag_reference weapon;
+    short rounds_loaded;
+    short rounds_total;
+};
+
+struct scenario_starting_profile
+{
+    unsigned char pad_000[0x28];
+    scenario_starting_weapon starting_weapons[2]; // 0x28
+    unsigned char pad_050[0x54 - 0x50];
+    s_tag_reference starting_equipment; // 0x54
+    unsigned char pad_064[0x68 - 0x64];
 };
 
 struct scenario_structure_bsp_reference
@@ -133,12 +186,16 @@ private:
 /* ---------- prototypes */
 
 extern scenario * global_scenario_get(void);
+extern char const * scenario_get_name(void);
 extern long global_structure_bsp_first_active_index_get(void);
 extern long global_structure_bsp_next_active_index_get(long structure_bsp_index);
 extern class c_collision_bsp_reference global_collision_bsp_get(long structure_bsp_index);
 extern long global_structure_bsp_tag_index_get(scenario const * scenario, long structure_bsp_index);
 extern struct s_game_globals * scenario_get_game_globals(void);
 extern long global_scenario_game_globals_index_get(void);
+extern scenario * global_scenario_try_and_get(void);
+extern bool scenario_is_quick_loading(void);
+extern struct s_game_globals * scenario_try_and_get_game_globals(void);
 extern long global_structure_design_first_active_index_get(void);
 extern long global_structure_design_next_active_index_get(long structure_design_index);
 extern bool global_structure_design_is_active(long structure_design_index);
@@ -180,6 +237,7 @@ extern short scenario_object_name_index_from_string(scenario const * scenario, l
 extern e_scenario_type global_scenario_try_and_get_type(unsigned short * out_flags);
 extern void global_scenario_handle_tag_reloads(void);
 // long scenario_tag_load(unsigned long, char const *);
+extern long scenario_tag_load(unsigned long group_tag, char const * tag_path);
 // void scenario_reconnect_active_zone_set(void);
 // public: c_tag_resources_game_lock::c_tag_resources_game_lock(void);
 // public: c_tag_resources_game_lock::~c_tag_resources_game_lock(void);
@@ -491,8 +549,15 @@ extern bool scenario_use_designer_zones(void);
 // public: s_static_array<struct c_status_line, 16>::s_static_array<struct c_status_line, 16>(void);
 // public: s_collision_bsp_cache::s_collision_bsp_cache(void);
 // public: s_collision_resource_address_table::s_collision_resource_address_table(void);
+extern bool scenario_position_inside_safe_zone(real_point3d const * position, bool ignore_soft_safe_zones);
+extern struct s_game_globals * scenario_try_and_get_game_globals(void);
 
 /* ---------- globals */
+
+extern unsigned short global_scenario_flags;
+extern bool global_scenario_has_first_person_spartan;
+extern bool global_scenario_has_first_person_elite;
+extern bool global_scenario_has_first_person_monitor;
 
 /* ---------- public code */
 

@@ -35,6 +35,7 @@ enum e_gui_game_mode;
 extern bool user_interface_in_matchmaking_pre_game_lobby(void);
 extern void user_interface_leave_sessions(e_user_interface_session_leave_type leave_type, e_user_interface_session_leave_reason leave_reason);
 extern e_gui_game_mode user_interface_squad_get_ui_game_mode(void);
+extern bool user_interface_squad_local_peer_is_leader(void);
 
 /* ---------- globals */
 

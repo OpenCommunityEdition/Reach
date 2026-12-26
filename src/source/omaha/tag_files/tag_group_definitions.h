@@ -159,6 +159,7 @@ struct s_tag_struct_definition
     s_tag_struct_definition const *get_descendent_definition(void) const;
     char const *get_name(void) const;
     s_tag_persistent_identifier const &get_persistent_identifier(void) const;
+    void const *get_type_key(void) const;
 };
 
 struct s_tag_interop;

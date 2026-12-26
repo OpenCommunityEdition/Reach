@@ -1,0 +1,1412 @@
+{
+  "cluster": "game_engine_survival",
+  "description": "Survival (Firefight) game engine: wave, round and set progression, skulls, lives, license plates, deathless and hero incidents, survival script getters and variant accessors (200 functions, 22768B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_survival.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_survival.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize_for_new_map@c_survival_engine",
+      "symbol": "?initialize_for_new_map@c_survival_engine@@UBA_NXZ",
+      "rva": "0x8340b510",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "s_survival_globals_ctor",
+      "symbol": "??0s_survival_globals@@QAA@XZ",
+      "rva": "0x8340b648",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "s_survival_persistent_statistics_ctor",
+      "symbol": "??0s_survival_persistent_statistics@@QAA@XZ",
+      "rva": "0x8340b678",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "dispose_from_old_map@c_survival_engine",
+      "symbol": "?dispose_from_old_map@c_survival_engine@@UBAXXZ",
+      "rva": "0x8340b6a8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "initialize_for_new_round@c_survival_engine",
+      "symbol": "?initialize_for_new_round@c_survival_engine@@UBAXXZ",
+      "rva": "0x8340b6c0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "stats_reset_for_round_switch@c_survival_engine",
+      "symbol": "?stats_reset_for_round_switch@c_survival_engine@@UBAXXZ",
+      "rva": "0x8340b6f8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "reset_globals@c_survival_engine",
+      "symbol": "?reset_globals@c_survival_engine@@ABAX_N@Z",
+      "rva": "0x8340b700",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_type@c_survival_engine",
+      "symbol": "?get_type@c_survival_engine@@UBA?AW4e_game_engine_type@@XZ",
+      "rva": "0x8340b900",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_simulation_protocol@c_survival_engine",
+      "symbol": "?get_simulation_protocol@c_survival_engine@@UBA?AW4e_network_game_simulation_protocol@@XZ",
+      "rva": "0x8340b910",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "requires_valid_multiplayer_globals_in_scenario@c_survival_engine",
+      "symbol": "?requires_valid_multiplayer_globals_in_scenario@c_survival_engine@@UBA_NXZ",
+      "rva": "0x8340b920",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "desires_round_based_fading@c_survival_engine",
+      "symbol": "?desires_round_based_fading@c_survival_engine@@UBA_NXZ",
+      "rva": "0x8340b930",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "competitive_game_in_progress@c_survival_engine",
+      "symbol": "?competitive_game_in_progress@c_survival_engine@@UBA_NXZ",
+      "rva": "0x8340b940",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "player_update@c_survival_engine",
+      "symbol": "?player_update@c_survival_engine@@UBAXJ@Z",
+      "rva": "0x8340b950",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "prepare_for_new_state@c_survival_engine",
+      "symbol": "?prepare_for_new_state@c_survival_engine@@UBAXJ@Z",
+      "rva": "0x8340b960",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "apply_game_engine_traits_for_player@c_survival_engine",
+      "symbol": "?apply_game_engine_traits_for_player@c_survival_engine@@UBAXJPAVc_player_traits@@@Z",
+      "rva": "0x8340b970",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_spartan_traits@s_custom_skull",
+      "symbol": "?get_spartan_traits@s_custom_skull@@QBAPBVc_player_traits@@XZ",
+      "rva": "0x8340bae0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_elite_traits@s_custom_skull",
+      "symbol": "?get_elite_traits@s_custom_skull@@QBAPBVc_player_traits@@XZ",
+      "rva": "0x8340baf0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_spartan_traits@c_game_engine_survival_variant",
+      "symbol": "?get_spartan_traits@c_game_engine_survival_variant@@QBAPBVc_player_traits@@XZ",
+      "rva": "0x8340bb00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_elite_traits@c_game_engine_survival_variant",
+      "symbol": "?get_elite_traits@c_game_engine_survival_variant@@QBAPBVc_player_traits@@XZ",
+      "rva": "0x8340bb10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_custom_skull_traits@c_game_engine_survival_variant",
+      "symbol": "?get_custom_skull_traits@c_game_engine_survival_variant@@QBAPBUs_custom_skull@@J@Z",
+      "rva": "0x8340bb20",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "apply_ai_traits@c_survival_engine",
+      "symbol": "?apply_ai_traits@c_survival_engine@@UBAXPAVc_ai_traits@@@Z",
+      "rva": "0x8340bb58",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_ai_traits@s_custom_skull",
+      "symbol": "?get_ai_traits@s_custom_skull@@QBAPBVc_ai_traits@@XZ",
+      "rva": "0x8340bc00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_ai_traits@c_game_engine_survival_variant",
+      "symbol": "?get_ai_traits@c_game_engine_survival_variant@@QBAPBVc_ai_traits@@XZ",
+      "rva": "0x8340bc10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_player_state_index@c_survival_engine",
+      "symbol": "?get_player_state_index@c_survival_engine@@UBA?AW4e_game_engine_status@@JPA_N@Z",
+      "rva": "0x8340bc20",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "desires_garbage_collection@c_survival_engine",
+      "symbol": "?desires_garbage_collection@c_survival_engine@@UBA_NXZ",
+      "rva": "0x8340bc40",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "desires_influence_based_spawning@c_survival_engine",
+      "symbol": "?desires_influence_based_spawning@c_survival_engine@@UBA_NXZ",
+      "rva": "0x8340bc50",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_hud_interface_state@c_survival_engine",
+      "symbol": "?get_hud_interface_state@c_survival_engine@@UBAXJPAUgame_engine_interface_state@@@Z",
+      "rva": "0x8340bc60",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "handle_incident@c_survival_engine",
+      "symbol": "?handle_incident@c_survival_engine@@UBAXJJJABUs_damage_reporting_info@@@Z",
+      "rva": "0x8340bf80",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_player_team_designator@c_survival_engine",
+      "symbol": "?get_player_team_designator@c_survival_engine@@UBA?AW4e_multiplayer_team_designator@@J@Z",
+      "rva": "0x8340c268",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_sudden_death",
+      "symbol": "?survival_mode_sudden_death@@YAX_N@Z",
+      "rva": "0x8340c2d0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_time_limit",
+      "symbol": "?hs_survival_get_time_limit@@YAFXZ",
+      "rva": "0x8340c3c8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_set_count",
+      "symbol": "?hs_survival_get_set_count@@YAEXZ",
+      "rva": "0x8340c420",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_set_count@c_game_engine_survival_variant",
+      "symbol": "?get_set_count@c_game_engine_survival_variant@@QBAEXZ",
+      "rva": "0x8340c478",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_bonus_lives_awarded",
+      "symbol": "?hs_survival_get_bonus_lives_awarded@@YADXZ",
+      "rva": "0x8340c4a8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_bonus_lives_awarded@c_game_engine_survival_variant",
+      "symbol": "?get_bonus_lives_awarded@c_game_engine_survival_variant@@QBADXZ",
+      "rva": "0x8340c500",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_bonus_lives_on_elite_player_death",
+      "symbol": "?hs_survival_get_bonus_lives_on_elite_player_death@@YAFXZ",
+      "rva": "0x8340c530",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_bonus_lives_on_elite_player_death@c_game_engine_survival_variant",
+      "symbol": "?get_bonus_lives_on_elite_player_death@c_game_engine_survival_variant@@QBAFXZ",
+      "rva": "0x8340c588",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_bonus_target",
+      "symbol": "?hs_survival_get_bonus_target@@YAFXZ",
+      "rva": "0x8340c5b8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_bonus_target@c_game_engine_survival_variant",
+      "symbol": "?get_bonus_target@c_game_engine_survival_variant@@QBAFXZ",
+      "rva": "0x8340c610",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_shared_team_life_count",
+      "symbol": "?hs_survival_get_shared_team_life_count@@YAFXZ",
+      "rva": "0x8340c640",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_shared_team_life_count@c_game_engine_survival_variant",
+      "symbol": "?get_shared_team_life_count@c_game_engine_survival_variant@@QBAFXZ",
+      "rva": "0x8340c698",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_elite_life_count",
+      "symbol": "?hs_survival_get_elite_life_count@@YAFXZ",
+      "rva": "0x8340c6c8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_elite_life_count@c_game_engine_survival_variant",
+      "symbol": "?get_elite_life_count@c_game_engine_survival_variant@@QBAFXZ",
+      "rva": "0x8340c720",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_max_lives",
+      "symbol": "?hs_survival_get_max_lives@@YAFXZ",
+      "rva": "0x8340c750",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_maximum_lives@c_game_engine_survival_variant",
+      "symbol": "?get_maximum_lives@c_game_engine_survival_variant@@QBAFXZ",
+      "rva": "0x8340c7a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_generator_count",
+      "symbol": "?hs_survival_get_generator_count@@YAFXZ",
+      "rva": "0x8340c7d8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_generator_count@c_game_engine_survival_variant",
+      "symbol": "?get_generator_count@c_game_engine_survival_variant@@QBAFXZ",
+      "rva": "0x8340c830",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_enable_scenario_hazards",
+      "symbol": "?hs_survival_get_enable_scenario_hazards@@YA_NXZ",
+      "rva": "0x8340c860",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_enable_scenario_hazards@c_game_engine_survival_variant",
+      "symbol": "?get_enable_scenario_hazards@c_game_engine_survival_variant@@QBA_NXZ",
+      "rva": "0x8340c8b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_enable_weapon_drops",
+      "symbol": "?hs_survival_get_enable_weapon_drops@@YA_NXZ",
+      "rva": "0x8340c8e0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_enable_weapon_drops@c_game_engine_survival_variant",
+      "symbol": "?get_enable_weapon_drops@c_game_engine_survival_variant@@QBA_NXZ",
+      "rva": "0x8340c930",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_enable_ammo_crates",
+      "symbol": "?hs_survival_get_enable_ammo_crates@@YA_NXZ",
+      "rva": "0x8340c960",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_enable_ammo_crates@c_game_engine_survival_variant",
+      "symbol": "?get_enable_ammo_crates@c_game_engine_survival_variant@@QBA_NXZ",
+      "rva": "0x8340c9b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_generator_defend_all",
+      "symbol": "?hs_survival_get_generator_defend_all@@YA_NXZ",
+      "rva": "0x8340c9e0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_generator_defend_all@c_game_engine_survival_variant",
+      "symbol": "?get_generator_defend_all@c_game_engine_survival_variant@@QBA_NXZ",
+      "rva": "0x8340ca30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_generator_random_spawn",
+      "symbol": "?hs_survival_get_generator_random_spawn@@YA_NXZ",
+      "rva": "0x8340ca60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_generator_random_spawn@c_game_engine_survival_variant",
+      "symbol": "?get_generator_random_spawn@c_game_engine_survival_variant@@QBA_NXZ",
+      "rva": "0x8340cab0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_respawn_time_seconds",
+      "symbol": "?hs_survival_get_respawn_time_seconds@@YAJW4e_multiplayer_team@@@Z",
+      "rva": "0x8340cae0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "hs_survival_get_team_respawns_on_wave",
+      "symbol": "?hs_survival_get_team_respawns_on_wave@@YA_NW4e_campaign_team@@@Z",
+      "rva": "0x8340cb50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_current_wave_is_bonus",
+      "symbol": "?survival_current_wave_is_bonus@@YA_NXZ",
+      "rva": "0x8340cba8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_current_wave_is_initial",
+      "symbol": "?survival_current_wave_is_initial@@YA_NXZ",
+      "rva": "0x8340cbd0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_current_wave_is_boss",
+      "symbol": "?survival_current_wave_is_boss@@YA_NXZ",
+      "rva": "0x8340cbf8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_current_wave_is_last_in_set",
+      "symbol": "?survival_current_wave_is_last_in_set@@YA_NXZ",
+      "rva": "0x8340cc20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_update_skulls",
+      "symbol": "?survival_mode_update_skulls@@YAXXZ",
+      "rva": "0x8340cc58",
+      "size_bytes": 916,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_round_skulls@c_game_engine_survival_variant",
+      "symbol": "?get_round_skulls@c_game_engine_survival_variant@@QBA?AV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x8340cff0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_bonus_round_skulls@c_game_engine_survival_variant",
+      "symbol": "?get_bonus_round_skulls@c_game_engine_survival_variant@@QBA?AV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x8340d040",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_accumulator_reset",
+      "symbol": "?survival_accumulator_reset@@YAXPAUs_survival_accumulator_statistics@@@Z",
+      "rva": "0x8340d080",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_accumulator_submit_deathless_incidents",
+      "symbol": "?survival_accumulator_submit_deathless_incidents@@YAXJJABUs_survival_accumulator_statistics@@@Z",
+      "rva": "0x8340d0e0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "submit_wave_incidents",
+      "symbol": "?submit_wave_incidents@@YAXXZ",
+      "rva": "0x8340d188",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_begin_new_set",
+      "symbol": "?survival_mode_begin_new_set@@YAXXZ",
+      "rva": "0x8340d220",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_end_set",
+      "symbol": "?survival_mode_end_set@@YAXXZ",
+      "rva": "0x8340d278",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_begin_new_wave",
+      "symbol": "?survival_mode_begin_new_wave@@YAXXZ",
+      "rva": "0x8340d2d0",
+      "size_bytes": 1452,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_survival_variant@c_game_variant",
+      "symbol": "?get_survival_variant@c_game_variant@@QBAPBVc_game_engine_survival_variant@@XZ",
+      "rva": "0x8340d880",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_wave_squad_advance_type@c_game_engine_survival_variant",
+      "symbol": "?get_wave_squad_advance_type@c_game_engine_survival_variant@@QBA?AV?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x8340d8f8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_wave_squad_type_count@c_game_engine_survival_variant",
+      "symbol": "?get_wave_squad_type_count@c_game_engine_survival_variant@@QBAJJ@Z",
+      "rva": "0x8340d940",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_end_wave",
+      "symbol": "?survival_mode_end_wave@@YAXXZ",
+      "rva": "0x8340d980",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_award_hero_medal",
+      "symbol": "?survival_mode_award_hero_medal@@YAXXZ",
+      "rva": "0x8340da30",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "E@YAAAW4e_campaign_team",
+      "symbol": "??E@YAAAW4e_campaign_team@@AAW40@@Z",
+      "rva": "0x8340db90",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_respawn_dead_players",
+      "symbol": "?survival_mode_respawn_dead_players@@YAXXZ",
+      "rva": "0x8340dbb0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_send_event",
+      "symbol": "?survival_mode_send_event@@YAXPAUs_game_engine_event_data@@@Z",
+      "rva": "0x8340dc78",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_incident_new",
+      "symbol": "?survival_mode_incident_new@@YAXJ@Z",
+      "rva": "0x8340dc80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_debug_render",
+      "symbol": "?survival_mode_debug_render@@YAXXZ",
+      "rva": "0x8340dca8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_disables_respawning",
+      "symbol": "?survival_mode_disables_respawning@@YA_NW4e_campaign_team@@@Z",
+      "rva": "0x8340dcb0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_has_infinite_lives",
+      "symbol": "?survival_mode_has_infinite_lives@@YA_NW4e_campaign_team@@@Z",
+      "rva": "0x8340dd28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_has_lives",
+      "symbol": "?survival_mode_has_lives@@YA_NW4e_campaign_team@@@Z",
+      "rva": "0x8340dd60",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_lives",
+      "symbol": "?survival_mode_get_lives@@YAJW4e_campaign_team@@@Z",
+      "rva": "0x8340ddc0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_increment_lives",
+      "symbol": "?survival_mode_increment_lives@@YAXW4e_campaign_team@@J@Z",
+      "rva": "0x8340de28",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_decrement_lives",
+      "symbol": "?survival_mode_decrement_lives@@YAXW4e_campaign_team@@J@Z",
+      "rva": "0x8340deb8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_set_lives",
+      "symbol": "?survival_mode_set_lives@@YAXW4e_campaign_team@@J@Z",
+      "rva": "0x8340df30",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_set_index",
+      "symbol": "?survival_mode_get_set_index@@YAFXZ",
+      "rva": "0x8340dfc8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_round_index",
+      "symbol": "?survival_mode_get_round_index@@YAFXZ",
+      "rva": "0x8340dff0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_wave_index",
+      "symbol": "?survival_mode_get_wave_index@@YAFXZ",
+      "rva": "0x8340e020",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_set_multiplier",
+      "symbol": "?survival_mode_get_set_multiplier@@YAMXZ",
+      "rva": "0x8340e058",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_set_set_multiplier",
+      "symbol": "?survival_mode_set_set_multiplier@@YAXM@Z",
+      "rva": "0x8340e080",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_bonus_multiplier",
+      "symbol": "?survival_mode_get_bonus_multiplier@@YAMXZ",
+      "rva": "0x8340e0b0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_set_bonus_multiplier",
+      "symbol": "?survival_mode_set_bonus_multiplier@@YAXM@Z",
+      "rva": "0x8340e0d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_waves_per_round",
+      "symbol": "?survival_mode_get_waves_per_round@@YAFXZ",
+      "rva": "0x8340e108",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_bonus_round_active",
+      "symbol": "?survival_mode_get_bonus_round_active@@YA_NXZ",
+      "rva": "0x8340e110",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_rounds_per_set",
+      "symbol": "?survival_mode_get_rounds_per_set@@YAFXZ",
+      "rva": "0x8340e130",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_wave_squad_type",
+      "symbol": "?survival_mode_get_wave_squad_type@@YAJXZ",
+      "rva": "0x8340e138",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_wave_squad_type@c_game_engine_survival_variant",
+      "symbol": "?get_wave_squad_type@c_game_engine_survival_variant@@QBADJJ@Z",
+      "rva": "0x8340e1b0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_current_wave_uses_dropship",
+      "symbol": "?survival_mode_current_wave_uses_dropship@@YA_NXZ",
+      "rva": "0x8340e1f8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_wave_uses_dropship@c_game_engine_survival_variant",
+      "symbol": "?get_wave_uses_dropship@c_game_engine_survival_variant@@QBA_NJ@Z",
+      "rva": "0x8340e248",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_current_wave_time_limit",
+      "symbol": "?survival_mode_get_current_wave_time_limit@@YAFXZ",
+      "rva": "0x8340e280",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_bonus_round_duration@c_game_engine_survival_variant",
+      "symbol": "?get_bonus_round_duration@c_game_engine_survival_variant@@QBAFXZ",
+      "rva": "0x8340e2d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_increment_human_score",
+      "symbol": "?survival_mode_increment_human_score@@YAXJ@Z",
+      "rva": "0x8340e308",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_increment_elite_score",
+      "symbol": "?survival_mode_increment_elite_score@@YAXJ@Z",
+      "rva": "0x8340e338",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_find_wave_template_definition_by_name",
+      "symbol": "?survival_mode_find_wave_template_definition_by_name@@YAJJ@Z",
+      "rva": "0x8340e368",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_wave_template_definition",
+      "symbol": "?survival_mode_get_wave_template_definition@@YAPBUs_survival_mode_wave_template_definition@@J@Z",
+      "rva": "0x8340e468",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_wave_template_definition_name",
+      "symbol": "?survival_mode_get_wave_template_definition_name@@YAJJ@Z",
+      "rva": "0x8340e540",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_in_range",
+      "symbol": "?survival_mode_in_range@@YA_NFFFF@Z",
+      "rva": "0x8340e618",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_player_count_by_team",
+      "symbol": "?survival_mode_player_count_by_team@@YAJW4e_campaign_team@@@Z",
+      "rva": "0x8340e7b8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_players_by_team",
+      "symbol": "?survival_players_by_team@@YAJW4e_campaign_team@@@Z",
+      "rva": "0x8340e8e8",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_enemy_player_kills",
+      "symbol": "?survival_mode_get_enemy_player_kills@@YAJJ@Z",
+      "rva": "0x8340eaa0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_ai_traits",
+      "symbol": "?survival_mode_get_ai_traits@@YAPBVc_ai_traits@@XZ",
+      "rva": "0x8340eaf0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_set_spartan_license_plate",
+      "symbol": "?survival_mode_set_spartan_license_plate@@YAXJJJJJ@Z",
+      "rva": "0x8340eb68",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_set_elite_license_plate",
+      "symbol": "?survival_mode_set_elite_license_plate@@YAXJJJJJ@Z",
+      "rva": "0x8340ec40",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_highest_skull_combo",
+      "symbol": "?survival_mode_get_highest_skull_combo@@YA?AV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x8340ed18",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_waves_completed",
+      "symbol": "?survival_mode_get_waves_completed@@YAJXZ",
+      "rva": "0x8340ed50",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_full_rounds_completed",
+      "symbol": "?survival_mode_get_full_rounds_completed@@YAJXZ",
+      "rva": "0x8340ed78",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "survival_mode_get_sets_completed",
+      "symbol": "?survival_mode_get_sets_completed@@YAJXZ",
+      "rva": "0x8340eda0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_survival_globals",
+      "symbol": "?get_survival_globals@@YAPAUs_survival_globals@@XZ",
+      "rva": "0x8340edc8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QAA@K@Z",
+      "rva": "0x8340ee48",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_wave_squad_advance_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_wave_squad_advance_type@@XZ",
+      "rva": "0x8340ee80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "c_weighted_randomizer_ctor",
+      "symbol": "??0?$c_weighted_randomizer@J$0M@@@QAA@XZ",
+      "rva": "0x8340ee90",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_total_weight@c_weighted_randomizer",
+      "symbol": "?get_total_weight@?$c_weighted_randomizer@J$0M@@@QAAMXZ",
+      "rva": "0x8340eec8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_random_entry@c_weighted_randomizer",
+      "symbol": "?get_random_entry@?$c_weighted_randomizer@J$0M@@@QAAJPBD@Z",
+      "rva": "0x8340ef40",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "set_entry@c_weighted_randomizer",
+      "symbol": "?set_entry@?$c_weighted_randomizer@J$0M@@@QAAXJM@Z",
+      "rva": "0x8340f020",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "find_entry@c_weighted_randomizer",
+      "symbol": "?find_entry@?$c_weighted_randomizer@J$0M@@@AAAJM@Z",
+      "rva": "0x8340f170",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "test_range@c_flags_no_init",
+      "symbol": "?test_range@?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QBA_NW4e_game_skulls@@0@Z",
+      "rva": "0x8340f208",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "count_set@c_flags_no_init",
+      "symbol": "?count_set@?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8340f2f0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??_5?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??_5?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x8340f360",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_survival_wave_flags@@@Z",
+      "rva": "0x8340f3f8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NW4e_survival_variant_flags@@@Z",
+      "rva": "0x8340f4b0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@@@QBADXZ",
+      "rva": "0x8340f568",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@@@QBADXZ",
+      "rva": "0x8340f5f0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@QBAKXZ",
+      "rva": "0x8340f678",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@@@QBAFXZ",
+      "rva": "0x8340f700",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAEXZ",
+      "rva": "0x8340f788",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBADXZ",
+      "rva": "0x8340f810",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAFXZ",
+      "rva": "0x8340f898",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAFXZ",
+      "rva": "0x8340f920",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAFXZ",
+      "rva": "0x8340f9a8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAFXZ",
+      "rva": "0x8340fa30",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAFXZ",
+      "rva": "0x8340fab8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "get_value@c_game_engine_option",
+      "symbol": "?get_value@?$c_game_engine_option@Uc_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@QBAFXZ",
+      "rva": "0x8340fb40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_survival_round_properties@@$02@@QBAABUs_survival_round_properties@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_survival_round_properties@@$02@@QBAABUs_survival_round_properties@@J@Z",
+      "rva": "0x8340fbc8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_custom_skull@@$02@@QBAABUs_custom_skull@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_custom_skull@@$02@@QBAABUs_custom_skull@@J@Z",
+      "rva": "0x8340fc50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_survival_license_plate@@$01@@QAAAAUs_survival_license_plate@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_survival_license_plate@@$01@@QAAAAUs_survival_license_plate@@J@Z",
+      "rva": "0x8340fcd8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AW4e_multiplayer_team_designator@@@?$s_static_array@Us_survival_license_plate@@$01@@QAAAAUs_survival_license_plate@@W4e_multiplayer_team_designator@@@Z",
+      "symbol": "??$?AW4e_multiplayer_team_designator@@@?$s_static_array@Us_survival_license_plate@@$01@@QAAAAUs_survival_license_plate@@W4e_multiplayer_team_designator@@@Z",
+      "rva": "0x8340fd60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_survival_accumulator_player_satastics@@$0BA@@@QAAAAUs_survival_accumulator_player_satastics@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_survival_accumulator_player_satastics@@$0BA@@@QAAAAUs_survival_accumulator_player_satastics@@J@Z",
+      "rva": "0x8340fde8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_survival_accumulator_player_satastics@@$0BA@@@QBAABUs_survival_accumulator_player_satastics@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_survival_accumulator_player_satastics@@$0BA@@@QBAABUs_survival_accumulator_player_satastics@@J@Z",
+      "rva": "0x8340fe70",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AW4e_campaign_team@@@?$s_static_array@J$07@@QAAAAJW4e_campaign_team@@@Z",
+      "symbol": "??$?AW4e_campaign_team@@@?$s_static_array@J$07@@QAAAAJW4e_campaign_team@@@Z",
+      "rva": "0x8340fef8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_weighted_entry@?$c_weighted_randomizer@J$0M@@@$0M@@@QAAAAUs_weighted_entry@?$c_weighted_randomizer@J$0M@@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_weighted_entry@?$c_weighted_randomizer@J$0M@@@$0M@@@QAAAAUs_weighted_entry@?$c_weighted_randomizer@J$0M@@@J@Z",
+      "rva": "0x8340ff80",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_survival_wave_flags@@@Z",
+      "rva": "0x83410008",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_survival_wave_flags@@@Z",
+      "rva": "0x83410050",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@SA_NW4e_survival_variant_flags@@@Z",
+      "rva": "0x83410070",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@CAEW4e_survival_variant_flags@@@Z",
+      "rva": "0x834100b8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_wave_squad_count_game_engine_option_metadata@s_survival_wave_properties@@@@IBAXXZ",
+      "rva": "0x834100d8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_possible_wave_squad_game_engine_option_metadata@s_survival_wave_properties@@@@IBAXXZ",
+      "rva": "0x834100e0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_skull_flags_game_engine_option_metadata@@@@IBAXXZ",
+      "rva": "0x834100e8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_duration_seconds_game_engine_option_metadata@s_survival_bonus_round_properties@@@@IBAXXZ",
+      "rva": "0x834100f0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_set_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x834100f8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_bonus_lives_awarded_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83410100",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_bonus_target_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83410108",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_bonus_lives_on_elite_player_death_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83410110",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_shared_team_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83410118",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_elite_life_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83410120",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_maximum_lives_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83410128",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "assert_parameters_valid@c_game_engine_option",
+      "symbol": "?assert_parameters_valid@?$c_game_engine_option@Uc_generator_count_game_engine_option_metadata@c_game_engine_survival_variant@@@@IBAXXZ",
+      "rva": "0x83410130",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_survival_round_properties@@$02@@SA_NJ@Z",
+      "rva": "0x83410138",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_custom_skull@@$02@@SA_NJ@Z",
+      "rva": "0x83410178",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_survival_license_plate@@$01@@SA_NJ@Z",
+      "rva": "0x834101b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid@W4e_multiplayer_team_designator",
+      "symbol": "??$valid@W4e_multiplayer_team_designator@@@?$s_static_array@Us_survival_license_plate@@$01@@SA_NW4e_multiplayer_team_designator@@@Z",
+      "rva": "0x834101f8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_survival_accumulator_player_satastics@@$0BA@@@SA_NJ@Z",
+      "rva": "0x83410238",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid@W4e_campaign_team",
+      "symbol": "??$valid@W4e_campaign_team@@@?$s_static_array@J$07@@SA_NW4e_campaign_team@@@Z",
+      "rva": "0x83410278",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_weighted_entry@?$c_weighted_randomizer@J$0M@@@$0M@@@SA_NJ@Z",
+      "rva": "0x834102b8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "c_survival_engine_ctor",
+      "symbol": "??0c_survival_engine@@QAA@XZ",
+      "rva": "0x834102f8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "desires_teleporters@c_survival_engine",
+      "symbol": "?desires_teleporters@c_survival_engine@@UBA_NXZ",
+      "rva": "0x83410338",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fc8800",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fc8830",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fc88d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fc8900",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fc8ae0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fc8af8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fc8e78",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fc8fa8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fc8fc0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fc9030",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fc90f8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fc9138",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fc9168",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fc9198",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84fc9300",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84fc9330",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84fc9360",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84fc9390",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84fc93c0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84fc93f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    },
+    {
+      "name": "__Einternal_survival_engine",
+      "symbol": "??__Einternal_survival_engine@@YAXXZ",
+      "rva": "0x84fc9420",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_engine_survival.cpp"
+    }
+  ]
+}

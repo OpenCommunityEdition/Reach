@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "interfacelib\debug_menu_item_megalo_user_defined_option.h"
+#include "omaha\game\megalogamengine\megalogamengine_traits.h"
 #include "blamlib\megalogamengine_user_defined_options.h"
 #include "omaha\interface\debug_menu\debug_menu_scroll.h"
 

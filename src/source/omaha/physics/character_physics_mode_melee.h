@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_character_physics_mode_melee_datum
+{
+public:
+    bool is_uber_dash(void) const;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

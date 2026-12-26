@@ -502,11 +502,11 @@ long content_item_metadata_get_game_engine_icon_index(s_content_item_metadata co
     long icon_index = NONE;
     if (metadata->general.type == _content_item_type_game_variant)
     {
-        if (metadata->general.game_engine_type == _game_engine_type_forge)
+        if (metadata->general.game_engine_type == _game_engine_type_megalogamengine)
         {
             icon_index = metadata->game_variant.icon_index;
         }
-        else if (metadata->general.game_engine_type == _game_engine_type_campaign)
+        else if (metadata->general.game_engine_type == _game_engine_type_sandbox)
         {
             icon_index = 38;
         }

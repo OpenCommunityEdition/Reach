@@ -1,8 +1,28 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\megalogamengine\\megalogamengine_traits.cpp"
+#define STRING_TABLE_H_INCLUDE_PATH "c:\\sd\\reach\\publishing\\main\\shared\\engine\\source\\omaha\\game\\megalogamengine\\string_table.h"
+
 /* ---------- headers */
 
 #include "omaha\game\megalogamengine\megalogamengine_traits.h"
 
+#include "core\corelib\config\version.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\game\game_engine_megalo.h"
+#include "omaha\game\megalogamengine\megalogamengine_internal.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\units\units.h"
+
+#include <string.h>
+
 /* ---------- constants */
+
+static long const k_megalo_name_string_id = 312;
+static long const k_megalo_description_string_id = 312;
 
 /* ---------- definitions */
 
@@ -12,866 +32,306 @@
 
 /* ---------- public code */
 
+void c_game_engine_custom_variant::initialize(void)
+{
+    c_game_engine_base_variant::initialize();
+    get_miscellaneous_options_writeable()->set_round_reset_setting(c_game_engine_miscellaneous_options::_reset_everything);
+    m_encoding_version = k_megalo_encoding_version;
+    m_player_rating_parameters.initialize_to_default();
+    m_map_permissions.initialize();
+    m_score_to_win_round = 0;
+    m_fire_teams_enabled = false;
+    m_symmetric_gametype = true;
+    memset(&player_trait_options, 0, sizeof(player_trait_options));
+    memset(&user_defined_options, 0, sizeof(user_defined_options));
+    m_string_table.initialize();
+    m_base_name_string_index = NONE;
+    m_engine_name.initialize();
+    m_engine_description.initialize();
+    m_category_name.initialize();
+    m_engine_icon_index = NONE;
+    m_category_index = NONE;
+    user_defined_option_values.set_all(NONE);
+    m_game_engine.initialize();
+}
+
+void c_game_engine_custom_variant::validate(void)
+{
+    c_game_engine_base_variant::validate();
+    if (!is_valid())
+    {
+        generate_event(_event_error, "megalogamengine:variant was not valid, nuking...");
+        initialize();
+    }
+}
+
+bool c_game_engine_custom_variant::is_valid(void) const
+{
+    bool valid = true;
+    valid = valid && m_encoding_version == k_megalo_encoding_version;
+    if (valid)
+    {
+        valid = valid && m_string_table.is_valid();
+        valid = valid && (m_base_name_string_index == NONE || VALID_INDEX(m_base_name_string_index, m_string_table.count()));
+        valid = valid && m_engine_name.is_valid();
+        valid = valid && m_engine_description.is_valid();
+        valid = valid && m_category_name.is_valid();
+        valid = valid && (m_engine_icon_index == NONE || VALID_INDEX(m_engine_icon_index, k_maximum_megalo_engine_icons));
+        valid = valid && (m_category_index == NONE || VALID_INDEX(m_category_index, k_maximum_megalo_engine_categories));
+        valid = valid && m_player_rating_parameters.is_valid();
+        valid = valid && m_map_permissions.is_valid();
+        if (valid)
+        {
+            valid = VALID_COUNT(player_trait_options.count(), k_maximum_player_trait_options);
+            for (long index = 0; valid && index < player_trait_options.count(); index++)
+            {
+                valid = player_trait_options.get(index)->is_valid();
+            }
+        }
+        if (valid)
+        {
+            valid = VALID_COUNT(user_defined_options.count(), k_maximum_user_defined_options);
+            for (long index = 0; valid && index < user_defined_options.count(); index++)
+            {
+                valid = user_defined_options.get(index)->is_valid();
+            }
+        }
+        if (valid)
+        {
+            for (long index = 0; valid && index < user_defined_options.count(); index++)
+            {
+                valid = user_defined_options[index].value_or_index_is_valid(user_defined_option_values[index]);
+            }
+        }
+        valid = valid && m_game_engine.is_valid();
+    }
+    return valid;
+}
+
+void c_game_engine_custom_variant::copy_label_strings_from(c_game_engine_custom_variant const * other)
+{
+    for (long index = 0; index < other->m_game_engine.m_object_filters.count(); index++)
+    {
+        c_object_filter const * object_filter = &other->m_game_engine.m_object_filters[index];
+        long label_string_index = object_filter->get_label_string_index();
+        if (label_string_index != NONE)
+        {
+            long new_label_string_index = m_string_table.add(other->get_string(label_string_index));
+            m_game_engine.m_object_filters.push_back(*object_filter);
+            m_game_engine.m_object_filters.get_top()->set_label_string_index(new_label_string_index);
+        }
+    }
+    m_metadata = other->m_metadata;
+    m_game_engine.m_object_types_used = other->m_game_engine.m_object_types_used;
+}
+
+bool c_game_engine_custom_variant::allowed_on_default_map(e_map_id map_id) const
+{
+    return m_map_permissions.is_default_map_allowed(map_id);
+}
+
+bool c_game_engine_custom_variant::get_rules_are_symmetric(void) const
+{
+    return get_custom_game_engine_globals()->symmetric;
+}
+
+long c_game_engine_custom_variant::get_user_defined_option_value(long user_defined_option_index) const
+{
+    long value;
+    s_user_defined_option const * user_defined_option = get_user_defined_option(user_defined_option_index);
+    if (user_defined_option->is_ranged_option)
+    {
+        value = user_defined_option_values[user_defined_option_index];
+    }
+    else
+    {
+        value = user_defined_option->values[user_defined_option_values[user_defined_option_index]].value;
+    }
+    return value;
+}
+
+s_user_defined_option const * c_game_engine_custom_variant::get_user_defined_option(long user_defined_option_index) const
+{
+    return user_defined_options.get(user_defined_option_index);
+}
+
+void c_game_engine_custom_variant::set_user_defined_option_value_index(long user_defined_option_index, long user_defined_option_value_index)
+{
+    s_user_defined_option const * user_defined_option = get_user_defined_option(user_defined_option_index);
+#line 243
+    assert_tag_debug_untracked_jul_11_2011(243, !user_defined_option->is_ranged_option);
+    assert_tag_debug_untracked_jul_11_2011(244, VALID_INDEX(user_defined_option_value_index, user_defined_option->values.count()));
+    user_defined_option_values[user_defined_option_index] = static_cast<short>(user_defined_option_value_index);
+}
+
+s_user_defined_option * c_game_engine_custom_variant::get_user_defined_option(long user_defined_option_index)
+{
+    return user_defined_options.get(user_defined_option_index);
+}
+
+void c_game_engine_custom_variant::set_user_defined_option_value(long user_defined_option_index, long value)
+{
+    s_user_defined_option const * user_defined_option = get_user_defined_option(user_defined_option_index);
+#line 257
+    assert_tag_debug_untracked_jul_11_2011(257, user_defined_option->is_ranged_option);
+    assert_tag_debug_untracked_jul_11_2011(258, value>=user_defined_option->values[0].value);
+    assert_tag_debug_untracked_jul_11_2011(259, value<=user_defined_option->values[1].value);
+    user_defined_option_values[user_defined_option_index] = static_cast<short>(value);
+}
+
+long c_game_engine_custom_variant::get_game_engine_name_string_id(void) const
+{
+    return k_megalo_name_string_id;
+}
+
+long c_game_engine_custom_variant::get_game_engine_default_description_string_id(void) const
+{
+    return k_megalo_description_string_id;
+}
+
+long c_game_engine_custom_variant::get_string_offset(long string_index) const
+{
+    return get_string_offset_safe(&m_string_table, string_index);
+}
+
+utf8 const * c_game_engine_custom_variant::get_string(long string_index) const
+{
+    return get_string_safe(&m_string_table, string_index);
+}
+
+utf8 const * c_game_engine_custom_variant::get_engine_base_name(void) const
+{
+    return get_string_safe(&m_string_table, m_base_name_string_index);
+}
+
+utf8 const * c_game_engine_custom_variant::get_engine_name(void) const
+{
+    if (m_engine_name.count() == 1)
+    {
+        return get_string_safe(&m_engine_name, 0);
+    }
+    else
+    {
+        return get_engine_base_name();
+    }
+}
+
+utf8 const * c_game_engine_custom_variant::get_engine_description(void) const
+{
+    return get_string_safe(&m_engine_description, 0);
+}
+
+utf8 const * c_game_engine_custom_variant::get_category_name(void) const
+{
+    return get_string_safe(&m_category_name, 0);
+}
+
+unsigned long megalo_get_current_encoding_version(void)
+{
+    return k_megalo_encoding_version;
+}
+
+void c_game_engine_custom_variant::encode(c_bitstream * packet) const
+{
+#line 370
+    assert_tag_debug_untracked_jul_11_2011(370, is_valid());
+    packet->write_signed_integer("encoding-version", m_encoding_version, 32);
+    packet->write_signed_integer("version", version_get_build_number(), 32);
+    c_game_engine_base_variant::encode(packet);
+    packet->write_integer("player-trait-count", player_trait_options.count(), BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_player_trait_options + 1));
+    for (long index = 0; index < player_trait_options.count(); index++)
+    {
+        player_trait_options[index].encode(packet);
+    }
+    packet->write_integer("user-defined-option-count", user_defined_options.count(), BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_user_defined_options + 1));
+    for (long index = 0; index < user_defined_options.count(); index++)
+    {
+        user_defined_options[index].encode(packet);
+        if (user_defined_options[index].is_ranged_option)
+        {
+            packet->write_signed_integer("user-defined-option-value", user_defined_option_values[index], k_user_defined_option_value_bits);
+        }
+        else
+        {
+            packet->write_integer("user-defined-option-value-index", user_defined_option_values[index], BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_user_defined_option_values));
+        }
+    }
+    m_string_table.encode(packet);
+    packet->write_index<k_maximum_megalo_strings>("base-name-string-index", m_base_name_string_index);
+    m_engine_name.encode(packet);
+    m_engine_description.encode(packet);
+    m_category_name.encode(packet);
+    packet->write_index<k_maximum_megalo_engine_icons>("engine-icon-index", m_engine_icon_index);
+    packet->write_index<k_maximum_megalo_engine_categories>("engine-category", m_category_index);
+    m_map_permissions.encode(packet);
+    m_player_rating_parameters.encode(packet);
+    packet->write_integer("score-to-win-round", m_score_to_win_round, SHORT_BITS);
+    packet->write_bool("fire-teams-enabled", m_fire_teams_enabled);
+    packet->write_bool("symmetric-gametype", m_symmetric_gametype);
+    packet->write_big_flags("base-variant-parameters-locked", &m_base_variant_parameters_locked);
+    packet->write_big_flags("base-variant-parameters-hidden", &m_base_variant_parameters_hidden);
+    packet->write_big_flags("user-defined-options-locked", &m_user_defined_options_locked);
+    packet->write_big_flags("user-defined-options-hidden", &m_user_defined_options_hidden);
+    m_game_engine.encode(packet);
+}
+
+void c_game_engine_custom_variant::decode(c_bitstream * packet)
+{
+    m_encoding_version = packet->read_signed_integer("encoding-version", 32);
+    if (m_encoding_version != k_megalo_encoding_version)
+    {
+        generate_event(_event_error, "megalogamengine:file encoding version %i doesn't match game encoding version %i", m_encoding_version, k_megalo_encoding_version);
+    }
+    else
+    {
+        long file_version = packet->read_signed_integer("version", 32);
+        long program_version = version_get_build_number();
+        if (file_version != -1 && program_version != -1 && file_version != program_version)
+        {
+            generate_event(_event_error, "megalogamengine:file version %i and program version %i don't match", file_version, program_version);
+            generate_event(_event_error, "the mglo script may work, or it may behave oddly and/or crash.  You have been warned.");
+        }
+        {
+            c_game_engine_base_variant::decode(packet);
+            long player_trait_count = packet->read_integer("player-trait-count", BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_player_trait_options + 1));
+            for (long index = 0; index < player_trait_count; index++)
+            {
+                player_trait_options.push();
+                player_trait_options.get_top()->decode(packet);
+            }
+            long user_defined_option_count = packet->read_integer("user-defined-option-count", BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_user_defined_options + 1));
+            for (long index = 0; index < user_defined_option_count; index++)
+            {
+                user_defined_options.push();
+                user_defined_options.get_top()->decode(packet);
+                if (user_defined_options.get_top()->is_ranged_option)
+                {
+                    user_defined_option_values[index] = static_cast<short>(packet->read_signed_integer("user-defined-option-value", k_user_defined_option_value_bits));
+                }
+                else
+                {
+                    user_defined_option_values[index] = static_cast<short>(packet->read_integer("user-defined-option-value-index", BITSTREAM_BIT_COUNT_FOR_MAX(k_maximum_user_defined_option_values)));
+                }
+            }
+            m_string_table.decode(packet);
+            m_base_name_string_index = packet->read_index<k_maximum_megalo_strings>("base-name-string-index");
+            m_engine_name.decode(packet);
+            m_engine_description.decode(packet);
+            m_category_name.decode(packet);
+            m_engine_icon_index = packet->read_index<k_maximum_megalo_engine_icons>("engine-icon-index");
+            m_category_index = packet->read_index<k_maximum_megalo_engine_categories>("engine-category");
+            m_map_permissions.decode(packet);
+            m_player_rating_parameters.decode(packet);
+            m_score_to_win_round = static_cast<unsigned short>(packet->read_integer("score-to-win-round", SHORT_BITS));
+            m_fire_teams_enabled = packet->read_bool("fire-teams-enabled");
+            m_symmetric_gametype = packet->read_bool("symmetric-gametype");
+            packet->read_big_flags("base-variant-parameters-locked", &m_base_variant_parameters_locked);
+            packet->read_big_flags("base-variant-parameters-hidden", &m_base_variant_parameters_hidden);
+            packet->read_big_flags("user-defined-options-locked", &m_user_defined_options_locked);
+            packet->read_big_flags("user-defined-options-hidden", &m_user_defined_options_hidden);
+            m_game_engine.decode(packet);
+        }
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: virtual void c_game_engine_custom_variant::initialize(void);
-// public: virtual void c_game_engine_custom_variant::validate(void);
-// public: bool c_game_engine_custom_variant::is_valid(void) const;
-// public: void c_game_engine_custom_variant::copy_label_strings_from(class c_game_engine_custom_variant const *);
-// public: void c_object_filter::set_label_string_index(long);
-// public: bool c_game_engine_custom_variant::allowed_on_default_map(enum e_map_id) const;
-// public: virtual bool c_game_engine_custom_variant::get_rules_are_symmetric(void) const;
-// public: long c_game_engine_custom_variant::get_user_defined_option_value(long) const;
-// public: struct s_user_defined_option const * c_game_engine_custom_variant::get_user_defined_option(long) const;
-// public: void c_game_engine_custom_variant::set_user_defined_option_value_index(long, long);
-// public: struct s_user_defined_option * c_game_engine_custom_variant::get_user_defined_option(long);
-// public: void c_game_engine_custom_variant::set_user_defined_option_value(long, long);
-// protected: virtual long c_game_engine_custom_variant::get_game_engine_name_string_id(void) const;
-// protected: virtual long c_game_engine_custom_variant::get_game_engine_default_description_string_id(void) const;
-// public: long c_game_engine_custom_variant::get_string_offset(long) const;
-// public: struct utf8const * c_game_engine_custom_variant::get_string(long) const;
-// public: struct utf8const * c_game_engine_custom_variant::get_engine_base_name(void) const;
-// public: struct utf8const * c_game_engine_custom_variant::get_engine_name(void) const;
-// public: struct utf8const * c_game_engine_custom_variant::get_engine_description(void) const;
-// public: struct utf8const * c_game_engine_custom_variant::get_category_name(void) const;
-// unsigned long megalo_get_current_encoding_version(void);
-// public: virtual void c_game_engine_custom_variant::encode(class c_bitstream *) const;
-// public: virtual void c_game_engine_custom_variant::decode(class c_bitstream *);
-// public: void c_static_stack<class c_object_filter, 16>::push_back(class c_object_filter const &);
-// public: class c_object_filter * c_static_stack<class c_object_filter, 16>::get_top(void);
-// public: long c_static_stack<struct s_user_defined_option_value, 8>::count(void) const;
-// public: struct s_user_defined_option_value const & c_static_stack<struct s_user_defined_option_value, 8>::operator[](long) const;
-// public: long c_string_table<112, 19456>::count(void) const;
-// public: long c_static_stack<struct s_player_trait_option, 16>::count(void) const;
-// public: long c_static_stack<struct s_player_trait_option, 16>::push(void);
-// public: struct s_player_trait_option const & c_static_stack<struct s_player_trait_option, 16>::operator[](long) const;
-// public: struct s_player_trait_option * c_static_stack<struct s_player_trait_option, 16>::get_top(void);
-// public: struct s_player_trait_option * c_static_stack<struct s_player_trait_option, 16>::get(long);
-// public: long c_static_stack<struct s_user_defined_option, 16>::count(void) const;
-// public: long c_static_stack<struct s_user_defined_option, 16>::push(void);
-// public: struct s_user_defined_option const & c_static_stack<struct s_user_defined_option, 16>::operator[](long) const;
-// public: struct s_user_defined_option const * c_static_stack<struct s_user_defined_option, 16>::get(long) const;
-// public: struct s_user_defined_option * c_static_stack<struct s_user_defined_option, 16>::get(long);
-// public: struct s_user_defined_option * c_static_stack<struct s_user_defined_option, 16>::get_top(void);
-// public: long c_string_table<1, 384>::count(void) const;
-// public: long c_static_stack<class c_object_filter, 16>::top(void) const;
-// public: long c_static_stack<class c_object_filter, 16>::push(void);
-// public: class c_object_filter * c_static_stack<class c_object_filter, 16>::get(long);
-// public: bool c_static_stack<struct s_user_defined_option_value, 8>::valid(long) const;
-// public: bool c_static_stack<struct s_player_trait_option, 16>::full(void) const;
-// public: long c_static_stack<struct s_player_trait_option, 16>::top(void) const;
-// public: bool c_static_stack<struct s_user_defined_option, 16>::valid(long) const;
-// public: bool c_static_stack<struct s_user_defined_option, 16>::full(void) const;
-// public: long c_static_stack<struct s_user_defined_option, 16>::top(void) const;
-// public: bool c_static_stack<class c_object_filter, 16>::empty(void) const;
-// public: bool c_static_stack<class c_object_filter, 16>::full(void) const;
-// public: bool c_static_stack<struct s_user_defined_option_value, 8>::valid(void) const;
-// public: bool c_static_stack<struct s_player_trait_option, 16>::empty(void) const;
-// public: bool c_static_stack<struct s_user_defined_option, 16>::valid(void) const;
-// public: bool c_static_stack<struct s_user_defined_option, 16>::empty(void) const;
-// public: void c_string_table<112, 19456>::initialize(void);
-// public: long c_string_table<112, 19456>::add(struct utf8const *);
-// public: void c_string_table<112, 19456>::encode(class c_bitstream *) const;
-// public: void c_string_table<112, 19456>::decode(class c_bitstream *);
-// public: bool c_string_table<112, 19456>::is_valid(void) const;
-// public: void c_string_table<1, 384>::initialize(void);
-// public: void c_string_table<1, 384>::encode(class c_bitstream *) const;
-// public: void c_string_table<1, 384>::decode(class c_bitstream *);
-// public: bool c_string_table<1, 384>::is_valid(void) const;
-// public: void c_string_table<1, 3072>::initialize(void);
-// public: void c_string_table<1, 3072>::encode(class c_bitstream *) const;
-// public: void c_string_table<1, 3072>::decode(class c_bitstream *);
-// public: bool c_string_table<1, 3072>::is_valid(void) const;
-// public: short const & s_static_array<short, 16>::operator[]<long>(long) const;
-// long get_string_offset_safe<class c_string_table<112, 19456> >(class c_string_table<112, 19456> const *, long);
-// struct utf8const * get_string_safe<class c_string_table<112, 19456> >(class c_string_table<112, 19456> const *, long);
-// struct utf8const * get_string_safe<class c_string_table<1, 384> >(class c_string_table<1, 384> const *, long);
-// struct utf8const * get_string_safe<class c_string_table<1, 3072> >(class c_string_table<1, 3072> const *, long);
-// public: void c_bitstream::write_big_flags<class c_big_flags_typed<enum e_game_variant_parameter, 1273> >(char const *, class c_big_flags_typed<enum e_game_variant_parameter, 1273> const *);
-// public: void c_bitstream::write_big_flags<class c_big_flags<16> >(char const *, class c_big_flags<16> const *);
-// public: void c_bitstream::read_big_flags<class c_big_flags_typed<enum e_game_variant_parameter, 1273> >(char const *, class c_big_flags_typed<enum e_game_variant_parameter, 1273> *);
-// public: void c_bitstream::read_big_flags<class c_big_flags<16> >(char const *, class c_big_flags<16> *);
-// public: bool c_string_table<112, 19456>::full(void) const;
-// public: bool c_string_buffer<19456>::has_room(long) const;
-// public: void c_string_buffer<19456>::initialize(void);
-// public: void c_string_buffer<384>::initialize(void);
-// public: void c_string_buffer<3072>::initialize(void);
-// public: void s_static_array<struct utf8, 19456>::set_memory(long);
-// public: void s_static_array<struct utf8, 384>::set_memory(long);
-// public: void s_static_array<struct utf8, 3072>::set_memory(long);
-// public: void c_string_table<112, 19456>::clear(void);
-// public: struct utf8const * c_string_table<112, 19456>::get(enum e_language, long) const;
-// public: long c_string_table<112, 19456>::get_offset(enum e_language, long) const;
-// public: long c_string_buffer<19456>::add(struct utf8const *);
-// public: bool c_string_buffer<19456>::is_valid(void) const;
-// public: bool c_string_buffer<19456>::is_valid_offset(long) const;
-// public: void c_string_buffer<19456>::encode(class c_bitstream *) const;
-// public: void c_string_buffer<19456>::decode(class c_bitstream *);
-// public: class s_static_array<short, 112> & s_static_array<class s_static_array<short, 112>, 12>::operator[]<long>(long);
-// public: short & s_static_array<short, 112>::operator[]<long>(long);
-// public: class s_static_array<short, 112> const & s_static_array<class s_static_array<short, 112>, 12>::operator[]<long>(long) const;
-// public: short const & s_static_array<short, 112>::operator[]<long>(long) const;
-// public: void c_bitstream::write_valid_index<19456, long>(char const *, long);
-// public: long c_bitstream::read_valid_index<19456>(char const *);
-// public: unsigned long const * c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::get_bits_direct(void) const;
-// public: unsigned long * c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::get_writeable_bits_direct(void);
-// public: unsigned long * c_big_flags_typed_no_init<long, 16>::get_writeable_bits_direct(void);
-// public: void c_string_table<1, 384>::clear(void);
-// public: struct utf8const * c_string_table<1, 384>::get(enum e_language, long) const;
-// public: bool c_string_buffer<384>::is_valid(void) const;
-// public: bool c_string_buffer<384>::is_valid_offset(long) const;
-// public: void c_string_buffer<384>::encode(class c_bitstream *) const;
-// public: void c_string_buffer<384>::decode(class c_bitstream *);
-// public: void c_bitstream::write_valid_index<384, long>(char const *, long);
-// public: long c_bitstream::read_valid_index<384>(char const *);
-// public: void c_string_table<1, 3072>::clear(void);
-// public: struct utf8const * c_string_table<1, 3072>::get(enum e_language, long) const;
-// public: bool c_string_buffer<3072>::is_valid(void) const;
-// public: bool c_string_buffer<3072>::is_valid_offset(long) const;
-// public: void c_string_buffer<3072>::encode(class c_bitstream *) const;
-// public: void c_string_buffer<3072>::decode(class c_bitstream *);
-// public: void c_bitstream::write_valid_index<3072, long>(char const *, long);
-// public: long c_bitstream::read_valid_index<3072>(char const *);
-// public: static long s_static_array<class s_static_array<short, 112>, 12>::get_count(void);
-// public: void s_static_array<short, 112>::set_all(short const &);
-// public: struct utf8const * c_string_buffer<19456>::get(long) const;
-// public: void c_string_buffer<19456>::clear(void);
-// public: struct utf8const * s_static_array<struct utf8, 19456>::get_elements(void) const;
-// public: struct utf8* s_static_array<struct utf8, 19456>::get_elements(void);
-// public: struct utf8const * c_string_buffer<384>::get(long) const;
-// public: void c_string_buffer<384>::clear(void);
-// public: struct utf8const * s_static_array<struct utf8, 384>::get_elements(void) const;
-// public: struct utf8* s_static_array<struct utf8, 384>::get_elements(void);
-// public: struct utf8const * c_string_buffer<3072>::get(long) const;
-// public: void c_string_buffer<3072>::clear(void);
-// public: struct utf8const * s_static_array<struct utf8, 3072>::get_elements(void) const;
-// public: struct utf8* s_static_array<struct utf8, 3072>::get_elements(void);
-// public: class s_static_array<short, 112> const & s_static_array<class s_static_array<short, 112>, 12>::operator[]<enum e_language>(enum e_language) const;
-// public: struct utf8& s_static_array<struct utf8, 19456>::operator[]<long>(long);
-// public: struct utf8const & s_static_array<struct utf8, 19456>::operator[]<long>(long) const;
-// public: static bool s_static_array<class s_static_array<short, 112>, 12>::valid<long>(long);
-// public: static bool s_static_array<short, 112>::valid<long>(long);
-// public: struct utf8const & s_static_array<struct utf8, 384>::operator[]<long>(long) const;
-// public: struct utf8const & s_static_array<struct utf8, 3072>::operator[]<long>(long) const;
-// public: static bool s_static_array<class s_static_array<short, 112>, 12>::valid<enum e_language>(enum e_language);
-// public: static bool s_static_array<struct utf8, 19456>::valid<long>(long);
-// public: static bool s_static_array<struct utf8, 384>::valid<long>(long);
-// public: static bool s_static_array<struct utf8, 3072>::valid<long>(long);
-
-//public: virtual void c_game_engine_custom_variant::initialize(void)
-//{
-//    mangled_ppc("?initialize@c_game_engine_custom_variant@@UAAXXZ");
-//};
-
-//public: virtual void c_game_engine_custom_variant::validate(void)
-//{
-//    mangled_ppc("?validate@c_game_engine_custom_variant@@UAAXXZ");
-//};
-
-//public: bool c_game_engine_custom_variant::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@c_game_engine_custom_variant@@QBA_NXZ");
-//};
-
-//public: void c_game_engine_custom_variant::copy_label_strings_from(class c_game_engine_custom_variant const *)
-//{
-//    mangled_ppc("?copy_label_strings_from@c_game_engine_custom_variant@@QAAXPBV1@@Z");
-//};
-
-//public: void c_object_filter::set_label_string_index(long)
-//{
-//    mangled_ppc("?set_label_string_index@c_object_filter@@QAAXJ@Z");
-//};
-
-//public: bool c_game_engine_custom_variant::allowed_on_default_map(enum e_map_id) const
-//{
-//    mangled_ppc("?allowed_on_default_map@c_game_engine_custom_variant@@QBA_NW4e_map_id@@@Z");
-//};
-
-//public: virtual bool c_game_engine_custom_variant::get_rules_are_symmetric(void) const
-//{
-//    mangled_ppc("?get_rules_are_symmetric@c_game_engine_custom_variant@@UBA_NXZ");
-//};
-
-//public: long c_game_engine_custom_variant::get_user_defined_option_value(long) const
-//{
-//    mangled_ppc("?get_user_defined_option_value@c_game_engine_custom_variant@@QBAJJ@Z");
-//};
-
-//public: struct s_user_defined_option const * c_game_engine_custom_variant::get_user_defined_option(long) const
-//{
-//    mangled_ppc("?get_user_defined_option@c_game_engine_custom_variant@@QBAPBUs_user_defined_option@@J@Z");
-//};
-
-//public: void c_game_engine_custom_variant::set_user_defined_option_value_index(long, long)
-//{
-//    mangled_ppc("?set_user_defined_option_value_index@c_game_engine_custom_variant@@QAAXJJ@Z");
-//};
-
-//public: struct s_user_defined_option * c_game_engine_custom_variant::get_user_defined_option(long)
-//{
-//    mangled_ppc("?get_user_defined_option@c_game_engine_custom_variant@@QAAPAUs_user_defined_option@@J@Z");
-//};
-
-//public: void c_game_engine_custom_variant::set_user_defined_option_value(long, long)
-//{
-//    mangled_ppc("?set_user_defined_option_value@c_game_engine_custom_variant@@QAAXJJ@Z");
-//};
-
-//protected: virtual long c_game_engine_custom_variant::get_game_engine_name_string_id(void) const
-//{
-//    mangled_ppc("?get_game_engine_name_string_id@c_game_engine_custom_variant@@MBAJXZ");
-//};
-
-//protected: virtual long c_game_engine_custom_variant::get_game_engine_default_description_string_id(void) const
-//{
-//    mangled_ppc("?get_game_engine_default_description_string_id@c_game_engine_custom_variant@@MBAJXZ");
-//};
-
-//public: long c_game_engine_custom_variant::get_string_offset(long) const
-//{
-//    mangled_ppc("?get_string_offset@c_game_engine_custom_variant@@QBAJJ@Z");
-//};
-
-//public: struct utf8const * c_game_engine_custom_variant::get_string(long) const
-//{
-//    mangled_ppc("?get_string@c_game_engine_custom_variant@@QBAPBUutf8@@J@Z");
-//};
-
-//public: struct utf8const * c_game_engine_custom_variant::get_engine_base_name(void) const
-//{
-//    mangled_ppc("?get_engine_base_name@c_game_engine_custom_variant@@QBAPBUutf8@@XZ");
-//};
-
-//public: struct utf8const * c_game_engine_custom_variant::get_engine_name(void) const
-//{
-//    mangled_ppc("?get_engine_name@c_game_engine_custom_variant@@QBAPBUutf8@@XZ");
-//};
-
-//public: struct utf8const * c_game_engine_custom_variant::get_engine_description(void) const
-//{
-//    mangled_ppc("?get_engine_description@c_game_engine_custom_variant@@QBAPBUutf8@@XZ");
-//};
-
-//public: struct utf8const * c_game_engine_custom_variant::get_category_name(void) const
-//{
-//    mangled_ppc("?get_category_name@c_game_engine_custom_variant@@QBAPBUutf8@@XZ");
-//};
-
-//unsigned long megalo_get_current_encoding_version(void)
-//{
-//    mangled_ppc("?megalo_get_current_encoding_version@@YAKXZ");
-//};
-
-//public: virtual void c_game_engine_custom_variant::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_game_engine_custom_variant@@UBAXPAVc_bitstream@@@Z");
-//};
-
-//public: virtual void c_game_engine_custom_variant::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_game_engine_custom_variant@@UAAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_static_stack<class c_object_filter, 16>::push_back(class c_object_filter const &)
-//{
-//    mangled_ppc("?push_back@?$c_static_stack@Vc_object_filter@@$0BA@@@QAAXABVc_object_filter@@@Z");
-//};
-
-//public: class c_object_filter * c_static_stack<class c_object_filter, 16>::get_top(void)
-//{
-//    mangled_ppc("?get_top@?$c_static_stack@Vc_object_filter@@$0BA@@@QAAPAVc_object_filter@@XZ");
-//};
-
-//public: long c_static_stack<struct s_user_defined_option_value, 8>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_stack@Us_user_defined_option_value@@$07@@QBAJXZ");
-//};
-
-//public: struct s_user_defined_option_value const & c_static_stack<struct s_user_defined_option_value, 8>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Us_user_defined_option_value@@$07@@QBAABUs_user_defined_option_value@@J@Z");
-//};
-
-//public: long c_string_table<112, 19456>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_string_table@$0HA@$0EMAA@@@QBAJXZ");
-//};
-
-//public: long c_static_stack<struct s_player_trait_option, 16>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_stack@Us_player_trait_option@@$0BA@@@QBAJXZ");
-//};
-
-//public: long c_static_stack<struct s_player_trait_option, 16>::push(void)
-//{
-//    mangled_ppc("?push@?$c_static_stack@Us_player_trait_option@@$0BA@@@QAAJXZ");
-//};
-
-//public: struct s_player_trait_option const & c_static_stack<struct s_player_trait_option, 16>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Us_player_trait_option@@$0BA@@@QBAABUs_player_trait_option@@J@Z");
-//};
-
-//public: struct s_player_trait_option * c_static_stack<struct s_player_trait_option, 16>::get_top(void)
-//{
-//    mangled_ppc("?get_top@?$c_static_stack@Us_player_trait_option@@$0BA@@@QAAPAUs_player_trait_option@@XZ");
-//};
-
-//public: struct s_player_trait_option * c_static_stack<struct s_player_trait_option, 16>::get(long)
-//{
-//    mangled_ppc("?get@?$c_static_stack@Us_player_trait_option@@$0BA@@@QAAPAUs_player_trait_option@@J@Z");
-//};
-
-//public: long c_static_stack<struct s_user_defined_option, 16>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_stack@Us_user_defined_option@@$0BA@@@QBAJXZ");
-//};
-
-//public: long c_static_stack<struct s_user_defined_option, 16>::push(void)
-//{
-//    mangled_ppc("?push@?$c_static_stack@Us_user_defined_option@@$0BA@@@QAAJXZ");
-//};
-
-//public: struct s_user_defined_option const & c_static_stack<struct s_user_defined_option, 16>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Us_user_defined_option@@$0BA@@@QBAABUs_user_defined_option@@J@Z");
-//};
-
-//public: struct s_user_defined_option const * c_static_stack<struct s_user_defined_option, 16>::get(long) const
-//{
-//    mangled_ppc("?get@?$c_static_stack@Us_user_defined_option@@$0BA@@@QBAPBUs_user_defined_option@@J@Z");
-//};
-
-//public: struct s_user_defined_option * c_static_stack<struct s_user_defined_option, 16>::get(long)
-//{
-//    mangled_ppc("?get@?$c_static_stack@Us_user_defined_option@@$0BA@@@QAAPAUs_user_defined_option@@J@Z");
-//};
-
-//public: struct s_user_defined_option * c_static_stack<struct s_user_defined_option, 16>::get_top(void)
-//{
-//    mangled_ppc("?get_top@?$c_static_stack@Us_user_defined_option@@$0BA@@@QAAPAUs_user_defined_option@@XZ");
-//};
-
-//public: long c_string_table<1, 384>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_string_table@$00$0BIA@@@QBAJXZ");
-//};
-
-//public: long c_static_stack<class c_object_filter, 16>::top(void) const
-//{
-//    mangled_ppc("?top@?$c_static_stack@Vc_object_filter@@$0BA@@@QBAJXZ");
-//};
-
-//public: long c_static_stack<class c_object_filter, 16>::push(void)
-//{
-//    mangled_ppc("?push@?$c_static_stack@Vc_object_filter@@$0BA@@@QAAJXZ");
-//};
-
-//public: class c_object_filter * c_static_stack<class c_object_filter, 16>::get(long)
-//{
-//    mangled_ppc("?get@?$c_static_stack@Vc_object_filter@@$0BA@@@QAAPAVc_object_filter@@J@Z");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option_value, 8>::valid(long) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Us_user_defined_option_value@@$07@@QBA_NJ@Z");
-//};
-
-//public: bool c_static_stack<struct s_player_trait_option, 16>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_static_stack@Us_player_trait_option@@$0BA@@@QBA_NXZ");
-//};
-
-//public: long c_static_stack<struct s_player_trait_option, 16>::top(void) const
-//{
-//    mangled_ppc("?top@?$c_static_stack@Us_player_trait_option@@$0BA@@@QBAJXZ");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option, 16>::valid(long) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Us_user_defined_option@@$0BA@@@QBA_NJ@Z");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option, 16>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_static_stack@Us_user_defined_option@@$0BA@@@QBA_NXZ");
-//};
-
-//public: long c_static_stack<struct s_user_defined_option, 16>::top(void) const
-//{
-//    mangled_ppc("?top@?$c_static_stack@Us_user_defined_option@@$0BA@@@QBAJXZ");
-//};
-
-//public: bool c_static_stack<class c_object_filter, 16>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_static_stack@Vc_object_filter@@$0BA@@@QBA_NXZ");
-//};
-
-//public: bool c_static_stack<class c_object_filter, 16>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_static_stack@Vc_object_filter@@$0BA@@@QBA_NXZ");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option_value, 8>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Us_user_defined_option_value@@$07@@QBA_NXZ");
-//};
-
-//public: bool c_static_stack<struct s_player_trait_option, 16>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_static_stack@Us_player_trait_option@@$0BA@@@QBA_NXZ");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option, 16>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Us_user_defined_option@@$0BA@@@QBA_NXZ");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option, 16>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_static_stack@Us_user_defined_option@@$0BA@@@QBA_NXZ");
-//};
-
-//public: void c_string_table<112, 19456>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$c_string_table@$0HA@$0EMAA@@@QAAXXZ");
-//};
-
-//public: long c_string_table<112, 19456>::add(struct utf8const *)
-//{
-//    mangled_ppc("?add@?$c_string_table@$0HA@$0EMAA@@@QAAJPBUutf8@@@Z");
-//};
-
-//public: void c_string_table<112, 19456>::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@?$c_string_table@$0HA@$0EMAA@@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_string_table<112, 19456>::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@?$c_string_table@$0HA@$0EMAA@@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: bool c_string_table<112, 19456>::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@?$c_string_table@$0HA@$0EMAA@@@QBA_NXZ");
-//};
-
-//public: void c_string_table<1, 384>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$c_string_table@$00$0BIA@@@QAAXXZ");
-//};
-
-//public: void c_string_table<1, 384>::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@?$c_string_table@$00$0BIA@@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_string_table<1, 384>::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@?$c_string_table@$00$0BIA@@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: bool c_string_table<1, 384>::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@?$c_string_table@$00$0BIA@@@QBA_NXZ");
-//};
-
-//public: void c_string_table<1, 3072>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$c_string_table@$00$0MAA@@@QAAXXZ");
-//};
-
-//public: void c_string_table<1, 3072>::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@?$c_string_table@$00$0MAA@@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_string_table<1, 3072>::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@?$c_string_table@$00$0MAA@@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: bool c_string_table<1, 3072>::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@?$c_string_table@$00$0MAA@@@QBA_NXZ");
-//};
-
-//public: short const & s_static_array<short, 16>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@F$0BA@@@QBAABFJ@Z");
-//};
-
-//long get_string_offset_safe<class c_string_table<112, 19456> >(class c_string_table<112, 19456> const *, long)
-//{
-//    mangled_ppc("??$get_string_offset_safe@V?$c_string_table@$0HA@$0EMAA@@@@@YAJPBV?$c_string_table@$0HA@$0EMAA@@@J@Z");
-//};
-
-//struct utf8const * get_string_safe<class c_string_table<112, 19456> >(class c_string_table<112, 19456> const *, long)
-//{
-//    mangled_ppc("??$get_string_safe@V?$c_string_table@$0HA@$0EMAA@@@@@YAPBUutf8@@PBV?$c_string_table@$0HA@$0EMAA@@@J@Z");
-//};
-
-//struct utf8const * get_string_safe<class c_string_table<1, 384> >(class c_string_table<1, 384> const *, long)
-//{
-//    mangled_ppc("??$get_string_safe@V?$c_string_table@$00$0BIA@@@@@YAPBUutf8@@PBV?$c_string_table@$00$0BIA@@@J@Z");
-//};
-
-//struct utf8const * get_string_safe<class c_string_table<1, 3072> >(class c_string_table<1, 3072> const *, long)
-//{
-//    mangled_ppc("??$get_string_safe@V?$c_string_table@$00$0MAA@@@@@YAPBUutf8@@PBV?$c_string_table@$00$0MAA@@@J@Z");
-//};
-
-//public: void c_bitstream::write_big_flags<class c_big_flags_typed<enum e_game_variant_parameter, 1273> >(char const *, class c_big_flags_typed<enum e_game_variant_parameter, 1273> const *)
-//{
-//    mangled_ppc("??$write_big_flags@V?$c_big_flags_typed@W4e_game_variant_parameter@@$0EPJ@@@@c_bitstream@@QAAXPBDPBV?$c_big_flags_typed@W4e_game_variant_parameter@@$0EPJ@@@@Z");
-//};
-
-//public: void c_bitstream::write_big_flags<class c_big_flags<16> >(char const *, class c_big_flags<16> const *)
-//{
-//    mangled_ppc("??$write_big_flags@V?$c_big_flags@$0BA@@@@c_bitstream@@QAAXPBDPBV?$c_big_flags@$0BA@@@@Z");
-//};
-
-//public: void c_bitstream::read_big_flags<class c_big_flags_typed<enum e_game_variant_parameter, 1273> >(char const *, class c_big_flags_typed<enum e_game_variant_parameter, 1273> *)
-//{
-//    mangled_ppc("??$read_big_flags@V?$c_big_flags_typed@W4e_game_variant_parameter@@$0EPJ@@@@c_bitstream@@QAAXPBDPAV?$c_big_flags_typed@W4e_game_variant_parameter@@$0EPJ@@@@Z");
-//};
-
-//public: void c_bitstream::read_big_flags<class c_big_flags<16> >(char const *, class c_big_flags<16> *)
-//{
-//    mangled_ppc("??$read_big_flags@V?$c_big_flags@$0BA@@@@c_bitstream@@QAAXPBDPAV?$c_big_flags@$0BA@@@@Z");
-//};
-
-//public: bool c_string_table<112, 19456>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_string_table@$0HA@$0EMAA@@@QBA_NXZ");
-//};
-
-//public: bool c_string_buffer<19456>::has_room(long) const
-//{
-//    mangled_ppc("?has_room@?$c_string_buffer@$0EMAA@@@QBA_NJ@Z");
-//};
-
-//public: void c_string_buffer<19456>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$c_string_buffer@$0EMAA@@@QAAXXZ");
-//};
-
-//public: void c_string_buffer<384>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$c_string_buffer@$0BIA@@@QAAXXZ");
-//};
-
-//public: void c_string_buffer<3072>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$c_string_buffer@$0MAA@@@QAAXXZ");
-//};
-
-//public: void s_static_array<struct utf8, 19456>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@Uutf8@@$0EMAA@@@QAAXJ@Z");
-//};
-
-//public: void s_static_array<struct utf8, 384>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@Uutf8@@$0BIA@@@QAAXJ@Z");
-//};
-
-//public: void s_static_array<struct utf8, 3072>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@Uutf8@@$0MAA@@@QAAXJ@Z");
-//};
-
-//public: void c_string_table<112, 19456>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_string_table@$0HA@$0EMAA@@@QAAXXZ");
-//};
-
-//public: struct utf8const * c_string_table<112, 19456>::get(enum e_language, long) const
-//{
-//    mangled_ppc("?get@?$c_string_table@$0HA@$0EMAA@@@QBAPBUutf8@@W4e_language@@J@Z");
-//};
-
-//public: long c_string_table<112, 19456>::get_offset(enum e_language, long) const
-//{
-//    mangled_ppc("?get_offset@?$c_string_table@$0HA@$0EMAA@@@QBAJW4e_language@@J@Z");
-//};
-
-//public: long c_string_buffer<19456>::add(struct utf8const *)
-//{
-//    mangled_ppc("?add@?$c_string_buffer@$0EMAA@@@QAAJPBUutf8@@@Z");
-//};
-
-//public: bool c_string_buffer<19456>::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@?$c_string_buffer@$0EMAA@@@QBA_NXZ");
-//};
-
-//public: bool c_string_buffer<19456>::is_valid_offset(long) const
-//{
-//    mangled_ppc("?is_valid_offset@?$c_string_buffer@$0EMAA@@@QBA_NJ@Z");
-//};
-
-//public: void c_string_buffer<19456>::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@?$c_string_buffer@$0EMAA@@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_string_buffer<19456>::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@?$c_string_buffer@$0EMAA@@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: class s_static_array<short, 112> & s_static_array<class s_static_array<short, 112>, 12>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@V?$s_static_array@F$0HA@@@$0M@@@QAAAAV?$s_static_array@F$0HA@@@J@Z");
-//};
-
-//public: short & s_static_array<short, 112>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@F$0HA@@@QAAAAFJ@Z");
-//};
-
-//public: class s_static_array<short, 112> const & s_static_array<class s_static_array<short, 112>, 12>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@V?$s_static_array@F$0HA@@@$0M@@@QBAABV?$s_static_array@F$0HA@@@J@Z");
-//};
-
-//public: short const & s_static_array<short, 112>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@F$0HA@@@QBAABFJ@Z");
-//};
-
-//public: void c_bitstream::write_valid_index<19456, long>(char const *, long)
-//{
-//    mangled_ppc("??$write_valid_index@$0EMAA@J@c_bitstream@@QAAXPBDJ@Z");
-//};
-
-//public: long c_bitstream::read_valid_index<19456>(char const *)
-//{
-//    mangled_ppc("??$read_valid_index@$0EMAA@@c_bitstream@@QAAJPBD@Z");
-//};
-
-//public: unsigned long const * c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::get_bits_direct(void) const
-//{
-//    mangled_ppc("?get_bits_direct@?$c_big_flags_typed_no_init@W4e_game_variant_parameter@@$0EPJ@@@QBAPBKXZ");
-//};
-
-//public: unsigned long * c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::get_writeable_bits_direct(void)
-//{
-//    mangled_ppc("?get_writeable_bits_direct@?$c_big_flags_typed_no_init@W4e_game_variant_parameter@@$0EPJ@@@QAAPAKXZ");
-//};
-
-//public: unsigned long * c_big_flags_typed_no_init<long, 16>::get_writeable_bits_direct(void)
-//{
-//    mangled_ppc("?get_writeable_bits_direct@?$c_big_flags_typed_no_init@J$0BA@@@QAAPAKXZ");
-//};
-
-//public: void c_string_table<1, 384>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_string_table@$00$0BIA@@@QAAXXZ");
-//};
-
-//public: struct utf8const * c_string_table<1, 384>::get(enum e_language, long) const
-//{
-//    mangled_ppc("?get@?$c_string_table@$00$0BIA@@@QBAPBUutf8@@W4e_language@@J@Z");
-//};
-
-//public: bool c_string_buffer<384>::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@?$c_string_buffer@$0BIA@@@QBA_NXZ");
-//};
-
-//public: bool c_string_buffer<384>::is_valid_offset(long) const
-//{
-//    mangled_ppc("?is_valid_offset@?$c_string_buffer@$0BIA@@@QBA_NJ@Z");
-//};
-
-//public: void c_string_buffer<384>::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@?$c_string_buffer@$0BIA@@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_string_buffer<384>::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@?$c_string_buffer@$0BIA@@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_bitstream::write_valid_index<384, long>(char const *, long)
-//{
-//    mangled_ppc("??$write_valid_index@$0BIA@J@c_bitstream@@QAAXPBDJ@Z");
-//};
-
-//public: long c_bitstream::read_valid_index<384>(char const *)
-//{
-//    mangled_ppc("??$read_valid_index@$0BIA@@c_bitstream@@QAAJPBD@Z");
-//};
-
-//public: void c_string_table<1, 3072>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_string_table@$00$0MAA@@@QAAXXZ");
-//};
-
-//public: struct utf8const * c_string_table<1, 3072>::get(enum e_language, long) const
-//{
-//    mangled_ppc("?get@?$c_string_table@$00$0MAA@@@QBAPBUutf8@@W4e_language@@J@Z");
-//};
-
-//public: bool c_string_buffer<3072>::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@?$c_string_buffer@$0MAA@@@QBA_NXZ");
-//};
-
-//public: bool c_string_buffer<3072>::is_valid_offset(long) const
-//{
-//    mangled_ppc("?is_valid_offset@?$c_string_buffer@$0MAA@@@QBA_NJ@Z");
-//};
-
-//public: void c_string_buffer<3072>::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@?$c_string_buffer@$0MAA@@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_string_buffer<3072>::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@?$c_string_buffer@$0MAA@@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_bitstream::write_valid_index<3072, long>(char const *, long)
-//{
-//    mangled_ppc("??$write_valid_index@$0MAA@J@c_bitstream@@QAAXPBDJ@Z");
-//};
-
-//public: long c_bitstream::read_valid_index<3072>(char const *)
-//{
-//    mangled_ppc("??$read_valid_index@$0MAA@@c_bitstream@@QAAJPBD@Z");
-//};
-
-//public: static long s_static_array<class s_static_array<short, 112>, 12>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@V?$s_static_array@F$0HA@@@$0M@@@SAJXZ");
-//};
-
-//public: void s_static_array<short, 112>::set_all(short const &)
-//{
-//    mangled_ppc("?set_all@?$s_static_array@F$0HA@@@QAAXABF@Z");
-//};
-
-//public: struct utf8const * c_string_buffer<19456>::get(long) const
-//{
-//    mangled_ppc("?get@?$c_string_buffer@$0EMAA@@@QBAPBUutf8@@J@Z");
-//};
-
-//public: void c_string_buffer<19456>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_string_buffer@$0EMAA@@@QAAXXZ");
-//};
-
-//public: struct utf8const * s_static_array<struct utf8, 19456>::get_elements(void) const
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@Uutf8@@$0EMAA@@@QBAPBUutf8@@XZ");
-//};
-
-//public: struct utf8* s_static_array<struct utf8, 19456>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@Uutf8@@$0EMAA@@@QAAPAUutf8@@XZ");
-//};
-
-//public: struct utf8const * c_string_buffer<384>::get(long) const
-//{
-//    mangled_ppc("?get@?$c_string_buffer@$0BIA@@@QBAPBUutf8@@J@Z");
-//};
-
-//public: void c_string_buffer<384>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_string_buffer@$0BIA@@@QAAXXZ");
-//};
-
-//public: struct utf8const * s_static_array<struct utf8, 384>::get_elements(void) const
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@Uutf8@@$0BIA@@@QBAPBUutf8@@XZ");
-//};
-
-//public: struct utf8* s_static_array<struct utf8, 384>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@Uutf8@@$0BIA@@@QAAPAUutf8@@XZ");
-//};
-
-//public: struct utf8const * c_string_buffer<3072>::get(long) const
-//{
-//    mangled_ppc("?get@?$c_string_buffer@$0MAA@@@QBAPBUutf8@@J@Z");
-//};
-
-//public: void c_string_buffer<3072>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_string_buffer@$0MAA@@@QAAXXZ");
-//};
-
-//public: struct utf8const * s_static_array<struct utf8, 3072>::get_elements(void) const
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@Uutf8@@$0MAA@@@QBAPBUutf8@@XZ");
-//};
-
-//public: struct utf8* s_static_array<struct utf8, 3072>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@Uutf8@@$0MAA@@@QAAPAUutf8@@XZ");
-//};
-
-//public: class s_static_array<short, 112> const & s_static_array<class s_static_array<short, 112>, 12>::operator[]<enum e_language>(enum e_language) const
-//{
-//    mangled_ppc("??$?AW4e_language@@@?$s_static_array@V?$s_static_array@F$0HA@@@$0M@@@QBAABV?$s_static_array@F$0HA@@@W4e_language@@@Z");
-//};
-
-//public: struct utf8& s_static_array<struct utf8, 19456>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Uutf8@@$0EMAA@@@QAAAAUutf8@@J@Z");
-//};
-
-//public: struct utf8const & s_static_array<struct utf8, 19456>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Uutf8@@$0EMAA@@@QBAABUutf8@@J@Z");
-//};
-
-//public: static bool s_static_array<class s_static_array<short, 112>, 12>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@V?$s_static_array@F$0HA@@@$0M@@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<short, 112>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@F$0HA@@@SA_NJ@Z");
-//};
-
-//public: struct utf8const & s_static_array<struct utf8, 384>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Uutf8@@$0BIA@@@QBAABUutf8@@J@Z");
-//};
-
-//public: struct utf8const & s_static_array<struct utf8, 3072>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Uutf8@@$0MAA@@@QBAABUutf8@@J@Z");
-//};
-
-//public: static bool s_static_array<class s_static_array<short, 112>, 12>::valid<enum e_language>(enum e_language)
-//{
-//    mangled_ppc("??$valid@W4e_language@@@?$s_static_array@V?$s_static_array@F$0HA@@@$0M@@@SA_NW4e_language@@@Z");
-//};
-
-//public: static bool s_static_array<struct utf8, 19456>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Uutf8@@$0EMAA@@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct utf8, 384>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Uutf8@@$0BIA@@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct utf8, 3072>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Uutf8@@$0MAA@@@SA_NJ@Z");
-//};
-

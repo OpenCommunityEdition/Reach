@@ -1,8 +1,39 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\game_variant.cpp"
+
 /* ---------- headers */
 
 #include "omaha\game\game_variant.h"
 
+#include "blamlib\game_engine_campaign_traits.h"
+#include "blamlib\game_engine_survival_traits.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cache\security_functions.h"
+#include "omaha\game\game_engine_sandbox_traits.h"
+#include "omaha\game\game_engine_traits.h"
+#include "omaha\game\game_engine_traits_metadata.h"
+#include "omaha\game\game_engine_variant.h"
+#include "omaha\game\megalogamengine\megalogamengine_traits.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\networking\tools\network_blf.h"
+#include "omaha\scenario\scenario_map_variant_blf.h"
+#include "omaha\scenario\scenario_map_variant_utilities.h"
+#include "omaha\text\static_wchar_string.h"
+#include "omaha\text\unicode.h"
+
+#include <new>
+#include <string.h>
+
 /* ---------- constants */
+
+enum
+{
+    k_vtable_pointer_size = sizeof(void *),
+    k_game_variant_engine_index_bit_count = 4,
+    k_game_variant_text_length = 128,
+};
 
 /* ---------- definitions */
 
@@ -12,1078 +43,506 @@
 
 /* ---------- public code */
 
+c_game_variant::c_game_variant(void) :
+    m_game_engine_index(_game_engine_type_none)
+{
+    memset(m_variant_storage, 0, sizeof(m_variant_storage));
+    memset(m_variant_storage, 0, sizeof(m_variant_storage));
+}
+
+void c_game_variant::get_storage(c_game_engine_base_variant const ** out_variant, unsigned int * out_variant_size) const
+{
+#line 55
+    assert_tag_debug_untracked_jul_11_2011(55, out_variant);
+#line 56
+    assert_tag_debug_untracked_jul_11_2011(56, out_variant_size);
+
+    *out_variant = get_active_variant();
+    *out_variant_size = get_variant_size_for_game_engine_index(m_game_engine_index);
+}
+
+void c_game_variant::get_storage(c_game_engine_base_variant ** out_variant, unsigned int * out_variant_size)
+{
+#line 66
+    assert_tag_debug_untracked_jul_11_2011(66, out_variant);
+#line 67
+    assert_tag_debug_untracked_jul_11_2011(67, out_variant_size);
+
+    *out_variant = get_active_variant_writeable();
+    *out_variant_size = get_variant_size_for_game_engine_index(m_game_engine_index);
+}
+
+unsigned __int64 c_game_variant::get_unique_id(void) const
+{
+    return get_active_variant()->get_metadata()->general.uid;
+}
+
+void c_game_variant::encode(c_bitstream * packet) const
+{
+#line 83
+    assert_tag_debug_untracked_jul_11_2011(83, packet);
+
+    packet->write_integer("variant-game-engine-index", get_game_engine_index(), k_game_variant_engine_index_bit_count);
+    if (get_game_engine_index() != _game_engine_type_none)
+    {
+        get_active_variant()->encode(packet);
+    }
+}
+
+bool c_game_variant::decode(c_bitstream * packet)
+{
+    bool success = false;
+
+#line 100
+    assert_tag_debug_untracked_jul_11_2011(100, packet);
+
+    set_game_engine_index(static_cast<e_game_engine_type>(packet->read_integer("variant-game-engine-index", k_game_variant_engine_index_bit_count)));
+    if (get_game_engine_index() != _game_engine_type_none)
+    {
+        get_active_variant_writeable()->decode(packet);
+        success = true;
+    }
+
+    return success;
+}
+
+bool c_game_variant::lossy_compare(c_game_variant * other)
+{
+    return get_active_variant_writeable()->lossy_compare(other->get_active_variant_writeable());
+}
+
+void c_game_variant::copy_from_unsafe(c_game_variant const * other)
+{
+#line 125
+    assert_tag_debug_untracked_jul_11_2011(125, other!=NULL);
+
+    recreate_variant_vtable_for_game_engine_index(other->m_game_engine_index);
+
+    long structure_size = get_variant_size_for_game_engine_index(other->m_game_engine_index);
+#line 130
+    assert_tag_debug_untracked_jul_11_2011(130, structure_size>k_vtable_pointer_size);
+
+    memcpy(m_variant_storage + k_vtable_pointer_size, other->m_variant_storage + k_vtable_pointer_size, structure_size - k_vtable_pointer_size);
+    if (structure_size < sizeof(m_variant_storage))
+    {
+        memset(m_variant_storage + structure_size, 0, sizeof(m_variant_storage) - structure_size);
+    }
+}
+
+void c_game_variant::copy_from_and_validate(c_game_variant const * other)
+{
+    bool built_in = false;
+
+#line 147
+    assert_tag_debug_untracked_jul_11_2011(147, other!=NULL);
+
+    if (IN_RANGE_INCLUSIVE(other->m_game_engine_index, _game_engine_type_none + 1, k_game_engine_type_count - 1))
+    {
+        copy_from_unsafe(other);
+    }
+    else
+    {
+        set_game_engine_index(_game_engine_type_none);
+    }
+
+    built_in = get_active_variant()->get_built_in();
+
+    switch (get_game_engine_index())
+    {
+    case _game_engine_type_none:
+        get_active_variant_writeable()->validate();
+        break;
+    case _game_engine_type_sandbox:
+        get_sandbox_variant_writeable()->validate();
+        break;
+    case _game_engine_type_megalogamengine:
+        get_active_variant_writeable()->validate();
+        break;
+    case _game_engine_type_campaign:
+        get_active_variant_writeable()->validate();
+        break;
+    case _game_engine_type_survival:
+        get_active_variant_writeable()->validate();
+        break;
+    default:
+#line 169
+        halt_tag_debug_untracked_jul_11_2011(169, "unreachable");
+        break;
+    }
+
+    get_active_variant_writeable()->set_built_in(built_in);
+}
+
+bool c_game_variant::is_equal_to(c_game_variant const * other) const
+{
+#line 180
+    assert_tag_debug_untracked_jul_11_2011(180, other!=NULL);
+
+    bool equal = true;
+
+    equal &= m_game_engine_index == other->get_game_engine_index();
+    if (equal)
+    {
+        long structure_size = get_variant_size_for_game_engine_index(m_game_engine_index);
+#line 189
+        assert_tag_debug_untracked_jul_11_2011(189, structure_size>k_vtable_pointer_size);
+
+        equal &= memcmp(m_variant_storage + k_vtable_pointer_size, other->m_variant_storage + k_vtable_pointer_size, structure_size - k_vtable_pointer_size) == 0;
+    }
+
+    return equal;
+}
+
+void c_game_variant::recreate_variant_vtable_for_game_engine_index(e_game_engine_type game_engine_index)
+{
+    if (VALID_INDEX(game_engine_index, k_game_engine_type_count))
+    {
+        m_game_engine_index = game_engine_index;
+    }
+    else
+    {
+        generate_event(_event_warning, "invalid game engine type #%ld, game options given c_game_engine_base_variant vtable in recreate vtable!", game_engine_index);
+        m_game_engine_index = _game_engine_type_none;
+    }
+
+    switch (m_game_engine_index)
+    {
+    case _game_engine_type_none:
+        new (m_variant_storage) c_game_engine_base_variant();
+        break;
+    case _game_engine_type_sandbox:
+        new (m_variant_storage) c_game_engine_sandbox_variant();
+        break;
+    case _game_engine_type_megalogamengine:
+        new (m_variant_storage) c_game_engine_custom_variant();
+        break;
+    case _game_engine_type_campaign:
+        new (m_variant_storage) c_game_engine_campaign_variant();
+        break;
+    case _game_engine_type_survival:
+        new (m_variant_storage) c_game_engine_survival_variant();
+        break;
+    default:
+#line 229
+        halt_tag_debug_untracked_jul_11_2011(229, "unreachable");
+        break;
+    }
+}
+
+long c_game_variant::get_variant_size_for_game_engine_index(e_game_engine_type game_engine_index) const
+{
+    long size;
+
+    if (!VALID_INDEX(game_engine_index, k_game_engine_type_count))
+    {
+        generate_event(_event_warning, "invalid game engine type #%ld requested variant size", game_engine_index);
+        game_engine_index = _game_engine_type_none;
+    }
+
+    switch (m_game_engine_index)
+    {
+    case _game_engine_type_none:
+        size = sizeof(c_game_engine_base_variant);
+        break;
+    case _game_engine_type_sandbox:
+        size = sizeof(c_game_engine_sandbox_variant);
+        break;
+    case _game_engine_type_megalogamengine:
+        size = sizeof(c_game_engine_custom_variant);
+        break;
+    case _game_engine_type_campaign:
+        size = sizeof(c_game_engine_campaign_variant);
+        break;
+    case _game_engine_type_survival:
+        size = sizeof(c_game_engine_survival_variant);
+        break;
+    default:
+#line 266
+        halt_tag_debug_untracked_jul_11_2011(266, "unreachable");
+        break;
+    }
+
+#line 269
+    assert_tag_debug_untracked_jul_11_2011(269, size<=sizeof(m_variant_storage));
+
+    return size;
+}
+
+void c_game_variant::set_game_engine_index(e_game_engine_type game_engine_index)
+{
+    memset(m_variant_storage, 0, sizeof(m_variant_storage));
+    recreate_variant_vtable_for_game_engine_index(game_engine_index);
+    get_active_variant_writeable()->initialize();
+}
+
+bool c_game_variant::get_rules_are_symmetric(void) const
+{
+    return get_active_variant()->get_rules_are_symmetric();
+}
+
+bool c_game_variant::get_integer_game_engine_setting(e_game_variant_parameter parameter, long * out_value) const
+{
+    return get_game_engine_setting(parameter, _integer_value, out_value);
+}
+
+bool c_game_variant::get_string_id_game_engine_setting(e_game_variant_parameter parameter, long * out_value) const
+{
+    return get_game_engine_setting(parameter, _string_id_value, out_value);
+}
+
+bool c_game_variant::set_integer_game_engine_setting(e_game_variant_parameter parameter, long value)
+{
+    return set_game_engine_setting(parameter, _integer_value, value);
+}
+
+bool c_game_variant::set_string_id_game_engine_setting(e_game_variant_parameter parameter, long value)
+{
+    return set_game_engine_setting(parameter, _string_id_value, value);
+}
+
+c_game_engine_base_variant * c_game_variant::get_active_variant_writeable(void)
+{
+    c_game_engine_base_variant * variant = reinterpret_cast<c_game_engine_base_variant *>(m_variant_storage);
+
+    variant->set_built_in(false);
+    return variant;
+}
+
+bool s_blffile_game_variant::copy_to_and_validate(c_game_variant * out_variant, bool * out_variant_is_valid) const
+{
+    bool success = false;
+    bool must_byte_swap;
+    char const * buffer = reinterpret_cast<char const *>(this);
+    long chunk_size = 0;
+
+    if (network_blf_verify_start_of_file(buffer, sizeof(s_blffile_game_variant), &must_byte_swap, &chunk_size))
+    {
+        char const * chunk_data = NULL;
+        bool eof_found = false;
+
+        buffer += chunk_size;
+        while (network_blf_read_for_known_chunk(
+            buffer,
+            sizeof(s_blffile_game_variant) - (buffer - reinterpret_cast<char const *>(this)),
+            must_byte_swap,
+            s_blf_chunk_game_variant::k_chunk_type,
+            s_blf_chunk_game_variant::k_version_major,
+            &chunk_size,
+            &chunk_data,
+            NULL,
+            NULL,
+            &eof_found) && !eof_found)
+        {
+            if (must_byte_swap)
+            {
+                generate_event(_event_critical, "game_variant: doesn't support byte swapping BLF files");
+            }
+            else if (chunk_data != NULL)
+            {
+                bool variant_is_valid = false;
+                s_blf_chunk_game_variant const * variant_chunk = reinterpret_cast<s_blf_chunk_game_variant const *>(chunk_data - sizeof(s_blf_header));
+
+                variant_is_valid = variant_chunk->decode_to(out_variant);
+                if (variant_is_valid)
+                {
+                    variant_is_valid = game_engine_variant_validate(out_variant);
+                }
+
+                if (out_variant_is_valid != NULL)
+                {
+                    *out_variant_is_valid = variant_is_valid;
+                }
+
+                success = true;
+                break;
+            }
+
+            buffer += chunk_size;
+        }
+    }
+
+    return success;
+}
+
+void s_blf_chunk_game_variant::encode_from(c_game_variant const * variant)
+{
+    encoded_size = 0;
+    memset(encoded_variant, 0, sizeof(*encoded_variant));
+
+    c_bitstream bitstream(encoded_variant, sizeof(encoded_variant));
+
+    bitstream.begin_writing(1);
+    variant->encode(&bitstream);
+    bitstream.finish_writing(NULL);
+    encoded_size = bitstream.get_space_used_in_bytes();
+
+    unsigned char working_memory[0x58];
+    bool hash_started = security_incremental_hash_begin(working_memory, sizeof(working_memory), true, NULL, 0);
+    if (hash_started)
+    {
+        security_incremental_hash_update(working_memory, sizeof(working_memory), &encoded_size, sizeof(encoded_size));
+        security_incremental_hash_update(working_memory, sizeof(working_memory), encoded_variant, encoded_size);
+        security_incremental_hash_finish(working_memory, sizeof(working_memory), &hash);
+    }
+    else
+    {
+        memset(&hash, 0, sizeof(hash));
+    }
+}
+
+bool s_blf_chunk_game_variant::decode_to(c_game_variant * out_variant) const
+{
+    unsigned char working_memory[0x58];
+    bool success = false;
+    bool hash_started = security_incremental_hash_begin(working_memory, sizeof(working_memory), true, NULL, 0);
+
+    if (hash_started && encoded_size <= sizeof(encoded_variant))
+    {
+        s_network_http_request_hash computed_hash;
+
+        security_incremental_hash_update(working_memory, sizeof(working_memory), &encoded_size, sizeof(encoded_size));
+        security_incremental_hash_update(working_memory, sizeof(working_memory), encoded_variant, encoded_size);
+        security_incremental_hash_finish(working_memory, sizeof(working_memory), &computed_hash);
+
+        bool hash_match = security_hash_compare(&hash, &computed_hash);
+        if (!g_require_secure_variants && !hash_match)
+        {
+            generate_event(_event_error, "game_variant: game variant's signature doesn't match.  inspection_enabled: allowing map variant to be used anyway.");
+            hash_match = true;
+        }
+
+        if (hash_match)
+        {
+            c_bitstream bitstream(const_cast<unsigned char *>(encoded_variant), sizeof(encoded_variant));
+
+            bitstream.begin_reading();
+            success = out_variant->decode(&bitstream);
+            bitstream.finish_reading();
+        }
+    }
+
+    return success;
+}
+
+unsigned __int64 game_variant_get_uid(c_game_variant const * game_variant)
+{
+#line 452
+    assert_tag_debug_untracked_jul_11_2011(452, game_variant);
+
+    c_game_engine_base_variant const * variant = NULL;
+    unsigned int variant_size = 0;
+
+    game_variant->get_storage(&variant, &variant_size);
+    return game_engine_variant_get_uid(variant, variant_size);
+}
+
+void game_variant_initialize_built_in_metadata(c_game_variant * game_variant, unsigned __int64 timestamp)
+{
+#line 465
+    assert_tag_debug_untracked_jul_11_2011(465, game_variant);
+
+    e_game_engine_type game_engine_index = game_variant->get_game_engine_index();
+    c_game_engine_base_variant * variant = NULL;
+    unsigned int variant_size = 0;
+
+    game_variant->get_storage(&variant, &variant_size);
+    variant->set_built_in(true);
+    game_engine_variant_initialize_built_in_metadata(variant, variant_size, game_engine_index, timestamp);
+}
+
+void game_variant_update_built_in_metadata(c_game_variant * game_variant)
+{
+#line 479
+    assert_tag_debug_untracked_jul_11_2011(479, game_variant);
+
+    c_game_engine_base_variant * variant = NULL;
+    unsigned int variant_size = 0;
+
+    game_variant->get_storage(&variant, &variant_size);
+    variant->set_built_in(true);
+    game_engine_variant_update_built_in_metadata(variant, variant_size);
+}
+
+void game_variant_update_built_in_localized_metadata(c_game_variant * game_variant)
+{
+#line 492
+    assert_tag_debug_untracked_jul_11_2011(492, game_variant);
+
+    if (game_variant->get_game_engine_index() == _game_engine_type_megalogamengine)
+    {
+        c_game_engine_custom_variant * custom_variant = game_variant->get_custom_variant_writeable();
+        c_static_wchar_string<k_game_variant_text_length> name;
+        c_static_wchar_string<k_game_variant_text_length> description;
+
+        utf8_string_to_wchar_string(custom_variant->get_engine_name(), name.get_buffer(), k_game_variant_text_length, NULL);
+        utf8_string_to_wchar_string(custom_variant->get_engine_description(), description.get_buffer(), k_game_variant_text_length, NULL);
+        custom_variant->set_name(name.get_string());
+        custom_variant->set_description(description.get_string());
+        game_variant_update_built_in_metadata(game_variant);
+    }
+}
+
+bool game_variant_change_custom_variant_type(c_game_variant const * in_game_variant, e_game_engine_type new_game_engine_type, c_game_variant * out_game_variant)
+{
+#line 515
+    assert_tag_debug_untracked_jul_11_2011(515, in_game_variant);
+#line 518
+    assert_tag_debug_untracked_jul_11_2011(518, new_game_engine_type == _game_engine_type_megalogamengine || new_game_engine_type == _game_engine_type_sandbox);
+#line 519
+    assert_tag_debug_untracked_jul_11_2011(519, out_game_variant);
+
+    e_game_engine_type old_game_engine_type = in_game_variant->get_game_engine_index();
+#line 525
+    assert_tag_debug_untracked_jul_11_2011(525, old_game_engine_type == _game_engine_type_megalogamengine || old_game_engine_type == _game_engine_type_sandbox);
+
+    bool result = true;
+
+    if (old_game_engine_type != new_game_engine_type || out_game_variant != in_game_variant)
+    {
+        unsigned char buffer[s_blf_chunk_game_variant::k_maximum_encoded_size];
+
+        {
+            c_bitstream packet(buffer, sizeof(buffer));
+            c_game_engine_custom_variant const * custom_variant = in_game_variant->get_custom_variant();
+
+            packet.begin_writing(1);
+            custom_variant->c_game_engine_custom_variant::encode(&packet);
+            packet.finish_writing(NULL);
+        }
+
+        out_game_variant->set_game_engine_index(new_game_engine_type);
+
+        if (new_game_engine_type == _game_engine_type_sandbox)
+        {
+            c_bitstream packet(buffer, sizeof(buffer));
+            c_game_engine_custom_variant decoded_variant;
+
+            decoded_variant.initialize();
+            packet.begin_reading();
+            decoded_variant.decode(&packet);
+            packet.finish_reading();
+            decoded_variant.validate();
+            result = !packet.error_occurred();
+
+            c_game_engine_custom_variant * custom_variant = out_game_variant->get_custom_variant_writeable();
+            custom_variant->copy_label_strings_from(&decoded_variant);
+            custom_variant->validate();
+        }
+        else
+        {
+            c_bitstream packet(buffer, sizeof(buffer));
+            c_game_engine_custom_variant * custom_variant = out_game_variant->get_custom_variant_writeable();
+
+            custom_variant->initialize();
+            packet.begin_reading();
+            custom_variant->c_game_engine_custom_variant::decode(&packet);
+            packet.finish_reading();
+            custom_variant->validate();
+            result = !packet.error_occurred();
+        }
+    }
+
+    return result;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// long volatile `public: void __cdecl c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::clear(void)'::`35'::x_event_category_index; // "?x_event_category_index@?CD@??clear@?$c_big_flags_typed_no_init@W4e_game_variant_parameter@@$0EPJ@@@QAAXXZ@4JC"
-
-// public: c_game_variant::c_game_variant(void);
-// public: void c_game_variant::get_storage(class c_game_engine_base_variant const **, unsigned int *) const;
-// public: void c_game_variant::get_storage(class c_game_engine_base_variant **, unsigned int *);
-// public: unsigned __int64 c_game_variant::get_unique_id(void) const;
-// public: void c_game_variant::encode(class c_bitstream *) const;
-// public: bool c_game_variant::decode(class c_bitstream *);
-// public: bool c_game_variant::lossy_compare(class c_game_variant *);
-// public: void c_game_variant::copy_from_unsafe(class c_game_variant const *);
-// public: void c_game_variant::copy_from_and_validate(class c_game_variant const *);
-// public: class c_game_engine_sandbox_variant * c_game_variant::get_sandbox_variant_writeable(void);
-// public: bool c_game_variant::is_equal_to(class c_game_variant const *) const;
-// public: void c_game_variant::recreate_variant_vtable_for_game_engine_index(enum e_game_engine_type);
-// public: c_game_engine_base_variant::c_game_engine_base_variant(void);
-// protected: virtual long c_game_engine_base_variant::get_game_engine_name_string_id(void) const;
-// protected: virtual long c_game_engine_base_variant::get_game_engine_default_description_string_id(void) const;
-// public: virtual bool c_game_engine_base_variant::fire_teams_enabled(void) const;
-// public: virtual bool c_game_engine_base_variant::get_rules_are_symmetric(void) const;
-// public: virtual class c_game_engine_respawn_options const * c_game_engine_base_variant::get_team_respawn_options(enum e_multiplayer_team) const;
-// public: virtual long c_game_engine_base_variant::game_statistics_count(void) const;
-// public: virtual long c_game_engine_base_variant::get_game_statistic_name_string_offset(enum e_language, long) const;
-// public: virtual struct utf8const * c_game_engine_base_variant::get_game_statistic_name_string(enum e_language, long) const;
-// public: virtual void c_game_engine_base_variant::format_game_statistic_value_for_display(long, long, class c_static_wchar_string<1024> *) const;
-// public: virtual long c_game_engine_base_variant::compare_players_by_statistic(long, long, long) const;
-// public: virtual long c_game_engine_base_variant::compare_teams_by_statistic(long, long, long) const;
-// public: c_game_engine_sandbox_variant::c_game_engine_sandbox_variant(void);
-// public: virtual bool c_game_engine_custom_variant::scoreboard_should_show_player_rating(void) const;
-// public: virtual void c_game_engine_custom_variant::set_score_to_win_round(long);
-// public: virtual bool c_game_engine_custom_variant::fire_teams_enabled(void) const;
-// public: virtual long c_game_engine_custom_variant::game_statistics_count(void) const;
-// public: virtual long c_game_engine_custom_variant::get_game_statistic_name_string_offset(enum e_language, long) const;
-// public: long c_megalo_game_statistic::get_name_string_index(void) const;
-// public: virtual struct utf8const * c_game_engine_custom_variant::get_game_statistic_name_string(enum e_language, long) const;
-// public: virtual void c_game_engine_custom_variant::format_game_statistic_value_for_display(long, long, class c_static_wchar_string<1024> *) const;
-// public: virtual long c_game_engine_custom_variant::compare_players_by_statistic(long, long, long) const;
-// public: bool c_megalo_game_statistic::sorts_players(void) const;
-// public: long c_megalo_game_statistic::compare(long, long) const;
-// public: virtual long c_game_engine_custom_variant::compare_teams_by_statistic(long, long, long) const;
-// public: bool c_megalo_game_statistic::sorts_teams(void) const;
-// public: virtual bool c_game_engine_sandbox_variant::can_be_cast_to(enum e_game_engine_type, void const **) const;
-// public: virtual bool c_game_engine_sandbox_variant::can_add_to_recent_list(void) const;
-// public: virtual long c_game_engine_sandbox_variant::get_score_to_win_round(void) const;
-// public: c_game_engine_custom_variant::c_game_engine_custom_variant(void);
-// public: s_custom_game_engine_definition::s_custom_game_engine_definition(void);
-// public: s_variable_metadata<struct s_global_variable_traits>::s_variable_metadata<struct s_global_variable_traits>(void);
-// public: s_variable_metadata<struct s_player_variable_traits>::s_variable_metadata<struct s_player_variable_traits>(void);
-// public: s_variable_metadata<struct s_object_variable_traits>::s_variable_metadata<struct s_object_variable_traits>(void);
-// public: s_variable_metadata<struct s_team_variable_traits>::s_variable_metadata<struct s_team_variable_traits>(void);
-// public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 12>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 12>(void);
-// public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 8>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 8>(void);
-// public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 16>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 16>(void);
-// public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 4>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 4>(void);
-// public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 2>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 2>(void);
-// public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 6>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 6>(void);
-// public: virtual bool c_game_engine_custom_variant::can_be_cast_to(enum e_game_engine_type, void const **) const;
-// public: virtual long c_game_engine_custom_variant::get_score_to_win_round(void) const;
-// public: c_game_engine_campaign_variant::c_game_engine_campaign_variant(void);
-// public: virtual bool c_game_engine_campaign_variant::can_be_cast_to(enum e_game_engine_type, void const **) const;
-// public: c_game_engine_survival_variant::c_game_engine_survival_variant(void);
-// public: virtual bool c_game_engine_survival_variant::can_be_cast_to(enum e_game_engine_type, void const **) const;
-// public: c_game_engine_respawn_options::c_game_engine_respawn_options(void);
-// public: c_game_engine_social_options::c_game_engine_social_options(void);
-// public: c_game_engine_map_override_options::c_game_engine_map_override_options(void);
-// public: c_game_engine_team_options::c_game_engine_team_options(void);
-// public: c_game_engine_loadout_traits::c_game_engine_loadout_traits(void);
-// public: c_player_traits::c_player_traits(void);
-// public: c_megalogamengine_map_permissions::c_megalogamengine_map_permissions(void);
-// public: s_static_array<struct s_survival_round_properties, 3>::s_static_array<struct s_survival_round_properties, 3>(void);
-// public: s_survival_bonus_round_properties::s_survival_bonus_round_properties(void);
-// public: c_ai_traits::c_ai_traits(void);
-// public: s_static_array<struct s_custom_skull, 3>::s_static_array<struct s_custom_skull, 3>(void);
-// public: s_static_array<class c_game_engine_team_options_team, 8>::s_static_array<class c_game_engine_team_options_team, 8>(void);
-// public: s_static_array<class c_loadout_palette_traits, 6>::s_static_array<class c_loadout_palette_traits, 6>(void);
-// public: c_player_trait_shield_vitality::c_player_trait_shield_vitality(void);
-// public: c_player_trait_weapons::c_player_trait_weapons(void);
-// public: c_player_trait_movement::c_player_trait_movement(void);
-// public: c_player_trait_appearance::c_player_trait_appearance(void);
-// public: c_player_trait_sensors::c_player_trait_sensors(void);
-// public: s_survival_round_properties::s_survival_round_properties(void);
-// public: s_survival_wave_properties::s_survival_wave_properties(void);
-// public: s_custom_skull::s_custom_skull(void);
-// public: c_game_engine_team_options_team::c_game_engine_team_options_team(void);
-// public: c_loadout_palette_traits::c_loadout_palette_traits(void);
-// public: s_player_trait_shield_vitality::s_player_trait_shield_vitality(void);
-// public: s_player_trait_movement::s_player_trait_movement(void);
-// public: s_player_trait_appearance::s_player_trait_appearance(void);
-// public: s_player_trait_sensors::s_player_trait_sensors(void);
-// public: s_static_array<class c_loadout_traits, 5>::s_static_array<class c_loadout_traits, 5>(void);
-// public: c_loadout_traits::c_loadout_traits(void);
-// public: long c_game_variant::get_variant_size_for_game_engine_index(enum e_game_engine_type) const;
-// public: void c_game_variant::set_game_engine_index(enum e_game_engine_type);
-// public: bool c_game_variant::get_rules_are_symmetric(void) const;
-// public: bool c_game_variant::get_integer_game_engine_setting(enum e_game_variant_parameter, long *) const;
-// public: bool c_game_variant::get_string_id_game_engine_setting(enum e_game_variant_parameter, long *) const;
-// public: bool c_game_variant::set_integer_game_engine_setting(enum e_game_variant_parameter, long);
-// public: bool c_game_variant::set_string_id_game_engine_setting(enum e_game_variant_parameter, long);
-// public: class c_game_engine_base_variant * c_game_variant::get_active_variant_writeable(void);
-// public: bool s_blffile_game_variant::copy_to_and_validate(class c_game_variant *, bool *) const;
-// public: void s_blf_chunk_game_variant::encode_from(class c_game_variant const *);
-// public: bool s_blf_chunk_game_variant::decode_to(class c_game_variant *) const;
-// unsigned __int64 game_variant_get_uid(class c_game_variant const *);
-// void game_variant_initialize_built_in_metadata(class c_game_variant *, unsigned __int64);
-// void game_variant_update_built_in_metadata(class c_game_variant *);
-// void game_variant_update_built_in_localized_metadata(class c_game_variant *);
-// public: class c_game_engine_custom_variant * c_game_variant::get_custom_variant_writeable(void);
-// bool game_variant_change_custom_variant_type(class c_game_variant const *, enum e_game_engine_type, class c_game_variant *);
-// public: c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_infinite_ammo_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_infinite_ammo_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_equipment_usage_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_equipment_usage_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_vehicle_usage_setting, unsigned char, 0, 9, struct s_default_enum_string_resolver>::c_enum<enum e_vehicle_usage_setting, unsigned char, 0, 9, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_double_jump_settings, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_double_jump_settings, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_active_camo_setting, unsigned char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_active_camo_setting, unsigned char, 0, 6, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_waypoint_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_waypoint_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_aura_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_aura_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_forced_change_color_setting, unsigned char, 0, 14, struct s_default_enum_string_resolver>::c_enum<enum e_forced_change_color_setting, unsigned char, 0, 14, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_motion_tracker_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_motion_tracker_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_game_engine_team_options_designator_switch_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_game_engine_team_options_designator_switch_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_wave_squad_advance_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_wave_squad_advance_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_team_changing_type, short, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_team_changing_type, short, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_team_scoring_method, short, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_team_scoring_method, short, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: enum e_megalo_game_statistic_sort c_enum_no_init<enum e_megalo_game_statistic_sort, char, -1, 3, struct s_default_enum_string_resolver>::operator enum e_megalo_game_statistic_sort(void) const;
-// public: enum e_megalo_game_statistic_grouping c_enum_no_init<enum e_megalo_game_statistic_grouping, char, 0, 2, struct s_default_enum_string_resolver>::operator enum e_megalo_game_statistic_grouping(void) const;
-// public: c_static_stack<class c_trigger, 320>::c_static_stack<class c_trigger, 320>(void);
-// public: c_static_stack<class c_condition, 512>::c_static_stack<class c_condition, 512>(void);
-// public: c_static_stack<class c_action, 1024>::c_static_stack<class c_action, 1024>(void);
-// public: long c_static_stack<class c_megalo_game_statistic, 4>::count(void) const;
-// public: class c_megalo_game_statistic const & c_static_stack<class c_megalo_game_statistic, 4>::operator[](long) const;
-// public: c_static_stack<class c_megalo_game_statistic, 4>::c_static_stack<class c_megalo_game_statistic, 4>(void);
-// public: c_static_stack<class c_custom_variable_reference, 12>::c_static_stack<class c_custom_variable_reference, 12>(void);
-// public: c_static_stack<class c_custom_variable_reference, 8>::c_static_stack<class c_custom_variable_reference, 8>(void);
-// public: c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 8>::c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 8>(void);
-// public: c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_static_stack<class c_custom_variable_reference, 4>::c_static_stack<class c_custom_variable_reference, 4>(void);
-// public: c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 4>::c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 4>(void);
-// public: c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 2>::c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 2>(void);
-// public: c_static_stack<struct s_megalogamengine_widget_persistent_state, 4>::c_static_stack<struct s_megalogamengine_widget_persistent_state, 4>(void);
-// public: c_static_stack<class c_object_filter, 16>::c_static_stack<class c_object_filter, 16>(void);
-// public: c_static_stack<short, 32>::c_static_stack<short, 32>(void);
-// public: c_static_stack<struct s_player_trait_option, 16>::c_static_stack<struct s_player_trait_option, 16>(void);
-// public: c_static_stack<struct s_user_defined_option, 16>::c_static_stack<struct s_user_defined_option, 16>(void);
-// public: c_enum<enum c_game_engine_sandbox_variant::e_sandbox_edit_mode_settings, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum c_game_engine_sandbox_variant::e_sandbox_edit_mode_settings, char, 0, 2, struct s_default_enum_string_resolver>(void);
-// public: c_megalo_game_statistic::c_megalo_game_statistic(void);
-// public: s_megalogamengine_widget_persistent_state::s_megalogamengine_widget_persistent_state(void);
-// public: s_player_trait_option::s_player_trait_option(void);
-// public: s_user_defined_option::s_user_defined_option(void);
-// public: c_enum<enum e_megalo_widget_position, unsigned char, 0, 12, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_widget_position, unsigned char, 0, 12, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_megalo_game_statistic_format, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_game_statistic_format, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_megalo_game_statistic_sort, char, -1, 3, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_game_statistic_sort, char, -1, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_megalo_game_statistic_grouping, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_game_statistic_grouping, char, 0, 2, struct s_default_enum_string_resolver>(void);
-// public: bool c_static_stack<class c_megalo_game_statistic, 4>::valid(long) const;
-// public: c_static_stack<struct s_user_defined_option_value, 8>::c_static_stack<struct s_user_defined_option_value, 8>(void);
-// public: bool c_static_stack<class c_megalo_game_statistic, 4>::valid(void) const;
-// public: c_flags<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::c_flags<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>(void);
-// public: c_flags<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::c_flags<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>(void);
-// public: c_flags<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::c_flags<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>(void);
-// public: wchar_t (& c_static_wchar_string<128>::get_buffer(void))[128];
-// public: bool c_flags_no_init<enum e_game_engine_player_rating_flags, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum e_game_engine_player_rating_flags) const;
-// public: c_big_flags_typed<enum e_game_variant_parameter, 1273>::c_big_flags_typed<enum e_game_variant_parameter, 1273>(void);
-// public: void c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: void c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: void c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: static bool c_flags_no_init<enum e_game_engine_player_rating_flags, unsigned char, 1, struct s_default_enum_string_resolver>::valid_bit(enum e_game_engine_player_rating_flags);
-// private: static unsigned char c_flags_no_init<enum e_game_engine_player_rating_flags, unsigned char, 1, struct s_default_enum_string_resolver>::flag_size_type(enum e_game_engine_player_rating_flags);
-// public: void c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::clear(void);
-// public: bool c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::is_clear(void) const;
-// private: static unsigned char c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// private: static unsigned char c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// private: static unsigned short c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// private: static unsigned char c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_survival_wave_flags);
-// private: static unsigned char c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_survival_variant_flags);
-// private: static unsigned short c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_base_variant_flags);
-
-//public: c_game_variant::c_game_variant(void)
-//{
-//    mangled_ppc("??0c_game_variant@@QAA@XZ");
-//};
-
-//public: void c_game_variant::get_storage(class c_game_engine_base_variant const **, unsigned int *) const
-//{
-//    mangled_ppc("?get_storage@c_game_variant@@QBAXPAPBVc_game_engine_base_variant@@PAI@Z");
-//};
-
-//public: void c_game_variant::get_storage(class c_game_engine_base_variant **, unsigned int *)
-//{
-//    mangled_ppc("?get_storage@c_game_variant@@QAAXPAPAVc_game_engine_base_variant@@PAI@Z");
-//};
-
-//public: unsigned __int64 c_game_variant::get_unique_id(void) const
-//{
-//    mangled_ppc("?get_unique_id@c_game_variant@@QBA_KXZ");
-//};
-
-//public: void c_game_variant::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_game_variant@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: bool c_game_variant::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_game_variant@@QAA_NPAVc_bitstream@@@Z");
-//};
-
-//public: bool c_game_variant::lossy_compare(class c_game_variant *)
-//{
-//    mangled_ppc("?lossy_compare@c_game_variant@@QAA_NPAV1@@Z");
-//};
-
-//public: void c_game_variant::copy_from_unsafe(class c_game_variant const *)
-//{
-//    mangled_ppc("?copy_from_unsafe@c_game_variant@@QAAXPBV1@@Z");
-//};
-
-//public: void c_game_variant::copy_from_and_validate(class c_game_variant const *)
-//{
-//    mangled_ppc("?copy_from_and_validate@c_game_variant@@QAAXPBV1@@Z");
-//};
-
-//public: class c_game_engine_sandbox_variant * c_game_variant::get_sandbox_variant_writeable(void)
-//{
-//    mangled_ppc("?get_sandbox_variant_writeable@c_game_variant@@QAAPAVc_game_engine_sandbox_variant@@XZ");
-//};
-
-//public: bool c_game_variant::is_equal_to(class c_game_variant const *) const
-//{
-//    mangled_ppc("?is_equal_to@c_game_variant@@QBA_NPBV1@@Z");
-//};
-
-//public: void c_game_variant::recreate_variant_vtable_for_game_engine_index(enum e_game_engine_type)
-//{
-//    mangled_ppc("?recreate_variant_vtable_for_game_engine_index@c_game_variant@@QAAXW4e_game_engine_type@@@Z");
-//};
-
-//public: c_game_engine_base_variant::c_game_engine_base_variant(void)
-//{
-//    mangled_ppc("??0c_game_engine_base_variant@@QAA@XZ");
-//};
-
-//protected: virtual long c_game_engine_base_variant::get_game_engine_name_string_id(void) const
-//{
-//    mangled_ppc("?get_game_engine_name_string_id@c_game_engine_base_variant@@MBAJXZ");
-//};
-
-//protected: virtual long c_game_engine_base_variant::get_game_engine_default_description_string_id(void) const
-//{
-//    mangled_ppc("?get_game_engine_default_description_string_id@c_game_engine_base_variant@@MBAJXZ");
-//};
-
-//public: virtual bool c_game_engine_base_variant::fire_teams_enabled(void) const
-//{
-//    mangled_ppc("?fire_teams_enabled@c_game_engine_base_variant@@UBA_NXZ");
-//};
-
-//public: virtual bool c_game_engine_base_variant::get_rules_are_symmetric(void) const
-//{
-//    mangled_ppc("?get_rules_are_symmetric@c_game_engine_base_variant@@UBA_NXZ");
-//};
-
-//public: virtual class c_game_engine_respawn_options const * c_game_engine_base_variant::get_team_respawn_options(enum e_multiplayer_team) const
-//{
-//    mangled_ppc("?get_team_respawn_options@c_game_engine_base_variant@@UBAPBVc_game_engine_respawn_options@@W4e_multiplayer_team@@@Z");
-//};
-
-//public: virtual long c_game_engine_base_variant::game_statistics_count(void) const
-//{
-//    mangled_ppc("?game_statistics_count@c_game_engine_base_variant@@UBAJXZ");
-//};
-
-//public: virtual long c_game_engine_base_variant::get_game_statistic_name_string_offset(enum e_language, long) const
-//{
-//    mangled_ppc("?get_game_statistic_name_string_offset@c_game_engine_base_variant@@UBAJW4e_language@@J@Z");
-//};
-
-//public: virtual struct utf8const * c_game_engine_base_variant::get_game_statistic_name_string(enum e_language, long) const
-//{
-//    mangled_ppc("?get_game_statistic_name_string@c_game_engine_base_variant@@UBAPBUutf8@@W4e_language@@J@Z");
-//};
-
-//public: virtual void c_game_engine_base_variant::format_game_statistic_value_for_display(long, long, class c_static_wchar_string<1024> *) const
-//{
-//    mangled_ppc("?format_game_statistic_value_for_display@c_game_engine_base_variant@@UBAXJJPAV?$c_static_wchar_string@$0EAA@@@@Z");
-//};
-
-//public: virtual long c_game_engine_base_variant::compare_players_by_statistic(long, long, long) const
-//{
-//    mangled_ppc("?compare_players_by_statistic@c_game_engine_base_variant@@UBAJJJJ@Z");
-//};
-
-//public: virtual long c_game_engine_base_variant::compare_teams_by_statistic(long, long, long) const
-//{
-//    mangled_ppc("?compare_teams_by_statistic@c_game_engine_base_variant@@UBAJJJJ@Z");
-//};
-
-//public: c_game_engine_sandbox_variant::c_game_engine_sandbox_variant(void)
-//{
-//    mangled_ppc("??0c_game_engine_sandbox_variant@@QAA@XZ");
-//};
-
-//public: virtual bool c_game_engine_custom_variant::scoreboard_should_show_player_rating(void) const
-//{
-//    mangled_ppc("?scoreboard_should_show_player_rating@c_game_engine_custom_variant@@UBA_NXZ");
-//};
-
-//public: virtual void c_game_engine_custom_variant::set_score_to_win_round(long)
-//{
-//    mangled_ppc("?set_score_to_win_round@c_game_engine_custom_variant@@UAAXJ@Z");
-//};
-
-//public: virtual bool c_game_engine_custom_variant::fire_teams_enabled(void) const
-//{
-//    mangled_ppc("?fire_teams_enabled@c_game_engine_custom_variant@@UBA_NXZ");
-//};
-
-//public: virtual long c_game_engine_custom_variant::game_statistics_count(void) const
-//{
-//    mangled_ppc("?game_statistics_count@c_game_engine_custom_variant@@UBAJXZ");
-//};
-
-//public: virtual long c_game_engine_custom_variant::get_game_statistic_name_string_offset(enum e_language, long) const
-//{
-//    mangled_ppc("?get_game_statistic_name_string_offset@c_game_engine_custom_variant@@UBAJW4e_language@@J@Z");
-//};
-
-//public: long c_megalo_game_statistic::get_name_string_index(void) const
-//{
-//    mangled_ppc("?get_name_string_index@c_megalo_game_statistic@@QBAJXZ");
-//};
-
-//public: virtual struct utf8const * c_game_engine_custom_variant::get_game_statistic_name_string(enum e_language, long) const
-//{
-//    mangled_ppc("?get_game_statistic_name_string@c_game_engine_custom_variant@@UBAPBUutf8@@W4e_language@@J@Z");
-//};
-
-//public: virtual void c_game_engine_custom_variant::format_game_statistic_value_for_display(long, long, class c_static_wchar_string<1024> *) const
-//{
-//    mangled_ppc("?format_game_statistic_value_for_display@c_game_engine_custom_variant@@UBAXJJPAV?$c_static_wchar_string@$0EAA@@@@Z");
-//};
-
-//public: virtual long c_game_engine_custom_variant::compare_players_by_statistic(long, long, long) const
-//{
-//    mangled_ppc("?compare_players_by_statistic@c_game_engine_custom_variant@@UBAJJJJ@Z");
-//};
-
-//public: bool c_megalo_game_statistic::sorts_players(void) const
-//{
-//    mangled_ppc("?sorts_players@c_megalo_game_statistic@@QBA_NXZ");
-//};
-
-//public: long c_megalo_game_statistic::compare(long, long) const
-//{
-//    mangled_ppc("?compare@c_megalo_game_statistic@@QBAJJJ@Z");
-//};
-
-//public: virtual long c_game_engine_custom_variant::compare_teams_by_statistic(long, long, long) const
-//{
-//    mangled_ppc("?compare_teams_by_statistic@c_game_engine_custom_variant@@UBAJJJJ@Z");
-//};
-
-//public: bool c_megalo_game_statistic::sorts_teams(void) const
-//{
-//    mangled_ppc("?sorts_teams@c_megalo_game_statistic@@QBA_NXZ");
-//};
-
-//public: virtual bool c_game_engine_sandbox_variant::can_be_cast_to(enum e_game_engine_type, void const **) const
-//{
-//    mangled_ppc("?can_be_cast_to@c_game_engine_sandbox_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z");
-//};
-
-//public: virtual bool c_game_engine_sandbox_variant::can_add_to_recent_list(void) const
-//{
-//    mangled_ppc("?can_add_to_recent_list@c_game_engine_sandbox_variant@@UBA_NXZ");
-//};
-
-//public: virtual long c_game_engine_sandbox_variant::get_score_to_win_round(void) const
-//{
-//    mangled_ppc("?get_score_to_win_round@c_game_engine_sandbox_variant@@UBAJXZ");
-//};
-
-//public: c_game_engine_custom_variant::c_game_engine_custom_variant(void)
-//{
-//    mangled_ppc("??0c_game_engine_custom_variant@@QAA@XZ");
-//};
-
-//public: s_custom_game_engine_definition::s_custom_game_engine_definition(void)
-//{
-//    mangled_ppc("??0s_custom_game_engine_definition@@QAA@XZ");
-//};
-
-//public: s_variable_metadata<struct s_global_variable_traits>::s_variable_metadata<struct s_global_variable_traits>(void)
-//{
-//    mangled_ppc("??0?$s_variable_metadata@Us_global_variable_traits@@@@QAA@XZ");
-//};
-
-//public: s_variable_metadata<struct s_player_variable_traits>::s_variable_metadata<struct s_player_variable_traits>(void)
-//{
-//    mangled_ppc("??0?$s_variable_metadata@Us_player_variable_traits@@@@QAA@XZ");
-//};
-
-//public: s_variable_metadata<struct s_object_variable_traits>::s_variable_metadata<struct s_object_variable_traits>(void)
-//{
-//    mangled_ppc("??0?$s_variable_metadata@Us_object_variable_traits@@@@QAA@XZ");
-//};
-
-//public: s_variable_metadata<struct s_team_variable_traits>::s_variable_metadata<struct s_team_variable_traits>(void)
-//{
-//    mangled_ppc("??0?$s_variable_metadata@Us_team_variable_traits@@@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 12>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 12>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_enum@W4e_megalo_variable_network_state@@E$0A@$02Us_default_enum_string_resolver@@@@$0M@@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 8>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 8>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_enum@W4e_megalo_variable_network_state@@E$0A@$02Us_default_enum_string_resolver@@@@$07@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 16>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 16>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_enum@W4e_megalo_variable_network_state@@E$0A@$02Us_default_enum_string_resolver@@@@$0BA@@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 4>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 4>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_enum@W4e_megalo_variable_network_state@@E$0A@$02Us_default_enum_string_resolver@@@@$03@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 2>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 2>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_enum@W4e_megalo_variable_network_state@@E$0A@$02Us_default_enum_string_resolver@@@@$01@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 6>::s_static_array<class c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>, 6>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@V?$c_enum@W4e_megalo_variable_network_state@@E$0A@$02Us_default_enum_string_resolver@@@@$05@@QAA@XZ");
-//};
-
-//public: virtual bool c_game_engine_custom_variant::can_be_cast_to(enum e_game_engine_type, void const **) const
-//{
-//    mangled_ppc("?can_be_cast_to@c_game_engine_custom_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z");
-//};
-
-//public: virtual long c_game_engine_custom_variant::get_score_to_win_round(void) const
-//{
-//    mangled_ppc("?get_score_to_win_round@c_game_engine_custom_variant@@UBAJXZ");
-//};
-
-//public: c_game_engine_campaign_variant::c_game_engine_campaign_variant(void)
-//{
-//    mangled_ppc("??0c_game_engine_campaign_variant@@QAA@XZ");
-//};
-
-//public: virtual bool c_game_engine_campaign_variant::can_be_cast_to(enum e_game_engine_type, void const **) const
-//{
-//    mangled_ppc("?can_be_cast_to@c_game_engine_campaign_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z");
-//};
-
-//public: c_game_engine_survival_variant::c_game_engine_survival_variant(void)
-//{
-//    mangled_ppc("??0c_game_engine_survival_variant@@QAA@XZ");
-//};
-
-//public: virtual bool c_game_engine_survival_variant::can_be_cast_to(enum e_game_engine_type, void const **) const
-//{
-//    mangled_ppc("?can_be_cast_to@c_game_engine_survival_variant@@UBA_NW4e_game_engine_type@@PAPBX@Z");
-//};
-
-//public: c_game_engine_respawn_options::c_game_engine_respawn_options(void)
-//{
-//    mangled_ppc("??0c_game_engine_respawn_options@@QAA@XZ");
-//};
-
-//public: c_game_engine_social_options::c_game_engine_social_options(void)
-//{
-//    mangled_ppc("??0c_game_engine_social_options@@QAA@XZ");
-//};
-
-//public: c_game_engine_map_override_options::c_game_engine_map_override_options(void)
-//{
-//    mangled_ppc("??0c_game_engine_map_override_options@@QAA@XZ");
-//};
-
-//public: c_game_engine_team_options::c_game_engine_team_options(void)
-//{
-//    mangled_ppc("??0c_game_engine_team_options@@QAA@XZ");
-//};
-
-//public: c_game_engine_loadout_traits::c_game_engine_loadout_traits(void)
-//{
-//    mangled_ppc("??0c_game_engine_loadout_traits@@QAA@XZ");
-//};
-
-//public: c_player_traits::c_player_traits(void)
-//{
-//    mangled_ppc("??0c_player_traits@@QAA@XZ");
-//};
-
-//public: c_megalogamengine_map_permissions::c_megalogamengine_map_permissions(void)
-//{
-//    mangled_ppc("??0c_megalogamengine_map_permissions@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_survival_round_properties, 3>::s_static_array<struct s_survival_round_properties, 3>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_survival_round_properties@@$02@@QAA@XZ");
-//};
-
-//public: s_survival_bonus_round_properties::s_survival_bonus_round_properties(void)
-//{
-//    mangled_ppc("??0s_survival_bonus_round_properties@@QAA@XZ");
-//};
-
-//public: c_ai_traits::c_ai_traits(void)
-//{
-//    mangled_ppc("??0c_ai_traits@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_custom_skull, 3>::s_static_array<struct s_custom_skull, 3>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_custom_skull@@$02@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_game_engine_team_options_team, 8>::s_static_array<class c_game_engine_team_options_team, 8>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Vc_game_engine_team_options_team@@$07@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_loadout_palette_traits, 6>::s_static_array<class c_loadout_palette_traits, 6>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Vc_loadout_palette_traits@@$05@@QAA@XZ");
-//};
-
-//public: c_player_trait_shield_vitality::c_player_trait_shield_vitality(void)
-//{
-//    mangled_ppc("??0c_player_trait_shield_vitality@@QAA@XZ");
-//};
-
-//public: c_player_trait_weapons::c_player_trait_weapons(void)
-//{
-//    mangled_ppc("??0c_player_trait_weapons@@QAA@XZ");
-//};
-
-//public: c_player_trait_movement::c_player_trait_movement(void)
-//{
-//    mangled_ppc("??0c_player_trait_movement@@QAA@XZ");
-//};
-
-//public: c_player_trait_appearance::c_player_trait_appearance(void)
-//{
-//    mangled_ppc("??0c_player_trait_appearance@@QAA@XZ");
-//};
-
-//public: c_player_trait_sensors::c_player_trait_sensors(void)
-//{
-//    mangled_ppc("??0c_player_trait_sensors@@QAA@XZ");
-//};
-
-//public: s_survival_round_properties::s_survival_round_properties(void)
-//{
-//    mangled_ppc("??0s_survival_round_properties@@QAA@XZ");
-//};
-
-//public: s_survival_wave_properties::s_survival_wave_properties(void)
-//{
-//    mangled_ppc("??0s_survival_wave_properties@@QAA@XZ");
-//};
-
-//public: s_custom_skull::s_custom_skull(void)
-//{
-//    mangled_ppc("??0s_custom_skull@@QAA@XZ");
-//};
-
-//public: c_game_engine_team_options_team::c_game_engine_team_options_team(void)
-//{
-//    mangled_ppc("??0c_game_engine_team_options_team@@QAA@XZ");
-//};
-
-//public: c_loadout_palette_traits::c_loadout_palette_traits(void)
-//{
-//    mangled_ppc("??0c_loadout_palette_traits@@QAA@XZ");
-//};
-
-//public: s_player_trait_shield_vitality::s_player_trait_shield_vitality(void)
-//{
-//    mangled_ppc("??0s_player_trait_shield_vitality@@QAA@XZ");
-//};
-
-//public: s_player_trait_movement::s_player_trait_movement(void)
-//{
-//    mangled_ppc("??0s_player_trait_movement@@QAA@XZ");
-//};
-
-//public: s_player_trait_appearance::s_player_trait_appearance(void)
-//{
-//    mangled_ppc("??0s_player_trait_appearance@@QAA@XZ");
-//};
-
-//public: s_player_trait_sensors::s_player_trait_sensors(void)
-//{
-//    mangled_ppc("??0s_player_trait_sensors@@QAA@XZ");
-//};
-
-//public: s_static_array<class c_loadout_traits, 5>::s_static_array<class c_loadout_traits, 5>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Vc_loadout_traits@@$04@@QAA@XZ");
-//};
-
-//public: c_loadout_traits::c_loadout_traits(void)
-//{
-//    mangled_ppc("??0c_loadout_traits@@QAA@XZ");
-//};
-
-//public: long c_game_variant::get_variant_size_for_game_engine_index(enum e_game_engine_type) const
-//{
-//    mangled_ppc("?get_variant_size_for_game_engine_index@c_game_variant@@QBAJW4e_game_engine_type@@@Z");
-//};
-
-//public: void c_game_variant::set_game_engine_index(enum e_game_engine_type)
-//{
-//    mangled_ppc("?set_game_engine_index@c_game_variant@@QAAXW4e_game_engine_type@@@Z");
-//};
-
-//public: bool c_game_variant::get_rules_are_symmetric(void) const
-//{
-//    mangled_ppc("?get_rules_are_symmetric@c_game_variant@@QBA_NXZ");
-//};
-
-//public: bool c_game_variant::get_integer_game_engine_setting(enum e_game_variant_parameter, long *) const
-//{
-//    mangled_ppc("?get_integer_game_engine_setting@c_game_variant@@QBA_NW4e_game_variant_parameter@@PAJ@Z");
-//};
-
-//public: bool c_game_variant::get_string_id_game_engine_setting(enum e_game_variant_parameter, long *) const
-//{
-//    mangled_ppc("?get_string_id_game_engine_setting@c_game_variant@@QBA_NW4e_game_variant_parameter@@PAJ@Z");
-//};
-
-//public: bool c_game_variant::set_integer_game_engine_setting(enum e_game_variant_parameter, long)
-//{
-//    mangled_ppc("?set_integer_game_engine_setting@c_game_variant@@QAA_NW4e_game_variant_parameter@@J@Z");
-//};
-
-//public: bool c_game_variant::set_string_id_game_engine_setting(enum e_game_variant_parameter, long)
-//{
-//    mangled_ppc("?set_string_id_game_engine_setting@c_game_variant@@QAA_NW4e_game_variant_parameter@@J@Z");
-//};
-
-//public: class c_game_engine_base_variant * c_game_variant::get_active_variant_writeable(void)
-//{
-//    mangled_ppc("?get_active_variant_writeable@c_game_variant@@QAAPAVc_game_engine_base_variant@@XZ");
-//};
-
-//public: bool s_blffile_game_variant::copy_to_and_validate(class c_game_variant *, bool *) const
-//{
-//    mangled_ppc("?copy_to_and_validate@s_blffile_game_variant@@QBA_NPAVc_game_variant@@PA_N@Z");
-//};
-
-//public: void s_blf_chunk_game_variant::encode_from(class c_game_variant const *)
-//{
-//    mangled_ppc("?encode_from@s_blf_chunk_game_variant@@QAAXPBVc_game_variant@@@Z");
-//};
-
-//public: bool s_blf_chunk_game_variant::decode_to(class c_game_variant *) const
-//{
-//    mangled_ppc("?decode_to@s_blf_chunk_game_variant@@QBA_NPAVc_game_variant@@@Z");
-//};
-
-//unsigned __int64 game_variant_get_uid(class c_game_variant const *)
-//{
-//    mangled_ppc("?game_variant_get_uid@@YA_KPBVc_game_variant@@@Z");
-//};
-
-//void game_variant_initialize_built_in_metadata(class c_game_variant *, unsigned __int64)
-//{
-//    mangled_ppc("?game_variant_initialize_built_in_metadata@@YAXPAVc_game_variant@@_K@Z");
-//};
-
-//void game_variant_update_built_in_metadata(class c_game_variant *)
-//{
-//    mangled_ppc("?game_variant_update_built_in_metadata@@YAXPAVc_game_variant@@@Z");
-//};
-
-//void game_variant_update_built_in_localized_metadata(class c_game_variant *)
-//{
-//    mangled_ppc("?game_variant_update_built_in_localized_metadata@@YAXPAVc_game_variant@@@Z");
-//};
-
-//public: class c_game_engine_custom_variant * c_game_variant::get_custom_variant_writeable(void)
-//{
-//    mangled_ppc("?get_custom_variant_writeable@c_game_variant@@QAAPAVc_game_engine_custom_variant@@XZ");
-//};
-
-//bool game_variant_change_custom_variant_type(class c_game_variant const *, enum e_game_engine_type, class c_game_variant *)
-//{
-//    mangled_ppc("?game_variant_change_custom_variant_type@@YA_NPBVc_game_variant@@W4e_game_engine_type@@PAV1@@Z");
-//};
-
-//public: c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_boolean_trait, unsigned char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_boolean_trait@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_infinite_ammo_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_infinite_ammo_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_infinite_ammo_setting@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_equipment_usage_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_equipment_usage_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_equipment_usage_setting@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_vehicle_usage_setting, unsigned char, 0, 9, struct s_default_enum_string_resolver>::c_enum<enum e_vehicle_usage_setting, unsigned char, 0, 9, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_vehicle_usage_setting@@E$0A@$08Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_double_jump_settings, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_double_jump_settings, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_double_jump_settings@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_active_camo_setting, unsigned char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_active_camo_setting, unsigned char, 0, 6, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_active_camo_setting@@E$0A@$05Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_waypoint_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_waypoint_setting, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_waypoint_setting@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_aura_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_aura_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_aura_setting@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_forced_change_color_setting, unsigned char, 0, 14, struct s_default_enum_string_resolver>::c_enum<enum e_forced_change_color_setting, unsigned char, 0, 14, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_forced_change_color_setting@@E$0A@$0O@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_motion_tracker_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_motion_tracker_setting, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_motion_tracker_setting@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_vision, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_vision@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_sound, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_sound@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_luck, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_luck@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_weapon, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_weapon@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_ai_trait_grenade, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ai_trait_grenade@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_game_engine_team_options_designator_switch_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_game_engine_team_options_designator_switch_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_game_engine_team_options_designator_switch_type@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_wave_squad_advance_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_wave_squad_advance_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_wave_squad_advance_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_team_changing_type, short, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_team_changing_type, short, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_team_changing_type@@F$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_team_scoring_method, short, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_team_scoring_method, short, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_team_scoring_method@@F$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: enum e_megalo_game_statistic_sort c_enum_no_init<enum e_megalo_game_statistic_sort, char, -1, 3, struct s_default_enum_string_resolver>::operator enum e_megalo_game_statistic_sort(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@QBA?AW4e_megalo_game_statistic_sort@@XZ");
-//};
-
-//public: enum e_megalo_game_statistic_grouping c_enum_no_init<enum e_megalo_game_statistic_grouping, char, 0, 2, struct s_default_enum_string_resolver>::operator enum e_megalo_game_statistic_grouping(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_megalo_game_statistic_grouping@@XZ");
-//};
-
-//public: c_static_stack<class c_trigger, 320>::c_static_stack<class c_trigger, 320>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_trigger@@$0BEA@@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_condition, 512>::c_static_stack<class c_condition, 512>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_condition@@$0CAA@@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_action, 1024>::c_static_stack<class c_action, 1024>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_action@@$0EAA@@@QAA@XZ");
-//};
-
-//public: long c_static_stack<class c_megalo_game_statistic, 4>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_stack@Vc_megalo_game_statistic@@$03@@QBAJXZ");
-//};
-
-//public: class c_megalo_game_statistic const & c_static_stack<class c_megalo_game_statistic, 4>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Vc_megalo_game_statistic@@$03@@QBAABVc_megalo_game_statistic@@J@Z");
-//};
-
-//public: c_static_stack<class c_megalo_game_statistic, 4>::c_static_stack<class c_megalo_game_statistic, 4>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_megalo_game_statistic@@$03@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_custom_variable_reference, 12>::c_static_stack<class c_custom_variable_reference, 12>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_custom_variable_reference@@$0M@@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_custom_variable_reference, 8>::c_static_stack<class c_custom_variable_reference, 8>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_custom_variable_reference@@$07@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 8>::c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 8>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@$07@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_variable_network_state, unsigned char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_megalo_variable_network_state@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_custom_variable_reference, 4>::c_static_stack<class c_custom_variable_reference, 4>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_custom_variable_reference@@$03@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 4>::c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 4>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@$03@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 2>::c_static_stack<class c_enum<enum e_multiplayer_team_designator, char, -1, 9, struct s_multiplayer_team_designator_string_resolver>, 2>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@V?$c_enum@W4e_multiplayer_team_designator@@D$0?0$08Us_multiplayer_team_designator_string_resolver@@@@$01@@QAA@XZ");
-//};
-
-//public: c_static_stack<struct s_megalogamengine_widget_persistent_state, 4>::c_static_stack<struct s_megalogamengine_widget_persistent_state, 4>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Us_megalogamengine_widget_persistent_state@@$03@@QAA@XZ");
-//};
-
-//public: c_static_stack<class c_object_filter, 16>::c_static_stack<class c_object_filter, 16>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Vc_object_filter@@$0BA@@@QAA@XZ");
-//};
-
-//public: c_static_stack<short, 32>::c_static_stack<short, 32>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@F$0CA@@@QAA@XZ");
-//};
-
-//public: c_static_stack<struct s_player_trait_option, 16>::c_static_stack<struct s_player_trait_option, 16>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Us_player_trait_option@@$0BA@@@QAA@XZ");
-//};
-
-//public: c_static_stack<struct s_user_defined_option, 16>::c_static_stack<struct s_user_defined_option, 16>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Us_user_defined_option@@$0BA@@@QAA@XZ");
-//};
-
-//public: c_enum<enum c_game_engine_sandbox_variant::e_sandbox_edit_mode_settings, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum c_game_engine_sandbox_variant::e_sandbox_edit_mode_settings, char, 0, 2, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_sandbox_edit_mode_settings@c_game_engine_sandbox_variant@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_megalo_game_statistic::c_megalo_game_statistic(void)
-//{
-//    mangled_ppc("??0c_megalo_game_statistic@@QAA@XZ");
-//};
-
-//public: s_megalogamengine_widget_persistent_state::s_megalogamengine_widget_persistent_state(void)
-//{
-//    mangled_ppc("??0s_megalogamengine_widget_persistent_state@@QAA@XZ");
-//};
-
-//public: s_player_trait_option::s_player_trait_option(void)
-//{
-//    mangled_ppc("??0s_player_trait_option@@QAA@XZ");
-//};
-
-//public: s_user_defined_option::s_user_defined_option(void)
-//{
-//    mangled_ppc("??0s_user_defined_option@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_megalo_widget_position, unsigned char, 0, 12, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_widget_position, unsigned char, 0, 12, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_megalo_widget_position@@E$0A@$0M@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_megalo_game_statistic_format, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_game_statistic_format, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_megalo_game_statistic_sort, char, -1, 3, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_game_statistic_sort, char, -1, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_megalo_game_statistic_grouping, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_megalo_game_statistic_grouping, char, 0, 2, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: bool c_static_stack<class c_megalo_game_statistic, 4>::valid(long) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Vc_megalo_game_statistic@@$03@@QBA_NJ@Z");
-//};
-
-//public: c_static_stack<struct s_user_defined_option_value, 8>::c_static_stack<struct s_user_defined_option_value, 8>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Us_user_defined_option_value@@$07@@QAA@XZ");
-//};
-
-//public: bool c_static_stack<class c_megalo_game_statistic, 4>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Vc_megalo_game_statistic@@$03@@QBA_NXZ");
-//};
-
-//public: c_flags<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::c_flags<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_flags<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::c_flags<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_flags<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::c_flags<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@W4e_base_variant_flags@@G$00Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: wchar_t (& c_static_wchar_string<128>::get_buffer(void))[128]
-//{
-//    mangled_ppc("?get_buffer@?$c_static_wchar_string@$0IA@@@QAAAAY0IA@_WXZ");
-//};
-
-//public: bool c_flags_no_init<enum e_game_engine_player_rating_flags, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum e_game_engine_player_rating_flags) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_game_engine_player_rating_flags@@@Z");
-//};
-
-//public: c_big_flags_typed<enum e_game_variant_parameter, 1273>::c_big_flags_typed<enum e_game_variant_parameter, 1273>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags_typed@W4e_game_variant_parameter@@$0EPJ@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@W4e_base_variant_flags@@G$00Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@W4e_base_variant_flags@@G$00Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: static bool c_flags_no_init<enum e_game_engine_player_rating_flags, unsigned char, 1, struct s_default_enum_string_resolver>::valid_bit(enum e_game_engine_player_rating_flags)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_game_engine_player_rating_flags@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_game_engine_player_rating_flags, unsigned char, 1, struct s_default_enum_string_resolver>::flag_size_type(enum e_game_engine_player_rating_flags)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_game_engine_player_rating_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_game_engine_player_rating_flags@@@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_big_flags_typed_no_init@W4e_game_variant_parameter@@$0EPJ@@@QAAXXZ");
-//};
-
-//public: bool c_big_flags_typed_no_init<enum e_game_variant_parameter, 1273>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_big_flags_typed_no_init@W4e_game_variant_parameter@@$0EPJ@@@QBA_NXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@CAEXZ");
-//};
-
-//private: static unsigned short c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_base_variant_flags@@G$00Us_default_enum_string_resolver@@@@CAGXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_survival_wave_flags, unsigned char, 1, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_survival_wave_flags)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_survival_wave_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_survival_wave_flags@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_survival_variant_flags, unsigned char, 5, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_survival_variant_flags)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_survival_variant_flags@@E$04Us_default_enum_string_resolver@@@@CAEW4e_survival_variant_flags@@@Z");
-//};
-
-//private: static unsigned short c_flags_no_init<enum e_base_variant_flags, unsigned short, 1, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_base_variant_flags)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_base_variant_flags@@G$00Us_default_enum_string_resolver@@@@CAGW4e_base_variant_flags@@@Z");
-//};
-

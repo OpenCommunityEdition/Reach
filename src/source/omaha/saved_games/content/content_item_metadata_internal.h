@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\game\megalogamengine\megalogamengine_traits.h"
 #include "omaha\input\controllers.h"
 
 /* ---------- constants */

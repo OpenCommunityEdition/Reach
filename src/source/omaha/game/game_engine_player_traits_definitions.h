@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool postprocess_player_trait_weapons_block(long tag_index, void * data, bool for_editor);
+
 /* ---------- globals */
 
 /* ---------- public code */

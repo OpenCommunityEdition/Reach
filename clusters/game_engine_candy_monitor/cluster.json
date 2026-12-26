@@ -1,0 +1,691 @@
+{
+  "cluster": "game_engine_candy_monitor",
+  "description": "Multiplayer candy monitor: tracks and respawns map variant objects, abandonment timers, quotas and debug dumps (97 functions, 22684B .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_candy_monitor.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_candy_monitor.h"
+  ],
+  "functions": [
+    {
+      "name": "game_engine_register_object",
+      "symbol": "?game_engine_register_object@@YAXJ@Z",
+      "rva": "0x83101fd8",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_unregister_map_variant_object",
+      "symbol": "?game_engine_unregister_map_variant_object@@YAXJ@Z",
+      "rva": "0x83102338",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_unregister_object",
+      "symbol": "?game_engine_unregister_object@@YAXJ@Z",
+      "rva": "0x831023c8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_candy_monitor_prepare_for_promotion_to_simulation_authority",
+      "symbol": "?game_engine_candy_monitor_prepare_for_promotion_to_simulation_authority@@YAXXZ",
+      "rva": "0x83102470",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_candy_monitor_debug_dump_state_to_disk",
+      "symbol": "?game_engine_candy_monitor_debug_dump_state_to_disk@@YAXXZ",
+      "rva": "0x83102540",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "upload_game_engine_candy_monitor_dump_start",
+      "symbol": "?upload_game_engine_candy_monitor_dump_start@@YAJJPAUs_file_reference@@@Z",
+      "rva": "0x83102580",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_candy_monitor_manager_debug_render",
+      "symbol": "?game_engine_candy_monitor_manager_debug_render@@YAXXZ",
+      "rva": "0x831026b0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "initialize@c_candy_spawner",
+      "symbol": "?initialize@c_candy_spawner@@QAAXXZ",
+      "rva": "0x83102760",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "initialize@c_candy_spawner",
+      "symbol": "?initialize@c_candy_spawner@@QAAXJ@Z",
+      "rva": "0x831027b0",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "update@c_candy_spawner",
+      "symbol": "?update@c_candy_spawner@@QAAXXZ",
+      "rva": "0x831029f0",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "respawn_timer_starts_on_disturbance@c_candy_spawner",
+      "symbol": "?respawn_timer_starts_on_disturbance@c_candy_spawner@@QBA_NXZ",
+      "rva": "0x83102ce0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "respawn_timer_starts_on_death@c_candy_spawner",
+      "symbol": "?respawn_timer_starts_on_death@c_candy_spawner@@QBA_NXZ",
+      "rva": "0x83102d10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_last_object_spawned_index@c_candy_spawner",
+      "symbol": "?get_last_object_spawned_index@c_candy_spawner@@QBAJXZ",
+      "rva": "0x83102d40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_respawn_timer_seconds@c_candy_spawner",
+      "symbol": "?get_respawn_timer_seconds@c_candy_spawner@@QBAFXZ",
+      "rva": "0x83102d50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "monitoring_something@c_candy_spawner",
+      "symbol": "?monitoring_something@c_candy_spawner@@QBA_NXZ",
+      "rva": "0x83102d60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_spawned_object_index@c_candy_monitor",
+      "symbol": "?get_spawned_object_index@c_candy_monitor@@QBAJXZ",
+      "rva": "0x83102d98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "disturbed_from_initial_placement@c_candy_monitor",
+      "symbol": "?disturbed_from_initial_placement@c_candy_monitor@@QBA_NXZ",
+      "rva": "0x83102da8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "respawn_timer_update@c_candy_spawner",
+      "symbol": "?respawn_timer_update@c_candy_spawner@@QAAXXZ",
+      "rva": "0x83102db8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "spawn_object@c_candy_spawner",
+      "symbol": "?spawn_object@c_candy_spawner@@QAA_N_N@Z",
+      "rva": "0x83102ec0",
+      "size_bytes": 1332,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "debug_render@c_candy_spawner",
+      "symbol": "?debug_render@c_candy_spawner@@QBAXXZ",
+      "rva": "0x831033f8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "initialize@c_candy_monitor",
+      "symbol": "?initialize@c_candy_monitor@@QAAXJ@Z",
+      "rva": "0x83103518",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "update@c_candy_monitor",
+      "symbol": "?update@c_candy_monitor@@QAAXXZ",
+      "rva": "0x831035b8",
+      "size_bytes": 952,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_abandoned_seconds@c_candy_monitor",
+      "symbol": "?get_abandoned_seconds@c_candy_monitor@@QBAFXZ",
+      "rva": "0x83103970",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "set_disturbed_from_initial_placement@c_candy_monitor",
+      "symbol": "?set_disturbed_from_initial_placement@c_candy_monitor@@QAAX_N@Z",
+      "rva": "0x83103980",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "monitoring_something@c_candy_monitor",
+      "symbol": "?monitoring_something@c_candy_monitor@@QBA_NXZ",
+      "rva": "0x83103998",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "abandoned_timer_update@c_candy_monitor",
+      "symbol": "?abandoned_timer_update@c_candy_monitor@@QAAXXZ",
+      "rva": "0x831039d0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "abandoned_timer_reset@c_candy_monitor",
+      "symbol": "?abandoned_timer_reset@c_candy_monitor@@QAAXXZ",
+      "rva": "0x83103a18",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "delete_object@c_candy_monitor",
+      "symbol": "?delete_object@c_candy_monitor@@QAAX_N@Z",
+      "rva": "0x83103a30",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "debug_render@c_candy_monitor",
+      "symbol": "?debug_render@c_candy_monitor@@QBAXXZ",
+      "rva": "0x83103ba0",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "initialize_for_new_map@c_multiplayer_candy_monitor_manager",
+      "symbol": "?initialize_for_new_map@c_multiplayer_candy_monitor_manager@@QAAXXZ",
+      "rva": "0x83103d38",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "initialize_for_new_round@c_multiplayer_candy_monitor_manager",
+      "symbol": "?initialize_for_new_round@c_multiplayer_candy_monitor_manager@@SAXXZ",
+      "rva": "0x83103dd8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "dispose_from_old_round@c_multiplayer_candy_monitor_manager",
+      "symbol": "?dispose_from_old_round@c_multiplayer_candy_monitor_manager@@QAAXXZ",
+      "rva": "0x83103de0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "map_reset@c_multiplayer_candy_monitor_manager",
+      "symbol": "?map_reset@c_multiplayer_candy_monitor_manager@@QAAXXZ",
+      "rva": "0x83103e38",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "update@c_multiplayer_candy_monitor_manager",
+      "symbol": "?update@c_multiplayer_candy_monitor_manager@@QAAXXZ",
+      "rva": "0x83103f18",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "debug_render@c_multiplayer_candy_monitor_manager",
+      "symbol": "?debug_render@c_multiplayer_candy_monitor_manager@@QAAXXZ",
+      "rva": "0x831040d0",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "monitor_object@c_multiplayer_candy_monitor_manager",
+      "symbol": "?monitor_object@c_multiplayer_candy_monitor_manager@@QAAXJJ@Z",
+      "rva": "0x83104240",
+      "size_bytes": 1464,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "detach_object@c_multiplayer_candy_monitor_manager",
+      "symbol": "?detach_object@c_multiplayer_candy_monitor_manager@@QAAXJ@Z",
+      "rva": "0x831047f8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "set_last_spawned_object_index@c_candy_spawner",
+      "symbol": "?set_last_spawned_object_index@c_candy_spawner@@QAAXJ@Z",
+      "rva": "0x831048e0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_candy_monitor_object_definition_index@c_multiplayer_candy_monitor_manager",
+      "symbol": "?get_candy_monitor_object_definition_index@c_multiplayer_candy_monitor_manager@@SAJJ@Z",
+      "rva": "0x831048f8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_active_object_count@c_multiplayer_candy_monitor_manager",
+      "symbol": "?get_active_object_count@c_multiplayer_candy_monitor_manager@@QAAJJJ@Z",
+      "rva": "0x83104950",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "quotas_permit_spawn@c_multiplayer_candy_monitor_manager",
+      "symbol": "?quotas_permit_spawn@c_multiplayer_candy_monitor_manager@@QAA_NJPA_N@Z",
+      "rva": "0x83104b08",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "try_to_spawn_new_object@c_multiplayer_candy_monitor_manager",
+      "symbol": "?try_to_spawn_new_object@c_multiplayer_candy_monitor_manager@@QAAXJPAVc_candy_spawner@@@Z",
+      "rva": "0x83104c98",
+      "size_bytes": 716,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_map_variant_index@c_candy_spawner",
+      "symbol": "?get_map_variant_index@c_candy_spawner@@QBAFXZ",
+      "rva": "0x83104f68",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "spawner_try_and_get@c_multiplayer_candy_monitor_manager",
+      "symbol": "?spawner_try_and_get@c_multiplayer_candy_monitor_manager@@QAAPAVc_candy_spawner@@J@Z",
+      "rva": "0x83104f80",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "monitor_try_and_get@c_multiplayer_candy_monitor_manager",
+      "symbol": "?monitor_try_and_get@c_multiplayer_candy_monitor_manager@@QAAPAVc_candy_monitor@@J@Z",
+      "rva": "0x83105010",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "debug_dump_state_to_disk@c_multiplayer_candy_monitor_manager",
+      "symbol": "?debug_dump_state_to_disk@c_multiplayer_candy_monitor_manager@@QBAXXZ",
+      "rva": "0x831050c8",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "object_get_respawn_time_seconds",
+      "symbol": "?object_get_respawn_time_seconds@@YAJJ@Z",
+      "rva": "0x831054c0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "scenario_object_get_abandonment_time_seconds",
+      "symbol": "?scenario_object_get_abandonment_time_seconds@@YAJJ@Z",
+      "rva": "0x83105670",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "scenario_object_is_significant",
+      "symbol": "?scenario_object_is_significant@@YA_NW4e_object_type@@J@Z",
+      "rva": "0x831058a8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_object_is_dead",
+      "symbol": "?game_engine_object_is_dead@@YA_NJ@Z",
+      "rva": "0x83105950",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_object_is_item_in_inventory",
+      "symbol": "?game_engine_object_is_item_in_inventory@@YA_NJ@Z",
+      "rva": "0x83105990",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_object_is_vehicle_with_passengers",
+      "symbol": "?game_engine_object_is_vehicle_with_passengers@@YA_NJ@Z",
+      "rva": "0x83105a28",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_object_has_been_disturbed",
+      "symbol": "?game_engine_object_has_been_disturbed@@YA_NJ@Z",
+      "rva": "0x83105ab8",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_object_has_been_abandoned",
+      "symbol": "?game_engine_object_has_been_abandoned@@YA_NJ@Z",
+      "rva": "0x83105cc0",
+      "size_bytes": 1368,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_object_being_used",
+      "symbol": "?game_engine_object_being_used@@YA_NJ@Z",
+      "rva": "0x83106218",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_desires_garbage_collection",
+      "symbol": "?game_engine_desires_garbage_collection@@YA_NXZ",
+      "rva": "0x83106308",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_player_is_nearby",
+      "symbol": "?game_engine_player_is_nearby@@YA_NPBTreal_point3d@@M@Z",
+      "rva": "0x83106378",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_any_player_nearby_and_looking_at_sphere",
+      "symbol": "?game_engine_any_player_nearby_and_looking_at_sphere@@YA_NPBTreal_point3d@@MM@Z",
+      "rva": "0x83106448",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_player_is_looking_at_sphere",
+      "symbol": "?game_engine_player_is_looking_at_sphere@@YA_NJPBTreal_point3d@@M@Z",
+      "rva": "0x83106550",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_vehicle_has_passengers",
+      "symbol": "?game_engine_vehicle_has_passengers@@YA_NJ@Z",
+      "rva": "0x83106688",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "game_engine_object_is_useless_weapon",
+      "symbol": "?game_engine_object_is_useless_weapon@@YA_NJ@Z",
+      "rva": "0x83106740",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Vc_candy_spawner@@$0CML@@@SAJXZ",
+      "rva": "0x831067b8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Vc_candy_monitor@@$0CML@@@SAJXZ",
+      "rva": "0x831067c0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_multiplayer_object_spawn_timer_type@@D$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_multiplayer_object_spawn_timer_type@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_multiplayer_object_spawn_timer_type@@D$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_multiplayer_object_spawn_timer_type@@@Z",
+      "rva": "0x831067c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_candy_spawner_flags@c_candy_spawner@@D$03Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x831067f8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_candy_spawner_flags@c_candy_spawner@@D$03Us_default_enum_string_resolver@@@@QBA_NW4e_candy_spawner_flags@c_candy_spawner@@@Z",
+      "rva": "0x83106810",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_candy_spawner_flags@c_candy_spawner@@D$03Us_default_enum_string_resolver@@@@QAAXW4e_candy_spawner_flags@c_candy_spawner@@_N@Z",
+      "rva": "0x831068c8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_candy_spawner@@$0CML@@@QAAAAVc_candy_spawner@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_candy_spawner@@$0CML@@@QAAAAVc_candy_spawner@@J@Z",
+      "rva": "0x831069a8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_candy_monitor@@$0CML@@@QAAAAVc_candy_monitor@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_candy_monitor@@$0CML@@@QAAAAVc_candy_monitor@@J@Z",
+      "rva": "0x83106a30",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_candy_spawner@@$0CML@@@QBAABVc_candy_spawner@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_candy_spawner@@$0CML@@@QBAABVc_candy_spawner@@J@Z",
+      "rva": "0x83106ab8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Vc_candy_monitor@@$0CML@@@QBAABVc_candy_monitor@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Vc_candy_monitor@@$0CML@@@QBAABVc_candy_monitor@@J@Z",
+      "rva": "0x83106b40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_candy_spawner_flags@c_candy_spawner@@D$03Us_default_enum_string_resolver@@@@SA_NW4e_candy_spawner_flags@c_candy_spawner@@@Z",
+      "rva": "0x83106bc8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_candy_spawner_flags@c_candy_spawner@@D$03Us_default_enum_string_resolver@@@@CADW4e_candy_spawner_flags@c_candy_spawner@@@Z",
+      "rva": "0x83106c10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Vc_candy_spawner@@$0CML@@@SA_NJ@Z",
+      "rva": "0x83106c30",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Vc_candy_monitor@@$0CML@@@SA_NJ@Z",
+      "rva": "0x83106c70",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f79578",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f795a8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f79648",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f79678",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f79858",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f79870",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f79bf0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f79d20",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f79d38",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f79da8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f79e70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f79eb0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f79ee0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f79f10",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f7a078",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f7a0a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f7a0d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f7a108",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f7a138",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f7a168",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f7a198",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84f7a1c8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_engine_candy_monitor.cpp"
+    }
+  ]
+}

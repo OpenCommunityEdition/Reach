@@ -74,6 +74,14 @@ struct tag_iterator
     unsigned long key_group_tag;
 };
 
+class c_tag_index
+{
+public:
+    c_tag_index(long index);
+
+    long m_index;
+};
+
 /* ---------- prototypes */
 
 extern s_tag_group const * tag_get_group(long tag_index);
@@ -87,6 +95,7 @@ extern void tag_groups_clear_changes(enum e_tag_reload_stage reload_stage);
 extern void * tag_get(unsigned long group_tag, long tag_index);
 extern long tag_load(unsigned long group_tag, char const * name, unsigned long flags);
 extern unsigned long tag_get_group_tag(long tag_index);
+extern bool tag_has_changed(long tag_index);
 extern bool reference_is_valid(s_tag_reference const * reference);
 extern void tag_block_initialize(s_tag_block * block, s_tag_block_definition const * definition);
 extern s_tag_group const * tag_group_get(unsigned long group_tag);
@@ -131,6 +140,13 @@ extern void verify_block_field_definitions(s_tag_block_definition * block_defini
 extern bool reference_points_somewhere(s_tag_reference const * reference);
 extern void tag_reference_copy(s_tag_reference const * source_reference, s_tag_reference * destination_reference);
 extern bool tag_rename(long tag_index, char const * name);
+extern long tag_new(unsigned long group_tag, char const * name);
+extern long tag_new_explicit(unsigned long group_tag, char const * name, unsigned long flags);
+extern bool tag_exists(unsigned long group_tag, char const * name);
+extern bool tag_is_editing(long tag_index);
+extern void tag_reference_set(s_tag_reference * reference, unsigned long group_tag, char const * name);
+extern bool resolve_tag_reference(s_tag_reference * reference);
+extern bool resolve_tag_reference_tracked(long tag_index, s_tag_reference * reference);
 
 /* ---------- globals */
 

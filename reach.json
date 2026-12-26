@@ -6,9 +6,9 @@
   "target_map": "orig/tag_debug_untracked_jul_11_2011/halo3_tag_debug.map",
   "target_map_sha256": "4dd6faf6c1bde14cc0c72a6f123313b734dcab3b1ea25443b2fb57593f11cc34",
   "symbols_txt": "config/tag_debug_untracked_jul_11_2011/symbols.txt",
-  "symbols_txt_sha256": "e8d1e19d957a970d485cecf44ddf23a5c3bef4953d6375b753eec83e2a7bd53c",
+  "symbols_txt_sha256": "934b77e2e3b5dcf14d9c2bda1e6bfb32db1eab458e5e224a3285e1a86fd22b30",
   "splits_txt": "config/tag_debug_untracked_jul_11_2011/splits.txt",
-  "splits_txt_sha256": "6be25f840f8bedf8b9e6783c8e8ee9e12f27ba1db24d2b39ed7ef70831c6fd7c",
+  "splits_txt_sha256": "c4b97b564b289a60b818c31110ef8cee6ec475b5fea10eb0347be56beb65a447",
   "toolchain": {
     "xdk_dir": "XDK/9328",
     "cl_exe": "XDK/9328/bin/win32/cl.exe",

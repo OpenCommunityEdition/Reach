@@ -230,6 +230,8 @@ extern void set_team_for_player(long player_index, e_multiplayer_team_designator
 extern void get_team_designator_color(e_multiplayer_team_designator team_designator, union rgb_color * color);
 extern e_multiplayer_team_designator team_index_to_team_designator(e_multiplayer_team team_index);
 extern bool megalogamengine_initialize_for_new_script(void);
+extern long get_device_index_from_object_reference(class c_object_reference const * object_reference);
+extern void execute_megalo_chud_message(struct s_simulation_event_megalo_chud_message_data const * message_data);
 
 /* ---------- globals */
 

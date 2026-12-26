@@ -21,6 +21,8 @@ extern void main_render_pregame(e_main_pregame_frame frame, char const * status_
 
 /* ---------- globals */
 
+extern long debug_force_player_view_count;
+
 /* ---------- public code */
 
 #endif // __MAIN_RENDER_H__

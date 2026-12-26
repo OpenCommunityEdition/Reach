@@ -87,6 +87,15 @@ extern bool game_engine_in_round(void);
 extern bool game_engine_player_is_being_respawned(long player_index);
 extern bool game_engine_adjust_player_score(long player_index, long score_delta);
 extern void game_engine_get_universal_string(long string_index, class c_static_wchar_string<256> * string);
+class c_game_statborg;
+enum e_multiplayer_team;
+enum e_multiplayer_team_designator;
+
+extern c_game_statborg * game_engine_get_statborg(void);
+extern e_multiplayer_team_designator game_engine_get_player_team_designator(long player_index);
+extern bool game_engine_adjust_player_score(long player_index, long adjustment);
+extern long game_engine_get_player_place(long player_index);
+extern long game_engine_get_team_place(e_multiplayer_team team_index);
 
 /* ---------- globals */
 

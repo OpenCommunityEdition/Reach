@@ -98,7 +98,6 @@ public:
     void encode(c_bitstream * packet) const;
     void decode(c_bitstream * packet);
 
-private:
     c_enum<e_megalo_widget_position, unsigned char, _megalo_widget_position_0, k_megalo_widget_position_count> m_position; // 0x0
     c_flags_no_init<long, unsigned long, 16> m_player_visibility; // 0x4
     c_dynamic_string m_label; // 0x8

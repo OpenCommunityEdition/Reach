@@ -33,6 +33,7 @@ enum
     _string_id_sudden_death = 0x12000B,
     _string_id_gui_forge_object_menu = 0x204B9,
     _string_id_gui_forge_tools_menu = 0x204FD,
+    _string_id_scenario_interpolator1 = 0x2A5,
 };
 
 /* ---------- definitions */

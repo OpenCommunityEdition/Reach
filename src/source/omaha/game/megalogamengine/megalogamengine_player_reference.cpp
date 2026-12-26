@@ -1,6 +1,21 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\megalogamengine\\megalogamengine_player_reference.cpp"
+
 /* ---------- headers */
 
 #include "omaha\game\megalogamengine\megalogamengine_player_reference.h"
+
+#include "blamlib\megalogamengine.h"
+#include "networkinglib\simulation_game_action_megalo.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game.h"
+#include "omaha\game\game_engine_megalo.h"
+#include "omaha\game\megalogamengine\megalogamengine_internal.h"
+#include "omaha\game\megalogamengine\megalogamengine_object_data.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\game\players.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -12,152 +27,209 @@
 
 /* ---------- public code */
 
+long c_player_reference::get_player_index(void) const
+{
+    long player_index = NONE;
+    switch (m_type)
+    {
+    case _player_reference_type_explicit_player:
+        player_index = m_explicit_player.get_player_index();
+        break;
+    case _player_reference_type_player_variable:
+        {
+            long base_player_index = m_explicit_player.get_player_index();
+            if (base_player_index != NONE)
+            {
+                player_index = get_custom_game_engine_globals()->get_player_data(base_player_index)->m_variables.get_player_variable(m_variable_index);
+            }
+        }
+        break;
+    case _player_reference_type_object_variable:
+        {
+            long base_object_index = m_explicit_object.get_object_index();
+            s_megalo_object_datum * megalo_object = megalo_object_datum_get(base_object_index, false);
+            if (megalo_object)
+            {
+                player_index = megalo_object->m_variables.get_player_variable(m_variable_index);
+            }
+        }
+        break;
+    case _player_reference_type_team_variable:
+        {
+            e_multiplayer_team_designator base_team_designator = m_explicit_team.get_team_designator();
+            if (base_team_designator != _multiplayer_team_designator_none)
+            {
+                player_index = get_custom_game_engine_globals()->get_team_data(base_team_designator)->m_variables.get_player_variable(m_variable_index);
+            }
+        }
+        break;
+    }
+    return player_index;
+}
+
+void c_player_reference::set_value(long player_index) const
+{
+#line 76
+    assert_tag_debug_untracked_jul_11_2011(76, is_writeable());
+    assert_tag_debug_untracked_jul_11_2011(77, game_is_authoritative() || !is_networked(get_custom_game_engine_definition()));
+    switch (m_type)
+    {
+    case _player_reference_type_explicit_player:
+        m_explicit_player.set_value(player_index);
+        break;
+    case _player_reference_type_player_variable:
+        {
+            long base_player_index = m_explicit_player.get_player_index();
+            if (base_player_index != NONE)
+            {
+                get_custom_game_engine_globals()->get_player_data(base_player_index)->m_variables.set_player_variable(m_variable_index, player_index);
+                simulation_update_game_engine_player_megalo_variable(base_player_index, _variable_type_player, m_variable_index);
+            }
+        }
+        break;
+    case _player_reference_type_object_variable:
+        {
+            long base_object_index = m_explicit_object.get_object_index();
+            s_megalo_object_datum * megalo_object = megalo_object_datum_get(base_object_index, true);
+            if (megalo_object)
+            {
+                megalo_object->m_variables.set_player_variable(m_variable_index, player_index);
+                simulation_update_object_megalo_variable(base_object_index, megalo_object, _variable_type_player, m_variable_index);
+            }
+        }
+        break;
+    case _player_reference_type_team_variable:
+        {
+            e_multiplayer_team_designator base_team_designator = m_explicit_team.get_team_designator();
+            if (base_team_designator != _multiplayer_team_designator_none)
+            {
+                get_custom_game_engine_globals()->get_team_data(base_team_designator)->m_variables.set_player_variable(m_variable_index, player_index);
+                simulation_update_team_megalo_variable(base_team_designator, _variable_type_player, m_variable_index);
+            }
+        }
+        break;
+    }
+}
+
+bool c_player_reference::resolve_references(void)
+{
+    long player_index = get_player_index();
+    bool changed = m_type != _player_reference_type_explicit_player || !m_explicit_player.is_absolute_player_index();
+    m_type = _player_reference_type_explicit_player;
+    m_explicit_player.initialize_from_absolute_player_index(DATUM_INDEX_TO_ABSOLUTE_INDEX(player_index));
+    m_variable_index = static_cast<unsigned char>(NONE);
+    return changed;
+}
+
+bool c_player_reference::is_writeable(void) const
+{
+    return m_type != _player_reference_type_explicit_player || m_explicit_player.is_writeable();
+}
+
+bool c_player_reference::is_networked(s_custom_game_engine_definition const * definition) const
+{
+    bool networked = false;
+    switch (m_type)
+    {
+    case _player_reference_type_explicit_player:
+        networked = m_explicit_player.is_networked(definition);
+        break;
+    case _player_reference_type_player_variable:
+        networked = definition->m_player_variables.get_variable_network_state(_variable_type_player, m_variable_index) != _megalo_variable_network_state_0;
+        break;
+    case _player_reference_type_object_variable:
+        networked = definition->m_object_variables.get_variable_network_state(_variable_type_player, m_variable_index) != _megalo_variable_network_state_0;
+        break;
+    case _player_reference_type_team_variable:
+        networked = definition->m_team_variables.get_variable_network_state(_variable_type_player, m_variable_index) != _megalo_variable_network_state_0;
+        break;
+    }
+    return networked;
+}
+
+void c_player_reference::initialize_from_global_variable(long variable_index)
+{
+    m_type = _player_reference_type_explicit_player;
+    m_variable_index = 0;
+    m_explicit_player.initialize_from_global_variable(variable_index);
+}
+
+bool c_player_reference::operator==(c_player_reference const & other) const
+{
+    bool equal = m_type == other.m_type;
+    if (equal)
+    {
+        switch (m_type)
+        {
+        case _player_reference_type_explicit_player:
+            equal = m_explicit_player == other.m_explicit_player;
+            break;
+        case _player_reference_type_player_variable:
+            equal = m_explicit_player == other.m_explicit_player &&
+                m_variable_index == other.m_variable_index;
+            break;
+        case _player_reference_type_object_variable:
+            equal = m_explicit_object == other.m_explicit_object &&
+                m_variable_index == other.m_variable_index;
+            break;
+        case _player_reference_type_team_variable:
+            equal = m_explicit_team == other.m_explicit_team &&
+                m_variable_index == other.m_variable_index;
+            break;
+        }
+    }
+    return equal;
+}
+
+bool c_player_reference::operator!=(c_player_reference const & other) const
+{
+    return !(*this == other);
+}
+
+void c_player_reference::encode(c_bitstream * packet) const
+{
+    packet->write_enum("type", m_type);
+    switch (m_type)
+    {
+    case _player_reference_type_explicit_player:
+        m_explicit_player.encode(packet);
+        break;
+    case _player_reference_type_player_variable:
+        m_explicit_player.encode(packet);
+        packet->write_integer("variable-index", m_variable_index, BITSTREAM_BIT_COUNT_FOR_MAX(s_player_variable_traits::k_number_of_player_variables));
+        break;
+    case _player_reference_type_object_variable:
+        m_explicit_object.encode(packet);
+        packet->write_integer("variable-index", m_variable_index, BITSTREAM_BIT_COUNT_FOR_MAX(s_object_variable_traits::k_number_of_player_variables));
+        break;
+    case _player_reference_type_team_variable:
+        m_explicit_team.encode(packet);
+        packet->write_integer("variable-index", m_variable_index, BITSTREAM_BIT_COUNT_FOR_MAX(s_team_variable_traits::k_number_of_player_variables));
+        break;
+    }
+}
+
+void c_player_reference::decode(c_bitstream * packet)
+{
+    packet->read_enum("type", &m_type);
+    switch (m_type)
+    {
+    case _player_reference_type_explicit_player:
+        m_explicit_player.decode(packet);
+        break;
+    case _player_reference_type_player_variable:
+        m_explicit_player.decode(packet);
+        m_variable_index = static_cast<unsigned char>(packet->read_integer("variable-index", BITSTREAM_BIT_COUNT_FOR_MAX(s_player_variable_traits::k_number_of_player_variables)));
+        break;
+    case _player_reference_type_object_variable:
+        m_explicit_object.decode(packet);
+        m_variable_index = static_cast<unsigned char>(packet->read_integer("variable-index", BITSTREAM_BIT_COUNT_FOR_MAX(s_object_variable_traits::k_number_of_player_variables)));
+        break;
+    case _player_reference_type_team_variable:
+        m_explicit_team.decode(packet);
+        m_variable_index = static_cast<unsigned char>(packet->read_integer("variable-index", BITSTREAM_BIT_COUNT_FOR_MAX(s_team_variable_traits::k_number_of_player_variables)));
+        break;
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: long c_player_reference::get_player_index(void) const;
-// public: void c_player_reference::set_value(long) const;
-// public: bool c_player_reference::resolve_references(void);
-// public: bool c_explicit_player::is_absolute_player_index(void) const;
-// public: bool c_player_reference::is_writeable(void) const;
-// public: bool c_player_reference::is_networked(struct s_custom_game_engine_definition const *) const;
-// public: void c_player_reference::initialize_from_global_variable(long);
-// public: bool c_player_reference::operator==(class c_player_reference const &) const;
-// public: bool c_player_reference::operator!=(class c_player_reference const &) const;
-// public: void c_player_reference::encode(class c_bitstream *) const;
-// public: void c_player_reference::decode(class c_bitstream *);
-// public: class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> & c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator=(enum c_player_reference::e_player_reference_type);
-// public: enum c_player_reference::e_player_reference_type c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_player_reference::e_player_reference_type(void) const;
-// public: bool c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator==(enum c_player_reference::e_player_reference_type) const;
-// public: void s_variable_values<struct s_object_variable_traits>::set_player_variable(long, long);
-// public: void s_variable_values<struct s_player_variable_traits>::set_player_variable(long, long);
-// public: void s_variable_values<struct s_team_variable_traits>::set_player_variable(long, long);
-// public: void c_bitstream::write_enum<class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::read_enum<class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: void c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::set_raw_value(unsigned char);
-// long required_encoding_bits_for_enum<class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>);
-// public: static enum c_player_reference::e_player_reference_type c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static unsigned char c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
-
-//public: long c_player_reference::get_player_index(void) const
-//{
-//    mangled_ppc("?get_player_index@c_player_reference@@QBAJXZ");
-//};
-
-//public: void c_player_reference::set_value(long) const
-//{
-//    mangled_ppc("?set_value@c_player_reference@@QBAXJ@Z");
-//};
-
-//public: bool c_player_reference::resolve_references(void)
-//{
-//    mangled_ppc("?resolve_references@c_player_reference@@QAA_NXZ");
-//};
-
-//public: bool c_explicit_player::is_absolute_player_index(void) const
-//{
-//    mangled_ppc("?is_absolute_player_index@c_explicit_player@@QBA_NXZ");
-//};
-
-//public: bool c_player_reference::is_writeable(void) const
-//{
-//    mangled_ppc("?is_writeable@c_player_reference@@QBA_NXZ");
-//};
-
-//public: bool c_player_reference::is_networked(struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?is_networked@c_player_reference@@QBA_NPBUs_custom_game_engine_definition@@@Z");
-//};
-
-//public: void c_player_reference::initialize_from_global_variable(long)
-//{
-//    mangled_ppc("?initialize_from_global_variable@c_player_reference@@QAAXJ@Z");
-//};
-
-//public: bool c_player_reference::operator==(class c_player_reference const &) const
-//{
-//    mangled_ppc("??8c_player_reference@@QBA_NABV0@@Z");
-//};
-
-//public: bool c_player_reference::operator!=(class c_player_reference const &) const
-//{
-//    mangled_ppc("??9c_player_reference@@QBA_NABV0@@Z");
-//};
-
-//public: void c_player_reference::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_player_reference@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void c_player_reference::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_player_reference@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> & c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator=(enum c_player_reference::e_player_reference_type)
-//{
-//    mangled_ppc("??4?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@QAAAAV0@W4e_player_reference_type@c_player_reference@@@Z");
-//};
-
-//public: enum c_player_reference::e_player_reference_type c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_player_reference::e_player_reference_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_player_reference_type@c_player_reference@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator==(enum c_player_reference::e_player_reference_type) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_player_reference_type@c_player_reference@@@Z");
-//};
-
-//public: void s_variable_values<struct s_object_variable_traits>::set_player_variable(long, long)
-//{
-//    mangled_ppc("?set_player_variable@?$s_variable_values@Us_object_variable_traits@@@@QAAXJJ@Z");
-//};
-
-//public: void s_variable_values<struct s_player_variable_traits>::set_player_variable(long, long)
-//{
-//    mangled_ppc("?set_player_variable@?$s_variable_values@Us_player_variable_traits@@@@QAAXJJ@Z");
-//};
-
-//public: void s_variable_values<struct s_team_variable_traits>::set_player_variable(long, long)
-//{
-//    mangled_ppc("?set_player_variable@?$s_variable_values@Us_team_variable_traits@@@@QAAXJJ@Z");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> >(char const *, class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::set_raw_value(unsigned char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@QAAXE@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver> >(class c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@@@YAJV?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static enum c_player_reference::e_player_reference_type c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_player_reference_type@c_player_reference@@H@Z");
-//};
-
-//public: static unsigned char c_enum_no_init<enum c_player_reference::e_player_reference_type, unsigned char, 0, 4, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_player_reference_type@c_player_reference@@E$0A@$03Us_default_enum_string_resolver@@@@SAEK@Z");
-//};
-

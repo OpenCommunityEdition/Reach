@@ -75,7 +75,10 @@ public:
     bool operator==(c_global_material_type const & material_type) const;
     bool operator!=(c_global_material_type const & material_type) const;
     bool valid(void) const;
-    short get_raw_material_index(void) const;
+    short get_raw_material_index(void) const
+    {
+        return m_index;
+    }
     void set_raw_material_index(s_game_globals const * game_globals, short material_index);
     s_global_material_definition * get_material(s_game_globals const * game_globals) const;
 

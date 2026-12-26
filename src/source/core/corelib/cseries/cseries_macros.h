@@ -28,6 +28,12 @@
 #ifndef BYTE_MAX
 #define BYTE_MAX 255
 #endif
+#ifndef MASK
+#define MASK(count) ((1 << (count)) - 1)
+#endif
+#ifndef MAX_COUNT_WITH_BITS
+#define MAX_COUNT_WITH_BITS(bits) (1 << (bits))
+#endif
 #ifndef SHORT_BITS
 #define SHORT_BITS 16
 #endif

@@ -69,6 +69,7 @@ public:
     bool entity_is_required_to_join(long entity_index) const;
     void event_reference_add(long entity_index, c_replication_outgoing_event const * event);
     void event_reference_remove(long entity_index, c_replication_outgoing_event const * event);
+    void entity_capture_creation_data(long entity_index);
 };
 
 /* ---------- prototypes */

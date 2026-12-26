@@ -27,6 +27,7 @@ enum e_object_data_flags
     _object_static_pathfinding_bit = 21,
     _object_attached_to_early_mover_bit = 25,
     _object_hidden_bit = 0,
+    _object_created_with_parent_bit = 25,
     _object_has_havok_component_bit = 29,
     _object_can_be_laser_designated_bit = 31,
     k_object_data_flag_count = 32,
@@ -66,6 +67,12 @@ enum e_object_header_flags
     _object_header_active_bit = 0,
     _object_header_connected_to_map_bit = 1,
     _object_header_being_deleted_bit = 5,
+};
+
+enum e_object_recycling_flags
+{
+    _object_recycling_candidate_bit = 1,
+    k_object_recycling_flag_count = 6
 };
 
 struct s_object_data_flags_string_resolver;
@@ -122,7 +129,8 @@ struct s_object_data
             long next_object_index;
             long first_child_object_index;
             long parent_object_index;
-            unsigned char pad_18[0x02];
+            unsigned char parent_node_index; // 0x18
+            unsigned char pad_19[0x1A - 0x19];
             short scenario_datum_index; // 0x1A
             short map_variant_index;
             unsigned char pad_1E[0x02];
@@ -157,7 +165,9 @@ struct s_object_data
     float maximum_shield_vitality; // 0x114
     unsigned char pad118[0x13C - 0x118];
     c_flags_no_init<e_object_damage_flags, unsigned long, k_object_damage_flag_count> damage_flags;
-    unsigned char pad140[0x24];
+    unsigned char pad140[0x147 - 0x140];
+    c_flags_no_init<e_object_recycling_flags, unsigned char, k_object_recycling_flag_count> recycling_flags; // 0x147
+    unsigned char pad148[0x164 - 0x148];
     long sync_action_name; // 0x164
     unsigned char pad168[0x0C];
     object_header_block_reference node_orientations;
@@ -315,7 +325,10 @@ struct s_object_definition
     unsigned char pad2[0x08 - 0x02];
     float bounding_radius; // 0x8
     vector3d bounding_offset; // 0xC
-    unsigned char pad18[0x60 - 0x18];
+    float acceleration_scale; // 0x18
+    float acceleration_scale_horizontal; // 0x1C
+    float acceleration_scale_vertical; // 0x20
+    unsigned char pad24[0x60 - 0x24];
     long default_variant_name; // 0x60
     unsigned char pad64[0x70 - 0x64];
     long model_definition_index;
@@ -482,5 +495,23 @@ extern float object_get_shield_vitality(long object_index);
 extern float object_get_maximum_shield_vitality(long object_index, bool ignore_scaling);
 extern short object_get_shield_stun_ticks(long object_index);
 extern float object_get_damage_points(long object_index, float body_damage, float shield_damage, bool ignore_scaling);
+extern void object_attach_simulation_object_glue(long object_index, long simulation_object_glue_index);
+extern void object_detach_simulation_object_glue(long object_index, long simulation_object_glue_index);
+extern void object_debug_teleport(long object_index, real_point3d const * position);
+extern void object_multiplayer_properties_updated_for_networking(long object_index, bool * properties_updated);
+
+template<typename t_functor>
+void object_functor_apply_recursive(t_functor functor, long object_index)
+{
+    object_datum const * object = static_cast<object_datum const *>(object_get_and_verify_type(object_index, NONE));
+    long child_object_index = object->object.first_child_object_index;
+    functor(object_index);
+    while (child_object_index != NONE)
+    {
+        object_datum const * child_object = static_cast<object_datum const *>(object_get_and_verify_type(child_object_index, NONE));
+        object_functor_apply_recursive(functor, child_object_index);
+        child_object_index = child_object->object.next_object_index;
+    }
+}
 
 #endif // __OBJECTS_H__

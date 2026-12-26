@@ -261,6 +261,8 @@ extern long get_player_action_control_context_identifier_bits(void);
 extern long player_index_from_unit_index(long unit_index);
 extern long player_try_and_get_player_index_from_absolute_player_index(long absolute_player_index);
 extern void player_increment_control_context(long player_index);
+extern void player_died(long player_index);
+extern bool player_spawn(long player_index, real_point3d const * position, float const * facing);
 extern bool player_is_local(long player_index);
 extern void player_set_facing(long player_index, vector3d const * facing);
 extern void player_set_unit_index(long player_index, long unit_index);

@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    ITEM_DEFINITION_TAG = 'item',
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

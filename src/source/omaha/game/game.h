@@ -62,6 +62,8 @@ extern bool game_skull_is_active(e_game_skulls skull);
 extern void game_set_active_skulls(c_flags<e_game_skulls, unsigned long, 17> const & active_skulls);
 extern c_flags<e_game_skulls, unsigned long, 17> game_get_active_skulls(void);
 
+extern bool game_is_available(void);
+
 /* ---------- globals */
 
 extern char const * global_campaign_difficulty_level_names[];

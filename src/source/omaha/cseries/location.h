@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\cseries.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -44,5 +46,11 @@ extern s_portal_reference const * portal_reference_set(s_portal_reference * port
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline s_location * location_invalidate(s_location * location)
+{
+    location->cluster_reference.packed_value = NONE;
+    return location;
+}
 
 #endif // __LOCATION_H__

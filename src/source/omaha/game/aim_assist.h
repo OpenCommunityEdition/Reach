@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\game\aim_target.h"
+#include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
@@ -22,8 +23,11 @@ enum e_aim_assist_targeting_result_flags
 struct s_aim_assist_targeting_result
 {
     c_aim_target_object target; // 0x0
-    unsigned long m_data_0C[(0x24 - 0x0C) / 4];
-    c_flags_no_init<e_aim_assist_targeting_result_flags, unsigned char, k_aim_assist_targeting_result_flag_count> flags; // 0x24
+    long m_unknown_0C;
+    float primary_autoaim_level; // 0x10
+    float secondary_autoaim_level; // 0x14
+    vector3d lead_vector; // 0x18
+    c_flags<e_aim_assist_targeting_result_flags, unsigned char, k_aim_assist_targeting_result_flag_count> flags; // 0x24
 };
 
 /* ---------- prototypes */

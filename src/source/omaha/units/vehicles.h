@@ -48,4 +48,6 @@ extern bool vehicle_get_auto_turret_damage_owner(long object_index, s_damage_own
 extern long vehicle_unit_occupant(long vehicle_index, long * unit_index, bool include_passengers, bool include_children);
 extern void vehicle_eject_all_players(long vehicle_index);
 
+extern long vehicle_get_ultimate_parent(long vehicle_index);
+
 #endif // __VEHICLES_H__

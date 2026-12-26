@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum e_simulation_device_update_flag
+{
+    _simulation_device_update_first_bit = 17,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */

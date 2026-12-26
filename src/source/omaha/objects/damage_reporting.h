@@ -17,6 +17,7 @@ enum e_damage_reporting_type
     _damage_reporting_type_falling = 42,
     _damage_reporting_type_energy_blade = 21,
     _damage_reporting_type_collision_damage = 42,
+    _damage_reporting_type_melee = 43,
     _damage_reporting_type_bomb_explosion = 48,
     _damage_reporting_type_teleporter = 50,
     k_damage_reporting_type_count = 82
@@ -64,5 +65,15 @@ extern e_damage_reporting_breakdown_type damage_reporting_get_breakdown_type(e_d
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline s_damage_reporting_info::s_damage_reporting_info(void)
+{
+}
+
+inline void damage_reporting_info_build(s_damage_reporting_info * damage_reporting_info, e_damage_reporting_type type, e_damage_reporting_modifier modifier)
+{
+    damage_reporting_info->type = type;
+    damage_reporting_info->modifier = modifier;
+}
 
 #endif // __DAMAGE_REPORTING_H__

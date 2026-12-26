@@ -8,6 +8,13 @@
 #include "omaha\memory\static_arrays.h"
 #include "omaha\objects\multiplayer_game_objects_boundary.h"
 #include <string.h>
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\datatypes\static_array.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\scenario\\scenario_map_variant.h"
 
 /* ---------- constants */
 
@@ -41,6 +48,12 @@ enum e_simulation_map_variant_update_flags
     _simulation_map_variant_update_position_bit = 1,
     _simulation_map_variant_update_object_bit = 2,
     k_simulation_map_variant_update_flag_count
+};
+
+enum
+{
+    k_number_of_map_variant_simulation_entities = 31,
+    k_number_of_map_variant_slots_per_simulation_entity = 21,
 };
 
 /* ---------- definitions */
@@ -116,7 +129,6 @@ public:
     void recalculate_budget(void);
     void recalculate_quota(long quota_index, bool adjust_maximum);
     void set_client_spent_budget(long spent_budget);
-    long get_chunk_simulation_object_glue_index(long chunk_index);
     void show_helpers(bool show);
 
     bool is_showing_helpers(void)
@@ -125,6 +137,18 @@ public:
     }
     long find_megalo_label_string(char const * label_string);
 
+    void set_chunk_simulation_object_glue_index(long chunk, long simulation_object_glue_index)
+    {
+        assert_tag_debug_untracked_jul_11_2011(329, VALID_INDEX(chunk, k_number_of_map_variant_simulation_entities));
+        m_chunk_simulation_object_glue_indices[chunk] = simulation_object_glue_index;
+    }
+
+    long get_chunk_simulation_object_glue_index(long chunk)
+    {
+        assert_tag_debug_untracked_jul_11_2011(330, VALID_INDEX(chunk, k_number_of_map_variant_simulation_entities));
+        return m_chunk_simulation_object_glue_indices[chunk];
+    }
+
 private:
     unsigned char m_data_00[0x2B0];
     short m_version;
@@ -132,7 +156,8 @@ private:
     e_map_id m_map_id;
     unsigned char m_data_2B8[0x2D8 - 0x2B8];
     bool m_showing_helpers; // 0x2D8
-    unsigned char m_data_2D9[0xD9AC - 0x2D9];
+    unsigned char m_data_2D9[0xD930 - 0x2D9];
+    s_static_array<long, k_number_of_map_variant_simulation_entities> m_chunk_simulation_object_glue_indices; // 0xD930
 };
 
 struct s_variant_multiplayer_object_properties_definition
@@ -198,5 +223,7 @@ inline e_map_id c_map_variant::get_map_id(void) const
 {
     return m_map_id;
 }
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __SCENARIO_MAP_VARIANT_H__

@@ -63,6 +63,7 @@ extern void wchar_string_to_ascii_string(wchar_t const * source, char * destinat
 extern void string_replace_character(char * string, char find, char replace);
 extern bool string_is_not_empty(char const * string);
 
+
 /* ---------- globals */
 
 /* ---------- public code */

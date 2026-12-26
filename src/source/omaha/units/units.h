@@ -7,6 +7,7 @@
 #include "omaha\game\game_allegiance.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\objects\damage_reporting.h"
 
 /* ---------- constants */
 
@@ -99,6 +100,22 @@ struct s_unit_weapon_set
     char weapon_indices[k_unit_weapon_set_count];
 };
 
+enum
+{
+    k_maximum_weapon_objects_per_unit = 4,
+    k_recent_damage_sources_per_unit = 4
+};
+
+struct s_unit_recent_damage_source
+{
+    long game_time; // 0x0
+    float body_damage; // 0x4
+    float shield_damage; // 0x8
+    long object_index; // 0xC
+    long player_index; // 0x10
+    s_damage_reporting_info damage_reporting_info; // 0x14
+}; // 0x18
+
 struct s_unit_data
 {
     unsigned char pad_1B8[0x1BC - 0x1B8];
@@ -116,23 +133,36 @@ struct s_unit_data
     unsigned char pad_1F0[0x208 - 0x1F0];
     vector3d desired_aiming_vector; // 0x208
     vector3d aiming_vector; // 0x214
-    unsigned char pad_220[0x260 - 0x220];
+    unsigned char pad_220[0x238 - 0x220];
+    vector3d looking_vector; // 0x238
+    unsigned char pad_244[0x260 - 0x244];
     vector3d control_direction; // 0x260
-    unsigned char pad_26C[0x342 - 0x26C];
+    unsigned char pad_26C[0x32E - 0x26C];
+    short parent_seat_index; // 0x32E
+    unsigned char pad_330[0x342 - 0x330];
     s_unit_weapon_set current_weapon_set; // 0x342
     unsigned char pad_344[0x348 - 0x344];
     long weapon_object_indices[4]; // 0x348
     unsigned char pad_358[0x4AC - 0x358];
     c_flags_no_init<e_unit_map_editor_helper_flags, unsigned char, k_unit_map_editor_helper_flag_count, s_default_enum_string_resolver> map_editor_helper_flags; // 0x4AC
-    unsigned char pad_4AD[0x4D8 - 0x4AD];
+    unsigned char pad_4AD[0x4B0 - 0x4AD];
+    short emp_timer; // 0x4B0
+    long emp_player_index; // 0x4B4
+    unsigned char pad_4B8[0x4D8 - 0x4B8];
     long time_of_death; // 0x4D8
-    unsigned char pad_4DC[0x544 - 0x4DC];
+    unsigned char pad_4DC[0x4E4 - 0x4DC];
+    s_unit_recent_damage_source recent_damage_sources[k_recent_damage_sources_per_unit]; // 0x4E4
     float boost; // 0x544
+    unsigned char pad_548[0x554 - 0x548];
+    long last_teammate_damage_time; // 0x554
 };
 
 struct unit_datum
 {
-    unsigned char object_and_mover_data[0x1B8];
+    long definition_index; // 0x0
+    unsigned char pad_004[0x14 - 0x04];
+    long parent_object_index; // 0x14
+    unsigned char object_and_mover_data[0x1B8 - 0x18];
     s_unit_data unit; // 0x1B8
 };
 
@@ -181,6 +211,7 @@ public:
     bool next(void);
 };
 
+extern long unit_seat_get_occupant(long unit_index, short seat_index);
 extern short unit_get_all_seats(long unit_index, unit_seat_source * out_seats, short maximum_seat_count, bool include_children);
 extern void unit_control_clear(unit_control_data * control);
 extern void unit_control_verify(unit_control_data const * control);
@@ -214,6 +245,18 @@ static t_unit_control_flags_no_init const k_unit_control_latch_mask =
 extern void unit_euler_aiming_update(real_matrix4x3 const * parent_matrix, float interpolation, vector3d * vector, vector3d const * desired_vector, float dt, vector3d * angular_velocity, real_rectangle2d const * bounds, float maximum_angular_velocity, float maximum_angular_acceleration, float * remaining_angle);
 extern bool unit_start_user_animation_relative(long unit_index, long animation_graph_index, long animation_name, bool interpolate, long relative_object_index);
 extern struct unit_datum * object_try_and_dynamic_cast_to_unit(long object_index);
+extern class c_game_team unit_get_team_index(long unit_index);
+extern bool unit_is_flying_through_air(long unit_index);
+extern bool unit_is_sprinting(long unit_index);
+extern bool unit_is_really_armor_locked(long unit_index);
+extern bool unit_is_reloading(long unit_index);
+extern bool unit_is_using_jetpack(long unit_index);
+extern bool unit_seat_is_driver(long unit_index, short seat_index);
+extern short unit_get_driver_seat(long unit_index);
+
+#define unit_get(unit_index) static_cast<unit_datum *>(object_get_and_verify_type((unit_index), _object_type_mask_unit))
+#define unit_get_const(unit_index) static_cast<unit_datum const *>(object_get_and_verify_type_const((unit_index), _object_type_mask_unit))
+#define unit_try_and_get(unit_index) static_cast<unit_datum *>(object_try_and_get_and_verify_type((unit_index), _object_type_mask_unit))
 
 extern void unit_force_detach_from_parent_object(long unit_index);
 extern void unit_force_drop_weapon(long unit_index, long weapon_index, bool drop_ammunition, bool delete_weapon);

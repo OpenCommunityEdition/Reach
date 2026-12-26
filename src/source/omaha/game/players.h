@@ -12,6 +12,7 @@
 #include "omaha\input\controllers.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\objects\damage_reporting.h"
 
 /* ---------- constants */
 
@@ -41,6 +42,8 @@ enum e_player_flags
     _player_sitting_out_bit = 12,
     _player_flag_14 = 14,
     _player_flag_15 = 15,
+    _player_close_call_pending_bit = 17,
+    _player_revenge_kill_submitted_bit = 18,
     k_player_flag_count = 20
 };
 
@@ -67,9 +70,15 @@ enum e_player_respawn_failure
     k_player_respawn_failure_count = 15
 };
 
+enum
+{
+    k_shot_entries_per_player = 8
+};
+
 /* ---------- definitions */
 
 class c_player_traits;
+
 struct game_player_options;
 struct s_player_configuration;
 
@@ -92,6 +101,14 @@ struct s_player_map_editor_data
     float roll_amount; // 0x8
     float yaw; // 0xC
     float pitch; // 0x10
+};
+
+struct s_player_shot_info
+{
+    short shot_id; // 0x0
+    s_damage_reporting_info damage_reporting_info; // 0x2
+    unsigned char pad_04[0x8 - 0x4];
+    long game_time; // 0x8
 };
 
 struct player_datum
@@ -148,7 +165,9 @@ struct player_datum
 #else
     unsigned char player_traits[0x40]; // 0x3EC, typed for units that include wrapped_arrays.h before this header
 #endif
-    unsigned char pad_42C[0x494 - 0x42C];
+    s_player_shot_info shot_info[k_shot_entries_per_player]; // 0x42C
+    unsigned char pad_48C[0x490 - 0x48C];
+    long last_killed_by_player_index; // 0x490
     e_player_model_choice player_model_choice; // 0x494
     long account_balance; // 0x498
     long recent_credit_amount; // 0x49C
@@ -171,11 +190,26 @@ struct player_datum
     bool has_desired_respawn_transform;
     unsigned char pad_4F9[0x4FC - 0x4F9];
     long primary_respawn_object_index; // 0x4FC
-    unsigned char pad_500[0x574 - 0x500];
+    long assassination_partner_unit_index; // 0x500
+    bool is_assassination_victim; // 0x504
+    unsigned char pad_505[0x574 - 0x505];
     long fireteam_index; // 0x574
 };
 
 class c_player_in_game_iterator
+{
+public:
+    void begin(void);
+    bool next(void);
+    player_datum * get_datum(void);
+    long get_index(void) const;
+    short get_absolute_index(void) const;
+
+private:
+    c_data_iterator<player_datum> m_iterator;
+};
+
+class c_player_with_unit_iterator
 {
 public:
     void begin(void);
@@ -234,12 +268,14 @@ extern long player_get_fireteam_index(long player_index);
 extern void player_set_fireteam_index(long player_index, long fireteam_index);
 extern void player_set_primary_respawn_object_index(long player_index, long object_index);
 extern bool player_force_enter_vehicle(long player_index, long vehicle_index);
+extern long players_get_alive_count(void);
 
 /* ---------- globals */
 
 extern __declspec(thread) s_data_array * player_data;
 
 #define player_get(player_index) DATUM_GET(player_data, player_datum, player_index)
+#define player_try_and_get(player_index) static_cast<player_datum *>(datum_try_and_get(player_data, player_index))
 #define player_try_and_get_absolute(player_absolute_index) datum_try_and_get_absolute(player_data, player_absolute_index)
 
 extern bool g_player_can_buy_while_dead;

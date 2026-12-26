@@ -64,8 +64,13 @@ enum e_game_engine_type;
 
 enum e_multiplayer_object_data_flags
 {
+    _multiplayer_object_achievement_oddball_bit = 0,
     _multiplayer_object_only_visible_to_editor_bit = 1,
+    _multiplayer_object_valid_initial_player_spawn_bit = 2,
+    _candy_monitor_should_ignore_bit = 4,
     _multiplayer_object_data_soft_volume_bit = 6,
+    _unique_spawn_bit = 7,
+    _not_initially_placed_bit = 8,
     _object_tracked_in_sandbox = 13,
     _multiplayer_object_respawn_zone_disabled_bit = 14,
     k_multiplayer_object_data_flag_count = 15,
@@ -93,6 +98,8 @@ enum e_game_engine_symmetric_placement
 
 enum e_multiplayer_object_spawn_timer_type
 {
+    _timer_starts_on_death = 0,
+    _timer_starts_on_disturbance = 1,
     k_multiplayer_object_spawn_timer_type_count = 2,
 };
 
@@ -136,8 +143,8 @@ struct s_multiplayer_object_properties
     unsigned char pad_1F; // 0x1F
     short spawn_time; // 0x20
     short abandonment_time; // 0x22
-    float normal_scale; // 0x24
-    float flag_away_scale; // 0x28
+    float respawn_weight; // 0x24
+    float respawn_weight_randomness; // 0x28
     long boundary_center_marker_name; // 0x2C
     long spawned_object_marker_name; // 0x30
     unsigned char data_34[0x3C - 0x34]; // 0x34
@@ -147,23 +154,29 @@ struct s_multiplayer_object_properties
     long megalo_label_index; // 0x84
 };
 
-/* ---------- prototypes */
-
-extern s_multiplayer_object_properties * object_get_multiplayer(long object_index);
 struct s_multiplayer_object_properties_definition
 {
-    unsigned char data_00[0x1A];
+    unsigned char data_00[0x16];
+    short default_spawn_time_seconds; // 0x16
+    short default_abandoned_time_seconds; // 0x18
     c_flags<e_multiplayer_object_data_flags, unsigned short, k_multiplayer_object_data_flag_count> flags; // 0x1A
     unsigned char data_1C[0xBC - 0x1C];
 };
 
+/* ---------- prototypes */
 
+extern bool object_has_multiplayer_properties(long object_index);
+extern s_multiplayer_object_properties * object_get_multiplayer(long object_index);
+extern s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
 extern bool point_in_multiplayer_object_boundary(real_point3d const * point, s_multiplayer_object_boundary_geometry_data const * geometry_data);
 extern bool player_in_multiplayer_object_boundary(long player_index, s_multiplayer_object_boundary_geometry_data const * geometry_data);
 extern void multiplayer_object_submit_boundary(s_multiplayer_object_boundary_geometry_data const * geometry_data, argb_color const * color, long object_index, unsigned long player_mask);
 extern void multiplayer_object_calculate_boundary_geometry(long object_index, s_multiplayer_object_boundary_geometry_data * geometry_data, bool use_opaque_shader);
 
 extern void multiplayer_object_calculate_boundary_geometry_from_properties(long object_index, s_multiplayer_object_properties const * properties, s_multiplayer_object_boundary_geometry_data * geometry_data, bool use_opaque_shader);
+enum e_multiplayer_team;
+extern bool multiplayer_object_can_be_used_by_designator(e_multiplayer_team_designator object_team_designator, e_multiplayer_team_designator team_designator);
+extern bool multiplayer_object_can_be_used_by_team(e_multiplayer_team_designator object_team_designator, char spawn_order, e_multiplayer_team team, long fireteam_index);
 
 /* ---------- globals */
 

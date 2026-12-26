@@ -9,6 +9,7 @@
 #include "omaha\game\game_engine.h"
 #include "omaha\game\game_engine_timer.h"
 #include "omaha\game\player_configuration.h"
+#include "omaha\game\game_engine_candy_monitor.h"
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 
@@ -54,6 +55,13 @@ struct s_player_navpoint_data
     char next_navpoint_action; // 0x1A
 };
 
+struct s_dead_player_info
+{
+    long player_index; // 0x0
+    long time_of_death; // 0x4
+    real_point3d location; // 0x8
+};
+
 struct s_game_engine_globals
 {
     unsigned char pad_00[0x06];
@@ -77,13 +85,19 @@ struct s_game_engine_globals
     c_game_engine_timer grace_period_timer; // 0xE4
     unsigned char pad_E8[0x164 - 0xE8];
     unsigned char engine_specific_globals[k_maximum_engine_specific_globals_size]; // 0x164
-    unsigned char pad_145C[0x31F8 - 0x145C];
+    unsigned char pad_145C[0x2966 - 0x145C];
+    short next_shot_id; // 0x2966
+    s_static_array<s_dead_player_info, 64> dead_player_records; // 0x2968
+    unsigned char pad_2E68[0x31F8 - 0x2E68];
     s_static_array<s_player_navpoint_data, 16> player_navpoint_data;
     unsigned char pad_33B8[0x33BC - 0x33B8];
     s_static_array<c_flags_no_init<long, unsigned long, 16>, 4> player_line_of_sight_flags; // 0x33BC, by e_output_user_index
-    unsigned char pad_33CC[0x8208 - 0x33CC];
+    c_multiplayer_candy_monitor_manager candy_monitor_manager; // 0x33CC
+    unsigned char pad_8200[0x8208 - 0x8200];
     bool game_finished; // 0x8208
-    unsigned char pad_8209[0x8220 - 0x8209];
+    unsigned char pad_8209[0x8218 - 0x8209];
+    long game_time_at_last_respawn; // 0x8218
+    long respawn_count_current_tick; // 0x821C
     bool first_blood_awarded; // 0x8220
 };
 

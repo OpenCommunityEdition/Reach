@@ -16,6 +16,9 @@ struct item_datum
 
 /* ---------- prototypes */
 
+extern void item_mark_relevance(long item_index);
+extern void item_multiplayer_at_rest_state_initialize(long item_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

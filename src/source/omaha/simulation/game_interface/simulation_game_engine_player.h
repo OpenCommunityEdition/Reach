@@ -45,7 +45,8 @@ enum e_simulation_game_engine_player_update_flag
     _simulation_game_engine_player_update_megalo_high_priority_variables_bit = 25,
     _simulation_game_engine_player_update_megalo_navpoint_and_boundary_bit = 26,
     _simulation_game_engine_player_update_megalo_objective_bit = 27,
-    _simulation_game_engine_player_update_megalo_misc_bit = 28
+    _simulation_game_engine_player_update_megalo_misc_bit = 28,
+    k_simulation_game_engine_player_update_flag_count = 29
 };
 
 /* ---------- definitions */

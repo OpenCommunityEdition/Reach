@@ -39,6 +39,14 @@ struct action_request
     unsigned char pad_28[0x20];
 };
 
+struct s_action_state
+{
+    unsigned char pad_00[0x98];
+    long assassination_object_index; // 0x98
+    unsigned char pad_9C[0xA3 - 0x9C];
+    bool assassination_primary_damage_dealt; // 0xA3
+};
+
 /* ---------- prototypes */
 
 extern bool action_submit(long unit_index, action_request const * request);

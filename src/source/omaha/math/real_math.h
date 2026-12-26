@@ -494,6 +494,7 @@ extern float magnitude3d(union vector3d const *);
 
 extern bool point_in_sphere(real_point3d const * point, real_point3d const * center, real radius);
 extern vector3d * fast_normalize3d(vector3d * v);
+extern vector3d * perpendicular3d(vector3d const * v, vector3d * result);
 extern plane3d * plane3d_from_point_and_normal(plane3d * plane, real_point3d const * point, vector3d const * normal);
 extern real fabs(real x);
 extern real sqrt(real x);

@@ -21,6 +21,7 @@ public:
 private:
     c_flags<long, unsigned __int64, 64> m_flags;
 };
+struct s_incident_networked;
 
 /* ---------- prototypes */
 
@@ -46,6 +47,7 @@ extern void simulation_action_object_delete(long object_index);
 extern void simulation_action_object_recapture_creation_data(long object_index);
 extern void simulation_action_object_update_multiplayer_properties(long object_index, bool force_update);
 extern void simulation_action_object_update(long object_index, c_simulation_object_update_flags update_flags);
+extern void simulation_action_incident(s_incident_networked const * incident, long * player_response_list, long player_response_count);
 
 /* ---------- globals */
 

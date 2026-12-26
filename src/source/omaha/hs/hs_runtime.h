@@ -67,6 +67,8 @@ extern void hs_thread_main(long thread_index);
 extern bool hs_evaluate(long thread_index, long expression_index, hs_destination_pointer destination, long * out_cast);
 extern void hs_restore_from_saved_game(long game_state_proc_flags);
 
+extern bool hs_runtime_evaluate(long expression_index, long * out_result, bool deterministic);
+
 /* ---------- globals */
 
 /* ---------- public code */

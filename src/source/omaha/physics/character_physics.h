@@ -159,6 +159,26 @@ struct s_character_physics_update_output_datum
     s_sentinel sentinel; // 0x54
 };
 
+class c_character_physics_mode_melee_datum;
+
+class c_character_physics_component
+{
+public:
+    enum e_mode
+    {
+        _mode_none = 0,
+        _mode_ground = 1,
+        _mode_flying = 2,
+        _mode_dead = 3,
+        _mode_posture = 4,
+        _mode_climbing = 5,
+        _mode_melee = 6,
+    };
+
+    e_mode get_mode(void) const;
+    c_character_physics_mode_melee_datum * get_mode_melee(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

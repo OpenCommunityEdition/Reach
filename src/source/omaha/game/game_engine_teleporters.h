@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void game_engine_teleporters_handle_deleted_object(long object_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

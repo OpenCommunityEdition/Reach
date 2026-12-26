@@ -12,6 +12,8 @@
 
 extern void upload_debug_update(void);
 
+extern void create_and_upload_bug_files(char const * bug_text);
+
 /* ---------- globals */
 
 /* ---------- public code */

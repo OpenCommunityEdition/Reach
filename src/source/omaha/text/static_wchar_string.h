@@ -46,6 +46,8 @@ public:
     long next_index_of(wchar_t const * string, long starting_index) const;
     bool substring(long starting_index, long length, c_static_wchar_string<k_maximum_count> * out_string) const;
     long length(void) const;
+    bool is_equal(wchar_t const * string) const;
+    bool is_equal(wchar_t const * string, bool case_sensitive) const;
 
 private:
     wchar_t m_string[k_maximum_count];
@@ -222,6 +224,27 @@ void c_static_wchar_string<k_maximum_count>::trim_end(void)
         m_string[string_length - 1] = 0;
         string_length--;
     }
+}
+
+template<long k_maximum_count>
+bool c_static_wchar_string<k_maximum_count>::is_equal(wchar_t const * string) const
+{
+    return is_equal(string, true);
+}
+
+template<long k_maximum_count>
+bool c_static_wchar_string<k_maximum_count>::is_equal(wchar_t const * string, bool case_sensitive) const
+{
+    bool equal = false;
+    if (case_sensitive)
+    {
+        equal = ustrncmp(m_string, string, k_maximum_count) == 0;
+    }
+    else
+    {
+        equal = ustrnicmp(m_string, string, k_maximum_count) == 0;
+    }
+    return equal;
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

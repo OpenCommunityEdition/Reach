@@ -8,6 +8,8 @@
 
 /* ---------- definitions */
 
+struct projectile_datum;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

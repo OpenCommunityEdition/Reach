@@ -4,12 +4,12 @@
 
 /* ---------- headers */
 
+#include "blamlib\megalogamengine_player_filter.h"
+#include "foundation\baselib\datatypes\data_array.h"
 #include "omaha\game\megalogamengine\megalogamengine_variable_metadata.h"
 #include "blamlib\megalogamengine_boundary_state.h"
 #include "blamlib\megalogamengine_navpoint_state.h"
-#include "blamlib\megalogamengine_player_filter.h"
 #include "blamlib\megalogamengine_progress_bar_state.h"
-#include "foundation\baselib\datatypes\data_array.h"
 
 /* ---------- constants */
 

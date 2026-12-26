@@ -196,6 +196,8 @@ extern void hs_rebuild_and_compile(char *, long, bool);
 // void resize_scenario_syntax_data(long);
 // public: c_wrapped_array<char>::ctor<4096>(char (&)[4096]);
 
+extern short hs_find_script_by_name(long script_name, short parameter_count);
+
 /* ---------- globals */
 
 extern short const hs_type_sizes[];

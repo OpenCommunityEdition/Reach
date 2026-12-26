@@ -29,6 +29,8 @@ enum e_vehicle_type
 
 /* ---------- definitions */
 
+struct vehicle_datum;
+
 struct s_vehicle_physics_cache
 {
     unsigned char pad[32];

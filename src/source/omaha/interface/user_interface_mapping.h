@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern long user_interface_get_local_user_window_count(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

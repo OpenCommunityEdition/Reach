@@ -391,6 +391,9 @@ struct s_havok_constants
 
 /* ---------- prototypes */
 
+extern void havok_can_modify_state_allow(void);
+extern void havok_can_modify_state_disallow(void);
+
 extern "C" void hkMoppSphereVirtualMachine_querySphere(hkpMoppCode const * code, hkSphere const & sphere, hkArray<unsigned int> & primitives_out);
 extern s_havok_constants const * get_havok_constants(void);
 extern void havok_prepare_fpu_for_update(void);
@@ -409,8 +412,6 @@ extern void havok_recover_from_tag_reload(bool rebuild_environment);
 extern long havok_last_state_reset_time_get(void);
 extern void havok_component_force_acquire(long object_index);
 extern void havok_object_rebuild_immediate(long object_index);
-extern void havok_can_modify_state_allow(void);
-extern void havok_can_modify_state_disallow(void);
 
 /* ---------- globals */
 

@@ -107,7 +107,8 @@ struct s_scenario_multiplayer_object_properties
 {
     unsigned char pad_00[0x25];
     c_enum<e_multiplayer_team_designator, char, _multiplayer_team_designator_none, k_multiplayer_team_designator_count, s_multiplayer_team_designator_string_resolver> team_designator; // 0x25
-    unsigned char pad_26[0x30 - 0x26];
+    unsigned char pad_26[0x2E - 0x26];
+    short abandoned_time_seconds; // 0x2E
     s_multiplayer_object_boundary boundary; // 0x30
     unsigned char pad_41[0x58 - 0x41];
 };

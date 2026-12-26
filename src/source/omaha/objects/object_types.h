@@ -26,6 +26,7 @@ enum e_object_type
     _object_type_effect_scenery = 13,
     _object_type_spawner = 14,
     k_object_type_count = 15,
+    k_object_types_count = 14,
 
     _object_type_mask_unit = FLAG(_object_type_biped) | FLAG(_object_type_vehicle) | FLAG(_object_type_giant),
     _object_type_mask_mover = _object_type_mask_unit | FLAG(_object_type_creature),
@@ -61,6 +62,8 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern long debug_objects_type_mask;
 
 extern short object_type_get_datum_size(e_object_type type);
 

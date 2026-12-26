@@ -20,7 +20,7 @@ enum e_biped_flag
 struct biped_datum :
     public unit_datum
 {
-    unsigned char pad_548[0xA2C - 0x548];
+    unsigned char pad_558[0xA2C - 0x558];
     long laser_designation_index; // 0xA2C
     bool laser_designation_control_was_pressed; // 0xA30
 };

@@ -7,6 +7,7 @@
 #include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\objects\multiplayer_game_objects_boundary.h"
+#include <string.h>
 
 /* ---------- constants */
 
@@ -28,6 +29,12 @@ enum e_variant_placement_flags
     k_variant_placement_flag_count = 8
 };
 
+enum e_variant_object_placement_flags
+{
+    _variant_object_placement_occupied_slot_bit = 0,
+    k_variant_object_placement_flag_count = 2
+};
+
 enum e_simulation_map_variant_update_flags
 {
     _simulation_map_variant_update_multiplayer_properties_bit = 0,
@@ -44,6 +51,11 @@ enum e_map_id;
 struct s_variant_object_datum;
 struct s_map_variant_palette_entry;
 struct s_variant_placement_flags_string_resolver;
+struct s_variant_object_placement_flags_string_resolver;
+struct s_multiplayer_object_type_string_resolver;
+struct s_multiplayer_team_designator_string_resolver;
+enum e_multiplayer_object_type;
+enum e_multiplayer_team_designator;
 enum e_object_type;
 
 struct s_variant_quota
@@ -73,6 +85,8 @@ public:
     unsigned __int64 get_unique_id(void) const;
     bool is_built_from_scenario(void) const;
     void create_default(e_map_id map_id);
+    void unregister_all_objects(void);
+    void reregister_all_objects(void);
     s_variant_object_datum const * get_variant_object_datum(long variant_object_index) const;
     bool get_built_in(void) const;
     char const * get_megalo_label_string(long label_index) const;
@@ -96,6 +110,8 @@ public:
     s_map_variant_palette_entry const * get_palette_entry_from_quota_index(long quota_index) const;
     s_variant_quota const * get_object_quota_datum(long quota_index) const;
     s_variant_quota * get_writable_object_quota_datum(long quota_index);
+    long get_variant_object_definition_index(long variant_object_index, long * out_quota_index) const;
+    void get_variant_object_spawn_location(long variant_object_index, real_point3d * position, vector3d * forward, vector3d * up);
     float get_budget_fraction(long * out_spent_budget, long * out_maximum_budget) const;
     void recalculate_budget(void);
     void recalculate_quota(long quota_index, bool adjust_maximum);
@@ -121,27 +137,50 @@ private:
 
 struct s_variant_multiplayer_object_properties_definition
 {
+    s_variant_multiplayer_object_properties_definition(void)
+    {
+        initialize_to_default();
+    }
+
+    void initialize_to_default(void);
     void encode(c_bitstream * bitstream) const;
     void decode(c_bitstream * bitstream);
 
     unsigned short flags; // 0x0
     unsigned char data_02[0x10 - 0x2];
     c_multiplayer_object_boundary_shape boundary_shape; // 0x10
-    unsigned char data_11[0x14 - 0x11];
+    unsigned char data_11[0x12 - 0x11];
+    unsigned char spawn_time_in_seconds; // 0x12
+    c_enum<e_multiplayer_object_type, char, 0, 28, s_multiplayer_object_type_string_resolver> type; // 0x13
     short team; // 0x14
     c_flags<e_variant_placement_flags, unsigned char, k_variant_placement_flag_count, s_variant_placement_flags_string_resolver> placement_flags; // 0x16
-    unsigned char data_17[0x1C - 0x17];
+    c_enum<e_multiplayer_team_designator, char, -1, 9, s_multiplayer_team_designator_string_resolver> team_designator; // 0x17
+    unsigned char data_18[0x1C - 0x18];
 };
 
 struct s_variant_object_datum
 {
-    unsigned char data_00[0x02];
+    s_variant_object_datum(void)
+    {
+        initialize_to_default();
+    }
+
+    void initialize_to_default(void)
+    {
+        memset(this, 0, sizeof(*this));
+        definition_index = -1;
+        helper_object_index = -1;
+        spawn_relative_to = -1;
+        multiplayer_properties.initialize_to_default();
+    }
+
+    c_flags<e_variant_object_placement_flags, unsigned short, k_variant_object_placement_flag_count, s_variant_object_placement_flags_string_resolver> flags; // 0x0
     short definition_index; // 0x2
     long helper_object_index; // 0x4
     real_point3d position; // 0x8
     vector3d forward; // 0x14
     vector3d up; // 0x20
-    unsigned char data_2C[0x2E - 0x2C];
+    short spawn_relative_to; // 0x2C
     unsigned char object_type; // 0x2E
     unsigned char data_2F[0x30 - 0x2F];
     s_variant_multiplayer_object_properties_definition multiplayer_properties; // 0x30
@@ -150,6 +189,8 @@ struct s_variant_object_datum
 /* ---------- prototypes */
 
 extern c_map_variant * game_engine_get_runtime_map_variant(void);
+extern c_map_variant * game_engine_try_and_get_runtime_map_variant(void);
+extern struct s_scenario_multiplayer_object_properties const * scenario_multiplayer_object_properties_try_and_get(e_object_type object_type, long scenario_datum_index);
 
 /* ---------- public code */
 

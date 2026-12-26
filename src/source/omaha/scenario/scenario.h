@@ -78,11 +78,22 @@ struct scenario
     s_tag_block atmosphere_dumplings;
     s_tag_block weather_dumplings;
     s_tag_block recorded_animations;
-    unsigned char pad_2D0[0x3AC - 0x2D0];
+    unsigned char pad_2D0[0x2F8 - 0x2D0];
+    s_tag_block enemy_forbid_influence;
+    s_tag_block enemy_bias_influence;
+    s_tag_block ally_bias_influence;
+    s_tag_block selected_ally_bias_influence;
+    s_tag_block dead_teammate_influence;
+    s_tag_block weapon_spawn_influencers;
+    s_tag_block vehicle_spawn_influencers;
+    s_tag_block projectile_spawn_influencers;
+    s_tag_block equipment_spawn_influencers;
+    unsigned char pad_364[0x3AC - 0x364];
     s_tag_block squads;
     unsigned char pad_3B8[0x430 - 0x3B8];
     s_tag_data hs_string_constants;
-    unsigned char pad_444[0x4D0 - 0x444];
+    s_tag_block scripts; // 0x444
+    unsigned char pad_450[0x4D0 - 0x450];
     s_tag_block hs_unit_seats;
     unsigned char pad_4DC[0x548 - 0x4DC];
     s_tag_block atmosphere;
@@ -175,6 +186,7 @@ private:
 /* ---------- prototypes */
 
 extern scenario * global_scenario_get(void);
+extern char const * scenario_get_name(void);
 extern long global_structure_bsp_first_active_index_get(void);
 extern long global_structure_bsp_next_active_index_get(long structure_bsp_index);
 extern class c_collision_bsp_reference global_collision_bsp_get(long structure_bsp_index);

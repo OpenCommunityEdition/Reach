@@ -129,6 +129,8 @@ public:
     void read_string(char const * name, char * string, long maximum_length);
     void write_string_wchar(char const * name, wchar_t const * string, long maximum_length);
     void read_string_wchar(char const * name, wchar_t * string, long maximum_length);
+    void write_string_id(char const * name, long string_id);
+    void read_string_id(char const * name, long * out_string_id);
     void write_string_utf8(char const * name, utf8 const * string, long maximum_length);
     void read_string_utf8(char const * name, utf8 * string, long maximum_length);
     void write_quantized_real(char const * name, float value, float min_value, float max_value, long size_in_bits, bool exact_zero, bool exact_endpoints);

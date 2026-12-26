@@ -23,6 +23,7 @@ struct scenario;
 extern void object_placement_restore(long game_state_proc_flags);
 extern void object_placement_handle_tag_changes(void);
 extern void object_placement_synchronize_in_game(e_object_type object_type, long scenario_datum_index);
+extern struct s_scenario_object const * scenario_object_try_and_get(scenario const * scenario, e_object_type object_type, long scenario_datum_index);
 extern s_tag_block * scenario_get_object_type_scenario_datums(scenario * scenario, e_object_type object_type, long * out_datum_size);
 extern s_tag_block * scenario_get_object_type_scenario_palette(scenario * scenario, e_object_type object_type);
 

@@ -43,6 +43,7 @@ extern s_file_reference * file_reference_set_name(s_file_reference * reference, 
 extern s_file_reference * file_reference_remove_directory(s_file_reference * reference);
 extern s_file_reference * file_reference_remove_name(s_file_reference * reference);
 extern char * file_reference_get_filename(s_file_reference const * reference, char * filename, long maximum_length);
+extern s_file_reference * file_reference_copy(s_file_reference * destination, s_file_reference const * source);
 extern bool file_create(s_file_reference * reference);
 extern bool file_open(s_file_reference * reference, unsigned long open_flags, unsigned long * error_code);
 extern bool file_close(s_file_reference * reference);

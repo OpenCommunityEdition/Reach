@@ -164,11 +164,11 @@ long parse_multiplayer_string_token(long player_index, wchar_t const * token, lo
     }
     else if (ustrnfullcmp(L"#cause_team", token, token_length) == 0 && metadata)
     {
-        characters_written = multiplayer_string_token_get_team_name(metadata->cause_multiplayer_team, destination, available_characters_to_write);
+        characters_written = multiplayer_string_token_get_team_name(metadata->cause_team_index, destination, available_characters_to_write);
     }
     else if (ustrnfullcmp(L"#effect_team", token, token_length) == 0 && metadata)
     {
-        characters_written = multiplayer_string_token_get_team_name(metadata->effect_multiplayer_team, destination, available_characters_to_write);
+        characters_written = multiplayer_string_token_get_team_name(metadata->effect_team_index, destination, available_characters_to_write);
     }
     else if (ustrnfullcmp(L"#winning_team", token, token_length) == 0)
     {
@@ -213,10 +213,10 @@ long parse_multiplayer_string_token(long player_index, wchar_t const * token, lo
             }
         }
     }
-    else if (ustrnfullcmp(L"#cause_team_score", token, token_length) == 0 && metadata && metadata->cause_multiplayer_team != _multiplayer_team_none)
+    else if (ustrnfullcmp(L"#cause_team_score", token, token_length) == 0 && metadata && metadata->cause_team_index != _multiplayer_team_none)
     {
         c_static_wchar_string<256> score_buffer;
-        game_engine_get_score_string(game_engine_get_team_score(metadata->cause_multiplayer_team), &score_buffer);
+        game_engine_get_score_string(game_engine_get_team_score(metadata->cause_team_index), &score_buffer);
         characters_written = usnprintf(destination, available_characters_to_write, L"%s", score_buffer.get_string());
         if (characters_written < 0)
         {
@@ -229,7 +229,7 @@ long parse_multiplayer_string_token(long player_index, wchar_t const * token, lo
         long best_enemy_team_score = LONG_MIN;
         for (e_multiplayer_team enemy_team_index = _multiplayer_team_first; enemy_team_index < k_multiplayer_team_count; enemy_team_index++)
         {
-            if (game_engine_is_team_active(enemy_team_index) && enemy_team_index != metadata->cause_multiplayer_team)
+            if (game_engine_is_team_active(enemy_team_index) && enemy_team_index != metadata->cause_team_index)
             {
                 best_enemy_team_score = int_max(best_enemy_team_score, game_engine_get_team_score(enemy_team_index));
             }

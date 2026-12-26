@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern long game_medal_definition_find(long medal_name);
+
 /* ---------- globals */
 
 /* ---------- public code */

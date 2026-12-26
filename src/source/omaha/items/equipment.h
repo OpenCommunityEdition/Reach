@@ -9,6 +9,7 @@
 /* ---------- definitions */
 
 class c_player_traits;
+struct equipment_datum;
 
 /* ---------- prototypes */
 

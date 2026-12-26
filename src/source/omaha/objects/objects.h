@@ -17,6 +17,7 @@ struct s_damage_owner;
 struct s_location;
 struct s_aim_assist_targeting_result;
 struct s_cluster_reference;
+struct s_multiplayer_object_properties;
 
 /* ---------- constants */
 
@@ -51,6 +52,13 @@ enum e_object_physics_flags
     _object_physics_at_rest_bit = 10,
     _object_physics_in_water_bit = 11,
     k_object_physics_flag_count = 28,
+};
+
+enum e_object_simulation_flags
+{
+    _object_simulation_requires_interpolation_bit = 0,
+    _object_simulation_is_respawned_object_bit = 1,
+    k_object_simulation_flag_count = 5,
 };
 
 enum e_object_header_flags
@@ -90,7 +98,11 @@ struct object_region_information
 struct object_header_datum
 {
     unsigned short identifier;
-    unsigned short pad2;
+    union
+    {
+        unsigned short pad2;
+        unsigned short flags;
+    };
     unsigned char type;
     unsigned char pad5[3];
     long m_unknown_08;
@@ -117,10 +129,13 @@ struct s_object_data
         };
     };
     real_point3d position;
-    unsigned char pad2C[0x04];
+    float object_bounding_radius; // 0x2C
     real_point3d bounding_sphere_center; // 0x30
     float bounding_sphere_radius; // 0x3C
-    unsigned char pad40[0x68 - 0x40];
+    unsigned char pad40[0x44 - 0x40];
+    real_point3d relative_position; // 0x44
+    vector3d forward; // 0x50
+    vector3d up; // 0x5C
     vector3d linear_velocity;
     unsigned char pad74[0x88 - 0x74];
     c_object_identifier m_object_identifier;
@@ -134,7 +149,8 @@ struct s_object_data
     short water_ticks;
     unsigned char padE6[0x100 - 0xE6];
     long simulation_object_glue_index; // 0x100
-    unsigned char pad104[0x108 - 0x104];
+    c_flags_no_init<e_object_simulation_flags, unsigned char, k_object_simulation_flag_count, s_default_enum_string_resolver> simulation_flags; // 0x104
+    unsigned char pad105[0x108 - 0x105];
     long m_unknown_108;
     unsigned char pad10C[0x04];
     float maximum_body_vitality; // 0x110
@@ -298,7 +314,8 @@ struct s_object_definition
     short object_type; // 0x0
     unsigned char pad2[0x08 - 0x02];
     float bounding_radius; // 0x8
-    unsigned char pad0C[0x60 - 0x0C];
+    vector3d bounding_offset; // 0xC
+    unsigned char pad18[0x60 - 0x18];
     long default_variant_name; // 0x60
     unsigned char pad64[0x70 - 0x64];
     long model_definition_index;
@@ -372,6 +389,7 @@ extern bool object_get_game_engine_event_name(long object_index, wchar_t * buffe
 extern char const * object_describe(long object_index);
 extern struct s_multiplayer_object_properties * object_get_multiplayer(long object_index);
 extern struct s_multiplayer_object_properties * object_try_and_get_multiplayer(long object_index);
+extern long objects_in_sphere(unsigned long class_flags, unsigned long type_flags, s_location const * location, real_point3d const * center, float radius, long * object_indices, long maximum_object_count);
 extern e_object_type object_get_type(long object_index);
 extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
 extern void * object_get_and_verify_type_const(long object_index, unsigned long type_mask);
@@ -459,5 +477,10 @@ inline bool objects_move_in_progress(void)
 }
 
 extern void object_wake(long object_index);
+extern float object_get_body_vitality(long object_index);
+extern float object_get_shield_vitality(long object_index);
+extern float object_get_maximum_shield_vitality(long object_index, bool ignore_scaling);
+extern short object_get_shield_stun_ticks(long object_index);
+extern float object_get_damage_points(long object_index, float body_damage, float shield_damage, bool ignore_scaling);
 
 #endif // __OBJECTS_H__

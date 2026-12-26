@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T08:20:57Z",
+  "updated_at": "2026-12-26T08:35:28Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -7371,6 +7371,20 @@
       "blocked_function": "?weapon_barrel_accuracy_penalty_rotation@@YAXJPBTvector3d@@0@Z",
       "rva": "0x82B30300",
       "reason": "The XDK 9328 /Od /Z7 probe emits __savefpr_28 at +0x14. The frozen verifier rejects this REL24 because the target at 0x839BD108 is labelled only as lbl_839BD108. Its special save/restore handling covers GPR helpers but not floating-point helpers."
+    },
+    {
+      "tu_file": "src/source/omaha/memory/crc.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "blocked_function": "?fast_checksum_3@@YAKKKKK@Z",
+      "rva": "0x82E9F538",
+      "reason": "XDK 9328 /Od /Z7 emitted all five checksum routines but none matched. The 364-byte fast_checksum_3 starts with stw r3,20(r1). The 164-byte target begins with addis r10,r3,-8530 and keeps its arithmetic in registers. The candidate has 35 extra loads and 14 stores."
+    },
+    {
+      "tu_file": "src/source/omaha/scenario/scenario_pvs_builder.cpp",
+      "category": "set_flag_temp_spill",
+      "blocked_function": "?commute_pvs@@YAXJJPAUs_game_cluster_bit_vectors@@0@Z",
+      "rva": "0x83303BC0",
+      "reason": "XDK 9328 /Od /Z7 verified 81 of 83 functions. At +0x140 and +0x1B8 commute_pvs needs a temporary before the 16-bit member store. The compiler stores directly and reloads the member (1604 bytes versus 1620). The same pattern in build_sky_visibility affects indexed flag words, starting at +0x5F4 (7604 bytes versus 7636)."
     }
   ],
   "sprint_clusters": [
@@ -15034,6 +15048,36 @@
       "text_bytes": 1436,
       "commit": "b3ed53f5",
       "batch": "codex-42"
+    },
+    {
+      "cluster": "scenario_lightmap_definitions",
+      "tu_file": "src/source/omaha/scenario/scenario_lightmap_definitions.cpp",
+      "matched_functions": 241,
+      "total_functions": 241,
+      "unique_bodies": 59,
+      "text_bytes": 21052,
+      "commit": "f03a1b53",
+      "batch": "codex-43c"
+    },
+    {
+      "cluster": "equipment_types",
+      "tu_file": "src/source/omaha/items/equipment_types.cpp",
+      "matched_functions": 175,
+      "total_functions": 175,
+      "unique_bodies": 82,
+      "text_bytes": 25092,
+      "commit": "f03a1b53",
+      "batch": "codex-43c"
+    },
+    {
+      "cluster": "items",
+      "tu_file": "src/source/omaha/items/items.cpp",
+      "matched_functions": 57,
+      "total_functions": 57,
+      "unique_bodies": 53,
+      "text_bytes": 15072,
+      "commit": "f03a1b53",
+      "batch": "codex-43c"
     }
   ],
   "purviews": {

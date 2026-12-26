@@ -30,6 +30,12 @@ public:
     }
     void set(wchar_t const * string);
     void set_char(char const * string);
+    void set_utf8(utf8 const * string);
+    wchar_t (&get_buffer(void))[k_maximum_count]
+    {
+        return m_string;
+    }
+    bool is_empty(void) const;
     wchar_t const * print(wchar_t const * format, ...);
     void trim(void);
     void trim_start(void);
@@ -71,6 +77,25 @@ template<long k_maximum_count>
 void c_static_wchar_string<k_maximum_count>::set(wchar_t const * string)
 {
     ustrnzcpy(m_string, string, k_maximum_count);
+}
+
+template<long k_maximum_count>
+void c_static_wchar_string<k_maximum_count>::clear(void)
+{
+    m_string[0] = 0;
+}
+
+template<long k_maximum_count>
+void c_static_wchar_string<k_maximum_count>::set_utf8(utf8 const * string)
+{
+    utf8_string_to_wchar_string(string, m_string, k_maximum_count, NULL);
+}
+
+template<long k_maximum_count>
+bool c_static_wchar_string<k_maximum_count>::is_empty(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(__LINE__, k_maximum_count > 0);
+    return m_string[0] == 0;
 }
 
 template<long k_maximum_count>

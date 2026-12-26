@@ -10,12 +10,19 @@
 
 struct utf8;
 
+struct utf8
+{
+    unsigned char character;
+};
+
 /* ---------- prototypes */
 
 extern int ustrcmp(wchar_t const * s1, wchar_t const * s2);
 extern int ustricmp(wchar_t const * s1, wchar_t const * s2);
 extern wchar_t const * ustrstr(wchar_t const * s1, wchar_t const * s2);
 extern unsigned int ustrlen(wchar_t const * s);
+extern wchar_t const * ustrchr(wchar_t const * s, wchar_t c);
+extern int usnprintf(wchar_t * string, long size, wchar_t const * format, ...);
 
 extern int usnzprintf(wchar_t * string, long size, wchar_t const * format, ...);
 

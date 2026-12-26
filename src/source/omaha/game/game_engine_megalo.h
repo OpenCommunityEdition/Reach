@@ -20,6 +20,7 @@ enum e_game_engine_restoration_type
 
 class c_object_filter;
 class c_player_filter;
+class c_game_engine_custom_variant;
 struct s_custom_game_engine_definition;
 struct s_custom_game_engine_globals;
 struct s_megalogamengine_navpoint_state;

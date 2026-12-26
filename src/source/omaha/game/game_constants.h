@@ -20,6 +20,7 @@ enum e_multiplayer_team_designator
     _multiplayer_team_designator_6 = 6,
     _multiplayer_team_designator_7 = 7,
     _multiplayer_team_designator_8 = 8,
+    _multiplayer_team_designator_neutral = _multiplayer_team_designator_8,
     k_multiplayer_team_designator_count = 9
 };
 

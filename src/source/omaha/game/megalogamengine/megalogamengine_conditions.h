@@ -14,6 +14,7 @@ struct s_custom_game_engine_definition;
 class c_condition
 {
 public:
+    c_condition(void);
     bool is_valid(s_custom_game_engine_definition const * definition) const;
     void encode(c_bitstream * packet) const;
     void decode(c_bitstream * packet);

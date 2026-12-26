@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\cseries\cseries.h"
+#include "omaha\game\megalogamengine\string_table.h"
 #include "omaha\game\player_configuration.h"
 #include "omaha\memory\static_arrays.h"
 
@@ -117,11 +118,6 @@ enum e_game_set_replicated_data_flags
 };
 
 /* ---------- definitions */
-
-struct utf8
-{
-    char value;
-};
 
 struct s_hopper_query_latency_desirability_configuration
 {

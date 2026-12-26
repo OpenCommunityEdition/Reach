@@ -20,6 +20,7 @@ enum e_multiplayer_team
     _multiplayer_team_red = 0,
     _multiplayer_team_last = 7,
     k_multiplayer_team_count = 8,
+    k_multiplayer_team_game_team_count = 8,
     k_network_multiplayer_team_maximum = 16
 };
 

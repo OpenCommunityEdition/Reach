@@ -262,7 +262,8 @@ struct s_object_placement_data
 
     long definition_index;
     c_object_identifier object_identifier;
-    unsigned char pad_0C[0x18 - 0x0C];
+    long variant_name; // 0xC
+    unsigned char pad_10[0x18 - 0x10];
     c_flags_no_init<e_object_placement_flags, unsigned long, k_object_placement_flag_count> flags;
     unsigned char pad_1C[0x1A4 - 0x1C];
 };
@@ -291,6 +292,8 @@ extern void * object_header_block_get_with_count(long object_index, object_heade
 extern void object_get_region_information(long object_index, long * out_count, char ** out_permutations, object_region_information ** out_information);
 extern real_matrix4x3 const * object_get_node_matrices(long object_index, long * out_count);
 extern void object_delete_immediately(long object_index);
+extern void object_delete(long object_index);
+extern bool object_get_game_engine_event_name(long object_index, wchar_t * buffer, long buffer_size);
 extern char const * object_describe(long object_index);
 extern struct s_multiplayer_object_properties * object_get_multiplayer(long object_index);
 extern e_object_type object_get_type(long object_index);

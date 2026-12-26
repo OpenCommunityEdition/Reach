@@ -604,11 +604,6 @@ void game_grief_get_penalty_modifiers(long betraying_player_index, long betrayed
     }
 }
 
-bool c_game_engine_social_options::get_betrayal_booting_enabled(void) const
-{
-    return m_flags.test(_game_engine_social_options_betrayal_booting_enabled_bit);
-}
-
 float game_grief_calculate_penalty_modifier(long betraying_player_index, long betrayed_unit_index, e_damage_reporting_type damage_reporting_type)
 {
     s_griefer_configuration * griefer_config = &get_network_configuration().griefer;

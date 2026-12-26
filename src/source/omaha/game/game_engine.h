@@ -7,6 +7,7 @@
 /* ---------- constants */
 
 enum e_game_engine_type;
+enum e_multiplayer_team;
 enum e_network_game_simulation_protocol;
 
 enum e_game_engine_end_condition
@@ -18,6 +19,10 @@ enum e_game_engine_end_condition
 /* ---------- definitions */
 
 class c_game_engine;
+class c_game_statborg;
+
+template<long k_maximum_count>
+class c_static_wchar_string;
 
 /* ---------- prototypes */
 
@@ -30,6 +35,18 @@ extern bool game_engine_running(void);
 extern c_game_engine const * current_game_engine(void);
 extern bool game_engine_has_teams(void);
 extern bool game_engine_is_sandbox(void);
+extern bool game_engine_limited_lives_active(e_multiplayer_team team_index);
+extern void game_engine_get_default_team_name(e_multiplayer_team team_index, c_static_wchar_string<256> * team_name);
+extern void game_engine_get_team_name(e_multiplayer_team team_index, c_static_wchar_string<256> * team_name);
+extern c_game_statborg * game_engine_get_statborg(void);
+extern long game_engine_get_round(void);
+extern long game_engine_get_score_to_win_round(void);
+extern long game_engine_get_team_score(e_multiplayer_team team_index);
+extern long game_engine_get_player_score(long player_index);
+extern void game_engine_get_score_string(long score, c_static_wchar_string<256> * score_string);
+extern e_multiplayer_team game_engine_get_winning_team(void);
+extern long game_engine_get_winning_player(void);
+extern bool game_engine_player_is_playing(long player_index);
 extern void game_engine_end_round_with_winner(long team_index, bool end_game, e_game_engine_end_condition end_condition);
 
 extern bool game_engine_load_variant(long variant_name, enum e_game_mode * out_game_mode, class c_game_variant * out_variant);

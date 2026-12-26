@@ -138,21 +138,21 @@ void c_game_engine_team_options_team::set(s_game_engine_team_options_team_defini
 
     m_flags = definition->flags;
     m_name.clear();
-    if (m_flags.test(_game_engine_team_options_team_override_name_bit))
+    if (m_flags.test(_game_engine_team_options_team_enabled_bit))
     {
         m_name.add(utf8_name);
-        m_designator = definition->designator;
+        m_initial_designator = definition->initial_designator;
     }
     else
     {
-        m_designator = _multiplayer_team_designator_none;
+        m_initial_designator = _multiplayer_team_designator_none;
     }
 
-    m_initial_designator = definition->initial_designator;
-    m_primary_color = definition->primary_color;
-    m_secondary_color = definition->secondary_color;
-    m_ui_color = definition->ui_color;
-    m_max_players = definition->max_players;
+    m_model_override = definition->model_override;
+    m_color_override = definition->color_override;
+    m_ui_text_tint_color_override = definition->ui_text_tint_color_override;
+    m_ui_bitmap_tint_color_override = definition->ui_bitmap_tint_color_override;
+    m_fireteam_count = definition->fireteam_count;
 }
 
 void c_game_engine_team_options::set(s_game_engine_team_options_definition const * definition)

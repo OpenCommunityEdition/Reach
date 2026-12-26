@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void game_engine_assemble_player_traits(long player_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

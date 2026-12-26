@@ -174,6 +174,8 @@ extern void game_results_local_cookies_add(e_controller_index controller_index, 
 extern void game_results_commendation_increment(long player_absolute_index, long commendation_index);
 extern void game_results_local_commendation_increment(e_controller_index controller_index, long commendation_index);
 extern long game_results_statistic_get_current(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic);
+extern void game_results_notify_active_teams_changed(void);
+extern void game_results_statistic_set(long player_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
 
 /* ---------- globals */
 

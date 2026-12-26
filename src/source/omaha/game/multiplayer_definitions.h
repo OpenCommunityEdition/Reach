@@ -22,6 +22,19 @@ struct s_multiplayer_universal_globals_definition
     unsigned char m_pad2[0x20];
 };
 
+struct s_multiplayer_runtime_globals_definition
+{
+    s_tag_reference editor_biped_reference; // 0x0
+    s_tag_reference editor_helper_reference; // 0x10
+    s_tag_reference flag_reference; // 0x20
+    s_tag_reference ball_reference; // 0x30
+    s_tag_reference bomb_reference; // 0x40
+    s_tag_reference influence_area_reference; // 0x50
+    unsigned char pad_060[0x104 - 0x60];
+    s_tag_reference multiplayer_intro_message[5]; // 0x104, by e_game_engine_type
+    unsigned char pad_154[0x1D4 - 0x154];
+};
+
 struct s_multiplayer_globals_definition
 {
     s_tag_block universal;

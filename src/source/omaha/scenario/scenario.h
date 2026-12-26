@@ -49,7 +49,9 @@ struct scenario
     s_tag_block lights;
     s_tag_block light_palette;
     s_tag_block map_variant_palettes;
-    unsigned char pad_248[0x2AC - 0x248];
+    unsigned char pad_248[0x270 - 0x248];
+    s_tag_block starting_profiles; // 0x270
+    unsigned char pad_27C[0x2AC - 0x27C];
     s_tag_block atmosphere_dumplings;
     s_tag_block weather_dumplings;
     s_tag_block recorded_animations;
@@ -63,13 +65,31 @@ struct scenario
     s_tag_block atmosphere;
     unsigned char pad_554[0x604 - 0x554];
     s_tag_reference sound_effect_collection;
-    unsigned char pad_614[0x760 - 0x614];
+    unsigned char pad_614[0x684 - 0x614];
+    s_tag_reference game_engine_strings; // 0x684
+    unsigned char pad_694[0x760 - 0x694];
     s_tag_block objectives;
     s_tag_block designer_zones;
     unsigned char pad_778[0x7A8 - 0x778];
     s_tag_block cinematics;
     unsigned char pad_7B4[0x7E4 - 0x7B4];
     s_tag_block cubemaps;
+};
+
+struct scenario_starting_weapon
+{
+    s_tag_reference weapon;
+    short rounds_loaded;
+    short rounds_total;
+};
+
+struct scenario_starting_profile
+{
+    unsigned char pad_000[0x28];
+    scenario_starting_weapon starting_weapons[2]; // 0x28
+    unsigned char pad_050[0x54 - 0x50];
+    s_tag_reference starting_equipment; // 0x54
+    unsigned char pad_064[0x68 - 0x64];
 };
 
 struct scenario_structure_bsp_reference

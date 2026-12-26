@@ -46,7 +46,7 @@ bool game_options_get_launch_settings(s_game_options * options, bool map_change_
         switch (options->game_mode)
         {
         case _game_mode_campaign:
-            build_default_game_variant(&options->game_variant, _game_engine_type_megalo);
+            build_default_game_variant(&options->game_variant, _game_engine_type_campaign);
             game_load_variant_and_reset_map("campaign");
             break;
         case _game_mode_survival:

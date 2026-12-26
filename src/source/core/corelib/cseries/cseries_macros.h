@@ -14,9 +14,11 @@
 #define VALID_COUNT(index, count) ((index) >= 0 && (index) <= (count))
 #define FLAG(bit) (1 << (bit))
 #define SUFFICIENT_INDEX_BITS(index, bits) ((index) <= (FLAG(bits) - 1))
+#define SUFFICIENT_UNSIGNED_BIT_COUNT(value, bit_count) ((value) < FLAG(bit_count))
 #define FLAG_RANGE(first_bit, last_bit) (((1 << ((last_bit) - (first_bit) + 1)) - 1) << (first_bit))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SIGN(x) ((x) ? ((x) < 0 ? -1 : 1) : 0)
 #define CEILING(value, ceiling) ((value) > (ceiling) ? (ceiling) : (value))
 #define FLOOR(value, floor) ((value) < (floor) ? (floor) : (value))
 #ifndef SQR

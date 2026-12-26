@@ -55,10 +55,36 @@ protected:
     virtual long get_game_engine_default_description_string_id(void) const;
 
 public:
+    c_game_engine_sandbox_variant(void)
+    {
+    }
+
     virtual void initialize(void);
     virtual void validate(void);
     virtual void encode(c_bitstream * packet) const;
     virtual void decode(c_bitstream * packet);
+
+    virtual bool can_add_to_recent_list(void) const
+    {
+        return false;
+    }
+
+    virtual long get_score_to_win_round(void) const
+    {
+        return 0;
+    }
+
+    virtual bool can_be_cast_to(e_game_engine_type game_engine_type, void const ** out_variant) const
+    {
+        if (game_engine_type == _game_engine_type_sandbox)
+        {
+            *out_variant = this;
+            return true;
+        }
+
+        *out_variant = NULL;
+        return false;
+    }
 
     bool is_valid(void) const;
     void set(c_game_engine_sandbox_variant const * variant);

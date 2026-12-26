@@ -154,6 +154,26 @@ public:
         assert_tag_debug_untracked_jul_11_2011(327, enum_value->in_range());
     }
 
+    template<typename t_enum>
+    bool read_enum_with_default(char const * name, t_enum * enum_value, typename t_enum::t_enum_type default_value)
+    {
+        bool succeeded = true;
+        long raw_value = read_integer(name, required_encoding_bits_for_enum(*enum_value)) + t_enum::cast_to_enum(t_enum::k_minimum_value);
+        t_enum value(t_enum::cast_to_enum(raw_value));
+        if (!value.in_range())
+        {
+            generate_event(_event_warning, "bitstream: decoding enum %s was out of range - value=%d, range=[%d,%d]",
+                name, *enum_value, t_enum::k_minimum_value, t_enum::k_maximum_value_plus_one - 1);
+            *enum_value = default_value;
+            succeeded = false;
+        }
+        else
+        {
+            *enum_value = value;
+        }
+        return succeeded;
+    }
+
     template<unsigned long k_maximum_count, typename t_value>
     void write_valid_index(char const * name, t_value value)
     {

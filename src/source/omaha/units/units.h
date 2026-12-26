@@ -10,6 +10,15 @@
 
 /* ---------- constants */
 
+enum e_weapon_addition_method
+{
+    _unit_add_weapon_normally = 0,
+    _unit_add_weapon_silently = 1,
+    _unit_add_weapon_as_only_weapon = 2,
+    _unit_add_weapon_as_primary_weapon = 3,
+    k_unit_add_weapon_modes_count = 8
+};
+
 enum e_unit_control_flags
 {
     _unit_control_bit_0 = 0,
@@ -147,6 +156,8 @@ extern long unit_get_current_equipment(long unit_index);
 extern long unit_get_ultimate_weapon_control_unit_index(long unit_index);
 extern long unit_get_ultimate_motion_control_unit_index(long unit_index);
 extern bool unit_seat_filled(long unit_index, short seat_index);
+extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);
+extern bool unit_has_weapon_definition_index(long unit_index, long weapon_definition_index);
 extern void unit_get_camera_position(long unit_index, real_point3d * position);
 
 static t_unit_control_flags_no_init const k_unit_control_motion_mask =

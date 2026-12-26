@@ -1,0 +1,40 @@
+{
+  "cluster": "debug_menu_item_numbered",
+  "description": "source/omaha/interface/debug_menu/debug_menu_item_numbered.cpp (4 functions, 836B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.h"
+  ],
+  "functions": [
+    {
+      "name": "c_debug_menu_item_numbered_ctor",
+      "symbol": "??0c_debug_menu_item_numbered@@QAA@PAVc_debug_menu@@PBD0_N@Z",
+      "rva": "0x84bb4f48",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.cpp"
+    },
+    {
+      "name": "render_number@c_debug_menu_item_numbered",
+      "symbol": "?render_number@c_debug_menu_item_numbered@@IAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z",
+      "rva": "0x84bb4fa8",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.cpp"
+    },
+    {
+      "name": "render@c_debug_menu_item_numbered",
+      "symbol": "?render@c_debug_menu_item_numbered@@UAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z",
+      "rva": "0x84bb5200",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.cpp"
+    },
+    {
+      "name": "get_indent@c_debug_menu_item_numbered",
+      "symbol": "?get_indent@c_debug_menu_item_numbered@@KAFXZ",
+      "rva": "0x84bb5288",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_item_numbered.cpp"
+    }
+  ]
+}

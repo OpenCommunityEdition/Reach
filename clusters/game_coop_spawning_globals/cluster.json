@@ -1,0 +1,26 @@
+{
+  "cluster": "game_coop_spawning_globals",
+  "description": "source/omaha/game/game_coop_spawning_globals.cpp (2 functions, 120B .text)",
+  "tus": [
+    "src/source/omaha/game/game_coop_spawning_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_coop_spawning_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ecoop_spawning_globals_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ecoop_spawning_globals_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd6b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_coop_spawning_globals.cpp"
+    },
+    {
+      "name": "__Elegacy_coop_spawning_globals_definition_vtable_shim",
+      "symbol": "??__Elegacy_coop_spawning_globals_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd6f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_coop_spawning_globals.cpp"
+    }
+  ]
+}

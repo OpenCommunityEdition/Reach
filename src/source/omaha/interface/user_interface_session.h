@@ -28,7 +28,17 @@ enum e_user_interface_session_leave_reason
 
 enum e_gui_game_mode;
 
+enum e_life_cycle_session_type;
+
 /* ---------- definitions */
+
+struct s_user_interface_session_player_index
+{
+    s_user_interface_session_player_index(void);
+
+    e_life_cycle_session_type session_type;
+    long absolute_player_index;
+};
 
 /* ---------- prototypes */
 

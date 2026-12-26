@@ -1,39 +1,36 @@
 /* ---------- headers */
 
 #include "blamlib\tag_resource_definitions_list.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\memory\wrapped_arrays.h"
 
 /* ---------- globals */
 
+extern s_tag_resource_definition bitmap_texture_interop_resource;
+extern s_tag_resource_definition sound_resource_definition;
+extern s_tag_resource_definition facial_animation_resource_definition;
+extern s_tag_resource_definition model_animation_tag_resource;
+extern s_tag_resource_definition render_geometry_api_resource_definition;
+extern s_tag_resource_definition bitmap_texture_interleaved_interop_resource;
+extern s_tag_resource_definition structure_bsp_tag_resources;
+extern s_tag_resource_definition structure_bsp_cache_file_tag_resources;
+extern s_tag_resource_definition bink_resource;
+
+s_tag_resource_definition const *g_resource_definition_list[] =
+{
+    &bitmap_texture_interop_resource,
+    &sound_resource_definition,
+    &facial_animation_resource_definition,
+    &model_animation_tag_resource,
+    &render_geometry_api_resource_definition,
+    &bitmap_texture_interleaved_interop_resource,
+    &structure_bsp_tag_resources,
+    &structure_bsp_cache_file_tag_resources,
+    &bink_resource,
+};
+
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_tag_resource_definition const **g_resource_definition_list; // "?g_resource_definition_list@@3PAPBUs_tag_resource_definition@@A"
-
-// class c_wrapped_array<struct s_tag_resource_definition const *> tag_resources_get_definitions_global_list(void);
-// public: c_wrapped_array<struct s_tag_resource_definition const *>::ctor<9>(struct s_tag_resource_definition const * (&)[9]);
-// public: void c_wrapped_array_no_init<struct s_tag_resource_definition const *>::set_elements(struct s_tag_resource_definition const **, long);
-
-//class c_wrapped_array<struct s_tag_resource_definition const *> tag_resources_get_definitions_global_list(void)
-//{
-//    mangled_ppc("?tag_resources_get_definitions_global_list@@YA?AV?$c_wrapped_array@PBUs_tag_resource_definition@@@@XZ");
-//};
-
-//public: c_wrapped_array<struct s_tag_resource_definition const *>::ctor<9>(struct s_tag_resource_definition const * (&)[9])
-//{
-//    mangled_ppc("??$?0$08@?$c_wrapped_array@PBUs_tag_resource_definition@@@@QAA@AAY08PBUs_tag_resource_definition@@@Z");
-//};
-
-//public: void c_wrapped_array_no_init<struct s_tag_resource_definition const *>::set_elements(struct s_tag_resource_definition const **, long)
-//{
-//    mangled_ppc("?set_elements@?$c_wrapped_array_no_init@PBUs_tag_resource_definition@@@@QAAXPAPBUs_tag_resource_definition@@J@Z");
-//};
-
+c_wrapped_array<s_tag_resource_definition const *> tag_resources_get_definitions_global_list(void)
+{
+    return c_wrapped_array<s_tag_resource_definition const *>(g_resource_definition_list);
+}

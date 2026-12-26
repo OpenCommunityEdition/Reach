@@ -567,6 +567,7 @@ extern vector2d * project_vector3d(vector3d const * v3d, short projection, bool 
 extern float triple_product3d(vector3d const * v0, vector3d const * v1, vector3d const * v2);
 extern vector3d * vector3d_from_euler_angles2d(vector3d * vector, euler_angles2d const * angles);
 extern real log10(real x);
+extern float arcsine(float sine);
 extern float arccosine(float cosine);
 extern float real_map_linear_intervals(float input_minimum, float input_maximum, float output_minimum, float output_maximum, float input);
 

@@ -15,6 +15,11 @@ class c_debug_menu_item_numbered :
 {
 public:
     c_debug_menu_item_numbered(c_debug_menu * menu, char const * name, c_debug_menu * child, bool active);
+    virtual void render(c_font_cache_base * font_cache, int16_point2d const & position);
+
+protected:
+    void render_number(c_font_cache_base * font_cache, int16_point2d const & position);
+    static short get_indent(void);
 };
 
 /* ---------- prototypes */

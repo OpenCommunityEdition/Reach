@@ -63,6 +63,8 @@ extern void game_set_active_skulls(c_flags<e_game_skulls, unsigned long, 17> con
 extern c_flags<e_game_skulls, unsigned long, 17> game_get_active_skulls(void);
 
 extern bool game_is_available(void);
+extern bool game_in_progress(void);
+extern bool game_is_ui_shell(void);
 
 /* ---------- globals */
 

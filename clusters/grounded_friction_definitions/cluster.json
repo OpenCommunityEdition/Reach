@@ -1,0 +1,34 @@
+{
+  "cluster": "grounded_friction_definitions",
+  "description": "source/omaha/physics/grounded_friction_definitions.cpp (3 functions, 252B .text)",
+  "tus": [
+    "src/source/omaha/physics/grounded_friction_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/grounded_friction_definitions.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "grounded_friction_postprocess",
+      "symbol": "?grounded_friction_postprocess@@YA_NVc_tag_index@@_N@Z",
+      "rva": "0x83294190",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/grounded_friction_definitions.cpp"
+    },
+    {
+      "name": "__Egrounded_friction_struct_definition_vtable_shim",
+      "symbol": "??__Egrounded_friction_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fa14e8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/grounded_friction_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_grounded_friction_vtable_shim",
+      "symbol": "??__Elegacy_grounded_friction_vtable_shim@@YAXXZ",
+      "rva": "0x84fa1520",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/grounded_friction_definitions.cpp"
+    }
+  ]
+}

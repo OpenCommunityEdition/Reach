@@ -59,4 +59,58 @@ extern bool loadout_is_enabled(e_loadout_palette_type loadout_palette_type, long
 
 /* ---------- public code */
 
+
+enum e_respawn_weapon_slot
+{
+    _respawn_weapon_slot_primary = 0,
+    _respawn_weapon_slot_secondary,
+    _respawn_weapon_slot_tertiary,
+    k_respawn_weapon_slot_count
+};
+
+struct s_player_loadout_weapon
+{
+    long definition_index;
+    long rounds_loaded;
+    long rounds_total;
+};
+
+struct s_player_loadout_weapon_definition
+{
+    long absolute_index;
+    long rounds_loaded;
+    long rounds_total;
+};
+
+struct s_player_loadout
+{
+    void clear(void);
+
+    unsigned char unknown_00[8];
+    s_static_array<s_player_loadout_weapon, k_respawn_weapon_slot_count> weapons;
+    long equipment_definition_index;
+    long unknown_30;
+    s_static_array<unsigned char, 2> grenades;
+};
+
+struct s_player_loadout_definition
+{
+    void clear(void);
+
+    long name;
+    unsigned char unknown_04[8];
+    s_static_array<s_player_loadout_weapon_definition, k_respawn_weapon_slot_count> weapons;
+    long equipment_absolute_index;
+    long unknown_34;
+    c_enum<e_grenade_count_setting, unsigned char, 0, 15, s_default_enum_string_resolver> grenade_count;
+};
+
+extern long loadout_tag_get_loadout_count(void);
+extern long loadout_tag_get_loadout_palette_count(void);
+extern bool loadout_tag_resolve_loadout(long loadout_index, s_player_loadout * out_loadout);
+extern bool loadout_resolve_definition(e_loadout_palette_type loadout_palette_type, long loadout_index, s_player_loadout_definition * out_loadout_definition);
+extern long loadout_tag_get_loadout_definition_name(long loadout_index);
+extern long loadout_tag_get_loadout_count_for_palette(long palette_index);
+extern long loadout_tag_get_loadout_index_from_palette(long palette_index, long loadout_index);
+
 #endif // __LOADOUT_DEFINITION_H__

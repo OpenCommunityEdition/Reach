@@ -12,6 +12,8 @@
 
 /* ---------- prototypes */
 
+extern void matrix4x3_identity(real_matrix4x3 * matrix);
+extern void matrix4x3_translation(real_matrix4x3 * matrix, real_point3d const * translation);
 extern void matrix4x3_from_point_and_nonaxial_vectors(real_matrix4x3 * matrix, real_point3d const * point, vector3d const * forward, vector3d const * up);
 extern void matrix4x3_rotation_from_axis_and_angle(real_matrix4x3 * matrix, vector3d const * axis, float sine, float cosine);
 

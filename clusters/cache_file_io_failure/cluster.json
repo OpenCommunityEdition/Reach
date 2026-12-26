@@ -1,0 +1,89 @@
+{
+  "cluster": "cache_file_io_failure",
+  "description": "source/omaha/cache/cache_file_io_failure.cpp (11 functions, 616B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_io_failure.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_io_failure.h"
+  ],
+  "functions": [
+    {
+      "name": "c_simple_io_result_ctor",
+      "symbol": "??0c_simple_io_result@@QAA@XZ",
+      "rva": "0x83700430",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "c_io_result_ctor",
+      "symbol": "??0c_io_result@@QAA@XZ",
+      "rva": "0x837004a8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "c_simple_io_result_dtor",
+      "symbol": "??1c_simple_io_result@@QAA@XZ",
+      "rva": "0x837004c8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "check_success@c_simple_io_result",
+      "symbol": "?check_success@c_simple_io_result@@QAA_NXZ",
+      "rva": "0x83700548",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "disk_failure@c_simple_io_result",
+      "symbol": "?disk_failure@c_simple_io_result@@QBA_NXZ",
+      "rva": "0x837005a8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "checksum_failure@c_simple_io_result",
+      "symbol": "?checksum_failure@c_simple_io_result@@QBA_NXZ",
+      "rva": "0x837005b8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "unknown_failure@c_simple_io_result",
+      "symbol": "?unknown_failure@c_simple_io_result@@QBA_NXZ",
+      "rva": "0x837005c8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "set_fail_boat@c_simple_io_result",
+      "symbol": "?set_fail_boat@c_simple_io_result@@UAAXXZ",
+      "rva": "0x83700620",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "set_disk_failure@c_simple_io_result",
+      "symbol": "?set_disk_failure@c_simple_io_result@@UAAXXZ",
+      "rva": "0x83700638",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "set_checksum_failure@c_simple_io_result",
+      "symbol": "?set_checksum_failure@c_simple_io_result@@UAAXXZ",
+      "rva": "0x83700650",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    },
+    {
+      "name": "handle_failure@c_simple_io_result",
+      "symbol": "?handle_failure@c_simple_io_result@@QAAXXZ",
+      "rva": "0x83700668",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cache/cache_file_io_failure.cpp"
+    }
+  ]
+}

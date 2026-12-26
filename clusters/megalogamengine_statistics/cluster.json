@@ -1,0 +1,195 @@
+{
+  "cluster": "megalogamengine_statistics",
+  "description": "source/blamlib/megalogamengine_statistics.cpp (26 functions, 2784B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_statistics.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_statistics.h",
+    "src/source/omaha/interface/user_interface_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "encode@c_megalo_game_statistic",
+      "symbol": "?encode@c_megalo_game_statistic@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x834d51c8",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "decode@c_megalo_game_statistic",
+      "symbol": "?decode@c_megalo_game_statistic@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x834d5250",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "is_valid@c_megalo_game_statistic",
+      "symbol": "?is_valid@c_megalo_game_statistic@@QBA_NXZ",
+      "rva": "0x834d52e0",
+      "size_bytes": 336,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "format_value_for_display@c_megalo_game_statistic",
+      "symbol": "?format_value_for_display@c_megalo_game_statistic@@QBA_NJPAV?$c_static_wchar_string@$0EAA@@@@Z",
+      "rva": "0x834d5430",
+      "size_bytes": 332,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_megalo_game_statistic_format@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_megalo_game_statistic_format@@XZ",
+      "rva": "0x834d5580",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x834d5590",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x834d55d8",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x834d5628",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5670",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5720",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d57d0",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5880",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5940",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5a00",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x834d5ac0",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@QAAXD@Z",
+      "rva": "0x834d5b48",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@QAAXD@Z",
+      "rva": "0x834d5bd0",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5c58",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5c68",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x834d5c78",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_megalo_game_statistic_format@@H@Z",
+      "rva": "0x834d5c88",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_megalo_game_statistic_format@@E$0A@$03Us_default_enum_string_resolver@@@@SAEK@Z",
+      "rva": "0x834d5c98",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@SA?AW4e_megalo_game_statistic_sort@@H@Z",
+      "rva": "0x834d5ca8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_megalo_game_statistic_sort@@D$0?0$02Us_default_enum_string_resolver@@@@SADK@Z",
+      "rva": "0x834d5cb8",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@SA?AW4e_megalo_game_statistic_grouping@@H@Z",
+      "rva": "0x834d5cc8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_megalo_game_statistic_grouping@@D$0A@$01Us_default_enum_string_resolver@@@@SADK@Z",
+      "rva": "0x834d5cd8",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_statistics.cpp"
+    }
+  ]
+}

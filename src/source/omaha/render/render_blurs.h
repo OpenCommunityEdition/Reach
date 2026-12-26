@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+struct render_projection;
+
+class c_blur
+{
+public:
+    static void shift_projection_matrix_for_antialiasing(render_projection * projection);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

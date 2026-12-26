@@ -1,0 +1,70 @@
+{
+  "cluster": "user_interface_hs",
+  "description": "source/omaha/interface/user_interface_hs.cpp (8 functions, 2136B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_hs.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/hs/hs_runtime.h",
+    "src/source/omaha/interface/user_interface_hs.h"
+  ],
+  "functions": [
+    {
+      "name": "c_hs_thread_handle_dtor",
+      "symbol": "??1c_hs_thread_handle@@QAA@XZ",
+      "rva": "0x84a0cd28",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    },
+    {
+      "name": "get_name@c_hs_thread_handle",
+      "symbol": "?get_name@c_hs_thread_handle@@QBAJXZ",
+      "rva": "0x84a0ce00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    },
+    {
+      "name": "user_interface_hs_update",
+      "symbol": "?user_interface_hs_update@@YAXXZ",
+      "rva": "0x84a0ce30",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    },
+    {
+      "name": "user_interface_start_hs_script_by_index",
+      "symbol": "?user_interface_start_hs_script_by_index@@YAJJ@Z",
+      "rva": "0x84a0cfb0",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    },
+    {
+      "name": "user_interface_start_hs_script_by_name",
+      "symbol": "?user_interface_start_hs_script_by_name@@YAJJ@Z",
+      "rva": "0x84a0d110",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    },
+    {
+      "name": "find_script_by_name",
+      "symbol": "?find_script_by_name@@YAPBUhs_script@@JPAJ@Z",
+      "rva": "0x84a0d1f0",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    },
+    {
+      "name": "start_script",
+      "symbol": "?start_script@@YAJPBUhs_script@@J@Z",
+      "rva": "0x84a0d2b8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    },
+    {
+      "name": "get_thread_script_name",
+      "symbol": "?get_thread_script_name@@YAJJ@Z",
+      "rva": "0x84a0d4d8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/user_interface_hs.cpp"
+    }
+  ]
+}

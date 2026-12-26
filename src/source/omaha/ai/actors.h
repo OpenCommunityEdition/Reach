@@ -50,7 +50,15 @@ struct actor_datum
             long squad_index;
             unsigned char pad_40[0x454 - 0x40];
             float m_unknown_454;
+            union
+            {
             unsigned char pad_458[0x568 - 0x458];
+                struct
+                {
+                    unsigned char pad_458_to_510[0x510 - 0x458];
+                    long fire_team_target_squad;
+                };
+            };
         };
     };
     s_actor_activity_data activity;
@@ -65,5 +73,7 @@ extern __declspec(thread) struct s_data_array * actor_data;
 /* ---------- prototypes */
 
 extern long actor_get_fireteam_index(long actor_index);
+
+extern void actor_initiate_combat(long actor_index);
 
 #endif // __ACTORS_H__

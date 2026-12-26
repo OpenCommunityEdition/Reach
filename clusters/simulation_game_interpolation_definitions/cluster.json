@@ -1,0 +1,47 @@
+{
+  "cluster": "simulation_game_interpolation_definitions",
+  "description": "source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp (5 functions, 288B .text)",
+  "tus": [
+    "src/source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "__Esingle_domain_blending_configuration_struct_vtable_shim",
+      "symbol": "??__Esingle_domain_blending_configuration_struct_vtable_shim@@YAXXZ",
+      "rva": "0x85106fc0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp"
+    },
+    {
+      "name": "__Esingle_domain_velocity_bumps_configuration_struct_vtable_shim",
+      "symbol": "??__Esingle_domain_velocity_bumps_configuration_struct_vtable_shim@@YAXXZ",
+      "rva": "0x85106ff8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp"
+    },
+    {
+      "name": "__Esingle_domain_configuration_struct_vtable_shim",
+      "symbol": "??__Esingle_domain_configuration_struct_vtable_shim@@YAXXZ",
+      "rva": "0x85107030",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp"
+    },
+    {
+      "name": "__Esimulation_interpolation_struct_definition_vtable_shim",
+      "symbol": "??__Esimulation_interpolation_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85107068",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_simulation_interpolation_vtable_shim",
+      "symbol": "??__Elegacy_simulation_interpolation_vtable_shim@@YAXXZ",
+      "rva": "0x851070a0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp"
+    }
+  ]
+}

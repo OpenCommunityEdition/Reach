@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+class c_transparency_renderer
+{
+public:
+    static void reset(void);
+    static void push_marker(void);
+    static void pop_marker(void);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

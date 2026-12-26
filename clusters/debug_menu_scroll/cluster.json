@@ -1,0 +1,66 @@
+{
+  "cluster": "debug_menu_scroll",
+  "description": "source/omaha/interface/debug_menu/debug_menu_scroll.cpp (8 functions, 1700B .text)",
+  "tus": [
+    "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "c_debug_menu_scroll_ctor",
+      "symbol": "??0c_debug_menu_scroll@@QAA@PAVc_debug_menu@@FPBD@Z",
+      "rva": "0x84a05d30",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    },
+    {
+      "name": "update@c_debug_menu_scroll",
+      "symbol": "?update@c_debug_menu_scroll@@UAAXXZ",
+      "rva": "0x84a05d98",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    },
+    {
+      "name": "render@c_debug_menu_scroll",
+      "symbol": "?render@c_debug_menu_scroll@@UAAXPAVc_font_cache_base@@ABTint16_point2d@@@Z",
+      "rva": "0x84a05ff0",
+      "size_bytes": 620,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    },
+    {
+      "name": "get_num_visible@c_debug_menu_scroll",
+      "symbol": "?get_num_visible@c_debug_menu_scroll@@QBAFXZ",
+      "rva": "0x84a06260",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    },
+    {
+      "name": "set_num_visible@c_debug_menu_scroll",
+      "symbol": "?set_num_visible@c_debug_menu_scroll@@AAAXF@Z",
+      "rva": "0x84a06270",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    },
+    {
+      "name": "get_first@c_debug_menu_scroll",
+      "symbol": "?get_first@c_debug_menu_scroll@@QBAFXZ",
+      "rva": "0x84a062f0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    },
+    {
+      "name": "set_first@c_debug_menu_scroll",
+      "symbol": "?set_first@c_debug_menu_scroll@@AAAXF@Z",
+      "rva": "0x84a06300",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    },
+    {
+      "name": "open@c_debug_menu_scroll",
+      "symbol": "?open@c_debug_menu_scroll@@UAAXXZ",
+      "rva": "0x84a063b0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/debug_menu/debug_menu_scroll.cpp"
+    }
+  ]
+}

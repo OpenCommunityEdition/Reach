@@ -19,6 +19,9 @@ private:
     s_critical_section m_write_lock;
     s_semaphore m_read_lock;
 public:
+    c_read_write_lock(void) : m_initialized(false) {}
+    ~c_read_write_lock(void) {}
+
     void initialize_automatic(char const * critical_section_name, char const * semaphore_name);
     void initialize_manual(s_critical_section write_lock, s_semaphore read_lock);
     void dispose(void);

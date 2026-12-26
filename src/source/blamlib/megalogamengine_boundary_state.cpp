@@ -1,49 +1,43 @@
 /* ---------- headers */
 
 #include "blamlib\megalogamengine_boundary_state.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "omaha\memory\bitstream.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+void s_megalo_object_boundary_state::initialize(e_player_filter_type filter_type)
+{
+    m_visibility_filter.initialize(filter_type);
+    m_color_player_variable_index = NONE;
+}
 
-/* ---------- reverse engineering */
+void s_megalo_object_boundary_state::encode(c_bitstream * packet) const
+{
+    m_visibility_filter.encode(packet);
+    packet->write_index<4>("variable-index", m_color_player_variable_index);
+}
 
-// public: void s_megalo_object_boundary_state::initialize(enum e_player_filter_type);
-// public: void s_megalo_object_boundary_state::encode(class c_bitstream *) const;
-// public: void s_megalo_object_boundary_state::decode(class c_bitstream *);
-// public: bool s_megalo_object_boundary_state::build_update(struct s_megalo_object_boundary_state *) const;
-// public: void s_megalo_object_boundary_state::apply_update(struct s_megalo_object_boundary_state const *);
+void s_megalo_object_boundary_state::decode(c_bitstream * packet)
+{
+    m_visibility_filter.decode(packet);
+    m_color_player_variable_index = static_cast<char>(packet->read_index<4>("variable-index"));
+}
 
-//public: void s_megalo_object_boundary_state::initialize(enum e_player_filter_type)
-//{
-//    mangled_ppc("?initialize@s_megalo_object_boundary_state@@QAAXW4e_player_filter_type@@@Z");
-//};
+bool s_megalo_object_boundary_state::build_update(s_megalo_object_boundary_state * update) const
+{
+    bool changed = false;
+    if (m_visibility_filter != update->m_visibility_filter ||
+        m_color_player_variable_index != update->m_color_player_variable_index)
+    {
+        update->m_visibility_filter = m_visibility_filter;
+        update->m_color_player_variable_index = m_color_player_variable_index;
+        changed = true;
+    }
+    return changed;
+}
 
-//public: void s_megalo_object_boundary_state::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@s_megalo_object_boundary_state@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void s_megalo_object_boundary_state::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@s_megalo_object_boundary_state@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: bool s_megalo_object_boundary_state::build_update(struct s_megalo_object_boundary_state *) const
-//{
-//    mangled_ppc("?build_update@s_megalo_object_boundary_state@@QBA_NPAU1@@Z");
-//};
-
-//public: void s_megalo_object_boundary_state::apply_update(struct s_megalo_object_boundary_state const *)
-//{
-//    mangled_ppc("?apply_update@s_megalo_object_boundary_state@@QAAXPBU1@@Z");
-//};
-
+void s_megalo_object_boundary_state::apply_update(s_megalo_object_boundary_state const * update)
+{
+    m_visibility_filter = update->m_visibility_filter;
+    m_color_player_variable_index = update->m_color_player_variable_index;
+}

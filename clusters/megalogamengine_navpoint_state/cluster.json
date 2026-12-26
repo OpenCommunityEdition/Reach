@@ -1,0 +1,187 @@
+{
+  "cluster": "megalogamengine_navpoint_state",
+  "description": "source/blamlib/megalogamengine_navpoint_state.cpp (25 functions, 2716B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_navpoint_state.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@s_megalogamengine_navpoint_state",
+      "symbol": "?initialize@s_megalogamengine_navpoint_state@@QAAXXZ",
+      "rva": "0x8315aaa0",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "8s_megalogamengine_navpoint_state",
+      "symbol": "??8s_megalogamengine_navpoint_state@@QBA_NABU0@@Z",
+      "rva": "0x8315ab30",
+      "size_bytes": 272,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "9s_megalogamengine_navpoint_state",
+      "symbol": "??9s_megalogamengine_navpoint_state@@QBA_NABU0@@Z",
+      "rva": "0x8315ac40",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "encode@s_megalogamengine_navpoint_state",
+      "symbol": "?encode@s_megalogamengine_navpoint_state@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8315ac80",
+      "size_bytes": 184,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "decode@s_megalogamengine_navpoint_state",
+      "symbol": "?decode@s_megalogamengine_navpoint_state@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8315ad38",
+      "size_bytes": 196,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@QAA@W4e_chud_navpoint_icon_type@@@Z",
+      "rva": "0x8315ae00",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_navpoint_priority@@@Z",
+      "rva": "0x8315ae20",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_navpoint_priority@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_navpoint_priority@@@Z",
+      "rva": "0x8315ae40",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8315ae68",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8315af18",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "write_index",
+      "symbol": "??$write_index@$0GF@E@c_bitstream@@QAAXPBDE@Z",
+      "rva": "0x8315afc8",
+      "size_bytes": 276,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8315b0e0",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8315b1a0",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "read_index",
+      "symbol": "??$read_index@$0GF@@c_bitstream@@QAAJPBD@Z",
+      "rva": "0x8315b260",
+      "size_bytes": 256,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8315b360",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@QAAXD@Z",
+      "rva": "0x8315b3b0",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8315b438",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x8315b480",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8315b508",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8315b518",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_index",
+      "symbol": "??$required_encoding_bits_for_index@$0GF@@@YAJXZ",
+      "rva": "0x8315b528",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@SA?AW4e_chud_navpoint_icon_type@@H@Z",
+      "rva": "0x8315b530",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_chud_navpoint_icon_type@@D$0?0$0BM@Us_default_enum_string_resolver@@@@SADK@Z",
+      "rva": "0x8315b540",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@SA?AW4e_navpoint_priority@@H@Z",
+      "rva": "0x8315b550",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_navpoint_priority@@E$0A@$03Us_default_enum_string_resolver@@@@SAEK@Z",
+      "rva": "0x8315b560",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_navpoint_state.cpp"
+    }
+  ]
+}

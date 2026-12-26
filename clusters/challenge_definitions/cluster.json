@@ -1,0 +1,103 @@
+{
+  "cluster": "challenge_definitions",
+  "description": "source/omaha/game/challenges/challenge_definitions.cpp (13 functions, 2136B .text)",
+  "tus": [
+    "src/source/omaha/game/challenges/challenge_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/challenges/challenge_definition_iterator.h"
+  ],
+  "functions": [
+    {
+      "name": "c_challenge_definition_iterator_ctor",
+      "symbol": "??0c_challenge_definition_iterator@@QAA@PBUs_challenge_globals_definition@@@Z",
+      "rva": "0x83396a80",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "next@c_challenge_definition_iterator",
+      "symbol": "?next@c_challenge_definition_iterator@@QAA_NXZ",
+      "rva": "0x83396ab8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "get@c_challenge_definition_iterator",
+      "symbol": "?get@c_challenge_definition_iterator@@QAAPBUs_challenge_definition@@XZ",
+      "rva": "0x83396c28",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "get_category@c_challenge_definition_iterator",
+      "symbol": "?get_category@c_challenge_definition_iterator@@QAAPBUs_challenge_category_definition@@XZ",
+      "rva": "0x83396c80",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "challenge_definition_find",
+      "symbol": "?challenge_definition_find@@YAPBUs_challenge_definition@@J@Z",
+      "rva": "0x83396cc8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "challenge_globals_definition_try_and_get",
+      "symbol": "?challenge_globals_definition_try_and_get@@YAPBUs_challenge_globals_definition@@XZ",
+      "rva": "0x83396d58",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "challenge_category_definition_try_and_get",
+      "symbol": "?challenge_category_definition_try_and_get@@YAPBUs_challenge_category_definition@@J@Z",
+      "rva": "0x83396df0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "challenge_definition_try_and_get",
+      "symbol": "?challenge_definition_try_and_get@@YAPBUs_challenge_definition@@JJ@Z",
+      "rva": "0x83396ed8",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "challenge_globals_postprocess",
+      "symbol": "?challenge_globals_postprocess@@YA_NJ_N@Z",
+      "rva": "0x83397068",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "__Echallenge_block_struct_definition_vtable_shim",
+      "symbol": "??__Echallenge_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd530",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "__Echallenge_category_block_struct_definition_vtable_shim",
+      "symbol": "??__Echallenge_category_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd568",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "__Echallenge_globals_definition_struct_definition_vtable_shim",
+      "symbol": "??__Echallenge_globals_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd5a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_challenge_globals_definition_vtable_shim",
+      "symbol": "??__Elegacy_challenge_globals_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd5d8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/challenges/challenge_definitions.cpp"
+    }
+  ]
+}

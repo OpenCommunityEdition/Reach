@@ -1,0 +1,260 @@
+{
+  "cluster": "action_system",
+  "description": "source/omaha/motor/action_system.cpp (35 functions, 5476 bytes of .text)",
+  "tus": [
+    "src/source/omaha/motor/action_system.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/motor/action_system.h",
+    "src/source/omaha/motor/action_system_internal.h",
+    "src/source/omaha/motor/motor_system.h",
+    "src/source/omaha/motor/mover.h"
+  ],
+  "functions": [
+    {
+      "name": "action_update",
+      "symbol": "?action_update@@YA_NJ@Z",
+      "rva": "0x82C1AD68",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "action_submit",
+      "symbol": "?action_submit@@YA_NJW4e_action@@@Z",
+      "rva": "0x82C1AF20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "action_submit",
+      "symbol": "?action_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82C1AF70",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "action_finished",
+      "symbol": "?action_finished@@YAXJW4e_action@@@Z",
+      "rva": "0x82C1B1A0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "action_interrupt",
+      "symbol": "?action_interrupt@@YAXJW4e_action@@@Z",
+      "rva": "0x82C1B260",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "action_get_definition",
+      "symbol": "?action_get_definition@@YAPBUs_action_definition@@W4e_action@@@Z",
+      "rva": "0x82C1B2B0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "unit_action_handle_deleted_object",
+      "symbol": "?unit_action_handle_deleted_object@@YAXJJ@Z",
+      "rva": "0x82C1B340",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "action_executing",
+      "symbol": "?action_executing@@YA_NJW4e_action@@@Z",
+      "rva": "0x82C1B3D8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "unit_action_get_grenade_throw_state",
+      "symbol": "?unit_action_get_grenade_throw_state@@YAJJ@Z",
+      "rva": "0x82C1B488",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "action_allow_interruption",
+      "symbol": "?action_allow_interruption@@YA_NW4e_action@@0PBV?$c_flags@W4e_action_interruption_context@@G$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82C1B4D8",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "unit_align_facing",
+      "symbol": "?unit_align_facing@@YAXJPBTvector3d@@@Z",
+      "rva": "0x82C1B768",
+      "size_bytes": 508,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "unit_align_facing2d",
+      "symbol": "?unit_align_facing2d@@YAXJPBTvector2d@@@Z",
+      "rva": "0x82C1B968",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "unit_align_facing_to_aiming",
+      "symbol": "?unit_align_facing_to_aiming@@YAXJ@Z",
+      "rva": "0x82C1BB70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "unit_handle_message_from_weapon",
+      "symbol": "?unit_handle_message_from_weapon@@YAXJJW4e_unit_messages@@J@Z",
+      "rva": "0x82C1BBB0",
+      "size_bytes": 524,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_action_interruption_context",
+      "symbol": "?test@?$c_flags_no_init@W4e_action_interruption_context@@G$01Us_default_enum_string_resolver@@@@QBA_NW4e_action_interruption_context@@@Z",
+      "rva": "0x82C1BDC0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_action_interruption_context",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_action_interruption_context@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_action_interruption_context@@@Z",
+      "rva": "0x82C1BE78",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_action_interruption_context",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_action_interruption_context@@G$01Us_default_enum_string_resolver@@@@CAGW4e_action_interruption_context@@@Z",
+      "rva": "0x82C1BEC0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F2A258",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F2A288",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F2A2B8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84F2A420",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F2A440",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F2A470",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F2A4A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F2A4D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F2A500",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F2A530",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F2A560",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84F2A590",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F2A5C0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_leader_ideal_fraction",
+      "symbol": "??__Ek_leader_ideal_fraction@@YAXXZ",
+      "rva": "0x84F2A5D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_leader_combat_range_scale",
+      "symbol": "??__Ek_leader_combat_range_scale@@YAXXZ",
+      "rva": "0x84F2A5F0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F2A608",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F2A638",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F2A668",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/action_system.cpp"
+    }
+  ]
+}

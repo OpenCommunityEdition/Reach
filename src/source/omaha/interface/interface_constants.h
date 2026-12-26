@@ -18,6 +18,12 @@ extern void interface_get_current_display_settings(
     short_rectangle2d * display_bounds,
     short_rectangle2d * display_title_safe_bounds);
 
+extern void interface_get_current_window_settings(
+    short_rectangle2d * render_bounds,
+    short_rectangle2d * render_title_safe_bounds,
+    short_rectangle2d * display_bounds,
+    short_rectangle2d * display_title_safe_bounds);
+
 /* ---------- globals */
 
 /* ---------- public code */

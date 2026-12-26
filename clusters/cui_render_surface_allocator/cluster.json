@@ -1,0 +1,196 @@
+{
+  "cluster": "cui_render_surface_allocator",
+  "description": "source/omaha/interface/cui/cui_render_surface_allocator.cpp (26 functions, 4452B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_render_surface_allocator.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/rasterizer/rasterizer_textures.h"
+  ],
+  "functions": [
+    {
+      "name": "c_cui_render_surface_allocator_ctor",
+      "symbol": "??0c_cui_render_surface_allocator@@QAA@W4e_surface@@@Z",
+      "rva": "0x84bbe660",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "allocate_surface@c_cui_render_surface_allocator",
+      "symbol": "?allocate_surface@c_cui_render_surface_allocator@@QAAPAUs_surface_allocation@1@IIW4_D3DFORMAT@@@Z",
+      "rva": "0x84bbe7d0",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "allocate_depth_stencil_surface@c_cui_render_surface_allocator",
+      "symbol": "?allocate_depth_stencil_surface@c_cui_render_surface_allocator@@QAAPAUs_surface_allocation@1@IIW4_D3DFORMAT@@@Z",
+      "rva": "0x84bbe920",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "allocate_texture@c_cui_render_surface_allocator",
+      "symbol": "?allocate_texture@c_cui_render_surface_allocator@@QAAPAUs_texture_allocation@1@IIW4_D3DFORMAT@@@Z",
+      "rva": "0x84bbea70",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "allocate_alias_surface@c_cui_render_surface_allocator",
+      "symbol": "?allocate_alias_surface@c_cui_render_surface_allocator@@QAAPAUs_surface_allocation@1@IIW4_D3DFORMAT@@@Z",
+      "rva": "0x84bbec00",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "allocate_alias_texture@c_cui_render_surface_allocator",
+      "symbol": "?allocate_alias_texture@c_cui_render_surface_allocator@@QAAPAUs_texture_allocation@1@IIW4_D3DFORMAT@@@Z",
+      "rva": "0x84bbed38",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "release_surface@c_cui_render_surface_allocator",
+      "symbol": "?release_surface@c_cui_render_surface_allocator@@QAAXXZ",
+      "rva": "0x84bbeeb0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "release_texture@c_cui_render_surface_allocator",
+      "symbol": "?release_texture@c_cui_render_surface_allocator@@QAAXXZ",
+      "rva": "0x84bbef28",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "release_alias_surface@c_cui_render_surface_allocator",
+      "symbol": "?release_alias_surface@c_cui_render_surface_allocator@@QAAXXZ",
+      "rva": "0x84bbefb8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "release_alias_texture@c_cui_render_surface_allocator",
+      "symbol": "?release_alias_texture@c_cui_render_surface_allocator@@QAAXXZ",
+      "rva": "0x84bbefe8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QBA_NXZ",
+      "rva": "0x84bbf060",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QBAJXZ",
+      "rva": "0x84bbf0f0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QAAJXZ",
+      "rva": "0x84bbf170",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "pop@c_static_stack",
+      "symbol": "?pop@?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QAAXXZ",
+      "rva": "0x84bbf208",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "??A?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QAAAAUs_surface_allocation@c_cui_render_surface_allocator@@J@Z",
+      "symbol": "??A?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QAAAAUs_surface_allocation@c_cui_render_surface_allocator@@J@Z",
+      "rva": "0x84bbf290",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QAA@XZ",
+      "rva": "0x84bbf320",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@Us_texture_allocation@c_cui_render_surface_allocator@@$0IA@@@QBA_NXZ",
+      "rva": "0x84bbf338",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@Us_texture_allocation@c_cui_render_surface_allocator@@$0IA@@@QBAJXZ",
+      "rva": "0x84bbf3c8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@Us_texture_allocation@c_cui_render_surface_allocator@@$0IA@@@QAAJXZ",
+      "rva": "0x84bbf448",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "pop@c_static_stack",
+      "symbol": "?pop@?$c_static_stack@Us_texture_allocation@c_cui_render_surface_allocator@@$0IA@@@QAAXXZ",
+      "rva": "0x84bbf4e0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "c_static_stack_ctor",
+      "symbol": "??0?$c_static_stack@Us_texture_allocation@c_cui_render_surface_allocator@@$0IA@@@QAA@XZ",
+      "rva": "0x84bbf568",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "s_texture_allocation_ctor",
+      "symbol": "??0s_texture_allocation@c_cui_render_surface_allocator@@QAA@XZ",
+      "rva": "0x84bbf5b8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QBA_NXZ",
+      "rva": "0x84bbf5e8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "valid@c_static_stack",
+      "symbol": "?valid@?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QBA_NJ@Z",
+      "rva": "0x84bbf630",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@Us_surface_allocation@c_cui_render_surface_allocator@@$03@@QBA_NXZ",
+      "rva": "0x84bbf6e8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@Us_texture_allocation@c_cui_render_surface_allocator@@$0IA@@@QBA_NXZ",
+      "rva": "0x84bbf770",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_surface_allocator.cpp"
+    }
+  ]
+}

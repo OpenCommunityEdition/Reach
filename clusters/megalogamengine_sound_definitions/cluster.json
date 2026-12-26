@@ -1,0 +1,34 @@
+{
+  "cluster": "megalogamengine_sound_definitions",
+  "description": "source/omaha/game/megalogamengine/megalogamengine_sound_definitions.cpp (3 functions, 284B .text)",
+  "tus": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_sound_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_sound_definitions.h",
+    "src/source/omaha/game/multiplayer_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "megalogamengine_get_sound_definition_index",
+      "symbol": "?megalogamengine_get_sound_definition_index@@YAJW4e_megalo_sound@@@Z",
+      "rva": "0x833aeba8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_sound_definitions.cpp"
+    },
+    {
+      "name": "__Emegalogamengine_sounds_struct_definition_vtable_shim",
+      "symbol": "??__Emegalogamengine_sounds_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1b48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_sound_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_megalogamengine_sounds_vtable_shim",
+      "symbol": "??__Elegacy_megalogamengine_sounds_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1b80",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_sound_definitions.cpp"
+    }
+  ]
+}

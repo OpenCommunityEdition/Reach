@@ -1,0 +1,168 @@
+{
+  "cluster": "megalogamengine_debugging",
+  "description": "source/blamlib/megalogamengine_debugging.cpp (22 functions, 2552B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_debugging.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_debugging.h",
+    "src/source/omaha/render/render_debug_graph.h",
+    "src/source/omaha/render/simple_font.h"
+  ],
+  "functions": [
+    {
+      "name": "megalogamengine_debugging_initialize",
+      "symbol": "?megalogamengine_debugging_initialize@@YAXXZ",
+      "rva": "0x82e21c18",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "megalogamengine_debugging_update_before_engine",
+      "symbol": "?megalogamengine_debugging_update_before_engine@@YAXXZ",
+      "rva": "0x82e21c50",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "megalogamengine_render_debug_profiling_info",
+      "symbol": "?megalogamengine_render_debug_profiling_info@@YAXXZ",
+      "rva": "0x82e21d00",
+      "size_bytes": 504,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "c_megalogamengine_profiling_info_iterator_ctor",
+      "symbol": "??0c_megalogamengine_profiling_info_iterator@@QAA@XZ",
+      "rva": "0x82e21ef8",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "megalogamengine_log_trigger_execution_ctor",
+      "symbol": "??0megalogamengine_log_trigger_execution@@QAA@J@Z",
+      "rva": "0x82e21f38",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "megalogamengine_log_trigger_execution_dtor",
+      "symbol": "??1megalogamengine_log_trigger_execution@@QAA@XZ",
+      "rva": "0x82e21f78",
+      "size_bytes": 260,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "begin_all_series@c_megalogamengine_profiling_info_iterator",
+      "symbol": "?begin_all_series@c_megalogamengine_profiling_info_iterator@@UAAXXZ",
+      "rva": "0x82e22080",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "next_series@c_megalogamengine_profiling_info_iterator",
+      "symbol": "?next_series@c_megalogamengine_profiling_info_iterator@@UAA_NPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x82e220a0",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "next_data_point_in_series@c_megalogamengine_profiling_info_iterator",
+      "symbol": "?next_data_point_in_series@c_megalogamengine_profiling_info_iterator@@UAA_NPATreal_point2d@@@Z",
+      "rva": "0x82e22130",
+      "size_bytes": 288,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "count@c_static_stack",
+      "symbol": "?count@?$c_static_stack@Vc_trigger@@$0BEA@@@QBAJXZ",
+      "rva": "0x82e22250",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_frame_info@@$0DM@@@QAAAAUs_frame_info@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_frame_info@@$0DM@@@QAAAAUs_frame_info@@J@Z",
+      "rva": "0x82e22260",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_frame_info@@$0DM@@@SA_NJ@Z",
+      "rva": "0x82e222e8",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f51b58",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f51b88",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f51bb8",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f51d20",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f51d50",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f51d80",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f51db0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f51de0",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f51e10",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f51e40",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/megalogamengine_debugging.cpp"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "cluster": "restricted_memory_section",
+  "description": "source/omaha/cache/restricted_memory_section.cpp (20 functions, 4204B .text)",
+  "tus": [
+    "src/source/omaha/cache/restricted_memory_section.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/multithreading/datatypes/read_write_lock.h",
+    "src/source/omaha/cache/restricted_memory_section.h",
+    "src/source/omaha/multithreading/synchronization_spasm.h"
+  ],
+  "functions": [
+    {
+      "name": "c_restricted_section_ctor",
+      "symbol": "??0c_restricted_section@@QAA@XZ",
+      "rva": "0x8305a758",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "c_read_write_lock_ctor",
+      "symbol": "??0c_read_write_lock@@QAA@XZ",
+      "rva": "0x8305a7e0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "c_restricted_section_dtor",
+      "symbol": "??1c_restricted_section@@QAA@XZ",
+      "rva": "0x8305a7f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "c_read_write_lock_dtor",
+      "symbol": "??1c_read_write_lock@@QAA@XZ",
+      "rva": "0x8305a828",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "initialize@c_restricted_section",
+      "symbol": "?initialize@c_restricted_section@@QAAXPAXIW4e_critical_sections@@W4e_synchronization_semaphore@@@Z",
+      "rva": "0x8305a830",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "initialized@c_restricted_section",
+      "symbol": "?initialized@c_restricted_section@@QBA_NXZ",
+      "rva": "0x8305ab58",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "destroy@c_restricted_section",
+      "symbol": "?destroy@c_restricted_section@@QAAXXZ",
+      "rva": "0x8305ab70",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "set_protection_scheme@c_restricted_section",
+      "symbol": "?set_protection_scheme@c_restricted_section@@AAAXW4e_memory_protection@@@Z",
+      "rva": "0x8305acd0",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "erase@c_restricted_section",
+      "symbol": "?erase@c_restricted_section@@AAAXXZ",
+      "rva": "0x8305adf0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "lock@c_restricted_section",
+      "symbol": "?lock@c_restricted_section@@AAAPAXXZ",
+      "rva": "0x8305aef8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "lock_read_only@c_restricted_section",
+      "symbol": "?lock_read_only@c_restricted_section@@AAAPAXXZ",
+      "rva": "0x8305b028",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "try_and_lock@c_restricted_section",
+      "symbol": "?try_and_lock@c_restricted_section@@AAAPAXXZ",
+      "rva": "0x8305b168",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "try_and_lock_read_only@c_restricted_section",
+      "symbol": "?try_and_lock_read_only@c_restricted_section@@AAAPAXXZ",
+      "rva": "0x8305b2c0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "unlock@c_restricted_section",
+      "symbol": "?unlock@c_restricted_section@@AAAXXZ",
+      "rva": "0x8305b408",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "unlock_read_only@c_restricted_section",
+      "symbol": "?unlock_read_only@c_restricted_section@@AAAXXZ",
+      "rva": "0x8305b580",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "locked_for_current_thread@c_restricted_section",
+      "symbol": "?locked_for_current_thread@c_restricted_section@@QBA_NXZ",
+      "rva": "0x8305b6a8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "??$?9W4e_critical_sections@@@@YA_NABW4e_critical_sections@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?9W4e_critical_sections@@@@YA_NABW4e_critical_sections@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x8305b718",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "??$?9W4e_synchronization_semaphore@@@@YA_NABW4e_synchronization_semaphore@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?9W4e_synchronization_semaphore@@@@YA_NABW4e_synchronization_semaphore@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x8305b758",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "??$?8W4e_critical_sections@@@@YA_NABW4e_critical_sections@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?8W4e_critical_sections@@@@YA_NABW4e_critical_sections@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x8305b798",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    },
+    {
+      "name": "??$?8W4e_synchronization_semaphore@@@@YA_NABW4e_synchronization_semaphore@@ABW4e_none_sentinel@@@Z",
+      "symbol": "??$?8W4e_synchronization_semaphore@@@@YA_NABW4e_synchronization_semaphore@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x8305b7c0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cache/restricted_memory_section.cpp"
+    }
+  ]
+}

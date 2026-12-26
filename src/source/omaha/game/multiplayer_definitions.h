@@ -99,7 +99,17 @@ struct s_multiplayer_runtime_globals_definition
     s_tag_reference ball_reference; // 0x30
     s_tag_reference bomb_reference; // 0x40
     s_tag_reference influence_area_reference; // 0x50
+    union
+    {
     unsigned char pad_060[0xBC - 0x60];
+        struct
+        {
+            unsigned char pad_before_sounds[0x88 - 0x60];
+            s_tag_reference megalo_sounds; // 0x88
+            s_tag_reference communication_sounds; // 0x98
+            unsigned char pad_0A8[0xBC - 0xA8];
+        };
+    };
     s_tag_block multiplayer_constants; // 0xBC
     s_tag_block state_responses; // 0xC8
     unsigned char pad_0D4[0x104 - 0xD4];
@@ -117,6 +127,7 @@ struct s_multiplayer_globals_definition
 
 /* ---------- prototypes */
 
+extern s_multiplayer_runtime_globals_definition * scenario_multiplayer_globals_try_and_get_runtime_data(void);
 extern void multiplayer_globals_clean_for_mainmenu(s_multiplayer_globals_definition * multiplayer_globals);
 
 /* ---------- globals */

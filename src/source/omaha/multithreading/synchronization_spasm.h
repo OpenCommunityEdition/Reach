@@ -12,6 +12,7 @@
 
 enum e_critical_sections
 {
+    k_invalid_critical_section = -1,
     _critical_section_terminal = 3,
     _critical_section_game_engine = 29,
     _critical_section_http_request_queue = 30,
@@ -34,6 +35,7 @@ enum e_critical_sections
 
 enum e_synchronization_semaphore
 {
+    k_invalid_semaphore = -1,
     _synchronization_semaphore_tag_resource_thread_access = 4,
     _synchronization_semaphore_tag_resource_cache_thread_lock = 5,
     _synchronization_semaphore_job_manager_0 = 9,

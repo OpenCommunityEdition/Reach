@@ -21,7 +21,12 @@ enum e_cui_screen_category
     k_cui_screen_category_count = 18
 };
 
+enum e_window_index;
+
 /* ---------- definitions */
+
+struct s_tag_block;
+struct s_cui_overlay_camera_definition;
 
 struct s_cui_component_screen_definition
 {
@@ -29,6 +34,9 @@ struct s_cui_component_screen_definition
 };
 
 /* ---------- prototypes */
+
+extern long cui_get_window_resolution_name(e_window_index window_index);
+extern s_cui_overlay_camera_definition const * cui_definitions_find_overlay_camera(s_tag_block const * overlay_cameras, long resolution_name);
 
 /* ---------- globals */
 

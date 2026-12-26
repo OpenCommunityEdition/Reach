@@ -2,7 +2,46 @@
 #ifndef __RENDER_CAMERAS_H__
 #define __RENDER_CAMERAS_H__
 
+/* ---------- headers */
+
+#include "omaha\math\integer_math.h"
+#include "omaha\math\real_math.h"
+
 /* ---------- definitions */
+
+struct render_camera
+{
+    real_point3d position; // 0x00
+    vector3d forward; // 0x0C
+    vector3d up; // 0x18
+    bool mirrored; // 0x24
+    unsigned char pad25[3]; // 0x25
+    float vertical_field_of_view; // 0x28
+    float field_of_view_scale; // 0x2C
+    short_rectangle2d window_pixel_bounds; // 0x30
+    short_rectangle2d window_title_safe_pixel_bounds; // 0x38
+    int16_point2d window_final_location; // 0x40
+    short_rectangle2d render_pixel_bounds; // 0x44
+    short_rectangle2d render_title_safe_pixel_bounds; // 0x4C
+    short_rectangle2d display_pixel_bounds; // 0x54
+    float z_near; // 0x5C
+    float z_far; // 0x60
+    plane3d mirror_plane; // 0x64
+    bool enlarge_view; // 0x74
+    unsigned char pad75[3]; // 0x75
+    real_point2d enlarge_center; // 0x78
+    float enlarge_size_x; // 0x80
+    float enlarge_size_y; // 0x84
+};
+
+struct render_projection
+{
+    real_matrix4x3 world_to_view; // 0x00
+    real_matrix4x3 view_to_world; // 0x34
+    real_rectangle2d projection_bounds; // 0x68
+    float projection_matrix[4][4]; // 0x78
+    vector2d world_to_screen_size; // 0xB8
+};
 
 class c_player_view
 {
@@ -12,5 +51,11 @@ public:
     unsigned char pad0[0xA24];
     float m_camera_move_distance;
 };
+
+/* ---------- prototypes */
+
+extern bool render_camera_build_viewport_frustum_bounds(render_camera const * camera, real_rectangle2d * frustum_bounds);
+extern void render_camera_build_projection(render_camera const * camera, real_rectangle2d const * frustum_bounds, render_projection * projection, float desired_aspect_ratio);
+extern void render_set_camera_into_vertex_constants(render_camera const * camera, render_projection const * projection);
 
 #endif // __RENDER_CAMERAS_H__

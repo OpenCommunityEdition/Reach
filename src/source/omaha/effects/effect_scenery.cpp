@@ -1,63 +1,40 @@
 /* ---------- headers */
 
 #include "omaha\effects\effect_scenery.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\sound\game_sound.h"
 
 /* ---------- globals */
 
+bool g_debug_objects_effect_scenery;
+
 /* ---------- public code */
 
-/* ---------- private code */
+void effect_scenery_initialize_for_new_structure_bsp(long activating_structure_bsp_mask)
+{
+}
 
-/* ---------- reverse engineering */
+void effect_scenery_place(long scenario_index, struct s_scenario_effect_scenery * placement)
+{
+}
 
-// bool g_debug_objects_effect_scenery; // "?g_debug_objects_effect_scenery@@3_NA"
+bool effect_scenery_new(long object_index, struct s_object_placement_data * placement_data, bool * out_of_objects)
+{
+    return true;
+}
 
-// void effect_scenery_initialize_for_new_structure_bsp(long);
-// void effect_scenery_place(long, struct s_scenario_effect_scenery *);
-// bool effect_scenery_new(long, struct s_object_placement_data *, bool *);
-// void effect_scenery_delete(long);
-// bool effect_scenery_update(long);
-// void effect_scenery_preprocess_root_node_matrix(long, struct real_matrix4x3*);
-// void effect_scenery_render_debug(long);
+void effect_scenery_delete(long object_index)
+{
+}
 
-//void effect_scenery_initialize_for_new_structure_bsp(long)
-//{
-//    mangled_ppc("?effect_scenery_initialize_for_new_structure_bsp@@YAXJ@Z");
-//};
+bool effect_scenery_update(long object_index)
+{
+    return true;
+}
 
-//void effect_scenery_place(long, struct s_scenario_effect_scenery *)
-//{
-//    mangled_ppc("?effect_scenery_place@@YAXJPAUs_scenario_effect_scenery@@@Z");
-//};
+void effect_scenery_preprocess_root_node_matrix(long object_index, real_matrix4x3 * root_node_matrix)
+{
+}
 
-//bool effect_scenery_new(long, struct s_object_placement_data *, bool *)
-//{
-//    mangled_ppc("?effect_scenery_new@@YA_NJPAUs_object_placement_data@@PA_N@Z");
-//};
-
-//void effect_scenery_delete(long)
-//{
-//    mangled_ppc("?effect_scenery_delete@@YAXJ@Z");
-//};
-
-//bool effect_scenery_update(long)
-//{
-//    mangled_ppc("?effect_scenery_update@@YA_NJ@Z");
-//};
-
-//void effect_scenery_preprocess_root_node_matrix(long, struct real_matrix4x3*)
-//{
-//    mangled_ppc("?effect_scenery_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z");
-//};
-
-//void effect_scenery_render_debug(long)
-//{
-//    mangled_ppc("?effect_scenery_render_debug@@YAXJ@Z");
-//};
-
+void effect_scenery_render_debug(long object_index)
+{
+}

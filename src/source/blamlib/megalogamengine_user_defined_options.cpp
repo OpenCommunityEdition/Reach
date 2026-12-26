@@ -2,6 +2,10 @@
 
 #include "blamlib\megalogamengine_user_defined_options.h"
 
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\memory\bitstream.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,116 +16,142 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+bool s_player_trait_option::is_valid(void) const
+{
+    bool valid = (name_string_index == NONE || VALID_INDEX(name_string_index, k_maximum_user_defined_option_string_count));
+    valid = valid && (description_string_index == NONE || VALID_INDEX(description_string_index, k_maximum_user_defined_option_string_count));
+    return valid;
+}
 
-/* ---------- reverse engineering */
+void s_player_trait_option::encode(c_bitstream * packet) const
+{
+    packet->write_integer("name-string-index", name_string_index, 7);
+    packet->write_integer("description-string-index", description_string_index, 7);
+    player_traits.encode(packet);
+}
 
-// public: bool s_player_trait_option::is_valid(void) const;
-// public: void s_player_trait_option::encode(class c_bitstream *) const;
-// public: void s_player_trait_option::decode(class c_bitstream *);
-// public: void s_user_defined_option::initialize(void);
-// public: bool s_user_defined_option::is_valid(void) const;
-// public: bool s_user_defined_option::value_or_index_is_valid(long) const;
-// public: void s_user_defined_option::encode(class c_bitstream *) const;
-// public: void s_user_defined_option::decode(class c_bitstream *);
-// public: void s_user_defined_option_value::encode(class c_bitstream *, bool) const;
-// public: void s_user_defined_option_value::decode(class c_bitstream *, bool);
-// public: void c_static_stack<struct s_user_defined_option_value, 8>::clear(void);
-// public: long c_static_stack<struct s_user_defined_option_value, 8>::push(void);
-// public: struct s_user_defined_option_value const * c_static_stack<struct s_user_defined_option_value, 8>::get(long) const;
-// public: struct s_user_defined_option_value * c_static_stack<struct s_user_defined_option_value, 8>::get_top(void);
-// public: bool c_static_stack<struct s_user_defined_option_value, 8>::full(void) const;
-// public: long c_static_stack<struct s_user_defined_option_value, 8>::top(void) const;
-// public: struct s_user_defined_option_value * c_static_stack<struct s_user_defined_option_value, 8>::get(long);
-// public: bool c_static_stack<struct s_user_defined_option_value, 8>::empty(void) const;
+void s_player_trait_option::decode(c_bitstream * packet)
+{
+    name_string_index = static_cast<unsigned char>(packet->read_integer("name-string-index", 7));
+    description_string_index = static_cast<unsigned char>(packet->read_integer("description-string-index", 7));
+    player_traits.decode(packet);
+}
 
-//public: bool s_player_trait_option::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@s_player_trait_option@@QBA_NXZ");
-//};
+void s_user_defined_option::initialize(void)
+{
+    values.clear();
+    name_string_index = static_cast<unsigned char>(NONE);
+    description_string_index = static_cast<unsigned char>(NONE);
+    is_ranged_option = false;
+}
 
-//public: void s_player_trait_option::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@s_player_trait_option@@QBAXPAVc_bitstream@@@Z");
-//};
+bool s_user_defined_option::is_valid(void) const
+{
+    bool valid = (name_string_index == NONE || VALID_INDEX(name_string_index, k_maximum_user_defined_option_string_count));
+    valid = valid && (description_string_index == NONE || VALID_INDEX(description_string_index, k_maximum_user_defined_option_string_count));
+    valid = valid && VALID_COUNT(values.count(), k_maximum_user_defined_option_values);
+    if (is_ranged_option)
+    {
+        valid = valid && values.count() == 2;
+        valid = valid && values[0].value <= values[1].value;
+    }
+    for (long value_index = 0; valid && value_index < values.count(); value_index++)
+    {
+        s_user_defined_option_value const * option_value = values.get(value_index);
+        if (is_ranged_option)
+        {
+            valid = valid && option_value->name_string_index == NONE;
+            valid = valid && option_value->description_string_index == NONE;
+        }
+        else
+        {
+            valid = valid && (option_value->description_string_index == NONE || VALID_INDEX(option_value->description_string_index, k_maximum_user_defined_option_string_count));
+            valid = valid && (option_value->name_string_index == NONE || VALID_INDEX(option_value->name_string_index, k_maximum_user_defined_option_string_count));
+        }
+        valid = valid && option_value->value >= k_user_defined_option_value_minimum && option_value->value <= k_user_defined_option_value_maximum;
+    }
+    return valid;
+}
 
-//public: void s_player_trait_option::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@s_player_trait_option@@QAAXPAVc_bitstream@@@Z");
-//};
+bool s_user_defined_option::value_or_index_is_valid(long value_or_index) const
+{
+    bool valid = false;
+    if (is_ranged_option)
+    {
+        valid = value_or_index >= values[0].value && value_or_index <= values[1].value;
+    }
+    else
+    {
+        valid = VALID_INDEX(value_or_index, values.count());
+    }
+    return valid;
+}
 
-//public: void s_user_defined_option::initialize(void)
-//{
-//    mangled_ppc("?initialize@s_user_defined_option@@QAAXXZ");
-//};
+void s_user_defined_option::encode(c_bitstream * packet) const
+{
+    packet->write_integer("name-string-index", name_string_index, 7);
+    packet->write_integer("description-string-index", description_string_index, 7);
+    packet->write_bool("is-ranged-option", is_ranged_option);
+    if (is_ranged_option)
+    {
+        packet->write_signed_integer("default-value", default_value_or_index, 10);
+    }
+    else
+    {
+        packet->write_integer("default-value-index", default_value_or_index, 3);
+        packet->write_integer("value-count", values.count(), 4);
+    }
+    for (long value_index = 0; value_index < values.count(); value_index++)
+    {
+        values[value_index].encode(packet, is_ranged_option);
+    }
+}
 
-//public: bool s_user_defined_option::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@s_user_defined_option@@QBA_NXZ");
-//};
+void s_user_defined_option::decode(c_bitstream * packet)
+{
+    initialize();
+    name_string_index = static_cast<unsigned char>(packet->read_integer("name-string-index", 7));
+    description_string_index = static_cast<unsigned char>(packet->read_integer("description-string-index", 7));
+    is_ranged_option = packet->read_bool("is-ranged-option");
+    long value_count = 0;
+    if (is_ranged_option)
+    {
+        value_count = 2;
+        default_value_or_index = static_cast<short>(packet->read_signed_integer("default-value", 10));
+    }
+    else
+    {
+        default_value_or_index = static_cast<short>(packet->read_integer("default-value-index", 3));
+        value_count = packet->read_integer("value-count", 4);
+    }
+    for (long value_index = 0; value_index < value_count; value_index++)
+    {
+        values.push();
+        values.get_top()->decode(packet, is_ranged_option);
+    }
+}
 
-//public: bool s_user_defined_option::value_or_index_is_valid(long) const
-//{
-//    mangled_ppc("?value_or_index_is_valid@s_user_defined_option@@QBA_NJ@Z");
-//};
+void s_user_defined_option_value::encode(c_bitstream * packet, bool is_ranged_option) const
+{
+    packet->write_signed_integer("value", value, 10);
+    if (!is_ranged_option)
+    {
+        packet->write_integer("name-string-index", name_string_index, 7);
+        packet->write_integer("description-string-index", description_string_index, 7);
+    }
+}
 
-//public: void s_user_defined_option::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@s_user_defined_option@@QBAXPAVc_bitstream@@@Z");
-//};
-
-//public: void s_user_defined_option::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@s_user_defined_option@@QAAXPAVc_bitstream@@@Z");
-//};
-
-//public: void s_user_defined_option_value::encode(class c_bitstream *, bool) const
-//{
-//    mangled_ppc("?encode@s_user_defined_option_value@@QBAXPAVc_bitstream@@_N@Z");
-//};
-
-//public: void s_user_defined_option_value::decode(class c_bitstream *, bool)
-//{
-//    mangled_ppc("?decode@s_user_defined_option_value@@QAAXPAVc_bitstream@@_N@Z");
-//};
-
-//public: void c_static_stack<struct s_user_defined_option_value, 8>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAXXZ");
-//};
-
-//public: long c_static_stack<struct s_user_defined_option_value, 8>::push(void)
-//{
-//    mangled_ppc("?push@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAJXZ");
-//};
-
-//public: struct s_user_defined_option_value const * c_static_stack<struct s_user_defined_option_value, 8>::get(long) const
-//{
-//    mangled_ppc("?get@?$c_static_stack@Us_user_defined_option_value@@$07@@QBAPBUs_user_defined_option_value@@J@Z");
-//};
-
-//public: struct s_user_defined_option_value * c_static_stack<struct s_user_defined_option_value, 8>::get_top(void)
-//{
-//    mangled_ppc("?get_top@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAPAUs_user_defined_option_value@@XZ");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option_value, 8>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_static_stack@Us_user_defined_option_value@@$07@@QBA_NXZ");
-//};
-
-//public: long c_static_stack<struct s_user_defined_option_value, 8>::top(void) const
-//{
-//    mangled_ppc("?top@?$c_static_stack@Us_user_defined_option_value@@$07@@QBAJXZ");
-//};
-
-//public: struct s_user_defined_option_value * c_static_stack<struct s_user_defined_option_value, 8>::get(long)
-//{
-//    mangled_ppc("?get@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAPAUs_user_defined_option_value@@J@Z");
-//};
-
-//public: bool c_static_stack<struct s_user_defined_option_value, 8>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_static_stack@Us_user_defined_option_value@@$07@@QBA_NXZ");
-//};
-
+void s_user_defined_option_value::decode(c_bitstream * packet, bool is_ranged_option)
+{
+    value = static_cast<short>(packet->read_signed_integer("value", 10));
+    if (is_ranged_option)
+    {
+        name_string_index = static_cast<unsigned char>(NONE);
+        description_string_index = static_cast<unsigned char>(NONE);
+    }
+    else
+    {
+        name_string_index = static_cast<unsigned char>(packet->read_integer("name-string-index", 7));
+        description_string_index = static_cast<unsigned char>(packet->read_integer("description-string-index", 7));
+    }
+}

@@ -8,6 +8,30 @@
 
 /* ---------- definitions */
 
+class c_simple_font_screen_display
+{
+public:
+    c_simple_font_screen_display(void);
+    ~c_simple_font_screen_display(void);
+    bool open_session(float scale);
+    void close_session(void);
+    void draw(long column, long row, unsigned long color, char const * format, ...);
+    long get_max_column(void) const;
+    long get_max_row(void) const;
+
+private:
+    bool m_print_session_open;
+    long m_base_x;
+    long m_base_y;
+    long m_total_width;
+    long m_total_height;
+    long m_char_width;
+    long m_char_height;
+    long m_max_column;
+    long m_max_row;
+    char m_buffer[1024];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

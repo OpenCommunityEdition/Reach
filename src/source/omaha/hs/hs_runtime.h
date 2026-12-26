@@ -20,6 +20,7 @@ enum
 {
     _hs_thread_in_function_call_bit = 0,
     _hs_thread_latent_sleep_bit,
+    _hs_thread_terminated_bit = 6,
 };
 
 /* ---------- definitions */
@@ -55,14 +56,25 @@ struct hs_thread
     unsigned char pad22[0x52C - 0x22]; // 0x22
 };
 
+struct s_hs_thread_iterator
+{
+    long thread_index;
+    bool scripts;
+    bool globals;
+};
+
 /* ---------- prototypes */
 
 extern void hs_runtime_require_object_list_gc(void);
 extern bool hs_runtime_safe_to_gc(void);
 extern long hs_thread_new(enum e_hs_thread_type type, long script_index, bool deterministic);
+extern long hs_runtime_script_begin(short script_index, enum e_hs_script_type script_type, enum e_hs_thread_type thread_type);
 extern hs_thread * hs_thread_get(long thread_index);
+extern hs_thread * hs_thread_try_and_get(long thread_index);
 extern void hs_thread_try_to_delete(long thread_index, bool validate);
 extern void hs_thread_delete(long thread_index, bool validate);
+extern void hs_thread_iterator_new(s_hs_thread_iterator * iterator, bool scripts, bool globals);
+extern long hs_thread_iterator_next(s_hs_thread_iterator * iterator);
 extern void hs_thread_main(long thread_index);
 extern bool hs_evaluate(long thread_index, long expression_index, hs_destination_pointer destination, long * out_cast);
 extern void hs_restore_from_saved_game(long game_state_proc_flags);

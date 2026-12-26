@@ -10,6 +10,29 @@
 
 /* ---------- definitions */
 
+class c_content_item_metadata;
+class c_game_variant;
+class c_map_variant;
+
+struct s_single_variant_definition
+{
+    enum { k_maximum_data_size_bytes = 0x7800 };
+
+    bool get_metadata(c_content_item_metadata * out_metadata) const;
+
+    s_tag_data metadata;
+    s_tag_data full_data;
+    char filename[256];
+};
+
+struct s_variant_globals_definition
+{
+    enum { k_variant_globals_per_block_count_maximum = 1024 };
+
+    s_tag_block map_variants;
+    s_tag_block game_variants;
+};
+
 struct s_game_engine_settings_definition
 {
     unsigned char pad_00[0x1C];
@@ -20,6 +43,9 @@ struct s_game_engine_settings_definition
 /* ---------- prototypes */
 
 extern s_game_engine_settings_definition const * game_engine_settings_try_and_get(void);
+extern s_variant_globals_definition const * variant_globals_try_and_get(void);
+extern bool variant_definition_decode_map_variant(s_single_variant_definition const * map_variant_definition, c_map_variant * out_map_variant);
+extern bool variant_definition_decode_custom_game_variant(s_single_variant_definition const * game_variant_definition, c_game_variant * out_game_variant);
 
 /* ---------- globals */
 

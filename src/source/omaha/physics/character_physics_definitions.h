@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -53,7 +54,21 @@ struct s_character_physics_flying_definition
 
 struct s_character_physics_definition
 {
+    enum e_flag
+    {
+        _centered_at_origin_bit = 0,
+        _shape_spherical_bit,
+        _use_player_physics_bit,
+        _climb_any_surface_bit,
+        _flying_bit,
+        k_flag_count = 9,
+    };
+
+    union
+    {
     unsigned long flags; // 0x0
+        c_flags_no_init<e_flag, unsigned long, k_flag_count> physics_flags;
+    };
     float height_standing; // 0x4
     float height_crouching; // 0x8
     float collision_radius; // 0xC

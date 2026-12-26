@@ -1,0 +1,22 @@
+{
+  "cluster": "xbox_minidump",
+  "description": "Xbox minidump file list (1 function, 200 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/xbox_minidump.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/xbox_minidump.h"
+  ],
+  "functions": [
+    {
+      "name": "upload_minidump_start",
+      "symbol": "?upload_minidump_start@@YAJJPAUs_file_reference@@@Z",
+      "rva": "0x833741B8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cseries/xbox_minidump.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/cseries/xbox_minidump.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

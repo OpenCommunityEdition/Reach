@@ -1,0 +1,22 @@
+{
+  "cluster": "profiler_summary",
+  "description": "source/omaha/profiler/profiler_summary.cpp (1 function, 936 bytes of .text)",
+  "tus": [
+    "src/source/omaha/profiler/profiler_summary.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/profiler/profiler_summary.h"
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/profiler/profiler_summary.cpp": "splits.txt assigns exactly one function, profile_summary_cycle, to this translation unit (0x833FC430-0x833FC7D8)."
+  },
+  "functions": [
+    {
+      "name": "profile_summary_cycle",
+      "symbol": "?profile_summary_cycle@@YAXXZ",
+      "rva": "0x833FC430",
+      "size_bytes": 936,
+      "tu_file": "src/source/omaha/profiler/profiler_summary.cpp"
+    }
+  ]
+}

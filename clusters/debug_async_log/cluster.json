@@ -1,0 +1,47 @@
+{
+  "cluster": "debug_async_log",
+  "description": "source/blamlib/debug_async_log.cpp (5 functions, 472B .text)",
+  "tus": [
+    "src/source/blamlib/debug_async_log.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/debug_async_log.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_debug_async_log",
+      "symbol": "?initialize@c_debug_async_log@@QAAXPAVc_allocation_interface@@K@Z",
+      "rva": "0x835f49f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/debug_async_log.cpp"
+    },
+    {
+      "name": "open@c_debug_async_log",
+      "symbol": "?open@c_debug_async_log@@QAA_NPBD@Z",
+      "rva": "0x835f4a28",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/debug_async_log.cpp"
+    },
+    {
+      "name": "write@c_debug_async_log",
+      "symbol": "?write@c_debug_async_log@@QAAXPBD@Z",
+      "rva": "0x835f4a78",
+      "size_bytes": 248,
+      "tu_file": "src/source/blamlib/debug_async_log.cpp"
+    },
+    {
+      "name": "close@c_debug_async_log",
+      "symbol": "?close@c_debug_async_log@@QAAXXZ",
+      "rva": "0x835f4b70",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/debug_async_log.cpp"
+    },
+    {
+      "name": "dispose@c_debug_async_log",
+      "symbol": "?dispose@c_debug_async_log@@QAAXPAVc_allocation_interface@@@Z",
+      "rva": "0x835f4b98",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/debug_async_log.cpp"
+    }
+  ]
+}

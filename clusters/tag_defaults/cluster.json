@@ -1,0 +1,52 @@
+{
+  "cluster": "tag_defaults",
+  "description": "source/blamlib/tag_defaults.cpp (6 functions, 1448B .text)",
+  "tus": [
+    "src/source/blamlib/tag_defaults.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "handle_missing_bitmap",
+      "symbol": "?handle_missing_bitmap@@YAXKPBDKK0PAJ@Z",
+      "rva": "0x82f4c210",
+      "size_bytes": 232,
+      "tu_file": "src/source/blamlib/tag_defaults.cpp"
+    },
+    {
+      "name": "handle_missing_scenery",
+      "symbol": "?handle_missing_scenery@@YAXKPBDKK0PAJ@Z",
+      "rva": "0x82f4c2f8",
+      "size_bytes": 232,
+      "tu_file": "src/source/blamlib/tag_defaults.cpp"
+    },
+    {
+      "name": "handle_missing_old_shader",
+      "symbol": "?handle_missing_old_shader@@YAXKPBDKK0PAJ@Z",
+      "rva": "0x82f4c3e0",
+      "size_bytes": 288,
+      "tu_file": "src/source/blamlib/tag_defaults.cpp"
+    },
+    {
+      "name": "handle_missing_shader",
+      "symbol": "?handle_missing_shader@@YAXKPBDKK0PAJ@Z",
+      "rva": "0x82f4c500",
+      "size_bytes": 232,
+      "tu_file": "src/source/blamlib/tag_defaults.cpp"
+    },
+    {
+      "name": "handle_missing_point_physics",
+      "symbol": "?handle_missing_point_physics@@YAXKPBDKK0PAJ@Z",
+      "rva": "0x82f4c5e8",
+      "size_bytes": 232,
+      "tu_file": "src/source/blamlib/tag_defaults.cpp"
+    },
+    {
+      "name": "handle_missing_damage_effect",
+      "symbol": "?handle_missing_damage_effect@@YAXKPBDKK0PAJ@Z",
+      "rva": "0x82f4c6d0",
+      "size_bytes": 232,
+      "tu_file": "src/source/blamlib/tag_defaults.cpp"
+    }
+  ]
+}

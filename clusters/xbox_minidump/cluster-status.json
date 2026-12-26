@@ -1,0 +1,45 @@
+{
+  "cluster": "xbox_minidump",
+  "target_pe_sha256": "dd9b94d5ce2dd9e1dc47c1520d363c444efdad538771c01b0854aa38d8148c93",
+  "compiler_version": "15.00.8153",
+  "total_functions": 1,
+  "byte_match_functions": 1,
+  "unique_bodies": 1,
+  "byte_match_text_bytes": 200,
+  "near_match_functions": 0,
+  "unmatched_functions": 0,
+  "padding_bytes_counted": 0,
+  "compile_errors": [],
+  "functions": [
+    {
+      "name": "upload_minidump_start",
+      "symbol": "?upload_minidump_start@@YAJJPAUs_file_reference@@@Z",
+      "rva": "0x833741B8",
+      "tu_file": "src/source/omaha/cseries/xbox_minidump.cpp",
+      "match_status": "BYTE_MATCH",
+      "byte_match": true,
+      "size_bytes": 200,
+      "compiled_bytes": 200,
+      "match_pct": 100.0,
+      "relocations_verified": 16,
+      "body_hash": "709b655b003b425d",
+      "reason": "Exact 200B match (16 reloc sites verified)",
+      "flags_used": [
+        "/Isrc",
+        "/Isrc\\source",
+        "/D_XBOX",
+        "/nologo",
+        "/c",
+        "/Od",
+        "/DWIN32",
+        "/D_DEBUG",
+        "/D_CONSOLE",
+        "/D_MBCS",
+        "/DNULL=0",
+        "/DNOT_IMPLEMENTED=__assume(0)",
+        "/Dmangled_ppc=(void)",
+        "/GF"
+      ]
+    }
+  ]
+}

@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+class c_world_view
+{
+public:
+    c_world_view(void);
+
+private:
+    bool m_using_stored_cluster;
+    unsigned char m_stored_cluster[3];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

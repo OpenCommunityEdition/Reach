@@ -4,11 +4,21 @@
 
 /* ---------- headers */
 
+#include <xtl.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+struct s_performance_counter_globals
+{
+    LARGE_INTEGER frequency;
+    bool initialized;
+};
+
 /* ---------- prototypes */
+
+extern void initialize_performance_counters(void);
 
 /* ---------- globals */
 

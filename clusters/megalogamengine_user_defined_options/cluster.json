@@ -1,0 +1,138 @@
+{
+  "cluster": "megalogamengine_user_defined_options",
+  "description": "source/blamlib/megalogamengine_user_defined_options.cpp (18 functions, 3812B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/megalogamengine_user_defined_options.h"
+  ],
+  "functions": [
+    {
+      "name": "is_valid@s_player_trait_option",
+      "symbol": "?is_valid@s_player_trait_option@@QBA_NXZ",
+      "rva": "0x8366bd10",
+      "size_bytes": 248,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "encode@s_player_trait_option",
+      "symbol": "?encode@s_player_trait_option@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8366be08",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "decode@s_player_trait_option",
+      "symbol": "?decode@s_player_trait_option@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8366be70",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "initialize@s_user_defined_option",
+      "symbol": "?initialize@s_user_defined_option@@QAAXXZ",
+      "rva": "0x8366bee0",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "is_valid@s_user_defined_option",
+      "symbol": "?is_valid@s_user_defined_option@@QBA_NXZ",
+      "rva": "0x8366bf30",
+      "size_bytes": 1088,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "value_or_index_is_valid@s_user_defined_option",
+      "symbol": "?value_or_index_is_valid@s_user_defined_option@@QBA_NJ@Z",
+      "rva": "0x8366c370",
+      "size_bytes": 240,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "encode@s_user_defined_option",
+      "symbol": "?encode@s_user_defined_option@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x8366c460",
+      "size_bytes": 344,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "decode@s_user_defined_option",
+      "symbol": "?decode@s_user_defined_option@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x8366c5b8",
+      "size_bytes": 364,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "encode@s_user_defined_option_value",
+      "symbol": "?encode@s_user_defined_option_value@@QBAXPAVc_bitstream@@_N@Z",
+      "rva": "0x8366c728",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "decode@s_user_defined_option_value",
+      "symbol": "?decode@s_user_defined_option_value@@QAAXPAVc_bitstream@@_N@Z",
+      "rva": "0x8366c7b8",
+      "size_bytes": 176,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "clear@c_static_stack",
+      "symbol": "?clear@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAXXZ",
+      "rva": "0x8366c868",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "push@c_static_stack",
+      "symbol": "?push@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAJXZ",
+      "rva": "0x8366c880",
+      "size_bytes": 152,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Us_user_defined_option_value@@$07@@QBAPBUs_user_defined_option_value@@J@Z",
+      "rva": "0x8366c918",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "get_top@c_static_stack",
+      "symbol": "?get_top@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAPAUs_user_defined_option_value@@XZ",
+      "rva": "0x8366c9a8",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "full@c_static_stack",
+      "symbol": "?full@?$c_static_stack@Us_user_defined_option_value@@$07@@QBA_NXZ",
+      "rva": "0x8366c9e0",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "top@c_static_stack",
+      "symbol": "?top@?$c_static_stack@Us_user_defined_option_value@@$07@@QBAJXZ",
+      "rva": "0x8366ca70",
+      "size_bytes": 128,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "get@c_static_stack",
+      "symbol": "?get@?$c_static_stack@Us_user_defined_option_value@@$07@@QAAPAUs_user_defined_option_value@@J@Z",
+      "rva": "0x8366caf0",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    },
+    {
+      "name": "empty@c_static_stack",
+      "symbol": "?empty@?$c_static_stack@Us_user_defined_option_value@@$07@@QBA_NXZ",
+      "rva": "0x8366cb80",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/megalogamengine_user_defined_options.cpp"
+    }
+  ]
+}

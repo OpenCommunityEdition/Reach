@@ -1,0 +1,40 @@
+{
+  "cluster": "spring_acceleration_definitions",
+  "description": "source/omaha/physics/spring_acceleration_definitions.cpp (4 functions, 368B .text)",
+  "tus": [
+    "src/source/omaha/physics/spring_acceleration_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/spring_acceleration_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "spring_acceleration_linear_postprocess",
+      "symbol": "?spring_acceleration_linear_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x833bb518",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/physics/spring_acceleration_definitions.cpp"
+    },
+    {
+      "name": "__Espring_linear_acceleration_block_struct_definition_vtable_shim",
+      "symbol": "??__Espring_linear_acceleration_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4618",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/spring_acceleration_definitions.cpp"
+    },
+    {
+      "name": "__Espring_acceleration_struct_definition_vtable_shim",
+      "symbol": "??__Espring_acceleration_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4650",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/spring_acceleration_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_spring_acceleration_vtable_shim",
+      "symbol": "??__Elegacy_spring_acceleration_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4688",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/spring_acceleration_definitions.cpp"
+    }
+  ]
+}

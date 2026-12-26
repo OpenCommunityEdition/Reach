@@ -1,0 +1,48 @@
+{
+  "cluster": "scenario_munge",
+  "description": "source/blamlib/scenario_munge.cpp (5 functions, 3036B .text)",
+  "tus": [
+    "src/source/blamlib/scenario_munge.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/scenario_munge.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_prune",
+      "symbol": "?scenario_prune@@YA_NJV?$c_flags@W4e_scenario_prune_flags@@K$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83300660",
+      "size_bytes": 2576,
+      "tu_file": "src/source/blamlib/scenario_munge.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_scenario_split_resource_bit@@K$00Us_default_enum_string_resolver@@@@QAAXW4e_scenario_split_resource_bit@@_N@Z",
+      "rva": "0x83301070",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/scenario_munge.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_scenario_prune_flags@@K$07Us_default_enum_string_resolver@@@@QBA_NW4e_scenario_prune_flags@@@Z",
+      "rva": "0x83301138",
+      "size_bytes": 164,
+      "tu_file": "src/source/blamlib/scenario_munge.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_scenario_split_resource_bit@@K$00Us_default_enum_string_resolver@@@@SA_NW4e_scenario_split_resource_bit@@@Z",
+      "rva": "0x833011e0",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/scenario_munge.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_scenario_split_resource_bit@@K$00Us_default_enum_string_resolver@@@@CAKW4e_scenario_split_resource_bit@@@Z",
+      "rva": "0x83301228",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/scenario_munge.cpp"
+    }
+  ]
+}

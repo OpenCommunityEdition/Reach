@@ -1,0 +1,72 @@
+{
+  "cluster": "ai_directive_target",
+  "description": "source/omaha/ai/ai_directives/ai_directive_target.cpp (8 functions, 2896B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/ai_directive_manager.h",
+    "src/source/omaha/ai/ai_directives/ai_directive_target.h",
+    "src/source/omaha/ai/ai_script.h",
+    "src/source/omaha/ai/props.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_directive_target_evaluate",
+      "symbol": "?ai_directive_target_evaluate@@YAXJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839b04e8",
+      "size_bytes": 716,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    },
+    {
+      "name": "ai_directive_target_activate",
+      "symbol": "?ai_directive_target_activate@@YAXJ@Z",
+      "rva": "0x839b07b8",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    },
+    {
+      "name": "ai_directive_target_deactivate",
+      "symbol": "?ai_directive_target_deactivate@@YAXJW4e_ai_directive_types@@@Z",
+      "rva": "0x839b0a58",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    },
+    {
+      "name": "ai_directive_target_handle_actor_deletion",
+      "symbol": "?ai_directive_target_handle_actor_deletion@@YAXJJ@Z",
+      "rva": "0x839b0ba0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    },
+    {
+      "name": "ai_directive_target_data_match",
+      "symbol": "?ai_directive_target_data_match@@YA_NJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839b0c70",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8500dc60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8500dc90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8500dcc0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_directives/ai_directive_target.cpp"
+    }
+  ]
+}

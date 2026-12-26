@@ -1,0 +1,166 @@
+{
+  "cluster": "multiplayer_game_objects_boundary",
+  "description": "source/omaha/objects/multiplayer_game_objects_boundary.cpp (22 functions, 3480B .text)",
+  "tus": [
+    "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/multiplayer_game_objects_boundary.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@s_multiplayer_object_boundary",
+      "symbol": "?initialize@s_multiplayer_object_boundary@@QAAXXZ",
+      "rva": "0x82c2eb10",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "encode@s_multiplayer_object_boundary",
+      "symbol": "?encode@s_multiplayer_object_boundary@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x82c2eb60",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "decode@s_multiplayer_object_boundary",
+      "symbol": "?decode@s_multiplayer_object_boundary@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x82c2ecf0",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "lossy_compare_to@s_multiplayer_object_boundary",
+      "symbol": "?lossy_compare_to@s_multiplayer_object_boundary@@QBA_NPBU1@@Z",
+      "rva": "0x82c2ee78",
+      "size_bytes": 588,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "build_update@s_multiplayer_object_boundary",
+      "symbol": "?build_update@s_multiplayer_object_boundary@@QBA_NPAU1@@Z",
+      "rva": "0x82c2f0c8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "apply_update@s_multiplayer_object_boundary",
+      "symbol": "?apply_update@s_multiplayer_object_boundary@@QAAXPBU1@@Z",
+      "rva": "0x82c2f130",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "apply_override_settings@s_multiplayer_object_boundary",
+      "symbol": "?apply_override_settings@s_multiplayer_object_boundary@@QAAXPBU1@@Z",
+      "rva": "0x82c2f170",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "encode_boundary_dimension",
+      "symbol": "?encode_boundary_dimension@@YAXPAVc_bitstream@@PBDM@Z",
+      "rva": "0x82c2f378",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "decode_boundary_dimension",
+      "symbol": "?decode_boundary_dimension@@YAMPAVc_bitstream@@PBD@Z",
+      "rva": "0x82c2f488",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "lossy_compare_boundary_dimension",
+      "symbol": "?lossy_compare_boundary_dimension@@YA_NMM@Z",
+      "rva": "0x82c2f4d8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "override_dimension",
+      "symbol": "?override_dimension@@YAM_NMM@Z",
+      "rva": "0x82c2f528",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "assert_boundary_pointer_aligned",
+      "symbol": "?assert_boundary_pointer_aligned@@YAXPBUs_multiplayer_object_boundary@@@Z",
+      "rva": "0x82c2f588",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QAA@W4e_multiplayer_object_boundary_shape@@@Z",
+      "rva": "0x82c2f600",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QBA?AW4e_multiplayer_object_boundary_shape@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QBA?AW4e_multiplayer_object_boundary_shape@@XZ",
+      "rva": "0x82c2f620",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QBA_NW4e_multiplayer_object_boundary_shape@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QBA_NW4e_multiplayer_object_boundary_shape@@@Z",
+      "rva": "0x82c2f638",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@Z",
+      "rva": "0x82c2f668",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@Z",
+      "rva": "0x82c2f718",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82c2f7d8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@QAAXD@Z",
+      "rva": "0x82c2f820",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@@YAJV?$c_enum@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@@Z",
+      "rva": "0x82c2f8a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@SA?AW4e_multiplayer_object_boundary_shape@@H@Z",
+      "rva": "0x82c2f8b8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_multiplayer_object_boundary_shape@@D$0A@$03Us_multiplayer_object_boundary_shape_string_resolver@@@@SADK@Z",
+      "rva": "0x82c2f8c8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_boundary.cpp"
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 
 #include "omaha\main\loading.h"
 #include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -37,6 +38,12 @@ enum e_scenario_flags
     k_number_of_scenario_flags,
 };
 
+enum e_scenario_split_resource_bit
+{
+    _scenario_split_resource_dont_modify_path_on_save_bit = 0,
+    k_number_of_scenario_split_resource_bits,
+};
+
 /* ---------- definitions */
 
 struct s_scenario_squad_datum
@@ -54,9 +61,38 @@ struct s_scenario_objective_datum
     s_tag_block tasks;
 };
 
+struct s_scenario_resource_references
+{
+    s_tag_reference scenery;
+    s_tag_reference bipeds;
+    s_tag_reference vehicles;
+    s_tag_reference equipment;
+    s_tag_reference weapons;
+    unsigned char pad_050[0x80 - 0x50];
+    s_tag_reference decals;
+    s_tag_reference cinematics;
+    unsigned char pad_0A0[0xE0 - 0xA0];
+    s_tag_reference creatures;
+    unsigned char pad_0F0[0x100 - 0xF0];
+    s_tag_reference decorators;
+    unsigned char pad_110[0x150 - 0x110];
+};
+
+struct s_scenario_split_resource
+{
+    c_flags_no_init<e_scenario_split_resource_bit, unsigned long, k_number_of_scenario_split_resource_bits> flags;
+    s_tag_block hs_source_files;
+    s_tag_block ai_resources;
+    s_tag_block references;
+};
+
 struct scenario
 {
+    union
+    {
     unsigned char pad_000[0x10];
+        c_enum_no_init<e_scenario_type, short, _scenario_type_solo, k_scenario_type_count> type;
+    };
     long map_name;
     unsigned char pad_014[0x28 - 0x14];
     vector3d world_offset;
@@ -68,17 +104,58 @@ struct scenario
     s_tag_block zone_set_pvs;
     s_tag_block zone_set_audibility;
     s_tag_block zone_sets;
+    union
+    {
     unsigned char pad_0B4[0x224 - 0xB4];
+        struct
+        {
+            unsigned char pad_0B4_prefix[0xC0 - 0xB4];
+            s_tag_block predicted_resources;
+            unsigned char pad_0CC[0xD8 - 0xCC];
+            s_tag_data editor_scenario_data;
+            unsigned char pad_0EC[0xF8 - 0xEC];
+            s_tag_block environment_objects;
+            s_tag_block object_names; // 0x104
+            s_tag_block scenery;
+            s_tag_block scenery_palette;
+            s_tag_block bipeds;
+            s_tag_block biped_palette;
+            s_tag_block vehicles;
+            s_tag_block vehicle_palette;
+            s_tag_block equipment;
+            s_tag_block equipment_palette;
+            s_tag_block weapons;
+            s_tag_block weapon_palette;
+            unsigned char pad_188[0x1AC - 0x188];
+            s_tag_block terminals;
+            s_tag_block terminal_palette;
+            unsigned char pad_1C4[0x1F4 - 0x1C4];
+            s_tag_block giants;
+            s_tag_block giant_palette;
+        };
+    };
     s_tag_block lights;
     s_tag_block light_palette;
     s_tag_block map_variant_palettes;
+    union
+    {
     unsigned char pad_248[0x270 - 0x248];
+        struct
+        {
+            unsigned char pad_248_prefix[0x264 - 0x248];
+            s_tag_block soft_ceilings;
+        };
+    };
     s_tag_block starting_profiles; // 0x270
     unsigned char pad_27C[0x2AC - 0x27C];
     s_tag_block atmosphere_dumplings;
     s_tag_block weather_dumplings;
     s_tag_block recorded_animations;
+    union
+    {
     unsigned char pad_2D0[0x2F8 - 0x2D0];
+        s_tag_block zone_set_switch_trigger_volumes;
+    };
     s_tag_block enemy_forbid_influence;
     s_tag_block enemy_bias_influence;
     s_tag_block ally_bias_influence;
@@ -88,25 +165,129 @@ struct scenario
     s_tag_block vehicle_spawn_influencers;
     s_tag_block projectile_spawn_influencers;
     s_tag_block equipment_spawn_influencers;
+    union
+    {
     unsigned char pad_364[0x3AC - 0x364];
+        struct
+        {
+            unsigned char pad_364_to_370[0x370 - 0x364];
+            s_tag_block decals;
+            s_tag_block decal_palette;
+            unsigned char pad_388[0x394 - 0x388];
+            s_tag_block style_palette;
+            s_tag_block ai_squad_groups;
+        };
+    };
     s_tag_block squads;
+    union
+    {
     unsigned char pad_3B8[0x430 - 0x3B8];
+        struct
+        {
+            s_tag_block ai_zones;
+            s_tag_block ai_squad_patrols;
+            unsigned char pad_3D0[0x3F4 - 0x3D0];
+            s_tag_block ai_mission_dialogue_scenes;
+            s_tag_block ai_character_palette;
+            s_tag_block ai_pathfinding_data;
+            s_tag_block ai_user_hints;
+            s_tag_block ai_recording_references;
+        };
+    };
     s_tag_data hs_string_constants;
     s_tag_block scripts; // 0x444
+    union
+    {
     unsigned char pad_450[0x4D0 - 0x450];
+        struct
+        {
+            s_tag_block hs_globals;
+            s_tag_block hs_references;
+            s_tag_block hs_source_files;
+            s_tag_block cs_script_data;
+            s_tag_block cutscene_flags;
+            s_tag_block cutscene_camera_points;
+            s_tag_block cutscene_chapter_titles;
+            s_tag_reference custom_object_names;
+            s_tag_reference chapter_title_text;
+            s_tag_block scenario_resources;
+        };
+    };
     s_tag_block hs_unit_seats;
+    union
+    {
     unsigned char pad_4DC[0x548 - 0x4DC];
+        struct
+        {
+            s_tag_block kill_trigger_volumes;
+            unsigned char pad_4E8[0x518 - 0x4E8];
+            s_tag_block hs_syntax_datums;
+            s_tag_block ai_orders;
+            s_tag_block ai_triggers;
+        };
+    };
     s_tag_block atmosphere;
+    union
+    {
     unsigned char pad_554[0x604 - 0x554];
+        struct
+        {
+            unsigned char pad_554_prefix[0x5F8 - 0x554];
+            s_tag_block spawn_data;
+        };
+    };
     s_tag_reference sound_effect_collection;
+    union
+    {
     unsigned char pad_614[0x684 - 0x614];
+        struct
+        {
+            s_tag_block crates;
+            s_tag_block crate_palette;
+            unsigned char pad_62C[0x644 - 0x62C];
+            s_tag_reference subtitles;
+            s_tag_block creatures;
+            s_tag_block creature_palette;
+            unsigned char pad_66C[0x678 - 0x66C];
+            s_tag_block editor_folders;
+        };
+    };
     s_tag_reference game_engine_strings; // 0x684
+    union
+    {
     unsigned char pad_694[0x760 - 0x694];
+        struct
+        {
+            unsigned char pad_694_prefix[0x69C - 0x694];
+            s_tag_block ai_mission_dialogue;
+            s_tag_reference objectives_reference;
+            unsigned char pad_6B8[0x6C8 - 0x6B8];
+            s_tag_block shared_references;
+            unsigned char pad_6D4[0x754 - 0x6D4];
+            s_tag_block ai_reference_frames;
+        };
+    };
     s_tag_block objectives;
     s_tag_block designer_zones;
+    union
+    {
     unsigned char pad_778[0x7A8 - 0x778];
+        struct
+        {
+            unsigned char pad_778_prefix[0x784 - 0x778];
+            s_tag_block decorators;
+        };
+    };
     s_tag_block cinematics;
+    union
+    {
     unsigned char pad_7B4[0x7E4 - 0x7B4];
+        struct
+        {
+            unsigned char pad_7B4_prefix[0x7C0 - 0x7B4];
+            s_tag_block override_player_representations;
+        };
+    };
     s_tag_block cubemaps;
 };
 
@@ -152,7 +333,11 @@ struct s_scenario_atmosphere_palette_entry
 
 struct s_scenario_zone_set
 {
+    union
+    {
     unsigned char pad_000[0x104];
+        long name;
+    };
     long zone_set_pvs_index;
     unsigned char pad_108[0x114 - 0x108];
     unsigned long bsp_zone_flags;

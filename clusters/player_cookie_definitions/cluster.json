@@ -1,0 +1,54 @@
+{
+  "cluster": "player_cookie_definitions",
+  "description": "source/omaha/game/player_rewards/player_cookie_definitions.cpp (6 functions, 652B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/player_cookie_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/player_cookie_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "cookie_globals_get_cookie_award_definition_index_by_name",
+      "symbol": "?cookie_globals_get_cookie_award_definition_index_by_name@@YAJPBUs_cookie_globals_definition@@J@Z",
+      "rva": "0x833995c0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_definitions.cpp"
+    },
+    {
+      "name": "cookie_globals_get_cookie_award_definition_by_name",
+      "symbol": "?cookie_globals_get_cookie_award_definition_by_name@@YAPBUs_cookie_award_definition@@PBUs_cookie_globals_definition@@J@Z",
+      "rva": "0x83399668",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_definitions.cpp"
+    },
+    {
+      "name": "cookie_globals_try_and_get",
+      "symbol": "?cookie_globals_try_and_get@@YAPBUs_cookie_globals_definition@@XZ",
+      "rva": "0x833996a8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_definitions.cpp"
+    },
+    {
+      "name": "__Ecookie_award_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecookie_award_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbdb60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_definitions.cpp"
+    },
+    {
+      "name": "__Ecookie_globals_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ecookie_globals_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbdb98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cookie_globals_definition_vtable_shim",
+      "symbol": "??__Elegacy_cookie_globals_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbdbd0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_definitions.cpp"
+    }
+  ]
+}

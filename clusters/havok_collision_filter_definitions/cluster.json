@@ -1,0 +1,61 @@
+{
+  "cluster": "havok_collision_filter_definitions",
+  "description": "source/omaha/physics/havok_collision_filter_definitions.cpp (7 functions, 896B .text)",
+  "tus": [
+    "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_collision_filter_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "havok_collision_filter_postprocess",
+      "symbol": "?havok_collision_filter_postprocess@@YA_NJ_N@Z",
+      "rva": "0x8325f728",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+    },
+    {
+      "name": "havok_collision_filter_group_format",
+      "symbol": "?havok_collision_filter_group_format@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x8325f8d8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+    },
+    {
+      "name": "havok_collision_filter_fixup",
+      "symbol": "?havok_collision_filter_fixup@@YAXJ@Z",
+      "rva": "0x8325f990",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+    },
+    {
+      "name": "__Ehavok_collision_filter_group_block_struct_definition_vtable_shim",
+      "symbol": "??__Ehavok_collision_filter_group_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9b148",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+    },
+    {
+      "name": "__Ehavok_group_filter_filter_struct_vtable_shim",
+      "symbol": "??__Ehavok_group_filter_filter_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84f9b180",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+    },
+    {
+      "name": "__Ehavok_collision_filter_struct_definition_vtable_shim",
+      "symbol": "??__Ehavok_collision_filter_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f9b1b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_havok_collision_filter_vtable_shim",
+      "symbol": "??__Elegacy_havok_collision_filter_vtable_shim@@YAXXZ",
+      "rva": "0x84f9b1f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter_definitions.cpp"
+    }
+  ]
+}

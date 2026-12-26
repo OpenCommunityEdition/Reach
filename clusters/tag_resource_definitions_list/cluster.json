@@ -1,0 +1,33 @@
+{
+  "cluster": "tag_resource_definitions_list",
+  "description": "source/blamlib/tag_resource_definitions_list.cpp (3 functions, 248B .text)",
+  "tus": [
+    "src/source/blamlib/tag_resource_definitions_list.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/tag_resource_definitions_list.h"
+  ],
+  "functions": [
+    {
+      "name": "tag_resources_get_definitions_global_list",
+      "symbol": "?tag_resources_get_definitions_global_list@@YA?AV?$c_wrapped_array@PBUs_tag_resource_definition@@@@XZ",
+      "rva": "0x833e1628",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/tag_resource_definitions_list.cpp"
+    },
+    {
+      "name": "??$?0$08@?$c_wrapped_array@PBUs_tag_resource_definition@@@@QAA@AAY08PBUs_tag_resource_definition@@@Z",
+      "symbol": "??$?0$08@?$c_wrapped_array@PBUs_tag_resource_definition@@@@QAA@AAY08PBUs_tag_resource_definition@@@Z",
+      "rva": "0x833e1660",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/tag_resource_definitions_list.cpp"
+    },
+    {
+      "name": "set_elements@c_wrapped_array_no_init",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@PBUs_tag_resource_definition@@@@QAAXPAPBUs_tag_resource_definition@@J@Z",
+      "rva": "0x833e1698",
+      "size_bytes": 140,
+      "tu_file": "src/source/blamlib/tag_resource_definitions_list.cpp"
+    }
+  ]
+}

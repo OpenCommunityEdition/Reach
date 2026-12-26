@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\camera\camera_obstruction.h"
 #include "omaha\game\players.h"
 #include "omaha\cseries\location.h"
 #include "omaha\math\real_math.h"
@@ -22,7 +23,31 @@ enum e_adjust_for_fov_scale
     _adjust_for_fov_scale_yes,
 };
 
+enum e_observer_command_flags
+{
+    _observer_command_valid_bit = 0,
+    _observer_command_has_collision_ignore_objects_bit = 6,
+};
+
 /* ---------- definitions */
+
+struct s_observer_command
+{
+    unsigned long flags; // 0x00
+    real_point3d focus_position; // 0x04
+    vector3d focus_offset; // 0x10
+    real_point2d view_offset; // 0x1C
+    float focus_distance; // 0x24
+    float horizontal_field_of_view; // 0x28
+    vector3d forward; // 0x2C
+    vector3d up; // 0x38
+    unsigned char m_data_44[0x98 - 0x44];
+    long collision_ignore_objects[2]; // 0x98
+    long collision_ignore_objects_count; // 0xA0
+    unsigned char m_data_A4[0xB8 - 0xA4];
+    s_camera_obstruction_parameters obstruction; // 0xB8
+    unsigned char m_data_D0[0x104 - 0xD0];
+};
 
 struct s_observer_result
 {
@@ -49,6 +74,8 @@ struct s_observer_result
 
 /* ---------- prototypes */
 
+extern float observer_suggested_field_of_view(void);
+extern void observer_apply_focus_offset(real_point3d * position, vector3d const * focus_offset, vector3d const * forward, vector3d const * up);
 extern bool active_user_close_to_point_not_deterministic(real_point3d const * point, float distance, e_adjust_for_fov_scale adjust_for_fov_scale);
 extern s_observer_result const * observer_get_camera(e_output_user_index user_index);
 extern s_observer_result const * observer_try_and_get_camera(e_output_user_index user_index);

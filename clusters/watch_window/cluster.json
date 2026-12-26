@@ -1,0 +1,61 @@
+{
+  "cluster": "watch_window",
+  "description": "source/omaha/cseries/watch_window.cpp (7 functions, 920 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/watch_window.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/watch_window.h"
+  ],
+  "functions": [
+    {
+      "name": "watch_window_initialize",
+      "symbol": "?watch_window_initialize@@YAXXZ",
+      "rva": "0x8322C360",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/cseries/watch_window.cpp"
+    },
+    {
+      "name": "watch_window_dispose",
+      "symbol": "?watch_window_dispose@@YAXXZ",
+      "rva": "0x8322C388",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cseries/watch_window.cpp"
+    },
+    {
+      "name": "watch_object_describe",
+      "symbol": "?watch_object_describe@@YAPBDJ@Z",
+      "rva": "0x8322C398",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/cseries/watch_window.cpp"
+    },
+    {
+      "name": "watch_object",
+      "symbol": "?watch_object@@YAAAUs_watch_object_results@@J@Z",
+      "rva": "0x8322C438",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cseries/watch_window.cpp"
+    },
+    {
+      "name": "object_index_valid_for_try_and_get",
+      "symbol": "?object_index_valid_for_try_and_get@@YA_NJ@Z",
+      "rva": "0x8322C500",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/cseries/watch_window.cpp"
+    },
+    {
+      "name": "clear_watch_window_globals",
+      "symbol": "?clear_watch_window_globals@@YAKXZ",
+      "rva": "0x8322C588",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/cseries/watch_window.cpp"
+    },
+    {
+      "name": "watch_object_describe_internal",
+      "symbol": "?watch_object_describe_internal@@YAPBDJPADJ@Z",
+      "rva": "0x8322C5D8",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/cseries/watch_window.cpp"
+    }
+  ]
+}

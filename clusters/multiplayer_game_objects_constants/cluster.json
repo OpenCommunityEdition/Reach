@@ -1,0 +1,26 @@
+{
+  "cluster": "multiplayer_game_objects_constants",
+  "description": "source/omaha/objects/multiplayer_game_objects_constants.cpp (2 functions, 640B .text)",
+  "tus": [
+    "src/source/omaha/objects/multiplayer_game_objects_constants.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/multiplayer_game_objects_constants.h"
+  ],
+  "functions": [
+    {
+      "name": "to_string@s_multiplayer_object_boundary_shape_string_resolver",
+      "symbol": "?to_string@s_multiplayer_object_boundary_shape_string_resolver@@SAXW4e_multiplayer_object_boundary_shape@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x82cf8bf8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_constants.cpp"
+    },
+    {
+      "name": "to_string@s_multiplayer_object_type_string_resolver",
+      "symbol": "?to_string@s_multiplayer_object_type_string_resolver@@SAXW4e_multiplayer_object_type@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x82cf8d38",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/objects/multiplayer_game_objects_constants.cpp"
+    }
+  ]
+}

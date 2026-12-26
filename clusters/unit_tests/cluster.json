@@ -1,0 +1,31 @@
+{
+  "cluster": "unit_tests",
+  "description": "source/blamlib/unit_tests.cpp (3 functions, 168B .text)",
+  "tus": [
+    "src/source/blamlib/unit_tests.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "unit_test_initialize",
+      "symbol": "?unit_test_initialize@@YAXXZ",
+      "rva": "0x82d7fc18",
+      "size_bytes": 160,
+      "tu_file": "src/source/blamlib/unit_tests.cpp"
+    },
+    {
+      "name": "unit_test_dispose",
+      "symbol": "?unit_test_dispose@@YAXXZ",
+      "rva": "0x82d7fcb8",
+      "size_bytes": 4,
+      "tu_file": "src/source/blamlib/unit_tests.cpp"
+    },
+    {
+      "name": "unit_test_update",
+      "symbol": "?unit_test_update@@YAXXZ",
+      "rva": "0x82d7fcc0",
+      "size_bytes": 4,
+      "tu_file": "src/source/blamlib/unit_tests.cpp"
+    }
+  ]
+}

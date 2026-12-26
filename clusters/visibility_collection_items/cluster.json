@@ -1,0 +1,370 @@
+{
+  "cluster": "visibility_collection_items",
+  "description": "source/omaha/visibility/visibility_collection_items.cpp (51 functions, 4008B .text)",
+  "tus": [
+    "src/source/omaha/visibility/visibility_collection_items.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_transparents.h",
+    "src/source/omaha/visibility/visibility_collection_items.h"
+  ],
+  "functions": [
+    {
+      "name": "get_global_items@c_visible_items",
+      "symbol": "?get_global_items@c_visible_items@@SAAAUs_visible_items@@XZ",
+      "rva": "0x82e84ce0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "get_items@c_visibility_items_globals_keeper",
+      "symbol": "?get_items@c_visibility_items_globals_keeper@@QAAPAVc_visible_items@@XZ",
+      "rva": "0x82e84d10",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "initialize@c_visible_items",
+      "symbol": "?initialize@c_visible_items@@SAXXZ",
+      "rva": "0x82e84d20",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "initialize@c_visibility_items_globals_keeper",
+      "symbol": "?initialize@c_visibility_items_globals_keeper@@QAAXXZ",
+      "rva": "0x82e84d48",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear_all@c_visible_items",
+      "symbol": "?clear_all@c_visible_items@@SAXXZ",
+      "rva": "0x82e84dd8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "push_marker@c_visible_items",
+      "symbol": "?push_marker@c_visible_items@@SAXXZ",
+      "rva": "0x82e84ec8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "push@c_stack_marker",
+      "symbol": "?push@c_stack_marker@@QAAXXZ",
+      "rva": "0x82e84fb8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "pop_marker@c_visible_items",
+      "symbol": "?pop_marker@c_visible_items@@SAXXZ",
+      "rva": "0x82e85078",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "pop@c_stack_marker",
+      "symbol": "?pop@c_stack_marker@@QAAXXZ",
+      "rva": "0x82e85168",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_object_hierarchy@@$0EAA@@@QAAXXZ",
+      "rva": "0x82e85228",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_object_render_visibility@@$0EAA@@@QAAXXZ",
+      "rva": "0x82e85240",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_instance_list@@$0CAAA@@@QAAXXZ",
+      "rva": "0x82e85258",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_instances@@$0CAAA@@@QAAXXZ",
+      "rva": "0x82e85270",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_clusters@@$0EL@@@QAAXXZ",
+      "rva": "0x82e85288",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_light@@$0DCA@@@QAAXXZ",
+      "rva": "0x82e852a0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@J$05@@QAAXXZ",
+      "rva": "0x82e852b8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_instance_imposter_group@@$0CAA@@@QAAXXZ",
+      "rva": "0x82e852d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@Us_visible_instance_imposter@@$0IAA@@@QAAXXZ",
+      "rva": "0x82e852e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_simple_list",
+      "symbol": "?clear@?$c_simple_list@J$0EAA@@@QAAXXZ",
+      "rva": "0x82e85300",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "s_visible_items_ctor",
+      "symbol": "??0s_visible_items@@QAA@XZ",
+      "rva": "0x82e85318",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_object_hierarchy@@$0EAA@@@QAA@XZ",
+      "rva": "0x82e85408",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_stack_marker_ctor",
+      "symbol": "??0c_stack_marker@@QAA@PAF@Z",
+      "rva": "0x82e85490",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_object_render_visibility@@$0EAA@@@QAA@XZ",
+      "rva": "0x82e854b8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_instance_list@@$0CAAA@@@QAA@XZ",
+      "rva": "0x82e85540",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_instances@@$0CAAA@@@QAA@XZ",
+      "rva": "0x82e855b0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_clusters@@$0EL@@@QAA@XZ",
+      "rva": "0x82e85638",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_light@@$0DCA@@@QAA@XZ",
+      "rva": "0x82e856a8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@J$05@@QAA@XZ",
+      "rva": "0x82e85718",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_instance_imposter_group@@$0CAA@@@QAA@XZ",
+      "rva": "0x82e85788",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@Us_visible_instance_imposter@@$0IAA@@@QAA@XZ",
+      "rva": "0x82e857f8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_simple_list_ctor",
+      "symbol": "??0?$c_simple_list@J$0EAA@@@QAA@XZ",
+      "rva": "0x82e85868",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "s_visible_object_hierarchy_ctor",
+      "symbol": "??0s_visible_object_hierarchy@@QAA@XZ",
+      "rva": "0x82e858d8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "s_visible_object_render_visibility_ctor",
+      "symbol": "??0s_visible_object_render_visibility@@QAA@XZ",
+      "rva": "0x82e85908",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "s_render_object_info_ctor",
+      "symbol": "??0s_render_object_info@@QAA@XZ",
+      "rva": "0x82e85938",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "s_visibility_object_values_ctor",
+      "symbol": "??0s_visibility_object_values@@QAA@XZ",
+      "rva": "0x82e85978",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "s_lod_alphas_ctor",
+      "symbol": "??0s_lod_alphas@@QAA@XZ",
+      "rva": "0x82e859a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_visibility_lod_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82e859d8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_visibility_object_values_flags@@G$08Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82e85a58",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_visibility_lod_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82e85ad8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_visibility_lod_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82e85af0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_visibility_object_values_flags@@G$08Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82e85b40",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_visibility_object_values_flags@@G$08Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82e85b58",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_visibility_lod_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x82e85ba8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_visibility_object_values_flags@@G$08Us_default_enum_string_resolver@@@@CAGXZ",
+      "rva": "0x82e85bd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_visibility_lod_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_visibility_lod_flags@@@Z",
+      "rva": "0x82e85c08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_visibility_object_values_flags@@G$08Us_default_enum_string_resolver@@@@CAGW4e_visibility_object_values_flags@@@Z",
+      "rva": "0x82e85c38",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_visibility_items_globals_keeper_ctor",
+      "symbol": "??0c_visibility_items_globals_keeper@@QAA@XZ",
+      "rva": "0x82e85c68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "c_visibility_items_globals_keeper_dtor",
+      "symbol": "??1c_visibility_items_globals_keeper@@QAA@XZ",
+      "rva": "0x82e85c80",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "??__E?m_items@c_visible_items@@0Us_visible_items@@A@@YAXXZ",
+      "symbol": "??__E?m_items@c_visible_items@@0Us_visible_items@@A@@YAXXZ",
+      "rva": "0x84f558a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "__Eg_visibility_items_globals_keeper",
+      "symbol": "??__Eg_visibility_items_globals_keeper@@YAXXZ",
+      "rva": "0x84f558d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    },
+    {
+      "name": "__Fg_visibility_items_globals_keeper",
+      "symbol": "??__Fg_visibility_items_globals_keeper@@YAXXZ",
+      "rva": "0x8517f260",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_items.cpp"
+    }
+  ]
+}

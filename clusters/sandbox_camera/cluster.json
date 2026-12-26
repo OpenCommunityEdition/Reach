@@ -1,0 +1,149 @@
+{
+  "cluster": "sandbox_camera",
+  "description": "source/blamlib/sandbox_camera.cpp (19 functions, 2072B .text)",
+  "tus": [
+    "src/source/blamlib/sandbox_camera.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/sandbox_camera.h",
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/camera_globals.h",
+    "src/source/omaha/camera/observer.h",
+    "src/source/omaha/math/real_math.h"
+  ],
+  "functions": [
+    {
+      "name": "c_sandbox_camera_ctor",
+      "symbol": "??0c_sandbox_camera@@QAA@XZ",
+      "rva": "0x834956a8",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "get_type@c_sandbox_camera",
+      "symbol": "?get_type@c_sandbox_camera@@UBA?AW4e_camera_mode@@XZ",
+      "rva": "0x834956e8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "get_perspective@c_sandbox_camera",
+      "symbol": "?get_perspective@c_sandbox_camera@@UBA?AW4e_director_perspective@@XZ",
+      "rva": "0x834956f8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "should_draw_reticule@c_sandbox_camera",
+      "symbol": "?should_draw_reticule@c_sandbox_camera@@UBA_NXZ",
+      "rva": "0x83495708",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "c_sandbox_camera_ctor",
+      "symbol": "??0c_sandbox_camera@@QAA@J@Z",
+      "rva": "0x83495718",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "update@c_sandbox_camera",
+      "symbol": "?update@c_sandbox_camera@@UAAXW4e_output_user_index@@MPAUs_observer_command@@@Z",
+      "rva": "0x83495788",
+      "size_bytes": 832,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "get_deterministic@c_sandbox_camera",
+      "symbol": "?get_deterministic@c_sandbox_camera@@QAAMPATreal_point3d@@PATvector3d@@@Z",
+      "rva": "0x83495ac8",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84fd7760",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84fd7780",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fd77a0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fd77d0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fd7800",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84fd7968",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84fd7998",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84fd79c8",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84fd79f8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84fd7a28",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84fd7a58",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fd7a88",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/sandbox_camera.cpp"
+    }
+  ]
+}

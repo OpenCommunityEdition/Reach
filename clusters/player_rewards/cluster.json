@@ -1,0 +1,209 @@
+{
+  "cluster": "player_rewards",
+  "description": "source/blamlib/player_rewards.cpp (28 functions, 3316B .text)",
+  "tus": [
+    "src/source/blamlib/player_rewards.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/player_rewards.h",
+    "src/source/omaha/game/player_rewards/player_cookie_purchases.h"
+  ],
+  "functions": [
+    {
+      "name": "player_rewards_initialize",
+      "symbol": "?player_rewards_initialize@@YAXXZ",
+      "rva": "0x830e5d78",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_dispose",
+      "symbol": "?player_rewards_dispose@@YAXXZ",
+      "rva": "0x830e5db0",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_update",
+      "symbol": "?player_rewards_update@@YAXM@Z",
+      "rva": "0x830e5dd0",
+      "size_bytes": 100,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_game_ended",
+      "symbol": "?player_rewards_game_ended@@YAXXZ",
+      "rva": "0x830e5e38",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_flush",
+      "symbol": "?player_rewards_flush@@YAXXZ",
+      "rva": "0x830e5e58",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_reward_state_is_online",
+      "symbol": "?player_rewards_reward_state_is_online@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x830e5e80",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_reward_state_ever_online",
+      "symbol": "?player_rewards_reward_state_ever_online@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x830e5ea8",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_notify_network_configuration_changed",
+      "symbol": "?player_rewards_notify_network_configuration_changed@@YAXXZ",
+      "rva": "0x830e5ed0",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_notify_local_box_quit",
+      "symbol": "?player_rewards_notify_local_box_quit@@YAXXZ",
+      "rva": "0x830e5ef0",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_write_to_profile_hs",
+      "symbol": "?player_rewards_write_to_profile_hs@@YAXXZ",
+      "rva": "0x830e5f10",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_sync_with_lsp_hs",
+      "symbol": "?player_rewards_sync_with_lsp_hs@@YAXXZ",
+      "rva": "0x830e5f30",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_dump_current_reward_state_hs",
+      "symbol": "?player_rewards_dump_current_reward_state_hs@@YAXXZ",
+      "rva": "0x830e5f50",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_reinitialize_reward_state_from_storage_hs",
+      "symbol": "?player_rewards_reinitialize_reward_state_from_storage_hs@@YAXW4e_controller_index@@@Z",
+      "rva": "0x830e5f70",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_reset_reward_state_hs",
+      "symbol": "?player_rewards_reset_reward_state_hs@@YAXW4e_controller_index@@@Z",
+      "rva": "0x830e5f98",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_force_unlock_all_purchasable_items_hs",
+      "symbol": "?player_rewards_force_unlock_all_purchasable_items_hs@@YAXXZ",
+      "rva": "0x830e5fc0",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "player_rewards_set_purchase_state_hs",
+      "symbol": "?player_rewards_set_purchase_state_hs@@YAXW4e_controller_index@@JJ@Z",
+      "rva": "0x830e5fe0",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "handle_jackpot",
+      "symbol": "?handle_jackpot@@YAXW4e_controller_index@@J@Z",
+      "rva": "0x830e6018",
+      "size_bytes": 168,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f75700",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84f75730",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84f757d0",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84f75800",
+      "size_bytes": 476,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84f759e0",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84f759f8",
+      "size_bytes": 892,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84f75d78",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84f75ea8",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84f75ec0",
+      "size_bytes": 108,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84f75f30",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f75ff8",
+      "size_bytes": 224,
+      "tu_file": "src/source/blamlib/player_rewards.cpp"
+    }
+  ]
+}

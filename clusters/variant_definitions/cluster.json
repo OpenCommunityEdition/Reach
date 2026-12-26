@@ -1,0 +1,124 @@
+{
+  "cluster": "variant_definitions",
+  "description": "source/omaha/game/variant_definitions.cpp (16 functions, 3784B .text)",
+  "tus": [
+    "src/source/omaha/game/variant_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/variant_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "get_metadata@s_single_variant_definition",
+      "symbol": "?get_metadata@s_single_variant_definition@@QBA_NPAVc_content_item_metadata@@@Z",
+      "rva": "0x83394d08",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "variant_globals_try_and_get",
+      "symbol": "?variant_globals_try_and_get@@YAPBUs_variant_globals_definition@@XZ",
+      "rva": "0x83394e80",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "variant_definition_decode_map_variant",
+      "symbol": "?variant_definition_decode_map_variant@@YA_NPBUs_single_variant_definition@@PAVc_map_variant@@@Z",
+      "rva": "0x83394f10",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "variant_definition_decode_custom_game_variant",
+      "symbol": "?variant_definition_decode_custom_game_variant@@YA_NPBUs_single_variant_definition@@PAVc_game_variant@@@Z",
+      "rva": "0x83395098",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fbbe50",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fbbef0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fbbf20",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fbc100",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fbc118",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fbc498",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fbc5c8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fbc5e0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fbc650",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Esingle_variant_block_struct_definition_vtable_shim",
+      "symbol": "??__Esingle_variant_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbc718",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Evariant_globals_struct_definition_vtable_shim",
+      "symbol": "??__Evariant_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbc750",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_variant_globals_vtable_shim",
+      "symbol": "??__Elegacy_variant_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84fbc788",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/variant_definitions.cpp"
+    }
+  ]
+}

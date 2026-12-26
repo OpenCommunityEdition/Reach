@@ -1,0 +1,306 @@
+{
+  "cluster": "player_medals",
+  "description": "source/omaha/game/player_rewards/player_medals.cpp (42 functions, 2300B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/player_medals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/player_medals.h"
+  ],
+  "functions": [
+    {
+      "name": "game_medal_definition_get_count",
+      "symbol": "?game_medal_definition_get_count@@YAJXZ",
+      "rva": "0x83397208",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "game_medal_definition_get",
+      "symbol": "?game_medal_definition_get@@YAPBUs_game_medal_definition@@J@Z",
+      "rva": "0x833972c8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "game_medal_definition_find",
+      "symbol": "?game_medal_definition_find@@YAJJ@Z",
+      "rva": "0x833973b0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "c_tag_struct_vtable_ctor",
+      "symbol": "??0?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@QAA@XZ",
+      "rva": "0x83397430",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_byte_swap_proc@c_tag_struct_vtable",
+      "symbol": "?has_byte_swap_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x83397470",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "byte_swap_block_proc@c_tag_struct_vtable",
+      "symbol": "?byte_swap_block_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBAXPAX@Z",
+      "rva": "0x83397480",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_postprocess_proc@c_tag_struct_vtable",
+      "symbol": "?has_postprocess_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x833974b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "postprocess_thunk@c_tag_struct_vtable",
+      "symbol": "?postprocess_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NJPAX_N@Z",
+      "rva": "0x833974c0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_format_proc@c_tag_struct_vtable",
+      "symbol": "?has_format_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x83397500",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "format_thunk@c_tag_struct_vtable",
+      "symbol": "?format_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83397510",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_on_delete_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_delete_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x83397568",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "on_delete_thunk@c_tag_struct_vtable",
+      "symbol": "?on_delete_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBAXPAX@Z",
+      "rva": "0x83397578",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_on_new_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_new_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x833975a8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "on_new_thunk@c_tag_struct_vtable",
+      "symbol": "?on_new_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NPAX@Z",
+      "rva": "0x833975b8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_on_copy_proc@c_tag_struct_vtable",
+      "symbol": "?has_on_copy_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x833975e8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "on_copy_thunk@c_tag_struct_vtable",
+      "symbol": "?on_copy_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NPBXPAX@Z",
+      "rva": "0x833975f8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_write_to_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_write_to_cache_file_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x83397630",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "write_to_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?write_to_cache_file_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x83397640",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_block_does_not_exist_in_cache_file_proc@c_tag_struct_vtable",
+      "symbol": "?has_block_does_not_exist_in_cache_file_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x83397690",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "block_does_not_exist_in_cache_file_thunk@c_tag_struct_vtable",
+      "symbol": "?block_does_not_exist_in_cache_file_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x833976a0",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_definition@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_definition@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x833976c8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "get_fixup_source_definition_thunk@c_tag_struct_vtable",
+      "symbol": "?get_fixup_source_definition_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x833976d8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x83397700",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "fixup_old_struct_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83397710",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "has_fixup_old_struct_from_disk_proc@c_tag_struct_vtable",
+      "symbol": "?has_fixup_old_struct_from_disk_proc@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NXZ",
+      "rva": "0x83397768",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "fixup_old_struct_from_disk_thunk@c_tag_struct_vtable",
+      "symbol": "?fixup_old_struct_from_disk_thunk@?$c_tag_struct_vtable@Vc_game_medal_block_struct_vtable@@@@UBA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83397778",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_byte_swap_proc",
+      "symbol": "?call@?$s_tag_vtable_has_byte_swap_proc@Vc_game_medal_block_struct_vtable@@@@SAXPAX@Z",
+      "rva": "0x833977d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_postprocess_proc",
+      "symbol": "?call@?$s_tag_vtable_has_postprocess_proc@Vc_game_medal_block_struct_vtable@@@@SA_NJPAX_N@Z",
+      "rva": "0x83397800",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "postprocess_proc@c_game_medal_block_struct_vtable",
+      "symbol": "?postprocess_proc@c_game_medal_block_struct_vtable@@SA_NJPAX_N@Z",
+      "rva": "0x83397838",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_format_proc",
+      "symbol": "?call@?$s_tag_vtable_has_format_proc@Vc_game_medal_block_struct_vtable@@@@SAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x833978a8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_delete_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_delete_proc@Vc_game_medal_block_struct_vtable@@@@SAXPAX@Z",
+      "rva": "0x833978f8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_new_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_new_proc@Vc_game_medal_block_struct_vtable@@@@SA_NPAX@Z",
+      "rva": "0x83397920",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "on_new_proc@c_game_medal_block_struct_vtable",
+      "symbol": "?on_new_proc@c_game_medal_block_struct_vtable@@SA_NPAX@Z",
+      "rva": "0x83397948",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_on_copy_proc",
+      "symbol": "?call@?$s_tag_vtable_has_on_copy_proc@Vc_game_medal_block_struct_vtable@@@@SA_NPBXPAX@Z",
+      "rva": "0x83397968",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_write_to_cache_file_proc",
+      "symbol": "?call@?$s_tag_vtable_has_write_to_cache_file_proc@Vc_game_medal_block_struct_vtable@@@@SAXJPAUs_tag_block@@PBUs_cache_file_builder_stream_context@@PAPAX2@Z",
+      "rva": "0x83397998",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_block_does_not_exist_in_cache_file",
+      "symbol": "?call@?$s_tag_vtable_has_block_does_not_exist_in_cache_file@Vc_game_medal_block_struct_vtable@@@@SA_NXZ",
+      "rva": "0x833979e0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_get_fixup_source_definition_proc",
+      "symbol": "?call@?$s_tag_vtable_has_get_fixup_source_definition_proc@Vc_game_medal_block_struct_vtable@@@@SAPAUs_tag_struct_definition@@XZ",
+      "rva": "0x83397a00",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_proc@Vc_game_medal_block_struct_vtable@@@@SA_NAAV?$c_basic_buffer@X@@PBUs_tag_struct_definition@@01PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83397a20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "call@s_tag_vtable_has_fixup_old_struct_from_disk_proc",
+      "symbol": "?call@?$s_tag_vtable_has_fixup_old_struct_from_disk_proc@Vc_game_medal_block_struct_vtable@@@@SA_NPBUs_tag_struct_definition@@AAV?$c_basic_buffer@X@@010PAVc_tag_allocator@@_N@Z",
+      "rva": "0x83397a70",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "__Egame_medal_block_struct_struct_vtable",
+      "symbol": "??__Egame_medal_block_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fbd618",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "__Egame_medal_globals_struct_definition_vtable_shim",
+      "symbol": "??__Egame_medal_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd640",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    },
+    {
+      "name": "__Elegacy_game_medal_globals_vtable_shim",
+      "symbol": "??__Elegacy_game_medal_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd678",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_medals.cpp"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "cluster": "player_grade_definitions",
+  "description": "source/omaha/game/player_rewards/player_grade_definitions.cpp (9 functions, 912B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/player_grade_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "player_grade_globals_try_and_get",
+      "symbol": "?player_grade_globals_try_and_get@@YAPBUs_player_grade_globals_definition@@XZ",
+      "rva": "0x8339abd0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "format_player_sub_grade_definition_block",
+      "symbol": "?format_player_sub_grade_definition_block@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x8339ac70",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "format_player_grade_definition_block",
+      "symbol": "?format_player_grade_definition_block@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x8339ace8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "pggd_postprocess",
+      "symbol": "?pggd_postprocess@@YA_NJPAUs_player_grade_globals_definition@@_N@Z",
+      "rva": "0x8339add8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fbea90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_sub_grade_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_sub_grade_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbeac0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_grade_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_grade_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbeaf8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "__Eplayer_grade_globals_definition_struct_definition_vtable_shim",
+      "symbol": "??__Eplayer_grade_globals_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbeb30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_player_grade_globals_definition_vtable_shim",
+      "symbol": "??__Elegacy_player_grade_globals_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbeb68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_grade_definitions.cpp"
+    }
+  ]
+}

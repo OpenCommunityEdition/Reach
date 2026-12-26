@@ -1,0 +1,82 @@
+{
+  "cluster": "game_completion_rewards_definitions",
+  "description": "source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp (10 functions, 884B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "format_game_completion_rewards_falloff_point_block",
+      "symbol": "?format_game_completion_rewards_falloff_point_block@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83396898",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "format_game_completion_rewards_definition_block",
+      "symbol": "?format_game_completion_rewards_definition_block@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x83396910",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "gcrg_postprocess",
+      "symbol": "?gcrg_postprocess@@YA_NJPAUs_game_completion_rewards_globals@@_N@Z",
+      "rva": "0x83396a08",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "__Egame_completion_rewards_falloff_point_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_completion_rewards_falloff_point_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd3a0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "__Egame_completion_rewards_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_completion_rewards_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd3d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "__Egame_completion_rewards_difficulty_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_completion_rewards_difficulty_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd410",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "__Egame_completion_rewards_multiplayer_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_completion_rewards_multiplayer_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd448",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "__Egame_completion_rewards_never_online_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_completion_rewards_never_online_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd480",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "__Egame_completion_rewards_globals_struct_definition_vtable_shim",
+      "symbol": "??__Egame_completion_rewards_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd4b8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_game_completion_rewards_globals_vtable_shim",
+      "symbol": "??__Elegacy_game_completion_rewards_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd4f0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/game_completion_rewards_definitions.cpp"
+    }
+  ]
+}

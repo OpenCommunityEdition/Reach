@@ -1,0 +1,217 @@
+{
+  "cluster": "user_interface_voice",
+  "description": "source/omaha/interface/user_interface_voice.cpp (29 functions, 4620B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_voice.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface_session.h",
+    "src/source/omaha/interface/user_interface_voice.h",
+    "src/source/omaha/networking/online/voice.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_voice_is_squad",
+      "symbol": "?user_interface_voice_is_squad@@YA_NXZ",
+      "rva": "0x849bd820",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_get_session",
+      "symbol": "?voice_get_session@@YA?AW4e_voice_session@@XZ",
+      "rva": "0x849bd850",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_is_posse",
+      "symbol": "?user_interface_voice_is_posse@@YA_NXZ",
+      "rva": "0x849bd858",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_is_group",
+      "symbol": "?user_interface_voice_is_group@@YA_NXZ",
+      "rva": "0x849bd888",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_player_away_in_private_chat",
+      "symbol": "?user_interface_voice_player_away_in_private_chat@@YA_NPBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849bd8b8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_player_away_in_private_chat",
+      "symbol": "?voice_player_away_in_private_chat@@YA_NJ@Z",
+      "rva": "0x849bd998",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_player_has_voice",
+      "symbol": "?user_interface_voice_player_has_voice@@YA_NPBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849bd9a8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_player_has_voice",
+      "symbol": "?voice_player_has_voice@@YA_NJ@Z",
+      "rva": "0x849bda88",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_lifecycle_allows_any_local_player_to_communicate_with_player",
+      "symbol": "?user_interface_voice_lifecycle_allows_any_local_player_to_communicate_with_player@@YA_NPBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849bda98",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_lifecycle_allows_any_local_player_to_communicate_with_player",
+      "symbol": "?voice_lifecycle_allows_any_local_player_to_communicate_with_player@@YA_NJ@Z",
+      "rva": "0x849bdb78",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_lifecycle_allows_controller_to_communicate_with_player",
+      "symbol": "?user_interface_voice_lifecycle_allows_controller_to_communicate_with_player@@YA_NW4e_controller_index@@PBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849bdb88",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_lifecycle_allows_controller_to_communicate_with_player",
+      "symbol": "?voice_lifecycle_allows_controller_to_communicate_with_player@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x849bdc70",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_player_is_talking",
+      "symbol": "?user_interface_voice_player_is_talking@@YA_NPBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849bdc80",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_any_local_player_muting",
+      "symbol": "?user_interface_voice_any_local_player_muting@@YA_NPBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849bdd60",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_any_local_player_muting",
+      "symbol": "?voice_any_local_player_muting@@YA_NJ@Z",
+      "rva": "0x849bde40",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_get_controller_player_index",
+      "symbol": "?user_interface_voice_get_controller_player_index@@YA_NW4e_controller_index@@PAUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849bde50",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_get_controller_player_index",
+      "symbol": "?voice_get_controller_player_index@@YAJW4e_controller_index@@@Z",
+      "rva": "0x849bdec0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_get_mute",
+      "symbol": "?user_interface_voice_get_mute@@YA_NPBUs_user_interface_session_player_index@@0@Z",
+      "rva": "0x849bded0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_get_mute",
+      "symbol": "?voice_get_mute@@YA_NJJ@Z",
+      "rva": "0x849be050",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_get_voluntary_mute_mask",
+      "symbol": "?user_interface_voice_get_voluntary_mute_mask@@YA_NPBUs_user_interface_session_player_index@@PAV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849be060",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_get_player_voluntary_mute_mask",
+      "symbol": "?voice_get_player_voluntary_mute_mask@@YA?AV?$c_flags@JK$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x849be158",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_get_local_mute_through_guide",
+      "symbol": "?user_interface_voice_get_local_mute_through_guide@@YA_NPBUs_user_interface_session_player_index@@0@Z",
+      "rva": "0x849be198",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "voice_get_local_mute_through_guide",
+      "symbol": "?voice_get_local_mute_through_guide@@YA_NJJ@Z",
+      "rva": "0x849be318",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_set_mute",
+      "symbol": "?user_interface_voice_set_mute@@YAXPBUs_user_interface_session_player_index@@0_N@Z",
+      "rva": "0x849be328",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_voice_get_player_state",
+      "symbol": "?user_interface_voice_get_player_state@@YA?AW4e_user_interface_voice_state@@W4e_controller_index@@PBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849be4a0",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_session_player_matches_voice_session",
+      "symbol": "?user_interface_session_player_matches_voice_session@@YA_NPBUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849be6a8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "build_user_interface_session_player_from_voice",
+      "symbol": "?build_user_interface_session_player_from_voice@@YAXJPAUs_user_interface_session_player_index@@@Z",
+      "rva": "0x849be800",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "user_interface_get_ringspeak_bitmap_frame",
+      "symbol": "?user_interface_get_ringspeak_bitmap_frame@@YA?AW4e_ringspeak_bitmap_frame@@W4e_controller_index@@W4e_user_interface_voice_state@@@Z",
+      "rva": "0x849be938",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85044ea8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_voice.cpp"
+    }
+  ]
+}

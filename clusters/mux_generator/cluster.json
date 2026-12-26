@@ -1,0 +1,40 @@
+{
+  "cluster": "mux_generator",
+  "description": "source/omaha/render_methods/mux_generator.cpp (4 functions, 276B .text)",
+  "tus": [
+    "src/source/omaha/render_methods/mux_generator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render_methods/mux_generator.h"
+  ],
+  "functions": [
+    {
+      "name": "mux_generate_callback",
+      "symbol": "?mux_generate_callback@@YAXJJPADJ@Z",
+      "rva": "0x84c0a528",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/render_methods/mux_generator.cpp"
+    },
+    {
+      "name": "__Emux_generator_material_block_struct_definition_vtable_shim",
+      "symbol": "??__Emux_generator_material_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106e60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/mux_generator.cpp"
+    },
+    {
+      "name": "__Emux_generator_struct_definition_vtable_shim",
+      "symbol": "??__Emux_generator_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x85106e98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render_methods/mux_generator.cpp"
+    },
+    {
+      "name": "__Elegacy_mux_generator_vtable_shim",
+      "symbol": "??__Elegacy_mux_generator_vtable_shim@@YAXXZ",
+      "rva": "0x85106ed0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render_methods/mux_generator.cpp"
+    }
+  ]
+}

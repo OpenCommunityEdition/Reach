@@ -4,11 +4,16 @@
 
 /* ---------- headers */
 
+#include "omaha\game\players.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern void render_visibility_add_first_person_object_to_items(e_output_user_index user_index, long object_index, bool include_first_person_attachments);
+extern long render_visibility_add_object_to_items(long object_index, bool include_children, float distance_scale);
 
 /* ---------- globals */
 

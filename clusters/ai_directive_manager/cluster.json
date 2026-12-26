@@ -1,0 +1,68 @@
+{
+  "cluster": "ai_directive_manager",
+  "description": "source/omaha/ai/ai_directive_manager.cpp (8 functions, 2548B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_directive_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_directive_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_directive_program_evaluate",
+      "symbol": "?ai_directive_program_evaluate@@YAXJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839af5e0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    },
+    {
+      "name": "ai_directive_program_activate",
+      "symbol": "?ai_directive_program_activate@@YAXJ@Z",
+      "rva": "0x839af6b8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    },
+    {
+      "name": "ai_directive_program_deactivate",
+      "symbol": "?ai_directive_program_deactivate@@YAXJJ@Z",
+      "rva": "0x839af7e0",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    },
+    {
+      "name": "ai_directive_program_directive_match",
+      "symbol": "?ai_directive_program_directive_match@@YA_NJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839af938",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    },
+    {
+      "name": "ai_directive_program_directive_finished",
+      "symbol": "?ai_directive_program_directive_finished@@YA_NJ@Z",
+      "rva": "0x839afa70",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    },
+    {
+      "name": "ai_directive_program_handle_actor_deletion",
+      "symbol": "?ai_directive_program_handle_actor_deletion@@YAXJJ@Z",
+      "rva": "0x839afb50",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    },
+    {
+      "name": "ai_directive_program_handle_object_deletion",
+      "symbol": "?ai_directive_program_handle_object_deletion@@YAXJJ@Z",
+      "rva": "0x839afe18",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    },
+    {
+      "name": "debug_ai_directive_program_definition_get",
+      "symbol": "?debug_ai_directive_program_definition_get@@YAPBUs_ai_directive_program@@W4e_ai_directive_types@@@Z",
+      "rva": "0x839aff50",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/ai/ai_directive_manager.cpp"
+    }
+  ]
+}

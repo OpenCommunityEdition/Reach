@@ -1,0 +1,47 @@
+{
+  "cluster": "animation_statistics",
+  "description": "source/blamlib/animation_statistics.cpp (5 functions, 468B .text)",
+  "tus": [
+    "src/source/blamlib/animation_statistics.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/animation_statistics.h"
+  ],
+  "functions": [
+    {
+      "name": "animation_statistics_dump",
+      "symbol": "?animation_statistics_dump@@YAXXZ",
+      "rva": "0x8365fb00",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/animation_statistics.cpp"
+    },
+    {
+      "name": "animation_statistic_initialize_for_new_map",
+      "symbol": "?animation_statistic_initialize_for_new_map@@YAXXZ",
+      "rva": "0x8365fb88",
+      "size_bytes": 4,
+      "tu_file": "src/source/blamlib/animation_statistics.cpp"
+    },
+    {
+      "name": "animation_statistic_dispose_from_old_map",
+      "symbol": "?animation_statistic_dispose_from_old_map@@YAXXZ",
+      "rva": "0x8365fb90",
+      "size_bytes": 4,
+      "tu_file": "src/source/blamlib/animation_statistics.cpp"
+    },
+    {
+      "name": "animation_statistic_initialize",
+      "symbol": "?animation_statistic_initialize@@YAXXZ",
+      "rva": "0x8365fb98",
+      "size_bytes": 188,
+      "tu_file": "src/source/blamlib/animation_statistics.cpp"
+    },
+    {
+      "name": "animation_statistic_dispose",
+      "symbol": "?animation_statistic_dispose@@YAXXZ",
+      "rva": "0x8365fc58",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/animation_statistics.cpp"
+    }
+  ]
+}

@@ -4,7 +4,9 @@
 
 /* ---------- headers */
 
+#include <d3d9.h>
 #include "omaha\rasterizer\rasterizer_surface_declarations.h"
+#include "omaha\rasterizer\rasterizer_textures.h"
 
 /* ---------- constants */
 
@@ -12,10 +14,60 @@
 
 struct D3DTexture;
 
+struct s_surface_description
+{
+    bool m_is_depth_stencil;
+    long m_texture_width;
+    long m_texture_height;
+    D3DFORMAT m_texture_format;
+    bool m_texture_srgb;
+    long m_texture_exp_bias;
+    long m_surface_width;
+    long m_surface_height;
+    D3DFORMAT m_surface_format;
+    bool m_surface_srgb;
+    long m_surface_exp_bias;
+    long m_resolve_exp_bias;
+    unsigned long m_multisample_type;
+    e_surface m_texture_alias_surface;
+    long m_texture_alias_byte_offset;
+    unsigned long m_base_EDRAM_tile_offset;
+    unsigned long m_base_hierarchical_z_EDRAM_tile_offset;
+};
+
 class c_render_surface
 {
 public:
+    D3DSurface * get_d3d_surface(void);
     D3DTexture * get_d3d_texture(void);
+    s_surface_description const & get_surface_description(void) const;
+
+private:
+    D3DSurface * m_d3d_surface;
+    D3DTexture * m_d3d_texture;
+    c_rasterizer_texture_ref m_texture_ref;
+    D3DSurface * m_d3d_resolve_surface;
+    D3DTexture * m_d3d_resolve_texture;
+    c_rasterizer_texture_ref m_resolve_texture_ref;
+    unsigned long m_last_resolve_fence;
+    unsigned char m_dirty_flags;
+    bool m_must_block_on_present;
+    bool m_is_aliased;
+    unsigned long m_memory_size;
+    void * m_base_address;
+    void * m_secondary_base_address;
+    long m_resolved_width;
+    long m_resolved_height;
+    long m_mipmap_count;
+    long m_format;
+    long m_surface_type;
+    long m_flags;
+    s_surface_description m_surface_desc;
+    long m_global_surface_index;
+
+public:
+    unsigned long m_minimum_memory_address;
+    unsigned long m_maximum_memory_address;
 };
 
 class c_render_surfaces_interface

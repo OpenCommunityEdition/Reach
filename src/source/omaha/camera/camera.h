@@ -19,6 +19,7 @@ enum e_camera_mode
     _camera_mode_none = -1,
     _camera_mode_following = 0,
     _camera_mode_orbiting = 1,
+    _camera_mode_sandbox = 11,
     _camera_mode_flying = 5
 };
 
@@ -58,6 +59,8 @@ public:
     void set_next_move_instantly(void);
 
 private:
+    friend class c_sandbox_camera;
+
     long m_object_index; // 0x4
     long m_flags; // 0x8
     long m_move_instantly_ticks; // 0xC

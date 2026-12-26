@@ -1,0 +1,66 @@
+{
+  "cluster": "effect_scenery",
+  "description": "source/omaha/effects/effect_scenery.cpp (8 functions, 144B .text)",
+  "tus": [
+    "src/source/omaha/effects/effect_scenery.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "effect_scenery_initialize_for_new_structure_bsp",
+      "symbol": "?effect_scenery_initialize_for_new_structure_bsp@@YAXJ@Z",
+      "rva": "0x83264588",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    },
+    {
+      "name": "effect_scenery_place",
+      "symbol": "?effect_scenery_place@@YAXJPAUs_scenario_effect_scenery@@@Z",
+      "rva": "0x83264590",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    },
+    {
+      "name": "effect_scenery_new",
+      "symbol": "?effect_scenery_new@@YA_NJPAUs_object_placement_data@@PA_N@Z",
+      "rva": "0x832645a0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    },
+    {
+      "name": "effect_scenery_delete",
+      "symbol": "?effect_scenery_delete@@YAXJ@Z",
+      "rva": "0x832645b8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    },
+    {
+      "name": "effect_scenery_update",
+      "symbol": "?effect_scenery_update@@YA_NJ@Z",
+      "rva": "0x832645c0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    },
+    {
+      "name": "effect_scenery_preprocess_root_node_matrix",
+      "symbol": "?effect_scenery_preprocess_root_node_matrix@@YAXJPAUreal_matrix4x3@@@Z",
+      "rva": "0x832645d0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    },
+    {
+      "name": "effect_scenery_render_debug",
+      "symbol": "?effect_scenery_render_debug@@YAXJ@Z",
+      "rva": "0x832645e0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f9e208",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/effect_scenery.cpp"
+    }
+  ]
+}

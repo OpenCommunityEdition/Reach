@@ -8,6 +8,7 @@
 
 enum e_equipment_type
 {
+    _equipment_type_daddy = 11,
     _equipment_type_laser_designation = 12
 };
 

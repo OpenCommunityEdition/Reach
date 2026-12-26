@@ -1,0 +1,33 @@
+{
+  "cluster": "color_table_group",
+  "description": "source/omaha/bitmaps/color_table_group.cpp (3 functions, 176B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/color_table_group.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/color_table_group.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ecolor_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecolor_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc43d8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bitmaps/color_table_group.cpp"
+    },
+    {
+      "name": "__Ecolor_table_struct_definition_vtable_shim",
+      "symbol": "??__Ecolor_table_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4410",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/bitmaps/color_table_group.cpp"
+    },
+    {
+      "name": "__Elegacy_color_table_vtable_shim",
+      "symbol": "??__Elegacy_color_table_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4448",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/bitmaps/color_table_group.cpp"
+    }
+  ]
+}

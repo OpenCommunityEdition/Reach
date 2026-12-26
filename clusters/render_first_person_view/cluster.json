@@ -1,0 +1,139 @@
+{
+  "cluster": "render_first_person_view",
+  "description": "source/omaha/render/views/render_first_person_view.cpp (17 functions, 2724B .text)",
+  "tus": [
+    "src/source/omaha/render/views/render_first_person_view.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/items/equipment_types.h",
+    "src/source/omaha/rasterizer/rasterizer_states.h",
+    "src/source/omaha/render/render_blurs.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/render/render_visibility.h",
+    "src/source/omaha/render/views/render_first_person_view.h",
+    "src/source/omaha/render/views/render_view.h",
+    "src/source/omaha/render/views/render_view_stack.h"
+  ],
+  "functions": [
+    {
+      "name": "get_stack_element@c_first_person_view",
+      "symbol": "?get_stack_element@c_first_person_view@@SAPAVc_view_stack@@XZ",
+      "rva": "0x82746eb0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "set_camera_squish_ratio@c_first_person_view",
+      "symbol": "?set_camera_squish_ratio@c_first_person_view@@QAAXM@Z",
+      "rva": "0x82746ec0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "override_projection@c_first_person_view",
+      "symbol": "?override_projection@c_first_person_view@@QAAX_N@Z",
+      "rva": "0x82746ed8",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "compute_visibility@c_first_person_view",
+      "symbol": "?compute_visibility@c_first_person_view@@QAAXW4e_output_user_index@@_N@Z",
+      "rva": "0x82747248",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "render_setup@c_first_person_view",
+      "symbol": "?render_setup@c_first_person_view@@SAXXZ",
+      "rva": "0x82747368",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "render_single_pass@c_first_person_view",
+      "symbol": "?render_single_pass@c_first_person_view@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x82747370",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "render_static_lighting@c_first_person_view",
+      "symbol": "?render_static_lighting@c_first_person_view@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x82747438",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "render_albedo@c_first_person_view",
+      "symbol": "?render_albedo@c_first_person_view@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x82747500",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "render_z_prepass@c_first_person_view",
+      "symbol": "?render_z_prepass@c_first_person_view@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x827475c0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "render_lights@c_first_person_view",
+      "symbol": "?render_lights@c_first_person_view@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x82747660",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "c_first_person_view_ctor",
+      "symbol": "??0c_first_person_view@@QAA@XZ",
+      "rva": "0x82747708",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84e90500",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84e90520",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84e90540",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84e90570",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84e905a0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    },
+    {
+      "name": "??__E?g_first_person_view@c_first_person_view@@0V1@A@@YAXXZ",
+      "symbol": "??__E?g_first_person_view@c_first_person_view@@0V1@A@@YAXXZ",
+      "rva": "0x84e90708",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/views/render_first_person_view.cpp"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "cluster": "biped_definitions_v1",
+  "description": "source/omaha/units/biped_definitions_v1.cpp (4 functions, 2088B .text)",
+  "tus": [
+    "src/source/omaha/units/biped_definitions_v1.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/character_physics_definitions.h",
+    "src/source/omaha/units/biped_definitions.h",
+    "src/source/omaha/units/biped_definitions_v1.h"
+  ],
+  "functions": [
+    {
+      "name": "load_old_biped_definition_v1",
+      "symbol": "?load_old_biped_definition_v1@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82cf8408",
+      "size_bytes": 1632,
+      "tu_file": "src/source/omaha/units/biped_definitions_v1.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_flag@s_character_physics_definition@@K$08Us_default_enum_string_resolver@@@@QAAXW4e_flag@s_character_physics_definition@@_N@Z",
+      "rva": "0x82cf8a68",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/units/biped_definitions_v1.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_biped_definition_flags@@K$0O@Us_default_enum_string_resolver@@@@QAAXW4e_biped_definition_flags@@_N@Z",
+      "rva": "0x82cf8b30",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/units/biped_definitions_v1.cpp"
+    },
+    {
+      "name": "__Econtact_point_block_v1_struct_definition_vtable_shim",
+      "symbol": "??__Econtact_point_block_v1_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f3b7a8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/biped_definitions_v1.cpp"
+    }
+  ]
+}

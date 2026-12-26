@@ -1,0 +1,73 @@
+{
+  "cluster": "megalogamengine_variant_variable",
+  "description": "source/blamlib/megalogamengine_variant_variable.cpp (9 functions, 996B .text)",
+  "tus": [
+    "src/source/blamlib/megalogamengine_variant_variable.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "encode@s_variant_variable",
+      "symbol": "?encode@s_variant_variable@@QBAXPAVc_bitstream@@@Z",
+      "rva": "0x83679910",
+      "size_bytes": 196,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "decode@s_variant_variable",
+      "symbol": "?decode@s_variant_variable@@QAAXPAVc_bitstream@@@Z",
+      "rva": "0x836799d8",
+      "size_bytes": 196,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "write_enum@V",
+      "symbol": "??$write_enum@V?$c_enum@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83679aa0",
+      "size_bytes": 172,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "read_enum@V",
+      "symbol": "??$read_enum@V?$c_enum@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83679b50",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83679c10",
+      "size_bytes": 68,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "set_raw_value@c_enum_no_init",
+      "symbol": "?set_raw_value@?$c_enum_no_init@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x83679c58",
+      "size_bytes": 132,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "required_encoding_bits_for_enum@V",
+      "symbol": "??$required_encoding_bits_for_enum@V?$c_enum@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83679ce0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "cast_to_enum@H",
+      "symbol": "??$cast_to_enum@H@?$c_enum_no_init@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@SA?AW4e_variable_type@@H@Z",
+      "rva": "0x83679cf0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    },
+    {
+      "name": "cast_to_storage@K",
+      "symbol": "??$cast_to_storage@K@?$c_enum_no_init@W4e_variable_type@@E$0A@$04Us_default_enum_string_resolver@@@@SAEK@Z",
+      "rva": "0x83679d00",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/megalogamengine_variant_variable.cpp"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "cluster": "cui_property_animation",
+  "description": "source/omaha/interface/cui/animation/cui_property_animation.cpp (6 functions, 3036B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/animation/cui_property_animation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/animation/cui_property_animation.h"
+  ],
+  "functions": [
+    {
+      "name": "cui_property_animation_animate_long",
+      "symbol": "?cui_property_animation_animate_long@@YA_NPBUs_cui_animation_component_property_real_definition@@K_NJPAJ@Z",
+      "rva": "0x84bdf330",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_property_animation.cpp"
+    },
+    {
+      "name": "get_effective_milliseconds",
+      "symbol": "?get_effective_milliseconds@@YAJPBUs_cui_animation_component_property_definition@@J_N@Z",
+      "rva": "0x84bdf538",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_property_animation.cpp"
+    },
+    {
+      "name": "get_real_keyframe_definition",
+      "symbol": "?get_real_keyframe_definition@@YAPBUs_cui_animation_property_keyframe_value_real_definition@@PBUs_cui_animation_component_property_real_definition@@KPAM1@Z",
+      "rva": "0x84bdf5b8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_property_animation.cpp"
+    },
+    {
+      "name": "cui_property_animation_animate_real",
+      "symbol": "?cui_property_animation_animate_real@@YA_NPBUs_cui_animation_component_property_real_definition@@K_NMPAM@Z",
+      "rva": "0x84bdf6d8",
+      "size_bytes": 428,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_property_animation.cpp"
+    },
+    {
+      "name": "cui_property_animation_animate_argb_color",
+      "symbol": "?cui_property_animation_animate_argb_color@@YA_NPBUs_cui_animation_component_property_argb_color_definition@@K_NPBTargb_color@@PAT2@@Z",
+      "rva": "0x84bdf888",
+      "size_bytes": 1320,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_property_animation.cpp"
+    },
+    {
+      "name": "get_argb_color_keyframe_definition",
+      "symbol": "?get_argb_color_keyframe_definition@@YAPBUs_cui_animation_property_keyframe_value_argb_color_definition@@PBUs_cui_animation_component_property_argb_color_definition@@KPATargb_color@@PAM@Z",
+      "rva": "0x84bdfdb0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/interface/cui/animation/cui_property_animation.cpp"
+    }
+  ]
+}

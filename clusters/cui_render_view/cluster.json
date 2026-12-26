@@ -1,0 +1,150 @@
+{
+  "cluster": "cui_render_view",
+  "description": "source/omaha/interface/cui/cui_render_view.cpp (19 functions, 3368B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_render_view.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_definitions.h",
+    "src/source/omaha/interface/cui/cui_render_view.h",
+    "src/source/omaha/interface/interface_constants.h",
+    "src/source/omaha/interface/user_interface.h",
+    "src/source/omaha/math/matrix_math.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h"
+  ],
+  "functions": [
+    {
+      "name": "s_cui_render_camera_ctor",
+      "symbol": "??0s_cui_render_camera@@QAA@XZ",
+      "rva": "0x84bbf7f8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "c_cui_render_view_ctor",
+      "symbol": "??0c_cui_render_view@@QAA@W4e_camera@0@W4e_projection@0@@Z",
+      "rva": "0x84bbf848",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "initialize@c_cui_render_view",
+      "symbol": "?initialize@c_cui_render_view@@QAAXPBUs_cui_overlay_camera_definition@@MM@Z",
+      "rva": "0x84bbf930",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "c_cui_render_views_ctor",
+      "symbol": "??0c_cui_render_views@@QAA@W4e_window_index@@W4e_surface@@@Z",
+      "rva": "0x84bbfa68",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "get_overlay_camera_definition",
+      "symbol": "?get_overlay_camera_definition@@YAXW4e_window_index@@PAUs_cui_overlay_camera_definition@@@Z",
+      "rva": "0x84bbfba0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "build_ui_to_world_matrix",
+      "symbol": "?build_ui_to_world_matrix@@YAXMMPAUreal_matrix4x3@@@Z",
+      "rva": "0x84bbfcd0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "build_2d_camera_matrix",
+      "symbol": "?build_2d_camera_matrix@@YAXPBUs_cui_overlay_camera_definition@@PAUreal_matrix4x3@@@Z",
+      "rva": "0x84bbfd50",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "build_3d_camera",
+      "symbol": "?build_3d_camera@@YAXPBUs_cui_overlay_camera_definition@@MMPAUs_cui_render_camera@@@Z",
+      "rva": "0x84bbfda8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "get_camera_rotation_matrices",
+      "symbol": "?get_camera_rotation_matrices@@YAXPBUs_cui_overlay_camera_definition@@PAUreal_matrix4x3@@1@Z",
+      "rva": "0x84bbfe38",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "get_camera_position",
+      "symbol": "?get_camera_position@@YA?ATreal_point3d@@PBUs_cui_overlay_camera_definition@@PBUreal_matrix4x3@@MM@Z",
+      "rva": "0x84bbff08",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "get_camera_pivot_corner_point",
+      "symbol": "?get_camera_pivot_corner_point@@YA?ATreal_point3d@@W4e_cui_camera_pivot_corner@@MM@Z",
+      "rva": "0x84bc0058",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "build_3d_camera_matrix",
+      "symbol": "?build_3d_camera_matrix@@YAXPBUs_cui_render_camera@@PAUreal_matrix4x3@@@Z",
+      "rva": "0x84bc0150",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "build_perspective_projection_matrix",
+      "symbol": "?build_perspective_projection_matrix@@YAXPBUs_cui_overlay_camera_definition@@MMPAM@Z",
+      "rva": "0x84bc01c0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "build_orthographic_projection_matrix",
+      "symbol": "?build_orthographic_projection_matrix@@YAXPBUs_cui_overlay_camera_definition@@MMPAM@Z",
+      "rva": "0x84bc0280",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_cui_camera_pivot_corner@@D$0A@$03Us_default_enum_string_resolver@@@@QAAAAV0@W4e_cui_camera_pivot_corner@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_cui_camera_pivot_corner@@D$0A@$03Us_default_enum_string_resolver@@@@QAAAAV0@W4e_cui_camera_pivot_corner@@@Z",
+      "rva": "0x84bc0340",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_cui_camera_pivot_corner@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_cui_camera_pivot_corner@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_cui_camera_pivot_corner@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_cui_camera_pivot_corner@@XZ",
+      "rva": "0x84bc0360",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "4D3DXMATRIX",
+      "symbol": "??4D3DXMATRIX@@QAAAAU0@ABU0@@Z",
+      "rva": "0x84bc0378",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "DD3DXMATRIX",
+      "symbol": "??DD3DXMATRIX@@QBA?AU0@ABU0@@Z",
+      "rva": "0x84bc0488",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    },
+    {
+      "name": "D3DXMatrixIdentity",
+      "symbol": "?D3DXMatrixIdentity@@YAPAUD3DXMATRIX@@PAU1@@Z",
+      "rva": "0x84bc04e0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/cui/cui_render_view.cpp"
+    }
+  ]
+}

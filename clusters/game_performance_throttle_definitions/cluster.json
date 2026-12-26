@@ -1,0 +1,47 @@
+{
+  "cluster": "game_performance_throttle_definitions",
+  "description": "source/omaha/game/game_performance_throttle_definitions.cpp (5 functions, 288B .text)",
+  "tus": [
+    "src/source/omaha/game/game_performance_throttle_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_performance_throttle_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "__Egame_performance_throttle_filter_struct_vtable_shim",
+      "symbol": "??__Egame_performance_throttle_filter_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fc46c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_performance_throttle_definitions.cpp"
+    },
+    {
+      "name": "__Egame_performance_throttle_profile_struct_vtable_shim",
+      "symbol": "??__Egame_performance_throttle_profile_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4700",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_performance_throttle_definitions.cpp"
+    },
+    {
+      "name": "__Egame_performance_throttle_entries_block_struct_definition_vtable_shim",
+      "symbol": "??__Egame_performance_throttle_entries_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4738",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_performance_throttle_definitions.cpp"
+    },
+    {
+      "name": "__Egame_performance_throttle_struct_definition_vtable_shim",
+      "symbol": "??__Egame_performance_throttle_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc4770",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_performance_throttle_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_game_performance_throttle_vtable_shim",
+      "symbol": "??__Elegacy_game_performance_throttle_vtable_shim@@YAXXZ",
+      "rva": "0x84fc47a8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_performance_throttle_definitions.cpp"
+    }
+  ]
+}

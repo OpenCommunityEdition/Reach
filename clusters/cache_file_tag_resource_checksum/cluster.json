@@ -1,0 +1,62 @@
+{
+  "cluster": "cache_file_tag_resource_checksum",
+  "description": "source/omaha/cache/cache_file_tag_resource_checksum.cpp (7 functions, 4488B .text)",
+  "tus": [
+    "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_file_tag_resource_checksum.h",
+    "src/source/omaha/main/main_security_functions.h"
+  ],
+  "functions": [
+    {
+      "name": "begin@c_cache_file_resource_checksum_incremental",
+      "symbol": "?begin@c_cache_file_resource_checksum_incremental@@QAA_NXZ",
+      "rva": "0x8370f988",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+    },
+    {
+      "name": "update@c_cache_file_resource_checksum_incremental",
+      "symbol": "?update@c_cache_file_resource_checksum_incremental@@QAAXPBXK@Z",
+      "rva": "0x8370fa70",
+      "size_bytes": 1580,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+    },
+    {
+      "name": "finish@c_cache_file_resource_checksum_incremental",
+      "symbol": "?finish@c_cache_file_resource_checksum_incremental@@QAA_NPAUs_cache_file_resource_checksum@@@Z",
+      "rva": "0x837100a0",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+    },
+    {
+      "name": "cache_file_resource_checksum_compute",
+      "symbol": "?cache_file_resource_checksum_compute@@YA_NPBXKPAUs_cache_file_resource_checksum@@@Z",
+      "rva": "0x83710238",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+    },
+    {
+      "name": "cache_file_resource_checksum_validate",
+      "symbol": "?cache_file_resource_checksum_validate@@YA_NPBXKPBUs_cache_file_resource_checksum@@@Z",
+      "rva": "0x83710278",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+    },
+    {
+      "name": "cache_file_resource_checksum_validate_fast",
+      "symbol": "?cache_file_resource_checksum_validate_fast@@YA_NPBXKPBUs_cache_file_resource_checksum@@@Z",
+      "rva": "0x837105b0",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+    },
+    {
+      "name": "cache_file_resource_checksum_compute_internal",
+      "symbol": "?cache_file_resource_checksum_compute_internal@@YA_NPBXK_NPAUs_cache_file_resource_checksum@@@Z",
+      "rva": "0x83710798",
+      "size_bytes": 900,
+      "tu_file": "src/source/omaha/cache/cache_file_tag_resource_checksum.cpp"
+    }
+  ]
+}

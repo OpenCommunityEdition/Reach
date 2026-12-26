@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool mover_has_variable_camera_up(long mover_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

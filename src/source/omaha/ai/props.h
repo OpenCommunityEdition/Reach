@@ -28,6 +28,8 @@ struct tracking_datum
 
 /* ---------- prototypes */
 
+extern bool prop_perceive(long actor_index, long object_index, short modality, long current_prop_index, long friend_actor_index, long friend_prop_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

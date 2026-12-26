@@ -78,6 +78,7 @@ class c_tag_index
 {
 public:
     c_tag_index(long index);
+    operator long(void) const;
 
     long m_index;
 };

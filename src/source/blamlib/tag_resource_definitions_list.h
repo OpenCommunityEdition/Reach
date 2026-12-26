@@ -8,7 +8,12 @@
 
 /* ---------- definitions */
 
+struct s_tag_resource_definition;
+template<typename t_element> class c_wrapped_array;
+
 /* ---------- prototypes */
+
+c_wrapped_array<s_tag_resource_definition const *> tag_resources_get_definitions_global_list(void);
 
 /* ---------- globals */
 

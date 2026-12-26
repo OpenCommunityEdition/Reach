@@ -1,0 +1,61 @@
+{
+  "cluster": "megalogamengine_string_id_table",
+  "description": "source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp (7 functions, 700B .text)",
+  "tus": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.h"
+  ],
+  "functions": [
+    {
+      "name": "megalo_string_id_table_get_count",
+      "symbol": "?megalo_string_id_table_get_count@@YAJXZ",
+      "rva": "0x83396688",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+    },
+    {
+      "name": "megalo_string_id_table_get_string_id",
+      "symbol": "?megalo_string_id_table_get_string_id@@YAJJ@Z",
+      "rva": "0x833966d0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+    },
+    {
+      "name": "try_and_get_global_megalo_string_id_table",
+      "symbol": "?try_and_get_global_megalo_string_id_table@@YAPBUs_megalo_string_id_table_definition@@XZ",
+      "rva": "0x83396748",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+    },
+    {
+      "name": "megalo_string_id_table_add_to_list",
+      "symbol": "?megalo_string_id_table_add_to_list@@YAXPAU?$array_template@J@@@Z",
+      "rva": "0x83396848",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+    },
+    {
+      "name": "__Emegalo_string_id_block_struct_definition_vtable_shim",
+      "symbol": "??__Emegalo_string_id_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd2f0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+    },
+    {
+      "name": "__Emegalo_string_id_table_struct_definition_vtable_shim",
+      "symbol": "??__Emegalo_string_id_table_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd328",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+    },
+    {
+      "name": "__Elegacy_megalo_string_id_table_vtable_shim",
+      "symbol": "??__Elegacy_megalo_string_id_table_vtable_shim@@YAXXZ",
+      "rva": "0x84fbd360",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_string_id_table.cpp"
+    }
+  ]
+}

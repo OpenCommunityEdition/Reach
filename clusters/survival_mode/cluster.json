@@ -1,0 +1,110 @@
+{
+  "cluster": "survival_mode",
+  "description": "source/omaha/game/survival_mode.cpp (14 functions, 2452B .text)",
+  "tus": [
+    "src/source/omaha/game/survival_mode.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/survival_mode.h"
+  ],
+  "functions": [
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84fbef08",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fbef20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fbefc0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fbeff0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fbf1d0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fbf1e8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fbf568",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fbf698",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fbf6b0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fbf720",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Esurvival_mode_wave_templates_struct_struct_vtable",
+      "symbol": "??__Esurvival_mode_wave_templates_struct_struct_vtable@@YAXXZ",
+      "rva": "0x84fbf7e8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Esurvival_spartan_voice_struct_definition_vtable_shim",
+      "symbol": "??__Esurvival_spartan_voice_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbf810",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Esurvival_mode_globals_struct_definition_vtable_shim",
+      "symbol": "??__Esurvival_mode_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fbf848",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    },
+    {
+      "name": "__Elegacy_survival_mode_globals_vtable_shim",
+      "symbol": "??__Elegacy_survival_mode_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84fbf880",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/survival_mode.cpp"
+    }
+  ]
+}

@@ -15,6 +15,11 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_maximum_item_markers = 6,
+};
+
 enum e_visible_object_heirarchy_flags
 {
     _visible_object_heirarchy_visible_bit = 0,
@@ -41,6 +46,12 @@ enum e_visibility_object_values_flags
     k_visibility_object_values_flag_count = 9,
 };
 
+enum e_visibility_lod_flags
+{
+    _visibility_lod_flag_0 = 0,
+    k_visibility_lod_flag_count = 1,
+};
+
 /* ---------- definitions */
 
 #ifndef __LOCATION_H__
@@ -51,17 +62,48 @@ struct s_cluster_reference
 };
 #endif
 
+struct s_visibility_object_values
+{
+    s_visibility_object_values(void);
+
+    unsigned char pad0[0x04];
+    c_flags<e_visibility_object_values_flags, unsigned short, k_visibility_object_values_flag_count, s_default_enum_string_resolver> flags;
+    unsigned char pad6[0x30 - 0x06];
+};
+
+struct s_lod_alphas
+{
+    s_lod_alphas(void);
+
+    c_flags<e_visibility_lod_flags, unsigned char, k_visibility_lod_flag_count, s_default_enum_string_resolver> flags;
+    unsigned char pad1[0x14 - 0x01];
+};
+
 struct s_render_object_info
 {
     s_render_object_info(void);
 
+    union
+    {
+        struct
+        {
     unsigned char pad0[0x4C];
     c_flags_no_init<e_visibility_object_values_flags, unsigned short, k_visibility_object_values_flag_count, s_default_enum_string_resolver> flags;
     unsigned char pad4E[0x8C - 0x4E];
+        };
+        struct
+        {
+            unsigned char render_data[0x48];
+            s_visibility_object_values object_values;
+            s_lod_alphas lod_alphas;
+        };
+    };
 };
 
 struct s_visible_object_hierarchy
 {
+    s_visible_object_hierarchy(void);
+
     c_flags<e_visible_object_heirarchy_flags, unsigned short, k_visible_object_heirarchy_flag_count, s_default_enum_string_resolver> flags;
     unsigned short first_visibility_object_index;
     unsigned short visibility_object_index_count;
@@ -73,10 +115,29 @@ struct s_visible_object_hierarchy
 
 struct s_visible_object_render_visibility
 {
+    s_visible_object_render_visibility(void);
+
     s_render_object_info info;
     long object_index;
     c_flags_no_init<e_visible_object_flags, unsigned short, k_visible_object_flag_count, s_default_enum_string_resolver> flags;
     unsigned short pad92;
+};
+
+struct s_visible_instance_list
+{
+    unsigned char data[0x0E];
+};
+
+struct s_visible_instances
+{
+    s_visible_instances(void);
+
+    unsigned char data[0x08];
+};
+
+struct s_visible_clusters
+{
+    unsigned char data[0x08];
 };
 
 struct s_visible_light
@@ -86,10 +147,75 @@ struct s_visible_light
     float fade;
 };
 
+struct s_visible_instance_imposter_group
+{
+    unsigned char data[0x08];
+};
+
+struct s_visible_instance_imposter
+{
+    unsigned char data[0x08];
+};
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "c:\\sd\\reach\\publishing\\main\\shared\\engine\\source\\omaha\\visibility\\visibility_collection_items.h"
+
+class c_stack_marker
+{
+public:
+    c_stack_marker(short * count) :
+        m_marker_count(NONE),
+        m_count(count)
+    {
+    }
+
+    void push(void)
+    {
+#line 24
+        assert_tag_debug_untracked_jul_11_2011(24, m_marker_count>=NONE && m_marker_count<k_maximum_item_markers-1);
+        m_marker_count++;
+        m_markers[m_marker_count] = *m_count;
+    }
+
+    void pop(void)
+    {
+#line 25
+        assert_tag_debug_untracked_jul_11_2011(25, m_marker_count>=0 && m_marker_count<k_maximum_item_markers);
+        *m_count = m_markers[m_marker_count];
+        m_marker_count--;
+    }
+
+private:
+    short m_markers[k_maximum_item_markers];
+    short m_marker_count;
+    short * m_count;
+};
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
 template<typename t_type, long k_maximum_count>
 class c_simple_list
 {
 public:
+    c_simple_list(void) :
+        m_marker(&m_count),
+        m_maximum_count(k_maximum_count),
+        m_count(0)
+    {
+        if (k_maximum_count > 32767)
+        {
+            if (assert_is_debugger_present())
+            {
+                __debugbreak();
+            }
+            else
+            {
+                assert_halt();
+            }
+        }
+    }
+
     long add(void)
     {
         if (m_count < m_maximum_count)
@@ -97,6 +223,11 @@ public:
             return m_count++;
         }
         return NONE;
+    }
+
+    void clear(void)
+    {
+        m_count = 0;
     }
 
     t_type & operator[](long index)
@@ -114,7 +245,14 @@ public:
     long get_count(void);
     void delete_last_element(void);
 
+    union
+    {
     unsigned char m_header[20];
+        struct
+        {
+            c_stack_marker m_marker;
+        };
+    };
     short m_maximum_count;
     short m_count;
     t_type m_elements[k_maximum_count];
@@ -122,12 +260,31 @@ public:
 
 struct s_visible_items
 {
+    s_visible_items(void);
+
     c_simple_list<s_visible_object_hierarchy, 1024> root_objects;
     c_simple_list<s_visible_object_render_visibility, 1024> objects;
+    union
+    {
     unsigned char pad_middle[0x552D0 - (0x4018 + 0x18 + 1024 * sizeof(s_visible_object_render_visibility))];
+        struct
+        {
+            c_simple_list<s_visible_instance_list, 8192> instance_list;
+            c_simple_list<s_visible_instances, 8192> instances;
+            c_simple_list<s_visible_clusters, 75> clusters;
+        };
+    };
     c_simple_list<s_visible_light, 800> lights;
     c_simple_list<long, 6> skies;
+    union
+    {
     unsigned char pad_imposters[0x5C8C8 - 0x57898];
+        struct
+        {
+            c_simple_list<s_visible_instance_imposter_group, 512> imposter_groups;
+            c_simple_list<s_visible_instance_imposter, 2048> imposters;
+        };
+    };
     c_simple_list<long, 6> first_person_objects;
     c_simple_list<long, 1024> rendered_objects;
     s_static_array<short, 2048> object_index_map;
@@ -137,6 +294,26 @@ class c_visible_items
 {
 public:
     static s_visible_items & get_global_items(void);
+    static void initialize(void);
+    static void clear_all(void);
+    static void push_marker(void);
+    static void pop_marker(void);
+
+private:
+    static s_visible_items m_items;
+};
+
+class c_visibility_items_globals_keeper
+{
+public:
+    c_visibility_items_globals_keeper(void);
+    ~c_visibility_items_globals_keeper(void);
+    c_visible_items * get_items(void);
+    void initialize(void);
+
+private:
+    c_visible_items m_items;
+    bool m_initialized;
 };
 
 /* ---------- prototypes */

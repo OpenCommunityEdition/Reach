@@ -1,0 +1,22 @@
+{
+  "cluster": "profiler_counters",
+  "description": "source/omaha/profiler/profiler_counters.cpp (1 function, 232 bytes of .text)",
+  "tus": [
+    "src/source/omaha/profiler/profiler_counters.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/profiler/profiler_counters.h"
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/profiler/profiler_counters.cpp": "splits.txt assigns exactly one function to this translation unit, initialize_performance_counters at 0x83308388."
+  },
+  "functions": [
+    {
+      "name": "initialize_performance_counters",
+      "symbol": "?initialize_performance_counters@@YAXXZ",
+      "rva": "0x83308388",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/profiler/profiler_counters.cpp"
+    }
+  ]
+}

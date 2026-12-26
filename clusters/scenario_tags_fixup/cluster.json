@@ -1,0 +1,82 @@
+{
+  "cluster": "scenario_tags_fixup",
+  "description": "source/blamlib/scenario_tags_fixup.cpp (10 functions, 1024B .text)",
+  "tus": [
+    "src/source/blamlib/scenario_tags_fixup.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/scenario_tags_fixup.h"
+  ],
+  "functions": [
+    {
+      "name": "scenario_tags_fixup",
+      "symbol": "?scenario_tags_fixup@@YAXXZ",
+      "rva": "0x832f1bd8",
+      "size_bytes": 4,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "scenario_tags_teardown",
+      "symbol": "?scenario_tags_teardown@@YAXXZ",
+      "rva": "0x832f1be0",
+      "size_bytes": 4,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "scenario_tags_actually_fixup",
+      "symbol": "?scenario_tags_actually_fixup@@YAXXZ",
+      "rva": "0x832f1be8",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "scenario_tags_actually_teardown",
+      "symbol": "?scenario_tags_actually_teardown@@YAXXZ",
+      "rva": "0x832f1c48",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "scenario_tag_single_fixup",
+      "symbol": "?scenario_tag_single_fixup@@YAXJ@Z",
+      "rva": "0x832f1ca8",
+      "size_bytes": 420,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "scenario_tag_single_teardown",
+      "symbol": "?scenario_tag_single_teardown@@YAXJ@Z",
+      "rva": "0x832f1e50",
+      "size_bytes": 196,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fa6620",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84fa6660",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84fa6690",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84fa66c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/scenario_tags_fixup.cpp"
+    }
+  ]
+}

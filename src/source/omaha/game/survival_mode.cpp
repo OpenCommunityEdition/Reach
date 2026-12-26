@@ -2,27 +2,30 @@
 
 #include "omaha\game\survival_mode.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\ai\actor_moving_hints.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\tag_files\tag_group_definitions.h"
 
 /* ---------- globals */
 
-/* ---------- public code */
+c_tag_struct_vtable<c_null_tag_vtable> survival_mode_wave_templates_struct_struct_vtable;
 
-/* ---------- private code */
+static s_tag_struct_legacy_vtable const survival_spartan_voice_struct_definition_legacy_vtable = {};
+static s_tag_struct_manual_fixup_definition const survival_spartan_voice_struct_definition_manual_fixup = {};
+static c_legacy_tag_struct_vtable_shim survival_spartan_voice_struct_definition_vtable_shim(
+    &survival_spartan_voice_struct_definition_legacy_vtable,
+    &survival_spartan_voice_struct_definition_manual_fixup);
 
-/* ---------- reverse engineering */
+static s_tag_struct_legacy_vtable const survival_mode_globals_struct_definition_legacy_vtable = {};
+static s_tag_struct_manual_fixup_definition const survival_mode_globals_struct_definition_manual_fixup = {};
+static c_legacy_tag_struct_vtable_shim survival_mode_globals_struct_definition_vtable_shim(
+    &survival_mode_globals_struct_definition_legacy_vtable,
+    &survival_mode_globals_struct_definition_manual_fixup);
 
-// struct s_tag_struct_definition survival_mode_wave_templates_struct; // "?survival_mode_wave_templates_struct@@3Us_tag_struct_definition@@A"
-// struct s_tag_block_definition survival_mode_wave_templates; // "?survival_mode_wave_templates@@3Us_tag_block_definition@@A"
-// struct s_tag_block_definition survival_mode_globals_block; // "?survival_mode_globals_block@@3Us_tag_block_definition@@A"
-// struct s_tag_group survival_mode_globals_group; // "?survival_mode_globals_group@@3Us_tag_group@@A"
-// struct s_tag_group_legacy_vtable legacy_survival_mode_globals_vtable; // "?legacy_survival_mode_globals_vtable@@3Us_tag_group_legacy_vtable@@A"
-// struct s_tag_group_stream_definition legacy_survival_mode_globals_stream_definition; // "?legacy_survival_mode_globals_stream_definition@@3Us_tag_group_stream_definition@@A"
-// struct s_tag_group_sync_definition legacy_survival_mode_globals_xsync_declaration; // "?legacy_survival_mode_globals_xsync_declaration@@3Us_tag_group_sync_definition@@A"
-// class c_tag_struct_vtable<class c_null_tag_vtable> survival_mode_wave_templates_struct_struct_vtable; // "?survival_mode_wave_templates_struct_struct_vtable@@3V?$c_tag_struct_vtable@Vc_null_tag_vtable@@@@A"
-// class c_legacy_tag_group_vtable_shim legacy_survival_mode_globals_vtable_shim; // "?legacy_survival_mode_globals_vtable_shim@@3Vc_legacy_tag_group_vtable_shim@@A"
-
+s_tag_group_legacy_vtable legacy_survival_mode_globals_vtable;
+s_tag_group_stream_definition legacy_survival_mode_globals_stream_definition;
+s_tag_group_sync_definition legacy_survival_mode_globals_xsync_declaration;
+c_legacy_tag_group_vtable_shim legacy_survival_mode_globals_vtable_shim(
+    &legacy_survival_mode_globals_vtable,
+    &legacy_survival_mode_globals_stream_definition,
+    &legacy_survival_mode_globals_xsync_declaration);

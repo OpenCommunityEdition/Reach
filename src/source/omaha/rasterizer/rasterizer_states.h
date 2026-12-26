@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class c_rasterizer_states
+{
+public:
+    static bool g_use_white_texture_as_shadow_mask_for_this_frame;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

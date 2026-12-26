@@ -1,49 +1,40 @@
 /* ---------- headers */
 
 #include "blamlib\debug_async_log.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\cseries\cseries_windows_debug.h"
+#include <string.h>
 
 /* ---------- public code */
 
-/* ---------- private code */
+void c_debug_async_log::initialize(c_allocation_interface * allocator, unsigned long buffer_size)
+{
+    m_buffer.allocate_storage(allocator, buffer_size);
+}
 
-/* ---------- reverse engineering */
+bool c_debug_async_log::open(char const * filename)
+{
+    close();
+    return m_buffer.open_file(make_debug_path(filename), _async_buffer_file_access_write, _async_buffer_disposition_create_new);
+}
 
-// public: void c_debug_async_log::initialize(class c_allocation_interface *, unsigned long);
-// public: bool c_debug_async_log::open(char const *);
-// public: void c_debug_async_log::write(char const *);
-// public: void c_debug_async_log::close(void);
-// public: void c_debug_async_log::dispose(class c_allocation_interface *);
+void c_debug_async_log::write(char const * text)
+{
+    long bytes_written = 0;
+    bool fatal_error = false;
+    m_buffer.write(text, strlen(text), &bytes_written, &fatal_error);
+    if (bytes_written != static_cast<long>(strlen(text)) || fatal_error)
+    {
+        generate_event(_event_warning, "sound:event:log: sound event logging stopped for some reason!");
+    }
+}
 
-//public: void c_debug_async_log::initialize(class c_allocation_interface *, unsigned long)
-//{
-//    mangled_ppc("?initialize@c_debug_async_log@@QAAXPAVc_allocation_interface@@K@Z");
-//};
+void c_debug_async_log::close(void)
+{
+    m_buffer.close_file();
+}
 
-//public: bool c_debug_async_log::open(char const *)
-//{
-//    mangled_ppc("?open@c_debug_async_log@@QAA_NPBD@Z");
-//};
-
-//public: void c_debug_async_log::write(char const *)
-//{
-//    mangled_ppc("?write@c_debug_async_log@@QAAXPBD@Z");
-//};
-
-//public: void c_debug_async_log::close(void)
-//{
-//    mangled_ppc("?close@c_debug_async_log@@QAAXXZ");
-//};
-
-//public: void c_debug_async_log::dispose(class c_allocation_interface *)
-//{
-//    mangled_ppc("?dispose@c_debug_async_log@@QAAXPAVc_allocation_interface@@@Z");
-//};
-
+void c_debug_async_log::dispose(c_allocation_interface * allocator)
+{
+    m_buffer.release_storage(allocator);
+}

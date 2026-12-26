@@ -1,0 +1,26 @@
+{
+  "cluster": "cseries_events",
+  "description": "source/omaha/cseries/cseries_events.cpp (2 functions, 356 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/cseries_events.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries_events.h"
+  ],
+  "functions": [
+    {
+      "name": "create_report_file_reference",
+      "symbol": "?create_report_file_reference@@YAPAUs_file_reference@@PAU1@PBD_N@Z",
+      "rva": "0x83192568",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/cseries/cseries_events.cpp"
+    },
+    {
+      "name": "events_disable_suppression",
+      "symbol": "?events_disable_suppression@@YAX_N@Z",
+      "rva": "0x831926A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_events.cpp"
+    }
+  ]
+}

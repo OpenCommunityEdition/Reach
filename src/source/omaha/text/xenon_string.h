@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+extern char const * xenon_strchr(char const * string, int character);
+extern char const * xenon_strstr(char const * string, char const * character_set);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -1,0 +1,89 @@
+{
+  "cluster": "async_io_profile",
+  "description": "source/omaha/cseries/async_io_profile.cpp (11 functions, 700 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/async_io_profile.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/async_io_profile.h"
+  ],
+  "functions": [
+    {
+      "name": "async_io_record_seek",
+      "symbol": "?async_io_record_seek@@YAXXZ",
+      "rva": "0x8333C9C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "async_io_record_read",
+      "symbol": "?async_io_record_read@@YAXJ@Z",
+      "rva": "0x8333C9F0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "async_io_record_write",
+      "symbol": "?async_io_record_write@@YAXJ@Z",
+      "rva": "0x8333CA38",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "async_io_get_statistics",
+      "symbol": "?async_io_get_statistics@@YAXPAUs_async_io_statistics@@@Z",
+      "rva": "0x8333CA80",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "async_io_profile_initialize",
+      "symbol": "?async_io_profile_initialize@@YAXXZ",
+      "rva": "0x8333CB60",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "async_io_profile_dispose",
+      "symbol": "?async_io_profile_dispose@@YAXXZ",
+      "rva": "0x8333CB68",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "async_io_record_read_history",
+      "symbol": "?async_io_record_read_history@@YAXPBXJ0J@Z",
+      "rva": "0x8333CB70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "s_async_io_internal_statistics::s_async_io_internal_statistics",
+      "symbol": "??0s_async_io_internal_statistics@@QAA@XZ",
+      "rva": "0x8333CB88",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "s_async_io_internal_statistics::~s_async_io_internal_statistics",
+      "symbol": "??1s_async_io_internal_statistics@@QAA@XZ",
+      "rva": "0x8333CBE8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "g_async_io_statistics dynamic initializer",
+      "symbol": "??__Eg_async_io_statistics@@YAXXZ",
+      "rva": "0x84FB71E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    },
+    {
+      "name": "g_async_io_statistics atexit destructor",
+      "symbol": "??__Fg_async_io_statistics@@YAXXZ",
+      "rva": "0x85180588",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp"
+    }
+  ]
+}

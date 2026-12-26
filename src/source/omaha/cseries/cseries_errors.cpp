@@ -1,43 +1,42 @@
-/* ---------- headers */
-
 #include "omaha\cseries\cseries_errors.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cseries\stack_walk_windows.h"
 
-/* ---------- constants */
+static s_fatal_error_callbacks fatal_error_callbacks;
 
-/* ---------- definitions */
+void errors_initialize(void)
+{
+    stack_walk_initialize();
+}
 
-/* ---------- prototypes */
+void errors_dispose(void)
+{
+    stack_walk_dispose();
+}
 
-/* ---------- globals */
+bool errors_add_fatal_error_callback(void (*callback)(void))
+{
+    bool result = false;
+    if (VALID_INDEX(fatal_error_callbacks.count, k_maximum_fatal_error_callbacks))
+    {
+        fatal_error_callbacks.callbacks[fatal_error_callbacks.count] = callback;
+        fatal_error_callbacks.count++;
+        result = true;
+    }
+    else
+    {
+        dwarn(NULL);
+    }
+    return result;
+}
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// void errors_initialize(void);
-// void errors_dispose(void);
-// bool errors_add_fatal_error_callback(void (*)(void));
-// void call_fatal_error_callbacks(void);
-
-//void errors_initialize(void)
-//{
-//    mangled_ppc("?errors_initialize@@YAXXZ");
-//};
-
-//void errors_dispose(void)
-//{
-//    mangled_ppc("?errors_dispose@@YAXXZ");
-//};
-
-//bool errors_add_fatal_error_callback(void (*)(void))
-//{
-//    mangled_ppc("?errors_add_fatal_error_callback@@YA_NP6AXXZ@Z");
-//};
-
-//void call_fatal_error_callbacks(void)
-//{
-//    mangled_ppc("?call_fatal_error_callbacks@@YAXXZ");
-//};
-
+void call_fatal_error_callbacks(void)
+{
+    for (long index = 0; index < fatal_error_callbacks.count; index++)
+    {
+        if (fatal_error_callbacks.callbacks[index])
+            fatal_error_callbacks.callbacks[index]();
+    }
+}

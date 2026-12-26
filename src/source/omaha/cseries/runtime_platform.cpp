@@ -1,109 +1,87 @@
-/* ---------- headers */
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cseries\\runtime_platform.cpp"
 
 #include "omaha\cseries\runtime_platform.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
 
-/* ---------- constants */
+e_runtime_platform_type active_type;
+bool g_building_cache_file;
+bool g_building_cache_file_cache;
+bool g_building_cache_file_for_ship;
+bool g_building_cache_file_language_specific_cache;
 
-/* ---------- definitions */
+e_runtime_platform_type get_runtime_platform_type(void)
+{
+    return active_type;
+}
 
-/* ---------- prototypes */
+e_runtime_platform_type set_runtime_platform_type(e_runtime_platform_type runtime_platform)
+{
+    e_runtime_platform_type previous_type = active_type;
+    active_type = runtime_platform;
+    return previous_type;
+}
 
-/* ---------- globals */
+bool runtime_platform_needs_byteswapping(void)
+{
+    return runtime_platform_needs_byteswapping(active_type);
+}
 
-/* ---------- public code */
+bool runtime_platform_needs_byteswapping(e_runtime_platform_type runtime_platform)
+{
+    bool result = false;
+    result = runtime_platform == _runtime_platform_pc;
+    return result;
+}
 
-/* ---------- private code */
+bool runtime_platform_building_for_cache_file(void)
+{
+    return g_building_cache_file;
+}
 
-/* ---------- reverse engineering */
+void set_runtime_platform_building_for_cache_file(bool building)
+{
+    g_building_cache_file = building;
+}
 
-// enum e_runtime_platform_type active_type; // "?active_type@@3W4e_runtime_platform_type@@A"
-// bool g_building_cache_file; // "?g_building_cache_file@@3_NA"
-// bool g_building_cache_file_cache; // "?g_building_cache_file_cache@@3_NA"
-// bool g_building_cache_file_for_ship; // "?g_building_cache_file_for_ship@@3_NA"
-// bool g_building_cache_file_language_specific_cache; // "?g_building_cache_file_language_specific_cache@@3_NA"
+bool runtime_platform_building_for_cache_file_cache(void)
+{
+    return g_building_cache_file_cache;
+}
 
-// enum e_runtime_platform_type get_runtime_platform_type(void);
-// enum e_runtime_platform_type set_runtime_platform_type(enum e_runtime_platform_type);
-// bool runtime_platform_needs_byteswapping(void);
-// bool runtime_platform_needs_byteswapping(enum e_runtime_platform_type);
-// bool runtime_platform_building_for_cache_file(void);
-// void set_runtime_platform_building_for_cache_file(bool);
-// bool runtime_platform_building_for_cache_file_cache(void);
-// void set_runtime_platform_building_for_cache_file_cache(bool);
-// bool runtime_platform_building_cache_file_for_ship(void);
-// void set_runtime_platform_building_cache_file_for_ship(bool);
-// bool runtime_platform_building_for_cache_file_language_specific_cache(void);
-// void set_runtime_platform_building_for_cache_file_language_specific_cache(bool);
-// char const * describe_runtime_platform_type(enum e_runtime_platform_type);
-// bool runtime_platform_on_target_platform(void);
+void set_runtime_platform_building_for_cache_file_cache(bool building)
+{
+    g_building_cache_file_cache = building;
+}
 
-//enum e_runtime_platform_type get_runtime_platform_type(void)
-//{
-//    mangled_ppc("?get_runtime_platform_type@@YA?AW4e_runtime_platform_type@@XZ");
-//};
+bool runtime_platform_building_cache_file_for_ship(void)
+{
+    return g_building_cache_file_for_ship;
+}
 
-//enum e_runtime_platform_type set_runtime_platform_type(enum e_runtime_platform_type)
-//{
-//    mangled_ppc("?set_runtime_platform_type@@YA?AW4e_runtime_platform_type@@W41@@Z");
-//};
+void set_runtime_platform_building_cache_file_for_ship(bool building)
+{
+    g_building_cache_file_for_ship = building;
+}
 
-//bool runtime_platform_needs_byteswapping(void)
-//{
-//    mangled_ppc("?runtime_platform_needs_byteswapping@@YA_NXZ");
-//};
+bool runtime_platform_building_for_cache_file_language_specific_cache(void)
+{
+    return g_building_cache_file_language_specific_cache;
+}
 
-//bool runtime_platform_needs_byteswapping(enum e_runtime_platform_type)
-//{
-//    mangled_ppc("?runtime_platform_needs_byteswapping@@YA_NW4e_runtime_platform_type@@@Z");
-//};
+void set_runtime_platform_building_for_cache_file_language_specific_cache(bool building)
+{
+    g_building_cache_file_language_specific_cache = building;
+}
 
-//bool runtime_platform_building_for_cache_file(void)
-//{
-//    mangled_ppc("?runtime_platform_building_for_cache_file@@YA_NXZ");
-//};
+char const * describe_runtime_platform_type(e_runtime_platform_type runtime_platform)
+{
+    char const * const k_platform_descriptions[] = { "xenon", "pc" };
+    assert_tag_debug_untracked_jul_11_2011(234, VALID_INDEX(runtime_platform, NUMBEROF(k_platform_descriptions)));
+    return k_platform_descriptions[runtime_platform];
+}
 
-//void set_runtime_platform_building_for_cache_file(bool)
-//{
-//    mangled_ppc("?set_runtime_platform_building_for_cache_file@@YAX_N@Z");
-//};
-
-//bool runtime_platform_building_for_cache_file_cache(void)
-//{
-//    mangled_ppc("?runtime_platform_building_for_cache_file_cache@@YA_NXZ");
-//};
-
-//void set_runtime_platform_building_for_cache_file_cache(bool)
-//{
-//    mangled_ppc("?set_runtime_platform_building_for_cache_file_cache@@YAX_N@Z");
-//};
-
-//bool runtime_platform_building_cache_file_for_ship(void)
-//{
-//    mangled_ppc("?runtime_platform_building_cache_file_for_ship@@YA_NXZ");
-//};
-
-//void set_runtime_platform_building_cache_file_for_ship(bool)
-//{
-//    mangled_ppc("?set_runtime_platform_building_cache_file_for_ship@@YAX_N@Z");
-//};
-
-//bool runtime_platform_building_for_cache_file_language_specific_cache(void)
-//{
-//    mangled_ppc("?runtime_platform_building_for_cache_file_language_specific_cache@@YA_NXZ");
-//};
-
-//void set_runtime_platform_building_for_cache_file_language_specific_cache(bool)
-//{
-//    mangled_ppc("?set_runtime_platform_building_for_cache_file_language_specific_cache@@YAX_N@Z");
-//};
-
-//char const * describe_runtime_platform_type(enum e_runtime_platform_type)
-//{
-//    mangled_ppc("?describe_runtime_platform_type@@YAPBDW4e_runtime_platform_type@@@Z");
-//};
-
-//bool runtime_platform_on_target_platform(void)
-//{
-//    mangled_ppc("?runtime_platform_on_target_platform@@YA_NXZ");
-//};
-
+bool runtime_platform_on_target_platform(void)
+{
+    return active_type != _runtime_platform_pc;
+}

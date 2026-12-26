@@ -1,79 +1,45 @@
-/* ---------- headers */
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cseries\\async_io_profile.cpp"
 
 #include "omaha\cseries\async_io_profile.h"
+#include "core\corelib\cseries\cseries_asserts.h"
 
-/* ---------- constants */
+static s_async_io_internal_statistics g_async_io_statistics;
 
-/* ---------- definitions */
+void async_io_record_seek(void)
+{
+    g_async_io_statistics.seek_count.increment();
+}
 
-/* ---------- prototypes */
+void async_io_record_read(long bytes)
+{
+    g_async_io_statistics.read_count.increment();
+    g_async_io_statistics.bytes_read.add(bytes);
+}
 
-/* ---------- globals */
+void async_io_record_write(long bytes)
+{
+    g_async_io_statistics.write_count.increment();
+    g_async_io_statistics.bytes_written.add(bytes);
+}
 
-/* ---------- public code */
+void async_io_get_statistics(s_async_io_statistics * async_io_statistics)
+{
+    assert_tag_debug_untracked_jul_11_2011(87, async_io_statistics);
+    async_io_statistics->seek_count = g_async_io_statistics.seek_count.peek();
+    async_io_statistics->read_count = g_async_io_statistics.read_count.peek();
+    async_io_statistics->bytes_read = g_async_io_statistics.bytes_read.peek();
+    async_io_statistics->write_count = g_async_io_statistics.write_count.peek();
+    async_io_statistics->bytes_written = g_async_io_statistics.bytes_written.peek();
+}
 
-/* ---------- private code */
+void async_io_profile_initialize(void)
+{
+}
 
-/* ---------- reverse engineering */
+void async_io_profile_dispose(void)
+{
+}
 
-// void async_io_record_seek(void);
-// void async_io_record_read(long);
-// void async_io_record_write(long);
-// void async_io_get_statistics(struct s_async_io_statistics *);
-// void async_io_profile_initialize(void);
-// void async_io_profile_dispose(void);
-// void async_io_record_read_history(void const *, long, void const *, long);
-// public: s_async_io_internal_statistics::s_async_io_internal_statistics(void);
-// public: s_async_io_internal_statistics::~s_async_io_internal_statistics(void);
-// void g_async_io_statistics::`dynamic atexit destructor'(void);
-
-//void async_io_record_seek(void)
-//{
-//    mangled_ppc("?async_io_record_seek@@YAXXZ");
-//};
-
-//void async_io_record_read(long)
-//{
-//    mangled_ppc("?async_io_record_read@@YAXJ@Z");
-//};
-
-//void async_io_record_write(long)
-//{
-//    mangled_ppc("?async_io_record_write@@YAXJ@Z");
-//};
-
-//void async_io_get_statistics(struct s_async_io_statistics *)
-//{
-//    mangled_ppc("?async_io_get_statistics@@YAXPAUs_async_io_statistics@@@Z");
-//};
-
-//void async_io_profile_initialize(void)
-//{
-//    mangled_ppc("?async_io_profile_initialize@@YAXXZ");
-//};
-
-//void async_io_profile_dispose(void)
-//{
-//    mangled_ppc("?async_io_profile_dispose@@YAXXZ");
-//};
-
-//void async_io_record_read_history(void const *, long, void const *, long)
-//{
-//    mangled_ppc("?async_io_record_read_history@@YAXPBXJ0J@Z");
-//};
-
-//public: s_async_io_internal_statistics::s_async_io_internal_statistics(void)
-//{
-//    mangled_ppc("??0s_async_io_internal_statistics@@QAA@XZ");
-//};
-
-//public: s_async_io_internal_statistics::~s_async_io_internal_statistics(void)
-//{
-//    mangled_ppc("??1s_async_io_internal_statistics@@QAA@XZ");
-//};
-
-//void g_async_io_statistics::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_async_io_statistics@@YAXXZ");
-//};
-
+void async_io_record_read_history(void const * task_data, long task_data_size, void const * buffer, long bytes)
+{
+}

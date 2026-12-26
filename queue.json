@@ -5400,6 +5400,86 @@
       "batch": "claude-batch-22"
     },
     {
+      "cluster": "runtime_state_windows",
+      "tu_file": "src/source/omaha/cseries/runtime_state_windows.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 108,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "runtime_platform",
+      "tu_file": "src/source/omaha/cseries/runtime_platform.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 8,
+      "text_bytes": 452,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "cseries_errors",
+      "tu_file": "src/source/omaha/cseries/cseries_errors.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 3,
+      "text_bytes": 464,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "xenon_string",
+      "tu_file": "src/source/omaha/text/xenon_string.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 556,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "async_io_profile",
+      "tu_file": "src/source/omaha/cseries/async_io_profile.cpp",
+      "matched_functions": 11,
+      "total_functions": 11,
+      "unique_bodies": 9,
+      "text_bytes": 700,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "input",
+      "tu_file": "src/source/omaha/input/input.cpp",
+      "matched_functions": 3,
+      "total_functions": 3,
+      "unique_bodies": 3,
+      "text_bytes": 688,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "cseries_events",
+      "tu_file": "src/source/omaha/cseries/cseries_events.cpp",
+      "matched_functions": 2,
+      "total_functions": 2,
+      "unique_bodies": 2,
+      "text_bytes": 356,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
+      "cluster": "progress",
+      "tu_file": "src/source/omaha/cseries/progress.cpp",
+      "matched_functions": 7,
+      "total_functions": 7,
+      "unique_bodies": 7,
+      "text_bytes": 1592,
+      "commit": "407d553e",
+      "batch": "chatgpt-utilities-1"
+    },
+    {
       "cluster": "game_engine_area_set",
       "tu_file": "src/source/omaha/game/game_engine_area_set.cpp",
       "matched_functions": 11,

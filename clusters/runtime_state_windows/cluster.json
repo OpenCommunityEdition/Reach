@@ -1,0 +1,26 @@
+{
+  "cluster": "runtime_state_windows",
+  "description": "source/omaha/cseries/runtime_state_windows.cpp (2 functions, 108 bytes of .text)",
+  "tus": [
+    "src/source/omaha/cseries/runtime_state_windows.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/runtime_state_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "runtime_state_allocate_buffer",
+      "symbol": "?runtime_state_allocate_buffer@@YAPAXJ@Z",
+      "rva": "0x8333CC40",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/runtime_state_windows.cpp"
+    },
+    {
+      "name": "runtime_state_free_buffer",
+      "symbol": "?runtime_state_free_buffer@@YAXPAX@Z",
+      "rva": "0x8333CC88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/runtime_state_windows.cpp"
+    }
+  ]
+}

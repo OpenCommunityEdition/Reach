@@ -67,6 +67,14 @@ enum
 
 /* ---------- definitions */
 
+struct gamepad_state;
+enum e_controller_index;
+
+enum e_memory_unit
+{
+    _memory_unit_hard_drive = 0,
+};
+
 struct key_stroke
 {
     unsigned char modifier_flags; // 0x0
@@ -76,6 +84,10 @@ struct key_stroke
 };
 
 /* ---------- prototypes */
+
+extern gamepad_state const * input_get_gamepad_state(short controller_index);
+extern bool input_any_controller_button_down(e_gamepad_button button);
+extern e_controller_index gamepad_from_memory_unit(e_memory_unit mu);
 
 extern bool input_any_controller_button_down_this_frame(e_gamepad_button button);
 extern bool input_get_key(key_stroke * key);

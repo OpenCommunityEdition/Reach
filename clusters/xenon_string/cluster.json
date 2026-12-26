@@ -1,0 +1,26 @@
+{
+  "cluster": "xenon_string",
+  "description": "source/omaha/text/xenon_string.cpp (2 functions, 556 bytes of .text)",
+  "tus": [
+    "src/source/omaha/text/xenon_string.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/text/xenon_string.h"
+  ],
+  "functions": [
+    {
+      "name": "xenon_strchr",
+      "symbol": "?xenon_strchr@@YAPBDPBDH@Z",
+      "rva": "0x84C37590",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/text/xenon_string.cpp"
+    },
+    {
+      "name": "xenon_strstr",
+      "symbol": "?xenon_strstr@@YAPBDPBD0@Z",
+      "rva": "0x84C37670",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/text/xenon_string.cpp"
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "cluster": "cheats",
+  "description": "Debug cheats: gamepad cheat strings, dropping tags, permutations and camera teleport (57 functions, 11912B .text)",
+  "tus": [
+    "src/source/omaha/game/cheats.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/cheats.h"
+  ],
+  "functions": [
+    {
+      "name": "cheats_initialize",
+      "symbol": "?cheats_initialize@@YAXXZ",
+      "rva": "0x831f1298",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheats_dispose",
+      "symbol": "?cheats_dispose@@YAXXZ",
+      "rva": "0x831f12d8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheats_initialize_for_new_map",
+      "symbol": "?cheats_initialize_for_new_map@@YAXXZ",
+      "rva": "0x831f12e0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheats_dispose_from_old_map",
+      "symbol": "?cheats_dispose_from_old_map@@YAXXZ",
+      "rva": "0x831f1300",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheats_process_gamepad",
+      "symbol": "?cheats_process_gamepad@@YA_NW4e_input_user_index@@PBUs_game_input_state@@@Z",
+      "rva": "0x831f1308",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheats_load_task",
+      "symbol": "?cheats_load_task@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x831f1450",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheats_load",
+      "symbol": "?cheats_load@@YAXXZ",
+      "rva": "0x831f15f0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheats_handle_deleted_object",
+      "symbol": "?cheats_handle_deleted_object@@YAXJ@Z",
+      "rva": "0x831f16e0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_all_weapons",
+      "symbol": "?cheat_all_weapons@@YAXXZ",
+      "rva": "0x831f1768",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_all_powerups",
+      "symbol": "?cheat_all_powerups@@YAXXZ",
+      "rva": "0x831f1818",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_all_vehicles",
+      "symbol": "?cheat_all_vehicles@@YAXXZ",
+      "rva": "0x831f1888",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_teleport_to_camera",
+      "symbol": "?cheat_teleport_to_camera@@YAXXZ",
+      "rva": "0x831f1968",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_get_teleport_to_camera_information",
+      "symbol": "?cheat_get_teleport_to_camera_information@@YA_NPAJPATreal_point3d@@@Z",
+      "rva": "0x831f19c8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_active_camouflage",
+      "symbol": "?cheat_active_camouflage@@YAX_N@Z",
+      "rva": "0x831f1ad0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_active_camouflage_by_player",
+      "symbol": "?cheat_active_camouflage_by_player@@YAXJ_N@Z",
+      "rva": "0x831f1b10",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag_name",
+      "symbol": "?cheat_drop_tag_name@@YAXPBD@Z",
+      "rva": "0x831f1b70",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_get_droppable_tag_types",
+      "symbol": "?cheat_get_droppable_tag_types@@YAXQAKPAJ@Z",
+      "rva": "0x831f1ba8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag_name_with_variant_and_permutations",
+      "symbol": "?cheat_drop_tag_name_with_variant_and_permutations@@YAXPBD0PBUs_model_customization_region_permutation@@J@Z",
+      "rva": "0x831f1cb8",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag_name_with_variant_hs",
+      "symbol": "?cheat_drop_tag_name_with_variant_hs@@YAXPBD0@Z",
+      "rva": "0x831f1f30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag_name_with_permutation_hs",
+      "symbol": "?cheat_drop_tag_name_with_permutation_hs@@YAXPBD0@Z",
+      "rva": "0x831f1f68",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag_safe",
+      "symbol": "?cheat_drop_tag_safe@@YAXJJPBUs_model_customization_region_permutation@@J@Z",
+      "rva": "0x831f1fc8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag_safe_hs",
+      "symbol": "?cheat_drop_tag_safe_hs@@YAXJ@Z",
+      "rva": "0x831f2038",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag_in_main_event_loop",
+      "symbol": "?cheat_drop_tag_in_main_event_loop@@YAXJJPBUs_model_customization_region_permutation@@J_N@Z",
+      "rva": "0x831f2070",
+      "size_bytes": 1140,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_update_dropped_tag_permutation_in_main_event_loop",
+      "symbol": "?cheat_update_dropped_tag_permutation_in_main_event_loop@@YAXJPBUs_model_customization_region_permutation@@J@Z",
+      "rva": "0x831f24e8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_tag",
+      "symbol": "?cheat_drop_tag@@YAJKPBD0PBUs_model_customization_region_permutation@@J@Z",
+      "rva": "0x831f2688",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_update_dropped_tag_permutation_hs",
+      "symbol": "?cheat_update_dropped_tag_permutation_hs@@YAXPBD0@Z",
+      "rva": "0x831f27b0",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_objects",
+      "symbol": "?cheat_objects@@YAXPBUs_game_globals_tag_reference@@F@Z",
+      "rva": "0x831f2a78",
+      "size_bytes": 740,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_player_index",
+      "symbol": "?cheat_player_index@@YAJXZ",
+      "rva": "0x831f2d60",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_get_tag_definition",
+      "symbol": "?cheat_get_tag_definition@@YAJKPBD@Z",
+      "rva": "0x831f2df8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_object",
+      "symbol": "?cheat_drop_object@@YA_NKPBDKJJJPBTreal_point3d@@PBTvector3d@@PBUs_model_customization_region_permutation@@J@Z",
+      "rva": "0x831f2eb8",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_drop_effect",
+      "symbol": "?cheat_drop_effect@@YA_NKPBDJPBTreal_point3d@@PBTvector3d@@@Z",
+      "rva": "0x831f3390",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "cheat_get_region_and_permutation_array_from_string",
+      "symbol": "?cheat_get_region_and_permutation_array_from_string@@YAJPBDPAUs_model_customization_region_permutation@@J@Z",
+      "rva": "0x831f3728",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "game_arcani_unlock_stylus",
+      "symbol": "?game_arcani_unlock_stylus@@YAXJ@Z",
+      "rva": "0x831f39b0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "game_arcani_get_unlockability",
+      "symbol": "?game_arcani_get_unlockability@@YA_NXZ",
+      "rva": "0x831f39b8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "async_task_add@H",
+      "symbol": "??$async_task_add@H@@YA?AUs_async_task_id@@JPBHJP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x831f39c0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "set@s_static_string",
+      "symbol": "?set@?$s_static_string@$0DPO@@@QAAXPBD@Z",
+      "rva": "0x831f3a18",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "next_index_of@s_static_string",
+      "symbol": "?next_index_of@?$s_static_string@$0DPO@@@QBAJPBDJ@Z",
+      "rva": "0x831f3a50",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "substring@s_static_string",
+      "symbol": "?substring@?$s_static_string@$0DPO@@@QBA_NJJPAV1@@Z",
+      "rva": "0x831f3b70",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "length@s_static_string",
+      "symbol": "?length@?$s_static_string@$0DPO@@@QBAJXZ",
+      "rva": "0x831f3c28",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "get_string@s_static_string",
+      "symbol": "?get_string@?$s_static_string@$0DPO@@@QBAPBDXZ",
+      "rva": "0x831f3c58",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0DPO@@@QAA@XZ",
+      "rva": "0x831f3c68",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "async_task_add_ex@H",
+      "symbol": "??$async_task_add_ex@H@@YA?AUs_async_task_id@@JPBHJP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x831f3c98",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "clear@s_static_string",
+      "symbol": "?clear@?$s_static_string@$0DPO@@@QAAXXZ",
+      "rva": "0x831f3d00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_full_circle",
+      "symbol": "??__Ek_full_circle@@YAXXZ",
+      "rva": "0x84f94528",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84f94540",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84f94580",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84f945b0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84f945e0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84f94748",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84f94778",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84f947a8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84f947d8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84f94808",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84f94838",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84f94868",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84f94898",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84f94978",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/cheats.cpp"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "cluster": "camera",
+  "description": "source/omaha/camera/camera.cpp (30 functions, 2892B .text)",
+  "tus": [
+    "src/source/omaha/camera/camera.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/observer.h",
+    "src/source/omaha/editor/editor_stubs.h",
+    "src/source/omaha/input/input_xenon.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/main/main.h"
+  ],
+  "functions": [
+    {
+      "name": "camera_input_inhibited",
+      "symbol": "?camera_input_inhibited@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x833ea3e0",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "get_active_category_flags@c_cui_screen_manager",
+      "symbol": "?get_active_category_flags@c_cui_screen_manager@@QBA?AV?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@W4e_window_index@@@Z",
+      "rva": "0x833ea5e8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "get_closing_category_flags@c_cui_screen_manager",
+      "symbol": "?get_closing_category_flags@c_cui_screen_manager@@QBA?AV?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@W4e_window_index@@@Z",
+      "rva": "0x833ea638",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "c_camera_ctor",
+      "symbol": "??0c_camera@@QAA@XZ",
+      "rva": "0x833ea688",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "pre_update@c_camera",
+      "symbol": "?pre_update@c_camera@@QAAXXZ",
+      "rva": "0x833ea6e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "post_update@c_camera",
+      "symbol": "?post_update@c_camera@@QAAXPAUs_observer_command@@@Z",
+      "rva": "0x833ea718",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "set_next_move_instantly@c_camera",
+      "symbol": "?set_next_move_instantly@c_camera@@QAAXXZ",
+      "rva": "0x833ea7a8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "get_target@c_camera",
+      "symbol": "?get_target@c_camera@@UBAJXZ",
+      "rva": "0x833ea7e8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "set_target@c_camera",
+      "symbol": "?set_target@c_camera@@UAAXJ@Z",
+      "rva": "0x833ea7f8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "handle_deleted_player@c_camera",
+      "symbol": "?handle_deleted_player@c_camera@@UAAXJ@Z",
+      "rva": "0x833ea8a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "handle_deleted_object@c_camera",
+      "symbol": "?handle_deleted_object@c_camera@@UAAXJ@Z",
+      "rva": "0x833ea8b0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "assemble_screen_effects@c_camera",
+      "symbol": "?assemble_screen_effects@c_camera@@UAAXPAVc_global_screen_effect_state@@@Z",
+      "rva": "0x833ea8e0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_base_camera_flags@c_camera@@J$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x833ea8f0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_base_camera_flags@c_camera@@J$00Us_default_enum_string_resolver@@@@QBA_NW4e_base_camera_flags@c_camera@@@Z",
+      "rva": "0x833ea908",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_base_camera_flags@c_camera@@J$00Us_default_enum_string_resolver@@@@QAAXW4e_base_camera_flags@c_camera@@_N@Z",
+      "rva": "0x833ea9b0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x833eaa78",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "set_all@c_flags_no_init",
+      "symbol": "?set_all@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x833eaab8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QAAXW4e_cui_screen_category@@_N@Z",
+      "rva": "0x833eaaf8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "??I?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??I?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x833eabc0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "??U?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "symbol": "??U?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x833eac18",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_base_camera_flags@c_camera@@J$00Us_default_enum_string_resolver@@@@SA_NW4e_base_camera_flags@c_camera@@@Z",
+      "rva": "0x833eac70",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_base_camera_flags@c_camera@@J$00Us_default_enum_string_resolver@@@@CAJW4e_base_camera_flags@c_camera@@@Z",
+      "rva": "0x833eacb8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "make_mask_from_range@c_flags_no_init",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@SA?AV1@W4e_cui_screen_category@@0@Z",
+      "rva": "0x833eacd8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "set_unsafe@c_flags_no_init",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x833eadc0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x833eae48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "valid@c_flags_no_init",
+      "symbol": "?valid@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x833eae78",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_cui_screen_category@@K$0BC@Us_default_enum_string_resolver@@@@CAKW4e_cui_screen_category@@@Z",
+      "rva": "0x833eaee0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84fc6228",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84fc6248",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fc6268",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/camera.cpp"
+    }
+  ]
+}

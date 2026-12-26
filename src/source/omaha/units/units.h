@@ -70,6 +70,19 @@ enum
 
 /* ---------- definitions */
 
+class c_global_screen_effect_state;
+struct s_unit_camera;
+
+struct s_unit_camera_info
+{
+    long object_index;            // 0x00
+    short seat_index;             // 0x04
+    unsigned char pad_06[2];      // 0x06
+    s_unit_camera const * camera; // 0x08
+    real_point3d position;        // 0x0C
+    long support_weapon_index;    // 0x18
+};
+
 enum e_unit_animation_flags
 {
     _unit_animation_bit_5 = 5,
@@ -168,7 +181,11 @@ struct s_unit_data
 #else
     unsigned char aim_assist_targeting_result[0x2DC - 0x2B4]; // 0x2B4, typed for units that include wrapped_arrays.h before this header
 #endif
+    union
+    {
     unsigned char pad_2DC[0x32E - 0x2DC];
+        unsigned char target_tracking_system_storage[0x3C]; // 0x2DC
+    };
     short parent_seat_index; // 0x32E
     unsigned char pad_330[0x340 - 0x330];
     union
@@ -278,6 +295,13 @@ extern bool unit_seat_filled(long unit_index, short seat_index);
 extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);
 extern bool unit_has_weapon_definition_index(long unit_index, long weapon_definition_index);
 extern void unit_get_camera_position(long unit_index, real_point3d * position);
+
+extern short unit_get_zoom_level(long unit_index);
+extern float unit_get_field_of_view(long unit_index, float base_fov, short zoom_level);
+extern bool unit_desires_hidden_reticule(long unit_index);
+extern bool unit_assemble_screen_effects(long unit_index, c_global_screen_effect_state * state);
+extern bool unit_desires_tight_camera_track(long unit_index);
+extern void unit_get_camera_info(long unit_index, s_unit_camera_info * camera_info);
 
 static t_unit_control_flags_no_init const k_unit_control_motion_mask =
     t_unit_control_flags_no_init::make_mask_from_range(_unit_control_bit_0, _unit_control_bit_24);

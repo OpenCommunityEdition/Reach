@@ -44,6 +44,8 @@ extern long player_mapping_get_player_by_input_controller(e_controller_index con
 extern e_output_user_index player_mapping_get_first_output_user(long player_index);
 extern e_output_user_index player_mapping_get_next_output_user(long player_index, e_output_user_index user_index);
 
+extern void player_mapping_attach_output_user(e_output_user_index user_index, long player_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

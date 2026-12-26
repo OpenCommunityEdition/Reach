@@ -40,11 +40,20 @@ private:
     float m_distance;             // 0x18
     float m_vertical_offset;      // 0x1C
     float m_horizontal_offset;    // 0x20
+    bool m_orientation_enabled;   // 0x24
+    bool m_movement_enabled;      // 0x25
+    bool m_external_distance_set; // 0x26
 };
 
 /* ---------- prototypes */
 
+extern void orbiting_camera_calculate_distance_boundaries(long object_index, float * out_minimum_distance, float * out_maximum_distance);
+extern void make_valid_real_euler_angles2d(euler_angles2d * angles);
+extern bool valid_real_euler_angles2d(euler_angles2d const * angles);
+
 /* ---------- globals */
+
+extern float debug_orbiting_camera_maximum_distance_override;
 
 /* ---------- public code */
 

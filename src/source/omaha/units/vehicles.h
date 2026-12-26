@@ -99,6 +99,7 @@ struct s_havok_vehicle_physics_instance;
 
 /* ---------- prototypes */
 
+extern s_unit_trick_definition const * vehicle_get_current_trick_definition(long vehicle_index);
 extern e_vehicle_type vehicle_get_type(long vehicle_index);
 extern e_vehicle_type vehicle_definition_get_default_type(long vehicle_definition_index);
 extern void vehicle_try_to_join_local_physics(long vehicle_index, s_havok_vehicle_physics_instance const * instance);

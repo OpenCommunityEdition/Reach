@@ -1,0 +1,126 @@
+{
+  "cluster": "animated_trick_camera",
+  "description": "source/omaha/camera/animated_trick_camera.cpp (15 functions, 2736B .text)",
+  "tus": [
+    "src/source/omaha/camera/animated_trick_camera.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/animated_trick_camera.h",
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/camera/following_camera.h",
+    "src/source/omaha/camera/observer.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/unit_trick_definitions.h",
+    "src/source/omaha/units/units.h",
+    "src/source/omaha/units/vehicles.h"
+  ],
+  "functions": [
+    {
+      "name": "c_animated_trick_camera_ctor",
+      "symbol": "??0c_animated_trick_camera@@QAA@XZ",
+      "rva": "0x83495ec0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "get_type@c_animated_trick_camera",
+      "symbol": "?get_type@c_animated_trick_camera@@UBA?AW4e_camera_mode@@XZ",
+      "rva": "0x83495f00",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "get_perspective@c_animated_trick_camera",
+      "symbol": "?get_perspective@c_animated_trick_camera@@UBA?AW4e_director_perspective@@XZ",
+      "rva": "0x83495f10",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "should_draw_reticule@c_animated_trick_camera",
+      "symbol": "?should_draw_reticule@c_animated_trick_camera@@UBA_NXZ",
+      "rva": "0x83495f20",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "c_animated_trick_camera_ctor",
+      "symbol": "??0c_animated_trick_camera@@QAA@J@Z",
+      "rva": "0x83495f30",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "update@c_animated_trick_camera",
+      "symbol": "?update@c_animated_trick_camera@@UAAXW4e_output_user_index@@MPAUs_observer_command@@@Z",
+      "rva": "0x83495f80",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "animated_trick_camera_setup_target",
+      "symbol": "?animated_trick_camera_setup_target@@YA_NJPBUs_unit_camera_info@@PAUs_observer_command@@@Z",
+      "rva": "0x83496060",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "animated_trick_camera_setup_fov",
+      "symbol": "?animated_trick_camera_setup_fov@@YAXJPBUs_unit_camera_info@@PAUs_observer_command@@@Z",
+      "rva": "0x83496360",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "animated_trick_camera_setup_collision",
+      "symbol": "?animated_trick_camera_setup_collision@@YAXJPBUs_unit_camera_info@@PAUs_observer_command@@@Z",
+      "rva": "0x83496560",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84fd7cc0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84fd7ce0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fd7d00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fd7d30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fd7d60",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84fd7ec8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/animated_trick_camera.cpp"
+    }
+  ]
+}

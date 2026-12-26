@@ -10,12 +10,22 @@
 #include "omaha\saved_games\content\content.h"
 #include "omaha\saved_games\content\content_item_metadata.h"
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 enum
 {
     k_saved_film_display_name_length = 128,
     k_saved_film_reference_storage_size = 512
+};
+
+enum e_simulation_update_camera_type
+{
+    _simulation_update_camera_none = 0,
+    _simulation_update_camera_first_person = 1,
+    _simulation_update_camera_third_person_or_flying = 2,
+    k_simulation_update_camera_type_count = 3,
 };
 
 /* ---------- definitions */
@@ -74,6 +84,15 @@ struct s_saved_film_description
     long field_220; // 0x220
 };
 
+struct s_simulation_camera_update
+{
+    e_simulation_update_camera_type camera_type;
+    long target_absolute_player_index;
+    real_point3d position;
+    vector3d forward;
+    bool zoomed;
+};
+
 /* ---------- prototypes */
 
 extern bool saved_film_reference_get_filename(
@@ -89,6 +108,9 @@ extern long saved_film_manager_get_current_tick_estimate(void);
 extern bool saved_film_manager_seek_to_marker_hs(long marker_index);
 extern bool saved_film_manager_should_record_film(struct s_game_options const * options);
 extern bool saved_film_manager_insert_marker(long tick_offset, c_static_string<256> * marker_name);
+
+unsigned long saved_film_manager_get_simulation_camera_update_mask(void);
+bool saved_film_manager_get_simulation_camera_updates(long index, s_simulation_camera_update * camera_update);
 
 /* ---------- globals */
 

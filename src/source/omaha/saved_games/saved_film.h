@@ -12,6 +12,7 @@ class c_saved_film_director
 {
 public:
     static bool player_is_film_recorder(long player_index);
+    static bool unit_is_film_recorder(long unit_index);
 };
 
 struct s_game_options;

@@ -43,6 +43,7 @@ extern void game_finish(void);
 extern void game_get_determinism_versions(long * out_determinism_version, long * out_compatible_determinism_version);
 extern void game_simulation_set(e_game_simulation_type simulation_type);
 extern bool game_is_campaign_or_survival(void);
+extern bool game_is_lost(void);
 extern bool game_is_multiplayer(void);
 extern bool game_is_survival(void);
 extern bool game_is_authoritative(void);

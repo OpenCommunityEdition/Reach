@@ -63,6 +63,8 @@ extern struct weapon_datum * object_try_and_dynamic_cast_to_weapon(long object_i
 extern bool weapon_can_track(long weapon_index);
 extern long weapon_get_owner_unit_inventory_index(long weapon_index);
 
+extern float weapon_get_field_of_view_change_time(long weapon_index);
+
 /* ---------- globals */
 
 /* ---------- public code */

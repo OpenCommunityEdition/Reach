@@ -63,6 +63,12 @@ struct s_game_input_state
 
 /* ---------- prototypes */
 
+enum e_output_user_index;
+union euler_angles2d;
+
+extern e_controller_index debug_controller_index_from_output_user_index(e_output_user_index output_user_index);
+extern void input_abstraction_get_player_look_angular_velocity(e_controller_index controller_index, euler_angles2d * out_velocity);
+
 extern void input_abstraction_get_input_state(e_controller_index controller_index, s_game_input_state ** out_state);
 
 /* ---------- globals */

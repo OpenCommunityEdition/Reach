@@ -520,6 +520,7 @@ extern vector3d * cross_product3d(vector3d const * a, vector3d const * b, vector
 extern float distance3d(real_point3d const * a, real_point3d const * b);
 extern real sine(real angle);
 extern vector3d * rotate_vector_about_axis(vector3d * vector, vector3d const * axis, real sin_angle, real cos_angle);
+extern void points_interpolate(real_point3d const * a, real_point3d const * b, real fraction, real_point3d * result);
 extern void vectors_interpolate(vector3d const * a, vector3d const * b, real fraction, vector3d * result);
 extern bool point_in_pill2d(real_point2d const * point, real_point2d const * p0, vector2d const * v, real radius);
 extern bool point_in_triangle2d(real_point2d const * point, real_point2d const * p0, real_point2d const * p1, real_point2d const * p2, real * out_u, real * out_v);
@@ -543,6 +544,8 @@ extern float tangent(float angle);
 extern vector3d * negate_vector3d(vector3d const * v, vector3d * result);
 extern vector3d * reflect_vector3d(vector3d const * v, vector3d const * n, vector3d * result);
 extern bool valid_real_vector3d(vector3d const * v);
+extern vector3d * matrix4x3_inverse_transform_normal(real_matrix4x3 const * matrix, vector3d const * v, vector3d * result);
+extern vector3d * matrix4x3_transform_normal(real_matrix4x3 const * matrix, vector3d const * v, vector3d * result);
 extern void matrix4x3_inverse(real_matrix4x3 const * matrix, real_matrix4x3 * inverse);
 extern vector3d * matrix4x3_transform_vector(real_matrix4x3 const * m, vector3d const * v, vector3d * result);
 extern plane3d * matrix4x3_transform_plane(real_matrix4x3 const * m, plane3d const * plane, plane3d * result);

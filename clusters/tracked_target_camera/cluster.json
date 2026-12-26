@@ -1,0 +1,94 @@
+{
+  "cluster": "tracked_target_camera",
+  "description": "source/blamlib/tracked_target_camera.cpp (11 functions, 1312B .text)",
+  "tus": [
+    "src/source/blamlib/tracked_target_camera.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/tracked_target_camera.h",
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/camera/following_camera.h",
+    "src/source/omaha/camera/observer.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "c_tracked_target_camera_ctor",
+      "symbol": "??0c_tracked_target_camera@@QAA@XZ",
+      "rva": "0x83495b90",
+      "size_bytes": 60,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "get_type@c_tracked_target_camera",
+      "symbol": "?get_type@c_tracked_target_camera@@UBA?AW4e_camera_mode@@XZ",
+      "rva": "0x83495bd0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "get_perspective@c_tracked_target_camera",
+      "symbol": "?get_perspective@c_tracked_target_camera@@UBA?AW4e_director_perspective@@XZ",
+      "rva": "0x83495be0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "should_draw_reticule@c_tracked_target_camera",
+      "symbol": "?should_draw_reticule@c_tracked_target_camera@@UBA_NXZ",
+      "rva": "0x83495bf0",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "c_tracked_target_camera_ctor",
+      "symbol": "??0c_tracked_target_camera@@QAA@J@Z",
+      "rva": "0x83495c00",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "update@c_tracked_target_camera",
+      "symbol": "?update@c_tracked_target_camera@@UAAXW4e_output_user_index@@MPAUs_observer_command@@@Z",
+      "rva": "0x83495c50",
+      "size_bytes": 620,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84fd7ab8",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84fd7ad8",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fd7af8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fd7b28",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fd7b58",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/tracked_target_camera.cpp"
+    }
+  ]
+}

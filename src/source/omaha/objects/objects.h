@@ -514,6 +514,7 @@ extern s_cluster_reference object_get_first_cluster(object_cluster_iterator * it
 extern s_cluster_reference object_get_next_cluster(object_cluster_iterator * iterator, long object_index);
 extern void object_get_bounding_sphere(long object_index, real_point3d * center, float * radius);
 extern long object_get_ultimate_parent(long object_index);
+extern void object_get_interpolated_version_of_world_space_position(long object_index, real_point3d const * world_space_position, real_point3d * interpolated_position);
 extern real_point3d * object_get_origin_interpolated(long object_index, real_point3d * origin);
 extern real_matrix4x3 * object_get_world_matrix_interpolated(long object_index, real_matrix4x3 * matrix);
 extern real_matrix4x3 const * object_get_node_matrix(long object_index, short node_index);

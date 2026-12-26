@@ -2,6 +2,23 @@
 
 #include "omaha\camera\camera.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\camera\observer.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\editor\editor_stubs.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\input\input_xenon.h"
+#include "omaha\interface\cui\cui_screen_manager.h"
+#include "omaha\interface\debug_menu\debug_menu_main.h"
+#include "omaha\interface\gui_screens\scoreboard\gui_screen_scoreboard.h"
+#include "omaha\interface\user_interface_window_manager.h"
+#include "omaha\main\main.h"
+#include "omaha\objects\objects.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\camera\\camera.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,7 +29,95 @@
 
 /* ---------- public code */
 
+bool camera_input_inhibited(e_controller_index controller_index)
+{
+    bool inhibit = false;
+    c_cui_screen_manager * screen_manager = cui_screen_manager_get();
+    e_window_index window_index = user_interface_get_window_for_controller(controller_index);
+    c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> active_flags =
+        screen_manager->get_active_category_flags(_console_window) |
+        screen_manager->get_active_category_flags(window_index);
+    c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> closing_flags =
+        screen_manager->get_closing_category_flags(_console_window) |
+        screen_manager->get_closing_category_flags(window_index);
+    c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> active_mask;
+    active_mask.set_all();
+    active_mask.set(static_cast<e_cui_screen_category>(4), false);
+    active_mask.set(static_cast<e_cui_screen_category>(5), false);
+    active_mask.set(_cui_screen_category_8, false);
+    active_mask.set(_cui_screen_category_scoreboard, c_gui_screen_scoreboard::is_scoreboard_interactive(controller_index));
+    active_mask.set(static_cast<e_cui_screen_category>(14), false);
+    c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> inhibited_closing_categories = active_mask;
+    inhibited_closing_categories.set(_cui_screen_category_default, false);
+    inhibit |= !((active_flags & active_mask) | (closing_flags & inhibited_closing_categories)).is_clear();
+    inhibit |= main_events_pending();
+    inhibit |= game_in_editor() && (input_get_mouse_state() == NULL || editor_input_inhibited());
+    inhibit |= debug_menu_get_active();
+    return inhibit;
+}
+
+c_camera::c_camera(void)
+{
+    m_base_camera_flags.clear();
+    m_object_index = NONE;
+    m_move_instantly_ticks = 0;
+}
+
+void c_camera::pre_update(void)
+{
+    get_target();
+}
+
+void c_camera::post_update(s_observer_command * result)
+{
+    if (m_base_camera_flags.test(_move_instantly))
+    {
+        result->timer = 0.0f;
+        long remaining = m_move_instantly_ticks - 1;
+        m_move_instantly_ticks = remaining;
+        if (remaining == 0)
+        {
+            m_base_camera_flags.set(_move_instantly, false);
+        }
+    }
+}
+
+void c_camera::set_next_move_instantly(void)
+{
+    m_move_instantly_ticks = 5;
+    m_base_camera_flags.set(_move_instantly, true);
+}
+
+long c_camera::get_target(void) const
+{
+    return m_object_index;
+}
+
+void c_camera::set_target(long object_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(145, object_index==NONE || object_get(object_index)!=NULL);
+    m_object_index = object_index;
+}
+
+void c_camera::handle_deleted_player(long player_index)
+{
+}
+
+void c_camera::handle_deleted_object(long object_index)
+{
+    if (m_object_index == object_index)
+    {
+        m_object_index = NONE;
+    }
+}
+
+void c_camera::assemble_screen_effects(c_global_screen_effect_state * state)
+{
+}
+
 /* ---------- private code */
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- reverse engineering */
 

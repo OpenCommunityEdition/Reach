@@ -35,6 +35,7 @@ extern void main_reload_active_zone_set(void);
 extern void main_switch_zone_set(char const * zone_set_name);
 extern void main_switch_zone_set_by_mask(unsigned long structure_bsp_mask, unsigned long structure_design_mask);
 extern void main_status(char const * status_name, char const * format, ...);
+extern bool main_events_pending(void);
 extern void main_reset_map(void);
 extern void main_cheat_drop_tag(long tag_index, long variant_name, struct s_model_customization_region_permutation const * permutations, long permutation_count);
 extern void main_cheat_update_dropped_tag_permutation(long object_index, struct s_model_customization_region_permutation const * permutations, long permutation_count);

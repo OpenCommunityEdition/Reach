@@ -1,0 +1,293 @@
+{
+  "cluster": "respawning_camera",
+  "description": "source/omaha/camera/respawning_camera.cpp (39 functions, 10372B .text)",
+  "tus": [
+    "src/source/omaha/camera/respawning_camera.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/camera_globals.h",
+    "src/source/omaha/camera/camera_track_definitions.h",
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/camera/observer.h",
+    "src/source/omaha/camera/respawning_camera.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/units.h",
+    "src/source/omaha/saved_games/saved_film.h"
+  ],
+  "functions": [
+    {
+      "name": "c_respawning_camera_ctor",
+      "symbol": "??0c_respawning_camera@@QAA@XZ",
+      "rva": "0x83496760",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "get_type@c_respawning_camera",
+      "symbol": "?get_type@c_respawning_camera@@UBA?AW4e_camera_mode@@XZ",
+      "rva": "0x834967a0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "get_perspective@c_respawning_camera",
+      "symbol": "?get_perspective@c_respawning_camera@@UBA?AW4e_director_perspective@@XZ",
+      "rva": "0x834967b0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "c_respawning_camera_ctor",
+      "symbol": "??0c_respawning_camera@@QAA@J@Z",
+      "rva": "0x834967c0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "update@c_respawning_camera",
+      "symbol": "?update@c_respawning_camera@@UAAXW4e_output_user_index@@MPAUs_observer_command@@@Z",
+      "rva": "0x83496810",
+      "size_bytes": 3312,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "respawning_camera_get_distance",
+      "symbol": "?respawning_camera_get_distance@@YAMJ@Z",
+      "rva": "0x83497500",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "set_target@c_respawning_camera",
+      "symbol": "?set_target@c_respawning_camera@@UAAXJ@Z",
+      "rva": "0x83497618",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "respawning_camera_position_deterministic",
+      "symbol": "?respawning_camera_position_deterministic@@YAXJPATreal_point3d@@PATvector3d@@111PAM@Z",
+      "rva": "0x83497780",
+      "size_bytes": 1192,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "respawning_camera_deterministic",
+      "symbol": "?respawning_camera_deterministic@@YAXJPATreal_point3d@@PATvector3d@@@Z",
+      "rva": "0x83497c28",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "camera_track_splut",
+      "symbol": "?camera_track_splut@@YAXPBUs_unit_camera@@MPATvector3d@@1_N@Z",
+      "rva": "0x83497cb8",
+      "size_bytes": 1272,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "compute_t_from_pitch",
+      "symbol": "?compute_t_from_pitch@@YAMPBUs_unit_camera@@M_N@Z",
+      "rva": "0x834981b0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "respawning_camera_update_acceleration",
+      "symbol": "?respawning_camera_update_acceleration@@YAXPATvector3d@@PBT1@1PBUs_unit_camera_acceleration@@@Z",
+      "rva": "0x83498280",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_full_circle",
+      "symbol": "??__Ek_full_circle@@YAXXZ",
+      "rva": "0x84fd7ee8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84fd7f00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_quarter_circle",
+      "symbol": "??__Ek_quarter_circle@@YAXXZ",
+      "rva": "0x84fd7f18",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fd7f30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fd7f60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fd7f90",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84fd80f8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84fd8118",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84fd8138",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84fd8168",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84fd8198",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84fd81c8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84fd81f8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84fd8228",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fd8258",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84fd8288",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84fd82a8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84fd8348",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84fd8378",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84fd8558",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84fd8570",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84fd88f0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84fd8a20",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84fd8a38",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84fd8aa8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84fd8b70",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fd8c50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/camera/respawning_camera.cpp"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "cluster": "dead_camera",
+  "description": "source/omaha/camera/dead_camera.cpp (25 functions, 4100B .text)",
+  "tus": [
+    "src/source/omaha/camera/dead_camera.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/camera/camera_globals.h",
+    "src/source/omaha/camera/dead_camera.h",
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/camera/observer.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/units/bipeds.h"
+  ],
+  "functions": [
+    {
+      "name": "c_dead_camera_ctor",
+      "symbol": "??0c_dead_camera@@QAA@XZ",
+      "rva": "0x83498cf0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "get_type@c_dead_camera",
+      "symbol": "?get_type@c_dead_camera@@UBA?AW4e_camera_mode@@XZ",
+      "rva": "0x83498d30",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "get_perspective@c_dead_camera",
+      "symbol": "?get_perspective@c_dead_camera@@UBA?AW4e_director_perspective@@XZ",
+      "rva": "0x83498d40",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "c_dead_camera_ctor",
+      "symbol": "??0c_dead_camera@@QAA@W4e_output_user_index@@@Z",
+      "rva": "0x83498d50",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "set_target@c_dead_camera",
+      "symbol": "?set_target@c_dead_camera@@UAAXJ@Z",
+      "rva": "0x83498e10",
+      "size_bytes": 932,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "update@c_dead_camera",
+      "symbol": "?update@c_dead_camera@@UAAXW4e_output_user_index@@MPAUs_observer_command@@@Z",
+      "rva": "0x834991b8",
+      "size_bytes": 1528,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "handle_deleted_player@c_dead_camera",
+      "symbol": "?handle_deleted_player@c_dead_camera@@UAAXJ@Z",
+      "rva": "0x834997b0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "handle_deleted_object@c_dead_camera",
+      "symbol": "?handle_deleted_object@c_dead_camera@@UAAXJ@Z",
+      "rva": "0x83499800",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "get_target_unit_index@c_dead_camera",
+      "symbol": "?get_target_unit_index@c_dead_camera@@AAAJXZ",
+      "rva": "0x83499850",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "get_target_player_index@c_dead_camera",
+      "symbol": "?get_target_player_index@c_dead_camera@@AAAJXZ",
+      "rva": "0x834998c0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "get_killer_position@c_dead_camera",
+      "symbol": "?get_killer_position@c_dead_camera@@AAA_NPATreal_point3d@@@Z",
+      "rva": "0x83499928",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_full_circle",
+      "symbol": "??__Ek_full_circle@@YAXXZ",
+      "rva": "0x84fd9970",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_quarter_circle",
+      "symbol": "??__Ek_quarter_circle@@YAXXZ",
+      "rva": "0x84fd9988",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84fd99a0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84fd99c0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84fd99e0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84fd9a10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84fd9a40",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84fd9ba8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84fd9bd8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84fd9c08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84fd9c38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84fd9c68",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84fd9c98",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84fd9cc8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/dead_camera.cpp"
+    }
+  ]
+}

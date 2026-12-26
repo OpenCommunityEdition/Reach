@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\math\real_math.h"
+#include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
 
@@ -19,6 +20,12 @@ enum e_camera_mode
     _camera_mode_none = -1,
     _camera_mode_following = 0,
     _camera_mode_orbiting = 1,
+    _camera_mode_first_person = 3,
+    _camera_mode_dead = 4,
+    _camera_mode_authored = 7,
+    _camera_mode_respawning = 8,
+    _camera_mode_animated_trick = 9,
+    _camera_mode_tracked_target = 10,
     _camera_mode_sandbox = 11,
     _camera_mode_flying = 5
 };
@@ -36,6 +43,14 @@ class c_camera
 {
 public:
     c_camera(void);
+    c_camera & operator=(c_camera const & other)
+    {
+        m_object_index = other.m_object_index;
+        m_base_camera_flags = other.m_base_camera_flags;
+        m_move_instantly_ticks = other.m_move_instantly_ticks;
+        return *this;
+    }
+
     virtual e_camera_mode get_type(void) const = 0;
     virtual e_director_perspective get_perspective(void) const = 0;
     virtual void update(e_output_user_index user_index, float dt, s_observer_command * command) = 0;
@@ -59,10 +74,26 @@ public:
     void set_next_move_instantly(void);
 
 private:
+    friend class c_animated_trick_camera;
+    friend class c_dead_camera;
+    friend class c_first_person_camera;
+    friend class c_orbiting_camera;
+    friend class c_respawning_camera;
+    friend class c_tracked_target_camera;
     friend class c_sandbox_camera;
 
+    enum e_base_camera_flags
+    {
+        _move_instantly = 0,
+        k_number_of_base_camera_flags
+    };
+
     long m_object_index; // 0x4
+    union
+    {
     long m_flags; // 0x8
+        c_flags_no_init<e_base_camera_flags, long, k_number_of_base_camera_flags> m_base_camera_flags;
+    };
     long m_move_instantly_ticks; // 0xC
 };
 

@@ -1,0 +1,33 @@
+{
+  "cluster": "camera_globals",
+  "description": "source/omaha/camera/camera_globals.cpp (3 functions, 2672B .text)",
+  "tus": [
+    "src/source/omaha/camera/camera_globals.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/camera_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "camera_globals_reinitialize_from_tags",
+      "symbol": "?camera_globals_reinitialize_from_tags@@YAXXZ",
+      "rva": "0x83410348",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/camera/camera_globals.cpp"
+    },
+    {
+      "name": "camera_globals_initialize_from_tags",
+      "symbol": "?camera_globals_initialize_from_tags@@YAXXZ",
+      "rva": "0x834103b0",
+      "size_bytes": 2512,
+      "tu_file": "src/source/omaha/camera/camera_globals.cpp"
+    },
+    {
+      "name": "__Ecamera_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecamera_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc9448",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/camera_globals.cpp"
+    }
+  ]
+}

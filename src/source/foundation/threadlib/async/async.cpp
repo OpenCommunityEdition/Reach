@@ -29,16 +29,7 @@ public:
     long m_count;
 };
 
-class c_async_task_element_comparer
-{
-public:
-    c_async_task_element_comparer(long thread_index);
-    ~c_async_task_element_comparer(void);
-    bool operator()(s_async_task_element const & a, s_async_task_element const & b);
-
-    long m_thread_index;
-    unsigned char m_padding[128];
-};
+#include "threadlib\async_compare_private.h"
 
 /* ---------- private prototypes */
 

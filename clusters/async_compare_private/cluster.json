@@ -1,0 +1,33 @@
+{
+  "cluster": "async_compare_private",
+  "description": "source/threadlib/async_compare_private.cpp (3 functions, 364B .text)",
+  "tus": [
+    "src/source/threadlib/async_compare_private.cpp"
+  ],
+  "headers": [
+    "src/source/threadlib/async_compare_private.h"
+  ],
+  "functions": [
+    {
+      "name": "c_async_task_element_comparer_ctor",
+      "symbol": "??0c_async_task_element_comparer@@QAA@J@Z",
+      "rva": "0x8265bd70",
+      "size_bytes": 68,
+      "tu_file": "src/source/threadlib/async_compare_private.cpp"
+    },
+    {
+      "name": "c_async_task_element_comparer_dtor",
+      "symbol": "??1c_async_task_element_comparer@@QAA@XZ",
+      "rva": "0x8265bdb8",
+      "size_bytes": 96,
+      "tu_file": "src/source/threadlib/async_compare_private.cpp"
+    },
+    {
+      "name": "Rc_async_task_element_comparer",
+      "symbol": "??Rc_async_task_element_comparer@@QAA_NABUs_async_task_element@@0@Z",
+      "rva": "0x8265be18",
+      "size_bytes": 200,
+      "tu_file": "src/source/threadlib/async_compare_private.cpp"
+    }
+  ]
+}

@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+struct mouse_state;
+
 /* ---------- prototypes */
+
+extern mouse_state const * input_get_mouse_state(void);
 
 /* ---------- globals */
 

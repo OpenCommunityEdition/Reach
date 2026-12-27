@@ -1,0 +1,134 @@
+{
+  "cluster": "visibility_collection_render",
+  "description": "Wave 16 Batch 26 (effects/objects/physics/visibility/interfacelib): source/omaha/visibility/visibility_collection_render.cpp (17 funcs, 3136B .text)",
+  "tus": [
+    "src/source/omaha/visibility/visibility_collection_render.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/visibility/visibility_collection.h",
+    "src/source/omaha/visibility/visibility_collection_render.h"
+  ],
+  "functions": [
+    {
+      "name": "render_structure_cluster_portal@c_visibility_collection_render",
+      "symbol": "?render_structure_cluster_portal@c_visibility_collection_render@@SAXPBUstructure_bsp@@FM@Z",
+      "rva": "0x82FDEEC0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "render_region_cluster_portals@c_visibility_collection_render",
+      "symbol": "?render_region_cluster_portals@c_visibility_collection_render@@SAXJM_N@Z",
+      "rva": "0x82FDF040",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "render_visible_portals@c_visibility_collection_render",
+      "symbol": "?render_visible_portals@c_visibility_collection_render@@SAXXZ",
+      "rva": "0x82FDF258",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "render_debug_visibility_region@c_visibility_collection_render",
+      "symbol": "?render_debug_visibility_region@c_visibility_collection_render@@SAXPBUs_visibility_region@@@Z",
+      "rva": "0x82FDF400",
+      "size_bytes": 912,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82FDF790",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82FDF830",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82FDF880",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82FDF8E0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82FDF9D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82FDF9E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82FDFA00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82FDFA18",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82FDFA30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82FDFA40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F64480",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F644B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F644E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp"
+    }
+  ]
+}

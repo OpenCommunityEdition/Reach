@@ -5,6 +5,9 @@
 /* ---------- headers */
 
 #include "omaha\math\real_math.h"
+#ifndef __HKVECTOR4_H__
+#include "omaha\physics\collision_bsp_physics_definitions.h"
+#endif
 #include "omaha\physics\havok_component.h"
 #include "omaha\tag_files\tag_groups.h"
 
@@ -13,6 +16,9 @@
 enum
 {
     k_physics_model_definition_tag = 'phmo',
+#ifndef __HKVECTOR4_H__
+    k_minimum_physics_model_shape_reference_count = 128,
+#endif
 };
 
 enum e_physics_model_rigid_body_flags
@@ -34,6 +40,46 @@ enum e_physics_model_rigid_body_runtime_flags
 /* ---------- definitions */
 
 class hkReferencedObject;
+
+#ifndef __HKVECTOR4_H__
+class c_sphere_shape : public hkpSphereShape
+{
+public:
+    c_sphere_shape(hkFinishLoadedObjectFlag flag);
+    c_sphere_shape(hkFinishLoadedObjectFlag flag, long user_data);
+    virtual ~c_sphere_shape(void);
+};
+
+class c_capsule_shape : public hkpCapsuleShape
+{
+public:
+    c_capsule_shape(hkVector4 const & vertex_a, hkVector4 const & vertex_b, float radius);
+    c_capsule_shape(hkFinishLoadedObjectFlag flag);
+    c_capsule_shape(hkFinishLoadedObjectFlag flag, long user_data);
+    virtual ~c_capsule_shape(void);
+};
+
+class c_convex_translate_shape : public hkpConvexTranslateShape
+{
+public:
+    c_convex_translate_shape(hkFinishLoadedObjectFlag flag);
+    c_convex_translate_shape(hkFinishLoadedObjectFlag flag, long user_data, hkpShape const * child_shape);
+    virtual ~c_convex_translate_shape(void);
+};
+
+struct s_physics_model_sphere
+{
+    unsigned char m_data[0x20];
+    c_sphere_shape sphere_shape;
+    c_convex_translate_shape convex_translate_shape;
+};
+
+struct s_physics_model_pill
+{
+    unsigned char m_data[0x20];
+    c_capsule_shape pill_shape;
+};
+#endif
 
 struct s_physics_model_node_edge_constraint
 {
@@ -97,6 +143,9 @@ struct s_physics_model_constraint_bodies
 /* ---------- prototypes */
 
 extern void update_referenced_object_definition_reference_count_and_user_data(hkReferencedObject * referenced_object);
+#ifndef __HKVECTOR4_H__
+extern void update_shape_definition_reference_count_and_user_data(hkpShape * shape, long user_data);
+#endif
 
 extern s_physics_model_constraint_bodies const * physics_model_constraint_reference_get_constraint_bodies(s_physics_model_definition * physics_model, s_physics_model_constraint_reference const * constraint_reference);
 

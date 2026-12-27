@@ -1151,6 +1151,29 @@ t_enum c_big_flags_typed_no_init<t_enum, k_bit_count>::get_lowest_bit_set(void) 
     return bit_index;
 }
 
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::invert(void)
+{
+#line 2505
+    assert_tag_debug_untracked_jul_11_2011(2505, valid());
+    for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
+    {
+        m_storage[chunk_index] = ~m_storage[chunk_index];
+    }
+    if (k_flag_chunk_count > 0)
+    {
+        long leftover_bits = k_bit_count % 32;
+        unsigned long mask = 0xFFFFFFFFUL;
+        if (leftover_bits > 0)
+        {
+            mask >>= (32 - leftover_bits);
+        }
+        m_storage[k_flag_chunk_count - 1] &= mask;
+    }
+#line 2523
+    assert_tag_debug_untracked_jul_11_2011(2523, valid());
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __STATIC_ARRAYS_H__

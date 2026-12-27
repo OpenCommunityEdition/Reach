@@ -1,0 +1,79 @@
+{
+  "cluster": "character_physics_definitions",
+  "description": "Wave 16 Batch 26 (effects/objects/physics/visibility/interfacelib): source/omaha/physics/character_physics_definitions.cpp (9 funcs, 4640B .text)",
+  "tus": [
+    "src/source/omaha/physics/character_physics_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/character_physics_definitions.h",
+    "src/source/omaha/physics/havok.h",
+    "src/source/omaha/physics/havok_base.h",
+    "src/source/omaha/physics/havok_utilities.h",
+    "src/source/omaha/physics/physics_model_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "postprocess_character_physics_ground_field_struct",
+      "symbol": "?postprocess_character_physics_ground_field_struct@@YA_NJPAX_N@Z",
+      "rva": "0x8327F980",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "postprocess_character_physics_field_struct",
+      "symbol": "?postprocess_character_physics_field_struct@@YA_NJPAX_N@Z",
+      "rva": "0x8327FA30",
+      "size_bytes": 2288,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "0c_capsule_shape",
+      "symbol": "??0c_capsule_shape@@QAA@ABVhkVector4@@0M@Z",
+      "rva": "0x83280320",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "character_physics_definition_fixup",
+      "symbol": "?character_physics_definition_fixup@@YAXPAUs_character_physics_definition@@@Z",
+      "rva": "0x83280380",
+      "size_bytes": 1300,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "character_physics_definition_get_shape",
+      "symbol": "?character_physics_definition_get_shape@@YAPBVhkpShape@@PBUs_character_physics_definition@@W4e_shape_type@2@@Z",
+      "rva": "0x83280898",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "character_physics_definition_teardown",
+      "symbol": "?character_physics_definition_teardown@@YAXPAUs_character_physics_definition@@@Z",
+      "rva": "0x83280950",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "__Echaracter_physics_ground_struct_vtable_shim",
+      "symbol": "??__Echaracter_physics_ground_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84F9F990",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "__Echaracter_physics_flying_struct_vtable_shim",
+      "symbol": "??__Echaracter_physics_flying_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84F9F9C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    },
+    {
+      "name": "__Echaracter_physics_struct_vtable_shim",
+      "symbol": "??__Echaracter_physics_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84F9FA00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/character_physics_definitions.cpp"
+    }
+  ]
+}

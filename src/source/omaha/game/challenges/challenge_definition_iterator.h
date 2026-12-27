@@ -7,6 +7,16 @@
 
 enum { CHALLENGE_GLOBALS_DEFINITION_TAG = 'chdg' };
 
+enum e_challenge_category
+{
+    _challenge_category_bounties = 0,
+    _challenge_category_weekly = 1,
+    _challenge_category_campaign = 2,
+    _challenge_category_survival = 3,
+    _challenge_category_multiplayer = 4,
+    k_challenge_category_count = 5
+};
+
 struct s_challenge_category_definition
 {
     long category_name;

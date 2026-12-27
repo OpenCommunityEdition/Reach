@@ -215,4 +215,7 @@ extern bool player_control_get_machinima_camera_enabled(void);
 
 /* ---------- public code */
 
+enum e_input_user_index;
+extern void player_control_get_desired_angles(e_input_user_index user_index, euler_angles3d * desired_angles);
+
 #endif // __PLAYER_CONTROL_H__

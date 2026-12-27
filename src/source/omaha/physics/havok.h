@@ -73,6 +73,16 @@ public:
 };
 
 class hkpCollidable;
+class hkBool;
+class hkAabb;
+class hkVector4Comparison;
+struct hkpShapeRayCastInput;
+struct hkpShapeRayCastOutput;
+struct hkpShapeRayBundleCastInput;
+struct hkpShapeRayBundleCastOutput;
+class hkpCdBody;
+class hkpRayHitCollector;
+class hkpCdVertex;
 
 class hkpWorldObject
 {
@@ -215,14 +225,32 @@ class hkpShape : public hkReferencedObject
 public:
     static void * operator new(unsigned int size, void * address);
     hkpShapeType getType(void) const;
+    void setUserData(unsigned long data);
 
     unsigned long m_userData;
     hkpShapeType m_type;
+    struct CalcSizeForSpuInput;
+    virtual float getMaximumProjection(hkVector4 const & direction) const;
+    virtual class hkpShapeContainer const * getContainer(void) const;
+    virtual bool isConvex(void) const;
+    virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSize) const;
+    virtual void getAabbImpl(hkTransform const & localToWorld, float tolerance, hkAabb & out) const;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & cdBody, hkpRayHitCollector & collector) const;
+protected:
+    virtual hkVector4Comparison castRayBundleImpl(hkpShapeRayBundleCastInput const & input, hkpShapeRayBundleCastOutput & output, hkVector4Comparison const & mask) const;
+public:
 };
 
 class hkpShapeContainer
 {
 public:
+    enum ReferencePolicy
+    {
+        REFERENCE_POLICY_IGNORE = 0,
+        REFERENCE_POLICY_INCREMENT = 1,
+    };
+
     struct __declspec(align(16)) ShapeBuffer
     {
         char m_storage[512];
@@ -308,17 +336,28 @@ public:
 
 class hkpSphereRepShape : public hkpShape
 {
+public:
+    virtual int getNumCollisionSpheresImpl(void) const;
+    virtual hkSphere const * getCollisionSpheresImpl(hkSphere * sphereBuf) const;
 };
 
 class hkpConvexShape : public hkpSphereRepShape
 {
 public:
+    virtual float getMaximumProjection(hkVector4 const & direction) const;
+    virtual bool isConvex(void) const;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & cdBody, hkpRayHitCollector & collector) const;
+    virtual void getFirstVertex(hkVector4 & v) const;
+    virtual void getSupportingVertexImpl(hkVector4 const & direction, hkpCdVertex & supportingVertexOut) const;
+    virtual void convertVertexIdsToVerticesImpl(unsigned short const * ids, int numIds, hkpCdVertex * verticesOut) const;
+
     float m_radius;
 };
 
 class hkpSphereShape : public hkpConvexShape
 {
 public:
+    hkpSphereShape(float radius);
     unsigned long m_pad16[3];
 };
 
@@ -331,6 +370,16 @@ public:
 class hkpCapsuleShape : public hkpConvexShape
 {
 public:
+    hkpCapsuleShape(hkVector4 const & vertex_a, hkVector4 const & vertex_b, float radius);
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSize) const;
+    virtual void getAabbImpl(hkTransform const & localToWorld, float tolerance, hkAabb & out) const;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
+    virtual int getNumCollisionSpheresImpl(void) const;
+    virtual hkSphere const * getCollisionSpheresImpl(hkSphere * sphereBuf) const;
+    virtual void getFirstVertex(hkVector4 & v) const;
+    virtual void getSupportingVertexImpl(hkVector4 const & direction, hkpCdVertex & supportingVertexOut) const;
+    virtual void convertVertexIdsToVerticesImpl(unsigned short const * ids, int numIds, hkpCdVertex * verticesOut) const;
     hkVector4 m_vertexA;
     hkVector4 m_vertexB;
 };
@@ -389,6 +438,9 @@ public:
 class hkpConvexTranslateShape : public hkpConvexShape
 {
 public:
+    static void * operator new(unsigned int size, void * address);
+    hkpConvexTranslateShape(hkpConvexShape const * child_shape, hkVector4 const & translation, hkpShapeContainer::ReferencePolicy policy);
+    hkVector4 & getTranslation(void);
     hkpConvexShape const * getChildShape(void) const;
 
     hkpSingleShapeContainer m_childShape;

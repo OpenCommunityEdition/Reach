@@ -66,6 +66,13 @@ struct s_character_physics_definition
         k_flag_count = 9,
     };
 
+    enum e_shape_type
+    {
+        _shape_type_standing = 0,
+        _shape_type_crouching,
+        k_shape_type_count,
+    };
+
     union
     {
     unsigned long flags; // 0x0
@@ -87,6 +94,12 @@ struct s_character_physics_definition
 };
 
 /* ---------- prototypes */
+
+class hkpShape;
+
+extern void character_physics_definition_fixup(s_character_physics_definition * character_physics_definition);
+extern hkpShape const * character_physics_definition_get_shape(s_character_physics_definition const * character_physics_definition, s_character_physics_definition::e_shape_type type);
+extern void character_physics_definition_teardown(s_character_physics_definition * character_physics_definition);
 
 /* ---------- globals */
 

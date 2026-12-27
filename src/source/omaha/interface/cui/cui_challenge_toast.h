@@ -45,6 +45,8 @@ public:
 
 class c_cui_challenge_toast_pipe : public c_cui_screen_pipe
 {
+    friend class c_challenge_toast_data_component;
+
 public:
     c_cui_challenge_toast_pipe(s_cui_challenge_toast_parameters const & parameters);
 

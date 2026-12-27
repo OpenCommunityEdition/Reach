@@ -1,0 +1,59 @@
+{
+  "cluster": "cui_long_property",
+  "description": "Wave 16 Batch 26 (effects/objects/physics/visibility/interfacelib): source/omaha/interface/cui/properties/cui_long_property.cpp (7 funcs, 1100B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "0c_cui_long_property_enum_table",
+      "symbol": "??0c_cui_long_property_enum_table@@QAA@PBUs_entry@0@I@Z",
+      "rva": "0x84A29848",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+    },
+    {
+      "name": "merged_84A298E8",
+      "symbol": "merged_84A298E8",
+      "rva": "0x84A298E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+    },
+    {
+      "name": "get_entry@c_cui_long_property_enum_table",
+      "symbol": "?get_entry@c_cui_long_property_enum_table@@UBA_NIPAUs_cui_property_value@@PAV?$c_static_string@$0IA@@@PAPBD2@Z",
+      "rva": "0x84A29930",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+    },
+    {
+      "name": "long_property_can_convert_from",
+      "symbol": "?long_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84A29B00",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+    },
+    {
+      "name": "long_property_convert_from",
+      "symbol": "?long_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84A29B50",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+    },
+    {
+      "name": "long_property_to_string",
+      "symbol": "?long_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84A29C20",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+    },
+    {
+      "name": "0c_cui_property_enum_table",
+      "symbol": "??0c_cui_property_enum_table@@QAA@I@Z",
+      "rva": "0x84A29C78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_long_property.cpp"
+    }
+  ]
+}

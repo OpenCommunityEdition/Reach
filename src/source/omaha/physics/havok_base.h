@@ -40,6 +40,8 @@ class __declspec(align(16)) hkVector4
 {
 public:
     hkVector4(void);
+    float & operator()(int i);
+    void set(float x, float y, float z, float w);
 
     float m_quad[4];
 };

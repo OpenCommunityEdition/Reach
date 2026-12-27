@@ -127,6 +127,7 @@ public:
     static bool sphere_visible_no_portals(real_point3d const * center, float radius, bool * fully_contained);
     static bool camera_inside_instance_bounding_box(real_point3d const * center, float radius);
     bool get_bsp_visible(long bsp_index) const;
+    bool get_bsp_portal_visible(long bsp_index, long portal_index) const;
 
 private:
     bool sphere_visible_through_portals(real_point3d const * center, float radius, short region_cluster_index, bool * fully_contained) const;

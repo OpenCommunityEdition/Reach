@@ -51,4 +51,6 @@ extern void player_mapping_attach_output_user(e_output_user_index user_index, lo
 
 /* ---------- public code */
 
+extern long player_mapping_get_unit_by_input_user(e_input_user_index user_index);
+
 #endif // __PLAYER_MAPPING_H__

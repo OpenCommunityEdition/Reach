@@ -647,4 +647,7 @@ extern void update_spring_system(
     float damping_constant,
     float delta_time);
 
+extern euler_angles2d * set_real_euler_angles2d(euler_angles2d * angles, real yaw, real pitch);
+extern vector3d * project_vector_onto_plane3d(vector3d const * vector, plane3d const * plane, vector3d * result);
+
 #endif // __REAL_MATH_H__

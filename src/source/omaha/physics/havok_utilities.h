@@ -45,6 +45,7 @@ private:
 /* ---------- prototypes */
 
 extern void hkVector4_from_real_point3d(class hkVector4 * vector, union real_point3d const * point);
+extern float havok_compute_runtime_mass_from_definition_mass(float definition_mass);
 extern bool havok_ray_cast(s_havok_ray_test * ray_test, e_havok_group group, long ignore_havok_component_index, long ignore_rigid_body_index, bool find_closest);
 extern void matrix4x3_from_hkTransform(real_matrix4x3 * matrix, class hkTransform const * transform);
 extern void real_vector3d_from_hkVector4(vector3d * vector, class hkVector4 const * hk_vector);

@@ -1,0 +1,282 @@
+{
+  "cluster": "simulated_input",
+  "description": "Wave 16 Batch 26 (effects/objects/physics/visibility/interfacelib): source/omaha/effects/simulated_input.cpp (38 funcs, 7764B .text)",
+  "tus": [
+    "src/source/omaha/effects/simulated_input.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/simulated_input.h",
+    "src/source/omaha/game/player_control.h",
+    "src/source/omaha/game/player_mapping.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z",
+      "rva": "0x832AFC00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_initialize",
+      "symbol": "?simulated_input_initialize@@YAXXZ",
+      "rva": "0x832AFC18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_dispose",
+      "symbol": "?simulated_input_dispose@@YAXXZ",
+      "rva": "0x832AFC60",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_initialize_for_new_map",
+      "symbol": "?simulated_input_initialize_for_new_map@@YAXXZ",
+      "rva": "0x832AFC68",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_dispose_from_old_map",
+      "symbol": "?simulated_input_dispose_from_old_map@@YAXXZ",
+      "rva": "0x832AFCD0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_update",
+      "symbol": "?simulated_input_update@@YAXM@Z",
+      "rva": "0x832AFCD8",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_get",
+      "symbol": "?simulated_input_get@@YAPAUs_simulated_input_player_datum@@J@Z",
+      "rva": "0x832AFE78",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_player_impulse",
+      "symbol": "?simulated_input_player_impulse@@YAXJJJPBTvector3d@@MPBUs_area_control_datum@@@Z",
+      "rva": "0x832AFF60",
+      "size_bytes": 1088,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_find_available_impulse_index",
+      "symbol": "?simulated_input_find_available_impulse_index@@YAJJ@Z",
+      "rva": "0x832B03A0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_compute_desired_input_stick_angle",
+      "symbol": "?simulated_input_compute_desired_input_stick_angle@@YAMW4e_input_user_index@@PBTvector3d@@W4e_simulated_input_mapping_type@@@Z",
+      "rva": "0x832B0450",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_compute_base_direction",
+      "symbol": "?simulated_input_compute_base_direction@@YAXJFJJPBTvector3d@@PAT1@@Z",
+      "rva": "0x832B07D0",
+      "size_bytes": 932,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_clear_impulse",
+      "symbol": "?simulated_input_clear_impulse@@YAXJJ@Z",
+      "rva": "0x832B0B78",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_clear",
+      "symbol": "?simulated_input_clear@@YAXJ@Z",
+      "rva": "0x832B0C98",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "simulated_input_apply",
+      "symbol": "?simulated_input_apply@@YA_NJMPATeuler_angles2d@@PATvector2d@@@Z",
+      "rva": "0x832B0D08",
+      "size_bytes": 1340,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x832B1248",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x832B1318",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x832B13A0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x832B13F8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x832B1448",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x832B1480",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_simulated_input_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x832B1568",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_half_circle",
+      "symbol": "??__Ek_half_circle@@YAXXZ",
+      "rva": "0x84FA2B20",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84FA2B38",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FA2C18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FA2C48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FA2C78",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FA2DE0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FA2E10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FA2E40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FA2E70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FA2EA0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FA2ED0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FA2F00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Eg_simulated_input_globals_allocator",
+      "symbol": "??__Eg_simulated_input_globals_allocator@@YAXXZ",
+      "rva": "0x84FA2F30",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Esimulated_input_stick_struct_vtable_shim",
+      "symbol": "??__Esimulated_input_stick_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FA2F68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Esimulated_input_struct_definition_vtable_shim",
+      "symbol": "??__Esimulated_input_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FA2FA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Elegacy_simulated_input_vtable_shim",
+      "symbol": "??__Elegacy_simulated_input_vtable_shim@@YAXXZ",
+      "rva": "0x84FA2FD8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    },
+    {
+      "name": "__Fg_simulated_input_globals_allocator",
+      "symbol": "??__Fg_simulated_input_globals_allocator@@YAXXZ",
+      "rva": "0x85180358",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/simulated_input.cpp"
+    }
+  ]
+}

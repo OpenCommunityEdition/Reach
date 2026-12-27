@@ -4982,5 +4982,65 @@
     "unique_bodies": 16097,
     "commit_sha": "bc8c2bade7b99cbba7656b7c767e2ae769fa7522",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave15-batch-20",
+    "timestamp_utc": "2026-12-27T09:47:38.957109+00:00",
+    "worker": "agy",
+    "cluster": "wave15_batch_20",
+    "clusters": [
+      "font_cache",
+      "unit_dialogue",
+      "rasterizer_globals",
+      "c_player_marketplace",
+      "async_spasm",
+      "debug_menu_item_type",
+      "user_interface_text_parser",
+      "simple_subscreen_widget",
+      "row_subdata_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/text/font_cache.cpp",
+      "src/source/omaha/units/unit_dialogue.cpp",
+      "src/source/omaha/rasterizer/rasterizer_globals.cpp",
+      "src/source/omaha/interface/c_player_marketplace.cpp",
+      "src/source/omaha/cseries/async_spasm.cpp",
+      "src/source/omaha/interface/debug_menu/debug_menu_item_type.cpp",
+      "src/source/omaha/interface/user_interface_text_parser.cpp",
+      "src/source/omaha/interface/widgets/simple_subscreen_widget.cpp",
+      "src/source/omaha/interface/components/row_subdata_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (34669/34669 BYTE_MATCH, 16342 unique bodies, 6,881,640 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/cseries/async_spasm.cpp",
+      "src/source/omaha/interface/c_player_marketplace.cpp",
+      "src/source/omaha/interface/components/row_subdata_component.cpp",
+      "src/source/omaha/interface/debug_menu/debug_menu_item_type.cpp",
+      "src/source/omaha/interface/user_interface_text_parser.cpp",
+      "src/source/omaha/interface/widgets/simple_subscreen_widget.cpp",
+      "src/source/omaha/rasterizer/rasterizer_globals.cpp",
+      "src/source/omaha/text/font_cache.cpp",
+      "src/source/omaha/units/unit_dialogue.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 327260,
+    "usage": {
+      "input_tokens": 260940,
+      "output_tokens": 61054,
+      "thinking_tokens": 1577,
+      "cache_read_tokens": 190178,
+      "total_tokens": 321994
+    },
+    "conversation_id": "c331747e-88fd-4a95-89d2-ec860b1a858c",
+    "baseline_verified_text_bytes": 6804068,
+    "after_verified_text_bytes": 6881640,
+    "net_new_verified_text_bytes": 77572,
+    "unique_bodies": 16342,
+    "commit_sha": "0e74f019226d97ac98d1bbbd01565ccf0ff0efc7",
+    "worktree_cleaned": true
   }
 ]

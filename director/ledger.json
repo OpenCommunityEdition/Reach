@@ -5042,5 +5042,59 @@
     "unique_bodies": 16342,
     "commit_sha": "0e74f019226d97ac98d1bbbd01565ccf0ff0efc7",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave15-batch-21",
+    "timestamp_utc": "2026-12-27T10:22:17.079003+00:00",
+    "worker": "agy",
+    "cluster": "wave15_batch_21",
+    "clusters": [
+      "async_setup",
+      "havok_memory_cleanup",
+      "play_sound_event_component",
+      "cui_container_widget",
+      "screen_pipe_component",
+      "static_data_reference_component",
+      "cui_string_id_property"
+    ],
+    "allowed_files": [
+      "src/source/foundation/threadlib/async/async_setup.cpp",
+      "src/source/omaha/physics/havok_memory_cleanup.cpp",
+      "src/source/omaha/interface/components/play_sound_event_component.cpp",
+      "src/source/omaha/interface/cui/cui_container_widget.cpp",
+      "src/source/omaha/interface/components/screen_pipe_component.cpp",
+      "src/source/omaha/interface/components/static_data_reference_component.cpp",
+      "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (34839/34839 BYTE_MATCH, 16431 unique bodies, 6,903,548 net-new .text bytes).",
+    "touched_files": [
+      "src/source/foundation/threadlib/async/async_setup.cpp",
+      "src/source/omaha/interface/components/play_sound_event_component.cpp",
+      "src/source/omaha/interface/components/screen_pipe_component.cpp",
+      "src/source/omaha/interface/components/static_data_reference_component.cpp",
+      "src/source/omaha/interface/cui/cui_container_widget.cpp",
+      "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp",
+      "src/source/omaha/physics/havok_memory_cleanup.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 114519,
+    "usage": {
+      "input_tokens": 89565,
+      "output_tokens": 19985,
+      "thinking_tokens": 1076,
+      "cache_read_tokens": 110786,
+      "total_tokens": 109550
+    },
+    "conversation_id": "da2d73c1-f33f-4b09-b9a1-a51ef31e3ff8",
+    "baseline_verified_text_bytes": 6881640,
+    "after_verified_text_bytes": 6903548,
+    "net_new_verified_text_bytes": 21908,
+    "unique_bodies": 16431,
+    "commit_sha": "6a0cc02d1c01ca8c2c2d26fad0a6dc24024d7846",
+    "worktree_cleaned": true
   }
 ]

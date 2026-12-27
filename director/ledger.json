@@ -5242,5 +5242,71 @@
     "unique_bodies": 16896,
     "commit_sha": "89b6e0649a43f359b192608bd40ad58bc3eff019",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-25",
+    "timestamp_utc": "2026-12-27T19:23:21.712270+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_25",
+    "clusters": [
+      "cheap_particle_system",
+      "rasterizer_surface_tiling",
+      "load_dialog_component",
+      "hopper_bitmap_widget",
+      "cache_file_builder_output_persist_streams",
+      "grid_list_widget",
+      "discard_screenshot_component",
+      "forge_screen_change_event_handler_component",
+      "extras_menu_component",
+      "film_control_pad_start_preview_event_handler_component",
+      "film_control_pad_end_preview_event_handler_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/effects/cheap_particle_system.cpp",
+      "src/source/omaha/rasterizer/rasterizer_surface_tiling.cpp",
+      "src/source/omaha/interface/components/load_dialog_component.cpp",
+      "src/source/omaha/interface/widgets/hopper_bitmap_widget.cpp",
+      "src/source/omaha/cache/cache_file_builder_output_persist_streams.cpp",
+      "src/source/interfacelib/grid_list_widget.cpp",
+      "src/source/interfacelib/discard_screenshot_component.cpp",
+      "src/source/interfacelib/forge_screen_change_event_handler_component.cpp",
+      "src/source/interfacelib/extras_menu_component.cpp",
+      "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp",
+      "src/source/interfacelib/film_control_pad_end_preview_event_handler_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (37713/37713 BYTE_MATCH, 17035 unique bodies, 7,422,948 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/discard_screenshot_component.cpp",
+      "src/source/interfacelib/extras_menu_component.cpp",
+      "src/source/interfacelib/film_control_pad_end_preview_event_handler_component.cpp",
+      "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp",
+      "src/source/interfacelib/forge_screen_change_event_handler_component.cpp",
+      "src/source/interfacelib/grid_list_widget.cpp",
+      "src/source/omaha/cache/cache_file_builder_output_persist_streams.cpp",
+      "src/source/omaha/effects/cheap_particle_system.cpp",
+      "src/source/omaha/interface/components/load_dialog_component.cpp",
+      "src/source/omaha/interface/widgets/hopper_bitmap_widget.cpp",
+      "src/source/omaha/rasterizer/rasterizer_surface_tiling.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 189372,
+    "usage": {
+      "input_tokens": 130818,
+      "output_tokens": 34736,
+      "thinking_tokens": 1443,
+      "cache_read_tokens": 119512,
+      "total_tokens": 165554
+    },
+    "conversation_id": "0fa6f948-1e16-45c0-893d-b27a2e6a770e",
+    "baseline_verified_text_bytes": 7365164,
+    "after_verified_text_bytes": 7422948,
+    "net_new_verified_text_bytes": 57784,
+    "unique_bodies": 17035,
+    "commit_sha": "e88fc0947285f16df255afb92f97498ab9272b04",
+    "worktree_cleaned": true
   }
 ]

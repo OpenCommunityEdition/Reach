@@ -7492,6 +7492,16 @@
       "size_bytes": 0,
       "oracle_verdict": "PARTIAL",
       "reason": "Parked at 856b404c: lifted from 59/206 (4.2KB) to 148/206 (39.1KB) using cached Hex-Rays pseudocode; remaining 58 involve fsel/slot/splits diffs. Probe preserved in SCRATCH/w15/real_math/."
+    },
+    {
+      "tu_file": "src/source/omaha/decorators/decorator_tag_definitions.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "matched_without_blocker": "74/80 BYTE_MATCH (5,336/17,312B; 80/80 exact byte-size, 80/80 zero non-stack diffs)",
+      "blocked_function": "0x84E92928 vtable_shim + 5 /Od stack-slot-order funcs",
+      "rva": "0x84E92928 / 0x82797938",
+      "size_bytes": 11976,
+      "oracle_verdict": "PARTIAL (splits.txt weather_control.cpp .bss boundary at 0x8552713C/0x85527158)",
+      "reason": "Parked at 856b404c: 0 non-stack diffs on all 80/80 funcs; 0x84E92928 (56B) blocked by splits.txt placing 0x8552713C/0x85527158 in weather_control.cpp .bss; 5 remaining funcs blocked solely by Rule 7 /Od name-hashed stack-slot order. Probe preserved in SCRATCH/w15/decorator_tag_definitions/."
     }
   ],
   "sprint_clusters": [

@@ -31,6 +31,7 @@ struct s_cache_file_resource_checksum
 class c_cache_file_resource_checksum_incremental
 {
 public:
+    c_cache_file_resource_checksum_incremental(void) : m_active(false) {}
     bool begin(void);
     void update(void const * buffer, unsigned long buffer_size);
     bool finish(s_cache_file_resource_checksum * checksum);

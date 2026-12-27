@@ -13,6 +13,7 @@
 class c_dialog_result_message;
 class c_cui_screen_manager;
 struct s_cui_screen_parameters;
+struct s_cui_dialog_result;
 
 struct s_cui_dialog_parameters
 {
@@ -41,6 +42,8 @@ public:
     c_cui_dialog_reference(void);
     long get_name(void) const;
     bool create(c_cui_screen_manager * screen_manager, s_cui_screen_parameters const * screen_parameters, s_cui_dialog_parameters const * dialog_parameters);
+    bool create_by_tag_index(c_cui_screen_manager * screen_manager, long tag_index, s_cui_screen_parameters const * screen_parameters, s_cui_dialog_parameters const * dialog_parameters);
+    bool get_result(s_cui_dialog_result * out_result);
 
 protected:
     c_cui_dialog_pipe * get_pipe(void) const;

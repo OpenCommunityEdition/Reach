@@ -407,6 +407,12 @@ struct scenario
             unsigned char pad_778_prefix[0x784 - 0x778];
             s_tag_block decorators;
         };
+        struct
+        {
+            unsigned char pad_778_to_cheap_particles[0x790 - 0x778];
+            s_tag_block cheap_particle_emitter_palette;
+            s_tag_block cheap_particle_emitters;
+        };
     };
     s_tag_block cinematics;
     union
@@ -639,8 +645,10 @@ private:
     bool m_enabled;
 };
 // struct scenario * global_scenario_get(void);
+extern struct scenario * global_scenario_get(void);
 // struct scenario * global_scenario_try_and_get(void);
 // struct s_game_globals * scenario_get_game_globals(void);
+extern struct s_game_globals * scenario_get_game_globals(void);
 // struct s_game_globals * scenario_try_and_get_game_globals(void);
 // long global_structure_bsp_tag_index_get(long);
 // bool scenario_location_valid(struct s_location);

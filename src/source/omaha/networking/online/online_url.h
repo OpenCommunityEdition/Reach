@@ -161,6 +161,7 @@ public:
     c_downloader_url(void);
     c_downloader_url(char const * url);
     void set(c_downloader_url const * url);
+    bool is_equal(c_downloader_url const * other) const;
     char const * get_string(void) const;
     long get_untracked_cache_lifetime_seconds(void) const;
     e_online_lsp_service_type get_service_type(void) const;

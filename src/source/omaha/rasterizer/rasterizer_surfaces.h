@@ -17,6 +17,12 @@ enum e_splitscreen_res
     _splitscreen_res_default = 0,
 };
 
+enum e_screen_resolution
+{
+    _screen_resolution_full = 0,
+    k_screen_resolution_count,
+};
+
 struct D3DTexture;
 
 struct s_surface_description
@@ -101,6 +107,9 @@ public:
     static e_surface get_surface_accum_LDR(bool hdr);
     static void set_surface_as_texture(long sampler_index, e_surface surface);
     static void set_surface_as_vertex_texture(long sampler_index, e_surface surface);
+
+    static e_screen_resolution g_screen_resolution;
+    static e_screen_resolution g_screen_resolution_debug;
 };
 
 /* ---------- prototypes */

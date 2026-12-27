@@ -745,5 +745,6 @@ extern bool object_is_vehicle(long object_index);
 extern void object_reset_interpolation(long object_index);
 extern bool object_start_interpolation(long object_index, float interpolation_time);
 extern bool should_render_debug_object(long object_index);
+extern float object_get_function_value_simple(long object_index, long input_variable, long range_variable);
 
 #endif // __OBJECTS_H__

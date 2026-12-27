@@ -1,0 +1,494 @@
+{
+  "cluster": "cheap_particle_system",
+  "description": "Wave 16 Batch 25 (reopened + W16b IDA-cached): source/omaha/effects/cheap_particle_system.cpp (68 funcs, 12472B .text)",
+  "tus": [
+    "src/source/omaha/effects/cheap_particle_system.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/cheap_particle_system.h",
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/rasterizer/rasterizer_main.h",
+    "src/source/omaha/rasterizer/rasterizer_surface_declarations.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z",
+      "rva": "0x82DB1530",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "initialize_for_game@s_cheap_particle_system",
+      "symbol": "?initialize_for_game@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB1568",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "initialize_for_map@s_cheap_particle_system",
+      "symbol": "?initialize_for_map@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB1610",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "prepare_for_non_bsp_zone_set_switch@s_cheap_particle_system",
+      "symbol": "?prepare_for_non_bsp_zone_set_switch@s_cheap_particle_system@@SAXPBUs_game_non_bsp_zone_set@@0PAVc_scenario_resource_registry@@@Z",
+      "rva": "0x82DB1650",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "initialize_for_new_structure_bsp@s_cheap_particle_system",
+      "symbol": "?initialize_for_new_structure_bsp@s_cheap_particle_system@@SAXK@Z",
+      "rva": "0x82DB1698",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "dispose_from_old_structure_bsp@s_cheap_particle_system",
+      "symbol": "?dispose_from_old_structure_bsp@s_cheap_particle_system@@SAXK@Z",
+      "rva": "0x82DB16A0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "dispose_from_map@s_cheap_particle_system",
+      "symbol": "?dispose_from_map@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB16A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "dispose_from_game@s_cheap_particle_system",
+      "symbol": "?dispose_from_game@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB16D8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "shell_initialize@s_cheap_particle_system",
+      "symbol": "?shell_initialize@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB1738",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "handle_game_state_after_load@s_cheap_particle_system",
+      "symbol": "?handle_game_state_after_load@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB1760",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "clear_and_initialize_active_emitter_list@s_cheap_particle_system",
+      "symbol": "?clear_and_initialize_active_emitter_list@s_cheap_particle_system@@SAXPBTreal_point3d@@@Z",
+      "rva": "0x82DB1788",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "clear_and_initialize_emitter_list@s_emitter_list",
+      "symbol": "?clear_and_initialize_emitter_list@s_emitter_list@@QAAXPBTreal_point3d@@@Z",
+      "rva": "0x82DB17B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "add_active_emitter@s_cheap_particle_system",
+      "symbol": "?add_active_emitter@s_cheap_particle_system@@SAXPBTreal_point3d@@PBTvector3d@@1JMMMJ@Z",
+      "rva": "0x82DB17F0",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "add_scenario_emitters@s_cheap_particle_system",
+      "symbol": "?add_scenario_emitters@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB18C0",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "get@s_cheap_particle_emitter_from_update_thread",
+      "symbol": "?get@s_cheap_particle_emitter_from_update_thread@@SAPAU1@J@Z",
+      "rva": "0x82DB1AE8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "add_active_cheap_particle_emitter_from_update_thread",
+      "symbol": "?add_active_cheap_particle_emitter_from_update_thread@@YAXJPBTreal_point3d@@PBTvector3d@@1@Z",
+      "rva": "0x82DB1B20",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "clear_cheap_particle_emitters_from_update_thread",
+      "symbol": "?clear_cheap_particle_emitters_from_update_thread@@YAXXZ",
+      "rva": "0x82DB1C08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "update@s_cheap_particle_system",
+      "symbol": "?update@s_cheap_particle_system@@SAXM@Z",
+      "rva": "0x82DB1C38",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "clear_if_required@s_particle_buffers",
+      "symbol": "?clear_if_required@s_particle_buffers@@QAAXXZ",
+      "rva": "0x82DB1CD8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "render@s_cheap_particle_system",
+      "symbol": "?render@s_cheap_particle_system@@SAXM@Z",
+      "rva": "0x82DB1D20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "add_emitter@s_emitter_list",
+      "symbol": "?add_emitter@s_emitter_list@@QAAXPBTreal_point3d@@PBTvector3d@@1JMMMJ@Z",
+      "rva": "0x82DB1D68",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "map_texture_buffer_to_vertex_buffer",
+      "symbol": "?map_texture_buffer_to_vertex_buffer@@YA_NPAUD3DVertexBuffer@@W4e_surface@@KJ@Z",
+      "rva": "0x82DB2090",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "initialize@s_particle_buffers",
+      "symbol": "?initialize@s_particle_buffers@@QAA_NXZ",
+      "rva": "0x82DB21C8",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "shader_setup_export_state",
+      "symbol": "?shader_setup_export_state@@YAXXZ",
+      "rva": "0x82DB2310",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "shader_setup_global_state",
+      "symbol": "?shader_setup_global_state@@YAXM@Z",
+      "rva": "0x82DB2368",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "clear@s_particle_buffers",
+      "symbol": "?clear@s_particle_buffers@@QAAXXZ",
+      "rva": "0x82DB2400",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "setup_vertex_streams@s_particle_buffers",
+      "symbol": "?setup_vertex_streams@s_particle_buffers@@QAAXXZ",
+      "rva": "0x82DB2508",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "begin_memexport@s_particle_buffers",
+      "symbol": "?begin_memexport@s_particle_buffers@@QAAXJJ@Z",
+      "rva": "0x82DB2598",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DDevice_SetVertexShaderConstantF",
+      "symbol": "D3DDevice_SetVertexShaderConstantF",
+      "rva": "0x82DB27F0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82DB2890",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82DB28E0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DDevice_SetVertexShaderConstantF1",
+      "symbol": "D3DDevice_SetVertexShaderConstantF1",
+      "rva": "0x82DB2940",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82DB2A30",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82DB2A48",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82DB2A60",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82DB2A78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82DB2A90",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82DB2AA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "end_memexport@s_particle_buffers",
+      "symbol": "?end_memexport@s_particle_buffers@@QAAXXZ",
+      "rva": "0x82DB2AD8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "shader_setup_type_library",
+      "symbol": "?shader_setup_type_library@@YA_N_N@Z",
+      "rva": "0x82DB2B50",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "get@s_cheap_particle_type_library",
+      "symbol": "?get@s_cheap_particle_type_library@@SAPBU1@J@Z",
+      "rva": "0x82DB2D08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DDevice_SetStreamSource_Inline",
+      "symbol": "D3DDevice_SetStreamSource_Inline",
+      "rva": "0x82DB2D38",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "spawn_particles",
+      "symbol": "?spawn_particles@@YAXPAUs_emitter_list@@PAUs_particle_buffers@@M@Z",
+      "rva": "0x82DB2DD8",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "spawn@s_emitter@s_emitter_list",
+      "symbol": "?spawn@s_emitter@s_emitter_list@@QAAXPAUs_particle_buffers@@M@Z",
+      "rva": "0x82DB2F68",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "generate_random_texture_transform",
+      "symbol": "?generate_random_texture_transform@@YAXPATvector4d@@@Z",
+      "rva": "0x82DB3190",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "setup_emitter_spawn_state@s_emitter@s_emitter_list",
+      "symbol": "?setup_emitter_spawn_state@s_emitter@s_emitter_list@@QAAXXZ",
+      "rva": "0x82DB3308",
+      "size_bytes": 732,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "spawn@s_particle_buffers",
+      "symbol": "?spawn@s_particle_buffers@@QAAXJ@Z",
+      "rva": "0x82DB35E8",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "update_particles",
+      "symbol": "?update_particles@@YAXPAUs_particle_buffers@@M@Z",
+      "rva": "0x82DB3790",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "update@s_particle_buffers",
+      "symbol": "?update@s_particle_buffers@@QAAXXZ",
+      "rva": "0x82DB3B10",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "render_particles",
+      "symbol": "?render_particles@@YAXPAUs_particle_buffers@@M@Z",
+      "rva": "0x82DB3B58",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "render_debug_cheap_particles",
+      "symbol": "?render_debug_cheap_particles@@YAX_N@Z",
+      "rva": "0x82DB3DE8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "debug_render@s_cheap_particle_system",
+      "symbol": "?debug_render@s_cheap_particle_system@@SAXXZ",
+      "rva": "0x82DB3E00",
+      "size_bytes": 604,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82DB4060",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82DB4100",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82DB41F0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82DB4248",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82DB4298",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82DB42D0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82DB43A0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82DB4488",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "0s_emitter_list",
+      "symbol": "??0s_emitter_list@@QAA@XZ",
+      "rva": "0x82DB4510",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "0s_particle_buffers",
+      "symbol": "??0s_particle_buffers@@QAA@XZ",
+      "rva": "0x82DB4528",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cheap_particle_emitter_from_update_thread_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82DB4578",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84F4E4B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "__Eg_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "??__Eg_cheap_particle_emitter_from_update_thread_data_allocator@@YAXXZ",
+      "rva": "0x84F4E4E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "__Ex_active_emitters",
+      "symbol": "??__Ex_active_emitters@@YAXXZ",
+      "rva": "0x84F4E518",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "__Ex_particle_buffers",
+      "symbol": "??__Ex_particle_buffers@@YAXXZ",
+      "rva": "0x84F4E540",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    },
+    {
+      "name": "__Fg_cheap_particle_emitter_from_update_thread_data_allocator",
+      "symbol": "??__Fg_cheap_particle_emitter_from_update_thread_data_allocator@@YAXXZ",
+      "rva": "0x8517ED00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/cheap_particle_system.cpp"
+    }
+  ]
+}

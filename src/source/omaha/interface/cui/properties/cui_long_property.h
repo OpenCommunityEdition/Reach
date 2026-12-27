@@ -88,6 +88,23 @@ inline void cui_property_value_set(s_cui_property_value * property_value, short 
     *reinterpret_cast<long *>(property_value->storage) = value;
 }
 
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, unsigned short * out_unsigned_short_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(200, property_value);
+    assert_tag_debug_untracked_jul_11_2011(201, property_value->type == _cui_property_type_long);
+    assert_tag_debug_untracked_jul_11_2011(202, out_unsigned_short_value);
+    *out_unsigned_short_value = static_cast<unsigned short>(property_value->long_value);
+    return true;
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, unsigned short value)
+{
+    assert_tag_debug_untracked_jul_11_2011(212, property_value);
+    property_value->type = _cui_property_type_long;
+    property_value->long_value = value;
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_LONG_PROPERTY_H__

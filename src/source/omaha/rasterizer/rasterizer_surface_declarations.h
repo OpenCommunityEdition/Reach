@@ -24,6 +24,11 @@ enum e_surface
     _surface_accum_LDR = 26,
     _surface_albedo = 27,
     _surface_distortion = 58,
+    _surface_weather_occlusion = 36,
+    _surface_cheap_particle_position = 82,
+    _surface_cheap_particle_velocity = 83,
+    _surface_cheap_particle_state = 84,
+    _surface_screen_fog_lut = 86,
 };
 
 /* ---------- definitions */

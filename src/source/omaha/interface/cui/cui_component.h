@@ -84,6 +84,8 @@ public:
     c_cui_component * get_prev_child(c_cui_component const * child) const;
     c_cui_component * get_next_child(c_cui_component const * child) const;
     c_cui_component * get_first_child_of_type(long type) const;
+    template<typename t_component>
+    t_component * get_first_child_of_type(void) const;
     c_cui_component * get_last_child_of_type(long type) const;
     c_cui_component * get_prev_child_of_type(c_cui_component const * child, long type) const;
     c_cui_component * get_next_child_of_type(c_cui_component const * child, long type) const;

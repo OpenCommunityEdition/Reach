@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_container_widget.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_list_item_widget :
+    public c_cui_container_widget
+{
+public:
+    virtual ~c_list_item_widget(void);
+};
 
 /* ---------- prototypes */
 

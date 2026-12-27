@@ -35,6 +35,18 @@ union int16_point2d
     };
 };
 
+union int32_point4d
+{
+    long n[4];
+    struct
+    {
+        long x0;
+        long y0;
+        long x1;
+        long y1;
+    };
+};
+
 class c_bit_range
 {
 public:

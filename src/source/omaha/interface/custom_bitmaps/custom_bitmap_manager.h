@@ -101,6 +101,7 @@ public:
     void get_jpeg_argb_image(s_jpeg_argb_image * out_jpeg_argb_image) const;
     c_custom_bitmap_key const & get_key(void) const;
     long get_reference_count(void) const;
+    bool is_ready(void) const;
 
 private:
     void acquire(void);
@@ -137,6 +138,15 @@ private:
 
 class c_custom_bitmap_ptr
 {
+public:
+    typedef c_custom_bitmap * c_custom_bitmap_ptr::*t_unspecified_bool;
+
+    c_custom_bitmap_ptr(void);
+    c_custom_bitmap_ptr(c_custom_bitmap * custom_bitmap);
+    ~c_custom_bitmap_ptr(void);
+    c_custom_bitmap * operator->(void) const;
+    operator t_unspecified_bool(void) const;
+
 private:
     void acquire(void);
     void release(void);
@@ -148,6 +158,7 @@ extern void custom_bitmap_manager_initialize_for_new_map(void);
 extern void custom_bitmap_manager_dispose_from_old_map(void);
 extern c_custom_bitmap_manager * custom_bitmap_manager_get(void);
 extern c_custom_bitmap * custom_bitmap_acquire(c_custom_bitmap_key const & key, c_custom_bitmap_size const & request_size);
+extern c_custom_bitmap * custom_bitmap_acquire(c_custom_bitmap_key const & key);
 extern c_custom_bitmap * custom_bitmap_allocate(c_custom_bitmap_key const & key, c_custom_bitmap_size const & request_size);
 extern void custom_bitmap_release_rendererd(c_custom_bitmap * custom_bitmap);
 

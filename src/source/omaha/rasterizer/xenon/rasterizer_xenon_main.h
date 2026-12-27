@@ -10,6 +10,9 @@
 
 /* ---------- prototypes */
 
+struct _D3DPRESENT_PARAMETERS_;
+extern void get_presentation_parameters(_D3DPRESENT_PARAMETERS_ & presentation_parameters);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -12,6 +12,18 @@
 
 /* ---------- definitions */
 
+struct s_rasterizer_game_states
+{
+    bool unknown_00;
+    bool unknown_01;
+    bool atmosphere_fog_enabled;
+    bool patchy_fog_enabled;
+    bool unknown_04;
+    bool unknown_05;
+    bool unknown_06;
+    bool planar_fog_enabled;
+};
+
 /* ---------- prototypes */
 
 extern D3DCAPS9 * get_global_device_caps(void);
@@ -24,6 +36,7 @@ extern long rasterizer_lag_timing_get_gamestate_delay(void);
 /* ---------- globals */
 
 extern bool render_debug_pix_events;
+extern __declspec(thread) s_rasterizer_game_states * g_rasterizer_game_states;
 
 /* ---------- public code */
 

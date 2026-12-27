@@ -39,6 +39,8 @@ public:
 
 /* ---------- globals */
 
+extern c_rasterizer_LUT_control g_last_LUT_control;
+
 /* ---------- public code */
 
 #endif // __RASTERIZER_LUT_CONTROL_H__

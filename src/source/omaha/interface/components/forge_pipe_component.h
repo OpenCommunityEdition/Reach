@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\components\screen_pipe_component.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -17,8 +19,16 @@ public:
     };
 
     long get_stack_index(long stack_depth) const;
+    void ascend(void);
     void set_current_item_index(long stack_index, long item_index);
     void set_item_spinner_index(long stack_index, long item_index, long spinner_index) const;
+};
+
+class c_forge_pipe_component :
+    public c_screen_pipe_component
+{
+public:
+    c_forge_pipe * get_pipe(void) const;
 };
 
 /* ---------- prototypes */

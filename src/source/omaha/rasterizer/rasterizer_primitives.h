@@ -127,6 +127,7 @@ public:
     static unsigned long bitmap_format_to_hardware_format(short format, bool tiled, bool color_srgb, bool alpha_srgb);
 
 private:
+    friend class c_surface_tiling;
     static D3DDevice * g_device;
 };
 

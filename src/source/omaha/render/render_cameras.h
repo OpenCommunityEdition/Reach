@@ -13,6 +13,7 @@
 /* ---------- definitions */
 
 struct s_observer_result;
+struct s_atmosphere_parameters;
 class c_view_stack;
 
 struct s_scenario_instance_bit_vector
@@ -76,6 +77,7 @@ class c_player_view
 public:
     static unsigned long last_static_instance_bsp_mask;
     static s_rain_parameters g_current_view_rain_parameters;
+    static s_atmosphere_parameters g_current_view_atmosphere_parameters;
     static c_player_view * get_global_player_view(long player_window_index);
     static c_player_view * get_current(void);
     static c_view_stack * get_view_stack_element(void);
@@ -110,6 +112,15 @@ public:
             unsigned char m_reserved_398[0xA20 - 0x398];
             bool m_stall_cpu_to_wait_for_gpu;
             unsigned char m_reserved_A21[3];
+        };
+        struct
+        {
+            unsigned char m_reserved_to_480[0x480];
+            struct
+            {
+                unsigned char m_view_reserved[0x1C0];
+                vector4d m_world_to_screen_rows[4];
+            } m_view;
         };
     };
     float m_camera_move_distance;

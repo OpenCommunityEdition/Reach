@@ -39,6 +39,7 @@ public:
     void set_download_buffer(char * buffer, long buffer_length);
     bool set_url(c_downloader_url const * url);
     e_download_status get_download_status(void) const;
+    c_downloader_url const * get_url(void) const;
     void reset(void);
     void update(void);
     e_download_status get_data(char const ** out_data, long * out_data_length);

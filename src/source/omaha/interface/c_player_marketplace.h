@@ -124,6 +124,16 @@ public:
         return m_subscription_details_cookie;
     }
 
+    bool subscription_get_valid(void) const
+    {
+        return m_subscription_info_valid;
+    }
+
+    long get_portal_offer_count(void) const
+    {
+        return m_portal_offer_count;
+    }
+
     unsigned __int64 get_last_recommendation_timestamp(void) const
     {
         return m_last_recommendation_timestamp;

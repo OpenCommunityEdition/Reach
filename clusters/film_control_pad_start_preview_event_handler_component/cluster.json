@@ -1,0 +1,145 @@
+{
+  "cluster": "film_control_pad_start_preview_event_handler_component",
+  "description": "Wave 16 Batch 25 (reopened + W16b IDA-cached): source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp (19 funcs, 3240B .text)",
+  "tus": [
+    "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_film_control_pad_start_preview_event_handler_component",
+      "symbol": "??0c_film_control_pad_start_preview_event_handler_component@@QAA@XZ",
+      "rva": "0x84AA86E0",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "merged_84AA8738",
+      "symbol": "merged_84AA8738",
+      "rva": "0x84AA8738",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "1c_film_control_pad_start_preview_event_handler_component",
+      "symbol": "??1c_film_control_pad_start_preview_event_handler_component@@UAA@XZ",
+      "rva": "0x84AA8780",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_film_control_pad_start_preview_event_handler_component",
+      "symbol": "?do_handle_event@c_film_control_pad_start_preview_event_handler_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84AA87A8",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "saved_film_manager_preview_snippet_start",
+      "symbol": "?saved_film_manager_preview_snippet_start@@YAXXZ",
+      "rva": "0x84AA8868",
+      "size_bytes": 4,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_film_control_pad_start_preview_event_handler_component",
+      "symbol": "??$cui_component_create@Vc_film_control_pad_start_preview_event_handler_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AA8870",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_film_control_pad_start_preview_event_handler_component",
+      "symbol": "??$cui_component_clone@Vc_film_control_pad_start_preview_event_handler_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AA88D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "0c_film_control_pad_start_preview_event_handler_component",
+      "symbol": "??0c_film_control_pad_start_preview_event_handler_component@@QAA@ABV0@@Z",
+      "rva": "0x84AA8938",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85082FF0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85083090",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850830C0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850832A0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850832B8",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85083638",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85083768",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85083780",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850837F0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850838B8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_film_control_pad_start_preview_event_handler_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_film_control_pad_start_preview_event_handler_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85083998",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/film_control_pad_start_preview_event_handler_component.cpp"
+    }
+  ]
+}

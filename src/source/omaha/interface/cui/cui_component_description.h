@@ -100,5 +100,11 @@ s_cui_component_description const * c_cui_class_component_description<t_class>::
     return &g_instance;
 }
 
+template<typename t_component>
+t_component * c_cui_component::get_first_child_of_type(void) const
+{
+    return static_cast<t_component *>(get_first_child_of_type(c_cui_class_component_description<t_component>::get()->name));
+}
+
 #endif // __CUI_COMPONENT_DESCRIPTION_H__
 

@@ -172,5 +172,9 @@ inline bool saved_film_manager_preparing_film(void)
     return false;
 }
 
+inline void saved_film_manager_preview_snippet_stop(void)
+{
+}
+
 #endif // __SAVED_FILM_MANAGER_H__
 

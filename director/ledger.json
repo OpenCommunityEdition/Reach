@@ -5096,5 +5096,61 @@
     "unique_bodies": 16431,
     "commit_sha": "6a0cc02d1c01ca8c2c2d26fad0a6dc24024d7846",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave15-batch-22",
+    "timestamp_utc": "2026-12-27T10:46:51.563760+00:00",
+    "worker": "agy",
+    "cluster": "wave15_batch_22",
+    "clusters": [
+      "s3tc",
+      "file_browser_catalog_data",
+      "file_browser_predefined_search_data",
+      "file_browser_remote_search_data",
+      "collision_bsp_references",
+      "main_block_detection",
+      "static_camera",
+      "editor_stubs"
+    ],
+    "allowed_files": [
+      "src/source/omaha/bitmaps/s3tc/s3tc.cpp",
+      "src/source/omaha/interface/components/file_browser_catalog_data.cpp",
+      "src/source/omaha/interface/components/file_browser_predefined_search_data.cpp",
+      "src/source/omaha/interface/components/file_browser_remote_search_data.cpp",
+      "src/source/omaha/physics/collision_bsp_references.cpp",
+      "src/source/omaha/main/main_block_detection.cpp",
+      "src/source/omaha/camera/static_camera.cpp",
+      "src/source/omaha/editor/editor_stubs.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (35102/35102 BYTE_MATCH, 16568 unique bodies, 6,949,060 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/bitmaps/s3tc/s3tc.cpp",
+      "src/source/omaha/camera/static_camera.cpp",
+      "src/source/omaha/interface/components/file_browser_catalog_data.cpp",
+      "src/source/omaha/interface/components/file_browser_predefined_search_data.cpp",
+      "src/source/omaha/interface/components/file_browser_remote_search_data.cpp",
+      "src/source/omaha/main/main_block_detection.cpp",
+      "src/source/omaha/physics/collision_bsp_references.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 229027,
+    "usage": {
+      "input_tokens": 152225,
+      "output_tokens": 41890,
+      "thinking_tokens": 2078,
+      "cache_read_tokens": 126584,
+      "total_tokens": 194115
+    },
+    "conversation_id": "82dd14cd-85da-4112-8d5d-75eaed6207aa",
+    "baseline_verified_text_bytes": 6903548,
+    "after_verified_text_bytes": 6949060,
+    "net_new_verified_text_bytes": 45512,
+    "unique_bodies": 16568,
+    "commit_sha": "bdd9e8b2150caffabacac37e650438fab7aa4584",
+    "worktree_cleaned": true
   }
 ]

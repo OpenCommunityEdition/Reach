@@ -292,6 +292,7 @@ extern void player_set_fireteam_index(long player_index, long fireteam_index);
 extern void player_set_primary_respawn_object_index(long player_index, long object_index);
 extern bool player_force_enter_vehicle(long player_index, long vehicle_index);
 extern long players_get_alive_count(void);
+extern long dead_or_alive_unit_from_output_user(e_output_user_index output_user_index);
 
 extern bool players_any_are_dead(void);
 extern bool players_any_are_in_the_air(long * out_object_index);

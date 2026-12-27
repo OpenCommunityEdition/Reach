@@ -15,6 +15,7 @@ enum e_cui_screen_category
 {
     _cui_screen_category_none = -1,
     _cui_screen_category_default = 0,
+    _cui_screen_category_start_menu = 0,
     _cui_screen_category_scoreboard = 1,
     _cui_screen_category_console = 6,
     _cui_screen_category_0 = 0,

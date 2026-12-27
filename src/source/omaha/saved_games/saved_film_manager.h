@@ -113,6 +113,7 @@ extern bool saved_film_manager_insert_marker(long tick_offset, c_static_string<2
 
 unsigned long saved_film_manager_get_simulation_camera_update_mask(void);
 bool saved_film_manager_get_simulation_camera_updates(long index, s_simulation_camera_update * camera_update);
+extern bool saved_film_manager_film_is_ended(float * out_time_remaining);
 
 /* ---------- globals */
 

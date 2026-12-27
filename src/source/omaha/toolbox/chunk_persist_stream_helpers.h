@@ -295,6 +295,91 @@ c_simple_chunk_with_context_section_archiver<t_object, t_context> make_section_w
         description, chunk_tag, chunk_version, context, persist_proc, restore_proc);
 }
 
+template<typename t_persist_object, typename t_restore_object>
+class c_agnostic_handler_chunk_section_archiver :
+    public c_persist_archiver
+{
+public:
+    typedef bool (t_persist_object::*t_persist_proc)(c_persist_stream *);
+    typedef bool (t_restore_object::*t_restore_proc)(c_persist_stream *);
+
+    c_agnostic_handler_chunk_section_archiver(
+        char const * description,
+        unsigned long chunk_tag,
+        long chunk_version,
+        t_persist_proc persist_proc,
+        t_restore_proc restore_proc) :
+        m_description(description),
+        m_chunk_tag(chunk_tag),
+        m_chunk_version(chunk_version),
+        m_persist_section_proc(persist_proc),
+        m_restore_section_proc(restore_proc)
+    {
+    }
+
+    virtual char const * get_description(void) const
+    {
+        return m_description;
+    }
+
+    virtual unsigned long get_chunk_tag(void) const
+    {
+        return m_chunk_tag;
+    }
+
+    virtual long get_chunk_version(void) const
+    {
+        return m_chunk_version;
+    }
+
+    virtual bool can_handle_chunk(unsigned long chunk_tag, long chunk_version) const
+    {
+        return m_chunk_tag == chunk_tag && m_chunk_version == chunk_version;
+    }
+
+    virtual bool persist(c_typed_pointer_holder & object, c_persist_stream * chunk_stream) const
+    {
+        if (!m_persist_section_proc)
+        {
+            vassert_tag_debug_untracked_jul_11_2011(1029, m_persist_section_proc, c_string_builder("need persist object when saving '%s'!", m_description));
+        }
+        t_persist_object * instance = object;
+        return (instance->*m_persist_section_proc)(chunk_stream);
+    }
+
+    virtual bool restore(s_persist_chunk_header const * header, c_typed_pointer_holder & object, c_persist_stream * chunk_stream) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(1042, chunk_stream);
+        assert_tag_debug_untracked_jul_11_2011(1043, header);
+        assert_tag_debug_untracked_jul_11_2011(1044, can_handle_chunk(header->chunk_tag, header->chunk_version));
+        if (!m_restore_section_proc)
+        {
+            vassert_tag_debug_untracked_jul_11_2011(1048, m_restore_section_proc, c_string_builder("need restore proc when loading '%s'!", m_description));
+        }
+        t_restore_object * instance = object;
+        return (instance->*m_restore_section_proc)(chunk_stream);
+    }
+
+private:
+    char const * m_description;
+    unsigned long m_chunk_tag;
+    long m_chunk_version;
+    t_persist_proc m_persist_section_proc;
+    t_restore_proc m_restore_section_proc;
+};
+
+template<typename t_persist_object, typename t_restore_object>
+c_agnostic_handler_chunk_section_archiver<t_persist_object, t_restore_object> create_agnostic_chunk_archiver(
+    char const * description,
+    unsigned long chunk_tag,
+    long chunk_version,
+    bool (t_persist_object::*persist_proc)(c_persist_stream *),
+    bool (t_restore_object::*restore_proc)(c_persist_stream *))
+{
+    return c_agnostic_handler_chunk_section_archiver<t_persist_object, t_restore_object>(
+        description, chunk_tag, chunk_version, persist_proc, restore_proc);
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 template<typename t_section>

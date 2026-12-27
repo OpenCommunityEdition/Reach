@@ -35,6 +35,7 @@ public:
     c_cui_animation_manager * get_animation_manager(void);
     c_cui_widget * get_first_child_widget(void) const;
     c_cui_widget * get_next_child_widget(c_cui_widget const * child) const;
+    bool animation_enabled(void) const;
 
 protected:
     c_cui_widget(s_cui_component_description const * description, c_cui_object_property_table * property_table, unsigned long flags);

@@ -25,6 +25,11 @@ enum e_alpha_configuration_ui_level
     _alpha_ui_level_external_beta = 3
 };
 
+enum e_user_interface_sound
+{
+    _ui_global_sound_effect_failure = 64
+};
+
 enum e_controller_component;
 enum e_event_type;
 
@@ -202,6 +207,7 @@ extern s_user_interface_tag_globals const * user_interface_tag_globals_try_and_g
 
 extern void interface_draw_fullscreen_overlays(void);
 extern void closed_caption_render(void);
+extern bool user_interface_play_sound(e_user_interface_sound sound, long controller_index);
 
 /* ---------- globals */
 

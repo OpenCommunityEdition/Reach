@@ -12,6 +12,7 @@
 
 /* ---------- definitions */
 
+enum e_gui_location;
 enum e_window_index;
 struct s_tag_reference;
 class c_cui_component;
@@ -36,6 +37,9 @@ public:
     s_tag_reference const & get_music_override_reference(void) const;
     bool get_always_play_music(void) const;
     void transition_in(void);
+    e_gui_location get_gui_location(void) const;
+    void set_gui_location(e_gui_location location);
+    bool get_close_on_location_change(void) const;
     s_tag_reference const * get_sound_override_reference(void) const;
 
 private:
@@ -64,5 +68,10 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline long c_cui_screen_widget::get_screen_name(void) const
+{
+    return m_screen_name;
+}
 
 #endif // __CUI_SCREEN_WIDGET_H__

@@ -44,6 +44,21 @@ struct object_render_state
     s_shader_extern_info render_info;   // 0x118 (280)
 };
 
+struct render_first_person_model
+{
+    long render_model_index;            // 0x00
+    long object_index;                  // 0x04
+    long pad8;                          // 0x08
+    real_matrix4x3 node_matrices[120];  // 0x0C
+};
+
+struct s_render_object_first_person_globals
+{
+    unsigned char pad0[0x08];
+    long first_person_model_count;      // 0x08
+    render_first_person_model first_person_models[1]; // 0x0C
+};
+
 class c_object_renderer
 {
 public:
@@ -85,6 +100,7 @@ extern void render_object_invalidate_render_state(long object_index);
 /* ---------- globals */
 
 extern __declspec(thread) s_data_array * cached_object_render_states;
+extern s_render_object_first_person_globals render_object_globals;
 
 /* ---------- public code */
 

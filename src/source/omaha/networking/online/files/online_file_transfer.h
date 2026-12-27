@@ -164,6 +164,18 @@ public:
     {
         return m_id.owner == _owner_user;
     }
+    e_type get_type(void) const
+    {
+        return m_id.type;
+    }
+    e_status get_status(void) const
+    {
+        return m_status;
+    }
+    float get_progress(void) const
+    {
+        return m_progress;
+    }
     unsigned __int64 get_user_xuid(void) const
     {
         return m_id.user_xuid;

@@ -784,6 +784,14 @@ void c_big_flags_typed_no_init<t_enum, k_bit_count>::clear(void)
 }
 
 template<typename t_enum, long k_bit_count>
+bool c_big_flags_typed_no_init<t_enum, k_bit_count>::test(t_enum bit) const
+{
+#line 2353
+    assert_tag_debug_untracked_jul_11_2011(2353, valid_bit(bit));
+    return (m_storage[bit >> 5] & (1 << (bit & 31))) != 0;
+}
+
+template<typename t_enum, long k_bit_count>
 bool c_big_flags_typed_no_init<t_enum, k_bit_count>::is_clear(void) const
 {
     bool clear = true;

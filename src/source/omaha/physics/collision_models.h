@@ -44,6 +44,10 @@ struct collision_model_test_pill_result
 
 struct collision_model_bsp_iterator
 {
+    collision_model_bsp_iterator(void)
+    {
+    }
+
     collision_model_definition const * collision_model; // 0x00
     char collision_region_permutation_indices[16];      // 0x04
     unsigned long bsp_reference;                        // 0x14

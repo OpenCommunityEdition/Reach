@@ -1,0 +1,307 @@
+{
+  "cluster": "observer_director",
+  "description": "Wave 14/15 Batch 15: source/omaha/camera/observer_director.cpp (40 funcs, 12324B .text)",
+  "tus": [
+    "src/source/omaha/camera/observer_director.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/camera/game_director.h",
+    "src/source/omaha/camera/observer.h",
+    "src/source/omaha/camera/observer_director.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/input/input_abstraction.h",
+    "src/source/omaha/interface/cui/cui_definitions.h",
+    "src/source/omaha/interface/user_interface.h",
+    "src/source/omaha/items/weapons.h",
+    "src/source/omaha/main/console.h",
+    "src/source/omaha/main/main_game.h",
+    "src/source/omaha/physics/collisions.h",
+    "src/source/omaha/saved_games/saved_film_manager.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/scenario/scenario_soft_ceilings.h",
+    "src/source/omaha/units/bipeds.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_observer_director",
+      "symbol": "??0c_observer_director@@QAA@XZ",
+      "rva": "0x8349D4D8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "get_type@c_observer_director",
+      "symbol": "?get_type@c_observer_director@@UBA?AW4e_director_mode@@XZ",
+      "rva": "0x8349D518",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "0c_observer_director",
+      "symbol": "??0c_observer_director@@QAA@W4e_output_user_index@@@Z",
+      "rva": "0x8349D528",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "update@c_observer_director",
+      "symbol": "?update@c_observer_director@@UAAXM@Z",
+      "rva": "0x8349D730",
+      "size_bytes": 2292,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "should_draw_hud_normal@c_observer_director",
+      "symbol": "?should_draw_hud_normal@c_observer_director@@UBA_NXZ",
+      "rva": "0x8349E028",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "should_draw_hud_saved_film@c_observer_director",
+      "symbol": "?should_draw_hud_saved_film@c_observer_director@@UBA_NXZ",
+      "rva": "0x8349E098",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "inhibits_input@c_observer_director",
+      "symbol": "?inhibits_input@c_observer_director@@UBA_NXZ",
+      "rva": "0x8349E0F8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "select_fallback_target@c_observer_director",
+      "symbol": "?select_fallback_target@c_observer_director@@UAAXXZ",
+      "rva": "0x8349E108",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "inhibits_facing@c_observer_director",
+      "symbol": "?inhibits_facing@c_observer_director@@UBA_NXZ",
+      "rva": "0x8349E210",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "update_game_changing_cameras@c_observer_director",
+      "symbol": "?update_game_changing_cameras@c_observer_director@@IAAXXZ",
+      "rva": "0x8349E220",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "can_switch_to_following",
+      "symbol": "?can_switch_to_following@@YA_NJ@Z",
+      "rva": "0x8349E388",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "can_switch_to_first_person",
+      "symbol": "?can_switch_to_first_person@@YA_NJ@Z",
+      "rva": "0x8349E428",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "update_user_changing_cameras@c_observer_director",
+      "symbol": "?update_user_changing_cameras@c_observer_director@@IAAXPAUs_game_input_state@@@Z",
+      "rva": "0x8349E5A0",
+      "size_bytes": 2704,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "saved_film_manager_authored_camera_locked_for_snippet",
+      "symbol": "?saved_film_manager_authored_camera_locked_for_snippet@@YA_NXZ",
+      "rva": "0x8349F030",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "check_for_teleport@c_observer_director",
+      "symbol": "?check_for_teleport@c_observer_director@@IAAXXZ",
+      "rva": "0x8349F038",
+      "size_bytes": 1188,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "get_good_near_object_camera_position",
+      "symbol": "?get_good_near_object_camera_position@@YAXJPATreal_point3d@@PATvector3d@@@Z",
+      "rva": "0x8349F4E0",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "fix_flying_camera_position",
+      "symbol": "?fix_flying_camera_position@@YA_NPATreal_point3d@@@Z",
+      "rva": "0x8349F6B8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84FDBF60",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84FDBF80",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84FDBFA0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FDC080",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FDC0B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FDC0E0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FDC248",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FDC278",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FDC2A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FDC2D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FDC308",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FDC338",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FDC368",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FDC398",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FDC3D8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FDC478",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FDC4A8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FDC688",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FDC6A0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FDCA20",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FDCB50",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FDCB68",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FDCBD8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/camera/observer_director.cpp"
+    }
+  ]
+}

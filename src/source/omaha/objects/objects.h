@@ -731,5 +731,6 @@ extern void object_reinitialize_from_placement(long object_index, s_object_place
 extern void object_destroy_children(long object_index);
 extern void object_reset_interpolation(long object_index);
 extern bool object_start_interpolation(long object_index, float interpolation_time);
+extern bool should_render_debug_object(long object_index);
 
 #endif // __OBJECTS_H__

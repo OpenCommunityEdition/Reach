@@ -46,6 +46,16 @@ enum e_scenario_split_resource_bit
 
 /* ---------- definitions */
 
+struct s_game_cluster_bit_vectors;
+struct s_cluster_reference;
+
+struct s_scenario_zone_set_switch_trigger_volume
+{
+    unsigned char m_pad_00[0x04];
+    short trigger_volume_index;
+    short commit_zone_set_index;
+};
+
 struct scenario_object_name
 {
     long name;
@@ -859,5 +869,13 @@ extern bool global_scenario_has_first_person_elite;
 extern bool global_scenario_has_first_person_monitor;
 
 /* ---------- public code */
+
+extern bool scenario_location_valid(s_location location);
+extern bool scenario_kill_trigger_volume_test_camera(real_point3d const * position);
+extern bool zone_set_switch_trigger_volume_is_enabled(long zone_set_switch_trigger_volume_index);
+extern bool scenario_trigger_volume_test_point(long trigger_volume_index, real_point3d const * point);
+template<typename t_type, long k_element_count> class s_static_array;
+extern void players_compute_combined_pvs(s_game_cluster_bit_vectors * pvs, bool include_dead, s_static_array<s_static_array<long, 255>, 16> * out_player_clusters);
+extern bool game_clusters_test(s_game_cluster_bit_vectors const * pvs, s_cluster_reference cluster_reference);
 
 #endif // __SCENARIO_H__

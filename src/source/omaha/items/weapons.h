@@ -105,6 +105,7 @@ struct s_weapon_definition
 };
 
 extern void weapon_delay_predicted_state(long weapon_index);
+extern bool weapon_is_support_weapon(long weapon_index);
 extern long weapon_get_rounds_loaded(long weapon_index, long magazine_index);
 extern long weapon_get_rounds_total(long weapon_index, long magazine_index, bool include_loaded);
 

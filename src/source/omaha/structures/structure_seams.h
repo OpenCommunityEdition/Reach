@@ -38,5 +38,17 @@ extern c_seam_connected_cluster_references structure_seams_connected_cluster_ref
 
 extern void structure_seams_load_from_game_state(long game_state_proc_flags);
 extern void structure_seams_save_to_game_state(long game_state_proc_flags);
+extern struct s_structure_seams const * global_structure_seams_get(void);
+extern void structure_seams_runtime_render_debug(long debug_structure_bsp_index, bool draw_seams, bool draw_triangles, bool draw_triangle_status, long seam_index);
+extern void structure_seams_duplicate_instances_render_debug(void);
+extern bool structure_seams_have_errors(void);
+
+/* ---------- globals */
+
+extern bool debug_structure_seams;
+extern long debug_structure_seam_index;
+extern bool debug_structure_seam_triangles;
+extern bool debug_structure_seam_triangles_status;
+extern bool debug_structure_seam_identical_instances;
 
 #endif // __STRUCTURE_SEAMS_H__

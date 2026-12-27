@@ -151,6 +151,11 @@ struct structure_bsp
     {
         s_tag_block render_materials;       // 0x140
     unsigned char unknown_140[0x254 - 0x140];
+        struct
+        {
+            unsigned char unknown_140_to_error_geometry[0x218 - 0x140];
+            s_tag_block error_geometry;     // 0x218
+        };
     };
     s_tag_block instanced_geometry_instances;
     unsigned char unknown_260[0x44C - 0x260];

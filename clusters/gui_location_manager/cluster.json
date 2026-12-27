@@ -1,0 +1,226 @@
+{
+  "cluster": "gui_location_manager",
+  "description": "Wave 14/15 Batch 15: source/omaha/interface/gui_location_manager.cpp (30 funcs, 5660B .text)",
+  "tus": [
+    "src/source/omaha/interface/gui_location_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_component.h",
+    "src/source/omaha/interface/cui/cui_screen_manager.h",
+    "src/source/omaha/interface/cui/cui_screen_widget.h",
+    "src/source/omaha/interface/gui_location_manager.h",
+    "src/source/omaha/interface/user_interface_messages.h"
+  ],
+  "functions": [
+    {
+      "name": "location_manager_get",
+      "symbol": "?location_manager_get@@YAPAVc_gui_location_manager@@XZ",
+      "rva": "0x849F6678",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "location_manager_start",
+      "symbol": "?location_manager_start@@YAXXZ",
+      "rva": "0x849F6688",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "location_manager_stop",
+      "symbol": "?location_manager_stop@@YAXXZ",
+      "rva": "0x849F66B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "0c_gui_location_manager",
+      "symbol": "??0c_gui_location_manager@@QAA@XZ",
+      "rva": "0x849F66D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "update@c_gui_location_manager",
+      "symbol": "?update@c_gui_location_manager@@QAAXXZ",
+      "rva": "0x849F6720",
+      "size_bytes": 860,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "get_screen_name@c_cui_screen_widget",
+      "symbol": "?get_screen_name@c_cui_screen_widget@@QBAJXZ",
+      "rva": "0x849F6A80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "set_running@c_gui_location_manager",
+      "symbol": "?set_running@c_gui_location_manager@@QAAX_N@Z",
+      "rva": "0x849F6A90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "get_current_ui_location@c_gui_location_manager",
+      "symbol": "?get_current_ui_location@c_gui_location_manager@@AAA?AW4e_gui_location@@XZ",
+      "rva": "0x849F6AA8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "get_location_screen_name@c_gui_location_manager",
+      "symbol": "?get_location_screen_name@c_gui_location_manager@@AAAJW4e_gui_location@@@Z",
+      "rva": "0x849F6B20",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "get_pregame_lobby_name@c_gui_location_manager",
+      "symbol": "?get_pregame_lobby_name@c_gui_location_manager@@CAJW4e_gui_game_mode@@@Z",
+      "rva": "0x849F6C20",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "get_pregame_lobby_gui_game_mode@c_gui_location_manager",
+      "symbol": "?get_pregame_lobby_gui_game_mode@c_gui_location_manager@@CA?AW4e_gui_game_mode@@J@Z",
+      "rva": "0x849F6D50",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "change_location@c_gui_location_manager",
+      "symbol": "?change_location@c_gui_location_manager@@AAAXW4e_gui_location@@J@Z",
+      "rva": "0x849F6E08",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "update_change_location@c_gui_location_manager",
+      "symbol": "?update_change_location@c_gui_location_manager@@AAAXXZ",
+      "rva": "0x849F70A0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "can_change_location@c_gui_location_manager",
+      "symbol": "?can_change_location@c_gui_location_manager@@ABA_NXZ",
+      "rva": "0x849F7110",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "begin_enter_location@c_gui_location_manager",
+      "symbol": "?begin_enter_location@c_gui_location_manager@@CAXW4e_gui_location@@0@Z",
+      "rva": "0x849F7140",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "get_location_cui_screen@c_gui_location_manager",
+      "symbol": "?get_location_cui_screen@c_gui_location_manager@@SAPAVc_cui_screen_widget@@XZ",
+      "rva": "0x849F71F0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "set_transition_type@c_load_screen_message",
+      "symbol": "?set_transition_type@c_load_screen_message@@QAAXW4e_screen_transition_type@@@Z",
+      "rva": "0x849F7270",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8504BFD0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8504C070",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8504C0A0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8504C280",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8504C298",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8504C618",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8504C748",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8504C760",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8504C7D0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x8504C898",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x8504C910",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x8504C928",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    },
+    {
+      "name": "__Eg_gui_location_manager",
+      "symbol": "??__Eg_gui_location_manager@@YAXXZ",
+      "rva": "0x8504CA00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/gui_location_manager.cpp"
+    }
+  ]
+}

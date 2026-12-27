@@ -251,6 +251,8 @@ public:
         return index >= 0 && index < m_count;
     }
 
+    t_type * list_iterator_new(long * iterator);
+    t_type * list_iterator_next(long * iterator);
     long get_count(void);
     void delete_last_element(void);
 

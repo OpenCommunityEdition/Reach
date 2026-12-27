@@ -30,6 +30,7 @@ public:
     void close_all_in_category(e_cui_screen_category category);
     c_cui_screen_widget * get_active_in_category(e_window_index window_index, e_cui_screen_category category);
     c_cui_screen_widget * get_topmost(e_window_index window_index) const;
+    bool insert(e_window_index window_index, long layer, c_cui_screen_widget * screen);
     unsigned long get_milliseconds(void) const;
 
     c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> get_active_category_flags(e_window_index window_index) const
@@ -65,8 +66,11 @@ extern c_cui_screen_manager * cui_screen_manager_get(void);
 extern bool cui_screen_manager_available(void);
 
 extern void cui_screen_initialize(c_cui_screen_manager * screen_manager, c_cui_screen_widget * screen_widget, s_cui_screen_parameters const * screen_parameters);
+extern long cui_get_window_resolution_name(e_window_index window_index);
 
 /* ---------- globals */
+
+extern long const k_cui_default_theme;
 
 /* ---------- public code */
 

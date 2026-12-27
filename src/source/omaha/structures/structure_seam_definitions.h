@@ -23,7 +23,15 @@ struct s_structure_seam_identifier
 
 struct s_structure_seams
 {
+    union
+    {
     char pad_00[0x58];
+        struct
+        {
+            unsigned char pad_to_error_geometry[0x40];
+            s_tag_block error_geometry; // 0x40
+        };
+    };
     s_tag_block collision_mopp_codes; // 0x58
 };
 

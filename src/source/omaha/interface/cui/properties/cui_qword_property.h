@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+struct s_cui_property_value;
+
 /* ---------- prototypes */
+
+extern void cui_property_value_set(s_cui_property_value * property_value, unsigned __int64 value);
 
 /* ---------- globals */
 

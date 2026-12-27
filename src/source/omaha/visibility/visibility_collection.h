@@ -126,6 +126,7 @@ public:
     static bool object_visible_no_portals(long object_index);
     static bool sphere_visible_no_portals(real_point3d const * center, float radius, bool * fully_contained);
     static bool camera_inside_instance_bounding_box(real_point3d const * center, float radius);
+    bool get_bsp_visible(long bsp_index) const;
 
 private:
     bool sphere_visible_through_portals(real_point3d const * center, float radius, short region_cluster_index, bool * fully_contained) const;
@@ -143,6 +144,7 @@ private:
 
 /* ---------- prototypes */
 
+extern c_visibility_collection * get_global_camera_collection(void);
 extern visibility_cluster const * visibility_region_get_cluster(s_visibility_region const * region, long index);
 extern visibility_volume const * visibility_region_get_cluster_volume(s_visibility_region const * region, visibility_cluster const * cluster, long projection_index, long volume_index);
 extern bool visibility_region_test_sphere(s_visibility_region const * region, long region_cluster_index, real_point3d const * center, float radius, bool * fully_contained);

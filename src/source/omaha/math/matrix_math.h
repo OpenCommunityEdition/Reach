@@ -56,6 +56,8 @@ extern void quaternions_interpolate_long_and_normalize(
 extern void orientation_inverse(
     real_orientation const * input,
     real_orientation * output);
+extern void matrix4x3_multiply(real_matrix4x3 const * __restrict left, real_matrix4x3 const * __restrict right, real_matrix4x3 * __restrict result);
+extern void matrix4x3_from_point_and_quaternion(real_matrix4x3 * matrix, real_point3d const * point, real32_quaternion const * quaternion);
 
 #endif // __MATRIX_MATH_H__
 

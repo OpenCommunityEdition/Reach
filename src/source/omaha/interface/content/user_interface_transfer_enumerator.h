@@ -59,6 +59,19 @@ public:
     c_ui_transfer_enumerator(c_ui_transfer_enumerator const & other);
     ~c_ui_transfer_enumerator(void);
 
+    e_controller_index get_controller_index(void) const
+    {
+        return m_controller_index;
+    }
+    bool is_busy(void) const
+    {
+        c_online_file_transfer_tracker * tracker = online_file_transfer_tracker_get();
+        return m_enumerate_task.is_busy() || (tracker != NULL && tracker->is_busy());
+    }
+    t_transfers const & get_transfers(void) const
+    {
+        return m_transfers;
+    }
     void set_controller_index(e_controller_index controller_index);
     bool update(void);
     c_online_file_transfer const * get_by_filename(char const * filename) const;

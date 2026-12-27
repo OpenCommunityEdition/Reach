@@ -152,6 +152,15 @@ extern void cui_component_destroy(c_cui_component * component);
 template<typename t_component_type>
 t_component_type cui_dynamic_cast(c_cui_component * component);
 
+template<typename t_target_type>
+struct s_cui_static_cast
+{
+    static t_target_type cast(c_cui_component * component);
+};
+
+template<typename t_target_type>
+t_target_type cui_static_cast(c_cui_component * component);
+
 template<typename t_component>
 c_cui_component * cui_component_create(void)
 {

@@ -71,6 +71,16 @@ void cui_property_value_set(
     *reinterpret_cast<long *>(property_value->storage) = enum_value;
 }
 
+extern void cui_property_value_set(s_cui_property_value * property_value, short value);
+extern void cui_property_value_set(s_cui_property_value * property_value, unsigned long value);
+
+inline void cui_property_value_set(s_cui_property_value * property_value, char value)
+{
+    assert_tag_debug_untracked_jul_11_2011(124, property_value);
+    property_value->type = _cui_property_type_long;
+    *reinterpret_cast<long *>(property_value->storage) = value;
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_LONG_PROPERTY_H__

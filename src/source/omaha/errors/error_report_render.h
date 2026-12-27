@@ -118,8 +118,18 @@ extern void render_debug_triangle(bool, real_point3d const *, real_point3d const
 extern void output_message(char const * format, ...);
 extern void output_message_block_begin(void);
 extern void output_message_block_end(void);
+extern void error_report_begin_frame(void);
+extern void error_report_end_frame(void);
+extern bool error_report_active(void);
+extern bool error_report_requires_skinning(s_tag_block const * error_block);
+extern void error_report_render(s_tag_block const * error_block, s_model_skinning const * skinning, long object_index, e_error_report_source source);
+extern void calculate_model_resource_usage(long object_index, long model_definition_index, long render_model_index, long * out_triangle_count, s_static_array<long, 2048> * out_a, s_static_array<long, 2048> * out_b, long * out_current_vertices, long * out_hidden_vertices, long * out_current_bitmap_k, long * out_hidden_bitmap_k);
 
 /* ---------- globals */
+
+extern bool error_geometry_lightmap_enabled;
+extern bool error_geometry_object_enabled;
+extern bool error_geometry_seam_enabled;
 
 /* ---------- public code */
 

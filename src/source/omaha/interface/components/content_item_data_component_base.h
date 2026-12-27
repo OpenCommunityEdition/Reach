@@ -7,6 +7,8 @@
 #include "omaha\input\controllers.h"
 #include "omaha\interface\cui\cui_object_component.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\saved_games\content\content.h"
+#include "omaha\saved_games\content\content_item_mini_metadata.h"
 
 /* ---------- constants */
 
@@ -16,6 +18,14 @@ class c_game_variant;
 class c_map_variant;
 struct s_content_enumeration_result;
 struct s_file_reference;
+
+struct s_content_enumeration_result
+{
+    s_content_enumeration_result(void);
+
+    s_content_item_platform_handle platform_handle;
+    s_content_item_mini_metadata mini_metadata;
+};
 
 class c_content_item_data_component_base :
     public c_cui_object_component
@@ -37,6 +47,14 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern long content_item_platform_handle_compare(
+    s_content_item_platform_handle const * left,
+    s_content_item_platform_handle const * right);
+
+extern long content_enumeration_result_compare(
+    s_content_enumeration_result const * left,
+    s_content_enumeration_result const * right);
 
 /* ---------- globals */
 

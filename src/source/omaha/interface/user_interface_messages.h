@@ -17,6 +17,12 @@ enum e_gui_dialog_choice
     , _gui_dialog_choice_second = 1
 };
 
+enum e_screen_transition_type
+{
+    _screen_transition_type_none = 0,
+    _screen_transition_type_normal = 1,
+};
+
 /* ---------- definitions */
 
 class c_message
@@ -48,9 +54,25 @@ private:
     long m_dialog_name;
 };
 
+class c_load_screen_message : public c_message
+{
+public:
+    c_load_screen_message(long screen_name, e_controller_index controller_index, e_window_index window_index, long layer);
+    virtual ~c_load_screen_message(void);
+    void set_transition_type(e_screen_transition_type transition_type)
+    {
+        m_transition_type = transition_type;
+    }
+
+private:
+    e_screen_transition_type m_transition_type;
+    unsigned char m_reserved_1C[0x20];
+};
+
 /* ---------- prototypes */
 
 extern bool user_interface_messaging_get_next_message(long screen_name, e_controller_index controller_index, e_window_index window_index, c_message const ** message);
+extern void user_interface_messaging_post(c_message const * message);
 
 /* ---------- globals */
 

@@ -36,7 +36,15 @@ struct collision_model_region
 
 struct collision_model_definition
 {
+    union
+    {
     unsigned char pad0[0x20];
+        struct
+        {
+            unsigned char pad_to_errors[0x04];
+            s_tag_block errors;         // 0x04
+        };
+    };
     s_tag_block regions;                // 0x20 (32)
     unsigned char pad2C[0x18];
     s_tag_block nodes;                  // 0x44 (68)

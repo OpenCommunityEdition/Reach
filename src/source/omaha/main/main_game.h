@@ -134,6 +134,7 @@ extern bool game_in_progress(void);
 extern bool game_is_campaign(void);
 extern bool game_is_playback(void);
 extern bool game_is_ui_shell(void);
+extern bool game_is_predicted(void);
 
 extern bool simulation_aborted(void);
 extern e_simulation_abort_reason simulation_get_aborted_reason(void);

@@ -1,0 +1,31 @@
+{
+  "cluster": "cubemap",
+  "description": "Wave 14/15 Batch 15: source/omaha/cubemaps/cubemap.cpp (3 funcs, 512B .text)",
+  "tus": [
+    "src/source/omaha/cubemaps/cubemap.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "get_tile_face_index_d3d@c_cubemap",
+      "symbol": "?get_tile_face_index_d3d@c_cubemap@@SAJJJ@Z",
+      "rva": "0x84C02450",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/cubemaps/cubemap.cpp"
+    },
+    {
+      "name": "get_tile_face_index@c_cubemap",
+      "symbol": "?get_tile_face_index@c_cubemap@@SAJJJ@Z",
+      "rva": "0x84C02510",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/cubemaps/cubemap.cpp"
+    },
+    {
+      "name": "minimum_angular_variance@c_cubemap",
+      "symbol": "?minimum_angular_variance@c_cubemap@@SAMH@Z",
+      "rva": "0x84C025D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cubemaps/cubemap.cpp"
+    }
+  ]
+}

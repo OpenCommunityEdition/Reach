@@ -27,12 +27,18 @@ enum e_director_perspective
     _director_perspective_neutral = 3,
 };
 
+enum e_seat_state
+{
+    _seat_state_none = 0
+};
+
 enum e_output_user_index;
 enum e_controller_index;
 
 /* ---------- definitions */
 
 struct s_observer_result;
+struct s_observer_command;
 
 class c_director
 {
@@ -50,6 +56,7 @@ public:
     virtual void handle_deleted_player(long player_index);
     virtual void handle_deleted_object(long object_index);
     virtual bool can_use_camera_mode(e_camera_mode camera_mode) const;
+    virtual void select_fallback_target(void);
 
     void assemble_screen_effects(c_global_screen_effect_state * state);
     void get_position(real_point3d * position);
@@ -58,9 +65,17 @@ public:
     c_camera const * get_camera(void) const;
     bool get_camera_as(e_camera_mode camera_mode, c_camera ** out_camera);
     bool set_camera_mode(e_camera_mode camera_mode, float transition_time);
+    bool in_free_camera_mode(void) const;
+    long get_watched_player(void) const;
+    void set_watched_player(long player_index);
 
 protected:
     e_controller_index get_controller_index(void) const;
+    s_observer_command const * get_last_observer_command(void) const;
+    bool player_switch_update(void);
+    void player_switch_gui_create_or_update(void);
+    bool player_switch_gui_destroy(void);
+    static long player_get_next_player_with_a_unit(long, long, long, long, bool, bool, bool, long *);
 
 private:
     unsigned char m_camera_storage[0x68];             // 0x004
@@ -92,6 +107,7 @@ enum e_director_perspective;
 extern void director_render(void);
 
 extern void director_reset(void);
+extern e_director_perspective director_game_desired_perspective(long unit_index, e_seat_state * seat_state);
 
 /* ---------- globals */
 

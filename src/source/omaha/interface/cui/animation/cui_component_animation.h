@@ -32,6 +32,13 @@ unsigned long cui_component_get_animation_total_milliseconds(
     long animation_name,
     bool recursive);
 
+void cui_component_start_animation(
+    c_cui_widget * component,
+    long animation_name,
+    bool allow_looping,
+    bool auto_stop,
+    bool recursive);
+
 void cui_component_start_animation_at(
     c_cui_widget * component,
     long animation_name,

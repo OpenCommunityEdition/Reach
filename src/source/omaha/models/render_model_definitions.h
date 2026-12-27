@@ -124,6 +124,7 @@ struct render_model_definition
     unsigned char pad54[20];
     s_tag_block meshes;                 // 0x68 (104)
         };
+        s_tag_block errors;             // 0x54 (84)
         struct
         {
             unsigned char unknown_54[0x10];

@@ -82,5 +82,12 @@ void cui_component_description_destroy_component(c_cui_component * component);
 
 /* ---------- public code */
 
+
+template<typename t_class>
+s_cui_component_description const * c_cui_class_component_description<t_class>::get(void)
+{
+    return &g_instance;
+}
+
 #endif // __CUI_COMPONENT_DESCRIPTION_H__
 

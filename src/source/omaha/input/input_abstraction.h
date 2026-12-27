@@ -29,6 +29,8 @@ enum e_abstract_gamepad_button
     _button_crouch = 13,
     _button_back = 14,
     _button_lean_left = 15,
+    _button_start = 11,
+    _button_scope_zoom = 14,
     k_abstract_gamepad_button_count = 16
 };
 
@@ -146,6 +148,7 @@ public:
     unsigned char down_frames(void) const;
     unsigned short down_msec(void);
     void latch(void);
+    bool locked(void) const;
     void unlock(void);
     void update(unsigned short down_msec, unsigned short down_frames, unsigned char down_amount);
 

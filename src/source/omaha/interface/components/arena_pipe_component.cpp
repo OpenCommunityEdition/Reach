@@ -1,6 +1,7 @@
 /* ---------- headers */
 
 #include "omaha\interface\components\arena_pipe_component.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -10,60 +11,40 @@
 
 /* ---------- globals */
 
+s_cui_component_description const c_cui_class_component_description<c_arena_pipe_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_component>::get()),
+    0x0010000B,
+    13,
+    &cui_component_create<c_arena_pipe_component>,
+    &cui_component_clone<c_arena_pipe_component>,
+    &cui_component_destroy
+};
+
 /* ---------- public code */
+
+c_arena_pipe_component::c_arena_pipe_component(void) :
+    c_screen_pipe_component(
+        c_cui_class_component_description<c_arena_pipe_component>::get(),
+        c_cui_class_property_table<c_screen_pipe_component>::get_instance())
+{
+}
+
+c_arena_pipe_component::c_arena_pipe_component(c_arena_pipe_component const & other) :
+    c_screen_pipe_component(other)
+{
+}
+
+c_cui_arena_message_pipe::c_cui_arena_message_pipe(void) :
+    c_cui_screen_pipe(),
+    m_parameters()
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_arena_pipe_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_arena_pipe_component@@@@0Us_cui_component_description@@B"
-
-// public: c_arena_pipe_component::c_arena_pipe_component(void);
-// merged_84A4C398;
-// public: virtual c_arena_pipe_component::~c_arena_pipe_component(void);
-// private: virtual class c_cui_screen_pipe * c_arena_pipe_component::do_create_pipe(void);
-// public: c_cui_arena_message_pipe::c_cui_arena_message_pipe(void);
-// class c_cui_component * cui_component_create<class c_arena_pipe_component>(void);
-// class c_cui_component * cui_component_clone<class c_arena_pipe_component>(class c_cui_component const *);
-// public: c_arena_pipe_component::c_arena_pipe_component(class c_arena_pipe_component const &);
-
-//public: c_arena_pipe_component::c_arena_pipe_component(void)
-//{
-//    mangled_ppc("??0c_arena_pipe_component@@QAA@XZ");
-//};
-
-//merged_84A4C398
-//{
-//    mangled_ppc("merged_84A4C398");
-//};
-
-//public: virtual c_arena_pipe_component::~c_arena_pipe_component(void)
-//{
-//    mangled_ppc("??1c_arena_pipe_component@@UAA@XZ");
-//};
-
-//private: virtual class c_cui_screen_pipe * c_arena_pipe_component::do_create_pipe(void)
-//{
-//    mangled_ppc("?do_create_pipe@c_arena_pipe_component@@EAAPAVc_cui_screen_pipe@@XZ");
-//};
-
-//public: c_cui_arena_message_pipe::c_cui_arena_message_pipe(void)
-//{
-//    mangled_ppc("??0c_cui_arena_message_pipe@@QAA@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_arena_pipe_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_arena_pipe_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_arena_pipe_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_arena_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_arena_pipe_component::c_arena_pipe_component(class c_arena_pipe_component const &)
-//{
-//    mangled_ppc("??0c_arena_pipe_component@@QAA@ABV0@@Z");
-//};
-
+c_cui_screen_pipe * c_arena_pipe_component::do_create_pipe(void)
+{
+#line 43 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\arena_pipe_component.cpp"
+    return new(__FILE__, 43, _ui_allocation_marker) c_cui_arena_message_pipe();
+}

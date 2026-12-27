@@ -2,7 +2,23 @@
 
 #include "omaha\interface\widgets\subscreen_slider_widget.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\animation\cui_component_animation.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_screen_widget.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_subscreen_slider_widget_component_name = 0x00100156,
+    k_subscreen_slider_widget_component_flags = 0x0000000E,
+    k_default_initial_transition_in_animation_name = 0x000A000A,
+    k_cui_screen_group_tag = 'cusc',
+    k_invalid_animation_name = -1,
+};
 
 /* ---------- definitions */
 
@@ -10,169 +26,176 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_subscreen_slider_widget_properties[] =
+{
+    {
+        { 0x000E02EB, _cui_property_type_tag_reference, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_slider_widget, s_tag_reference const *, &c_subscreen_slider_widget::get_initial_screen_reference>,
+        cui_try_set_scalar_property_by_const_pointer<c_subscreen_slider_widget, s_tag_reference, &c_subscreen_slider_widget::set_initial_screen_reference>,
+    },
+    {
+        { 0x000E02F3, _cui_property_type_string_id, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_slider_widget, c_cui_string_id, &c_subscreen_slider_widget::get_initial_transition_in_animation_name>,
+        cui_set_scalar_property_by_value<c_subscreen_slider_widget, c_cui_string_id, &c_subscreen_slider_widget::set_initial_transition_in_animation_name>,
+    },
+    {
+        { 0x000E046B, _cui_property_type_string_id, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_slider_widget, c_cui_string_id, &c_subscreen_slider_widget::get_on_slide_left_animation_name>,
+        cui_set_scalar_property_by_value<c_subscreen_slider_widget, c_cui_string_id, &c_subscreen_slider_widget::set_on_slide_left_animation_name>,
+    },
+    {
+        { 0x000E046C, _cui_property_type_string_id, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_slider_widget, c_cui_string_id, &c_subscreen_slider_widget::get_on_slide_right_animation_name>,
+        cui_set_scalar_property_by_value<c_subscreen_slider_widget, c_cui_string_id, &c_subscreen_slider_widget::set_on_slide_right_animation_name>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_subscreen_slider_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_subscreen_widget>::get()),
+    k_subscreen_slider_widget_component_name,
+    k_subscreen_slider_widget_component_flags,
+    &cui_component_create<c_subscreen_slider_widget>,
+    0,
+    &cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_subscreen_slider_widget>::g_instance(
+    c_cui_class_property_table<c_subscreen_widget>::get_instance(),
+    g_subscreen_slider_widget_properties,
+    sizeof(g_subscreen_slider_widget_properties) / sizeof(g_subscreen_slider_widget_properties[0]));
+
 /* ---------- public code */
+
+c_subscreen_slider_widget::c_subscreen_slider_widget(void) :
+    c_subscreen_widget(
+        c_cui_class_component_description<c_subscreen_slider_widget>::get(),
+        c_cui_class_property_table<c_subscreen_slider_widget>::get_instance()),
+    m_initial_transition_in_animation_name(k_default_initial_transition_in_animation_name),
+    m_on_slide_left_animation_name(k_invalid_animation_name),
+    m_on_slide_right_animation_name(k_invalid_animation_name),
+    m_next_subscreen_offset(0.0f),
+    m_last_active_subscreen(0)
+{
+    cui_tag_reference_initialize(&m_initial_screen_reference);
+    set_max_subscreen_count(0x7FFFFFFF);
+}
+
+bool c_subscreen_slider_widget::set_initial_screen_reference(s_tag_reference const * initial_screen_reference)
+{
+    assert_decomp(
+        initial_screen_reference,
+        "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\widgets\\subscreen_slider_widget.cpp",
+        118);
+
+    bool result = false;
+    if (cui_tag_reference_property_valid(
+        get_name(),
+        "c_subscreen_slider_widget::set_initial_screen_reference",
+        initial_screen_reference,
+        k_cui_screen_group_tag))
+    {
+        m_initial_screen_reference = *initial_screen_reference;
+        result = true;
+    }
+    return result;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_subscreen_slider_widget::do_initialize(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_initialize(update_context);
+    if (m_initial_screen_reference.index != NONE)
+    {
+        load_subscreen(
+            update_context,
+            &m_initial_screen_reference,
+            m_initial_transition_in_animation_name,
+            get_screen_pipe());
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_subscreen_slider_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_subscreen_slider_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_subscreen_slider_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_subscreen_slider_widget@@@@0Vc_cui_object_property_table@@A"
+void c_subscreen_slider_widget::do_update(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_update(update_context);
 
-// public: c_subscreen_slider_widget::c_subscreen_slider_widget(void);
-// public: void c_subscreen_widget::set_max_subscreen_count(long);
-// merged_84B95870;
-// public: virtual c_subscreen_slider_widget::~c_subscreen_slider_widget(void);
-// public: bool c_subscreen_slider_widget::set_initial_screen_reference(struct s_tag_reference const *);
-// protected: virtual void c_subscreen_slider_widget::do_update(class c_cui_update_context *);
-// class c_cui_container_widget * cui_screen_get_root_container(class c_cui_screen_widget *);
-// protected: virtual void c_subscreen_slider_widget::do_initialize(class c_cui_update_context *);
-// protected: virtual void c_subscreen_slider_widget::do_set_subscreen(class c_cui_screen_widget *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_subscreen_slider_widget>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_subscreen_slider_widget, struct s_tag_reference const *, struct s_tag_reference const *& (c_subscreen_slider_widget::get_initial_screen_reference::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: struct s_tag_reference const * c_subscreen_slider_widget::get_initial_screen_reference(void) const;
-// bool cui_try_set_scalar_property_by_const_pointer<class c_subscreen_slider_widget, struct s_tag_reference, bool & (c_subscreen_slider_widget::set_initial_screen_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_initial_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_subscreen_slider_widget::get_initial_transition_in_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_subscreen_slider_widget, class c_cui_string_id, void & (c_subscreen_slider_widget::set_initial_transition_in_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_subscreen_slider_widget::set_initial_transition_in_animation_name(class c_cui_string_id);
-// ??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_left_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_subscreen_slider_widget::get_on_slide_left_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_subscreen_slider_widget, class c_cui_string_id, void & (c_subscreen_slider_widget::set_on_slide_left_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_subscreen_slider_widget::set_on_slide_left_animation_name(class c_cui_string_id);
-// ??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_right_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_subscreen_slider_widget::get_on_slide_right_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_subscreen_slider_widget, class c_cui_string_id, void & (c_subscreen_slider_widget::set_on_slide_right_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_subscreen_slider_widget::set_on_slide_right_animation_name(class c_cui_string_id);
-// class c_cui_component * cui_component_create<class c_subscreen_slider_widget>(void);
+    float total_width = 0.0f;
+    {
+        c_cui_screen_widget * child_screen = cui_static_cast<c_cui_screen_widget *>(get_first_child());
+        while (child_screen != 0)
+        {
+            total_width += cui_screen_get_root_container(child_screen)->get_width();
+            child_screen = cui_static_cast<c_cui_screen_widget *>(child_screen->get_next_child(child_screen));
+        }
+    }
 
-//public: c_subscreen_slider_widget::c_subscreen_slider_widget(void)
-//{
-//    mangled_ppc("??0c_subscreen_slider_widget@@QAA@XZ");
-//};
+    m_next_subscreen_offset = (total_width < get_width()) ? 0.0f : (get_width() - total_width);
 
-//public: void c_subscreen_widget::set_max_subscreen_count(long)
-//{
-//    mangled_ppc("?set_max_subscreen_count@c_subscreen_widget@@QAAXJ@Z");
-//};
+    {
+        c_cui_screen_widget * current_screen = cui_static_cast<c_cui_screen_widget *>(get_first_child());
+        while (current_screen != 0)
+        {
+            c_cui_container_widget * root_container = cui_screen_get_root_container(current_screen);
+            root_container->set_left(m_next_subscreen_offset);
+            m_next_subscreen_offset += root_container->get_width();
+            current_screen = cui_static_cast<c_cui_screen_widget *>(current_screen->get_next_child(current_screen));
+        }
+    }
 
-//merged_84B95870
-//{
-//    mangled_ppc("merged_84B95870");
-//};
+    c_cui_screen_widget * active_subscreen = get_active_subscreen();
+    if (active_subscreen != m_last_active_subscreen)
+    {
+        if (active_subscreen != 0)
+        {
+            c_cui_widget * focused_widget = active_subscreen->get_focused_widget();
+            if (animation_enabled() &&
+                active_subscreen->get_next_sibling() != 0 &&
+                m_on_slide_right_animation_name != k_invalid_animation_name &&
+                m_on_slide_right_animation_name != 0)
+            {
+                cui_component_stop_animation(active_subscreen, m_on_slide_left_animation_name, true);
+                cui_component_start_animation(active_subscreen, m_on_slide_right_animation_name, true, true, true);
+            }
+            if (focused_widget != 0)
+            {
+                focused_widget->set_focused(true);
+            }
+        }
+        m_last_active_subscreen = active_subscreen;
+    }
 
-//public: virtual c_subscreen_slider_widget::~c_subscreen_slider_widget(void)
-//{
-//    mangled_ppc("??1c_subscreen_slider_widget@@UAA@XZ");
-//};
+    update_subscreens(update_context);
+    update_focus(update_context);
+}
 
-//public: bool c_subscreen_slider_widget::set_initial_screen_reference(struct s_tag_reference const *)
-//{
-//    mangled_ppc("?set_initial_screen_reference@c_subscreen_slider_widget@@QAA_NPBUs_tag_reference@@@Z");
-//};
+void c_subscreen_slider_widget::do_set_subscreen(c_cui_screen_widget * subscreen)
+{
+    if (animation_enabled())
+    {
+        for (c_cui_screen_widget * child_screen = cui_static_cast<c_cui_screen_widget *>(get_last_child());
+            child_screen != 0;
+            child_screen = cui_static_cast<c_cui_screen_widget *>(child_screen->get_prev_sibling()))
+        {
+            c_cui_widget * focused_widget = child_screen->get_focused_widget();
+            if (m_on_slide_left_animation_name != k_invalid_animation_name &&
+                m_on_slide_left_animation_name != 0)
+            {
+                cui_component_stop_animation(child_screen, m_on_slide_right_animation_name, true);
+                cui_component_start_animation(child_screen, m_on_slide_left_animation_name, true, false, true);
+            }
+            if (focused_widget != 0)
+            {
+                focused_widget->set_focused(false);
+            }
+        }
+    }
 
-//protected: virtual void c_subscreen_slider_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_subscreen_slider_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//class c_cui_container_widget * cui_screen_get_root_container(class c_cui_screen_widget *)
-//{
-//    mangled_ppc("?cui_screen_get_root_container@@YAPAVc_cui_container_widget@@PAVc_cui_screen_widget@@@Z");
-//};
-
-//protected: virtual void c_subscreen_slider_widget::do_initialize(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_initialize@c_subscreen_slider_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: virtual void c_subscreen_slider_widget::do_set_subscreen(class c_cui_screen_widget *)
-//{
-//    mangled_ppc("?do_set_subscreen@c_subscreen_slider_widget@@MAAXPAVc_cui_screen_widget@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_subscreen_slider_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_subscreen_slider_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_subscreen_slider_widget, struct s_tag_reference const *, struct s_tag_reference const *& (c_subscreen_slider_widget::get_initial_screen_reference::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@PBUs_tag_reference@@$1?get_initial_screen_reference@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_tag_reference const * c_subscreen_slider_widget::get_initial_screen_reference(void) const
-//{
-//    mangled_ppc("?get_initial_screen_reference@c_subscreen_slider_widget@@QBAPBUs_tag_reference@@XZ");
-//};
-
-//bool cui_try_set_scalar_property_by_const_pointer<class c_subscreen_slider_widget, struct s_tag_reference, bool & (c_subscreen_slider_widget::set_initial_screen_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_const_pointer@Vc_subscreen_slider_widget@@Us_tag_reference@@$1?set_initial_screen_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_initial_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_initial_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_subscreen_slider_widget::get_initial_transition_in_animation_name(void) const
-//{
-//    mangled_ppc("?get_initial_transition_in_animation_name@c_subscreen_slider_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_subscreen_slider_widget, class c_cui_string_id, void & (c_subscreen_slider_widget::set_initial_transition_in_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?set_initial_transition_in_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_subscreen_slider_widget::set_initial_transition_in_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_initial_transition_in_animation_name@c_subscreen_slider_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_left_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_left_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_subscreen_slider_widget::get_on_slide_left_animation_name(void) const
-//{
-//    mangled_ppc("?get_on_slide_left_animation_name@c_subscreen_slider_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_subscreen_slider_widget, class c_cui_string_id, void & (c_subscreen_slider_widget::set_on_slide_left_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?set_on_slide_left_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_subscreen_slider_widget::set_on_slide_left_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_on_slide_left_animation_name@c_subscreen_slider_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_right_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_right_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_subscreen_slider_widget::get_on_slide_right_animation_name(void) const
-//{
-//    mangled_ppc("?get_on_slide_right_animation_name@c_subscreen_slider_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_subscreen_slider_widget, class c_cui_string_id, void & (c_subscreen_slider_widget::set_on_slide_right_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?set_on_slide_right_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_subscreen_slider_widget::set_on_slide_right_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_on_slide_right_animation_name@c_subscreen_slider_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_subscreen_slider_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_subscreen_slider_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
+    m_last_active_subscreen = 0;
+    cui_screen_get_root_container(subscreen)->set_left(m_next_subscreen_offset);
+    add_child(subscreen);
+}

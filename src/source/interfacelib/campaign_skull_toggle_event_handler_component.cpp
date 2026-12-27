@@ -2,117 +2,95 @@
 
 #include "interfacelib\campaign_skull_toggle_event_handler_component.h"
 
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_campaign_skull_toggle_event_handler_component_type_name = 0x0010001A,
+    k_campaign_skull_toggle_event_handler_component_category = 13,
+
+    k_property_skull_type = 0x000E05BF
+};
 
 /* ---------- definitions */
 
+typedef c_enum<e_game_skulls, char, NONE, k_game_skulls_count> t_game_skull_enum;
+
 /* ---------- prototypes */
+
+extern c_flags<e_game_skulls, unsigned long, k_game_skulls_count> user_interface_squad_get_active_skulls(void);
+extern bool user_interface_squad_set_active_skulls(
+    c_flags<e_game_skulls, unsigned long, k_game_skulls_count> active_skulls,
+    bool propagate);
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_campaign_skull_toggle_event_handler_component_properties[] =
+{
+    {
+        { k_property_skull_type, _cui_property_type_long, 3, &g_game_skull_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_campaign_skull_toggle_event_handler_component, t_game_skull_enum, &c_campaign_skull_toggle_event_handler_component::get_skull_type>,
+        cui_set_scalar_property_by_value<c_campaign_skull_toggle_event_handler_component, t_game_skull_enum, &c_campaign_skull_toggle_event_handler_component::set_skull_type>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_campaign_skull_toggle_event_handler_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_campaign_skull_toggle_event_handler_component_type_name,
+    k_campaign_skull_toggle_event_handler_component_category,
+    cui_component_create<c_campaign_skull_toggle_event_handler_component>,
+    cui_component_clone<c_campaign_skull_toggle_event_handler_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_campaign_skull_toggle_event_handler_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_campaign_skull_toggle_event_handler_component_properties,
+    sizeof(g_campaign_skull_toggle_event_handler_component_properties) / sizeof(g_campaign_skull_toggle_event_handler_component_properties[0]));
+
 /* ---------- public code */
+
+c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_campaign_skull_toggle_event_handler_component>::get(),
+        c_cui_class_property_table<c_campaign_skull_toggle_event_handler_component>::get_instance()),
+    m_skull_type(static_cast<e_game_skulls>(NONE))
+{
+}
+
+c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(
+    c_campaign_skull_toggle_event_handler_component const & other) :
+    c_event_handler_component(other),
+    m_skull_type(other.m_skull_type)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_event_handler_component(description, property_table),
+    m_skull_type(static_cast<e_game_skulls>(NONE))
+{
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_campaign_skull_toggle_event_handler_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_campaign_skull_toggle_event_handler_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_campaign_skull_toggle_event_handler_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_campaign_skull_toggle_event_handler_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(void);
-// merged_84A59F90;
-// public: virtual c_campaign_skull_toggle_event_handler_component::~c_campaign_skull_toggle_event_handler_component(void);
-// protected: c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(struct s_cui_component_description const *, class c_cui_object_property_table *);
-// protected: virtual void c_campaign_skull_toggle_event_handler_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_campaign_skull_toggle_event_handler_component>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_campaign_skull_toggle_event_handler_component@@V?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@$1?get_skull_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver> c_campaign_skull_toggle_event_handler_component::get_skull_type(void) const;
-// bool cui_set_scalar_property_by_value<class c_campaign_skull_toggle_event_handler_component, class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>, void & (c_campaign_skull_toggle_event_handler_component::set_skull_type::*)(class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_campaign_skull_toggle_event_handler_component::set_skull_type(class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>);
-// public: void c_flags_no_init<enum e_game_skulls, unsigned long, 17, struct s_default_enum_string_resolver>::toggle(enum e_game_skulls);
-// bool cui_property_value_get<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>::in_range(void) const;
-// class c_cui_component * cui_component_create<class c_campaign_skull_toggle_event_handler_component>(void);
-// class c_cui_component * cui_component_clone<class c_campaign_skull_toggle_event_handler_component>(class c_cui_component const *);
-// public: c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(class c_campaign_skull_toggle_event_handler_component const &);
-
-//public: c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(void)
-//{
-//    mangled_ppc("??0c_campaign_skull_toggle_event_handler_component@@QAA@XZ");
-//};
-
-//merged_84A59F90
-//{
-//    mangled_ppc("merged_84A59F90");
-//};
-
-//public: virtual c_campaign_skull_toggle_event_handler_component::~c_campaign_skull_toggle_event_handler_component(void)
-//{
-//    mangled_ppc("??1c_campaign_skull_toggle_event_handler_component@@UAA@XZ");
-//};
-
-//protected: c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(struct s_cui_component_description const *, class c_cui_object_property_table *)
-//{
-//    mangled_ppc("??0c_campaign_skull_toggle_event_handler_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z");
-//};
-
-//protected: virtual void c_campaign_skull_toggle_event_handler_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_campaign_skull_toggle_event_handler_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_campaign_skull_toggle_event_handler_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_campaign_skull_toggle_event_handler_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_campaign_skull_toggle_event_handler_component@@V?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@$1?get_skull_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_campaign_skull_toggle_event_handler_component@@V?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@$1?get_skull_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver> c_campaign_skull_toggle_event_handler_component::get_skull_type(void) const
-//{
-//    mangled_ppc("?get_skull_type@c_campaign_skull_toggle_event_handler_component@@QBA?AV?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_campaign_skull_toggle_event_handler_component, class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>, void & (c_campaign_skull_toggle_event_handler_component::set_skull_type::*)(class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_campaign_skull_toggle_event_handler_component@@V?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@$1?set_skull_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_campaign_skull_toggle_event_handler_component::set_skull_type(class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_skull_type@c_campaign_skull_toggle_event_handler_component@@QAAXV?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_flags_no_init<enum e_game_skulls, unsigned long, 17, struct s_default_enum_string_resolver>::toggle(enum e_game_skulls)
-//{
-//    mangled_ppc("?toggle@?$c_flags_no_init@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@QAAXW4e_game_skulls@@@Z");
-//};
-
-//bool cui_property_value_get<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_campaign_skull_toggle_event_handler_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_campaign_skull_toggle_event_handler_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_campaign_skull_toggle_event_handler_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_campaign_skull_toggle_event_handler_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_campaign_skull_toggle_event_handler_component::c_campaign_skull_toggle_event_handler_component(class c_campaign_skull_toggle_event_handler_component const &)
-//{
-//    mangled_ppc("??0c_campaign_skull_toggle_event_handler_component@@QAA@ABV0@@Z");
-//};
-
+void c_campaign_skull_toggle_event_handler_component::do_handle_event(
+    c_cui_update_context * update_context,
+    c_event_component * event)
+{
+    if (m_skull_type >= _skull_iron && m_skull_type < k_game_skulls_count)
+    {
+        c_flags<e_game_skulls, unsigned long, k_game_skulls_count> active_skulls;
+        active_skulls = user_interface_squad_get_active_skulls();
+        active_skulls.toggle(m_skull_type);
+        user_interface_squad_set_active_skulls(active_skulls, true);
+    }
+}

@@ -19,6 +19,24 @@ public:
     ~c_online_file_catalog_listing(void);
     bool start_download(void);
 
+
+    void set_user_xuid(unsigned __int64 user_xuid)
+    {
+        m_user_xuid = user_xuid;
+    }
+    unsigned __int64 get_user_xuid(void) const
+    {
+        return m_user_xuid;
+    }
+    void set_share_id(unsigned __int64 share_id)
+    {
+        m_share_id = share_id;
+    }
+    unsigned __int64 get_share_id(void) const
+    {
+        return m_share_id;
+    }
+
 private:
     static unsigned int const k_response_buffer_size = 16661;
 

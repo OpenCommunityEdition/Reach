@@ -18,6 +18,8 @@ public:
     {
         _collision_bsp_reference_type_collision = 0,
         _collision_bsp_reference_type_render = 1,
+        _collision_bsp_reference_type_collision_render = 2,
+        _collision_bsp_reference_type_cookie_cutter = 3,
     };
 
     c_collision_bsp_reference(structure_bsp const * bsp, long instance_index, e_collision_bsp_reference_type reference_type);
@@ -25,6 +27,10 @@ public:
     c_collision_bsp_reference(structure_bsp const * bsp);
     c_collision_bsp_reference(collision_model_bsp const * bsp);
     c_collision_bsp_reference(s_structure_bsp_resources const * resources);
+    c_collision_bsp_reference(s_structure_bsp_resources const * resources, long instance_definition_index, e_collision_bsp_reference_type reference_type);
+    long get_leaf_count(void) const;
+    long get_bsp2d_reference_count(void) const;
+    long get_bsp2d_node_count(void) const;
     c_bsp3d_reference get_bsp3d_reference(void) const;
     long get_surface_count(void) const;
     long get_vertex_count(void) const;
@@ -34,6 +40,10 @@ public:
     bool is_small(void) const;
     collision_bsp const * get_small_bsp(void) const;
     large_collision_bsp const * get_large_bsp(void) const;
+private:
+    void initialize(s_structure_bsp_resources const * resources);
+    void initialize(s_structure_bsp_resources const * resources, long instance_definition_index, e_collision_bsp_reference_type reference_type);
+public:
 
     void const * m_bsp;
     long m_reference_type;

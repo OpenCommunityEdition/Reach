@@ -109,6 +109,7 @@ class c_structure_bsp_resource_interface
 {
 public:
     s_structure_bsp_resources * get_resources(void) const;
+    bool are_resources_valid(void) const;
 
 private:
     s_tag_block m_raw_resources;

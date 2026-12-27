@@ -1,0 +1,213 @@
+{
+  "cluster": "editor_stubs",
+  "description": "Wave 15 Batch 22 (7.0 MiB Milestone \u2014 hs_function 368KB + 8 IDA-cached TUs!): source/omaha/editor/editor_stubs.cpp (29 funcs, 272B .text)",
+  "tus": [
+    "src/source/omaha/editor/editor_stubs.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "game_in_editor",
+      "symbol": "?game_in_editor@@YA_NXZ",
+      "rva": "0x82640020",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "game_in_editor_player_simulation",
+      "symbol": "?game_in_editor_player_simulation@@YA_NXZ",
+      "rva": "0x82640028",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_using_wpf_rendering",
+      "symbol": "?editor_using_wpf_rendering@@YA_NXZ",
+      "rva": "0x82640030",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_should_render_object",
+      "symbol": "?editor_should_render_object@@YA_NJ@Z",
+      "rva": "0x82640038",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_should_render_transparent_geometry",
+      "symbol": "?editor_should_render_transparent_geometry@@YA_NXZ",
+      "rva": "0x82640048",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_initialize",
+      "symbol": "?editor_initialize@@YAXXZ",
+      "rva": "0x82640050",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_dispose",
+      "symbol": "?editor_dispose@@YAXXZ",
+      "rva": "0x82640058",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_initialize_for_new_map",
+      "symbol": "?editor_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82640060",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_dispose_from_old_map",
+      "symbol": "?editor_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82640068",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_initialize_for_new_structure_bsp",
+      "symbol": "?editor_initialize_for_new_structure_bsp@@YAXK@Z",
+      "rva": "0x82640070",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_dispose_from_old_structure_bsp",
+      "symbol": "?editor_dispose_from_old_structure_bsp@@YAXK@Z",
+      "rva": "0x82640078",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_switch_zone_set",
+      "symbol": "?editor_switch_zone_set@@YA_NJ@Z",
+      "rva": "0x82640080",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_update",
+      "symbol": "?editor_update@@YAXXZ",
+      "rva": "0x826400A8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_orphan_object",
+      "symbol": "?editor_orphan_object@@YAXW4e_object_type@@J@Z",
+      "rva": "0x826400B0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_register_new_object",
+      "symbol": "?editor_register_new_object@@YAXW4e_object_type@@JJ@Z",
+      "rva": "0x826400C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_prepare_for_tag_reload",
+      "symbol": "?editor_prepare_for_tag_reload@@YAX_N@Z",
+      "rva": "0x826400D0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_handle_tag_reload",
+      "symbol": "?editor_handle_tag_reload@@YAX_N@Z",
+      "rva": "0x826400D8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_reset_script_referenced_blocks",
+      "symbol": "?editor_reset_script_referenced_blocks@@YAXXZ",
+      "rva": "0x826400E0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_register_script_referenced_block",
+      "symbol": "?editor_register_script_referenced_block@@YAXPAUs_tag_block@@@Z",
+      "rva": "0x826400E8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_flag_new",
+      "symbol": "?editor_flag_new@@YAXPBD0PBTreal_point3d@@@Z",
+      "rva": "0x826400F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_should_resolve_block_references",
+      "symbol": "?editor_should_resolve_block_references@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x82640100",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_should_resolve_tag_reference",
+      "symbol": "?editor_should_resolve_tag_reference@@YA_NPBUs_tag_field@@@Z",
+      "rva": "0x82640110",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_save_progress",
+      "symbol": "?editor_save_progress@@YAXXZ",
+      "rva": "0x82640120",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_get_cluster_color",
+      "symbol": "?editor_get_cluster_color@@YAXPBUs_cluster_reference@@PATargb_color@@@Z",
+      "rva": "0x82640128",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_input_inhibited",
+      "symbol": "?editor_input_inhibited@@YA_NXZ",
+      "rva": "0x82640138",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_add_output_window_category",
+      "symbol": "?editor_add_output_window_category@@YAXPBD@Z",
+      "rva": "0x82640140",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_remove_output_window_category",
+      "symbol": "?editor_remove_output_window_category@@YAXPBD@Z",
+      "rva": "0x82640148",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_list_output_window_categories",
+      "symbol": "?editor_list_output_window_categories@@YAXXZ",
+      "rva": "0x82640150",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    },
+    {
+      "name": "editor_show_pregame_progress",
+      "symbol": "?editor_show_pregame_progress@@YAXW4e_main_pregame_frame@@PB_W@Z",
+      "rva": "0x82640158",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/editor/editor_stubs.cpp"
+    }
+  ]
+}

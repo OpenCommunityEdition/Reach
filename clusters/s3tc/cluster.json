@@ -1,0 +1,171 @@
+{
+  "cluster": "s3tc",
+  "description": "Wave 15 Batch 22 (7.0 MiB Milestone \u2014 hs_function 368KB + 8 IDA-cached TUs!): source/omaha/bitmaps/s3tc/s3tc.cpp (23 funcs, 12984B .text)",
+  "tus": [
+    "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "EncodeBlockRGB@HaloS3TC",
+      "symbol": "?EncodeBlockRGB@HaloS3TC@@YAXQAUS3TC_COLOR@1@PAUS3TCBlockRGB@1@@Z",
+      "rva": "0x8341E2B8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "EncodeBlockRGBColorKey@HaloS3TC",
+      "symbol": "?EncodeBlockRGBColorKey@HaloS3TC@@YAXQAUS3TC_COLOR@1@PAUS3TCBlockRGB@1@E@Z",
+      "rva": "0x8341E2F0",
+      "size_bytes": 3468,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "ColorToFcolor@HaloS3TC",
+      "symbol": "?ColorToFcolor@HaloS3TC@@YAXPBUS3TC_COLOR@1@PAUFCOLOR@1@@Z",
+      "rva": "0x8341F080",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "Square3x3@HaloS3TC",
+      "symbol": "?Square3x3@HaloS3TC@@YAXQAY02M0@Z",
+      "rva": "0x8341F108",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "Quantize@HaloS3TC",
+      "symbol": "?Quantize@HaloS3TC@@YAXPAUFCOLOR@1@0PAUS3TCBlockRGB@1@H@Z",
+      "rva": "0x8341F2E0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "FcolorToColor@HaloS3TC",
+      "symbol": "?FcolorToColor@HaloS3TC@@YAXPBUFCOLOR@1@PAUS3TC_COLOR@1@@Z",
+      "rva": "0x8341F3E8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "ColorToRGB@HaloS3TC",
+      "symbol": "?ColorToRGB@HaloS3TC@@YAXPBUS3TC_COLOR@1@PAG@Z",
+      "rva": "0x8341F470",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "RGBToColor@HaloS3TC",
+      "symbol": "?RGBToColor@HaloS3TC@@YAXPBGPAUS3TC_COLOR@1@@Z",
+      "rva": "0x8341F530",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "ClipExtrema@HaloS3TC",
+      "symbol": "?ClipExtrema@HaloS3TC@@YAXPAUFCOLOR@1@0@Z",
+      "rva": "0x8341F640",
+      "size_bytes": 916,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "AllSame@HaloS3TC",
+      "symbol": "?AllSame@HaloS3TC@@YAXPBUS3TC_COLOR@1@PAUS3TCBlockRGB@1@G@Z",
+      "rva": "0x8341F9D8",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "DecodeBlockRGB@HaloS3TC",
+      "symbol": "?DecodeBlockRGB@HaloS3TC@@YAXPBUS3TCBlockRGB@1@QAUS3TC_COLOR@1@_N@Z",
+      "rva": "0x8341FAF8",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "DecodeBlockRGB__single_pixel@HaloS3TC",
+      "symbol": "?DecodeBlockRGB__single_pixel@HaloS3TC@@YAXPBUS3TCBlockRGB@1@PAUS3TC_COLOR@1@FF_N@Z",
+      "rva": "0x8341FDD8",
+      "size_bytes": 812,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "EncodeBlockAlpha4@HaloS3TC",
+      "symbol": "?EncodeBlockAlpha4@HaloS3TC@@YAXQAUS3TC_COLOR@1@PAUS3TCBlockAlpha4@1@@Z",
+      "rva": "0x83420108",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "DecodeBlockAlpha4@HaloS3TC",
+      "symbol": "?DecodeBlockAlpha4@HaloS3TC@@YAXPBUS3TCBlockAlpha4@1@QAUS3TC_COLOR@1@@Z",
+      "rva": "0x834201F8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "decode_xenon_dxt3a_block_single_pixel@HaloS3TC",
+      "symbol": "?decode_xenon_dxt3a_block_single_pixel@HaloS3TC@@YAJPBUS3TCBlockAlpha4@1@FF@Z",
+      "rva": "0x834202E0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "DecodeBlockAlpha4__single_pixel@HaloS3TC",
+      "symbol": "?DecodeBlockAlpha4__single_pixel@HaloS3TC@@YAXPBUS3TCBlockAlpha4@1@PAUS3TC_COLOR@1@FF@Z",
+      "rva": "0x83420330",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "EncodeBlockAlpha3@HaloS3TC",
+      "symbol": "?EncodeBlockAlpha3@HaloS3TC@@YAXQAUS3TC_COLOR@1@PAUS3TCBlockAlpha3@1@@Z",
+      "rva": "0x834203C8",
+      "size_bytes": 1184,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "DecodeBlockAlpha3@HaloS3TC",
+      "symbol": "?DecodeBlockAlpha3@HaloS3TC@@YAXPBUS3TCBlockAlpha3@1@QAUS3TC_COLOR@1@@Z",
+      "rva": "0x83420868",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "DecodeBlockAlpha3__single_pixel@HaloS3TC",
+      "symbol": "?DecodeBlockAlpha3__single_pixel@HaloS3TC@@YAXPBUS3TCBlockAlpha3@1@PAUS3TC_COLOR@1@FF@Z",
+      "rva": "0x83420B30",
+      "size_bytes": 756,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "DecodeBlockDXT5A__single_pixel@HaloS3TC",
+      "symbol": "?DecodeBlockDXT5A__single_pixel@HaloS3TC@@YAXPBUS3TCBlockDXT5A@1@PAUS3TC_COLOR@1@FF@Z",
+      "rva": "0x83420E28",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "decode_xenon_dxt5a_block_single_pixel_slow@HaloS3TC",
+      "symbol": "?decode_xenon_dxt5a_block_single_pixel_slow@HaloS3TC@@YAJQAEJJ@Z",
+      "rva": "0x834210F0",
+      "size_bytes": 612,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "decode_xenon_dxt5a_block_single_pixel@HaloS3TC",
+      "symbol": "?decode_xenon_dxt5a_block_single_pixel@HaloS3TC@@YAJQAEJJ@Z",
+      "rva": "0x83421358",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    },
+    {
+      "name": "swap_bits_mask_shift@HaloS3TC",
+      "symbol": "?swap_bits_mask_shift@HaloS3TC@@YA_K_K0J@Z",
+      "rva": "0x83421550",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/bitmaps/s3tc/s3tc.cpp"
+    }
+  ]
+}

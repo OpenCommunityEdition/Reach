@@ -57,10 +57,22 @@ struct large_collision_surface
 
 struct collision_bsp : public bsp3d
 {
+    s_tag_block leaves;
+    s_tag_block bsp2d_references;
+    s_tag_block bsp2d_nodes;
+    s_tag_block surfaces;
+    s_tag_block edges;
+    s_tag_block vertices;
 };
 
 struct large_collision_bsp : public large_bsp3d
 {
+    s_tag_block leaves;
+    s_tag_block bsp2d_references;
+    s_tag_block bsp2d_nodes;
+    s_tag_block surfaces;
+    s_tag_block edges;
+    s_tag_block vertices;
 };
 
 struct collision_bsp_test_sphere_result

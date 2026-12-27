@@ -1,0 +1,279 @@
+{
+  "cluster": "file_browser_remote_search_data",
+  "description": "Wave 15 Batch 22 (7.0 MiB Milestone \u2014 hs_function 368KB + 8 IDA-cached TUs!): source/omaha/interface/components/file_browser_remote_search_data.cpp (38 funcs, 6884B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/file_browser_remote_search_data.h",
+    "src/source/omaha/networking/online/files/online_file_megalo_categories.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_file_browser_remote_search_data",
+      "symbol": "??0c_file_browser_remote_search_data@@QAA@XZ",
+      "rva": "0x84BD4158",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "0s_request_data@c_file_browser_remote_search_data",
+      "symbol": "??0s_request_data@c_file_browser_remote_search_data@@QAA@XZ",
+      "rva": "0x84BD4208",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "0s_search_summary_listing_downloader@s_request_data@c_file_browser_remote_search_data",
+      "symbol": "??0s_search_summary_listing_downloader@s_request_data@c_file_browser_remote_search_data@@QAA@XZ",
+      "rva": "0x84BD4258",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "0c_online_file_search_summary",
+      "symbol": "??0c_online_file_search_summary@@QAA@XZ",
+      "rva": "0x84BD4288",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "0s_search_listing_downloader@s_request_data@c_file_browser_remote_search_data",
+      "symbol": "??0s_search_listing_downloader@s_request_data@c_file_browser_remote_search_data@@QAA@XZ",
+      "rva": "0x84BD42D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "0c_online_file_search_listing",
+      "symbol": "??0c_online_file_search_listing@@QAA@XZ",
+      "rva": "0x84BD4308",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "0s_megalo_categories_downloader@s_request_data@c_file_browser_remote_search_data",
+      "symbol": "??0s_megalo_categories_downloader@s_request_data@c_file_browser_remote_search_data@@QAA@XZ",
+      "rva": "0x84BD4368",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "clear_failures@c_file_browser_remote_search_data",
+      "symbol": "?clear_failures@c_file_browser_remote_search_data@@QAAXXZ",
+      "rva": "0x84BD4398",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "request_search_summary_listing_entry@c_file_browser_remote_search_data",
+      "symbol": "?request_search_summary_listing_entry@c_file_browser_remote_search_data@@QAA_N_KPBUs_online_file_search_query@@@Z",
+      "rva": "0x84BD4408",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "set_user_xuid@c_online_file_search_summary",
+      "symbol": "?set_user_xuid@c_online_file_search_summary@@QAAX_K@Z",
+      "rva": "0x84BD44B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "set_query@c_online_file_search_summary",
+      "symbol": "?set_query@c_online_file_search_summary@@QAAXPBUs_online_file_search_query@@@Z",
+      "rva": "0x84BD44D0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "request_search_listing_entry@c_file_browser_remote_search_data",
+      "symbol": "?request_search_listing_entry@c_file_browser_remote_search_data@@QAA_N_KPBUs_online_file_search_query@@JW4e_content_item_category@@@Z",
+      "rva": "0x84BD4550",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "set_user_xuid@c_online_file_search_listing",
+      "symbol": "?set_user_xuid@c_online_file_search_listing@@QAAX_K@Z",
+      "rva": "0x84BD4660",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "set_query@c_online_file_search_listing",
+      "symbol": "?set_query@c_online_file_search_listing@@QAAXPBUs_online_file_search_query@@@Z",
+      "rva": "0x84BD4678",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "set_page_index@c_online_file_search_listing",
+      "symbol": "?set_page_index@c_online_file_search_listing@@QAAXJ@Z",
+      "rva": "0x84BD46F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "request_megalo_categories@c_file_browser_remote_search_data",
+      "symbol": "?request_megalo_categories@c_file_browser_remote_search_data@@QAA_NXZ",
+      "rva": "0x84BD4710",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_search_summary_listing_entry@c_file_browser_remote_search_data",
+      "symbol": "?get_search_summary_listing_entry@c_file_browser_remote_search_data@@QBA?AW4e_file_browser_result@@_KPBUs_online_file_search_query@@PAPBUs_online_file_summary_listing_entry@@@Z",
+      "rva": "0x84BD4730",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_user_xuid@c_online_file_search_summary",
+      "symbol": "?get_user_xuid@c_online_file_search_summary@@QBA_KXZ",
+      "rva": "0x84BD4910",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_query@c_online_file_search_summary",
+      "symbol": "?get_query@c_online_file_search_summary@@QBAPBUs_online_file_search_query@@XZ",
+      "rva": "0x84BD4920",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_search_listing_entry@c_file_browser_remote_search_data",
+      "symbol": "?get_search_listing_entry@c_file_browser_remote_search_data@@QBA?AW4e_file_browser_result@@_KPBUs_online_file_search_query@@JW4e_content_item_category@@PAPBUs_online_file_search_listing@@@Z",
+      "rva": "0x84BD4930",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_user_xuid@c_online_file_search_listing",
+      "symbol": "?get_user_xuid@c_online_file_search_listing@@QBA_KXZ",
+      "rva": "0x84BD4B88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_query@c_online_file_search_listing",
+      "symbol": "?get_query@c_online_file_search_listing@@QBAPBUs_online_file_search_query@@XZ",
+      "rva": "0x84BD4B98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_page_index@c_online_file_search_listing",
+      "symbol": "?get_page_index@c_online_file_search_listing@@QBAJXZ",
+      "rva": "0x84BD4BA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_megalo_categories_count@c_file_browser_remote_search_data",
+      "symbol": "?get_megalo_categories_count@c_file_browser_remote_search_data@@QBA?AW4e_file_browser_result@@PAJ@Z",
+      "rva": "0x84BD4BB8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_count@c_online_file_megalo_categories",
+      "symbol": "?get_count@c_online_file_megalo_categories@@QBAIXZ",
+      "rva": "0x84BD4C78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_megalo_category_entry@c_file_browser_remote_search_data",
+      "symbol": "?get_megalo_category_entry@c_file_browser_remote_search_data@@QBA?AW4e_file_browser_result@@JPAPBUs_online_file_megalo_category@@@Z",
+      "rva": "0x84BD4CB0",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get@c_online_file_megalo_categories",
+      "symbol": "?get@c_online_file_megalo_categories@@QBAPBUs_online_file_megalo_category@@I@Z",
+      "rva": "0x84BD4E20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "update@c_file_browser_remote_search_data",
+      "symbol": "?update@c_file_browser_remote_search_data@@QAAXW4e_controller_index@@J@Z",
+      "rva": "0x84BD4EC0",
+      "size_bytes": 1228,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "get_download_status@c_online_file_megalo_categories",
+      "symbol": "?get_download_status@c_online_file_megalo_categories@@QAA?AW4e_download_status@@XZ",
+      "rva": "0x84BD5390",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850FFAA8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850FFB48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850FFB78",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850FFD58",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850FFD70",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x851000F0",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85100220",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85100238",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x851002A8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_browser_remote_search_data.cpp"
+    }
+  ]
+}

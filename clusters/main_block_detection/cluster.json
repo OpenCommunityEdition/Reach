@@ -1,0 +1,173 @@
+{
+  "cluster": "main_block_detection",
+  "description": "Wave 15 Batch 22 (7.0 MiB Milestone \u2014 hs_function 368KB + 8 IDA-cached TUs!): source/omaha/main/main_block_detection.cpp (23 funcs, 2456B .text)",
+  "tus": [
+    "src/source/omaha/main/main_block_detection.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/main/main_block_detection.h"
+  ],
+  "functions": [
+    {
+      "name": "block_detection_thread_main",
+      "symbol": "?block_detection_thread_main@@YAKPAX@Z",
+      "rva": "0x82D527E0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x82D529C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x82D529F0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x82D52A40",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x82D52A60",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "block_detection_initialize",
+      "symbol": "?block_detection_initialize@@YAXXZ",
+      "rva": "0x82D52A78",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "block_detection_dispose",
+      "symbol": "?block_detection_dispose@@YAXXZ",
+      "rva": "0x82D52B00",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "block_detection_configure",
+      "symbol": "?block_detection_configure@@YAXW4e_block_detection_type@@_N1J@Z",
+      "rva": "0x82D52B60",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "block_detection_notify_unblocked",
+      "symbol": "?block_detection_notify_unblocked@@YAJW4e_block_detection_type@@@Z",
+      "rva": "0x82D52C10",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "block_detection_suspend",
+      "symbol": "?block_detection_suspend@@YAXW4e_block_detection_type@@@Z",
+      "rva": "0x82D52CE0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "block_detection_resume",
+      "symbol": "?block_detection_resume@@YAXW4e_block_detection_type@@@Z",
+      "rva": "0x82D52DB0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "0c_block_detection_globals_accessor",
+      "symbol": "??0c_block_detection_globals_accessor@@QAA@XZ",
+      "rva": "0x82D52E98",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "1c_block_detection_globals_accessor",
+      "symbol": "??1c_block_detection_globals_accessor@@QAA@XZ",
+      "rva": "0x82D52EE0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "Cc_block_detection_globals_accessor",
+      "symbol": "??Cc_block_detection_globals_accessor@@QBAPBUs_block_detection_globals@@XZ",
+      "rva": "0x82D52F28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "Cc_block_detection_globals_accessor",
+      "symbol": "??Cc_block_detection_globals_accessor@@QAAPAUs_block_detection_globals@@XZ",
+      "rva": "0x82D52F38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "block_detection_is_debugger_present_internal",
+      "symbol": "?block_detection_is_debugger_present_internal@@YA_NXZ",
+      "rva": "0x82D52F48",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_block_detection_type_data",
+      "symbol": "??$?AJ@?$s_static_array@Us_block_detection_type_data@@$01@@QAAAAUs_block_detection_type_data@@J@Z",
+      "rva": "0x82D52F88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "$?AW4e_block_detection_type",
+      "symbol": "??$?AW4e_block_detection_type@@@?$s_static_array@Us_block_detection_type_data@@$01@@QAAAAUs_block_detection_type_data@@W4e_block_detection_type@@@Z",
+      "rva": "0x82D53010",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_block_detection_type_data",
+      "symbol": "??$valid@J@?$s_static_array@Us_block_detection_type_data@@$01@@SA_NJ@Z",
+      "rva": "0x82D53098",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "$valid@W4e_block_detection_type",
+      "symbol": "??$valid@W4e_block_detection_type@@@?$s_static_array@Us_block_detection_type_data@@$01@@SA_NW4e_block_detection_type@@@Z",
+      "rva": "0x82D530D8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "0c_block_detection_globals_container",
+      "symbol": "??0c_block_detection_globals_container@@QAA@XZ",
+      "rva": "0x82D53118",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "0s_block_detection_globals",
+      "symbol": "??0s_block_detection_globals@@QAA@XZ",
+      "rva": "0x82D53148",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    },
+    {
+      "name": "__Eblock_detection_globals",
+      "symbol": "??__Eblock_detection_globals@@YAXXZ",
+      "rva": "0x84F432D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/main_block_detection.cpp"
+    }
+  ]
+}

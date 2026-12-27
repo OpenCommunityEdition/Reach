@@ -89,6 +89,14 @@ class c_bsp3d_reference
 {
 public:
     c_bsp3d_reference(void);
+    c_bsp3d_reference(bsp3d const * small_bsp, large_bsp3d const * large_bsp);
+    long get_plane_count(void) const;
+    plane3d const * get_plane_range(long first_plane_index, long plane_count) const;
+    void get_node(long node_index, large_bsp3d_node * node) const;
+    void invalidate(void);
+private:
+    bool is_small(void) const;
+public:
     bool valid(void) const;
     long get_super_node_count(void) const;
     s_bsp3d_kd_super_node const * get_super_node(long super_node_index) const;
@@ -130,6 +138,8 @@ struct s_large_bsp3d_types
     static long bsp3d_child_index_is_node(long child_index);
     static long bsp3d_leaf_index_from_child_index(long child_index);
     static long bsp3d_node_index_from_child_index(long child_index);
+    static long bsp3d_child_index_from_node_index(long node_index);
+    static long bsp3d_child_index_from_leaf_index(long leaf_index);
 };
 
 /* ---------- prototypes */

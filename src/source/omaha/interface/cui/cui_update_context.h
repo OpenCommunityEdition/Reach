@@ -27,6 +27,10 @@ public:
     {
         return m_screen_manager;
     }
+    c_cui_screen_widget * get_screen(void) const
+    {
+        return m_root_screen;
+    }
     c_cui_widget * get_focused_widget(void) const;
     bool transfer_focus(c_cui_widget * widget) const;
     c_cui_screen_widget * load_and_add_screen_by_name(e_window_index window_index, long screen_name, long theme_name) const;

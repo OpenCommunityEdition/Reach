@@ -1,0 +1,132 @@
+{
+  "cluster": "delete_saved_game_component",
+  "description": "Wave 16 Batch 24 (reopened + IDA-cached): source/interfacelib/delete_saved_game_component.cpp (17 funcs, 2984B .text)",
+  "tus": [
+    "src/source/interfacelib/delete_saved_game_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/delete_saved_game_component.h",
+    "src/source/omaha/saved_games/saved_game_files.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_delete_saved_game_component",
+      "symbol": "??0c_delete_saved_game_component@@QAA@XZ",
+      "rva": "0x84A7A7B0",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "merged_84A7A808",
+      "symbol": "merged_84A7A808",
+      "rva": "0x84A7A808",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "1c_delete_saved_game_component",
+      "symbol": "??1c_delete_saved_game_component@@UAA@XZ",
+      "rva": "0x84A7A850",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_delete_saved_game_component",
+      "symbol": "?do_handle_event@c_delete_saved_game_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84A7A878",
+      "size_bytes": 164,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_delete_saved_game_component",
+      "symbol": "??$cui_component_create@Vc_delete_saved_game_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A7A920",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_delete_saved_game_component",
+      "symbol": "??$cui_component_clone@Vc_delete_saved_game_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A7A980",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "0c_delete_saved_game_component",
+      "symbol": "??0c_delete_saved_game_component@@QAA@ABV0@@Z",
+      "rva": "0x84A7A9E8",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85069618",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850696B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850696E8",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850698C8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850698E0",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85069C60",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85069D90",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85069DA8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85069E18",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_delete_saved_game_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_delete_saved_game_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85069EE0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/delete_saved_game_component.cpp"
+    }
+  ]
+}

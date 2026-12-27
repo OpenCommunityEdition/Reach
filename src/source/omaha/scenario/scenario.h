@@ -249,6 +249,11 @@ struct scenario
             unsigned char pad_2D0_to_2DC[0x2DC - 0x2D0];
             s_tag_block named_location_volumes; // 0x2DC
         };
+        struct
+        {
+            unsigned char pad_2D0_to_2E8[0x2E8 - 0x2D0];
+            s_tag_reference airstrike; // 0x2E8
+        };
     };
     s_tag_block enemy_forbid_influence;
     s_tag_block enemy_bias_influence;

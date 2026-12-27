@@ -100,6 +100,7 @@ extern void effects_handle_game_state_after_load(long game_state_proc_flags);
 extern void effects_globals_initialize_from_tags(void);
 extern void effects_handle_tag_changes(void);
 extern long effect_new_from_point_vector(class c_tag_index effect_definition_index, union real_point3d const * point, union vector3d const * up, union vector3d const * forward, e_match_all_markers match_all_markers, e_effect_deterministic deterministic, struct plane3d const * plane, struct s_location const * location);
+extern long effect_new_from_point_vector_damage(c_tag_index effect_definition_index, struct s_damage_reporting_info const & damage_reporting_info, struct s_damage_owner const * damage_owner, union real_point3d const * point, union vector3d const * up, union vector3d const * forward, e_match_all_markers match_all_markers, e_effect_deterministic deterministic, struct plane3d const * plane, struct s_location const * location);
 
 extern void build_common_effect_vectors(real_point3d const * position, vector3d const * direction, vector3d const * normal, s_effect_vector * effect_vectors);
 extern long effect_new_unattached_from_markers_ex(

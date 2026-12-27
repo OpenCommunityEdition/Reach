@@ -22,6 +22,13 @@ enum e_front_emblem_primary_layer
 
 struct s_emblem_library
 {
+    enum e_front_emblem_primary_layer
+    {
+        _front_emblem_primary_layer_foreground,
+        _front_emblem_primary_layer_midground,
+        k_front_emblem_primary_layer_count
+    };
+
     struct s_bitmap
     {
         long name;

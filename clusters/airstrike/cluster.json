@@ -1,0 +1,311 @@
+{
+  "cluster": "airstrike",
+  "description": "Wave 16 Batch 24 (reopened + IDA-cached): source/omaha/items/airstrike.cpp (42 funcs, 8696B .text)",
+  "tus": [
+    "src/source/omaha/items/airstrike.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/effects.h",
+    "src/source/omaha/items/airstrike.h",
+    "src/source/omaha/objects/damage_reporting.h",
+    "src/source/omaha/render/simple_font.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/tag_files/tag_group_series.h"
+  ],
+  "functions": [
+    {
+      "name": "to_string@s_airstrike_battery_state_string_resolver",
+      "symbol": "?to_string@s_airstrike_battery_state_string_resolver@@SAXW4e_airstrike_battery_state@@PAV?$c_static_string@$0EA@@@@Z",
+      "rva": "0x82B827F8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__tls_set_g_airstrike_system_allocator",
+      "symbol": "?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z",
+      "rva": "0x82B82938",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_initialize",
+      "symbol": "?airstrike_initialize@@YAXXZ",
+      "rva": "0x82B82950",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_dispose",
+      "symbol": "?airstrike_dispose@@YAXXZ",
+      "rva": "0x82B829F0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_initialize_for_new_map",
+      "symbol": "?airstrike_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82B829F8",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_dispose_from_old_map",
+      "symbol": "?airstrike_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82B82B60",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_update",
+      "symbol": "?airstrike_update@@YAXXZ",
+      "rva": "0x82B82B68",
+      "size_bytes": 2428,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_enable",
+      "symbol": "?airstrike_enable@@YAX_N@Z",
+      "rva": "0x82B834E8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_is_enabled",
+      "symbol": "?airstrike_is_enabled@@YA_NXZ",
+      "rva": "0x82B835D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_launch_is_available",
+      "symbol": "?airstrike_launch_is_available@@YA_NXZ",
+      "rva": "0x82B835F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_find_available_battery",
+      "symbol": "?airstrike_find_available_battery@@YAJXZ",
+      "rva": "0x82B83628",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_launch_is_underway",
+      "symbol": "?airstrike_launch_is_underway@@YA_NXZ",
+      "rva": "0x82B83708",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_launch_is_disabled",
+      "symbol": "?airstrike_launch_is_disabled@@YA_NXZ",
+      "rva": "0x82B837D0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_launch_state",
+      "symbol": "?airstrike_launch_state@@YAJXZ",
+      "rva": "0x82B83850",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_launches_remaining",
+      "symbol": "?airstrike_launches_remaining@@YAJXZ",
+      "rva": "0x82B838C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_set_launches_remaining",
+      "symbol": "?airstrike_set_launches_remaining@@YAXJ@Z",
+      "rva": "0x82B83900",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_launch_warmup_percentage_remaining",
+      "symbol": "?airstrike_launch_warmup_percentage_remaining@@YAMXZ",
+      "rva": "0x82B839F0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_launch_fire_count_percentage",
+      "symbol": "?airstrike_launch_fire_count_percentage@@YAMXZ",
+      "rva": "0x82B83AE8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_weapons_exist",
+      "symbol": "?airstrike_weapons_exist@@YA_NXZ",
+      "rva": "0x82B83BB8",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_get_target_position",
+      "symbol": "?airstrike_get_target_position@@YA?ATreal_point3d@@XZ",
+      "rva": "0x82B83CD0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_request_launch",
+      "symbol": "?airstrike_request_launch@@YA_NJPBUs_damage_owner@@PATreal_point3d@@@Z",
+      "rva": "0x82B83E10",
+      "size_bytes": 912,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "aistrike_debug_render",
+      "symbol": "?aistrike_debug_render@@YAXXZ",
+      "rva": "0x82B841A0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "airstrike_battery_on_new_proc",
+      "symbol": "?airstrike_battery_on_new_proc@@YA_NPAX@Z",
+      "rva": "0x82B84390",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_airstrike_battery_state",
+      "symbol": "??0?$c_enum@W4e_airstrike_battery_state@@J$0A@$06Us_airstrike_battery_state_string_resolver@@@@QAA@W4e_airstrike_battery_state@@@Z",
+      "rva": "0x82B84420",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_airstrike_battery_state",
+      "symbol": "??B?$c_enum_no_init@W4e_airstrike_battery_state@@J$0A@$06Us_airstrike_battery_state_string_resolver@@@@QBA?AW4e_airstrike_battery_state@@XZ",
+      "rva": "0x82B84440",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_airstrike_battery_state",
+      "symbol": "??8?$c_enum_no_init@W4e_airstrike_battery_state@@J$0A@$06Us_airstrike_battery_state_string_resolver@@@@QBA_NW4e_airstrike_battery_state@@@Z",
+      "rva": "0x82B84450",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "to_string@?$c_enum_no_init@W4e_airstrike_battery_state",
+      "symbol": "?to_string@?$c_enum_no_init@W4e_airstrike_battery_state@@J$0A@$06Us_airstrike_battery_state_string_resolver@@@@QBA?AV?$c_static_string@$0EA@@@XZ",
+      "rva": "0x82B84478",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82B84548",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_airstrike_battery_state",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_airstrike_battery_state@@J$0A@$06Us_airstrike_battery_state_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82B84618",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82B84660",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82B846E8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82B84740",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82B84790",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82B847C8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_airstrike_system_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82B848B0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84F244C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__Eg_airstrike_system_allocator",
+      "symbol": "??__Eg_airstrike_system_allocator@@YAXXZ",
+      "rva": "0x84F244F0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__Eairstrike_fire_location_block_struct_definition_vtable_shim",
+      "symbol": "??__Eairstrike_fire_location_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F24528",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__Eairstrike_battery_block_struct_definition_vtable_shim",
+      "symbol": "??__Eairstrike_battery_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F24560",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__Eairstrike_struct_definition_vtable_shim",
+      "symbol": "??__Eairstrike_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F24598",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__Elegacy_airstrike_vtable_shim",
+      "symbol": "??__Elegacy_airstrike_vtable_shim@@YAXXZ",
+      "rva": "0x84F245D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    },
+    {
+      "name": "__Fg_airstrike_system_allocator",
+      "symbol": "??__Fg_airstrike_system_allocator@@YAXXZ",
+      "rva": "0x8517E268",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/items/airstrike.cpp"
+    }
+  ]
+}

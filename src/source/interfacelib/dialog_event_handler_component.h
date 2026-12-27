@@ -4,9 +4,47 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\components\event_handler_component.h"
+#include "omaha\interface\cui\cui_dialog.h"
+#include "omaha\interface\cui\cui_input_event.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_input_event_component;
+
+struct s_cui_dialog_result
+{
+    s_cui_dialog_result(void);
+
+    long dialog_name;
+    c_cui_input_event selection_event;
+    long selection_index;
+    long selection_value;
+};
+
+class c_dialog_event_handler_component : public c_event_handler_component
+{
+public:
+    virtual c_cui_string_id get_dialog_name(void) const;
+
+protected:
+    c_dialog_event_handler_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);
+    c_dialog_event_handler_component(long dialog_name, s_cui_component_description const * description, c_cui_object_property_table * property_table);
+    c_dialog_event_handler_component(c_dialog_event_handler_component const & other);
+    virtual ~c_dialog_event_handler_component(void);
+
+    virtual void do_update(c_cui_update_context * update_context);
+    virtual void do_handle_event(c_cui_update_context * update_context, c_event_component * event);
+    virtual void do_handle_dialog_result(c_cui_update_context * update_context, s_cui_dialog_result * dialog_result) = 0;
+
+private:
+    long m_dialog_name;
+    c_cui_dialog_reference m_dialog_reference;
+    c_input_event_component * m_dialog_selection_event;
+    c_input_event_component * m_dialog_selection_index_event;
+};
 
 /* ---------- prototypes */
 

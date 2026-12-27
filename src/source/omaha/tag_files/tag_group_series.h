@@ -29,6 +29,7 @@ enum e_tag_field
     _field_rgb_color = 18,
     _field_real = 20,
     _field_real_fraction = 21,
+    _field_real_point_2d = 22,
     _field_real_point_3d = 23,
     _field_real_vector_3d = 25,
     _field_real_euler_angles_3d = 28,

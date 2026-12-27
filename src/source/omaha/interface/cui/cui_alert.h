@@ -57,6 +57,8 @@ public:
 class c_cui_alert_pipe :
     public c_cui_screen_pipe
 {
+    friend class c_close_alert_component;
+
 public:
     c_cui_alert_pipe(s_cui_alert_parameters const & parameters) :
         c_cui_screen_pipe(),

@@ -1,0 +1,110 @@
+{
+  "cluster": "event_trigger_component",
+  "description": "Wave 16 Batch 24 (reopened + IDA-cached): source/interfacelib/event_trigger_component.cpp (14 funcs, 972B .text)",
+  "tus": [
+    "src/source/interfacelib/event_trigger_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/event_trigger_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_event_trigger_component",
+      "symbol": "??0c_event_trigger_component@@QAA@XZ",
+      "rva": "0x84A85D28",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "merged_84A85D90",
+      "symbol": "merged_84A85D90",
+      "rva": "0x84A85D90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "1c_event_trigger_component",
+      "symbol": "??1c_event_trigger_component@@UAA@XZ",
+      "rva": "0x84A85DD8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "do_update@c_event_trigger_component",
+      "symbol": "?do_update@c_event_trigger_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A85E00",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "is_enabled@c_event_handler_component",
+      "symbol": "?is_enabled@c_event_handler_component@@QBA_NXZ",
+      "rva": "0x84A85E60",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_event_trigger_component",
+      "symbol": "?do_handle_event@c_event_trigger_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84A85E70",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_event_trigger_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_event_trigger_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A85EA8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_event_trigger_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_event_trigger_component@@_N$1?get_trigger@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A85EB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "get_trigger@c_event_trigger_component",
+      "symbol": "?get_trigger@c_event_trigger_component@@QBA_NXZ",
+      "rva": "0x84A85F00",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_event_trigger_component",
+      "symbol": "??$cui_component_create@Vc_event_trigger_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A85F10",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_event_trigger_component",
+      "symbol": "??$cui_component_clone@Vc_event_trigger_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A85F70",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "0c_event_trigger_component",
+      "symbol": "??0c_event_trigger_component@@QAA@ABV0@@Z",
+      "rva": "0x84A85FD8",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_event_trigger_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_event_trigger_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85070E48",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_event_trigger_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_event_trigger_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85070ED0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/event_trigger_component.cpp"
+    }
+  ]
+}

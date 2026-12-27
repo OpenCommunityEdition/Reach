@@ -132,6 +132,7 @@ extern bool saved_film_manager_film_is_ended(float * out_time_remaining);
 extern bool saved_film_manager_set_playback_game_speed(float speed);
 extern long saved_film_manager_get_ticks_remaining(void);
 extern long saved_film_manager_get_snippet_start_tick(void);
+extern void saved_film_manager_request_end_film(void);
 
 /* ---------- globals */
 

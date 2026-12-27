@@ -1,0 +1,83 @@
+{
+  "cluster": "game_options_data_writer_component",
+  "description": "Wave 16 Batch 24 (reopened + IDA-cached): source/interfacelib/game_options_data_writer_component.cpp (10 funcs, 740B .text)",
+  "tus": [
+    "src/source/interfacelib/game_options_data_writer_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/game_options_component_base.h",
+    "src/source/interfacelib/game_options_data_writer_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_game_options_data_writer_component",
+      "symbol": "??0c_game_options_data_writer_component@@QAA@XZ",
+      "rva": "0x84ABAE38",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "merged_84ABAE90",
+      "symbol": "merged_84ABAE90",
+      "rva": "0x84ABAE90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "1c_game_options_data_writer_component",
+      "symbol": "??1c_game_options_data_writer_component@@UAA@XZ",
+      "rva": "0x84ABAED8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_game_options_data_writer_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_game_options_data_writer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84ABAF00",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_game_options_data_writer_component",
+      "symbol": "??$cui_component_create@Vc_game_options_data_writer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84ABAF10",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_game_options_data_writer_component",
+      "symbol": "??$cui_component_clone@Vc_game_options_data_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84ABAF70",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_game_options_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_game_options_component_base@@_N$1?set_teams_enabled@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ABAFD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_game_options_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_game_options_component_base@@J$1?set_score_to_win@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ABB040",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "0c_game_options_data_writer_component",
+      "symbol": "??0c_game_options_data_writer_component@@QAA@ABV0@@Z",
+      "rva": "0x84ABB0A8",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_game_options_data_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_game_options_data_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8508BF78",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/game_options_data_writer_component.cpp"
+    }
+  ]
+}

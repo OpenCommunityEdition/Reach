@@ -33,6 +33,16 @@ enum
 enum e_controller_index;
 
 class c_gui_queued_error;
+struct s_cui_alert_parameters;
+
+class c_gui_queued_error
+{
+public:
+    bool get_resolved(void) const;
+    long get_error_name(void) const;
+    wchar_t const * get_custom_message(void) const;
+    e_controller_index get_controller_index(void) const;
+};
 
 class c_gui_error_manager
 {
@@ -50,6 +60,8 @@ public:
     bool post_error(long error_name, e_controller_index controller_index, bool a3);
     bool post_error_with_custom_message(long error_name, wchar_t const * custom_message, e_controller_index controller_index, bool force);
     void clear_all_errors(void);
+    c_gui_queued_error const * get_error(e_controller_index controller_index, s_cui_alert_parameters const * alert_parameters) const;
+    void clear_error_with_custom_message(long alert_name, e_controller_index controller_index, wchar_t const * custom_message);
 };
 
 /* ---------- prototypes */

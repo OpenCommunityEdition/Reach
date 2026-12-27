@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\cui_component_description.h"
 #include "omaha\interface\cui\cui_object_component.h"
 #include "omaha\interface\cui\cui_screen_pipe.h"
 
@@ -78,6 +80,22 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, c_screen_pipe_component ** out_screen_pipe_component)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/screen_pipe_component.h", 88);
+    assert_decomp(property_value->type == _cui_property_type_component_ptr, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/screen_pipe_component.h", 89);
+    assert_decomp(out_screen_pipe_component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/screen_pipe_component.h", 90);
+    *out_screen_pipe_component = cui_dynamic_cast<c_screen_pipe_component *>(property_value->component_ptr_value);
+    return true;
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, c_screen_pipe_component * screen_pipe_component)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/screen_pipe_component.h", 100);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = screen_pipe_component;
+}
 
 #endif // __SCREEN_PIPE_COMPONENT_H__
 

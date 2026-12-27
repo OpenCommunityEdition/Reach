@@ -17,6 +17,7 @@ enum
 /* ---------- definitions */
 
 class c_cui_update_context;
+class c_screen_pipe_component;
 
 class c_game_options_component_base : public c_cui_object_component
 {
@@ -27,6 +28,11 @@ public:
         bool enabled;
     };
 
+    c_game_options_component_base(c_game_options_component_base const & other);
+    virtual ~c_game_options_component_base(void);
+
+    c_screen_pipe_component * get_pipe_component(void) const;
+    void set_pipe_component(c_screen_pipe_component * pipe_component);
     long get_item_count(void) const;
     long get_item_option_id(long item_index) const;
     bool get_item_enabled(long item_index) const;
@@ -36,6 +42,8 @@ public:
     void set_score_to_win(long score_to_win);
 
 protected:
+    c_game_options_component_base(s_cui_component_description const * description, c_cui_object_property_table * property_table);
+
     virtual void do_update(c_cui_update_context *context);
     void update_items(void);
 

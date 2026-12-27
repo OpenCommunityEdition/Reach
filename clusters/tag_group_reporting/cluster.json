@@ -1,0 +1,264 @@
+{
+  "cluster": "tag_group_reporting",
+  "description": "Wave 16 Batch 24 (reopened + IDA-cached): source/omaha/tag_files/tag_group_reporting.cpp (36 funcs, 3920B .text)",
+  "tus": [
+    "src/source/omaha/tag_files/tag_group_reporting.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/tag_group_reporting.h"
+  ],
+  "functions": [
+    {
+      "name": "add_grouping@c_tag_group_reporter",
+      "symbol": "?add_grouping@c_tag_group_reporter@@QAAPAV1@PBDZZ",
+      "rva": "0x835D4C68",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "1c_simple_file_tag_group_reporter",
+      "symbol": "??1c_simple_file_tag_group_reporter@@UAA@XZ",
+      "rva": "0x835D4D48",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "1c_tag_group_reporter",
+      "symbol": "??1c_tag_group_reporter@@UAA@XZ",
+      "rva": "0x835D4E48",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "merged_835D4E60",
+      "symbol": "merged_835D4E60",
+      "rva": "0x835D4E60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "merged_835D4EA8",
+      "symbol": "merged_835D4EA8",
+      "rva": "0x835D4EA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "add_grouping_internal@c_simple_file_tag_group_reporter",
+      "symbol": "?add_grouping_internal@c_simple_file_tag_group_reporter@@MAAPAV1@PBD@Z",
+      "rva": "0x835D4EF0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "0c_simple_file_tag_group_reporter",
+      "symbol": "??0c_simple_file_tag_group_reporter@@QAA@XZ",
+      "rva": "0x835D4F88",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "0c_tag_group_reporter",
+      "symbol": "??0c_tag_group_reporter@@QAA@XZ",
+      "rva": "0x835D4FE0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "add_name_value_pair@c_simple_file_tag_group_reporter",
+      "symbol": "?add_name_value_pair@c_simple_file_tag_group_reporter@@UAAXPBDJ@Z",
+      "rva": "0x835D5000",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "add_name_value_pair@c_simple_file_tag_group_reporter",
+      "symbol": "?add_name_value_pair@c_simple_file_tag_group_reporter@@UAAXPBDM@Z",
+      "rva": "0x835D5070",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "add_name_value_pair@c_simple_file_tag_group_reporter",
+      "symbol": "?add_name_value_pair@c_simple_file_tag_group_reporter@@UAAXPBD0@Z",
+      "rva": "0x835D50E8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "dump_output@c_simple_file_tag_group_reporter",
+      "symbol": "?dump_output@c_simple_file_tag_group_reporter@@QAAXPAVc_formatted_output@@@Z",
+      "rva": "0x835D5160",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "dump_output_internal@c_simple_file_tag_group_reporter",
+      "symbol": "?dump_output_internal@c_simple_file_tag_group_reporter@@AAAXPAVc_formatted_output@@J@Z",
+      "rva": "0x835D5198",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "generate_simple_tag_report",
+      "symbol": "?generate_simple_tag_report@@YAXJPAVc_formatted_output@@@Z",
+      "rva": "0x835D5370",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "0?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "??0?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAA@XZ",
+      "rva": "0x835D5420",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "1?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "??1?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAA@XZ",
+      "rva": "0x835D5450",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "new_element@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "?new_element@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAAAAUs_report_grouping@c_simple_file_tag_group_reporter@@XZ",
+      "rva": "0x835D5488",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "A?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "??A?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAAAAUs_report_grouping@c_simple_file_tag_group_reporter@@J@Z",
+      "rva": "0x835D54C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "size@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "?size@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QBAIXZ",
+      "rva": "0x835D54F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "0?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "??0?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAA@XZ",
+      "rva": "0x835D5500",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "1?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "??1?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAA@XZ",
+      "rva": "0x835D5530",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "new_element@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "?new_element@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAAAAUs_report_name_value_pairs@c_simple_file_tag_group_reporter@@XZ",
+      "rva": "0x835D5568",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "A?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "??A?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAAAAUs_report_name_value_pairs@c_simple_file_tag_group_reporter@@J@Z",
+      "rva": "0x835D55A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "size@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "?size@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QBAIXZ",
+      "rva": "0x835D55D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "element@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "?element@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAAAAUs_report_grouping@c_simple_file_tag_group_reporter@@J@Z",
+      "rva": "0x835D55E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "new_element_index@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "?new_element_index@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAAJXZ",
+      "rva": "0x835D5618",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "resize@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "?resize@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAAXJ@Z",
+      "rva": "0x835D56B8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "element@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "?element@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAAAAUs_report_name_value_pairs@c_simple_file_tag_group_reporter@@J@Z",
+      "rva": "0x835D56F0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "new_element_index@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "?new_element_index@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAAJXZ",
+      "rva": "0x835D5728",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "resize@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "?resize@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAAXJ@Z",
+      "rva": "0x835D57C8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "0s_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "??0s_report_grouping@c_simple_file_tag_group_reporter@@QAA@XZ",
+      "rva": "0x835D5800",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "0s_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "??0s_report_name_value_pairs@c_simple_file_tag_group_reporter@@QAA@XZ",
+      "rva": "0x835D5830",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "signal_out_of_memory@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "?signal_out_of_memory@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@IBAXXZ",
+      "rva": "0x835D5868",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "resize_fill@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter",
+      "symbol": "?resize_fill@?$array_template@Us_report_grouping@c_simple_file_tag_group_reporter@@@@QAAXJJ@Z",
+      "rva": "0x835D58D8",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "signal_out_of_memory@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "?signal_out_of_memory@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@IBAXXZ",
+      "rva": "0x835D5A38",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    },
+    {
+      "name": "resize_fill@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter",
+      "symbol": "?resize_fill@?$array_template@Us_report_name_value_pairs@c_simple_file_tag_group_reporter@@@@QAAXJJ@Z",
+      "rva": "0x835D5AA8",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/tag_files/tag_group_reporting.cpp"
+    }
+  ]
+}

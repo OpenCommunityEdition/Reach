@@ -43,6 +43,7 @@ extern bool saved_game_write_metadata_to_file_blocking(
     bool update_modification_information);
 extern char const * saved_game_files_get_filename_for_type(e_content_item_type content_type);
 extern char const * saved_game_files_get_extension_for_type(e_content_item_type content_type, bool autosave);
+extern void saved_game_files_delete_campaign_save(enum e_controller_index controller_index);
 
 /* ---------- globals */
 

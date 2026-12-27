@@ -1,0 +1,96 @@
+{
+  "cluster": "global_fade_component",
+  "description": "Wave 16 Batch 24 (reopened + IDA-cached): source/interfacelib/global_fade_component.cpp (12 funcs, 852B .text)",
+  "tus": [
+    "src/source/interfacelib/global_fade_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/global_fade_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_global_fade_component",
+      "symbol": "??0c_global_fade_component@@QAA@XZ",
+      "rva": "0x84AC2430",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "merged_84AC2488",
+      "symbol": "merged_84AC2488",
+      "rva": "0x84AC2488",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "1c_global_fade_component",
+      "symbol": "??1c_global_fade_component@@UAA@XZ",
+      "rva": "0x84AC24D0",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "get_fading@c_global_fade_component",
+      "symbol": "?get_fading@c_global_fade_component@@QBA_NXZ",
+      "rva": "0x84AC2518",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "set_fading@c_global_fade_component",
+      "symbol": "?set_fading@c_global_fade_component@@QAAX_N@Z",
+      "rva": "0x84AC2540",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_global_fade_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_global_fade_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AC2580",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_global_fade_component",
+      "symbol": "??$cui_component_create@Vc_global_fade_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AC2590",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_global_fade_component",
+      "symbol": "??$cui_component_clone@Vc_global_fade_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AC25F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_global_fade_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_global_fade_component@@_N$1?get_fading@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC2658",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_global_fade_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_global_fade_component@@_N$1?set_fading@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC26A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "0c_global_fade_component",
+      "symbol": "??0c_global_fade_component@@QAA@ABV0@@Z",
+      "rva": "0x84AC2708",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_global_fade_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_global_fade_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85090238",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/global_fade_component.cpp"
+    }
+  ]
+}

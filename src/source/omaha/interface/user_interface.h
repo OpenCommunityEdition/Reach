@@ -27,7 +27,8 @@ enum e_alpha_configuration_ui_level
 
 enum e_user_interface_sound
 {
-    _ui_global_sound_effect_failure = 64
+    _ui_global_sound_effect_failure = 64,
+    k_user_interface_sound_count = 87
 };
 
 enum e_controller_component;

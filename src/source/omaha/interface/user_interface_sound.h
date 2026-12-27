@@ -14,11 +14,6 @@ enum
     k_user_interface_sounds_definition_tag = 'uise',
 };
 
-enum e_user_interface_sound
-{
-    k_user_interface_sound_count = 87,
-};
-
 /* ---------- definitions */
 
 class c_cui_input_event;

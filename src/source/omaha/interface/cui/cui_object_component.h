@@ -123,6 +123,16 @@ bool cui_try_get_scalar_property_by_out_pointer(void const * object, long elemen
     return result;
 }
 
+template<typename t_object, typename t_value, void (t_object::*t_getter)(t_value *) const>
+bool cui_get_scalar_property_by_out_pointer(void const * object, long element_index, s_cui_property_value * out_value)
+{
+    t_object const * typed_object = static_cast<t_object const *>(object);
+    t_value typed_value;
+    (typed_object->*t_getter)(&typed_value);
+    cui_property_value_set(out_value, typed_value);
+    return true;
+}
+
 template<typename t_object, long (t_object::*t_get_element_count)(void) const>
 long cui_object_component_get_property_element_count(void const * object)
 {

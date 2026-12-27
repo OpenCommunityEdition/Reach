@@ -7,6 +7,7 @@
 #include "omaha\input\controllers.h"
 #include "omaha\interface\cui\cui_widget.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
 
@@ -35,6 +36,7 @@ public:
     bool is_opening(void) const;
     bool is_closing(void) const;
     bool evaluate_string(c_cui_component const * component, long string_id, wchar_t * buffer, unsigned int buffer_size);
+    c_enum<e_controller_index, short, -1, 255> get_controller_index(void) const;
     void set_controller_index_input(e_controller_index controller_index, bool value);
     s_tag_reference const & get_music_override_reference(void) const;
     bool get_always_play_music(void) const;

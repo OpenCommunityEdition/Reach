@@ -45,6 +45,7 @@ extern bool game_player_is_enemy(long player_index, long other_player_index);
 extern bool game_team_is_enemy(c_game_team const & a, c_game_team const & b);
 extern bool game_team_is_not_enemy(c_game_team const & a, c_game_team const & b);
 extern bool game_team_is_traitor(c_game_team const & a, c_game_team const & b);
+extern bool game_team_is_friendly(c_game_team const & a, c_game_team const & b);
 extern c_game_team game_get_object_team(long object_index);
 
 extern bool game_allegiance_betrayal_exists(void);

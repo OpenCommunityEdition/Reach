@@ -17,6 +17,7 @@ enum e_sampler_address_mode
 
 enum e_sampler_filter_mode
 {
+    _sampler_filter_point = 1,
     _sampler_filter_bilinear = 2,
     _sampler_filter_trilinear = 0,
 };

@@ -138,6 +138,15 @@ struct s_scenario_split_resource
     s_tag_block references;
 };
 
+struct s_scenario_firefight_start_camera
+{
+    real_point3d position;
+    euler_angles2d facing;
+    short m_unknown_14;
+    short campaign_team_mask;
+    unsigned char m_pad_18[0x04];
+};
+
 struct scenario_player_starting_location
 {
     real_point3d position;
@@ -225,6 +234,7 @@ struct scenario
         s_tag_block starting_locations; // 0x27C
             s_tag_block trigger_volumes; // 0x288
         };
+        s_tag_block firefight_start_cameras; // 0x27C
     unsigned char pad_27C[0x2AC - 0x27C];
     };
     s_tag_block atmosphere_dumplings;

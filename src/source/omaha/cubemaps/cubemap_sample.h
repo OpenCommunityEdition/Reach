@@ -23,6 +23,7 @@ public:
     void set_defaults(void);
 
     friend class c_camera_space_cubemaps;
+    friend class c_cubemap_debug;
 
 private:
     struct s_sample

@@ -44,7 +44,11 @@ struct _biped_definition
     float minimum_hard_landing_velocity; // 0x040 (0x558)
     float maximum_hard_landing_velocity; // 0x044 (0x55C)
     unsigned char m_pad_048[0x04C - 0x048];
+    union
+    {
     float stun_duration; // 0x04C (0x564)
+        float camera_height; // 0x04C (0x564)
+    };
     unsigned char m_pad_050[0x054 - 0x050];
     float standing_camera_height; // 0x054 (0x56C)
     unsigned char m_pad_058[0x05C - 0x058];

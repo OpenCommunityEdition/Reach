@@ -30,6 +30,8 @@ protected:
 
 /* ---------- prototypes */
 
+extern bool cui_property_value_get(s_cui_property_value const * property_value, c_event_component ** out_value);
+extern void cui_property_value_set(s_cui_property_value * property_value, c_event_component * value);
 /* ---------- globals */
 
 /* ---------- public code */

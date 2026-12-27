@@ -92,6 +92,8 @@ public:
     static void set(long target_index, e_surface surface);
     static long get_surface_height(e_surface surface);
     static void resolve(e_surface surface, long index);
+    static void set_resolve_surface(long index, e_surface surface);
+    static void set_possibly_stale_surface_as_texture(long sampler, e_surface surface);
     static void set_depth_stencil(e_surface surface);
     static void set_depth_stencil(D3DSurface * surface);
     static void set(long target_index, D3DSurface * surface, bool tiling_aware);

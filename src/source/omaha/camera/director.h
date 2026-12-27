@@ -39,6 +39,7 @@ enum e_controller_index;
 
 struct s_observer_result;
 struct s_observer_command;
+class c_game_team;
 
 class c_director
 {
@@ -109,6 +110,7 @@ extern bool director_get_show_saved_film_control_pad(void);
 extern void director_set_show_saved_film_control_pad(bool show);
 extern void director_set_fade_timer(float timer);
 extern bool director_in_scripted_camera(void);
+extern c_game_team director_player_get_team_index(long player_index);
 
 extern void director_reset(void);
 extern e_director_perspective director_game_desired_perspective(long unit_index, e_seat_state * seat_state);

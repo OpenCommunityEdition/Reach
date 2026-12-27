@@ -123,8 +123,25 @@ struct s_player_shot_info
     long game_time; // 0x8
 };
 
+struct s_last_controlled_unit_data
+{
+    bool valid;
+    unsigned char pad_01[0x07];
+    real_point3d position;
+    vector3d forward;
+};
+
 struct player_datum
 {
+    union
+    {
+        struct
+        {
+            unsigned char pad_to_last_controlled_unit_data[0x30];
+            s_last_controlled_unit_data last_controlled_unit_data;
+        };
+        struct
+        {
     long m_identifier;
     c_flags_no_init<e_player_flags, unsigned long, k_player_flag_count> flags;
     s_player_identifier player_identifier;
@@ -217,6 +234,8 @@ struct player_datum
         };
     };
     long fireteam_index; // 0x574
+        };
+    };
 };
 
 class c_player_in_game_iterator
@@ -298,6 +317,7 @@ extern void player_set_fireteam_index(long player_index, long fireteam_index);
 extern void player_set_primary_respawn_object_index(long player_index, long object_index);
 extern bool player_force_enter_vehicle(long player_index, long vehicle_index);
 extern long players_get_alive_count(void);
+extern void player_find_player_character_unit_and_variant_info(long player_index, long * out_biped_definition_index, long * out_variant_index);
 extern long dead_or_alive_unit_from_output_user(e_output_user_index output_user_index);
 
 extern bool players_any_are_dead(void);

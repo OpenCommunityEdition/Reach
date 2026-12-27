@@ -27,6 +27,7 @@ enum e_unit_flags
     _unit_armor_lock_bit = 28,
     _unit_armor_lock_active_bit = 29,
     _unit_armor_lock_releasing_bit = 30,
+    _unit_flag_31 = 31,
     k_unit_flag_count = 32
 };
 

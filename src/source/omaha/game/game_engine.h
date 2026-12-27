@@ -103,6 +103,10 @@ extern long game_engine_get_player_place(long player_index);
 extern long game_engine_get_team_place(e_multiplayer_team team_index);
 
 extern bool game_engine_are_players_tied(void);
+extern bool game_engine_player_is_out_of_lives(long player_index);
+extern long game_engine_get_primary_respawn_object_index(long player_index);
+extern bool game_engine_coop_spawning_extermination_synchronizes_location(void);
+extern long game_engine_find_best_player_respawn_object_index(long player_index, bool allow_initial_spawn);
 
 /* ---------- globals */
 

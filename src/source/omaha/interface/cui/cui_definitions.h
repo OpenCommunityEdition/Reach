@@ -19,6 +19,7 @@ enum e_cui_screen_category
     _cui_screen_category_scoreboard = 1,
     _cui_screen_category_saved_film_control_pad = 5,
     _cui_screen_category_console = 6,
+    _cui_screen_category_pause_overlay = 6,
     _cui_screen_category_0 = 0,
     _cui_screen_category_1 = 1,
     _cui_screen_category_2 = 2,

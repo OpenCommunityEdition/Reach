@@ -4,7 +4,15 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
+
 /* ---------- constants */
+
+enum e_unit_trick_flags
+{
+    _unit_trick_flag_0 = 0,
+    k_unit_trick_flag_count = 2
+};
 
 /* ---------- definitions */
 
@@ -13,7 +21,11 @@ struct s_unit_trick_definition
     long animation_name;                              // 0x00
     signed char activation_type;                      // 0x04
     signed char velocity_preservation;                // 0x05
+    union
+    {
     unsigned char flags;                              // 0x06
+        c_flags_no_init<e_unit_trick_flags, unsigned char, k_unit_trick_flag_count> trick_flags; // 0x06
+    };
     unsigned char pad_07;                             // 0x07
     float camera_interpolation_time;                  // 0x08
     float trick_exit_time;                            // 0x0C

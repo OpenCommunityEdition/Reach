@@ -31,6 +31,8 @@ extern void chud_awarded_cookies(long player_index, long cookie_count);
 extern void chud_submit_navpoint(enum e_output_user_index user_index, struct c_chud_navpoint const * navpoint);
 
 extern void chud_render_frame_begin(void);
+enum e_minimap_ping_cause;
+extern void chud_minimap_ping(e_output_user_index output_user_index, union real_point3d const * position, e_minimap_ping_cause cause, long unknown);
 
 /* ---------- globals */
 

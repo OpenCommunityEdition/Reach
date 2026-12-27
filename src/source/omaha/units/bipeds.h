@@ -74,6 +74,7 @@ extern bool biped_execute_trick_animation(long biped_index, long animation_name,
 extern bool biped_is_animation_controlled_by_equipment(long biped_index);
 extern bool biped_is_dead_or_dying(long biped_index);
 extern bool biped_fell_to_death(long biped_index);
+extern bool biped_in_airborne_state(long biped_index);
 extern void unit_get_looking_vector(long unit_index, union vector3d * looking_vector);
 extern void biped_reset_pathfinding_location(long biped_index);
 

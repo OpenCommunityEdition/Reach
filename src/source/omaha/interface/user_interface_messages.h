@@ -10,6 +10,8 @@
 
 enum e_ui_message_type;
 enum e_window_index;
+enum e_event_type;
+enum e_controller_component;
 
 enum e_gui_dialog_choice
 {
@@ -83,6 +85,13 @@ class c_controller_input_message : public c_message
 public:
     virtual ~c_controller_input_message(void);
     bool button_pressed(e_gamepad_button button) const;
+    e_event_type get_event_type(void) const { return m_event_type; }
+    e_controller_component get_component(void) const { return m_component; }
+
+private:
+    e_event_type m_event_type;
+    e_controller_component m_component;
+    long m_event_value;
 };
 
 /* ---------- prototypes */

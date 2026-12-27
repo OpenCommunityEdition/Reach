@@ -37,6 +37,8 @@ public:
     void set_controller_component(t_controller_component_enum controller_component);
     c_cui_input_event * get_input_event(void);
     void set_input_event(c_cui_input_event const * input_event);
+    bool is_consumed(void) const;
+    void set_consumed(bool consumed);
 
 protected:
     c_cui_input_event m_input_event; // +0x3C

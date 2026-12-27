@@ -1,0 +1,115 @@
+{
+  "cluster": "rasterizer_stipple",
+  "description": "Wave 14/15 Batch 18 (1,000+ Clusters!): source/omaha/rasterizer/rasterizer_stipple.cpp (14 funcs, 2052B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/rasterizer/rasterizer_samplers.h",
+    "src/source/omaha/rasterizer/rasterizer_states.h",
+    "src/source/omaha/rasterizer/rasterizer_stipple.h",
+    "src/source/omaha/rasterizer/rasterizer_surface_declarations.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h"
+  ],
+  "functions": [
+    {
+      "name": "rasterizer_stipple_initialize",
+      "symbol": "?rasterizer_stipple_initialize@@YAXXZ",
+      "rva": "0x827630D8",
+      "size_bytes": 620,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "rasterizer_stipple_restore",
+      "symbol": "?rasterizer_stipple_restore@@YAXXZ",
+      "rva": "0x82763348",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "rasterizer_stipple_set_fade_byte",
+      "symbol": "?rasterizer_stipple_set_fade_byte@@YA_NJJ_N@Z",
+      "rva": "0x827634C8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "rasterizer_stipple_deactivate_fade",
+      "symbol": "?rasterizer_stipple_deactivate_fade@@YAXXZ",
+      "rva": "0x827635C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82763600",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x827636A0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x827636F0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82763750",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82763840",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82763858",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82763870",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82763888",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x827638A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x827638B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    }
+  ]
+}

@@ -49,6 +49,8 @@ enum e_separate_alpha_blend_mode
 enum e_stencil_mode
 {
     _stencil_mode_invalid = 0,
+    _stencil_mode_stipple_object = 16,
+    _stencil_mode_stipple_object_inverted = 20,
     _stencil_mode_fur_mask = 29,
     _stencil_mode_fur_apply = 30,
     k_stencil_mode_count = 34,

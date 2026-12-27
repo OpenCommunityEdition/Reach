@@ -18,6 +18,7 @@ extern void cui_property_value_set_tag_reference(s_cui_property_value * property
 extern void cui_tag_reference_initialize(s_tag_reference * tag_reference);
 extern bool cui_property_value_get(s_cui_property_value const * property_value, s_tag_reference * out_value);
 extern void cui_property_value_set(s_cui_property_value * property_value, s_tag_reference const * value);
+extern void cui_property_value_set(s_cui_property_value * property_value, s_tag_reference const & value);
 
 extern bool cui_tag_reference_property_to_string(s_cui_property_value const * property_value, wchar_t * buffer, unsigned int buffer_size);
 extern bool cui_tag_reference_property_from_string(wchar_t const * string, unsigned int length, s_cui_property_value * out_value);

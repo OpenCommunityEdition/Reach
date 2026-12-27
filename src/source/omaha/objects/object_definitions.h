@@ -14,12 +14,14 @@ enum
     OBJECT_DEFINITION_TAG = 'obje',
 };
 
+#ifndef __MULTIPLAYER_GAME_OBJECTS_H__
 enum e_multiplayer_object_type
 {
     _multiplayer_object_type_ordinary = 0,
     _multiplayer_object_type_scenery = 15,
     k_multiplayer_object_type_count = 28
 };
+#endif
 
 enum e_water_density_type
 {
@@ -37,12 +39,14 @@ enum e_water_density_type
 
 struct s_multiplayer_object_type_string_resolver;
 
+#ifndef __MULTIPLAYER_GAME_OBJECTS_H__
 struct s_multiplayer_object_properties
 {
     unsigned char game_engine_flags;
     c_enum_no_init<e_multiplayer_object_type, char, 0, k_multiplayer_object_type_count, s_multiplayer_object_type_string_resolver> type;
     unsigned char m_data_02[0xBC - 0x02];
 };
+#endif
 
 struct s_object_definition_fields
 {

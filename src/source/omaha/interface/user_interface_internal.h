@@ -107,6 +107,7 @@ public:
     static void submit_implicit_cylinder_transparent(long shader_index, argb_color const * color, real_matrix4x3 const * transform, float radius, float positive_height, float negative_height, long flags);
     static void submit_implicit_box_transparent(long shader_index, argb_color const * color, real_matrix4x3 const * transform, float width, float length, float positive_height, float negative_height, long flags);
     static void draw_fullscreen_quad(int width, int height);
+    static void draw_fullscreen_quad_msaa(int width, int height);
 };
 
 /* ---------- prototypes */

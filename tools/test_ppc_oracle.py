@@ -32,10 +32,12 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from ppc_coff_oracle import (  # noqa: E402
+    _is_mi_adjustor_thunk,
     _verify_ppc_gpr_save_restore_helper,
     bounded_leaf_extent,
     read_coff,
     read_coff_weak_aliases,
+    resolve_reference_extent,
     verify_function,
 )
 from verify_all import compile_tu, load_verified_context  # noqa: E402
@@ -1004,10 +1006,77 @@ void upload_crash_text_buffer(void)
         if not ok21:
             failures.append(f"Test 21: pos={ok21_pos} nop={ok21_neg_nop} bl={ok21_neg_bl} oob={ok21_neg_oob}")
 
+        # Test 22: (v) 8-byte MI adjustor tail-branch thunk (@@W3) positive + negative controls
+        adj_va = 0x833C7A78
+        adj_raw, _ = pe.read_span(".text", adj_va, adj_va + 8)
+        ok22_pos = _is_mi_adjustor_thunk(adj_raw, 0, 8, pe=pe, base_va=adj_va)
+        # Negative 1: positive delta `addi r3, r3, +4` -> MUST reject!
+        adj_pos_delta = struct.pack(">2I", 0x38630004, struct.unpack_from(">I", adj_raw, 4)[0])
+        ok22_neg_pos = not _is_mi_adjustor_thunk(adj_pos_delta, 0, 8, pe=pe, base_va=adj_va)
+        # Negative 2: `bl` instead of `b` (link bit set) -> MUST reject!
+        adj_bl = struct.pack(">2I", struct.unpack_from(">I", adj_raw, 0)[0], struct.unpack_from(">I", adj_raw, 4)[0] | 1)
+        ok22_neg_bl = not _is_mi_adjustor_thunk(adj_bl, 0, 8, pe=pe, base_va=adj_va)
+        # Negative 3: self-branch inside [0, 8) -> MUST reject!
+        adj_self = struct.pack(">2I", 0x3863FFFC, 0x4BFFFFFC)
+        ok22_neg_self = not _is_mi_adjustor_thunk(adj_self, 0, 8, pe=pe, base_va=adj_va)
+        # Negative 4: wrong adjustor delta against real compiled COFF verify_function
+        adj_src = r'''
+struct s_tag_resource;
+class c_base_a { public: virtual bool resource_available(s_tag_resource const *); };
+class c_base_b { public: virtual bool resource_available(s_tag_resource const *); };
+class c_tag_resource_persist_manager_simple : public c_base_a, public c_base_b {
+public:
+    c_tag_resource_persist_manager_simple(void) {}
+    virtual void unused_a(void);
+    virtual bool resource_available(s_tag_resource const *);
+};
+bool c_tag_resource_persist_manager_simple::resource_available(s_tag_resource const *) { return true; }
+c_tag_resource_persist_manager_simple *make_adj_test(void) { return new c_tag_resource_persist_manager_simple(); }
+'''
+        adj_coff = _compile_snippet(main_root, ctx, tmp_dir, "adj_test", adj_src)
+        adj_uk = "source/omaha/tag_files/tag_copy_paste.cpp"
+        adj_sym = "?resource_available@c_tag_resource_persist_manager_simple@@W3AA_NPBUs_tag_resource@@@Z"
+        r22_pos = verify_function(pe, splits, anchors, sorted_vas, adj_uk, adj_coff, adj_sym, adj_va)
+        # Mutate delta (-4 -> -8) and confirm oracle rejects it
+        _, adj_syms, _ = read_coff(adj_coff)
+        adj_off, adj_sec = next((v, s) for _, (n, v, s, k) in adj_syms.items() if n == adj_sym and s > 0 and k == 0x20)
+        adj_coff_bad = _patch_coff_section_word(adj_coff, adj_sec, adj_off, 0x00000004)  # -4 ^ 4 = -8 (0xFFFC ^ 4 = 0xFFF8)
+        r22_neg = verify_function(pe, splits, anchors, sorted_vas, adj_uk, adj_coff_bad, adj_sym, adj_va)
+        ok22_neg_delta = (not r22_neg["byte_match"]) and r22_neg["match_status"] != "BYTE_MATCH"
+        ok22 = ok22_pos and ok22_neg_pos and ok22_neg_bl and ok22_neg_self and r22_pos["match_status"] == "BYTE_MATCH" and r22_pos["size_bytes"] == 8 and ok22_neg_delta
+        print(f"[TEST 22: (v) MI @@W3 adjustor pos/neg   ] {'PASS' if ok22 else 'FAIL'} -> pe_pos={ok22_pos}, coff_pos={r22_pos['match_status']}, +d={ok22_neg_pos}, bl={ok22_neg_bl}, self={ok22_neg_self}, bad_d={ok22_neg_delta}")
+        if not ok22:
+            failures.append(f"Test 22: pos={ok22_pos} +d={ok22_neg_pos} bl={ok22_neg_bl} self={ok22_neg_self} bad_d={ok22_neg_delta}")
+
+        # Test 23: (w) Leaf lwzx/mtctr/bctr switch jump table pos/neg (get_language_display_name 308B)
+        lang_va = 0x83095610
+        lang_raw, _ = pe.read_span(".text", lang_va, lang_va + 308)
+        ok23_pos = bounded_leaf_extent(lang_raw, 0, len(lang_raw), base_va=lang_va) == 308
+        # Negative 1: mutate jump-table entry 0 to point outside function bounds (0x83095610 + 0x200) -> MUST reject!
+        lang_oob = bytearray(lang_raw)
+        struct.pack_into(">I", lang_oob, 0x40, lang_va + 0x200)
+        ok23_neg_oob = bounded_leaf_extent(bytes(lang_oob), 0, len(lang_oob), base_va=lang_va) is None
+        # Negative 2: mutate jump-table entry 0 to point back inside table itself (+0x44) -> MUST reject!
+        lang_self = bytearray(lang_raw)
+        struct.pack_into(">I", lang_self, 0x40, lang_va + 0x44)
+        ok23_neg_self = bounded_leaf_extent(bytes(lang_self), 0, len(lang_self), base_va=lang_va) is None
+        # Negative 3: mutate jump-table entry 0 to unaligned address (+0x81) -> MUST reject!
+        lang_unaln = bytearray(lang_raw)
+        struct.pack_into(">I", lang_unaln, 0x40, lang_va + 0x81)
+        ok23_neg_unaln = bounded_leaf_extent(bytes(lang_unaln), 0, len(lang_unaln), base_va=lang_va) is None
+        # Negative 4: verify real extent on xenon_allocator_type (468B)
+        xa_va = 0x83721540
+        xa_sz, _ = resolve_reference_extent(pe, splits, anchors, sorted_vas, "source/baselib/platform_tracking_xenon.cpp", "?xenon_allocator_type@@YAPBDKK@Z", xa_va)
+        ok23_xa = xa_sz == 468
+        ok23 = ok23_pos and ok23_neg_oob and ok23_neg_self and ok23_neg_unaln and ok23_xa
+        print(f"[TEST 23: (w) Leaf switch tbl pos/neg    ] {'PASS' if ok23 else 'FAIL'} -> pos={ok23_pos}, oob={ok23_neg_oob}, self={ok23_neg_self}, unaln={ok23_neg_unaln}, xa={ok23_xa}")
+        if not ok23:
+            failures.append(f"Test 23: pos={ok23_pos} oob={ok23_neg_oob} self={ok23_neg_self} unaln={ok23_neg_unaln} xa={ok23_xa}")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (23/23 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (25/25 positive & negative-control assertions verified)")
     return 0
 
 

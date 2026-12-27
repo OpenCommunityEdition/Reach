@@ -260,11 +260,115 @@ def _validate_dead_interior_branches(
     return True
 
 
+def _is_mi_adjustor_thunk(
+    buf: bytes,
+    start: int,
+    stop: int,
+    reloc_kinds_by_off: dict[int, set[int]] | None = None,
+    *,
+    pe: PPCPEImage | None = None,
+    base_va: int | None = None,
+) -> bool:
+    """Strictly match an 8-byte Xbox 360 MI adjustor tail-branch thunk (`addi r3, r3, -delta; b target`)."""
+    if start % 4 != 0 or start + 8 > min(stop, len(buf)):
+        return False
+    reloc_kinds_by_off = reloc_kinds_by_off or {}
+    if reloc_kinds_by_off.get(start):
+        return False
+    w0, w1 = struct.unpack_from(">2I", buf, start)
+    # w0 must be `addi r3, r3, -delta` (negative signed 16-bit displacement)
+    if (w0 & 0xFFFF0000) != 0x38630000 or signed(w0 & 0xFFFF, 16) >= 0:
+        return False
+    # w1 must be unrelocated-in-PE / REL24-in-COFF unconditional relative `b` (not bl, ba, bla)
+    if (w1 >> 26) != 18 or (w1 & 3) != 0:
+        return False
+    kinds1 = reloc_kinds_by_off.get(start + 4, set())
+    if kinds1:
+        return kinds1 == {REL_REL24}
+    disp = signed(w1 & 0x03FFFFFC, 26)
+    target_off = start + 4 + disp
+    if start <= target_off < start + 8:
+        return False
+    if pe is not None and base_va is not None:
+        return pe.find_section_for_va((base_va + target_off) & MASK_ADDRESS) == ".text"
+    return True
+
+
+def _try_extract_inline_switch_table(
+    buf: bytes,
+    start: int,
+    stop: int,
+    bctr_off: int,
+    base_va: int,
+) -> tuple[int, int, list[int]] | None:
+    """Match an inline /Od leaf `cmplwi; bgt; lis; slwi; addi; lwzx; mtctr; bctr` jump table.
+
+    Returns (tbl_off, entry_count, case_target_offs) when strictly validated inside [start, stop).
+    """
+    if bctr_off - start < 24:
+        return None
+    mtctr_w = struct.unpack_from(">I", buf, bctr_off - 4)[0]
+    if (mtctr_w & 0xFC1FFFFF) != 0x7C0903A6:  # mtctr rX
+        return None
+    r_ctr = (mtctr_w >> 21) & 0x1F
+    lwzx_w = struct.unpack_from(">I", buf, bctr_off - 8)[0]
+    if (lwzx_w >> 26) != 31 or ((lwzx_w >> 1) & 0x3FF) != 23:  # lwzx rX, rT, rIdx
+        return None
+    if ((lwzx_w >> 21) & 0x1F) != r_ctr:
+        return None
+    r_tbl = (lwzx_w >> 16) & 0x1F
+
+    # Find matching `addi rT, rT, lo` and `lis rT, hi` within the preceding 6 instructions
+    win_lo = max(start, bctr_off - 32)
+    hi_imm = None
+    lo_imm = None
+    for probe in range(bctr_off - 12, win_lo - 4, -4):
+        w = struct.unpack_from(">I", buf, probe)[0]
+        op = w >> 26
+        rd = (w >> 21) & 0x1F
+        ra = (w >> 16) & 0x1F
+        if lo_imm is None and op == 14 and rd == r_tbl and ra == r_tbl:
+            lo_imm = signed(w & 0xFFFF, 16)
+        elif hi_imm is None and op == 15 and rd == r_tbl and ra == 0:
+            hi_imm = w & 0xFFFF
+    if hi_imm is None or lo_imm is None:
+        return None
+
+    # Find preceding `cmplwi rC, max_case` (op == 10, immediate = entry_count - 1) followed by `bgt`
+    entry_count = None
+    for probe in range(bctr_off - 16, max(start, bctr_off - 40) - 4, -4):
+        w = struct.unpack_from(">I", buf, probe)[0]
+        if (w >> 26) == 10 and probe + 4 < bctr_off:
+            w_br = struct.unpack_from(">I", buf, probe + 4)[0]
+            if (w_br >> 26) == 16 and (w_br & 3) == 0:
+                entry_count = (w & 0xFFFF) + 1
+                break
+    if entry_count is None or entry_count <= 0 or entry_count > 512:
+        return None
+
+    tbl_va = (((hi_imm << 16) + lo_imm) & MASK_ADDRESS)
+    tbl_off = tbl_va - base_va + start
+    tbl_end = tbl_off + entry_count * 4
+    if not (bctr_off + 4 <= tbl_off and tbl_end <= stop and tbl_off % 4 == 0):
+        return None
+
+    case_offs: list[int] = []
+    for i in range(entry_count):
+        target_va = struct.unpack_from(">I", buf, tbl_off + i * 4)[0]
+        target_off = target_va - base_va + start
+        if not (tbl_end <= target_off <= stop - 4 and target_off % 4 == 0):
+            return None
+        case_offs.append(target_off)
+    return tbl_off, entry_count, case_offs
+
+
 def bounded_leaf_extent(
     buf: bytes,
     start: int,
     stop: int,
     reloc_kinds_by_off: dict[int, set[int]] | None = None,
+    *,
+    base_va: int | None = None,
 ) -> int | None:
     """Compute exact byte extent of a PPC leaf function (up to blr, excluding padding)."""
     if start % 4 != 0 or stop <= start:
@@ -273,11 +377,12 @@ def bounded_leaf_extent(
     reloc_kinds_by_off = reloc_kinds_by_off or {}
     pending = [start]
     seen: set[int] = set()
+    table_words: set[int] = set()
     returned = False
 
     while pending:
         off = pending.pop()
-        if off in seen:
+        if off in seen or off in table_words:
             continue
         if not (start <= off <= stop - 4):
             return None
@@ -286,9 +391,17 @@ def bounded_leaf_extent(
             return None
         seen.add(off)
         kinds = reloc_kinds_by_off.get(off, set())
-        if word == 0x4E800020 or word == 0x4E800420:  # blr or bctr (vcall tail thunk; rejects bctrl=0x4E800421)
+        if word == 0x4E800020 or word == 0x4E800420:  # blr or bctr (vcall tail thunk / validated switch; rejects bctrl=0x4E800421)
             if kinds:
                 return None
+            if word == 0x4E800420 and base_va is not None and not reloc_kinds_by_off:
+                sw = _try_extract_inline_switch_table(buf, start, stop, off, base_va)
+                if sw is not None:
+                    tbl_off, entry_count, case_offs = sw
+                    for i in range(entry_count):
+                        table_words.add(tbl_off + i * 4)
+                    pending.extend(case_offs)
+                    continue
             returned = True
             continue
         op = word >> 26
@@ -330,10 +443,11 @@ def bounded_leaf_extent(
 
     if not seen or not returned:
         return None
-    extent = max(seen) + 4 - start
-    if len(seen) * 4 == extent:
+    all_seen = seen | table_words
+    extent = max(all_seen) + 4 - start
+    if len(all_seen) * 4 == extent:
         return extent
-    if _validate_dead_interior_branches(buf, start, seen, reloc_kinds_by_off):
+    if _validate_dead_interior_branches(buf, start, all_seen, reloc_kinds_by_off):
         return extent
     return None
 
@@ -389,6 +503,9 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
                 rel_kinds[roff].add(rkind)
         extent = bounded_leaf_extent(sec.data, start, stop, rel_kinds)
         evidence = "COFF bounded leaf CFG"
+        if not extent and _is_mi_adjustor_thunk(sec.data, start, stop, rel_kinds):
+            extent = 8
+            evidence = "COFF MI adjustor thunk"
 
     if not extent or extent % 4 != 0:
         raise ValueError(f"Could not determine aligned byte extent for '{symbol}'")
@@ -500,10 +617,12 @@ def resolve_reference_extent(
     next_va = sorted_func_vas[idx] if idx < len(sorted_func_vas) else split_end
     stop_va = min(split_end, next_va)
     span_bytes, _ = pe.read_span(".text", va, stop_va)
-    leaf_sz = bounded_leaf_extent(span_bytes, 0, len(span_bytes))
-    if not leaf_sz:
-        raise ValueError(f"Cannot establish exact leaf extent for '{symbol}' @ {va:#x}")
-    return leaf_sz, "PE bounded leaf CFG"
+    leaf_sz = bounded_leaf_extent(span_bytes, 0, len(span_bytes), base_va=va)
+    if leaf_sz:
+        return leaf_sz, "PE bounded leaf CFG"
+    if _is_mi_adjustor_thunk(span_bytes, 0, len(span_bytes), pe=pe, base_va=va):
+        return 8, "PE MI adjustor thunk"
+    raise ValueError(f"Cannot establish exact leaf extent for '{symbol}' @ {va:#x}")
 
 
 def _resolve_intra_function_va(

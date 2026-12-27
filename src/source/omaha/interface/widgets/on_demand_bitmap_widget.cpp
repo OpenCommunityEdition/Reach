@@ -2,105 +2,166 @@
 
 #include "omaha\interface\widgets\on_demand_bitmap_widget.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\bitmaps\bitmap_group.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\animation\cui_component_animation.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\rasterizer\rasterizer_textures.h"
+#include "omaha\tag_files\tag_groups.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\widgets\\on_demand_bitmap_widget.cpp"
+
 /* ---------- constants */
+
+enum
+{
+    k_on_demand_bitmap_widget_type_name = 0x001000D7,
+    k_on_demand_bitmap_widget_type_id = 14,
+    k_on_demand_bitmap_loaded_animation_name = 0x000A0012,
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+static long const get_bitmap_index(long bitmap_group_index, long sequence_index, long frame_index);
+
 /* ---------- globals */
+
+s_cui_component_description const c_cui_class_component_description<c_on_demand_bitmap_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_bitmap_widget>::get()),
+    k_on_demand_bitmap_widget_type_name,
+    k_on_demand_bitmap_widget_type_id,
+    cui_component_create<c_on_demand_bitmap_widget>,
+    cui_component_clone<c_on_demand_bitmap_widget>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_on_demand_bitmap_widget>::g_instance(
+    c_cui_class_property_table<c_bitmap_widget>::get_instance(),
+    0,
+    0);
 
 /* ---------- public code */
 
+c_on_demand_bitmap_widget::c_predicted_resource::c_predicted_resource(c_ui_predicted_resource::t_urgency_flags urgency_mask) :
+    c_ui_predicted_resource(urgency_mask),
+    m_widget(0)
+{
+}
+
+void c_on_demand_bitmap_widget::c_predicted_resource::set_widget(c_on_demand_bitmap_widget * widget)
+{
+    m_widget = widget;
+}
+
+c_on_demand_bitmap_widget::c_on_demand_bitmap_widget(void) :
+    c_bitmap_widget(
+        c_cui_class_component_description<c_on_demand_bitmap_widget>::get(),
+        c_cui_class_property_table<c_on_demand_bitmap_widget>::get_instance(),
+        0),
+    m_predicted_resource(c_ui_predicted_resource::k_immediate_urgency_mask)
+{
+    m_predicted_resource.set_widget(this);
+}
+
+c_on_demand_bitmap_widget::c_on_demand_bitmap_widget(c_on_demand_bitmap_widget const & other) :
+    c_bitmap_widget(other),
+    m_predicted_resource(c_ui_predicted_resource::k_immediate_urgency_mask)
+{
+    m_predicted_resource.set_widget(this);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_on_demand_bitmap_widget::c_predicted_resource::do_predict(c_user_interface_bitmap_collector * collector)
+{
+    if (m_widget != 0)
+    {
+        long sequence = m_widget->get_sequence_index();
+        long frame_index = m_widget->get_sprite_frame();
+        s_tag_reference bitmap_reference;
+        m_widget->get_bitmap_reference(&bitmap_reference);
+        if (bitmap_reference.index != NONE && sequence != NONE && frame_index != NONE)
+        {
+            long bitmap_index = get_bitmap_index(bitmap_reference.index, sequence, frame_index);
+            if (bitmap_index != NONE)
+            {
+                collector->add_bitmap(bitmap_reference.index, bitmap_index);
+            }
+        }
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_on_demand_bitmap_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_on_demand_bitmap_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_on_demand_bitmap_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_on_demand_bitmap_widget@@@@0Vc_cui_object_property_table@@A"
+void c_on_demand_bitmap_widget::do_update(c_cui_update_context * update_context)
+{
+    if (animation_enabled())
+    {
+        long sequence = get_sequence_index();
+        long frame_index = get_sprite_frame();
+        s_tag_reference bitmap_reference;
+        get_bitmap_reference(&bitmap_reference);
+        if (bitmap_reference.index != NONE && sequence != NONE && frame_index != NONE)
+        {
+            long bitmap_index = get_bitmap_index(bitmap_reference.index, sequence, frame_index);
+            c_rasterizer_texture_ref texture_ref;
+            if (bitmap_index != NONE)
+            {
+                if (bitmap_group_try_to_get_on_demand_bitmap_hardware_format(bitmap_reference.index, bitmap_index, &texture_ref))
+                {
+                    cui_component_start_animation(this, k_on_demand_bitmap_loaded_animation_name, false, false, false);
+                }
+                else
+                {
+                    cui_component_stop_animation(this, k_on_demand_bitmap_loaded_animation_name, false);
+                }
+            }
+        }
+    }
 
-// private: virtual void c_on_demand_bitmap_widget::c_predicted_resource::do_predict(class c_user_interface_bitmap_collector *);
-// public: c_on_demand_bitmap_widget::c_on_demand_bitmap_widget(void);
-// public: c_on_demand_bitmap_widget::c_predicted_resource::c_predicted_resource(class c_flags<enum c_ui_predicted_resource::e_urgency, unsigned char, 2, struct s_default_enum_string_resolver>);
-// public: void c_on_demand_bitmap_widget::c_predicted_resource::set_widget(class c_on_demand_bitmap_widget *);
-// merged_84B140E0;
-// public: virtual c_on_demand_bitmap_widget::c_predicted_resource::~c_predicted_resource(void);
-// merged_84B14150;
-// public: virtual c_on_demand_bitmap_widget::~c_on_demand_bitmap_widget(void);
-// public: c_on_demand_bitmap_widget::c_on_demand_bitmap_widget(class c_on_demand_bitmap_widget const &);
-// protected: virtual void c_on_demand_bitmap_widget::do_update(class c_cui_update_context *);
-// long const get_bitmap_index(long, long, long);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_on_demand_bitmap_widget>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_on_demand_bitmap_widget>(void);
-// class c_cui_component * cui_component_clone<class c_on_demand_bitmap_widget>(class c_cui_component const *);
+    c_bitmap_widget::do_update(update_context);
+}
 
-//private: virtual void c_on_demand_bitmap_widget::c_predicted_resource::do_predict(class c_user_interface_bitmap_collector *)
-//{
-//    mangled_ppc("?do_predict@c_predicted_resource@c_on_demand_bitmap_widget@@EAAXPAVc_user_interface_bitmap_collector@@@Z");
-//};
+static long const get_bitmap_index(long bitmap_group_index, long sequence_index, long frame_index)
+{
+#line 131
+    assert_tag_debug_untracked_jul_11_2011(131, bitmap_group_index != NONE);
+#line 132
+    assert_tag_debug_untracked_jul_11_2011(132, sequence_index >= 0);
+#line 133
+    assert_tag_debug_untracked_jul_11_2011(133, frame_index >= 0);
 
-//public: c_on_demand_bitmap_widget::c_on_demand_bitmap_widget(void)
-//{
-//    mangled_ppc("??0c_on_demand_bitmap_widget@@QAA@XZ");
-//};
+    bitmap_group * group = static_cast<bitmap_group *>(tag_get(BITMAP_GROUP_TAG, bitmap_group_index));
+    long bitmap_index = NONE;
+    if (group != 0)
+    {
+        if (group->sequences.count > 0)
+        {
+            if (sequence_index >= 0 && sequence_index < group->sequences.count)
+            {
+                bitmap_group_sequence * sequence = static_cast<bitmap_group_sequence *>(
+                    tag_block_get_element_with_size(&group->sequences, sequence_index, sizeof(bitmap_group_sequence)));
+                if (frame_index >= 0 && frame_index < sequence->sprites.count)
+                {
+                    bitmap_index = bitmap_group_get_bitmap_index_from_sequence(
+                        bitmap_group_index,
+                        static_cast<short>(sequence_index),
+                        static_cast<short>(frame_index));
+                }
+            }
+        }
+        else if (frame_index >= 0 && frame_index < group->bitmaps.count)
+        {
+            bitmap_index = frame_index;
+        }
+    }
 
-//public: c_on_demand_bitmap_widget::c_predicted_resource::c_predicted_resource(class c_flags<enum c_ui_predicted_resource::e_urgency, unsigned char, 2, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??0c_predicted_resource@c_on_demand_bitmap_widget@@QAA@V?$c_flags@W4e_urgency@c_ui_predicted_resource@@E$01Us_default_enum_string_resolver@@@@@Z");
-//};
+    return bitmap_index;
+}
 
-//public: void c_on_demand_bitmap_widget::c_predicted_resource::set_widget(class c_on_demand_bitmap_widget *)
-//{
-//    mangled_ppc("?set_widget@c_predicted_resource@c_on_demand_bitmap_widget@@QAAXPAV2@@Z");
-//};
-
-//merged_84B140E0
-//{
-//    mangled_ppc("merged_84B140E0");
-//};
-
-//public: virtual c_on_demand_bitmap_widget::c_predicted_resource::~c_predicted_resource(void)
-//{
-//    mangled_ppc("??1c_predicted_resource@c_on_demand_bitmap_widget@@UAA@XZ");
-//};
-
-//merged_84B14150
-//{
-//    mangled_ppc("merged_84B14150");
-//};
-
-//public: virtual c_on_demand_bitmap_widget::~c_on_demand_bitmap_widget(void)
-//{
-//    mangled_ppc("??1c_on_demand_bitmap_widget@@UAA@XZ");
-//};
-
-//public: c_on_demand_bitmap_widget::c_on_demand_bitmap_widget(class c_on_demand_bitmap_widget const &)
-//{
-//    mangled_ppc("??0c_on_demand_bitmap_widget@@QAA@ABV0@@Z");
-//};
-
-//protected: virtual void c_on_demand_bitmap_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_on_demand_bitmap_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//long const get_bitmap_index(long, long, long)
-//{
-//    mangled_ppc("?get_bitmap_index@@YA?BJJJJ@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_on_demand_bitmap_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_on_demand_bitmap_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_on_demand_bitmap_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_on_demand_bitmap_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_on_demand_bitmap_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_on_demand_bitmap_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

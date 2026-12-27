@@ -2,7 +2,19 @@
 
 #include "omaha\interface\cui\cui_nag_message.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\interface\cui\cui_screen_parameters.h"
+#include "omaha\interface\cui\cui_update_context.h"
+
+#include <string.h>
+
 /* ---------- constants */
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\cui_nag_message.cpp"
 
 /* ---------- definitions */
 
@@ -12,62 +24,104 @@
 
 /* ---------- public code */
 
+c_cui_nag_message_parameters::c_cui_nag_message_parameters(void)
+{
+    cui_nag_message_parameters_set_defaults(this);
+}
+
+bool c_cui_nag_message_screen_reference::create_by_tag_index(
+    c_cui_screen_manager * screen_manager,
+    long tag_index,
+    s_cui_screen_parameters const * screen_parameters,
+    s_cui_nag_message_parameters const * nag_message_parameters)
+{
+    assert_tag_debug_untracked_jul_11_2011(32, nag_message_parameters);
+    return c_cui_screen_reference::create_by_tag_index(
+        screen_manager,
+        tag_index,
+        screen_parameters,
+        k_cui_nag_message_pipe_type,
+        k_cui_nag_message_pipe_type,
+        nag_message_parameters);
+}
+
+bool c_cui_nag_message_screen_reference::create_by_name(
+    c_cui_screen_manager * screen_manager,
+    long screen_name,
+    s_cui_screen_parameters const * screen_parameters,
+    s_cui_nag_message_parameters const * nag_message_parameters)
+{
+    assert_tag_debug_untracked_jul_11_2011(44, nag_message_parameters);
+    return c_cui_screen_reference::create_by_name(
+        screen_manager,
+        screen_name,
+        screen_parameters,
+        k_cui_nag_message_pipe_type,
+        k_cui_nag_message_pipe_type,
+        nag_message_parameters);
+}
+
+bool c_cui_nag_message_screen_reference::create(
+    c_cui_screen_manager * screen_manager,
+    s_cui_screen_parameters const * screen_parameters,
+    s_cui_nag_message_parameters const * nag_message_parameters)
+{
+    assert_tag_debug_untracked_jul_11_2011(55, nag_message_parameters);
+    return c_cui_screen_reference::create_by_name(
+        screen_manager,
+        k_cui_nag_message_screen_name,
+        screen_parameters,
+        k_cui_nag_message_pipe_type,
+        k_cui_nag_message_pipe_type,
+        nag_message_parameters);
+}
+
+c_cui_screen_pipe * c_cui_nag_message_screen_reference::do_create_pipe(void const * pipe_parameters)
+{
+    s_cui_nag_message_parameters const * nag_message_parameters =
+        static_cast<s_cui_nag_message_parameters const *>(pipe_parameters);
+    return new (__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 66, _ui_allocation_marker)
+        c_cui_nag_message_pipe(*nag_message_parameters);
+}
+
+c_cui_nag_message_pipe::c_cui_nag_message_pipe(s_cui_nag_message_parameters const & parameters) :
+    c_cui_screen_pipe(),
+    m_parameters(parameters)
+{
+}
+
+c_cui_nag_message_parameters::c_cui_nag_message_parameters(s_cui_nag_message_parameters const & parameters)
+{
+    *static_cast<s_cui_nag_message_parameters *>(this) = parameters;
+}
+
+void cui_nag_message_parameters_set_defaults(s_cui_nag_message_parameters * parameters)
+{
+    assert_tag_debug_untracked_jul_11_2011(74, parameters);
+    memset(parameters->header, 0, sizeof(parameters->header));
+    memset(parameters->subheader, 0, sizeof(parameters->subheader));
+    memset(parameters->option_a, 0, sizeof(parameters->option_a));
+    memset(parameters->option_b, 0, sizeof(parameters->option_b));
+    memset(parameters->message, 0, sizeof(parameters->message));
+    parameters->unknown_980 = NONE;
+    parameters->unknown_984 = 0;
+    parameters->unknown_988 = 0;
+    parameters->unknown_990 = false;
+}
+
+bool cui_nag_message_reference_create(
+    c_cui_nag_message_screen_reference * reference,
+    c_cui_update_context * update_context,
+    e_controller_index controller_index,
+    s_cui_nag_message_parameters const * nag_message_parameters)
+{
+    assert_tag_debug_untracked_jul_11_2011(94, reference);
+    assert_tag_debug_untracked_jul_11_2011(95, update_context);
+    assert_tag_debug_untracked_jul_11_2011(96, nag_message_parameters);
+    c_cui_screen_parameters screen_parameters(update_context->get_window_index(), controller_index);
+    return reference->create(update_context->get_screen_manager(), &screen_parameters, nag_message_parameters);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: c_cui_nag_message_parameters::c_cui_nag_message_parameters(void);
-// public: bool c_cui_nag_message_screen_reference::create_by_tag_index(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_nag_message_parameters const *);
-// public: bool c_cui_nag_message_screen_reference::create_by_name(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_nag_message_parameters const *);
-// public: bool c_cui_nag_message_screen_reference::create(class c_cui_screen_manager *, struct s_cui_screen_parameters const *, struct s_cui_nag_message_parameters const *);
-// private: virtual class c_cui_screen_pipe * c_cui_nag_message_screen_reference::do_create_pipe(void const *);
-// public: c_cui_nag_message_pipe::c_cui_nag_message_pipe(struct s_cui_nag_message_parameters const &);
-// public: c_cui_nag_message_parameters::c_cui_nag_message_parameters(struct s_cui_nag_message_parameters const &);
-// void cui_nag_message_parameters_set_defaults(struct s_cui_nag_message_parameters *);
-// bool cui_nag_message_reference_create(class c_cui_nag_message_screen_reference *, class c_cui_update_context *, enum e_controller_index, struct s_cui_nag_message_parameters const *);
-
-//public: c_cui_nag_message_parameters::c_cui_nag_message_parameters(void)
-//{
-//    mangled_ppc("??0c_cui_nag_message_parameters@@QAA@XZ");
-//};
-
-//public: bool c_cui_nag_message_screen_reference::create_by_tag_index(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_nag_message_parameters const *)
-//{
-//    mangled_ppc("?create_by_tag_index@c_cui_nag_message_screen_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_nag_message_parameters@@@Z");
-//};
-
-//public: bool c_cui_nag_message_screen_reference::create_by_name(class c_cui_screen_manager *, long, struct s_cui_screen_parameters const *, struct s_cui_nag_message_parameters const *)
-//{
-//    mangled_ppc("?create_by_name@c_cui_nag_message_screen_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_nag_message_parameters@@@Z");
-//};
-
-//public: bool c_cui_nag_message_screen_reference::create(class c_cui_screen_manager *, struct s_cui_screen_parameters const *, struct s_cui_nag_message_parameters const *)
-//{
-//    mangled_ppc("?create@c_cui_nag_message_screen_reference@@QAA_NPAVc_cui_screen_manager@@PBUs_cui_screen_parameters@@PBUs_cui_nag_message_parameters@@@Z");
-//};
-
-//private: virtual class c_cui_screen_pipe * c_cui_nag_message_screen_reference::do_create_pipe(void const *)
-//{
-//    mangled_ppc("?do_create_pipe@c_cui_nag_message_screen_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z");
-//};
-
-//public: c_cui_nag_message_pipe::c_cui_nag_message_pipe(struct s_cui_nag_message_parameters const &)
-//{
-//    mangled_ppc("??0c_cui_nag_message_pipe@@QAA@ABUs_cui_nag_message_parameters@@@Z");
-//};
-
-//public: c_cui_nag_message_parameters::c_cui_nag_message_parameters(struct s_cui_nag_message_parameters const &)
-//{
-//    mangled_ppc("??0c_cui_nag_message_parameters@@QAA@ABUs_cui_nag_message_parameters@@@Z");
-//};
-
-//void cui_nag_message_parameters_set_defaults(struct s_cui_nag_message_parameters *)
-//{
-//    mangled_ppc("?cui_nag_message_parameters_set_defaults@@YAXPAUs_cui_nag_message_parameters@@@Z");
-//};
-
-//bool cui_nag_message_reference_create(class c_cui_nag_message_screen_reference *, class c_cui_update_context *, enum e_controller_index, struct s_cui_nag_message_parameters const *)
-//{
-//    mangled_ppc("?cui_nag_message_reference_create@@YA_NPAVc_cui_nag_message_screen_reference@@PAVc_cui_update_context@@W4e_controller_index@@PBUs_cui_nag_message_parameters@@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

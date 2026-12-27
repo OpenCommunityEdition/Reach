@@ -2,6 +2,17 @@
 
 #include "omaha\interface\components\subscreen_loader_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+#include "omaha\interface\widgets\subscreen_widget.h"
+
+#define k_subscreen_loader_component_file "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\subscreen_loader_component.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,187 +21,100 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_subscreen_loader_component_properties[] =
+{
+    {
+        { 0x000E0569, _cui_property_type_tag_reference, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_loader_component, s_tag_reference const *, &c_subscreen_loader_component::get_screen_reference>,
+        cui_try_set_scalar_property_by_const_pointer<c_subscreen_loader_component, s_tag_reference, &c_subscreen_loader_component::set_screen_reference>,
+    },
+    {
+        { 0x000E064E, _cui_property_type_string_id, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_loader_component, c_cui_string_id, &c_subscreen_loader_component::get_transition_in_animation_name>,
+        cui_set_scalar_property_by_value<c_subscreen_loader_component, c_cui_string_id, &c_subscreen_loader_component::set_transition_in_animation_name>,
+    },
+    {
+        { 0x000E00EE, _cui_property_type_bool, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_loader_component, bool, &c_subscreen_loader_component::get_close_screen>,
+        cui_set_scalar_property_by_value<c_subscreen_loader_component, bool, &c_subscreen_loader_component::set_close_screen>,
+    },
+    {
+        { 0x000E064F, _cui_property_type_string_id, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_loader_component, c_cui_string_id, &c_subscreen_loader_component::get_transition_out_animation_name>,
+        cui_set_scalar_property_by_value<c_subscreen_loader_component, c_cui_string_id, &c_subscreen_loader_component::set_transition_out_animation_name>,
+    },
+    {
+        { 0x000E0568, _cui_property_type_component_ptr, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_subscreen_loader_component, c_screen_pipe_component *, &c_subscreen_loader_component::get_screen_pipe>,
+        cui_set_scalar_property_by_value<c_subscreen_loader_component, c_screen_pipe_component *, &c_subscreen_loader_component::set_screen_pipe>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_subscreen_loader_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    0x00100155,
+    0x0000000D,
+    cui_component_create<c_subscreen_loader_component>,
+    cui_component_clone<c_subscreen_loader_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_subscreen_loader_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_subscreen_loader_component_properties,
+    sizeof(g_subscreen_loader_component_properties) / sizeof(g_subscreen_loader_component_properties[0]));
+
 /* ---------- public code */
 
+c_subscreen_loader_component::c_subscreen_loader_component(void) :
+    c_event_handler_component(c_cui_class_component_description<c_subscreen_loader_component>::get(), c_cui_class_property_table<c_subscreen_loader_component>::get_instance()),
+    m_transition_in_animation_name(0x000A000A),
+    m_close_screen(true),
+    m_transition_out_animation_name(-1),
+    m_screen_pipe(0)
+{
+    tag_reference_initialize(&m_screen_reference);
+}
+
+bool c_subscreen_loader_component::set_screen_reference(s_tag_reference const * screen_reference)
+{
+    assert_decomp(screen_reference, k_subscreen_loader_component_file, 129);
+    bool success = false;
+    if (cui_tag_reference_property_valid(get_name(), "c_subscreen_loader_component::set_screen_reference", screen_reference, 'cusc'))
+    {
+        m_screen_reference = *screen_reference;
+        success = true;
+    }
+    return success;
+}
+
+/* ---------- protected code */
+
+void c_subscreen_loader_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event_component)
+{
+    if (m_screen_reference.index != NONE)
+    {
+        c_subscreen_widget * subscreen = static_cast<c_subscreen_widget *>(cui_component_get_ancestor_of_type(this, c_cui_class_component_description<c_subscreen_widget>::get()->name));
+        if (subscreen != 0)
+        {
+            long transition_out_animation_name = m_transition_out_animation_name;
+            if (transition_out_animation_name == 0 || transition_out_animation_name == -1)
+            {
+                transition_out_animation_name = subscreen->get_transition_out_animation_name();
+            }
+            if (m_close_screen)
+            {
+                subscreen->close_subscreen(transition_out_animation_name);
+            }
+            subscreen->load_subscreen(update_context, &m_screen_reference, m_transition_in_animation_name, m_screen_pipe);
+        }
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_subscreen_loader_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_subscreen_loader_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_subscreen_loader_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_subscreen_loader_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_subscreen_loader_component::c_subscreen_loader_component(void);
-// merged_84B94E60;
-// public: virtual c_subscreen_loader_component::~c_subscreen_loader_component(void);
-// public: bool c_subscreen_loader_component::set_screen_reference(struct s_tag_reference const *);
-// protected: virtual void c_subscreen_loader_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: class c_cui_string_id c_subscreen_widget::get_transition_out_animation_name(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_subscreen_loader_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_subscreen_loader_component, struct s_tag_reference const *, struct s_tag_reference const *& (c_subscreen_loader_component::get_screen_reference::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: struct s_tag_reference const * c_subscreen_loader_component::get_screen_reference(void) const;
-// bool cui_try_set_scalar_property_by_const_pointer<class c_subscreen_loader_component, struct s_tag_reference, bool & (c_subscreen_loader_component::set_screen_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_subscreen_loader_component::get_transition_in_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, class c_cui_string_id, void & (c_subscreen_loader_component::set_transition_in_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_subscreen_loader_component::set_transition_in_animation_name(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_subscreen_loader_component, bool, bool & (c_subscreen_loader_component::get_close_screen::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_subscreen_loader_component::get_close_screen(void) const;
-// bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, bool, void & (c_subscreen_loader_component::set_close_screen::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_subscreen_loader_component::set_close_screen(bool);
-// ??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_out_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_subscreen_loader_component::get_transition_out_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, class c_cui_string_id, void & (c_subscreen_loader_component::set_transition_out_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_subscreen_loader_component::set_transition_out_animation_name(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_subscreen_loader_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_subscreen_loader_component::get_screen_pipe::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_screen_pipe_component * c_subscreen_loader_component::get_screen_pipe(void) const;
-// bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, class c_screen_pipe_component *, void & (c_subscreen_loader_component::set_screen_pipe::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_subscreen_loader_component::set_screen_pipe(class c_screen_pipe_component *);
-// class c_cui_component * cui_component_create<class c_subscreen_loader_component>(void);
-// class c_cui_component * cui_component_clone<class c_subscreen_loader_component>(class c_cui_component const *);
-// public: c_subscreen_loader_component::c_subscreen_loader_component(class c_subscreen_loader_component const &);
-
-//public: c_subscreen_loader_component::c_subscreen_loader_component(void)
-//{
-//    mangled_ppc("??0c_subscreen_loader_component@@QAA@XZ");
-//};
-
-//merged_84B94E60
-//{
-//    mangled_ppc("merged_84B94E60");
-//};
-
-//public: virtual c_subscreen_loader_component::~c_subscreen_loader_component(void)
-//{
-//    mangled_ppc("??1c_subscreen_loader_component@@UAA@XZ");
-//};
-
-//public: bool c_subscreen_loader_component::set_screen_reference(struct s_tag_reference const *)
-//{
-//    mangled_ppc("?set_screen_reference@c_subscreen_loader_component@@QAA_NPBUs_tag_reference@@@Z");
-//};
-
-//protected: virtual void c_subscreen_loader_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_subscreen_loader_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: class c_cui_string_id c_subscreen_widget::get_transition_out_animation_name(void) const
-//{
-//    mangled_ppc("?get_transition_out_animation_name@c_subscreen_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_subscreen_loader_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_subscreen_loader_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_subscreen_loader_component, struct s_tag_reference const *, struct s_tag_reference const *& (c_subscreen_loader_component::get_screen_reference::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@PBUs_tag_reference@@$1?get_screen_reference@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_tag_reference const * c_subscreen_loader_component::get_screen_reference(void) const
-//{
-//    mangled_ppc("?get_screen_reference@c_subscreen_loader_component@@QBAPBUs_tag_reference@@XZ");
-//};
-
-//bool cui_try_set_scalar_property_by_const_pointer<class c_subscreen_loader_component, struct s_tag_reference, bool & (c_subscreen_loader_component::set_screen_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_const_pointer@Vc_subscreen_loader_component@@Us_tag_reference@@$1?set_screen_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_subscreen_loader_component::get_transition_in_animation_name(void) const
-//{
-//    mangled_ppc("?get_transition_in_animation_name@c_subscreen_loader_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, class c_cui_string_id, void & (c_subscreen_loader_component::set_transition_in_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?set_transition_in_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_subscreen_loader_component::set_transition_in_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_transition_in_animation_name@c_subscreen_loader_component@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_subscreen_loader_component, bool, bool & (c_subscreen_loader_component::get_close_screen::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@_N$1?get_close_screen@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_subscreen_loader_component::get_close_screen(void) const
-//{
-//    mangled_ppc("?get_close_screen@c_subscreen_loader_component@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, bool, void & (c_subscreen_loader_component::set_close_screen::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@_N$1?set_close_screen@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_subscreen_loader_component::set_close_screen(bool)
-//{
-//    mangled_ppc("?set_close_screen@c_subscreen_loader_component@@QAAX_N@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_out_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_out_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_subscreen_loader_component::get_transition_out_animation_name(void) const
-//{
-//    mangled_ppc("?get_transition_out_animation_name@c_subscreen_loader_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, class c_cui_string_id, void & (c_subscreen_loader_component::set_transition_out_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?set_transition_out_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_subscreen_loader_component::set_transition_out_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_transition_out_animation_name@c_subscreen_loader_component@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_subscreen_loader_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_subscreen_loader_component::get_screen_pipe::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@PAVc_screen_pipe_component@@$1?get_screen_pipe@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_screen_pipe_component * c_subscreen_loader_component::get_screen_pipe(void) const
-//{
-//    mangled_ppc("?get_screen_pipe@c_subscreen_loader_component@@QBAPAVc_screen_pipe_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_subscreen_loader_component, class c_screen_pipe_component *, void & (c_subscreen_loader_component::set_screen_pipe::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@PAVc_screen_pipe_component@@$1?set_screen_pipe@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_subscreen_loader_component::set_screen_pipe(class c_screen_pipe_component *)
-//{
-//    mangled_ppc("?set_screen_pipe@c_subscreen_loader_component@@QAAXPAVc_screen_pipe_component@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_subscreen_loader_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_subscreen_loader_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_subscreen_loader_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_subscreen_loader_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_subscreen_loader_component::c_subscreen_loader_component(class c_subscreen_loader_component const &)
-//{
-//    mangled_ppc("??0c_subscreen_loader_component@@QAA@ABV0@@Z");
-//};
-

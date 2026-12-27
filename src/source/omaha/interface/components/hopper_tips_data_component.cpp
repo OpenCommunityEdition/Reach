@@ -1,143 +1,136 @@
 /* ---------- headers */
 
 #include "omaha\interface\components\hopper_tips_data_component.h"
+#include "omaha\interface\user_interface_matchmaking.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\math\random_math.h"
+#include "omaha\networking\online\online_url.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\hopper_tips_data_component.cpp"
 
 /* ---------- constants */
+
+long const c_hopper_tips_data_component::k_default_cycle_seconds = 15;
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+extern bool user_interface_squad_local_peer_is_host(void);
+
 /* ---------- globals */
+
+static s_cui_object_property_table_entry g_hopper_tips_data_component_properties[] =
+{
+    {
+        { 0x000E063E, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_hopper_tips_data_component, long, &c_hopper_tips_data_component::get_tip_cycle_seconds>,
+        cui_set_scalar_property_by_value<c_hopper_tips_data_component, long, &c_hopper_tips_data_component::set_tip_cycle_seconds>,
+    },
+    {
+        { 0x000E063F, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_hopper_tips_data_component, wchar_t const *, &c_hopper_tips_data_component::get_tip_text>,
+        0,
+    },
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_hopper_tips_data_component>::g_instance(
+    g_hopper_tips_data_component_properties,
+    sizeof(g_hopper_tips_data_component_properties) / sizeof(g_hopper_tips_data_component_properties[0]));
+
+s_cui_component_description const c_cui_class_component_description<c_hopper_tips_data_component>::g_instance =
+{
+    0,
+    0x00100096,
+    9,
+    &cui_component_create<c_hopper_tips_data_component>,
+    &cui_component_clone<c_hopper_tips_data_component>,
+    &cui_component_destroy,
+};
 
 /* ---------- public code */
 
+c_hopper_tips_data_component::c_hopper_tips_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_hopper_tips_data_component>::get(),
+        c_cui_class_property_table<c_hopper_tips_data_component>::get_instance()),
+    m_downloader(),
+    m_current_tip_index(NONE),
+    m_last_cycle_time_milliseconds(0),
+    m_tip_cycle_seconds(k_default_cycle_seconds),
+    m_tip_text()
+{
+}
+
+long c_hopper_tips_data_component::get_tip_cycle_seconds(void) const
+{
+    return m_tip_cycle_seconds;
+}
+
+void c_hopper_tips_data_component::set_tip_cycle_seconds(long seconds)
+{
+    m_tip_cycle_seconds = seconds < 0 ? 0 : seconds;
+}
+
+wchar_t const * c_hopper_tips_data_component::get_tip_text(void) const
+{
+    return m_tip_text.get_string();
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_hopper_tips_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        c_downloader_url url;
+        s_matchmaking_tips const * tips = 0;
+        online_url_make_matchmaking_tips(&url);
+        m_downloader.set_url(&url);
 
-// public: static long const c_hopper_tips_data_component::k_default_cycle_seconds; // "?k_default_cycle_seconds@c_hopper_tips_data_component@@2JB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_hopper_tips_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_hopper_tips_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_hopper_tips_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_hopper_tips_data_component@@@@0Vc_cui_object_property_table@@A"
+        if (user_interface_squad_local_peer_is_host())
+        {
+            unsigned long current_time_milliseconds = update_context->get_milliseconds();
+            unsigned long next_cycle_time_milliseconds = m_last_cycle_time_milliseconds + (m_tip_cycle_seconds * 1000);
+            if (current_time_milliseconds >= next_cycle_time_milliseconds)
+            {
+                long next_tip_index = NONE;
+                if (m_current_tip_index == NONE)
+                {
+                    next_tip_index = 0;
+                }
+                else
+                {
+                    do
+                    {
+#line 99
+                        next_tip_index = _random_range(get_local_random_seed_address(), 0, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 99, 0, k_maximum_matchmaking_tips);
+                    }
+                    while (next_tip_index == m_current_tip_index);
+                }
 
-// public: c_hopper_tips_data_component::c_hopper_tips_data_component(void);
-// merged_84AC61E0;
-// public: virtual c_hopper_tips_data_component::~c_hopper_tips_data_component(void);
-// public: c_http_blf_simple_downloader<struct s_matchmaking_tips>::~c_http_blf_simple_downloader<struct s_matchmaking_tips>(void);
-// protected: virtual void c_hopper_tips_data_component::do_update(class c_cui_update_context *);
-// public: c_http_blf_simple_downloader<struct s_matchmaking_tips>::c_http_blf_simple_downloader<struct s_matchmaking_tips>(void);
-// public: bool c_http_blf_simple_downloader<struct s_matchmaking_tips>::set_url(class c_downloader_url const *);
-// public: enum e_download_status c_http_blf_simple_downloader<struct s_matchmaking_tips>::get_data(struct s_matchmaking_tips const **, long *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_hopper_tips_data_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_hopper_tips_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_hopper_tips_data_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_hopper_tips_data_component, long, long & (c_hopper_tips_data_component::get_tip_cycle_seconds::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_hopper_tips_data_component::get_tip_cycle_seconds(void) const;
-// bool cui_set_scalar_property_by_value<class c_hopper_tips_data_component, long, void & (c_hopper_tips_data_component::set_tip_cycle_seconds::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_hopper_tips_data_component::set_tip_cycle_seconds(long);
-// bool cui_get_scalar_property_by_return_value<class c_hopper_tips_data_component, wchar_t const *, wchar_t const *& (c_hopper_tips_data_component::get_tip_text::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_hopper_tips_data_component::get_tip_text(void) const;
-// public: c_hopper_tips_data_component::c_hopper_tips_data_component(class c_hopper_tips_data_component const &);
-// public: c_http_blf_simple_downloader<struct s_matchmaking_tips>::c_http_blf_simple_downloader<struct s_matchmaking_tips>(class c_http_blf_simple_downloader<struct s_matchmaking_tips> const &);
-// public: c_http_stored_buffer_downloader<10401>::c_http_stored_buffer_downloader<10401>(class c_http_stored_buffer_downloader<10401> const &);
+                if (user_interface_squad_set_matchmaking_tip(next_tip_index))
+                {
+                    m_current_tip_index = next_tip_index;
+                    m_last_cycle_time_milliseconds = current_time_milliseconds;
+                }
+            }
+        }
 
-//public: c_hopper_tips_data_component::c_hopper_tips_data_component(void)
-//{
-//    mangled_ppc("??0c_hopper_tips_data_component@@QAA@XZ");
-//};
+        if (m_downloader.get_data(&tips, 0) == _http_download_status_succeeded && tips != 0 && tips->count > 0)
+        {
+            long tip_index = user_interface_squad_get_matchmaking_tip();
+            utf8 const * tip_text = tips->tips[tip_index % tips->count].text;
+            m_tip_text.set_utf8(tip_text);
+        }
+    }
+}
 
-//merged_84AC61E0
-//{
-//    mangled_ppc("merged_84AC61E0");
-//};
-
-//public: virtual c_hopper_tips_data_component::~c_hopper_tips_data_component(void)
-//{
-//    mangled_ppc("??1c_hopper_tips_data_component@@UAA@XZ");
-//};
-
-//public: c_http_blf_simple_downloader<struct s_matchmaking_tips>::~c_http_blf_simple_downloader<struct s_matchmaking_tips>(void)
-//{
-//    mangled_ppc("??1?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA@XZ");
-//};
-
-//protected: virtual void c_hopper_tips_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_hopper_tips_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: c_http_blf_simple_downloader<struct s_matchmaking_tips>::c_http_blf_simple_downloader<struct s_matchmaking_tips>(void)
-//{
-//    mangled_ppc("??0?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA@XZ");
-//};
-
-//public: bool c_http_blf_simple_downloader<struct s_matchmaking_tips>::set_url(class c_downloader_url const *)
-//{
-//    mangled_ppc("?set_url@?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA_NPBVc_downloader_url@@@Z");
-//};
-
-//public: enum e_download_status c_http_blf_simple_downloader<struct s_matchmaking_tips>::get_data(struct s_matchmaking_tips const **, long *)
-//{
-//    mangled_ppc("?get_data@?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA?AW4e_download_status@@PAPBUs_matchmaking_tips@@PAJ@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_hopper_tips_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_hopper_tips_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_hopper_tips_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_hopper_tips_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_hopper_tips_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_hopper_tips_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_hopper_tips_data_component, long, long & (c_hopper_tips_data_component::get_tip_cycle_seconds::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_hopper_tips_data_component@@J$1?get_tip_cycle_seconds@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_hopper_tips_data_component::get_tip_cycle_seconds(void) const
-//{
-//    mangled_ppc("?get_tip_cycle_seconds@c_hopper_tips_data_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_hopper_tips_data_component, long, void & (c_hopper_tips_data_component::set_tip_cycle_seconds::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_hopper_tips_data_component@@J$1?set_tip_cycle_seconds@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_hopper_tips_data_component::set_tip_cycle_seconds(long)
-//{
-//    mangled_ppc("?set_tip_cycle_seconds@c_hopper_tips_data_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_hopper_tips_data_component, wchar_t const *, wchar_t const *& (c_hopper_tips_data_component::get_tip_text::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_hopper_tips_data_component@@PB_W$1?get_tip_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_hopper_tips_data_component::get_tip_text(void) const
-//{
-//    mangled_ppc("?get_tip_text@c_hopper_tips_data_component@@QBAPB_WXZ");
-//};
-
-//public: c_hopper_tips_data_component::c_hopper_tips_data_component(class c_hopper_tips_data_component const &)
-//{
-//    mangled_ppc("??0c_hopper_tips_data_component@@QAA@ABV0@@Z");
-//};
-
-//public: c_http_blf_simple_downloader<struct s_matchmaking_tips>::c_http_blf_simple_downloader<struct s_matchmaking_tips>(class c_http_blf_simple_downloader<struct s_matchmaking_tips> const &)
-//{
-//    mangled_ppc("??0?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA@ABV0@@Z");
-//};
-
-//public: c_http_stored_buffer_downloader<10401>::c_http_stored_buffer_downloader<10401>(class c_http_stored_buffer_downloader<10401> const &)
-//{
-//    mangled_ppc("??0?$c_http_stored_buffer_downloader@$0CIKB@@@QAA@ABV0@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

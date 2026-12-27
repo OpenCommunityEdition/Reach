@@ -1,8 +1,21 @@
 /* ---------- headers */
 
 #include "omaha\interface\widgets\spinner_item_widget.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\interface\cui\cui_property_editor.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\user_interface_memory.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_spinner_item_widget_component_name = 0x0010013C,
+    k_spinner_item_widget_component_flags = 0x0000009E,
+    k_spinner_item_widget_item_name_property = 0x000E036B,
+    k_spinner_item_widget_property_flags = 0x00000003,
+};
 
 /* ---------- definitions */
 
@@ -10,109 +23,106 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_spinner_item_widget_property_entries[] =
+{
+    {
+        {
+            k_spinner_item_widget_item_name_property,
+            _cui_property_type_string_id,
+            k_spinner_item_widget_property_flags,
+            0,
+        },
+        0,
+        cui_object_component_get_property<c_spinner_item_widget, &c_spinner_item_widget::get_item_name>,
+        cui_object_component_set_property<c_spinner_item_widget, &c_spinner_item_widget::set_item_name>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_spinner_item_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_container_widget>::get()),
+    k_spinner_item_widget_component_name,
+    k_spinner_item_widget_component_flags,
+    &c_spinner_item_widget::create,
+    &c_spinner_item_widget::clone,
+    &c_spinner_item_widget::destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_spinner_item_widget>::g_instance(
+    c_cui_class_property_table<c_cui_container_widget>::get_instance(),
+    g_spinner_item_widget_property_entries,
+    sizeof(g_spinner_item_widget_property_entries) / sizeof(g_spinner_item_widget_property_entries[0]));
+
 /* ---------- public code */
 
+c_cui_component * c_spinner_item_widget::create(void)
+{
+#line 48 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\widgets\\spinner_item_widget.cpp"
+    return new (__FILE__, __LINE__, _ui_allocation_marker) c_spinner_item_widget();
+}
+
+c_cui_component * c_spinner_item_widget::clone(c_cui_component const * other)
+{
+#line 54
+    return new (__FILE__, __LINE__, _ui_allocation_marker) c_spinner_item_widget(*static_cast<c_spinner_item_widget const *>(other));
+}
+
+void c_spinner_item_widget::destroy(c_cui_component * component)
+{
+    ui_track_delete(component);
+}
+
+c_spinner_item_widget::c_spinner_item_widget(void) :
+    c_cui_container_widget(
+        c_cui_class_component_description<c_spinner_item_widget>::get(),
+        c_cui_class_property_table<c_spinner_item_widget>::get_instance()),
+    m_item_name(-1)
+{
+}
+
+c_spinner_item_widget::c_spinner_item_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_cui_container_widget(description, property_table),
+    m_item_name(-1)
+{
+}
+
+c_spinner_item_widget::c_spinner_item_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table,
+    unsigned long flags) :
+    c_cui_container_widget(description, property_table, flags),
+    m_item_name(-1)
+{
+}
+
+c_spinner_item_widget::c_spinner_item_widget(c_spinner_item_widget const & other) :
+    c_cui_container_widget(other),
+    m_item_name(other.m_item_name)
+{
+}
+
+bool c_spinner_item_widget::get_item_name(long element_index, s_cui_property_value * out_value) const
+{
+    cui_property_value_set_string_id(out_value, get_item_name());
+    return true;
+}
+
+long c_spinner_item_widget::get_item_name(void) const
+{
+    return m_item_name;
+}
+
+bool c_spinner_item_widget::set_item_name(long element_index, s_cui_property_value const * value)
+{
+    set_item_name(cui_property_value_get_string_id(value));
+    return true;
+}
+
+void c_spinner_item_widget::set_item_name(long item_name)
+{
+    m_item_name = item_name;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_spinner_item_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_spinner_item_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_spinner_item_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_spinner_item_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: static class c_cui_component * c_spinner_item_widget::create(void);
-// public: static class c_cui_component * c_spinner_item_widget::clone(class c_cui_component const *);
-// public: static void c_spinner_item_widget::destroy(class c_cui_component *);
-// public: c_spinner_item_widget::c_spinner_item_widget(void);
-// merged_84B879A0;
-// public: virtual c_spinner_item_widget::~c_spinner_item_widget(void);
-// protected: c_spinner_item_widget::c_spinner_item_widget(struct s_cui_component_description const *, class c_cui_object_property_table *);
-// protected: c_spinner_item_widget::c_spinner_item_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long);
-// protected: c_spinner_item_widget::c_spinner_item_widget(class c_spinner_item_widget const &);
-// public: bool c_spinner_item_widget::get_item_name(long, struct s_cui_property_value *) const;
-// public: long c_spinner_item_widget::get_item_name(void) const;
-// public: bool c_spinner_item_widget::set_item_name(long, struct s_cui_property_value const *);
-// public: void c_spinner_item_widget::set_item_name(long);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_spinner_item_widget>::get_instance(void);
-// bool cui_object_component_get_property<class c_spinner_item_widget, bool & (c_spinner_item_widget::get_item_name::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_spinner_item_widget, bool & (c_spinner_item_widget::set_item_name::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-
-//public: static class c_cui_component * c_spinner_item_widget::create(void)
-//{
-//    mangled_ppc("?create@c_spinner_item_widget@@SAPAVc_cui_component@@XZ");
-//};
-
-//public: static class c_cui_component * c_spinner_item_widget::clone(class c_cui_component const *)
-//{
-//    mangled_ppc("?clone@c_spinner_item_widget@@SAPAVc_cui_component@@PBV2@@Z");
-//};
-
-//public: static void c_spinner_item_widget::destroy(class c_cui_component *)
-//{
-//    mangled_ppc("?destroy@c_spinner_item_widget@@SAXPAVc_cui_component@@@Z");
-//};
-
-//public: c_spinner_item_widget::c_spinner_item_widget(void)
-//{
-//    mangled_ppc("??0c_spinner_item_widget@@QAA@XZ");
-//};
-
-//merged_84B879A0
-//{
-//    mangled_ppc("merged_84B879A0");
-//};
-
-//public: virtual c_spinner_item_widget::~c_spinner_item_widget(void)
-//{
-//    mangled_ppc("??1c_spinner_item_widget@@UAA@XZ");
-//};
-
-//protected: c_spinner_item_widget::c_spinner_item_widget(struct s_cui_component_description const *, class c_cui_object_property_table *)
-//{
-//    mangled_ppc("??0c_spinner_item_widget@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z");
-//};
-
-//protected: c_spinner_item_widget::c_spinner_item_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long)
-//{
-//    mangled_ppc("??0c_spinner_item_widget@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z");
-//};
-
-//protected: c_spinner_item_widget::c_spinner_item_widget(class c_spinner_item_widget const &)
-//{
-//    mangled_ppc("??0c_spinner_item_widget@@IAA@ABV0@@Z");
-//};
-
-//public: bool c_spinner_item_widget::get_item_name(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_item_name@c_spinner_item_widget@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_spinner_item_widget::get_item_name(void) const
-//{
-//    mangled_ppc("?get_item_name@c_spinner_item_widget@@QBAJXZ");
-//};
-
-//public: bool c_spinner_item_widget::set_item_name(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_item_name@c_spinner_item_widget@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_spinner_item_widget::set_item_name(long)
-//{
-//    mangled_ppc("?set_item_name@c_spinner_item_widget@@QAAXJ@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_spinner_item_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_spinner_item_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_object_component_get_property<class c_spinner_item_widget, bool & (c_spinner_item_widget::get_item_name::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_spinner_item_widget@@$1?get_item_name@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_spinner_item_widget, bool & (c_spinner_item_widget::set_item_name::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_spinner_item_widget@@$1?set_item_name@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-

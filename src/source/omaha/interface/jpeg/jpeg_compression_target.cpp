@@ -2,6 +2,9 @@
 
 #include "omaha\interface\jpeg\jpeg_compression_target.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "libjpeg\jerror.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,50 +15,91 @@
 
 /* ---------- public code */
 
+void c_jpeg_compression_target::initialize(jpeg_compress_struct * compress_struct)
+{
+}
+
+boolean c_jpeg_compression_target::flush(jpeg_compress_struct * compress_struct)
+{
+    jpeg_destination_mgr * destination_mgr = compress_struct->dest;
+    c_jpeg_compression_target * target = static_cast<c_jpeg_compression_target *>(destination_mgr);
+    if (!target->write(target->m_buffer_begin, target->m_buffer_end))
+    {
+        compress_struct->err->msg_code = JERR_FILE_WRITE;
+        compress_struct->err->error_exit(reinterpret_cast<jpeg_common_struct *>(compress_struct));
+    }
+    return TRUE;
+}
+
+bool c_jpeg_compression_target::write(unsigned char * buffer_begin, unsigned char * buffer_end)
+{
+    assert_decomp(
+        buffer_end >= buffer_begin,
+        "c:\\sd\\reach\\publishing\\main\\shared\\engine\\source\\omaha\\interface\\jpeg\\jpeg_compression_target.h",
+        55);
+
+    unsigned int size = static_cast<unsigned int>(buffer_end - buffer_begin);
+    bool success = false;
+    if (do_write(&buffer_begin, &buffer_end))
+    {
+        set_buffer(buffer_begin, buffer_end);
+        m_compressed_size += size;
+        success = true;
+    }
+    return success;
+}
+
+void c_jpeg_compression_target::shutdown(jpeg_compress_struct * compress_struct)
+{
+    jpeg_destination_mgr * destination_mgr = compress_struct->dest;
+    c_jpeg_compression_target * target = static_cast<c_jpeg_compression_target *>(destination_mgr);
+    if (!target->write(target->m_buffer_begin, target->next_output_byte))
+    {
+        compress_struct->err->msg_code = JERR_FILE_WRITE;
+        compress_struct->err->error_exit(reinterpret_cast<jpeg_common_struct *>(compress_struct));
+    }
+}
+
+c_jpeg_compression_target::c_jpeg_compression_target(unsigned char * buffer, unsigned int buffer_size) :
+    m_buffer_begin(buffer),
+    m_buffer_end(buffer + buffer_size),
+    m_compressed_size(0)
+{
+    assert_decomp(
+        buffer,
+        "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\jpeg\\jpeg_compression_target.cpp",
+        45);
+
+    next_output_byte = m_buffer_begin;
+    free_in_buffer = buffer_size;
+    init_destination = &c_jpeg_compression_target::initialize;
+    empty_output_buffer = &c_jpeg_compression_target::flush;
+    term_destination = &c_jpeg_compression_target::shutdown;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_jpeg_compression_target::set_buffer(unsigned char * buffer_begin, unsigned char * buffer_end)
+{
+    assert_decomp(
+        buffer_end >= buffer_begin,
+        "c:\\sd\\reach\\publishing\\main\\shared\\engine\\source\\omaha\\interface\\jpeg\\jpeg_compression_target.h",
+        73);
 
-// public: static void c_jpeg_compression_target::initialize(struct jpeg_compress_struct *);
-// public: static unsigned char c_jpeg_compression_target::flush(struct jpeg_compress_struct *);
-// public: bool c_jpeg_compression_target::write(unsigned char *, unsigned char *);
-// private: void c_jpeg_compression_target::set_buffer(unsigned char *, unsigned char *);
-// public: static void c_jpeg_compression_target::shutdown(struct jpeg_compress_struct *);
-// public: c_jpeg_compression_target::c_jpeg_compression_target(unsigned char *, unsigned int);
-// private: virtual bool c_jpeg_buffer_compression_target::do_write(unsigned char **, unsigned char **);
+    m_buffer_end = buffer_end;
+    m_buffer_begin = buffer_begin;
+    next_output_byte = buffer_begin;
+    free_in_buffer = static_cast<unsigned int>(buffer_end - buffer_begin);
+}
 
-//public: static void c_jpeg_compression_target::initialize(struct jpeg_compress_struct *)
-//{
-//    mangled_ppc("?initialize@c_jpeg_compression_target@@SAXPAUjpeg_compress_struct@@@Z");
-//};
-
-//public: static unsigned char c_jpeg_compression_target::flush(struct jpeg_compress_struct *)
-//{
-//    mangled_ppc("?flush@c_jpeg_compression_target@@SAEPAUjpeg_compress_struct@@@Z");
-//};
-
-//public: bool c_jpeg_compression_target::write(unsigned char *, unsigned char *)
-//{
-//    mangled_ppc("?write@c_jpeg_compression_target@@QAA_NPAE0@Z");
-//};
-
-//private: void c_jpeg_compression_target::set_buffer(unsigned char *, unsigned char *)
-//{
-//    mangled_ppc("?set_buffer@c_jpeg_compression_target@@AAAXPAE0@Z");
-//};
-
-//public: static void c_jpeg_compression_target::shutdown(struct jpeg_compress_struct *)
-//{
-//    mangled_ppc("?shutdown@c_jpeg_compression_target@@SAXPAUjpeg_compress_struct@@@Z");
-//};
-
-//public: c_jpeg_compression_target::c_jpeg_compression_target(unsigned char *, unsigned int)
-//{
-//    mangled_ppc("??0c_jpeg_compression_target@@QAA@PAEI@Z");
-//};
-
-//private: virtual bool c_jpeg_buffer_compression_target::do_write(unsigned char **, unsigned char **)
-//{
-//    mangled_ppc("?do_write@c_jpeg_buffer_compression_target@@EAA_NPAPAE0@Z");
-//};
-
+bool c_jpeg_buffer_compression_target::do_write(unsigned char ** buffer_begin, unsigned char ** buffer_end)
+{
+    bool success = false;
+    if (*buffer_end - *buffer_begin != 0)
+    {
+        *buffer_begin = 0;
+        *buffer_end = 0;
+        success = true;
+    }
+    return success;
+}

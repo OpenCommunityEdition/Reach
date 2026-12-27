@@ -1,6 +1,10 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\pgcr_pipe_component.cpp"
+
 /* ---------- headers */
 
 #include "omaha\interface\components\pgcr_pipe_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -10,72 +14,41 @@
 
 /* ---------- globals */
 
+s_cui_component_description const c_cui_class_component_description<c_pgcr_pipe_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_component>::get()),
+    0x001000EB,
+    13,
+    &cui_component_create<c_pgcr_pipe_component>,
+    &cui_component_clone<c_pgcr_pipe_component>,
+    &cui_component_destroy
+};
+
 /* ---------- public code */
+
+c_pgcr_pipe::c_pgcr_pipe(void) :
+    c_cui_screen_pipe(),
+    m_page_index(0),
+    m_row_index(0)
+{
+}
+
+c_pgcr_pipe_component::c_pgcr_pipe_component(void) :
+    c_screen_pipe_component(
+        c_cui_class_component_description<c_pgcr_pipe_component>::get(),
+        c_cui_class_property_table<c_screen_pipe_component>::get_instance())
+{
+}
+
+c_pgcr_pipe_component::c_pgcr_pipe_component(c_pgcr_pipe_component const & other) :
+    c_screen_pipe_component(other)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_pgcr_pipe_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_pgcr_pipe_component@@@@0Us_cui_component_description@@B"
-
-// public: c_pgcr_pipe::c_pgcr_pipe(void);
-// merged_84B33370;
-// public: virtual c_pgcr_pipe::~c_pgcr_pipe(void);
-// public: c_pgcr_pipe_component::c_pgcr_pipe_component(void);
-// merged_84B33438;
-// public: virtual c_pgcr_pipe_component::~c_pgcr_pipe_component(void);
-// private: virtual class c_cui_screen_pipe * c_pgcr_pipe_component::do_create_pipe(void);
-// class c_cui_component * cui_component_create<class c_pgcr_pipe_component>(void);
-// class c_cui_component * cui_component_clone<class c_pgcr_pipe_component>(class c_cui_component const *);
-// public: c_pgcr_pipe_component::c_pgcr_pipe_component(class c_pgcr_pipe_component const &);
-
-//public: c_pgcr_pipe::c_pgcr_pipe(void)
-//{
-//    mangled_ppc("??0c_pgcr_pipe@@QAA@XZ");
-//};
-
-//merged_84B33370
-//{
-//    mangled_ppc("merged_84B33370");
-//};
-
-//public: virtual c_pgcr_pipe::~c_pgcr_pipe(void)
-//{
-//    mangled_ppc("??1c_pgcr_pipe@@UAA@XZ");
-//};
-
-//public: c_pgcr_pipe_component::c_pgcr_pipe_component(void)
-//{
-//    mangled_ppc("??0c_pgcr_pipe_component@@QAA@XZ");
-//};
-
-//merged_84B33438
-//{
-//    mangled_ppc("merged_84B33438");
-//};
-
-//public: virtual c_pgcr_pipe_component::~c_pgcr_pipe_component(void)
-//{
-//    mangled_ppc("??1c_pgcr_pipe_component@@UAA@XZ");
-//};
-
-//private: virtual class c_cui_screen_pipe * c_pgcr_pipe_component::do_create_pipe(void)
-//{
-//    mangled_ppc("?do_create_pipe@c_pgcr_pipe_component@@EAAPAVc_cui_screen_pipe@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_pgcr_pipe_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_pgcr_pipe_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_pgcr_pipe_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_pgcr_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_pgcr_pipe_component::c_pgcr_pipe_component(class c_pgcr_pipe_component const &)
-//{
-//    mangled_ppc("??0c_pgcr_pipe_component@@QAA@ABV0@@Z");
-//};
-
+c_cui_screen_pipe * c_pgcr_pipe_component::do_create_pipe(void)
+{
+#line 51
+    return new(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 51, _ui_allocation_marker) c_pgcr_pipe();
+}

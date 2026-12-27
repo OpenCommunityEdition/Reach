@@ -2,7 +2,32 @@
 
 #include "interfacelib\animation_state_container_widget.h"
 
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\interface\cui\animation\cui_component_animation.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_cui_component_type_animation_state_container_widget = 0x0010000A,
+    k_cui_component_type_flags_animation_state_container_widget = 0x0000001E,
+    k_cui_property_animation_name = 0x000E0023,
+    k_cui_property_allow_looping = 0x000E0016,
+    k_cui_property_finish_on_stop = 0x000E0227,
+    k_cui_property_auto_stop = 0x000E0032,
+    k_cui_property_flags_default = 3,
+    k_string_id_invalid = -1,
+    k_string_id_empty_string = 0,
+};
+
+enum e_animation_state_container_widget_flags
+{
+    _animation_state_container_widget_flag_allow_looping = 8,
+    _animation_state_container_widget_flag_auto_stop = 9,
+    _animation_state_container_widget_flag_finish_on_stop = 10,
+};
 
 /* ---------- definitions */
 
@@ -10,163 +35,159 @@
 
 /* ---------- globals */
 
+s_cui_component_description const
+    c_cui_class_component_description<c_animation_state_container_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_container_widget>::get()),
+    k_cui_component_type_animation_state_container_widget,
+    k_cui_component_type_flags_animation_state_container_widget,
+    &cui_component_create<c_animation_state_container_widget>,
+    &cui_component_clone<c_animation_state_container_widget>,
+    &cui_component_destroy,
+};
+
+static s_cui_object_property_table_entry g_animation_state_container_widget_properties[] =
+{
+    {
+        { k_cui_property_animation_name, _cui_property_type_string_id, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_animation_state_container_widget, c_cui_string_id, &c_animation_state_container_widget::get_animation_name>,
+        cui_set_scalar_property_by_value<c_animation_state_container_widget, c_cui_string_id, &c_animation_state_container_widget::set_animation_name>,
+    },
+    {
+        { k_cui_property_allow_looping, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_animation_state_container_widget, bool, &c_animation_state_container_widget::get_allow_looping>,
+        cui_set_scalar_property_by_value<c_animation_state_container_widget, bool, &c_animation_state_container_widget::set_allow_looping>,
+    },
+    {
+        { k_cui_property_finish_on_stop, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_animation_state_container_widget, bool, &c_animation_state_container_widget::get_finish_on_stop>,
+        cui_set_scalar_property_by_value<c_animation_state_container_widget, bool, &c_animation_state_container_widget::set_finish_on_stop>,
+    },
+    {
+        { k_cui_property_auto_stop, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_animation_state_container_widget, bool, &c_animation_state_container_widget::get_auto_stop>,
+        cui_set_scalar_property_by_value<c_animation_state_container_widget, bool, &c_animation_state_container_widget::set_auto_stop>,
+    },
+};
+
+c_cui_object_property_table
+    c_cui_class_property_table<c_animation_state_container_widget>::g_instance(
+        c_cui_class_property_table<c_cui_container_widget>::get_instance(),
+        g_animation_state_container_widget_properties,
+        NUMBEROF(g_animation_state_container_widget_properties));
+
 /* ---------- public code */
+
+c_animation_state_container_widget::c_animation_state_container_widget(void) :
+    c_cui_container_widget(
+        c_cui_class_component_description<c_animation_state_container_widget>::get(),
+        c_cui_class_property_table<c_animation_state_container_widget>::get_instance(),
+        FLAG(_animation_state_container_widget_flag_allow_looping)),
+    m_active_animation_name(k_string_id_invalid),
+    m_animation_name(k_string_id_invalid)
+{
+}
+
+c_animation_state_container_widget::c_animation_state_container_widget(
+    c_animation_state_container_widget const & other) :
+    c_cui_container_widget(other),
+    m_active_animation_name(other.m_active_animation_name),
+    m_animation_name(other.m_animation_name)
+{
+}
+
+c_cui_string_id c_animation_state_container_widget::get_animation_name(void) const
+{
+    return c_cui_string_id(m_animation_name);
+}
+
+void c_animation_state_container_widget::set_animation_name(c_cui_string_id animation_name)
+{
+    m_animation_name = animation_name;
+}
+
+bool c_animation_state_container_widget::get_allow_looping(void) const
+{
+    return test_flag(_animation_state_container_widget_flag_allow_looping);
+}
+
+void c_animation_state_container_widget::set_allow_looping(bool allow_looping)
+{
+    set_flag(_animation_state_container_widget_flag_allow_looping, allow_looping);
+}
+
+bool c_animation_state_container_widget::get_finish_on_stop(void) const
+{
+    return test_flag(_animation_state_container_widget_flag_finish_on_stop);
+}
+
+void c_animation_state_container_widget::set_finish_on_stop(bool finish_on_stop)
+{
+    set_flag(_animation_state_container_widget_flag_finish_on_stop, finish_on_stop);
+}
+
+bool c_animation_state_container_widget::get_auto_stop(void) const
+{
+    return test_flag(_animation_state_container_widget_flag_auto_stop);
+}
+
+void c_animation_state_container_widget::set_auto_stop(bool auto_stop)
+{
+    set_flag(_animation_state_container_widget_flag_auto_stop, auto_stop);
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_animation_state_container_widget::do_initialize(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_initialize(update_context);
+    if (animation_enabled() &&
+        m_active_animation_name != k_string_id_invalid &&
+        m_active_animation_name != k_string_id_empty_string)
+    {
+        cui_component_finish_animation(
+            this,
+            m_active_animation_name,
+            get_allow_looping(),
+            get_auto_stop(),
+            true);
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_animation_state_container_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_animation_state_container_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_animation_state_container_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_animation_state_container_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_animation_state_container_widget::c_animation_state_container_widget(void);
-// merged_84A4BB48;
-// public: virtual c_animation_state_container_widget::~c_animation_state_container_widget(void);
-// protected: virtual void c_animation_state_container_widget::do_initialize(class c_cui_update_context *);
-// public: bool c_animation_state_container_widget::get_allow_looping(void) const;
-// public: bool c_animation_state_container_widget::get_auto_stop(void) const;
-// protected: virtual void c_animation_state_container_widget::do_update(class c_cui_update_context *);
-// public: bool c_animation_state_container_widget::get_finish_on_stop(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_animation_state_container_widget>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_animation_state_container_widget@@Vc_cui_string_id@@$1?get_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_animation_state_container_widget::get_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, class c_cui_string_id, void & (c_animation_state_container_widget::set_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_animation_state_container_widget::set_animation_name(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_animation_state_container_widget, bool, bool & (c_animation_state_container_widget::get_allow_looping::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, bool, void & (c_animation_state_container_widget::set_allow_looping::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_animation_state_container_widget::set_allow_looping(bool);
-// bool cui_get_scalar_property_by_return_value<class c_animation_state_container_widget, bool, bool & (c_animation_state_container_widget::get_finish_on_stop::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, bool, void & (c_animation_state_container_widget::set_finish_on_stop::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_animation_state_container_widget::set_finish_on_stop(bool);
-// bool cui_get_scalar_property_by_return_value<class c_animation_state_container_widget, bool, bool & (c_animation_state_container_widget::get_auto_stop::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, bool, void & (c_animation_state_container_widget::set_auto_stop::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_animation_state_container_widget::set_auto_stop(bool);
-// class c_cui_component * cui_component_create<class c_animation_state_container_widget>(void);
-// class c_cui_component * cui_component_clone<class c_animation_state_container_widget>(class c_cui_component const *);
-// public: c_animation_state_container_widget::c_animation_state_container_widget(class c_animation_state_container_widget const &);
-
-//public: c_animation_state_container_widget::c_animation_state_container_widget(void)
-//{
-//    mangled_ppc("??0c_animation_state_container_widget@@QAA@XZ");
-//};
-
-//merged_84A4BB48
-//{
-//    mangled_ppc("merged_84A4BB48");
-//};
-
-//public: virtual c_animation_state_container_widget::~c_animation_state_container_widget(void)
-//{
-//    mangled_ppc("??1c_animation_state_container_widget@@UAA@XZ");
-//};
-
-//protected: virtual void c_animation_state_container_widget::do_initialize(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_initialize@c_animation_state_container_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: bool c_animation_state_container_widget::get_allow_looping(void) const
-//{
-//    mangled_ppc("?get_allow_looping@c_animation_state_container_widget@@QBA_NXZ");
-//};
-
-//public: bool c_animation_state_container_widget::get_auto_stop(void) const
-//{
-//    mangled_ppc("?get_auto_stop@c_animation_state_container_widget@@QBA_NXZ");
-//};
-
-//protected: virtual void c_animation_state_container_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_animation_state_container_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: bool c_animation_state_container_widget::get_finish_on_stop(void) const
-//{
-//    mangled_ppc("?get_finish_on_stop@c_animation_state_container_widget@@QBA_NXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_animation_state_container_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_animation_state_container_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_animation_state_container_widget@@Vc_cui_string_id@@$1?get_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_animation_state_container_widget@@Vc_cui_string_id@@$1?get_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_animation_state_container_widget::get_animation_name(void) const
-//{
-//    mangled_ppc("?get_animation_name@c_animation_state_container_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, class c_cui_string_id, void & (c_animation_state_container_widget::set_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_animation_state_container_widget@@Vc_cui_string_id@@$1?set_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_animation_state_container_widget::set_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_animation_name@c_animation_state_container_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_animation_state_container_widget, bool, bool & (c_animation_state_container_widget::get_allow_looping::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_animation_state_container_widget@@_N$1?get_allow_looping@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, bool, void & (c_animation_state_container_widget::set_allow_looping::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_animation_state_container_widget@@_N$1?set_allow_looping@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_animation_state_container_widget::set_allow_looping(bool)
-//{
-//    mangled_ppc("?set_allow_looping@c_animation_state_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_animation_state_container_widget, bool, bool & (c_animation_state_container_widget::get_finish_on_stop::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_animation_state_container_widget@@_N$1?get_finish_on_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, bool, void & (c_animation_state_container_widget::set_finish_on_stop::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_animation_state_container_widget@@_N$1?set_finish_on_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_animation_state_container_widget::set_finish_on_stop(bool)
-//{
-//    mangled_ppc("?set_finish_on_stop@c_animation_state_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_animation_state_container_widget, bool, bool & (c_animation_state_container_widget::get_auto_stop::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_animation_state_container_widget@@_N$1?get_auto_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_animation_state_container_widget, bool, void & (c_animation_state_container_widget::set_auto_stop::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_animation_state_container_widget@@_N$1?set_auto_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_animation_state_container_widget::set_auto_stop(bool)
-//{
-//    mangled_ppc("?set_auto_stop@c_animation_state_container_widget@@QAAX_N@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_animation_state_container_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_animation_state_container_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_animation_state_container_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_animation_state_container_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_animation_state_container_widget::c_animation_state_container_widget(class c_animation_state_container_widget const &)
-//{
-//    mangled_ppc("??0c_animation_state_container_widget@@QAA@ABV0@@Z");
-//};
-
+void c_animation_state_container_widget::do_update(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_update(update_context);
+    if (m_active_animation_name != m_animation_name)
+    {
+        if (animation_enabled())
+        {
+            if (m_active_animation_name != k_string_id_invalid &&
+                m_active_animation_name != k_string_id_empty_string)
+            {
+                if (get_finish_on_stop())
+                {
+                    cui_component_finish_animation(this, m_active_animation_name, false, true, true);
+                }
+                else
+                {
+                    cui_component_stop_animation(this, m_active_animation_name, true);
+                }
+            }
+            if (m_animation_name != k_string_id_invalid &&
+                m_animation_name != k_string_id_empty_string)
+            {
+                cui_component_start_animation(
+                    this,
+                    m_animation_name,
+                    get_allow_looping(),
+                    get_auto_stop(),
+                    true);
+            }
+        }
+        m_active_animation_name = m_animation_name;
+    }
+}

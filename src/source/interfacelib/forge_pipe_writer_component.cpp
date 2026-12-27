@@ -2,7 +2,23 @@
 
 #include "interfacelib\forge_pipe_writer_component.h"
 
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\components\forge_menus.h"
+#include "omaha\interface\components\forge_pipe_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_const_char_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_forge_pipe_writer_component_type_name = 0x0010007F,
+    k_forge_pipe_writer_component_category = 13,
+};
 
 /* ---------- definitions */
 
@@ -10,115 +26,347 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_forge_pipe_writer_component_properties[] =
+{
+    {
+        { 0x000E01F0, _cui_property_type_long, 3, &g_controller_index_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller>,
+            &c_forge_pipe_reader_writer_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_forge_pipe_reader_writer_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller>,
+            &c_forge_pipe_reader_writer_component::set_driving_controller_index>,
+    },
+    {
+        { 0x000E0252, _cui_property_type_long, 2, &g_forge_menu_type_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_enum<c_forge_pipe::e_forge_menu_type, unsigned char, 0, c_forge_pipe::k_forge_menu_type_count>,
+            &c_forge_pipe_reader_writer_component::get_menu_type>,
+        NULL,
+    },
+    {
+        { 0x000E01A9, _cui_property_type_string_id, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_cui_string_id,
+            &c_forge_pipe_reader_writer_component::get_current_menu_name>,
+        NULL,
+    },
+    {
+        { 0x000E0251, _cui_property_type_bool, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            bool,
+            &c_forge_pipe_reader_writer_component::get_menu_has_stats>,
+        NULL,
+    },
+    {
+        { 0x000E0309, _cui_property_type_bool, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            bool,
+            &c_forge_pipe_reader_writer_component::is_holding_item>,
+        NULL,
+    },
+    {
+        { 0x000E0308, _cui_property_type_bool, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            bool,
+            &c_forge_pipe_reader_writer_component::is_highlighting_item>,
+        NULL,
+    },
+    {
+        { 0x000E02CA, _cui_property_type_string_id, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_cui_string_id,
+            &c_forge_pipe_reader_writer_component::get_highlighted_item_name>,
+        NULL,
+    },
+    {
+        { 0x000E01AB, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_option_index>,
+        cui_set_scalar_property_by_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::set_option_index>,
+    },
+    {
+        { 0x000E01A6, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_initial_item_index>,
+        cui_set_scalar_property_by_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::set_current_item_index>,
+    },
+    {
+        { 0x000E032F, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        NULL,
+    },
+    {
+        { 0x000E036B, _cui_property_type_string_id, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_cui_string_id,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_name>,
+        NULL,
+    },
+    {
+        { 0x000E0336, _cui_property_type_string_id, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_cui_string_id,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_description>,
+        NULL,
+    },
+    {
+        { 0x000E033E, _cui_property_type_bool, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            bool,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_enabled>,
+        NULL,
+    },
+    {
+        { 0x000E03A1, _cui_property_type_long, 2, &g_forge_menu_item_type_enum_table },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_enum<c_forge_menu_item_base::e_forge_menu_item_type, unsigned char, 0, c_forge_menu_item_base::k_forge_menu_item_type_count>,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_type>,
+        NULL,
+    },
+    {
+        { 0x000E0346, _cui_property_type_bool, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            bool,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_has_stats>,
+        NULL,
+    },
+    {
+        { 0x000E0394, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_stat_cost>,
+        NULL,
+    },
+    {
+        { 0x000E0395, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_stat_count_current>,
+        NULL,
+    },
+    {
+        { 0x000E0392, _cui_property_type_long, 2, &g_forge_menu_value_type_enum_table },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_enum<c_forge_menu_value_list_base::e_forge_menu_value_type, unsigned char, 0, c_forge_menu_value_list_base::k_forge_menu_value_type_count>,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_type>,
+        NULL,
+    },
+    {
+        { 0x000E0388, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_current_item_spinner_count>,
+        NULL,
+    },
+    {
+        { 0x000E0389, _cui_property_type_const_char_ptr, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            char const *,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_current_item_spinner_name_string>,
+        NULL,
+    },
+    {
+        { 0x000E038A, _cui_property_type_string_id, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_cui_string_id,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_current_item_spinner_name_string_id>,
+        NULL,
+    },
+    {
+        { 0x000E038D, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_current_item_spinner_value>,
+        NULL,
+    },
+    {
+        { 0x000E02E8, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_initial_item_spinner_index>,
+        NULL,
+    },
+    {
+        { 0x000E053D, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_count>,
+        cui_try_get_array_property_element_by_out_reference<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_count,
+            &c_forge_pipe_reader_writer_component::get_reset_item_spinner_index>,
+        NULL,
+    },
+    {
+        { 0x000E038E, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_index>,
+        cui_set_scalar_property_by_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::set_item_spinner_index>,
+    },
+    {
+        { 0x000E038F, _cui_property_type_const_char_ptr, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            char const *,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_count,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_name_string>,
+        NULL,
+    },
+    {
+        { 0x000E0390, _cui_property_type_string_id, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            c_cui_string_id,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_count,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_name_string_id>,
+        NULL,
+    },
+    {
+        { 0x000E0393, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<
+            c_forge_pipe_reader_writer_component,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_count>,
+        cui_get_array_property_element_by_return_value<
+            c_forge_pipe_reader_writer_component,
+            long,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_count,
+            &c_forge_pipe_reader_writer_component::get_item_spinner_value>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_forge_pipe_writer_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_client_component>::get()),
+    k_forge_pipe_writer_component_type_name,
+    k_forge_pipe_writer_component_category,
+    cui_component_create<c_forge_pipe_writer_component>,
+    cui_component_clone<c_forge_pipe_writer_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_forge_pipe_writer_component>::g_instance(
+    c_cui_class_property_table<c_screen_pipe_client_component>::get_instance(),
+    g_forge_pipe_writer_component_properties,
+    sizeof(g_forge_pipe_writer_component_properties) / sizeof(g_forge_pipe_writer_component_properties[0]));
+
 /* ---------- public code */
 
+c_forge_pipe_writer_component::c_forge_pipe_writer_component(void) :
+    c_forge_pipe_reader_writer_component(
+        c_cui_class_component_description<c_forge_pipe_writer_component>::get(),
+        c_cui_class_property_table<c_forge_pipe_writer_component>::get_instance())
+{
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_forge_pipe_writer_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_forge_pipe_writer_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_forge_pipe_writer_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_forge_pipe_writer_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_forge_pipe_writer_component::c_forge_pipe_writer_component(void);
-// merged_84AB8C68;
-// public: virtual c_forge_pipe_writer_component::~c_forge_pipe_writer_component(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_forge_pipe_writer_component>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_forge_pipe_reader_writer_component::get_driving_controller_index(void) const;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_forge_pipe::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_forge_pipe_reader_writer_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_forge_pipe_reader_writer_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_forge_pipe_reader_writer_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_set_scalar_property_by_value<class c_forge_pipe_reader_writer_component, long, void & (c_forge_pipe_reader_writer_component::set_current_item_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_forge_pipe_reader_writer_component::set_current_item_index(long);
-// ??$cui_get_array_property_element_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_forge_menu_value_type@c_forge_menu_value_list_base@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_spinner_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_set_scalar_property_by_value<class c_forge_pipe_reader_writer_component, long, void & (c_forge_pipe_reader_writer_component::set_item_spinner_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_forge_pipe_reader_writer_component::set_item_spinner_index(long);
-// class c_cui_component * cui_component_create<class c_forge_pipe_writer_component>(void);
-// class c_cui_component * cui_component_clone<class c_forge_pipe_writer_component>(class c_cui_component const *);
-// public: c_forge_pipe_writer_component::c_forge_pipe_writer_component(class c_forge_pipe_writer_component const &);
-
-//public: c_forge_pipe_writer_component::c_forge_pipe_writer_component(void)
-//{
-//    mangled_ppc("??0c_forge_pipe_writer_component@@QAA@XZ");
-//};
-
-//merged_84AB8C68
-//{
-//    mangled_ppc("merged_84AB8C68");
-//};
-
-//public: virtual c_forge_pipe_writer_component::~c_forge_pipe_writer_component(void)
-//{
-//    mangled_ppc("??1c_forge_pipe_writer_component@@UAA@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_forge_pipe_writer_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_forge_pipe_writer_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_forge_pipe_reader_writer_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_forge_pipe_reader_writer_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_forge_pipe::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_forge_pipe@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_forge_pipe_reader_writer_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_forge_pipe_reader_writer_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_forge_pipe_reader_writer_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_forge_pipe_reader_writer_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_forge_pipe_reader_writer_component, long, void & (c_forge_pipe_reader_writer_component::set_current_item_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component@@J$1?set_current_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_forge_pipe_reader_writer_component::set_current_item_index(long)
-//{
-//    mangled_ppc("?set_current_item_index@c_forge_pipe_reader_writer_component@@QAAXJ@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_forge_menu_value_type@c_forge_menu_value_list_base@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_spinner_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_forge_menu_value_type@c_forge_menu_value_list_base@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_spinner_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_forge_pipe_reader_writer_component, long, void & (c_forge_pipe_reader_writer_component::set_item_spinner_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component@@J$1?set_item_spinner_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_forge_pipe_reader_writer_component::set_item_spinner_index(long)
-//{
-//    mangled_ppc("?set_item_spinner_index@c_forge_pipe_reader_writer_component@@QAAXJ@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_forge_pipe_writer_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_forge_pipe_writer_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_forge_pipe_writer_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_forge_pipe_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_forge_pipe_writer_component::c_forge_pipe_writer_component(class c_forge_pipe_writer_component const &)
-//{
-//    mangled_ppc("??0c_forge_pipe_writer_component@@QAA@ABV0@@Z");
-//};
-

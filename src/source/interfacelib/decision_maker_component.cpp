@@ -2,7 +2,40 @@
 
 #include "interfacelib\decision_maker_component.h"
 
+#include "interfacelib\cui_bool_property.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+
+#include <string.h>
+
 /* ---------- constants */
+
+enum
+{
+    k_decision_maker_component_type_name = 0x00100037,
+    k_decision_maker_component_category = 13,
+    k_decision_maker_property_property_type = 0x000E052E,
+    k_decision_maker_property_if = 0x000E02D9,
+    k_decision_maker_property_then = 0x000E0637,
+    k_decision_maker_property_else = 0x000E01F7,
+    k_decision_maker_property_result = 0x000E0544
+};
+
+enum e_decision_maker_dynamic_property
+{
+    _decision_maker_dynamic_property_then = 0,
+    _decision_maker_dynamic_property_else,
+    _decision_maker_dynamic_property_result,
+    k_decision_maker_dynamic_property_count
+};
+
+enum e_cui_property_flags
+{
+    _cui_property_flag_input = 0,
+    _cui_property_flag_output = 1
+};
 
 /* ---------- definitions */
 
@@ -10,184 +43,273 @@
 
 /* ---------- globals */
 
+long const c_decision_maker_component::k_dynamic_property_count = k_decision_maker_dynamic_property_count;
+
+static s_cui_object_property_table_entry g_decision_maker_component_properties[] =
+{
+    {
+        {
+            k_decision_maker_property_property_type,
+            _cui_property_type_long,
+            (1 << _cui_property_flag_input) | (1 << _cui_property_flag_output),
+            &g_property_type_enum_table
+        },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_decision_maker_component,
+            c_enum<e_cui_property_type, short, -1, k_cui_property_type_count>,
+            &c_decision_maker_component::get_property_type>,
+        cui_set_scalar_property_by_value<
+            c_decision_maker_component,
+            c_enum<e_cui_property_type, short, -1, k_cui_property_type_count>,
+            &c_decision_maker_component::set_property_type>
+    },
+    {
+        {
+            k_decision_maker_property_if,
+            _cui_property_type_bool,
+            (1 << _cui_property_flag_input) | (1 << _cui_property_flag_output),
+            NULL
+        },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_decision_maker_component,
+            bool,
+            &c_decision_maker_component::get_if>,
+        cui_set_scalar_property_by_value<
+            c_decision_maker_component,
+            bool,
+            &c_decision_maker_component::set_if>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_decision_maker_component>::g_instance =
+{
+    NULL,
+    k_decision_maker_component_type_name,
+    k_decision_maker_component_category,
+    cui_component_create<c_decision_maker_component>,
+    cui_component_clone<c_decision_maker_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_decision_maker_component>::g_instance(
+    g_decision_maker_component_properties,
+    sizeof(g_decision_maker_component_properties) / sizeof(g_decision_maker_component_properties[0]));
+
 /* ---------- public code */
+
+c_decision_maker_component::c_decision_maker_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_decision_maker_component>::get(),
+        c_cui_class_property_table<c_decision_maker_component>::get_instance()),
+    m_property_type(static_cast<e_cui_property_type>(NONE)),
+    m_if(false)
+{
+    memset(&m_then_value, 0, sizeof(m_then_value));
+    m_then_value.type = static_cast<e_cui_property_type>(NONE);
+    memset(&m_else_value, 0, sizeof(m_else_value));
+    m_else_value.type = static_cast<e_cui_property_type>(NONE);
+}
+
+c_decision_maker_component::c_decision_maker_component(c_decision_maker_component const & other) :
+    c_cui_object_component(other),
+    m_property_type(other.m_property_type),
+    m_if(other.m_if),
+    m_then_value(other.m_then_value),
+    m_else_value(other.m_else_value)
+{
+}
+
+c_enum<e_cui_property_type, short, -1, k_cui_property_type_count> c_decision_maker_component::get_property_type(void) const
+{
+    return m_property_type;
+}
+
+void c_decision_maker_component::set_property_type(c_enum<e_cui_property_type, short, -1, k_cui_property_type_count> property_type)
+{
+    if (property_type != m_property_type)
+    {
+        if (property_type == _cui_property_type_tag_reference)
+        {
+            cui_tag_reference_initialize(&m_then_value.tag_reference_value);
+            cui_tag_reference_initialize(&m_else_value.tag_reference_value);
+        }
+        else
+        {
+            memset(&m_then_value, 0, sizeof(m_then_value));
+            memset(&m_else_value, 0, sizeof(m_else_value));
+        }
+
+        m_then_value.type = property_type;
+        m_else_value.type = property_type;
+        m_property_type = property_type;
+    }
+}
+
+bool c_decision_maker_component::get_if(void) const
+{
+    return m_if;
+}
+
+void c_decision_maker_component::set_if(bool value)
+{
+    m_if = value;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+long c_decision_maker_component::do_get_property_count(void) const
+{
+    long base_count = c_cui_object_component::do_get_property_count();
+    return (m_property_type >= 0 && m_property_type < k_cui_property_type_count)
+        ? base_count + k_dynamic_property_count
+        : base_count;
+}
 
-// private: static long const c_decision_maker_component::k_dynamic_property_count; // "?k_dynamic_property_count@c_decision_maker_component@@0JB"
-// public: static int const c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_cui_property_type const c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@2W4e_cui_property_type@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_decision_maker_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_decision_maker_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_decision_maker_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_decision_maker_component@@@@0Vc_cui_object_property_table@@A"
+long c_decision_maker_component::do_get_property_index(long name) const
+{
+    long index = c_cui_object_component::do_get_property_index(name);
+    if (index == NONE && m_property_type >= 0 && m_property_type < k_cui_property_type_count)
+    {
+        long base_count = c_cui_object_component::do_get_property_count();
+        switch (name)
+        {
+        case k_decision_maker_property_then:
+            index = base_count + _decision_maker_dynamic_property_then;
+            break;
+        case k_decision_maker_property_else:
+            index = base_count + _decision_maker_dynamic_property_else;
+            break;
+        case k_decision_maker_property_result:
+            index = base_count + _decision_maker_dynamic_property_result;
+            break;
+        }
+    }
+    return index;
+}
 
-// public: c_decision_maker_component::c_decision_maker_component(void);
-// merged_84A788F0;
-// public: virtual c_decision_maker_component::~c_decision_maker_component(void);
-// protected: virtual long c_decision_maker_component::do_get_property_count(void) const;
-// protected: virtual long c_decision_maker_component::do_get_property_index(long) const;
-// protected: virtual bool c_decision_maker_component::do_get_property_description(long, struct s_cui_property_description *) const;
-// protected: virtual long c_decision_maker_component::do_get_property_element_count(long) const;
-// protected: virtual bool c_decision_maker_component::do_get_property(long, long, struct s_cui_property_value *) const;
-// protected: virtual bool c_decision_maker_component::do_set_property(long, long, struct s_cui_property_value const *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_decision_maker_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_decision_maker_component>(void);
-// class c_cui_component * cui_component_clone<class c_decision_maker_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_decision_maker_component@@V?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@$1?get_property_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver> c_decision_maker_component::get_property_type(void) const;
-// public: c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(enum e_cui_property_type);
-// bool cui_set_scalar_property_by_value<class c_decision_maker_component, class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>, void & (c_decision_maker_component::set_property_type::*)(class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_decision_maker_component::set_property_type(class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>);
-// public: enum e_cui_property_type c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::operator enum e_cui_property_type(void) const;
-// public: bool c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::operator==(enum e_cui_property_type) const;
-// bool cui_get_scalar_property_by_return_value<class c_decision_maker_component, bool, bool & (c_decision_maker_component::get_if::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_decision_maker_component::get_if(void) const;
-// bool cui_set_scalar_property_by_value<class c_decision_maker_component, bool, void & (c_decision_maker_component::set_if::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_decision_maker_component::set_if(bool);
-// public: c_decision_maker_component::c_decision_maker_component(class c_decision_maker_component const &);
-// public: c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(void);
-// void cui_property_value_set<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::in_range(void) const;
+bool c_decision_maker_component::do_get_property_description(
+    long index,
+    s_cui_property_description * description) const
+{
+    long base_property_count = c_cui_object_component::do_get_property_count();
+    bool success = false;
+    if (index < base_property_count)
+    {
+        success = c_cui_object_component::do_get_property_description(index, description);
+    }
+    else if (m_property_type >= 0 && m_property_type < k_cui_property_type_count)
+    {
+        long dynamic_index = index - base_property_count;
+        if (dynamic_index >= 0 && dynamic_index < k_dynamic_property_count)
+        {
+            memset(description, 0, sizeof(s_cui_object_property_table_entry::s_description));
+            reinterpret_cast<s_cui_object_property_table_entry::s_description *>(description)->type = m_property_type;
+            switch (dynamic_index)
+            {
+            case _decision_maker_dynamic_property_then:
+                reinterpret_cast<s_cui_object_property_table_entry::s_description *>(description)->name = k_decision_maker_property_then;
+                reinterpret_cast<s_cui_object_property_table_entry::s_description *>(description)->flags = (1 << _cui_property_flag_input) | (1 << _cui_property_flag_output);
+                break;
+            case _decision_maker_dynamic_property_else:
+                reinterpret_cast<s_cui_object_property_table_entry::s_description *>(description)->name = k_decision_maker_property_else;
+                reinterpret_cast<s_cui_object_property_table_entry::s_description *>(description)->flags = (1 << _cui_property_flag_input) | (1 << _cui_property_flag_output);
+                break;
+            case _decision_maker_dynamic_property_result:
+                reinterpret_cast<s_cui_object_property_table_entry::s_description *>(description)->name = k_decision_maker_property_result;
+                reinterpret_cast<s_cui_object_property_table_entry::s_description *>(description)->flags = (1 << _cui_property_flag_output);
+                break;
+            }
+            success = true;
+        }
+    }
+    return success;
+}
 
-//public: c_decision_maker_component::c_decision_maker_component(void)
-//{
-//    mangled_ppc("??0c_decision_maker_component@@QAA@XZ");
-//};
+long c_decision_maker_component::do_get_property_element_count(long index) const
+{
+    long base_property_count = c_cui_object_component::do_get_property_count();
+    long element_count = 0;
+    if (index < base_property_count)
+    {
+        element_count = c_cui_object_component::do_get_property_element_count(index);
+    }
+    else if (m_property_type >= 0 && m_property_type < k_cui_property_type_count)
+    {
+        long dynamic_index = index - base_property_count;
+        if (dynamic_index >= 0 && dynamic_index < k_dynamic_property_count)
+        {
+            element_count = 1;
+        }
+    }
+    return element_count;
+}
 
-//merged_84A788F0
-//{
-//    mangled_ppc("merged_84A788F0");
-//};
+bool c_decision_maker_component::do_get_property(
+    long index,
+    long element_index,
+    s_cui_property_value * value) const
+{
+    long base_property_count = c_cui_object_component::do_get_property_count();
+    bool success = false;
+    if (index < base_property_count)
+    {
+        success = c_cui_object_component::do_get_property(index, element_index, value);
+    }
+    else if (m_property_type >= 0 && m_property_type < k_cui_property_type_count)
+    {
+        long dynamic_index = index - base_property_count;
+        if (dynamic_index >= 0 && dynamic_index < k_dynamic_property_count && element_index == 0)
+        {
+            switch (dynamic_index)
+            {
+            case _decision_maker_dynamic_property_then:
+                *value = m_then_value;
+                break;
+            case _decision_maker_dynamic_property_else:
+                *value = m_else_value;
+                break;
+            case _decision_maker_dynamic_property_result:
+                {
+                    s_cui_property_value const * selected_value = m_if ? &m_then_value : &m_else_value;
+                    *value = *selected_value;
+                }
+                break;
+            }
+            success = true;
+        }
+    }
+    return success;
+}
 
-//public: virtual c_decision_maker_component::~c_decision_maker_component(void)
-//{
-//    mangled_ppc("??1c_decision_maker_component@@UAA@XZ");
-//};
-
-//protected: virtual long c_decision_maker_component::do_get_property_count(void) const
-//{
-//    mangled_ppc("?do_get_property_count@c_decision_maker_component@@MBAJXZ");
-//};
-
-//protected: virtual long c_decision_maker_component::do_get_property_index(long) const
-//{
-//    mangled_ppc("?do_get_property_index@c_decision_maker_component@@MBAJJ@Z");
-//};
-
-//protected: virtual bool c_decision_maker_component::do_get_property_description(long, struct s_cui_property_description *) const
-//{
-//    mangled_ppc("?do_get_property_description@c_decision_maker_component@@MBA_NJPAUs_cui_property_description@@@Z");
-//};
-
-//protected: virtual long c_decision_maker_component::do_get_property_element_count(long) const
-//{
-//    mangled_ppc("?do_get_property_element_count@c_decision_maker_component@@MBAJJ@Z");
-//};
-
-//protected: virtual bool c_decision_maker_component::do_get_property(long, long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?do_get_property@c_decision_maker_component@@MBA_NJJPAUs_cui_property_value@@@Z");
-//};
-
-//protected: virtual bool c_decision_maker_component::do_set_property(long, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?do_set_property@c_decision_maker_component@@MAA_NJJPBUs_cui_property_value@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_decision_maker_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_decision_maker_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_decision_maker_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_decision_maker_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_decision_maker_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_decision_maker_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_decision_maker_component@@V?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@$1?get_property_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_decision_maker_component@@V?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@$1?get_property_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver> c_decision_maker_component::get_property_type(void) const
-//{
-//    mangled_ppc("?get_property_type@c_decision_maker_component@@QBA?AV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(enum e_cui_property_type)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QAA@W4e_cui_property_type@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_decision_maker_component, class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>, void & (c_decision_maker_component::set_property_type::*)(class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_decision_maker_component@@V?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@$1?set_property_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_decision_maker_component::set_property_type(class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_property_type@c_decision_maker_component@@QAAXV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: enum e_cui_property_type c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::operator enum e_cui_property_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QBA?AW4e_cui_property_type@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::operator==(enum e_cui_property_type) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QBA_NW4e_cui_property_type@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_decision_maker_component, bool, bool & (c_decision_maker_component::get_if::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_decision_maker_component@@_N$1?get_if@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_decision_maker_component::get_if(void) const
-//{
-//    mangled_ppc("?get_if@c_decision_maker_component@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_decision_maker_component, bool, void & (c_decision_maker_component::set_if::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_decision_maker_component@@_N$1?set_if@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_decision_maker_component::set_if(bool)
-//{
-//    mangled_ppc("?set_if@c_decision_maker_component@@QAAX_N@Z");
-//};
-
-//public: c_decision_maker_component::c_decision_maker_component(class c_decision_maker_component const &)
-//{
-//    mangled_ppc("??0c_decision_maker_component@@QAA@ABV0@@Z");
-//};
-
-//public: c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//void cui_property_value_set<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_cui_property_type, short, -1, 14, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
+bool c_decision_maker_component::do_set_property(
+    long index,
+    long element_index,
+    s_cui_property_value const * value)
+{
+    long base_property_count = c_cui_object_component::do_get_property_count();
+    bool success = false;
+    if (index < base_property_count)
+    {
+        success = c_cui_object_component::do_set_property(index, element_index, value);
+    }
+    else if (value->type == m_property_type)
+    {
+        long dynamic_index = index - base_property_count;
+        if (dynamic_index >= 0 && dynamic_index < k_dynamic_property_count && element_index == 0)
+        {
+            switch (dynamic_index)
+            {
+            case _decision_maker_dynamic_property_then:
+                m_then_value = *value;
+                break;
+            case _decision_maker_dynamic_property_else:
+                m_else_value = *value;
+                break;
+            }
+            success = true;
+        }
+    }
+    return success;
+}

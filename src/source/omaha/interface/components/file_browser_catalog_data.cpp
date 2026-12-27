@@ -1,241 +1,603 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\file_browser_catalog_data.cpp"
+
 /* ---------- headers */
 
 #include "omaha\interface\components\file_browser_catalog_data.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\files\file_path.h"
+#include "interfacelib\file_browser_refresh_data.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <string.h>
+
 /* ---------- constants */
 
-/* ---------- definitions */
+static e_file_browser_result const _file_browser_result_cached = _file_browser_result_success;
+static e_file_browser_result const _file_browser_result_cached_refreshing = _file_browser_result_success_cached;
 
-/* ---------- prototypes */
-
-/* ---------- globals */
+enum
+{
+    k_catalog_request_delay_milliseconds = 100,
+    _string_id_catalog_delete_title = 0x200F4,
+    _string_id_catalog_delete_message = 0x200F5,
+    _string_id_catalog_delete_failed = 0x40048,
+    _string_id_catalog_delete_succeeded = 0x40049,
+    _string_id_catalog_listing_message = 0x400AB
+};
 
 /* ---------- public code */
 
-/* ---------- private code */
+c_file_browser_catalog_data::c_file_browser_catalog_data(void)
+{
+    memset(&m_cache, 0, sizeof(m_cache));
+    m_requests.summary_downloader.active = false;
+    m_requests.summary_downloader.share_id_count = 0;
+    m_requests.listing_downloader.active = false;
+    m_requests.file_deleter.active = false;
+    m_cache.next_remote_summary_index = 0;
+}
 
-/* ---------- reverse engineering */
+c_online_file_catalog_summary_listing::c_online_file_catalog_summary_listing(void) :
+    c_online_file_summary_listing(m_response_buffer, sizeof(m_response_buffer)),
+    m_user_xuid(0)
+{
+    memset(m_share_ids, 0, sizeof(m_share_ids));
+}
 
-// public: c_file_browser_catalog_data::c_file_browser_catalog_data(void);
-// public: c_file_browser_catalog_data::s_request_data::s_request_data(void);
-// public: c_file_browser_catalog_data::s_request_data::s_catalog_summary_listing_downloader::s_catalog_summary_listing_downloader(void);
-// public: c_online_file_catalog_summary_listing::c_online_file_catalog_summary_listing(void);
-// public: c_file_browser_catalog_data::s_request_data::s_catalog_listing_downloader::s_catalog_listing_downloader(void);
-// public: c_online_file_catalog_listing::c_online_file_catalog_listing(void);
-// public: c_file_browser_catalog_data::s_request_data::s_catalog_file_deleter::s_catalog_file_deleter(void);
-// public: c_file_browser_catalog_data::~c_file_browser_catalog_data(void);
-// public: c_file_browser_catalog_data::s_request_data::~s_request_data(void);
-// public: c_file_browser_catalog_data::s_request_data::s_catalog_summary_listing_downloader::~s_catalog_summary_listing_downloader(void);
-// public: c_file_browser_catalog_data::s_request_data::s_catalog_listing_downloader::~s_catalog_listing_downloader(void);
-// public: c_online_file_catalog_summary_listing::~c_online_file_catalog_summary_listing(void);
-// public: c_online_file_catalog_listing::~c_online_file_catalog_listing(void);
-// public: void c_file_browser_catalog_data::clear_failures(void);
-// public: bool c_file_browser_catalog_data::request_catalog_summary_listing_entry(unsigned __int64, unsigned __int64);
-// public: void c_online_file_catalog_summary_listing::set_user_xuid(unsigned __int64);
-// public: void c_online_file_catalog_summary_listing::set_share_id(long, unsigned __int64);
-// public: bool c_file_browser_catalog_data::request_catalog_listing_entry(unsigned __int64, unsigned __int64);
-// public: void c_online_file_catalog_listing::set_user_xuid(unsigned __int64);
-// public: void c_online_file_catalog_listing::set_share_id(unsigned __int64);
-// public: bool c_file_browser_catalog_data::request_catalog_file_delete(unsigned __int64, unsigned __int64, unsigned __int64);
-// public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_summary_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_summary_listing_entry const **) const;
-// public: unsigned __int64 c_online_file_catalog_summary_listing::get_user_xuid(void) const;
-// public: unsigned __int64 c_online_file_catalog_summary_listing::get_share_id(long) const;
-// public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_catalog_listing const **) const;
-// public: unsigned __int64 c_online_file_catalog_listing::get_user_xuid(void) const;
-// public: unsigned __int64 c_online_file_catalog_listing::get_share_id(void) const;
-// public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_quota(unsigned __int64, unsigned __int64, struct c_file_browser_catalog_data::s_catalog_quota_data const **) const;
-// public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_gamertag(unsigned __int64, unsigned __int64, char const **) const;
-// public: bool c_file_browser_catalog_data::get_catalog_file_deleting(void) const;
-// public: void c_file_browser_catalog_data::update(enum e_controller_index, class c_cui_update_context *, class c_file_browser_refresh_data *, long);
-// public: void c_online_file_catalog_summary_listing::clear_share_ids(void);
-// public: char const * c_online_file_listing::get_player_gamertag(void) const;
-// public: unsigned long c_online_file_listing::get_quota_byte_count(void) const;
-// public: unsigned char c_online_file_listing::get_quota_slot_count(void) const;
-// public: void c_file_browser_refresh_data::increment_deletion_token(void);
-// int strcpy_s<16>(char (&)[16], char const *);
+c_online_file_catalog_listing::c_online_file_catalog_listing(void) :
+    c_online_file_listing(m_response_buffer, sizeof(m_response_buffer)),
+    m_user_xuid(0),
+    m_share_id(0)
+{
+}
 
-//public: c_file_browser_catalog_data::c_file_browser_catalog_data(void)
-//{
-//    mangled_ppc("??0c_file_browser_catalog_data@@QAA@XZ");
-//};
+c_file_browser_catalog_data::~c_file_browser_catalog_data(void)
+{
+    if (m_requests.file_deleter.active)
+    {
+        m_requests.file_deleter.request.stop();
+    }
+}
 
-//public: c_file_browser_catalog_data::s_request_data::s_request_data(void)
-//{
-//    mangled_ppc("??0s_request_data@c_file_browser_catalog_data@@QAA@XZ");
-//};
+c_online_file_catalog_summary_listing::~c_online_file_catalog_summary_listing(void)
+{
+}
 
-//public: c_file_browser_catalog_data::s_request_data::s_catalog_summary_listing_downloader::s_catalog_summary_listing_downloader(void)
-//{
-//    mangled_ppc("??0s_catalog_summary_listing_downloader@s_request_data@c_file_browser_catalog_data@@QAA@XZ");
-//};
+c_online_file_catalog_listing::~c_online_file_catalog_listing(void)
+{
+}
 
-//public: c_online_file_catalog_summary_listing::c_online_file_catalog_summary_listing(void)
-//{
-//    mangled_ppc("??0c_online_file_catalog_summary_listing@@QAA@XZ");
-//};
+void c_file_browser_catalog_data::clear_failures(void)
+{
+    if (!m_cache.local_summary.valid)
+    {
+        memset(&m_cache.local_summary, 0, sizeof(m_cache.local_summary));
+    }
+    if (!m_cache.listing_cache.valid)
+    {
+        memset(&m_cache.listing_cache, 0, sizeof(m_cache.listing_cache));
+    }
+    for (unsigned long remote_index = 0; remote_index < NUMBEROF(m_cache.remote_summaries); ++remote_index)
+    {
+        s_remote_summary_entry * entry = &m_cache.remote_summaries[remote_index];
+        if (entry->active && !entry->valid)
+        {
+            memset(&entry, 0, sizeof(entry));
+        }
+    }
+}
 
-//public: c_file_browser_catalog_data::s_request_data::s_catalog_listing_downloader::s_catalog_listing_downloader(void)
-//{
-//    mangled_ppc("??0s_catalog_listing_downloader@s_request_data@c_file_browser_catalog_data@@QAA@XZ");
-//};
+bool c_file_browser_catalog_data::request_catalog_summary_listing_entry(unsigned __int64 user_xuid, unsigned __int64 share_id)
+{
+    bool result = false;
+    s_request_data::s_catalog_summary_listing_downloader * downloader = &m_requests.summary_downloader;
+    if (!downloader->request.is_busy()
+        && user_xuid != 0
+        && share_id != 0
+        && static_cast<unsigned long>(downloader->share_id_count) < k_max_summary_share_ids)
+    {
+        if (!downloader->active)
+        {
+            downloader->delay_milliseconds = k_catalog_request_delay_milliseconds;
+        }
+        downloader->active = true;
+        downloader->request.reset();
+        downloader->request.set_user_xuid(user_xuid);
+        downloader->request.set_share_id(downloader->share_id_count, share_id);
+        downloader->share_ids[downloader->share_id_count++] = share_id;
+        result = true;
+    }
+    return result;
+}
 
-//public: c_online_file_catalog_listing::c_online_file_catalog_listing(void)
-//{
-//    mangled_ppc("??0c_online_file_catalog_listing@@QAA@XZ");
-//};
+bool c_file_browser_catalog_data::request_catalog_listing_entry(unsigned __int64 user_xuid, unsigned __int64 share_id)
+{
+    bool result = false;
+    s_request_data::s_catalog_listing_downloader * downloader = &m_requests.listing_downloader;
+    if (!downloader->active && user_xuid != 0 && share_id != 0)
+    {
+        downloader->active = true;
+        downloader->delay_milliseconds = k_catalog_request_delay_milliseconds;
+        downloader->request.reset();
+        downloader->request.set_user_xuid(user_xuid);
+        downloader->request.set_share_id(share_id);
+        result = true;
+    }
+    return result;
+}
 
-//public: c_file_browser_catalog_data::s_request_data::s_catalog_file_deleter::s_catalog_file_deleter(void)
-//{
-//    mangled_ppc("??0s_catalog_file_deleter@s_request_data@c_file_browser_catalog_data@@QAA@XZ");
-//};
+bool c_file_browser_catalog_data::request_catalog_file_delete(unsigned __int64 user_xuid, unsigned __int64 share_id, unsigned __int64 server_file_id)
+{
+    bool result = false;
+    s_request_data::s_catalog_file_deleter * deleter = &m_requests.file_deleter;
+    if (!deleter->request.is_busy() && user_xuid != 0 && share_id != 0 && user_xuid == share_id)
+    {
+        deleter->active = true;
+        deleter->in_progress_created = false;
+        deleter->request.start(user_xuid, share_id, server_file_id);
+        result = true;
+    }
+    return result;
+}
 
-//public: c_file_browser_catalog_data::~c_file_browser_catalog_data(void)
-//{
-//    mangled_ppc("??1c_file_browser_catalog_data@@QAA@XZ");
-//};
+e_file_browser_result c_file_browser_catalog_data::get_catalog_summary_listing_entry(
+    unsigned __int64 user_xuid,
+    unsigned __int64 share_id,
+    s_online_file_summary_listing_entry const ** entry) const
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    *entry = NULL;
 
-//public: c_file_browser_catalog_data::s_request_data::~s_request_data(void)
-//{
-//    mangled_ppc("??1s_request_data@c_file_browser_catalog_data@@QAA@XZ");
-//};
+    if (user_xuid == share_id)
+    {
+        s_local_summary_entry const * local_entry = &m_cache.local_summary;
+        if (local_entry->user_xuid == user_xuid)
+        {
+            if (local_entry->valid)
+            {
+                *entry = &local_entry->summary;
+                result = _file_browser_result_cached;
+            }
+            else
+            {
+                result = _file_browser_result_unavailable;
+            }
+        }
+    }
+    else
+    {
+        s_remote_summary_entry const * remote_entry;
+        for (unsigned long remote_index = 0; remote_index < NUMBEROF(m_cache.remote_summaries); ++remote_index)
+        {
+            remote_entry = &m_cache.remote_summaries[remote_index];
+            if (remote_entry->active && remote_entry->user_xuid == user_xuid && remote_entry->share_id == share_id)
+            {
+                if (remote_entry->valid)
+                {
+                    *entry = &remote_entry->summary;
+                    result = _file_browser_result_cached;
+                }
+                else
+                {
+                    result = _file_browser_result_unavailable;
+                }
+                break;
+            }
+        }
+    }
 
-//public: c_file_browser_catalog_data::s_request_data::s_catalog_summary_listing_downloader::~s_catalog_summary_listing_downloader(void)
-//{
-//    mangled_ppc("??1s_catalog_summary_listing_downloader@s_request_data@c_file_browser_catalog_data@@QAA@XZ");
-//};
+    {
+        s_request_data::s_catalog_summary_listing_downloader const * downloader = &m_requests.summary_downloader;
+        if (downloader->active)
+        {
+            for (long share_index = 0; share_index < downloader->share_id_count; ++share_index)
+            {
+                if (downloader->request.get_user_xuid() == user_xuid && downloader->request.get_share_id(share_index) == share_id)
+                {
+                    result = result == _file_browser_result_cached ? _file_browser_result_cached_refreshing : _file_browser_result_in_progress;
+                    break;
+                }
+            }
+        }
+    }
 
-//public: c_file_browser_catalog_data::s_request_data::s_catalog_listing_downloader::~s_catalog_listing_downloader(void)
-//{
-//    mangled_ppc("??1s_catalog_listing_downloader@s_request_data@c_file_browser_catalog_data@@QAA@XZ");
-//};
+    assert_tag_debug_untracked_jul_11_2011(228, (result==_file_browser_result_cached || result==_file_browser_result_cached_refreshing) == (*entry != NULL));
+    return result;
+}
 
-//public: c_online_file_catalog_summary_listing::~c_online_file_catalog_summary_listing(void)
-//{
-//    mangled_ppc("??1c_online_file_catalog_summary_listing@@QAA@XZ");
-//};
+e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_entry(
+    unsigned __int64 user_xuid,
+    unsigned __int64 share_id,
+    s_online_file_catalog_listing const ** entry) const
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    *entry = NULL;
 
-//public: c_online_file_catalog_listing::~c_online_file_catalog_listing(void)
-//{
-//    mangled_ppc("??1c_online_file_catalog_listing@@QAA@XZ");
-//};
+    {
+        s_catalog_listing_cache const * cache = &m_cache.listing_cache;
+        if (cache->user_xuid == user_xuid && cache->share_id == share_id)
+        {
+            if (cache->valid)
+            {
+                *entry = &cache->listing;
+                result = _file_browser_result_cached;
+            }
+            else
+            {
+                result = _file_browser_result_unavailable;
+            }
+        }
+    }
 
-//public: void c_file_browser_catalog_data::clear_failures(void)
-//{
-//    mangled_ppc("?clear_failures@c_file_browser_catalog_data@@QAAXXZ");
-//};
+    {
+        s_request_data::s_catalog_listing_downloader const * downloader = &m_requests.listing_downloader;
+        if (downloader->active && downloader->request.get_user_xuid() == user_xuid && downloader->request.get_share_id() == share_id)
+        {
+            result = result == _file_browser_result_cached ? _file_browser_result_cached_refreshing : _file_browser_result_in_progress;
+        }
+    }
 
-//public: bool c_file_browser_catalog_data::request_catalog_summary_listing_entry(unsigned __int64, unsigned __int64)
-//{
-//    mangled_ppc("?request_catalog_summary_listing_entry@c_file_browser_catalog_data@@QAA_N_K0@Z");
-//};
+    assert_tag_debug_untracked_jul_11_2011(277, (result==_file_browser_result_cached || result==_file_browser_result_cached_refreshing) == (*entry != NULL));
+    return result;
+}
 
-//public: void c_online_file_catalog_summary_listing::set_user_xuid(unsigned __int64)
-//{
-//    mangled_ppc("?set_user_xuid@c_online_file_catalog_summary_listing@@QAAX_K@Z");
-//};
+e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_quota(
+    unsigned __int64 user_xuid,
+    unsigned __int64 share_id,
+    s_catalog_quota_data const ** quota_data) const
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    *quota_data = NULL;
 
-//public: void c_online_file_catalog_summary_listing::set_share_id(long, unsigned __int64)
-//{
-//    mangled_ppc("?set_share_id@c_online_file_catalog_summary_listing@@QAAXJ_K@Z");
-//};
+    {
+        s_catalog_listing_cache const * cache = &m_cache.listing_cache;
+        if (cache->user_xuid == user_xuid && cache->share_id == share_id)
+        {
+            if (cache->valid)
+            {
+                *quota_data = &cache->quota;
+                result = _file_browser_result_cached;
+            }
+            else
+            {
+                result = _file_browser_result_unavailable;
+            }
+        }
+    }
 
-//public: bool c_file_browser_catalog_data::request_catalog_listing_entry(unsigned __int64, unsigned __int64)
-//{
-//    mangled_ppc("?request_catalog_listing_entry@c_file_browser_catalog_data@@QAA_N_K0@Z");
-//};
+    {
+        s_request_data::s_catalog_listing_downloader const * downloader = &m_requests.listing_downloader;
+        if (downloader->active && downloader->request.get_user_xuid() == user_xuid && downloader->request.get_share_id() == share_id)
+        {
+            result = result == _file_browser_result_cached ? _file_browser_result_cached_refreshing : _file_browser_result_in_progress;
+        }
+    }
 
-//public: void c_online_file_catalog_listing::set_user_xuid(unsigned __int64)
-//{
-//    mangled_ppc("?set_user_xuid@c_online_file_catalog_listing@@QAAX_K@Z");
-//};
+    assert_tag_debug_untracked_jul_11_2011(326, (result==_file_browser_result_cached || result==_file_browser_result_cached_refreshing) == (*quota_data != NULL));
+    return result;
+}
 
-//public: void c_online_file_catalog_listing::set_share_id(unsigned __int64)
-//{
-//    mangled_ppc("?set_share_id@c_online_file_catalog_listing@@QAAX_K@Z");
-//};
+e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_gamertag(
+    unsigned __int64 user_xuid,
+    unsigned __int64 share_id,
+    char const ** gamertag) const
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    *gamertag = NULL;
 
-//public: bool c_file_browser_catalog_data::request_catalog_file_delete(unsigned __int64, unsigned __int64, unsigned __int64)
-//{
-//    mangled_ppc("?request_catalog_file_delete@c_file_browser_catalog_data@@QAA_N_K00@Z");
-//};
+    {
+        s_catalog_listing_cache const * cache = &m_cache.listing_cache;
+        if (cache->user_xuid == user_xuid && cache->share_id == share_id)
+        {
+            if (cache->valid)
+            {
+                *gamertag = cache->quota.gamertag;
+                result = _file_browser_result_cached;
+            }
+            else
+            {
+                result = _file_browser_result_unavailable;
+            }
+        }
+    }
 
-//public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_summary_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_summary_listing_entry const **) const
-//{
-//    mangled_ppc("?get_catalog_summary_listing_entry@c_file_browser_catalog_data@@QBA?AW4e_file_browser_result@@_K0PAPBUs_online_file_summary_listing_entry@@@Z");
-//};
+    {
+        s_request_data::s_catalog_listing_downloader const * downloader = &m_requests.listing_downloader;
+        if (downloader->active && downloader->request.get_user_xuid() == user_xuid && downloader->request.get_share_id() == share_id)
+        {
+            result = result == _file_browser_result_cached ? _file_browser_result_cached_refreshing : _file_browser_result_in_progress;
+        }
+    }
 
-//public: unsigned __int64 c_online_file_catalog_summary_listing::get_user_xuid(void) const
-//{
-//    mangled_ppc("?get_user_xuid@c_online_file_catalog_summary_listing@@QBA_KXZ");
-//};
+    assert_tag_debug_untracked_jul_11_2011(375, (result==_file_browser_result_cached || result==_file_browser_result_cached_refreshing) == (*gamertag != NULL));
+    return result;
+}
 
-//public: unsigned __int64 c_online_file_catalog_summary_listing::get_share_id(long) const
-//{
-//    mangled_ppc("?get_share_id@c_online_file_catalog_summary_listing@@QBA_KJ@Z");
-//};
+bool c_file_browser_catalog_data::get_catalog_file_deleting(void) const
+{
+    bool result = false;
+    s_request_data::s_catalog_file_deleter const * deleter = &m_requests.file_deleter;
+    if (deleter->active)
+    {
+        result = true;
+    }
+    return result;
+}
 
-//public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_entry(unsigned __int64, unsigned __int64, struct s_online_file_catalog_listing const **) const
-//{
-//    mangled_ppc("?get_catalog_listing_entry@c_file_browser_catalog_data@@QBA?AW4e_file_browser_result@@_K0PAPBUs_online_file_catalog_listing@@@Z");
-//};
+void c_file_browser_catalog_data::update(
+    e_controller_index controller_index,
+    c_cui_update_context * context,
+    c_file_browser_refresh_data * refresh_data,
+    long elapsed_milliseconds)
+{
+    {
+        s_request_data::s_catalog_file_deleter * deleter = &m_requests.file_deleter;
+        deleter->request.update();
+        if (deleter->active)
+        {
+            if (!deleter->in_progress_created)
+            {
+                deleter->in_progress_created = true;
+                cui_in_progress_reference_create(
+                    &m_in_progress,
+                    context,
+                    controller_index,
+                    _string_id_catalog_delete_title,
+                    _string_id_catalog_delete_message);
+            }
 
-//public: unsigned __int64 c_online_file_catalog_listing::get_user_xuid(void) const
-//{
-//    mangled_ppc("?get_user_xuid@c_online_file_catalog_listing@@QBA_KXZ");
-//};
+            if (!deleter->request.is_busy())
+            {
+                deleter->active = false;
+                m_in_progress.destroy();
+                refresh_data->increment_deletion_token();
 
-//public: unsigned __int64 c_online_file_catalog_listing::get_share_id(void) const
-//{
-//    mangled_ppc("?get_share_id@c_online_file_catalog_listing@@QBA_KXZ");
-//};
+                long error_name;
+                if (deleter->request.succeeded())
+                {
+                    error_name = _string_id_catalog_delete_succeeded;
+                    generate_event(_event_warning, "cui:catalog_file_deleter: cannot delete, not online");
+                }
+                else
+                {
+                    error_name = _string_id_catalog_delete_failed;
+                    generate_event(_event_warning, "cui:catalog_file_deleter: cannot delete, not online");
+                }
+                user_interface_error_manager_get()->post_error(error_name, controller_index, false);
+            }
+        }
+    }
 
-//public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_quota(unsigned __int64, unsigned __int64, struct c_file_browser_catalog_data::s_catalog_quota_data const **) const
-//{
-//    mangled_ppc("?get_catalog_listing_quota@c_file_browser_catalog_data@@QBA?AW4e_file_browser_result@@_K0PAPBUs_catalog_quota_data@1@@Z");
-//};
+    {
+        s_local_summary_entry * local_summary = &m_cache.local_summary;
+        if (local_summary->valid)
+        {
+            if (local_summary->transfers_changed_dirty_token != refresh_data->get_transfers_changed_dirty_token()
+                || local_summary->subscription_details_cookie != refresh_data->get_subscription_details_cookie()
+                || local_summary->deletion_token != refresh_data->get_deletion_token())
+            {
+                local_summary->valid = false;
+            }
+        }
+    }
 
-//public: enum e_file_browser_result c_file_browser_catalog_data::get_catalog_listing_gamertag(unsigned __int64, unsigned __int64, char const **) const
-//{
-//    mangled_ppc("?get_catalog_listing_gamertag@c_file_browser_catalog_data@@QBA?AW4e_file_browser_result@@_K0PAPBD@Z");
-//};
+    {
+        s_catalog_listing_cache * listing_cache = &m_cache.listing_cache;
+        if (listing_cache->valid && listing_cache->user_xuid == listing_cache->share_id)
+        {
+            if (listing_cache->transfers_changed_dirty_token != refresh_data->get_transfers_changed_dirty_token()
+                || listing_cache->subscription_details_cookie != refresh_data->get_subscription_details_cookie()
+                || listing_cache->deletion_token != refresh_data->get_deletion_token())
+            {
+                listing_cache->valid = false;
+            }
+        }
+    }
 
-//public: bool c_file_browser_catalog_data::get_catalog_file_deleting(void) const
-//{
-//    mangled_ppc("?get_catalog_file_deleting@c_file_browser_catalog_data@@QBA_NXZ");
-//};
+    {
+        s_request_data::s_catalog_summary_listing_downloader * downloader = &m_requests.summary_downloader;
+        s_online_file_summary_listing_entry empty_entry;
+        downloader->delay_milliseconds = static_cast<short>(int_max(downloader->delay_milliseconds - elapsed_milliseconds, 0));
+        if (downloader->active && downloader->delay_milliseconds <= 0)
+        {
+            if (!downloader->request.is_complete() && !downloader->request.is_busy())
+            {
+                downloader->request.start_download();
+            }
 
-//public: void c_file_browser_catalog_data::update(enum e_controller_index, class c_cui_update_context *, class c_file_browser_refresh_data *, long)
-//{
-//    mangled_ppc("?update@c_file_browser_catalog_data@@QAAXW4e_controller_index@@PAVc_cui_update_context@@PAVc_file_browser_refresh_data@@J@Z");
-//};
+            downloader->request.update();
+            if (downloader->request.is_complete())
+            {
+                s_online_file_summary_listing_entry const * summary_entry;
+                long downloaded_entry_count;
+                summary_entry = NULL;
+                downloaded_entry_count = downloader->request.get_entry_count();
+                for (long share_index = 0; share_index < downloader->share_id_count; ++share_index)
+                {
+                    summary_entry = NULL;
+                    if (downloader->request.succeeded())
+                    {
+                        for (long entry_index = 0; entry_index < downloaded_entry_count; ++entry_index)
+                        {
+                            s_online_file_summary_listing_entry const * candidate = downloader->request.get_entry(entry_index);
+                            if (*reinterpret_cast<unsigned __int64 const *>(candidate->unknown0) == downloader->share_ids[share_index])
+                            {
+                                summary_entry = candidate;
+                                break;
+                            }
+                        }
 
-//public: void c_online_file_catalog_summary_listing::clear_share_ids(void)
-//{
-//    mangled_ppc("?clear_share_ids@c_online_file_catalog_summary_listing@@QAAXXZ");
-//};
+                        if (!summary_entry)
+                        {
+                            memset(&empty_entry, 0, sizeof(empty_entry));
+                            *reinterpret_cast<unsigned __int64 *>(empty_entry.unknown0) = downloader->share_ids[share_index];
+                            summary_entry = &empty_entry;
+                        }
+                    }
 
-//public: char const * c_online_file_listing::get_player_gamertag(void) const
-//{
-//    mangled_ppc("?get_player_gamertag@c_online_file_listing@@QBAPBDXZ");
-//};
+                    if (downloader->request.get_user_xuid() == downloader->share_ids[share_index])
+                    {
+                        s_local_summary_entry * local_summary = &m_cache.local_summary;
+                        local_summary->valid = false;
+                        local_summary->user_xuid = downloader->request.get_user_xuid();
+                        local_summary->transfers_changed_dirty_token = refresh_data->get_transfers_changed_dirty_token();
+                        local_summary->subscription_details_cookie = refresh_data->get_subscription_details_cookie();
+                        local_summary->deletion_token = refresh_data->get_deletion_token();
+                        if (summary_entry)
+                        {
+                            local_summary->summary = *summary_entry;
+                            local_summary->valid = true;
+                        }
+                    }
+                    else
+                    {
+                        s_remote_summary_entry * cache_buffer = NULL;
+                        s_remote_summary_entry * match_buffer = NULL;
+                        s_remote_summary_entry * available_buffer = NULL;
+                        s_remote_summary_entry * replace_buffer = &m_cache.remote_summaries[m_cache.next_remote_summary_index];
+                        for (unsigned long remote_index = 0; remote_index < NUMBEROF(m_cache.remote_summaries); ++remote_index)
+                        {
+                            cache_buffer = &m_cache.remote_summaries[remote_index];
+                            if (cache_buffer->user_xuid == downloader->request.get_user_xuid()
+                                && cache_buffer->share_id == downloader->share_ids[share_index])
+                            {
+                                match_buffer = cache_buffer;
+                                break;
+                            }
+                            if (!available_buffer && !cache_buffer->active)
+                            {
+                                available_buffer = cache_buffer;
+                            }
+                        }
 
-//public: unsigned long c_online_file_listing::get_quota_byte_count(void) const
-//{
-//    mangled_ppc("?get_quota_byte_count@c_online_file_listing@@QBAKXZ");
-//};
+                        if (match_buffer)
+                        {
+                            cache_buffer = match_buffer;
+                        }
+                        else if (available_buffer)
+                        {
+                            cache_buffer = available_buffer;
+                        }
+                        else
+                        {
+                            cache_buffer = replace_buffer;
+                            m_cache.next_remote_summary_index = VALID_INDEX(m_cache.next_remote_summary_index + 1, NUMBEROF(m_cache.remote_summaries))
+                                ? m_cache.next_remote_summary_index + 1
+                                : 0;
+                        }
 
-//public: unsigned char c_online_file_listing::get_quota_slot_count(void) const
-//{
-//    mangled_ppc("?get_quota_slot_count@c_online_file_listing@@QBAEXZ");
-//};
+                        assert_tag_debug_untracked_jul_11_2011(596, cache_buffer);
+                        if (cache_buffer)
+                        {
+                            cache_buffer->active = true;
+                            cache_buffer->valid = false;
+                            cache_buffer->user_xuid = downloader->request.get_user_xuid();
+                            cache_buffer->share_id = downloader->share_ids[share_index];
+                            if (summary_entry)
+                            {
+                                cache_buffer->summary = *summary_entry;
+                                cache_buffer->valid = true;
+                            }
+                        }
+                    }
+                }
+                downloader->request.clear_share_ids();
+                downloader->share_id_count = 0;
+                downloader->active = false;
+            }
+        }
+    }
 
-//public: void c_file_browser_refresh_data::increment_deletion_token(void)
-//{
-//    mangled_ppc("?increment_deletion_token@c_file_browser_refresh_data@@QAAXXZ");
-//};
+    {
+        s_request_data::s_catalog_listing_downloader * downloader = &m_requests.listing_downloader;
+        downloader->delay_milliseconds = static_cast<short>(int_max(downloader->delay_milliseconds - elapsed_milliseconds, 0));
+        if (downloader->active && downloader->delay_milliseconds <= 0)
+        {
+            if (!downloader->request.is_complete() && !downloader->request.is_busy())
+            {
+                downloader->request.start_download();
+            }
 
-//int strcpy_s<16>(char (&)[16], char const *)
-//{
-//    mangled_ppc("??$strcpy_s@$0BA@@@YAHAAY0BA@DPBD@Z");
-//};
+            downloader->request.update();
+            if (downloader->request.is_complete())
+            {
+                s_catalog_listing_cache * cache = &m_cache.listing_cache;
+                cache->valid = false;
+                cache->user_xuid = downloader->request.get_user_xuid();
+                cache->share_id = downloader->request.get_share_id();
+                cache->transfers_changed_dirty_token = refresh_data->get_transfers_changed_dirty_token();
+                cache->subscription_details_cookie = refresh_data->get_subscription_details_cookie();
+                cache->deletion_token = refresh_data->get_deletion_token();
+                strcpy_s(cache->quota.gamertag, "");
+                cache->quota.bytes_used = 0;
+                cache->quota.bytes_total = 0;
+                cache->quota.slots_used = 0;
+                cache->quota.slots_total = 0;
 
+                if (downloader->request.succeeded())
+                {
+                    cache->listing.entry_count = downloader->request.get_entry_count();
+                    {
+                        s_online_file_metadata const * metadata;
+                        for (long entry_index = 0; entry_index < cache->listing.entry_count; ++entry_index)
+                        {
+                            metadata = downloader->request.get_entry_metadata(entry_index);
+                            cache->listing.entries[entry_index] = *metadata;
+                            cache->quota.bytes_used += metadata->general.file_size;
+                        }
+                    }
+
+                    char const * player_gamertag = downloader->request.get_player_gamertag();
+                    if (player_gamertag)
+                    {
+                        csstrnzcpy(cache->quota.gamertag, player_gamertag, sizeof(cache->quota.gamertag));
+                    }
+
+                    cache->quota.bytes_total = downloader->request.get_quota_byte_count();
+                    cache->quota.slots_used = static_cast<unsigned char>(downloader->request.get_entry_count());
+                    cache->quota.slots_total = downloader->request.get_quota_slot_count();
+
+                    c_static_wchar_string<256> message;
+                    if (downloader->request.get_message(&message))
+                    {
+                        if (cache->share_id == cache->user_xuid)
+                        {
+                            user_interface_error_manager_get()->post_error_with_custom_message(
+                                _string_id_catalog_listing_message,
+                                message.get_string(),
+                                controller_index,
+                                false);
+                        }
+                    }
+
+                    cache->valid = true;
+                }
+                downloader->active = false;
+            }
+        }
+    }
+}
+
+char const * c_online_file_listing::get_player_gamertag(void) const
+{
+    return m_listing ? m_listing->player_gamertag : NULL;
+}
+
+unsigned long c_online_file_listing::get_quota_byte_count(void) const
+{
+    return m_listing ? m_listing->quota_byte_count : 0;
+}
+
+unsigned char c_online_file_listing::get_quota_slot_count(void) const
+{
+    return m_listing ? m_listing->quota_slot_count : 0;
+}
+
+void c_file_browser_refresh_data::increment_deletion_token(void)
+{
+    ++m_deletion_token;
+}

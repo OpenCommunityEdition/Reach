@@ -4877,5 +4877,53 @@
     "unique_bodies": 15966,
     "commit_sha": "1cbd658541ba58df1bdb8267cf8970c3764a5042",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave15-batch-18",
+    "timestamp_utc": "2026-12-27T08:19:15.380526+00:00",
+    "worker": "agy",
+    "cluster": "wave15_batch_18",
+    "clusters": [
+      "game_director",
+      "gui_screen_start_menu",
+      "event_handler_component",
+      "rasterizer_stipple",
+      "cubemap_debug"
+    ],
+    "allowed_files": [
+      "src/source/omaha/camera/game_director.cpp",
+      "src/source/omaha/interface/gui_screens/start_menu/gui_screen_start_menu.cpp",
+      "src/source/omaha/interface/components/event_handler_component.cpp",
+      "src/source/omaha/rasterizer/rasterizer_stipple.cpp",
+      "src/source/omaha/cubemaps/cubemap_debug.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (34022/34022 BYTE_MATCH, 15996 unique bodies, 6,778,872 net-new .text bytes).",
+    "touched_files": [
+      "src/source/omaha/camera/game_director.cpp",
+      "src/source/omaha/cubemaps/cubemap_debug.cpp",
+      "src/source/omaha/interface/components/event_handler_component.cpp",
+      "src/source/omaha/interface/gui_screens/start_menu/gui_screen_start_menu.cpp",
+      "src/source/omaha/rasterizer/rasterizer_stipple.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 102506,
+    "usage": {
+      "input_tokens": 49268,
+      "output_tokens": 17424,
+      "thinking_tokens": 808,
+      "cache_read_tokens": 74747,
+      "total_tokens": 66692
+    },
+    "conversation_id": "1ca5327d-fb39-4a96-b668-1968e0288fa3",
+    "baseline_verified_text_bytes": 6756204,
+    "after_verified_text_bytes": 6778872,
+    "net_new_verified_text_bytes": 22668,
+    "unique_bodies": 15996,
+    "commit_sha": "2667abccc69447024e7b6764d6fa6e0f13daa3d6",
+    "worktree_cleaned": true
   }
 ]

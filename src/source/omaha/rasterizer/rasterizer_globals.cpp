@@ -1,8 +1,24 @@
 /* ---------- headers */
 
+#include <math.h>
+#include <string.h>
+
 #include "omaha\rasterizer\rasterizer_globals.h"
+#include "omaha\rasterizer\rasterizer_main.h"
+#include "omaha\rasterizer\rasterizer_text.h"
+#include "omaha\text\font_cache.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\main\main_time.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\multithreading\synchronization_spasm.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "core\corelib\cseries\cseries_string.h"
 
 /* ---------- constants */
+
+long const k_default_render_resolution_x = 1152;
+long const k_default_render_resolution_y = 720;
 
 /* ---------- definitions */
 
@@ -10,510 +26,428 @@
 
 /* ---------- globals */
 
+long g_rasterizer_window_stack_top = NONE;
+float global_z_near = 0.0078125f;
+float global_z_far = 10240.0f;
+s_rasterizer_render_globals c_rasterizer::render_globals =
+{
+    1152,
+    720,
+    { 0 },
+    512,
+};
+
+bool display_lag_times;
+s_rasterizer_globals rasterizer_globals;
+s_rasterizer_timing_globals g_rasterizer_timing_globals;
+
 /* ---------- public code */
 
+void rasterizer_globals_initialize(void)
+{
+    memset(&rasterizer_globals, 0, sizeof(rasterizer_globals));
+    rasterizer_globals.vblank_index.set(0);
+
+    memset(&g_rasterizer_timing_globals, 0, sizeof(g_rasterizer_timing_globals));
+    g_rasterizer_timing_globals.published_time_set_queue.initialize();
+    g_rasterizer_timing_globals.pending_time_set_queue.initialize();
+    g_rasterizer_timing_globals.pending_time_set_count.set(0);
+
+    rasterizer_set_presentation_interval(c_rasterizer::_presentation_interval_immediate);
+    rasterizer_globals.initialized = true;
+    c_rasterizer::rasterizer_set_vblank_callback(rasterizer_vblank_callback);
+}
+
+void rasterizer_globals_vblank_callback(unsigned long swap_index)
+{
+    long vblanks_since_flip = 0;
+    unsigned long last_swap = static_cast<unsigned long>(rasterizer_globals.most_recent_swap_index.set(static_cast<long>(swap_index)));
+    rasterizer_globals.vblank_index.increment();
+    synchronization_event_set_internal(g_omaha_events[_synchronization_event_main_time_update_vblank]);
+    synchronization_event_set_internal(g_omaha_events[_synchronization_event_main_time_throttle_vblank]);
+
+    if (swap_index != last_swap)
+    {
+        vblanks_since_flip = static_cast<long>(rasterizer_globals.vblank_index - rasterizer_globals.flip_vblank_index);
+        rasterizer_globals.flip_vblank_index = rasterizer_globals.vblank_index;
+        profiler_notify_pulse(_profiler_pulse_vblank);
+
+        bool keep_reading = true;
+        while (keep_reading)
+        {
+            s_rasterizer_timing_fifo_event * pending_event = g_rasterizer_timing_globals.pending_time_set_queue.get_next_readable_event();
+            if (pending_event != NULL)
+            {
+                if (pending_event->data.swap_index < static_cast<__int64>(swap_index))
+                {
+                    keep_reading = true;
+                }
+                else
+                {
+                    keep_reading = false;
+                    pending_event->data.present_end_time = system_milliseconds();
+                    pending_event->data.swap_vblank_overrun = static_cast<long>(rasterizer_globals.vblank_index - pending_event->data.target_vblank_index);
+
+                    s_rasterizer_timing_event * published_event = g_rasterizer_timing_globals.published_time_set_queue.try_to_allocate_event();
+                    if (published_event != NULL)
+                    {
+                        published_event->data = pending_event->data;
+                        g_rasterizer_timing_globals.published_time_set_queue.queue_event(published_event);
+                    }
+                }
+                g_rasterizer_timing_globals.pending_time_set_queue.queue_writable_event(pending_event);
+                g_rasterizer_timing_globals.pending_time_set_count.decrement();
+            }
+            else
+            {
+                keep_reading = false;
+            }
+        }
+    }
+
+    if (vblanks_since_flip > 0)
+    {
+        rasterizer_globals.most_recent_delta.set(vblanks_since_flip);
+        rasterizer_globals.flip_deltas[rasterizer_globals.next_flip_delta_index] = vblanks_since_flip;
+        rasterizer_globals.next_flip_delta_index = (rasterizer_globals.next_flip_delta_index + 1) % static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas));
+    }
+}
+
+float rasterizer_get_most_recent_delta(void)
+{
+    return static_cast<float>(rasterizer_globals.most_recent_delta.peek());
+}
+
+unsigned long rasterizer_get_most_recent_swap_index(void)
+{
+    return static_cast<unsigned long>(rasterizer_globals.most_recent_swap_index.peek());
+}
+
+long rasterizer_get_most_recent_input_adjustment_milliseconds(void)
+{
+    return rasterizer_globals.most_recent_input_adjustment_milliseconds.peek();
+}
+
+long rasterizer_get_most_recent_total_input_lag_milliseconds(void)
+{
+    return rasterizer_globals.most_recent_total_input_lag_milliseconds.peek();
+}
+
+long rasterizer_get_most_recent_camera_input_lag_milliseconds(void)
+{
+    return rasterizer_globals.most_recent_camera_input_lag_milliseconds.peek();
+}
+
+float rasterizer_get_average_frame_delta(void)
+{
+    float total_delta = 0.0f;
+    float delta_count = 0.0f;
+    long current_index = rasterizer_globals.next_flip_delta_index;
+    short delta_index = static_cast<short>((current_index + static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)) - 1) % static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)));
+    while (delta_index != current_index)
+    {
+        total_delta += static_cast<float>(rasterizer_globals.flip_deltas[delta_index]);
+        delta_count += 1.0f;
+        delta_index = static_cast<short>((delta_index + static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)) - 1) % static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)));
+    }
+    if (delta_count > 0.5f)
+    {
+        total_delta /= delta_count;
+    }
+    return total_delta;
+}
+
+void rasterizer_render_debug_frame_deltas(void)
+{
+    c_rasterizer_draw_string draw_string;
+    c_font_cache_mt_safe font_cache;
+    short_rectangle2d bounds;
+    short index;
+
+    c_rasterizer::get_fullscreen_render_pixel_bounds(&bounds);
+    bounds.x1 -= 50;
+    bounds.y1 -= 50;
+    bounds.x0 = bounds.x1 - 50;
+    bounds.y0 = bounds.y1 - 75;
+
+    index = static_cast<short>((rasterizer_globals.next_flip_delta_index + static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)) - 1) % static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)));
+    while (index != rasterizer_globals.next_flip_delta_index)
+    {
+        char str[4];
+
+        bounds.y0 -= 20;
+        bounds.y1 -= 20;
+
+        csnzprintf(str, NUMBEROF(str), "%d", rasterizer_globals.flip_deltas[index]);
+        draw_string.set_justification(_text_justification_right);
+        draw_string.set_color(rasterizer_globals.flip_deltas[index] <= 2 ? global_real_argb_green : global_real_argb_red);
+        draw_string.set_bounds(&bounds);
+        draw_string.draw(&font_cache, str);
+
+        index = static_cast<short>((index + static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)) - 1) % static_cast<long>(NUMBEROF(rasterizer_globals.flip_deltas)));
+    }
+}
+
+__int64 rasterizer_get_vblank_index(void)
+{
+    return rasterizer_globals.vblank_index.peek();
+}
+
+void rasterizer_get_z_planes(float * z_near, float * z_far)
+{
+    assert_decomp(z_near && z_far, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_globals.cpp", 358);
+
+    *z_near = global_z_near;
+    *z_far = global_z_far;
+}
+
+void rasterizer_reset_global_z_planes(void)
+{
+    global_z_near = 0.0078125f;
+    global_z_far = 10240.0f;
+}
+
+bool rasterizer_screenshot_in_progress(void)
+{
+    return false;
+}
+
+bool rasterizer_multiple_page_screenshot_in_progress(void)
+{
+    return false;
+}
+
+float rasterizer_screenshot_mipmap_lod_bias(void)
+{
+    float result;
+    if (rasterizer_screenshot_in_progress())
+    {
+        result = screenshot_mipmap_lod_bias();
+    }
+    else
+    {
+        result = 0.0f;
+    }
+    return result;
+}
+
+double rasterizer_time_get(void)
+{
+    return 0.0;
+}
+
+float rasterizer_time_get_cyclic(float phase, float period)
+{
+    float cycle = static_cast<float>(rasterizer_time_get());
+    if (period > 0.0f)
+    {
+        double periods = (static_cast<double>(cycle) + static_cast<double>(phase)) / static_cast<double>(period);
+        cycle = static_cast<float>(fmod(periods, 1.0));
+    }
+    assert_decomp(cycle>=0.0f && cycle<=1.0f, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_globals.cpp", 425);
+    return cycle;
+}
+
+long rasterizer_presentation_interval_to_d3d(long interval)
+{
+    switch (interval)
+    {
+    default:
+        interval = 0;
+        break;
+    case c_rasterizer::_presentation_interval_one:
+        interval = 1;
+        break;
+    case c_rasterizer::_presentation_interval_two:
+        interval = 2;
+        break;
+    case c_rasterizer::_presentation_interval_three:
+        interval = 4;
+        break;
+    case c_rasterizer::_presentation_interval_four:
+        interval = 8;
+        break;
+    case c_rasterizer::_presentation_interval_immediate:
+        interval = 0x80000000;
+        break;
+    }
+    return interval;
+}
+
+void rasterizer_set_presentation_interval(long interval)
+{
+    rasterizer_globals.presentation_interval = interval;
+}
+
+long rasterizer_get_presentation_interval(void)
+{
+    return rasterizer_globals.presentation_interval;
+}
+
+long rasterizer_get_d3d_presentation_interval(void)
+{
+    return rasterizer_presentation_interval_to_d3d(rasterizer_globals.presentation_interval);
+}
+
+long rasterizer_get_vblank_interval(void)
+{
+    long result;
+    switch (rasterizer_globals.presentation_interval)
+    {
+    case c_rasterizer::_presentation_interval_default:
+        result = 1;
+        break;
+    case c_rasterizer::_presentation_interval_one:
+    case c_rasterizer::_presentation_interval_two:
+    case c_rasterizer::_presentation_interval_three:
+    case c_rasterizer::_presentation_interval_four:
+        result = rasterizer_globals.presentation_interval;
+        break;
+    case c_rasterizer::_presentation_interval_immediate:
+        result = 0;
+        break;
+    }
+    return result;
+}
+
+void rasterizer_lag_timing_mark_render_start(void)
+{
+    g_rasterizer_timing_globals.next_time_set.input_collection_time = main_time_get_input_collection_time();
+    g_rasterizer_timing_globals.next_time_set.input_adjustment_time = main_time_get_input_collection_time();
+    g_rasterizer_timing_globals.next_time_set.publishing_start_time = main_time_get_publishing_start_time();
+    g_rasterizer_timing_globals.next_time_set.publishing_end_time = main_time_get_publishing_end_time();
+    g_rasterizer_timing_globals.next_time_set.render_start_time = system_milliseconds();
+}
+
+void rasterizer_lag_timing_mark_input_adjustment(__int64 adjustment_time)
+{
+    g_rasterizer_timing_globals.next_time_set.input_adjustment_time = adjustment_time;
+}
+
+void rasterizer_lag_timing_mark_render_end(void)
+{
+    g_rasterizer_timing_globals.next_time_set.render_end_time = system_milliseconds();
+}
+
+void rasterizer_lag_timing_mark_render_present(__int64 target_display_vblank)
+{
+    g_rasterizer_timing_globals.next_time_set.target_vblank_index = target_display_vblank;
+    g_rasterizer_timing_globals.next_time_set.throttle_vblank_overrun = static_cast<long>(rasterizer_get_vblank_index() - target_display_vblank);
+    g_rasterizer_timing_globals.next_time_set.present_start_time = system_milliseconds();
+    g_rasterizer_timing_globals.next_time_set.swap_index = c_rasterizer::get_last_enqueued_swap_index() + 1;
+
+    s_rasterizer_timing_fifo_event * pending_event = g_rasterizer_timing_globals.pending_time_set_queue.get_next_writable_event();
+    if (pending_event != NULL)
+    {
+        pending_event->data = g_rasterizer_timing_globals.next_time_set;
+        g_rasterizer_timing_globals.pending_time_set_queue.queue_readable_event(pending_event);
+        g_rasterizer_timing_globals.pending_time_set_count.increment();
+    }
+
+    long total_input_lag = static_cast<long>(g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.input_collection_time);
+    long camera_input_lag = static_cast<long>(g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.input_adjustment_time);
+
+    PIXAddNamedCounter(static_cast<float>(total_input_lag), "halo_input_lag");
+    PIXAddNamedCounter(static_cast<float>(camera_input_lag), "halo_camera_lag");
+
+    rasterizer_globals.most_recent_input_adjustment_milliseconds.set(static_cast<long>(g_rasterizer_timing_globals.published_time_set.input_collection_time - g_rasterizer_timing_globals.published_time_set.input_adjustment_time));
+    rasterizer_globals.most_recent_camera_input_lag_milliseconds.set(camera_input_lag);
+    rasterizer_globals.most_recent_total_input_lag_milliseconds.set(total_input_lag);
+}
+
+long rasterizer_lag_timing_get_gamestate_delay(void)
+{
+    return static_cast<long>(g_rasterizer_timing_globals.next_time_set.render_start_time - g_rasterizer_timing_globals.next_time_set.publishing_end_time);
+}
+
+void rasterizer_lag_timing_render_debug(void)
+{
+    if (display_lag_times)
+    {
+        char str[1024];
+        c_rasterizer_draw_string draw_string;
+        static short const tab_stops[] = { 250, 350, 450, 550 };
+        short_rectangle2d bounds;
+        c_font_cache_mt_safe font_cache;
+
+        str[0] = 0;
+        c_rasterizer::get_fullscreen_render_pixel_bounds(&bounds);
+
+        csnzprintf(str, NUMBEROF(str), " [STAGE]|t[LAG]|t[DURATION]|t[OVERRUN]|n update|t%d|t%d|n publish|t%d|t%d|n delay|t%d|t%d|n render|t%d|t%d|n throttle|t%d|t%d|t%d|n swap|t%d|t%d|t%d|n adjusted|t%d|t%d|n",
+            g_rasterizer_timing_globals.published_time_set.publishing_start_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.publishing_start_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.publishing_end_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.publishing_end_time - g_rasterizer_timing_globals.published_time_set.publishing_start_time,
+            g_rasterizer_timing_globals.published_time_set.render_start_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.render_start_time - g_rasterizer_timing_globals.published_time_set.publishing_end_time,
+            g_rasterizer_timing_globals.published_time_set.render_end_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.render_end_time - g_rasterizer_timing_globals.published_time_set.render_start_time,
+            g_rasterizer_timing_globals.published_time_set.present_start_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.present_start_time - g_rasterizer_timing_globals.published_time_set.render_end_time,
+            g_rasterizer_timing_globals.published_time_set.throttle_vblank_overrun,
+            g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.present_start_time,
+            g_rasterizer_timing_globals.published_time_set.swap_vblank_overrun,
+            g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.input_adjustment_time,
+            g_rasterizer_timing_globals.published_time_set.input_collection_time - g_rasterizer_timing_globals.published_time_set.input_adjustment_time);
+
+        csnzappendf(str, NUMBEROF(str), " D3DPQ: %d|n", c_rasterizer::get_enqueued_swap_count());
+        csnzappendf(str, NUMBEROF(str), " TSQ: %d", g_rasterizer_timing_globals.pending_time_set_count.peek());
+
+        bounds.x0 += 150.0f * draw_string.get_final_adjusted_scale();
+        bounds.y0 += 150.0f * draw_string.get_final_adjusted_scale();
+
+        draw_string.set_tab_stops(tab_stops, NUMBEROF(tab_stops));
+        draw_string.set_color(global_real_argb_green);
+        draw_string.set_font(_full_screen_hud_message_font);
+        draw_string.set_bounds(&bounds);
+        draw_string.draw(&font_cache, str);
+        draw_string.set_tab_stops(tab_stops, 0);
+    }
+}
+
+void rasterizer_export_published_time_stats(void)
+{
+    s_rasterizer_timing_event * new_timing_data = g_rasterizer_timing_globals.published_time_set_queue.acquire_event_chain(_event_queue_chain_order_fifo);
+    if (new_timing_data != NULL)
+    {
+        __int64 worst_time = 0;
+        s_rasterizer_timing_data output_timing_data;
+        while (new_timing_data != NULL)
+        {
+            __int64 new_lag_time = new_timing_data->data.present_end_time - new_timing_data->data.input_collection_time;
+            if (new_lag_time > worst_time)
+            {
+                worst_time = new_lag_time;
+                output_timing_data = new_timing_data->data;
+            }
+            new_timing_data = g_rasterizer_timing_globals.published_time_set_queue.release_chain_top_event(new_timing_data);
+        }
+
+        g_rasterizer_timing_globals.published_time_set = output_timing_data;
+        long total_lag = static_cast<long>(g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.input_collection_time);
+        long camera_lag = static_cast<long>(g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.input_adjustment_time);
+
+        profiler_export_io_message(
+            "plag, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d",
+            saved_film_manager_get_current_tick_estimate(),
+            total_lag,
+            g_rasterizer_timing_globals.published_time_set.publishing_start_time - g_rasterizer_timing_globals.published_time_set.input_collection_time,
+            g_rasterizer_timing_globals.published_time_set.publishing_end_time - g_rasterizer_timing_globals.published_time_set.publishing_start_time,
+            g_rasterizer_timing_globals.published_time_set.render_start_time - g_rasterizer_timing_globals.published_time_set.publishing_end_time,
+            g_rasterizer_timing_globals.published_time_set.render_end_time - g_rasterizer_timing_globals.published_time_set.render_start_time,
+            g_rasterizer_timing_globals.published_time_set.present_start_time - g_rasterizer_timing_globals.published_time_set.render_end_time,
+            g_rasterizer_timing_globals.published_time_set.throttle_vblank_overrun,
+            g_rasterizer_timing_globals.published_time_set.present_end_time - g_rasterizer_timing_globals.published_time_set.present_start_time,
+            g_rasterizer_timing_globals.published_time_set.swap_vblank_overrun,
+            g_rasterizer_timing_globals.published_time_set.input_collection_time - g_rasterizer_timing_globals.published_time_set.input_adjustment_time,
+            camera_lag);
+    }
+}
+
+long saved_film_manager_get_current_tick_estimate(void)
+{
+    return 0;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// long const k_default_render_resolution_x; // "?k_default_render_resolution_x@@3JB"
-// long const k_default_render_resolution_y; // "?k_default_render_resolution_y@@3JB"
-// public: static long const s_static_array<struct s_rasterizer_timing_event, 45>::k_element_count; // "?k_element_count@?$s_static_array@Us_rasterizer_timing_event@@$0CN@@@2JB"
-// public: static long const s_static_array<struct s_rasterizer_timing_fifo_event, 4>::k_element_count; // "?k_element_count@?$s_static_array@Us_rasterizer_timing_fifo_event@@$03@@2JB"
-// public: static long const s_static_array<struct s_synchronized_list_entry *, 4>::k_element_count; // "?k_element_count@?$s_static_array@PAUs_synchronized_list_entry@@$03@@2JB"
-// public: static long const s_static_array<struct s_synchronized_list_entry *, 45>::k_element_count; // "?k_element_count@?$s_static_array@PAUs_synchronized_list_entry@@$0CN@@@2JB"
-// long g_rasterizer_window_stack_top; // "?g_rasterizer_window_stack_top@@3JA"
-// public: static struct s_rasterizer_render_globals c_rasterizer::render_globals; // "?render_globals@c_rasterizer@@2Us_rasterizer_render_globals@@A"
-// float global_z_near; // "?global_z_near@@3MA"
-// float global_z_far; // "?global_z_far@@3MA"
-// bool display_lag_times; // "?display_lag_times@@3_NA"
-// struct s_rasterizer_globals rasterizer_globals; // "?rasterizer_globals@@3Us_rasterizer_globals@@A"
-// struct s_rasterizer_timing_globals g_rasterizer_timing_globals; // "?g_rasterizer_timing_globals@@3Us_rasterizer_timing_globals@@A"
-
-// void rasterizer_globals_initialize(void);
-// void rasterizer_globals_vblank_callback(unsigned long);
-// public: __int64 c_synchronized_int64::operator __int64(void) const;
-// public: class c_synchronized_int64& c_synchronized_int64::operator=(class c_synchronized_int64const &);
-// float rasterizer_get_most_recent_delta(void);
-// unsigned long rasterizer_get_most_recent_swap_index(void);
-// long rasterizer_get_most_recent_input_adjustment_milliseconds(void);
-// long rasterizer_get_most_recent_total_input_lag_milliseconds(void);
-// long rasterizer_get_most_recent_camera_input_lag_milliseconds(void);
-// float rasterizer_get_average_frame_delta(void);
-// void rasterizer_render_debug_frame_deltas(void);
-// public: virtual c_rasterizer_draw_string::~c_rasterizer_draw_string(void);
-// public: virtual c_hardware_draw_string::~c_hardware_draw_string(void);
-// __int64 rasterizer_get_vblank_index(void);
-// void rasterizer_get_z_planes(float *, float *);
-// void rasterizer_reset_global_z_planes(void);
-// bool rasterizer_screenshot_in_progress(void);
-// bool rasterizer_multiple_page_screenshot_in_progress(void);
-// float rasterizer_screenshot_mipmap_lod_bias(void);
-// double rasterizer_time_get(void);
-// float rasterizer_time_get_cyclic(float, float);
-// long rasterizer_presentation_interval_to_d3d(long);
-// void rasterizer_set_presentation_interval(long);
-// long rasterizer_get_presentation_interval(void);
-// long rasterizer_get_d3d_presentation_interval(void);
-// long rasterizer_get_vblank_interval(void);
-// void rasterizer_lag_timing_mark_render_start(void);
-// void rasterizer_lag_timing_mark_input_adjustment(__int64);
-// void rasterizer_lag_timing_mark_render_end(void);
-// void rasterizer_lag_timing_mark_render_present(__int64);
-// long rasterizer_lag_timing_get_gamestate_delay(void);
-// void rasterizer_lag_timing_render_debug(void);
-// public: float c_draw_string::get_final_adjusted_scale(void) const;
-// void rasterizer_export_published_time_stats(void);
-// long saved_film_manager_get_current_tick_estimate(void);
-// public: struct s_synchronization_event & s_static_array<struct s_synchronization_event, 8>::operator[]<enum e_synchronization_events>(enum e_synchronization_events);
-// public: void t_event_queue<struct s_rasterizer_timing_event, 45>::initialize(void);
-// public: struct s_rasterizer_timing_event * t_event_queue<struct s_rasterizer_timing_event, 45>::try_to_allocate_event(void);
-// public: void t_event_queue<struct s_rasterizer_timing_event, 45>::queue_event(struct s_rasterizer_timing_event *);
-// public: struct s_rasterizer_timing_event * t_event_queue<struct s_rasterizer_timing_event, 45>::acquire_event_chain(enum e_event_queue_chain_order);
-// public: struct s_rasterizer_timing_event * t_event_queue<struct s_rasterizer_timing_event, 45>::release_chain_top_event(struct s_rasterizer_timing_event *);
-// public: void t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::initialize(void);
-// public: struct s_rasterizer_timing_fifo_event * t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::get_next_readable_event(void);
-// public: struct s_rasterizer_timing_fifo_event * t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::get_next_writable_event(void);
-// public: void t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::queue_readable_event(struct s_rasterizer_timing_fifo_event *);
-// public: void t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::queue_writable_event(struct s_rasterizer_timing_fifo_event *);
-// public: static long s_static_array<struct s_rasterizer_timing_fifo_event, 4>::get_count(void);
-// public: struct s_synchronized_list_entry ** s_static_array<struct s_synchronized_list_entry *, 4>::get_elements(void);
-// public: static bool s_static_array<struct s_synchronization_event, 8>::valid<enum e_synchronization_events>(enum e_synchronization_events);
-// public: void t_event_queue<struct s_rasterizer_timing_event, 45>::initialize_limited(long);
-// public: bool t_event_queue<struct s_rasterizer_timing_event, 45>::valid_event(void const *) const;
-// public: void t_event_queue<struct s_rasterizer_timing_event, 45>::assert_valid_chain(struct s_synchronized_list_entry *) const;
-// public: bool t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::valid_event(struct s_rasterizer_timing_fifo_event const *) const;
-// public: struct s_rasterizer_timing_fifo_event & s_static_array<struct s_rasterizer_timing_fifo_event, 4>::operator[]<long>(long);
-// public: struct s_synchronized_list_entry *& s_static_array<struct s_synchronized_list_entry *, 4>::operator[]<long>(long);
-// public: static long s_static_array<struct s_rasterizer_timing_event, 45>::get_count(void);
-// public: struct s_synchronized_list_entry ** s_static_array<struct s_synchronized_list_entry *, 45>::get_elements(void);
-// public: struct s_rasterizer_timing_event & s_static_array<struct s_rasterizer_timing_event, 45>::operator[]<long>(long);
-// public: struct s_synchronized_list_entry *& s_static_array<struct s_synchronized_list_entry *, 45>::operator[]<long>(long);
-// public: struct s_rasterizer_timing_event const & s_static_array<struct s_rasterizer_timing_event, 45>::operator[]<int>(int) const;
-// public: struct s_rasterizer_timing_event const & s_static_array<struct s_rasterizer_timing_event, 45>::operator[]<long>(long) const;
-// public: struct s_rasterizer_timing_fifo_event const & s_static_array<struct s_rasterizer_timing_fifo_event, 4>::operator[]<int>(int) const;
-// public: struct s_rasterizer_timing_fifo_event const & s_static_array<struct s_rasterizer_timing_fifo_event, 4>::operator[]<long>(long) const;
-// public: static bool s_static_array<struct s_rasterizer_timing_fifo_event, 4>::valid<long>(long);
-// public: static bool s_static_array<struct s_synchronized_list_entry *, 4>::valid<long>(long);
-// public: static bool s_static_array<struct s_rasterizer_timing_event, 45>::valid<long>(long);
-// public: static bool s_static_array<struct s_synchronized_list_entry *, 45>::valid<long>(long);
-// public: static bool s_static_array<struct s_rasterizer_timing_event, 45>::valid<int>(int);
-// public: static bool s_static_array<struct s_rasterizer_timing_fifo_event, 4>::valid<int>(int);
-// public: s_rasterizer_globals::s_rasterizer_globals(void);
-// public: c_synchronized_int64::c_synchronized_int64(void);
-// public: s_rasterizer_timing_globals::s_rasterizer_timing_globals(void);
-// public: t_event_queue<struct s_rasterizer_timing_event, 45>::t_event_queue<struct s_rasterizer_timing_event, 45>(void);
-// public: t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>(void);
-// public: s_rasterizer_globals::~s_rasterizer_globals(void);
-// public: c_synchronized_int64::~c_synchronized_int64(void);
-// public: s_rasterizer_timing_globals::~s_rasterizer_timing_globals(void);
-// public: t_event_queue<struct s_rasterizer_timing_event, 45>::~t_event_queue<struct s_rasterizer_timing_event, 45>(void);
-// public: t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::~t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>(void);
-// void rasterizer_globals::`dynamic atexit destructor'(void);
-// void g_rasterizer_timing_globals::`dynamic atexit destructor'(void);
-
-//void rasterizer_globals_initialize(void)
-//{
-//    mangled_ppc("?rasterizer_globals_initialize@@YAXXZ");
-//};
-
-//void rasterizer_globals_vblank_callback(unsigned long)
-//{
-//    mangled_ppc("?rasterizer_globals_vblank_callback@@YAXK@Z");
-//};
-
-//public: __int64 c_synchronized_int64::operator __int64(void) const
-//{
-//    mangled_ppc("??Bc_synchronized_int64@@QBA_JXZ");
-//};
-
-//public: class c_synchronized_int64& c_synchronized_int64::operator=(class c_synchronized_int64const &)
-//{
-//    mangled_ppc("??4c_synchronized_int64@@QAAAAV0@ABV0@@Z");
-//};
-
-//float rasterizer_get_most_recent_delta(void)
-//{
-//    mangled_ppc("?rasterizer_get_most_recent_delta@@YAMXZ");
-//};
-
-//unsigned long rasterizer_get_most_recent_swap_index(void)
-//{
-//    mangled_ppc("?rasterizer_get_most_recent_swap_index@@YAKXZ");
-//};
-
-//long rasterizer_get_most_recent_input_adjustment_milliseconds(void)
-//{
-//    mangled_ppc("?rasterizer_get_most_recent_input_adjustment_milliseconds@@YAJXZ");
-//};
-
-//long rasterizer_get_most_recent_total_input_lag_milliseconds(void)
-//{
-//    mangled_ppc("?rasterizer_get_most_recent_total_input_lag_milliseconds@@YAJXZ");
-//};
-
-//long rasterizer_get_most_recent_camera_input_lag_milliseconds(void)
-//{
-//    mangled_ppc("?rasterizer_get_most_recent_camera_input_lag_milliseconds@@YAJXZ");
-//};
-
-//float rasterizer_get_average_frame_delta(void)
-//{
-//    mangled_ppc("?rasterizer_get_average_frame_delta@@YAMXZ");
-//};
-
-//void rasterizer_render_debug_frame_deltas(void)
-//{
-//    mangled_ppc("?rasterizer_render_debug_frame_deltas@@YAXXZ");
-//};
-
-//public: virtual c_rasterizer_draw_string::~c_rasterizer_draw_string(void)
-//{
-//    mangled_ppc("??1c_rasterizer_draw_string@@UAA@XZ");
-//};
-
-//public: virtual c_hardware_draw_string::~c_hardware_draw_string(void)
-//{
-//    mangled_ppc("??1c_hardware_draw_string@@UAA@XZ");
-//};
-
-//__int64 rasterizer_get_vblank_index(void)
-//{
-//    mangled_ppc("?rasterizer_get_vblank_index@@YA_JXZ");
-//};
-
-//void rasterizer_get_z_planes(float *, float *)
-//{
-//    mangled_ppc("?rasterizer_get_z_planes@@YAXPAM0@Z");
-//};
-
-//void rasterizer_reset_global_z_planes(void)
-//{
-//    mangled_ppc("?rasterizer_reset_global_z_planes@@YAXXZ");
-//};
-
-//bool rasterizer_screenshot_in_progress(void)
-//{
-//    mangled_ppc("?rasterizer_screenshot_in_progress@@YA_NXZ");
-//};
-
-//bool rasterizer_multiple_page_screenshot_in_progress(void)
-//{
-//    mangled_ppc("?rasterizer_multiple_page_screenshot_in_progress@@YA_NXZ");
-//};
-
-//float rasterizer_screenshot_mipmap_lod_bias(void)
-//{
-//    mangled_ppc("?rasterizer_screenshot_mipmap_lod_bias@@YAMXZ");
-//};
-
-//double rasterizer_time_get(void)
-//{
-//    mangled_ppc("?rasterizer_time_get@@YANXZ");
-//};
-
-//float rasterizer_time_get_cyclic(float, float)
-//{
-//    mangled_ppc("?rasterizer_time_get_cyclic@@YAMMM@Z");
-//};
-
-//long rasterizer_presentation_interval_to_d3d(long)
-//{
-//    mangled_ppc("?rasterizer_presentation_interval_to_d3d@@YAJJ@Z");
-//};
-
-//void rasterizer_set_presentation_interval(long)
-//{
-//    mangled_ppc("?rasterizer_set_presentation_interval@@YAXJ@Z");
-//};
-
-//long rasterizer_get_presentation_interval(void)
-//{
-//    mangled_ppc("?rasterizer_get_presentation_interval@@YAJXZ");
-//};
-
-//long rasterizer_get_d3d_presentation_interval(void)
-//{
-//    mangled_ppc("?rasterizer_get_d3d_presentation_interval@@YAJXZ");
-//};
-
-//long rasterizer_get_vblank_interval(void)
-//{
-//    mangled_ppc("?rasterizer_get_vblank_interval@@YAJXZ");
-//};
-
-//void rasterizer_lag_timing_mark_render_start(void)
-//{
-//    mangled_ppc("?rasterizer_lag_timing_mark_render_start@@YAXXZ");
-//};
-
-//void rasterizer_lag_timing_mark_input_adjustment(__int64)
-//{
-//    mangled_ppc("?rasterizer_lag_timing_mark_input_adjustment@@YAX_J@Z");
-//};
-
-//void rasterizer_lag_timing_mark_render_end(void)
-//{
-//    mangled_ppc("?rasterizer_lag_timing_mark_render_end@@YAXXZ");
-//};
-
-//void rasterizer_lag_timing_mark_render_present(__int64)
-//{
-//    mangled_ppc("?rasterizer_lag_timing_mark_render_present@@YAX_J@Z");
-//};
-
-//long rasterizer_lag_timing_get_gamestate_delay(void)
-//{
-//    mangled_ppc("?rasterizer_lag_timing_get_gamestate_delay@@YAJXZ");
-//};
-
-//void rasterizer_lag_timing_render_debug(void)
-//{
-//    mangled_ppc("?rasterizer_lag_timing_render_debug@@YAXXZ");
-//};
-
-//public: float c_draw_string::get_final_adjusted_scale(void) const
-//{
-//    mangled_ppc("?get_final_adjusted_scale@c_draw_string@@QBAMXZ");
-//};
-
-//void rasterizer_export_published_time_stats(void)
-//{
-//    mangled_ppc("?rasterizer_export_published_time_stats@@YAXXZ");
-//};
-
-//long saved_film_manager_get_current_tick_estimate(void)
-//{
-//    mangled_ppc("?saved_film_manager_get_current_tick_estimate@@YAJXZ");
-//};
-
-//public: struct s_synchronization_event & s_static_array<struct s_synchronization_event, 8>::operator[]<enum e_synchronization_events>(enum e_synchronization_events)
-//{
-//    mangled_ppc("??$?AW4e_synchronization_events@@@?$s_static_array@Us_synchronization_event@@$07@@QAAAAUs_synchronization_event@@W4e_synchronization_events@@@Z");
-//};
-
-//public: void t_event_queue<struct s_rasterizer_timing_event, 45>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAAXXZ");
-//};
-
-//public: struct s_rasterizer_timing_event * t_event_queue<struct s_rasterizer_timing_event, 45>::try_to_allocate_event(void)
-//{
-//    mangled_ppc("?try_to_allocate_event@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAAPAUs_rasterizer_timing_event@@XZ");
-//};
-
-//public: void t_event_queue<struct s_rasterizer_timing_event, 45>::queue_event(struct s_rasterizer_timing_event *)
-//{
-//    mangled_ppc("?queue_event@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAAXPAUs_rasterizer_timing_event@@@Z");
-//};
-
-//public: struct s_rasterizer_timing_event * t_event_queue<struct s_rasterizer_timing_event, 45>::acquire_event_chain(enum e_event_queue_chain_order)
-//{
-//    mangled_ppc("?acquire_event_chain@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAAPAUs_rasterizer_timing_event@@W4e_event_queue_chain_order@@@Z");
-//};
-
-//public: struct s_rasterizer_timing_event * t_event_queue<struct s_rasterizer_timing_event, 45>::release_chain_top_event(struct s_rasterizer_timing_event *)
-//{
-//    mangled_ppc("?release_chain_top_event@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAAPAUs_rasterizer_timing_event@@PAU2@@Z");
-//};
-
-//public: void t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::initialize(void)
-//{
-//    mangled_ppc("?initialize@?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QAAXXZ");
-//};
-
-//public: struct s_rasterizer_timing_fifo_event * t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::get_next_readable_event(void)
-//{
-//    mangled_ppc("?get_next_readable_event@?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QAAPAUs_rasterizer_timing_fifo_event@@XZ");
-//};
-
-//public: struct s_rasterizer_timing_fifo_event * t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::get_next_writable_event(void)
-//{
-//    mangled_ppc("?get_next_writable_event@?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QAAPAUs_rasterizer_timing_fifo_event@@XZ");
-//};
-
-//public: void t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::queue_readable_event(struct s_rasterizer_timing_fifo_event *)
-//{
-//    mangled_ppc("?queue_readable_event@?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QAAXPAUs_rasterizer_timing_fifo_event@@@Z");
-//};
-
-//public: void t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::queue_writable_event(struct s_rasterizer_timing_fifo_event *)
-//{
-//    mangled_ppc("?queue_writable_event@?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QAAXPAUs_rasterizer_timing_fifo_event@@@Z");
-//};
-
-//public: static long s_static_array<struct s_rasterizer_timing_fifo_event, 4>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Us_rasterizer_timing_fifo_event@@$03@@SAJXZ");
-//};
-
-//public: struct s_synchronized_list_entry ** s_static_array<struct s_synchronized_list_entry *, 4>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@PAUs_synchronized_list_entry@@$03@@QAAPAPAUs_synchronized_list_entry@@XZ");
-//};
-
-//public: static bool s_static_array<struct s_synchronization_event, 8>::valid<enum e_synchronization_events>(enum e_synchronization_events)
-//{
-//    mangled_ppc("??$valid@W4e_synchronization_events@@@?$s_static_array@Us_synchronization_event@@$07@@SA_NW4e_synchronization_events@@@Z");
-//};
-
-//public: void t_event_queue<struct s_rasterizer_timing_event, 45>::initialize_limited(long)
-//{
-//    mangled_ppc("?initialize_limited@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAAXJ@Z");
-//};
-
-//public: bool t_event_queue<struct s_rasterizer_timing_event, 45>::valid_event(void const *) const
-//{
-//    mangled_ppc("?valid_event@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QBA_NPBX@Z");
-//};
-
-//public: void t_event_queue<struct s_rasterizer_timing_event, 45>::assert_valid_chain(struct s_synchronized_list_entry *) const
-//{
-//    mangled_ppc("?assert_valid_chain@?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QBAXPAUs_synchronized_list_entry@@@Z");
-//};
-
-//public: bool t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::valid_event(struct s_rasterizer_timing_fifo_event const *) const
-//{
-//    mangled_ppc("?valid_event@?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QBA_NPBUs_rasterizer_timing_fifo_event@@@Z");
-//};
-
-//public: struct s_rasterizer_timing_fifo_event & s_static_array<struct s_rasterizer_timing_fifo_event, 4>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_rasterizer_timing_fifo_event@@$03@@QAAAAUs_rasterizer_timing_fifo_event@@J@Z");
-//};
-
-//public: struct s_synchronized_list_entry *& s_static_array<struct s_synchronized_list_entry *, 4>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@PAUs_synchronized_list_entry@@$03@@QAAAAPAUs_synchronized_list_entry@@J@Z");
-//};
-
-//public: static long s_static_array<struct s_rasterizer_timing_event, 45>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Us_rasterizer_timing_event@@$0CN@@@SAJXZ");
-//};
-
-//public: struct s_synchronized_list_entry ** s_static_array<struct s_synchronized_list_entry *, 45>::get_elements(void)
-//{
-//    mangled_ppc("?get_elements@?$s_static_array@PAUs_synchronized_list_entry@@$0CN@@@QAAPAPAUs_synchronized_list_entry@@XZ");
-//};
-
-//public: struct s_rasterizer_timing_event & s_static_array<struct s_rasterizer_timing_event, 45>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_rasterizer_timing_event@@$0CN@@@QAAAAUs_rasterizer_timing_event@@J@Z");
-//};
-
-//public: struct s_synchronized_list_entry *& s_static_array<struct s_synchronized_list_entry *, 45>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@PAUs_synchronized_list_entry@@$0CN@@@QAAAAPAUs_synchronized_list_entry@@J@Z");
-//};
-
-//public: struct s_rasterizer_timing_event const & s_static_array<struct s_rasterizer_timing_event, 45>::operator[]<int>(int) const
-//{
-//    mangled_ppc("??$?AH@?$s_static_array@Us_rasterizer_timing_event@@$0CN@@@QBAABUs_rasterizer_timing_event@@H@Z");
-//};
-
-//public: struct s_rasterizer_timing_event const & s_static_array<struct s_rasterizer_timing_event, 45>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_rasterizer_timing_event@@$0CN@@@QBAABUs_rasterizer_timing_event@@J@Z");
-//};
-
-//public: struct s_rasterizer_timing_fifo_event const & s_static_array<struct s_rasterizer_timing_fifo_event, 4>::operator[]<int>(int) const
-//{
-//    mangled_ppc("??$?AH@?$s_static_array@Us_rasterizer_timing_fifo_event@@$03@@QBAABUs_rasterizer_timing_fifo_event@@H@Z");
-//};
-
-//public: struct s_rasterizer_timing_fifo_event const & s_static_array<struct s_rasterizer_timing_fifo_event, 4>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_rasterizer_timing_fifo_event@@$03@@QBAABUs_rasterizer_timing_fifo_event@@J@Z");
-//};
-
-//public: static bool s_static_array<struct s_rasterizer_timing_fifo_event, 4>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_rasterizer_timing_fifo_event@@$03@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct s_synchronized_list_entry *, 4>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@PAUs_synchronized_list_entry@@$03@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct s_rasterizer_timing_event, 45>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_rasterizer_timing_event@@$0CN@@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct s_synchronized_list_entry *, 45>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@PAUs_synchronized_list_entry@@$0CN@@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<struct s_rasterizer_timing_event, 45>::valid<int>(int)
-//{
-//    mangled_ppc("??$valid@H@?$s_static_array@Us_rasterizer_timing_event@@$0CN@@@SA_NH@Z");
-//};
-
-//public: static bool s_static_array<struct s_rasterizer_timing_fifo_event, 4>::valid<int>(int)
-//{
-//    mangled_ppc("??$valid@H@?$s_static_array@Us_rasterizer_timing_fifo_event@@$03@@SA_NH@Z");
-//};
-
-//public: s_rasterizer_globals::s_rasterizer_globals(void)
-//{
-//    mangled_ppc("??0s_rasterizer_globals@@QAA@XZ");
-//};
-
-//public: c_synchronized_int64::c_synchronized_int64(void)
-//{
-//    mangled_ppc("??0c_synchronized_int64@@QAA@XZ");
-//};
-
-//public: s_rasterizer_timing_globals::s_rasterizer_timing_globals(void)
-//{
-//    mangled_ppc("??0s_rasterizer_timing_globals@@QAA@XZ");
-//};
-
-//public: t_event_queue<struct s_rasterizer_timing_event, 45>::t_event_queue<struct s_rasterizer_timing_event, 45>(void)
-//{
-//    mangled_ppc("??0?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAA@XZ");
-//};
-
-//public: t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>(void)
-//{
-//    mangled_ppc("??0?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QAA@XZ");
-//};
-
-//public: s_rasterizer_globals::~s_rasterizer_globals(void)
-//{
-//    mangled_ppc("??1s_rasterizer_globals@@QAA@XZ");
-//};
-
-//public: c_synchronized_int64::~c_synchronized_int64(void)
-//{
-//    mangled_ppc("??1c_synchronized_int64@@QAA@XZ");
-//};
-
-//public: s_rasterizer_timing_globals::~s_rasterizer_timing_globals(void)
-//{
-//    mangled_ppc("??1s_rasterizer_timing_globals@@QAA@XZ");
-//};
-
-//public: t_event_queue<struct s_rasterizer_timing_event, 45>::~t_event_queue<struct s_rasterizer_timing_event, 45>(void)
-//{
-//    mangled_ppc("??1?$t_event_queue@Us_rasterizer_timing_event@@$0CN@@@QAA@XZ");
-//};
-
-//public: t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>::~t_event_fifo<struct s_rasterizer_timing_fifo_event, 4>(void)
-//{
-//    mangled_ppc("??1?$t_event_fifo@Us_rasterizer_timing_fifo_event@@$03@@QAA@XZ");
-//};
-
-//void rasterizer_globals::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Frasterizer_globals@@YAXXZ");
-//};
-
-//void g_rasterizer_timing_globals::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_rasterizer_timing_globals@@YAXXZ");
-//};
-

@@ -2,6 +2,20 @@
 
 #include "omaha\interface\components\expression_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_load.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\tag_files\string_ids.h"
+
+extern float cui_property_value_get_real(s_cui_property_value const * value);
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\expression_component.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,337 +24,404 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_expression_component_property_entries[] =
+{
+    {
+        { 0x000E020C, _cui_property_type_string_id, 5, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_expression_component, c_cui_string_id, &c_expression_component::get_expression_name>,
+        cui_set_scalar_property_by_value<c_expression_component, c_cui_string_id, &c_expression_component::set_expression_name>,
+    },
+    {
+        { 0x000E0546, _cui_property_type_real, 2, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_result_value>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_result_value>,
+    },
+    {
+        { 0x000E0678, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_a>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_a>,
+    },
+    {
+        { 0x000E0679, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_b>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_b>,
+    },
+    {
+        { 0x000E067A, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_c>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_c>,
+    },
+    {
+        { 0x000E067B, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_d>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_d>,
+    },
+    {
+        { 0x000E067C, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_e>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_e>,
+    },
+    {
+        { 0x000E067D, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_f>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_f>,
+    },
+    {
+        { 0x000E067E, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_g>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_g>,
+    },
+    {
+        { 0x000E067F, _cui_property_type_real, 1, NULL },
+        NULL,
+        cui_object_component_get_property<c_expression_component, &c_expression_component::get_variable_h>,
+        cui_object_component_set_property<c_expression_component, &c_expression_component::set_variable_h>,
+    },
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_expression_component>::g_instance(
+    g_expression_component_property_entries,
+    NUMBEROF(g_expression_component_property_entries));
+
 /* ---------- public code */
 
-/* ---------- private code */
+c_cui_component * c_expression_component::create(void)
+{
+    return new(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 134, _ui_allocation_marker) c_expression_component();
+}
 
-/* ---------- reverse engineering */
+c_cui_component * c_expression_component::clone(c_cui_component const * source)
+{
+    return new(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 140, _ui_allocation_marker) c_expression_component(*static_cast<c_expression_component const *>(source));
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_expression_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_expression_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_expression_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_expression_component@@@@0Vc_cui_object_property_table@@A"
+void c_expression_component::destroy(c_cui_component * component)
+{
+    ui_track_delete(component);
+}
 
-// public: static class c_cui_component * c_expression_component::create(void);
-// public: static class c_cui_component * c_expression_component::clone(class c_cui_component const *);
-// public: static void c_expression_component::destroy(class c_cui_component *);
-// public: c_expression_component::c_expression_component(void);
-// merged_84A8A500;
-// public: virtual c_expression_component::~c_expression_component(void);
-// protected: c_expression_component::c_expression_component(class c_expression_component const &);
-// public: bool c_expression_component::get_result_value(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_result_value(long, struct s_cui_property_value const *);
-// private: bool c_expression_component::get_variable(enum e_cui_expression_variable, long, struct s_cui_property_value *) const;
-// private: bool c_expression_component::set_variable(enum e_cui_expression_variable, long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_a(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_a(long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_b(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_b(long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_c(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_c(long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_d(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_d(long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_e(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_e(long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_f(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_f(long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_g(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_g(long, struct s_cui_property_value const *);
-// public: bool c_expression_component::get_variable_h(long, struct s_cui_property_value *) const;
-// public: bool c_expression_component::set_variable_h(long, struct s_cui_property_value const *);
-// protected: virtual void c_expression_component::do_update(class c_cui_update_context *);
-// private: void c_expression_component::recompute_result(void);
-// public: enum e_cui_expression_step_type c_enum_no_init<enum e_cui_expression_step_type, char, 0, 4, struct s_default_enum_string_resolver>::operator enum e_cui_expression_step_type(void) const;
-// public: enum e_cui_expression_operator c_enum_no_init<enum e_cui_expression_operator, char, 0, 15, struct s_default_enum_string_resolver>::operator enum e_cui_expression_operator(void) const;
-// public: enum e_cui_expression_variable c_enum_no_init<enum e_cui_expression_variable, char, 0, 8, struct s_default_enum_string_resolver>::operator enum e_cui_expression_variable(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_expression_component>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_expression_component@@Vc_cui_string_id@@$1?get_expression_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_set_scalar_property_by_value<class c_expression_component, class c_cui_string_id, void & (c_expression_component::set_expression_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_expression_component::set_expression_name(class c_cui_string_id);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_result_value::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_result_value::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_a::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_a::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_b::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_b::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_c::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_c::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_d::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_d::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_e::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_e::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_f::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_f::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_g::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_g::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_h::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_h::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *);
+c_expression_component::c_expression_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_expression_component>::get(),
+        c_cui_class_property_table<c_expression_component>::get_instance()),
+    m_expression_name(k_string_id_invalid),
+    m_expression_definition(NULL),
+    m_dirty(true),
+    m_result_value(0.0f)
+{
+    for (long variable_index = 0; variable_index < k_cui_expression_variable_count; ++variable_index)
+    {
+        m_variables[variable_index] = 0.0f;
+    }
+}
 
-//public: static class c_cui_component * c_expression_component::create(void)
-//{
-//    mangled_ppc("?create@c_expression_component@@SAPAVc_cui_component@@XZ");
-//};
+c_expression_component::c_expression_component(c_expression_component const & other) :
+    c_cui_object_component(other),
+    m_expression_name(other.m_expression_name),
+    m_expression_definition(other.m_expression_definition),
+    m_dirty(other.m_dirty),
+    m_result_value(other.m_result_value)
+{
+    for (long variable_index = 0; variable_index < k_cui_expression_variable_count; ++variable_index)
+    {
+        m_variables[variable_index] = other.m_variables[variable_index];
+    }
+}
 
-//public: static class c_cui_component * c_expression_component::clone(class c_cui_component const *)
-//{
-//    mangled_ppc("?clone@c_expression_component@@SAPAVc_cui_component@@PBV2@@Z");
-//};
+void c_expression_component::set_expression_name(c_cui_string_id expression_name)
+{
+    m_expression_name = expression_name;
+}
 
-//public: static void c_expression_component::destroy(class c_cui_component *)
-//{
-//    mangled_ppc("?destroy@c_expression_component@@SAXPAVc_cui_component@@@Z");
-//};
+bool c_expression_component::get_result_value(long element_index, s_cui_property_value * out_value) const
+{
+    cui_property_value_set_real(out_value, m_result_value);
+    return true;
+}
 
-//public: c_expression_component::c_expression_component(void)
-//{
-//    mangled_ppc("??0c_expression_component@@QAA@XZ");
-//};
+bool c_expression_component::set_result_value(long element_index, s_cui_property_value const * value)
+{
+    m_result_value = cui_property_value_get_real(value);
+    return true;
+}
 
-//merged_84A8A500
-//{
-//    mangled_ppc("merged_84A8A500");
-//};
+bool c_expression_component::get_variable(e_cui_expression_variable variable_index, long element_index, s_cui_property_value * out_value) const
+{
+    assert_tag_debug_untracked_jul_11_2011(200, VALID_INDEX(variable_index, k_cui_expression_variable_count));
+    cui_property_value_set_real(out_value, m_variables[variable_index]);
+    return true;
+}
 
-//public: virtual c_expression_component::~c_expression_component(void)
-//{
-//    mangled_ppc("??1c_expression_component@@UAA@XZ");
-//};
+bool c_expression_component::set_variable(e_cui_expression_variable variable_index, long element_index, s_cui_property_value const * value)
+{
+    assert_tag_debug_untracked_jul_11_2011(210, VALID_INDEX(variable_index, k_cui_expression_variable_count));
+    m_variables[variable_index] = cui_property_value_get_real(value);
+    m_dirty = true;
+    return true;
+}
 
-//protected: c_expression_component::c_expression_component(class c_expression_component const &)
-//{
-//    mangled_ppc("??0c_expression_component@@IAA@ABV0@@Z");
-//};
+bool c_expression_component::get_variable_a(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_a, element_index, out_value);
+}
 
-//public: bool c_expression_component::get_result_value(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_result_value@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_a(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_a, element_index, value);
+}
 
-//public: bool c_expression_component::set_result_value(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_result_value@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::get_variable_b(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_b, element_index, out_value);
+}
 
-//private: bool c_expression_component::get_variable(enum e_cui_expression_variable, long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable@c_expression_component@@ABA_NW4e_cui_expression_variable@@JPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_b(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_b, element_index, value);
+}
 
-//private: bool c_expression_component::set_variable(enum e_cui_expression_variable, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable@c_expression_component@@AAA_NW4e_cui_expression_variable@@JPBUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::get_variable_c(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_c, element_index, out_value);
+}
 
-//public: bool c_expression_component::get_variable_a(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_a@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_c(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_c, element_index, value);
+}
 
-//public: bool c_expression_component::set_variable_a(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_a@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::get_variable_d(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_d, element_index, out_value);
+}
 
-//public: bool c_expression_component::get_variable_b(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_b@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_d(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_d, element_index, value);
+}
 
-//public: bool c_expression_component::set_variable_b(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_b@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::get_variable_e(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_e, element_index, out_value);
+}
 
-//public: bool c_expression_component::get_variable_c(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_c@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_e(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_e, element_index, value);
+}
 
-//public: bool c_expression_component::set_variable_c(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_c@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::get_variable_f(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_f, element_index, out_value);
+}
 
-//public: bool c_expression_component::get_variable_d(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_d@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_f(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_f, element_index, value);
+}
 
-//public: bool c_expression_component::set_variable_d(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_d@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::get_variable_g(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_g, element_index, out_value);
+}
 
-//public: bool c_expression_component::get_variable_e(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_e@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_g(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_g, element_index, value);
+}
 
-//public: bool c_expression_component::set_variable_e(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_e@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::get_variable_h(long element_index, s_cui_property_value * out_value) const
+{
+    return get_variable(_cui_expression_variable_h, element_index, out_value);
+}
 
-//public: bool c_expression_component::get_variable_f(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_f@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+bool c_expression_component::set_variable_h(long element_index, s_cui_property_value const * value)
+{
+    return set_variable(_cui_expression_variable_h, element_index, value);
+}
 
-//public: bool c_expression_component::set_variable_f(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_f@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+void c_expression_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (m_dirty)
+    {
+        recompute_result();
+        m_dirty = false;
+    }
+}
 
-//public: bool c_expression_component::get_variable_g(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_g@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+void c_expression_component::recompute_result(void)
+{
+    m_result_value = 0.0f;
+    long stack_count;
+    float stack[s_cui_expression_step_definition::k_maximum_step_count];
+    if (m_expression_definition != NULL)
+    {
+        stack_count = 0;
+        bool valid = true;
 
-//public: bool c_expression_component::set_variable_g(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_g@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+        for (long step_index = 0; valid && step_index < m_expression_definition->steps.count; ++step_index)
+        {
+            s_cui_expression_step_definition const * step = static_cast<s_cui_expression_step_definition const *>(
+                tag_block_get_element_with_size(&m_expression_definition->steps, step_index, sizeof(s_cui_expression_step_definition)));
 
-//public: bool c_expression_component::get_variable_h(long, struct s_cui_property_value *) const
-//{
-//    mangled_ppc("?get_variable_h@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z");
-//};
+            switch (*reinterpret_cast<c_enum_no_init<e_cui_expression_step_type, char, 0, k_cui_expression_step_type_count> const *>(&step->step_type))
+            {
+            case _cui_expression_step_type_real:
+                valid = (stack_count < NUMBEROF(stack));
+                if (valid)
+                {
+                    stack[stack_count] = step->real_value;
+                    ++stack_count;
+                }
+                break;
 
-//public: bool c_expression_component::set_variable_h(long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("?set_variable_h@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z");
-//};
+            case _cui_expression_step_type_string_id:
+                valid = (stack_count < NUMBEROF(stack));
+                if (valid)
+                {
+                    stack[stack_count] = static_cast<float>(step->string_id_value);
+                    ++stack_count;
+                }
+                break;
 
-//protected: virtual void c_expression_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_expression_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
+            case _cui_expression_step_type_variable:
+                valid = (stack_count < NUMBEROF(stack));
+                if (valid)
+                {
+                    s_cui_property_value variable_value;
+                    valid = get_variable(*reinterpret_cast<c_enum_no_init<e_cui_expression_variable, char, 0, k_cui_expression_variable_count> const *>(&step->variable), 0, &variable_value);
+                    if (valid)
+                    {
+                        stack[stack_count] = variable_value.real_value;
+                        ++stack_count;
+                    }
+                }
+                break;
 
-//private: void c_expression_component::recompute_result(void)
-//{
-//    mangled_ppc("?recompute_result@c_expression_component@@AAAXXZ");
-//};
+            case _cui_expression_step_type_operator:
+                switch (*reinterpret_cast<c_enum_no_init<e_cui_expression_operator, char, 0, k_cui_expression_operator_count> const *>(&step->step_operator))
+                {
+                case _cui_expression_operator_add:
+                case _cui_expression_operator_subtract:
+                case _cui_expression_operator_multiply:
+                case _cui_expression_operator_divide:
+                case _cui_expression_operator_less_than:
+                case _cui_expression_operator_less_than_or_equal:
+                case _cui_expression_operator_greater_than:
+                case _cui_expression_operator_greater_than_or_equal:
+                case _cui_expression_operator_equal:
+                case _cui_expression_operator_not_equal:
+                case _cui_expression_operator_and:
+                case _cui_expression_operator_or:
+                case _cui_expression_operator_modulo:
+                    if (stack_count >= 2)
+                    {
+                        float right = stack[--stack_count];
+                        float left = stack[--stack_count];
+                        float result = 0.0f;
+                        switch (*reinterpret_cast<c_enum_no_init<e_cui_expression_operator, char, 0, k_cui_expression_operator_count> const *>(&step->step_operator))
+                        {
+                        case _cui_expression_operator_add:
+                            result = left + right;
+                            break;
+                        case _cui_expression_operator_subtract:
+                            result = left - right;
+                            break;
+                        case _cui_expression_operator_multiply:
+                            result = left * right;
+                            break;
+                        case _cui_expression_operator_divide:
+                            result = left / right;
+                            break;
+                        case _cui_expression_operator_less_than:
+                            result = static_cast<float>(left < right ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_less_than_or_equal:
+                            result = static_cast<float>(left <= right ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_greater_than:
+                            result = static_cast<float>(left > right ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_greater_than_or_equal:
+                            result = static_cast<float>(left >= right ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_equal:
+                            result = static_cast<float>(left == right ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_not_equal:
+                            result = static_cast<float>(left != right ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_and:
+                            result = static_cast<float>((left != 0.0f) && (right != 0.0f) ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_or:
+                            result = static_cast<float>((left != 0.0f) || (right != 0.0f) ? 1 : 0);
+                            break;
+                        case _cui_expression_operator_modulo:
+                            result = static_cast<float>(static_cast<long>(left) % static_cast<long>(right));
+                            break;
+                        default:
+                            halt_tag_debug_untracked_jul_11_2011(332, "unreachable");
+                            break;
+                        }
+                        stack[stack_count] = result;
+                        ++stack_count;
+                    }
+                    break;
 
-//public: enum e_cui_expression_step_type c_enum_no_init<enum e_cui_expression_step_type, char, 0, 4, struct s_default_enum_string_resolver>::operator enum e_cui_expression_step_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_cui_expression_step_type@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_cui_expression_step_type@@XZ");
-//};
+                case _cui_expression_operator_negate:
+                case _cui_expression_operator_not:
+                {
+                    float result;
+                    if (stack_count >= 1)
+                    {
+                        float operand = stack[--stack_count];
+                        result = 0.0f;
+                        switch (*reinterpret_cast<c_enum_no_init<e_cui_expression_operator, char, 0, k_cui_expression_operator_count> const *>(&step->step_operator))
+                        {
+                        case _cui_expression_operator_negate:
+                            result = -operand;
+                            break;
+                        case _cui_expression_operator_not:
+                            result = static_cast<float>(operand == 0.0f ? 1 : 0);
+                            break;
+                        default:
+                            halt_tag_debug_untracked_jul_11_2011(350, "unreachable");
+                            break;
+                        }
+                        stack[stack_count] = result;
+                        ++stack_count;
+                    }
+                    break;
+                }
 
-//public: enum e_cui_expression_operator c_enum_no_init<enum e_cui_expression_operator, char, 0, 15, struct s_default_enum_string_resolver>::operator enum e_cui_expression_operator(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_cui_expression_operator@@D$0A@$0P@Us_default_enum_string_resolver@@@@QBA?AW4e_cui_expression_operator@@XZ");
-//};
+                default:
+                    valid = false;
+                    break;
+                }
+                break;
 
-//public: enum e_cui_expression_variable c_enum_no_init<enum e_cui_expression_variable, char, 0, 8, struct s_default_enum_string_resolver>::operator enum e_cui_expression_variable(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_cui_expression_variable@@D$0A@$07Us_default_enum_string_resolver@@@@QBA?AW4e_cui_expression_variable@@XZ");
-//};
+            default:
+                halt_tag_debug_untracked_jul_11_2011(362, "unreachable");
+                break;
+            }
+        }
 
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_expression_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_expression_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
+        if (valid && stack_count == 1)
+        {
+            m_result_value = stack[0];
+        }
+    }
+}
 
-//??$cui_get_scalar_property_by_return_value@Vc_expression_component@@Vc_cui_string_id@@$1?get_expression_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_expression_component@@Vc_cui_string_id@@$1?get_expression_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_expression_component, class c_cui_string_id, void & (c_expression_component::set_expression_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_expression_component@@Vc_cui_string_id@@$1?set_expression_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_expression_component::set_expression_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_expression_name@c_expression_component@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_result_value::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_result_value@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_result_value::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_result_value@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_a::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_a@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_a::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_a@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_b::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_b@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_b::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_b@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_c::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_c@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_c::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_c@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_d::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_d@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_d::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_d@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_e::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_e@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_e::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_e@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_f::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_f@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_f::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_f@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_g::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_g@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_g::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_g@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_get_property<class c_expression_component, bool & (c_expression_component::get_variable_h::*)(long, struct s_cui_property_value *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_h@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_object_component_set_property<class c_expression_component, bool & (c_expression_component::set_variable_h::*)(long, struct s_cui_property_value const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_h@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

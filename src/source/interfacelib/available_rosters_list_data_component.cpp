@@ -2,7 +2,31 @@
 
 #include "interfacelib\available_rosters_list_data_component.h"
 
+#include "core\corelib\cseries\cseries_macros.h"
+#include "interfacelib\cui_bool_property.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_session.h"
+#include "omaha\networking\logic\network_party.h"
+#include "omaha\networking\transport\transport.h"
+
 /* ---------- constants */
+
+typedef c_enum<e_controller_index, short, k_no_controller, k_any_controller> t_controller_index_enum;
+typedef c_enum<c_available_rosters_list_data_component::e_roster, char, c_available_rosters_list_data_component::_roster_offline, c_available_rosters_list_data_component::k_roster_count> t_roster_enum;
+typedef c_enum<e_gui_network_session_advertisement_mode, char, _gui_network_session_advertisement_mode_xbox_live_friends, k_gui_network_session_advertisement_mode_count> t_advertisement_mode_enum;
+typedef c_enum<e_network_active_roster_mode, char, _network_active_roster_mode_none, k_network_active_roster_mode_count> t_active_roster_mode_enum;
+
+static c_cui_long_property_enum_table::s_entry const k_item_name_enum_table_entries[] =
+{
+    { c_available_rosters_list_data_component::_roster_offline, 0x00080066 },
+    { c_available_rosters_list_data_component::_roster_system_link, 0x00080067 },
+    { c_available_rosters_list_data_component::_roster_xbox_live_friends, 0x00080068 },
+    { c_available_rosters_list_data_component::_roster_xbox_live_party, 0x00080069 },
+};
 
 /* ---------- definitions */
 
@@ -10,350 +34,237 @@
 
 /* ---------- globals */
 
+static c_cui_long_property_enum_table g_item_name_enum_table(
+    k_item_name_enum_table_entries,
+    NUMBEROF(k_item_name_enum_table_entries));
+
+static s_cui_object_property_table_entry g_available_rosters_list_data_component_property_entries[] =
+{
+    {
+        { 0x000E017E, _cui_property_type_long, 3, &g_controller_index_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_available_rosters_list_data_component, t_controller_index_enum, &c_available_rosters_list_data_component::get_controller_index>,
+        cui_set_scalar_property_by_value<c_available_rosters_list_data_component, t_controller_index_enum, &c_available_rosters_list_data_component::set_controller_index>,
+    },
+    {
+        { 0x000E032F, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_available_rosters_list_data_component, long, &c_available_rosters_list_data_component::get_item_count>,
+        NULL,
+    },
+    {
+        { 0x000E02ED, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_available_rosters_list_data_component, long, &c_available_rosters_list_data_component::get_initial_selected_item_index>,
+        NULL,
+    },
+    {
+        { 0x000E036B, _cui_property_type_long, 2, &g_item_name_enum_table },
+        cui_object_component_get_property_element_count<c_available_rosters_list_data_component, &c_available_rosters_list_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<c_available_rosters_list_data_component, t_roster_enum, &c_available_rosters_list_data_component::get_item_count, &c_available_rosters_list_data_component::get_item_name>,
+        NULL,
+    },
+    {
+        { 0x000E033E, _cui_property_type_bool, 2, NULL },
+        cui_object_component_get_property_element_count<c_available_rosters_list_data_component, &c_available_rosters_list_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<c_available_rosters_list_data_component, bool, &c_available_rosters_list_data_component::get_item_count, &c_available_rosters_list_data_component::is_item_enabled>,
+        NULL,
+    },
+    {
+        { 0x000E000E, _cui_property_type_long, 2, &g_network_session_advertisement_mode_enum_table },
+        cui_object_component_get_property_element_count<c_available_rosters_list_data_component, &c_available_rosters_list_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<c_available_rosters_list_data_component, t_advertisement_mode_enum, &c_available_rosters_list_data_component::get_item_count, &c_available_rosters_list_data_component::get_advertisement_mode>,
+        NULL,
+    },
+    {
+        { 0x000E0008, _cui_property_type_long, 2, &g_network_active_roster_mode_enum_table },
+        cui_object_component_get_property_element_count<c_available_rosters_list_data_component, &c_available_rosters_list_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<c_available_rosters_list_data_component, t_active_roster_mode_enum, &c_available_rosters_list_data_component::get_item_count, &c_available_rosters_list_data_component::get_active_roster_mode>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_available_rosters_list_data_component>::g_instance =
+{
+    NULL,
+    0x00100010,
+    9,
+    cui_component_create<c_available_rosters_list_data_component>,
+    cui_component_clone<c_available_rosters_list_data_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_available_rosters_list_data_component>::g_instance(
+    g_available_rosters_list_data_component_property_entries,
+    NUMBEROF(g_available_rosters_list_data_component_property_entries));
+
 /* ---------- public code */
+
+c_available_rosters_list_data_component::s_item::s_item(
+    e_roster name,
+    e_gui_network_session_advertisement_mode advertisement_mode,
+    e_network_active_roster_mode active_roster_mode,
+    bool enabled) :
+    name(name),
+    advertisement_mode(advertisement_mode),
+    active_roster_mode(active_roster_mode),
+    enabled(enabled)
+{
+}
+
+c_available_rosters_list_data_component::c_available_rosters_list_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_available_rosters_list_data_component>::get(),
+        c_cui_class_property_table<c_available_rosters_list_data_component>::get_instance()),
+    m_controller_index(k_no_controller),
+    m_items(),
+    m_initial_selected_item_index(-1)
+{
+}
+
+c_available_rosters_list_data_component::c_available_rosters_list_data_component(
+    c_available_rosters_list_data_component const & other) :
+    c_cui_object_component(other),
+    m_controller_index(other.m_controller_index),
+    m_items(other.m_items),
+    m_initial_selected_item_index(other.m_initial_selected_item_index)
+{
+}
+
+t_controller_index_enum c_available_rosters_list_data_component::get_controller_index(void) const
+{
+    return m_controller_index;
+}
+
+void c_available_rosters_list_data_component::set_controller_index(t_controller_index_enum controller_index)
+{
+    m_controller_index = controller_index;
+}
+
+long c_available_rosters_list_data_component::get_item_count(void) const
+{
+    return m_items.size();
+}
+
+long c_available_rosters_list_data_component::get_initial_selected_item_index(void) const
+{
+    return m_initial_selected_item_index;
+}
+
+t_roster_enum c_available_rosters_list_data_component::get_item_name(long item_index) const
+{
+    return m_items[item_index].name;
+}
+
+bool c_available_rosters_list_data_component::is_item_enabled(long item_index) const
+{
+    return m_items[item_index].enabled;
+}
+
+t_advertisement_mode_enum c_available_rosters_list_data_component::get_advertisement_mode(long item_index) const
+{
+    return m_items[item_index].advertisement_mode;
+}
+
+t_active_roster_mode_enum c_available_rosters_list_data_component::get_active_roster_mode(long item_index) const
+{
+    return m_items[item_index].active_roster_mode;
+}
+
+void c_available_rosters_list_data_component::do_update(c_cui_update_context * context)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        update_items(context);
+        update_initial_selected_item_index();
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_available_rosters_list_data_component::update_initial_selected_item_index(void)
+{
+    e_network_session_class squad_session_class = user_interface_squad_get_session_class();
+    e_roster initial_roster = _roster_none;
 
-// private: static unsigned int const c_available_rosters_list_data_component::k_max_item_count; // "?k_max_item_count@c_available_rosters_list_data_component@@0IB"
-// public: static int const c_enum_no_init<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_available_rosters_list_data_component::e_roster const c_enum_no_init<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@2W4e_roster@c_available_rosters_list_data_component@@B"
-// public: static int const c_enum_no_init<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_gui_network_session_advertisement_mode const c_enum_no_init<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@2W4e_gui_network_session_advertisement_mode@@B"
-// public: static int const c_enum_no_init<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_network_active_roster_mode const c_enum_no_init<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@2W4e_network_active_roster_mode@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_available_rosters_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_available_rosters_list_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_available_rosters_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_available_rosters_list_data_component@@@@0Vc_cui_object_property_table@@A"
+    // network_session.h currently has stale pre-Reach values; binary enum table has:
+    // 0 = none, 1 = offline, 2 = system_link, 3 = xbox_live.
+    if (squad_session_class == static_cast<e_network_session_class>(1))
+    {
+        initial_roster = _roster_offline;
+    }
+    else if (squad_session_class == static_cast<e_network_session_class>(2))
+    {
+        initial_roster = _roster_system_link;
+    }
+    else if (squad_session_class == static_cast<e_network_session_class>(3))
+    {
+        e_controller_index controller_index = k_no_controller;
+        e_network_active_roster_mode active_roster_mode = _network_active_roster_mode_none;
+        if (network_active_roster_get_mode(&controller_index, &active_roster_mode))
+        {
+            initial_roster = (active_roster_mode == _network_active_roster_mode_xbox_live_party)
+                ? _roster_xbox_live_party
+                : _roster_xbox_live_friends;
+        }
+    }
 
-// public: c_available_rosters_list_data_component::c_available_rosters_list_data_component(void);
-// merged_84A528E0;
-// public: virtual c_available_rosters_list_data_component::~c_available_rosters_list_data_component(void);
-// protected: virtual void c_available_rosters_list_data_component::do_update(class c_cui_update_context *);
-// private: void c_available_rosters_list_data_component::update_initial_selected_item_index(void);
-// private: void c_available_rosters_list_data_component::update_items(class c_cui_update_context *);
-// private: void c_available_rosters_list_data_component::add_item(struct c_available_rosters_list_data_component::s_item const &);
-// public: c_available_rosters_list_data_component::s_item::s_item(enum c_available_rosters_list_data_component::e_roster, enum e_gui_network_session_advertisement_mode, enum e_network_active_roster_mode, bool);
-// public: unsigned int c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::size(void) const;
-// public: struct c_available_rosters_list_data_component::s_item & c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::operator[](unsigned int);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_available_rosters_list_data_component>::get_instance(void);
-// public: struct c_available_rosters_list_data_component::s_item * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::data(void);
-// public: c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>(void);
-// public: c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::~c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>(void);
-// public: void c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::push_back(struct c_available_rosters_list_data_component::s_item const &);
-// public: void c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::clear(void);
-// class c_cui_component * cui_component_create<class c_available_rosters_list_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_available_rosters_list_data_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_available_rosters_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_available_rosters_list_data_component::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_available_rosters_list_data_component::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_available_rosters_list_data_component, long, long & (c_available_rosters_list_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_available_rosters_list_data_component::get_item_count(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_available_rosters_list_data_component, long, long & (c_available_rosters_list_data_component::get_initial_selected_item_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_available_rosters_list_data_component::get_initial_selected_item_index(void) const;
-// long cui_object_component_get_property_element_count<class c_available_rosters_list_data_component, long & (c_available_rosters_list_data_component::get_item_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_item_name(long) const;
-// public: struct c_available_rosters_list_data_component::s_item const & c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::operator[](unsigned int) const;
-// public: c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>(enum c_available_rosters_list_data_component::e_roster);
-// public: struct c_available_rosters_list_data_component::s_item const * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::data(void) const;
-// bool cui_get_array_property_element_by_return_value<class c_available_rosters_list_data_component, bool, long & (c_available_rosters_list_data_component::get_item_count::*)(void), bool & (c_available_rosters_list_data_component::is_item_enabled::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_available_rosters_list_data_component::is_item_enabled(long) const;
-// ??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_advertisement_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_advertisement_mode(long) const;
-// public: c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>(enum e_gui_network_session_advertisement_mode);
-// ??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_active_roster_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_active_roster_mode(long) const;
-// public: c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>(enum e_network_active_roster_mode);
-// public: c_available_rosters_list_data_component::c_available_rosters_list_data_component(class c_available_rosters_list_data_component const &);
-// public: bool c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::empty(void) const;
-// public: bool c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::full(void) const;
-// private: struct c_available_rosters_list_data_component::s_item * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::get(unsigned int);
-// public: c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>(class c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4> const &);
-// public: void c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::pop_back(void);
-// void cui_property_value_set<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver> const &);
-// public: struct c_available_rosters_list_data_component::s_item const * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::begin(void) const;
-// public: struct c_available_rosters_list_data_component::s_item const * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::end(void) const;
-// public: enum c_available_rosters_list_data_component::e_roster c_enum_no_init<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_available_rosters_list_data_component::e_roster(void) const;
-// public: enum e_gui_network_session_advertisement_mode c_enum_no_init<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>::operator enum e_gui_network_session_advertisement_mode(void) const;
-// public: enum e_network_active_roster_mode c_enum_no_init<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>::operator enum e_network_active_roster_mode(void) const;
-// void g_item_name_enum_table::`dynamic atexit destructor'(void);
+    for (unsigned int item_index = 0; item_index < m_items.size(); item_index++)
+    {
+        if (m_items[item_index].name == initial_roster)
+        {
+            m_initial_selected_item_index = item_index;
+            break;
+        }
+    }
+}
 
-//public: c_available_rosters_list_data_component::c_available_rosters_list_data_component(void)
-//{
-//    mangled_ppc("??0c_available_rosters_list_data_component@@QAA@XZ");
-//};
+void c_available_rosters_list_data_component::update_items(c_cui_update_context * context)
+{
+    bool squad_leader = user_interface_squad_local_peer_is_leader();
+    e_network_session_class squad_session_class = user_interface_squad_get_session_class();
 
-//merged_84A528E0
-//{
-//    mangled_ppc("merged_84A528E0");
-//};
+    m_items.clear();
 
-//public: virtual c_available_rosters_list_data_component::~c_available_rosters_list_data_component(void)
-//{
-//    mangled_ppc("??1c_available_rosters_list_data_component@@UAA@XZ");
-//};
+    add_item(s_item(
+        _roster_offline,
+        _gui_network_session_advertisement_mode_offline,
+        _network_active_roster_mode_none,
+        squad_leader));
 
-//protected: virtual void c_available_rosters_list_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_available_rosters_list_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
+    if (transport_available())
+    {
+        add_item(s_item(
+            _roster_system_link,
+            _gui_network_session_advertisement_mode_system_link,
+            _network_active_roster_mode_none,
+            squad_leader));
+    }
 
-//private: void c_available_rosters_list_data_component::update_initial_selected_item_index(void)
-//{
-//    mangled_ppc("?update_initial_selected_item_index@c_available_rosters_list_data_component@@AAAXXZ");
-//};
+    if (VALID_CONTROLLER(m_controller_index))
+    {
+        c_controller_interface * controller = controller_get(m_controller_index);
+        if (controller->is_signed_in_to_live() && !controller->is_guest())
+        {
+            add_item(s_item(
+                _roster_xbox_live_friends,
+                _gui_network_session_advertisement_mode_xbox_live_friends,
+                _network_active_roster_mode_friends,
+                squad_leader || squad_session_class == static_cast<e_network_session_class>(3)));
 
-//private: void c_available_rosters_list_data_component::update_items(class c_cui_update_context *)
-//{
-//    mangled_ppc("?update_items@c_available_rosters_list_data_component@@AAAXPAVc_cui_update_context@@@Z");
-//};
+            s_online_party online_party;
+            add_item(s_item(
+                _roster_xbox_live_party,
+                _gui_network_session_advertisement_mode_xbox_live_friends,
+                _network_active_roster_mode_xbox_live_party,
+                network_party_get_membership(&online_party) &&
+                    online_party.player_count != 0 &&
+                    (squad_leader || squad_session_class == static_cast<e_network_session_class>(3))));
+        }
+    }
+}
 
-//private: void c_available_rosters_list_data_component::add_item(struct c_available_rosters_list_data_component::s_item const &)
-//{
-//    mangled_ppc("?add_item@c_available_rosters_list_data_component@@AAAXABUs_item@1@@Z");
-//};
-
-//public: c_available_rosters_list_data_component::s_item::s_item(enum c_available_rosters_list_data_component::e_roster, enum e_gui_network_session_advertisement_mode, enum e_network_active_roster_mode, bool)
-//{
-//    mangled_ppc("??0s_item@c_available_rosters_list_data_component@@QAA@W4e_roster@1@W4e_gui_network_session_advertisement_mode@@W4e_network_active_roster_mode@@_N@Z");
-//};
-
-//public: unsigned int c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::size(void) const
-//{
-//    mangled_ppc("?size@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QBAIXZ");
-//};
-
-//public: struct c_available_rosters_list_data_component::s_item & c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::operator[](unsigned int)
-//{
-//    mangled_ppc("??A?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAAAAUs_item@c_available_rosters_list_data_component@@I@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_available_rosters_list_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_available_rosters_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: struct c_available_rosters_list_data_component::s_item * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::data(void)
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAAPAUs_item@c_available_rosters_list_data_component@@XZ");
-//};
-
-//public: c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>(void)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAA@XZ");
-//};
-
-//public: c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::~c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>(void)
-//{
-//    mangled_ppc("??1?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAA@XZ");
-//};
-
-//public: void c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::push_back(struct c_available_rosters_list_data_component::s_item const &)
-//{
-//    mangled_ppc("?push_back@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAAXABUs_item@c_available_rosters_list_data_component@@@Z");
-//};
-
-//public: void c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAAXXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_available_rosters_list_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_available_rosters_list_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_available_rosters_list_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_available_rosters_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_available_rosters_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_available_rosters_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_available_rosters_list_data_component::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_available_rosters_list_data_component::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_controller_index@c_available_rosters_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_available_rosters_list_data_component, long, long & (c_available_rosters_list_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_available_rosters_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_available_rosters_list_data_component::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_available_rosters_list_data_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_available_rosters_list_data_component, long, long & (c_available_rosters_list_data_component::get_initial_selected_item_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_available_rosters_list_data_component@@J$1?get_initial_selected_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_available_rosters_list_data_component::get_initial_selected_item_index(void) const
-//{
-//    mangled_ppc("?get_initial_selected_item_index@c_available_rosters_list_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_available_rosters_list_data_component, long & (c_available_rosters_list_data_component::get_item_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_available_rosters_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_item_name(long) const
-//{
-//    mangled_ppc("?get_item_name@c_available_rosters_list_data_component@@QBA?AV?$c_enum@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: struct c_available_rosters_list_data_component::s_item const & c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::operator[](unsigned int) const
-//{
-//    mangled_ppc("??A?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QBAABUs_item@c_available_rosters_list_data_component@@I@Z");
-//};
-
-//public: c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>(enum c_available_rosters_list_data_component::e_roster)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_roster@c_available_rosters_list_data_component@@@Z");
-//};
-
-//public: struct c_available_rosters_list_data_component::s_item const * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::data(void) const
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QBAPBUs_item@c_available_rosters_list_data_component@@XZ");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_available_rosters_list_data_component, bool, long & (c_available_rosters_list_data_component::get_item_count::*)(void), bool & (c_available_rosters_list_data_component::is_item_enabled::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_enabled@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_available_rosters_list_data_component::is_item_enabled(long) const
-//{
-//    mangled_ppc("?is_item_enabled@c_available_rosters_list_data_component@@QBA_NJ@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_advertisement_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_advertisement_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_advertisement_mode(long) const
-//{
-//    mangled_ppc("?get_advertisement_mode@c_available_rosters_list_data_component@@QBA?AV?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>(enum e_gui_network_session_advertisement_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_gui_network_session_advertisement_mode@@@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_active_roster_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_available_rosters_list_data_component@@V?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_active_roster_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver> c_available_rosters_list_data_component::get_active_roster_mode(long) const
-//{
-//    mangled_ppc("?get_active_roster_mode@c_available_rosters_list_data_component@@QBA?AV?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>(enum e_network_active_roster_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_network_active_roster_mode@@@Z");
-//};
-
-//public: c_available_rosters_list_data_component::c_available_rosters_list_data_component(class c_available_rosters_list_data_component const &)
-//{
-//    mangled_ppc("??0c_available_rosters_list_data_component@@QAA@ABV0@@Z");
-//};
-
-//public: bool c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QBA_NXZ");
-//};
-
-//public: bool c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QBA_NXZ");
-//};
-
-//private: struct c_available_rosters_list_data_component::s_item * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::get(unsigned int)
-//{
-//    mangled_ppc("?get@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@AAAPAUs_item@c_available_rosters_list_data_component@@I@Z");
-//};
-
-//public: c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>(class c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4> const &)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAA@ABV0@@Z");
-//};
-
-//public: void c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::pop_back(void)
-//{
-//    mangled_ppc("?pop_back@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QAAXXZ");
-//};
-
-//void cui_property_value_set<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: struct c_available_rosters_list_data_component::s_item const * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QBAPBUs_item@c_available_rosters_list_data_component@@XZ");
-//};
-
-//public: struct c_available_rosters_list_data_component::s_item const * c_cui_static_vector<struct c_available_rosters_list_data_component::s_item, 4>::end(void) const
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Us_item@c_available_rosters_list_data_component@@$03@@QBAPBUs_item@c_available_rosters_list_data_component@@XZ");
-//};
-
-//public: enum c_available_rosters_list_data_component::e_roster c_enum_no_init<enum c_available_rosters_list_data_component::e_roster, char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_available_rosters_list_data_component::e_roster(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_roster@c_available_rosters_list_data_component@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_roster@c_available_rosters_list_data_component@@XZ");
-//};
-
-//public: enum e_gui_network_session_advertisement_mode c_enum_no_init<enum e_gui_network_session_advertisement_mode, char, 0, 5, struct s_default_enum_string_resolver>::operator enum e_gui_network_session_advertisement_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_gui_network_session_advertisement_mode@@XZ");
-//};
-
-//public: enum e_network_active_roster_mode c_enum_no_init<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver>::operator enum e_network_active_roster_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_network_active_roster_mode@@XZ");
-//};
-
-//void g_item_name_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_item_name_enum_table@@YAXXZ");
-//};
-
+void c_available_rosters_list_data_component::add_item(s_item const & item)
+{
+    m_items.push_back(item);
+}

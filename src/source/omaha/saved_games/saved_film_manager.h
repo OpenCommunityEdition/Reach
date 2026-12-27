@@ -20,6 +20,21 @@ enum
     k_saved_film_reference_storage_size = 512
 };
 
+enum e_saved_film_snippet_state
+{
+    _saved_film_snippet_state_none = 0,
+    _saved_film_snippet_state_recording_waiting_for_seek = 1,
+    _saved_film_snippet_state_recording = 3,
+    _saved_film_snippet_state_previewing_waiting_for_seek = 5,
+    _saved_film_snippet_state_previewing = 6
+};
+
+enum e_saved_film_revert_type
+{
+    _saved_film_revert_backwards = 1,
+    _saved_film_revert_forwards = 2
+};
+
 enum e_simulation_update_camera_type
 {
     _simulation_update_camera_none = 0,
@@ -114,6 +129,9 @@ extern bool saved_film_manager_insert_marker(long tick_offset, c_static_string<2
 unsigned long saved_film_manager_get_simulation_camera_update_mask(void);
 bool saved_film_manager_get_simulation_camera_updates(long index, s_simulation_camera_update * camera_update);
 extern bool saved_film_manager_film_is_ended(float * out_time_remaining);
+extern bool saved_film_manager_set_playback_game_speed(float speed);
+extern long saved_film_manager_get_ticks_remaining(void);
+extern long saved_film_manager_get_snippet_start_tick(void);
 
 /* ---------- globals */
 
@@ -130,6 +148,25 @@ inline bool saved_film_manager_is_writing(void)
 }
 
 inline bool saved_film_manager_insert_marker(long tick, c_static_string<256> * marker_name)
+{
+    return false;
+}
+
+inline void saved_film_manager_request_revert(e_saved_film_revert_type revert_type)
+{
+}
+
+inline e_saved_film_snippet_state saved_film_manager_get_snippet_state(void)
+{
+    return _saved_film_snippet_state_none;
+}
+
+inline bool saved_film_manager_can_revert(e_saved_film_revert_type revert_type)
+{
+    return false;
+}
+
+inline bool saved_film_manager_preparing_film(void)
 {
     return false;
 }

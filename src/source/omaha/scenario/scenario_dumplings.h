@@ -31,7 +31,11 @@ struct s_scenario_dumpling
     real minimum_weight;
     real_point3d center;
     real radius_squared;
+    union
+    {
     unsigned char pad_38[0x3C - 0x38];
+        short atmosphere_index;
+    };
 };
 
 /* ---------- prototypes */

@@ -59,6 +59,18 @@ enum e_network_social_axis
     k_network_social_axis_count = 4,
 };
 
+enum e_network_game_type
+{
+    _network_game_type_none = 0,
+    k_network_game_type_count = 4
+};
+
+enum e_network_session_quality
+{
+    _network_session_quality_unknown = 0,
+    k_network_session_quality_count = 5
+};
+
 /* ---------- definitions */
 
 class c_network_session_membership;

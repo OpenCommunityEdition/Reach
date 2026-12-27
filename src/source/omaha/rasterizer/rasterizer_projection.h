@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include <xtl.h>
 #include <xnamath.h>
 
 #include "omaha\math\integer_math.h"
@@ -43,6 +44,10 @@ struct s_rasterizer_projection
     XMMATRIX get_pixel_to_world_relative_to(real_point3d const * reference_point) const;
     XMMATRIX get_projective_to_world_relative_to(real_point3d const * reference_point) const;
     void build(real_matrix4x3 const * world_to_camera, float const (*const projection_matrix)[4], short_rectangle2d const * render_pixel_bounds, vector2d const * projection_offset);
+    real_point3d const * get_camera_position(void) const
+    {
+        return reinterpret_cast<real_point3d const *>(&m_camera_to_world.r[3]);
+    }
 };
 
 /* ---------- prototypes */

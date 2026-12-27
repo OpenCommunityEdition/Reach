@@ -24,6 +24,12 @@ enum e_vertex_buffer_usage
 
 enum e_vertex_buffer_declaration;
 enum e_vertex_type;
+enum e_gpr_allocation
+{
+    _gpr_allocation_default = 0,
+    _gpr_allocation_screen_fog = 9,
+};
+struct s_gpr_allocation;
 enum e_transfer_vector_vertex_types;
 
 enum e_entry_point
@@ -70,6 +76,9 @@ public:
     static bool set_vertex_stream_with_offset(c_rasterizer_vertex_buffer const * stream, unsigned long offset_in_bytes);
     static bool set_explicit_shaders(long shader_index, e_vertex_type vertex_type, e_transfer_vector_vertex_types transfer_type, e_entry_point entry_point);
     static void set_vertex_shader_constant(long start_register, long vector_count, vector4d const * constants);
+    static void set_vertex_shader_constant_bool(long start_register, long count, int const * data);
+    static e_gpr_allocation get_gprs_allocation(s_gpr_allocation * allocation);
+    static e_gpr_allocation set_gprs_allocation(e_gpr_allocation allocation);
     static bool set_pixel_shader(c_rasterizer_pixel_shader const * pixel_shader, e_entry_point entry_point);
     static void set_pixel_shader_constant(long start_register, long vector4f_count, vector4d const * constant_data)
     {

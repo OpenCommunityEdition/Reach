@@ -87,6 +87,7 @@ extern void user_interface_networking_notify_booted_from_session(e_network_sessi
 
 extern e_gui_location user_interface_networking_get_current_location(void);
 extern bool user_interface_networking_get_start_game_when_ready(void);
+extern void user_interface_networking_set_start_game_when_ready(bool start_game_when_ready, e_controller_index controller_index);
 extern bool user_interface_networking_enter_pregame_location(e_gui_game_mode game_mode);
 extern void user_interface_networking_clear_last_game_started(void);
 

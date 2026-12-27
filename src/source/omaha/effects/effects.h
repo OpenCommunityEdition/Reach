@@ -124,5 +124,9 @@ extern bool dangerous_effects_near_player(void);
 
 /* ---------- public code */
 
+extern long effect_new_weather(c_tag_index tag_index);
+extern void effect_refresh_location(long effect_index, s_cluster_reference const * cluster_reference);
+extern void effect_handle_deleted_atmosphere(long effect_index);
+
 #endif // __EFFECTS_H__
 

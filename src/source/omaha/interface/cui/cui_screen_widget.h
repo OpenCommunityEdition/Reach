@@ -16,12 +16,14 @@ enum e_gui_location;
 enum e_window_index;
 struct s_tag_reference;
 class c_cui_component;
+class c_cui_container_widget;
 
 class c_cui_screen_widget :
     public c_cui_widget
 {
 public:
     c_cui_screen_widget(long tag_index, long resolution, long theme);
+    c_cui_container_widget * get_root_container(void) const;
     long get_screen_name(void) const;
     void set_screen_name(long name);
     bool on_load_complete();
@@ -72,6 +74,16 @@ private:
 inline long c_cui_screen_widget::get_screen_name(void) const
 {
     return m_screen_name;
+}
+
+inline c_cui_container_widget * cui_screen_get_root_container(c_cui_screen_widget * screen)
+{
+    assert_decomp(
+        screen,
+        "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_screen_widget.h",
+        280);
+    c_cui_container_widget * root_container = screen->get_root_container();
+    return root_container ? root_container : reinterpret_cast<c_cui_container_widget *>(screen);
 }
 
 #endif // __CUI_SCREEN_WIDGET_H__

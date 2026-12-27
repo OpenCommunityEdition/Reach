@@ -5,6 +5,11 @@
 /* ---------- headers */
 
 #include "foundation\baselib\datatypes\static_array.h"
+#include "foundation\baselib\datatypes\static_string.h"
+#include "omaha\game\game_engine_list.h"
+#include "omaha\game\game_options.h"
+#include "omaha\game\player_configuration.h"
+#include "omaha\interface\user_interface_session.h"
 #include "omaha\interface\user_interface_matchmaking.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\logic\logic_matchmaking_composition.h"
@@ -179,6 +184,32 @@ struct s_network_session_find_host_results;
 
 struct s_matchmaking_search_party_properties;
 
+struct s_campaign_id_string_resolver;
+
+struct s_network_session_status_game_data
+{
+    e_game_engine_type game_engine_type;                                                              // 0x00
+    s_static_string<16> playlist_name;                                                                // 0x04
+    unsigned char m_pad_14[2];                                                                        // 0x14
+    c_static_wchar_string<16> game_variant_name;                                                      // 0x16
+    unsigned char m_pad_36[2];                                                                        // 0x36
+    c_static_wchar_string<16> map_variant_name;                                                       // 0x38
+    unsigned char m_pad_58;                                                                           // 0x58
+    c_enum<e_campaign_id, char, _campaign_id_none, 4, s_campaign_id_string_resolver> campaign_id;     // 0x59
+    unsigned char m_pad_5A[2];                                                                        // 0x5A
+    e_campaign_difficulty_level campaign_difficulty_level;                                            // 0x5C
+    e_map_id map_id;                                                                                  // 0x60
+    bool has_teams;                                                                                   // 0x64
+    unsigned char m_pad_65;                                                                           // 0x65
+    short target_score;                                                                               // 0x66
+    short current_score;                                                                              // 0x68
+    unsigned char m_pad_6A[2];                                                                        // 0x6A
+    long game_engine_timer_type;                                                                      // 0x6C
+    long game_engine_timer_seconds;                                                                   // 0x70
+    unsigned char m_pad_74[4];                                                                        // 0x74
+};
+typedef char s_network_session_status_game_data_size_check[sizeof(s_network_session_status_game_data) == 0x78 ? 1 : -1];
+
 struct s_network_session_status_data_player
 {
     unsigned char m_pad_00;
@@ -206,6 +237,12 @@ struct s_network_session_status_data_game_details
             short player_count; // 0x7A
             unsigned char m_pad_7C[0x80 - 0x7C];
             s_static_array<s_network_session_status_data_player, k_network_maximum_players_per_session> players; // 0x80
+        };
+        struct
+        {
+            c_static_wchar_string<16> film_name;                                            // 0x58
+            unsigned char m_pad_78[0x1000 - 0x78];                                          // 0x78
+            s_network_session_status_game_data game_data;                                   // 0x1000
         };
     };
 };

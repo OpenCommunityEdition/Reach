@@ -95,6 +95,7 @@ struct s_player_configuration;
 
 struct s_player_identifier
 {
+    bool is_empty(void) const;
     bool is_equal(s_player_identifier const * other) const;
 
     unsigned char data[8];

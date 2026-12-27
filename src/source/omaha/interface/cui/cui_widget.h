@@ -31,6 +31,8 @@ public:
     float get_opacity(void) const;
     float get_width(void) const;
     float get_height(void) const;
+    void set_left(float left);
+    void set_focused(bool focused);
     void get_tint_color(argb_color * out_tint_color) const;
     c_cui_animation_manager * get_animation_manager(void);
     c_cui_widget * get_first_child_widget(void) const;

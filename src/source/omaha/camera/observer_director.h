@@ -27,6 +27,11 @@ public:
     virtual void select_fallback_target(void);
     virtual bool inhibits_facing(void) const;
 
+    void set_desired_camera_mode(e_camera_mode camera_mode)
+    {
+        m_desired_camera_mode = camera_mode;
+    }
+
 protected:
     void update_game_changing_cameras(void);
     void update_user_changing_cameras(s_game_input_state * input_state);

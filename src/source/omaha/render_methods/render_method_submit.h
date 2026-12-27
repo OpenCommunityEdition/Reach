@@ -25,6 +25,7 @@ extern bool render_method_submit(
     e_transfer_vector_vertex_types prt_vertex_type,
     e_entry_point entry_point);
 extern void render_method_submit_data(long bsp_index, s_shader_extern_info const * extern_info);
+extern void render_method_submit_dynamic_cubemap(long sampler_index, long cubemap_index, long bsp_index);
 extern void render_method_submit_data(
     bool valid,
     long structure_bsp_index,

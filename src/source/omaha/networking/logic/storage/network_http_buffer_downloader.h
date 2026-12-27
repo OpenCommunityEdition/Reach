@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\tools\network_blf.h"
+
 /* ---------- constants */
 
 enum e_download_status
@@ -43,10 +45,81 @@ private:
     unsigned char m_data[0x68C];
 };
 
+template<long k_buffer_size>
+class c_http_stored_buffer_downloader :
+    public c_http_buffer_downloader
+{
+public:
+    c_http_stored_buffer_downloader(void);
+
+private:
+    char m_download_buffer[k_buffer_size]; // 0x690
+};
+
+template<typename t_type>
+class c_http_blf_simple_downloader
+{
+public:
+    c_http_blf_simple_downloader(void);
+    ~c_http_blf_simple_downloader(void);
+
+    bool set_url(c_downloader_url const * url);
+    e_download_status get_data(t_type const ** out_data, long * out_data_length);
+
+private:
+    c_http_stored_buffer_downloader<sizeof(t_type) + 2205> m_downloader;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<typename t_type>
+c_http_blf_simple_downloader<t_type>::c_http_blf_simple_downloader(void) :
+    m_downloader()
+{
+}
+
+template<typename t_type>
+c_http_blf_simple_downloader<t_type>::~c_http_blf_simple_downloader(void)
+{
+}
+
+template<typename t_type>
+bool c_http_blf_simple_downloader<t_type>::set_url(c_downloader_url const * url)
+{
+    return m_downloader.set_url(url);
+}
+
+template<typename t_type>
+e_download_status c_http_blf_simple_downloader<t_type>::get_data(t_type const ** out_data, long * out_data_length)
+{
+    t_type const * chunk_data = 0;
+    long data_length = 0;
+    long buffer_length = 0;
+    char const * buffer = 0;
+    e_download_status result = m_downloader.get_data(&buffer, &buffer_length);
+    if (result == _http_download_status_succeeded && buffer != 0)
+    {
+        chunk_data = reinterpret_cast<t_type const *>(c_network_blf_buffer_reader::find_chunk(
+            buffer,
+            buffer_length,
+            t_type::k_chunk_type,
+            t_type::k_chunk_major_version,
+            _blf_file_authentication_type_none,
+            &data_length));
+    }
+    if (out_data != 0)
+    {
+        *out_data = chunk_data;
+    }
+    if (out_data_length != 0)
+    {
+        *out_data_length = chunk_data != 0 ? data_length : 0;
+    }
+    return result;
+}
 
 #endif // __NETWORK_HTTP_BUFFER_DOWNLOADER_H__

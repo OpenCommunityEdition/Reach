@@ -44,6 +44,14 @@ struct biped_datum :
             float physics_height; // 0xA18
             unsigned char pad_A1C[0xA2C - 0xA1C];
         };
+        struct
+        {
+            unsigned char pad_558_to_9D8[0x9D8 - 0x558];
+            real_point3d pathfinding_position; // 0x9D8
+            vector3d pathfinding_normal; // 0x9E4
+            real_point3d pathfinding_destination; // 0x9F0
+            unsigned char pad_9FC[0xA2C - 0x9FC];
+        };
     };
     long laser_designation_index; // 0xA2C
     bool laser_designation_control_was_pressed; // 0xA30
@@ -67,5 +75,6 @@ extern bool biped_is_animation_controlled_by_equipment(long biped_index);
 extern bool biped_is_dead_or_dying(long biped_index);
 extern bool biped_fell_to_death(long biped_index);
 extern void unit_get_looking_vector(long unit_index, union vector3d * looking_vector);
+extern void biped_reset_pathfinding_location(long biped_index);
 
 #endif // __BIPEDS_H__

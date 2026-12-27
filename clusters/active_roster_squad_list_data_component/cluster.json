@@ -1,0 +1,636 @@
+{
+  "cluster": "active_roster_squad_list_data_component",
+  "description": "Wave 14/15 Batch 17 (1,000-Cluster Milestone!): source/interfacelib/active_roster_squad_list_data_component.cpp (88 funcs, 8948B .text)",
+  "tus": [
+    "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/active_roster_list_data_component.h",
+    "src/source/omaha/interface/components/active_roster_squad_list_data_component.h",
+    "src/source/omaha/interface/cui/cui_color_preset.h",
+    "src/source/omaha/interface/cui/properties/cui_argb_color_property.h",
+    "src/source/omaha/interface/cui/properties/cui_emblem_info_property.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h",
+    "src/source/omaha/networking/logic/network_active_roster.h",
+    "src/source/omaha/networking/logic/network_life_cycle.h",
+    "src/source/omaha/networking/network_game_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_active_roster_squad_list_data_component",
+      "symbol": "??0c_active_roster_squad_list_data_component@@QAA@XZ",
+      "rva": "0x84A45880",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84A45938",
+      "symbol": "merged_84A45938",
+      "rva": "0x84A45938",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "1c_active_roster_squad_list_data_component",
+      "symbol": "??1c_active_roster_squad_list_data_component@@UAA@XZ",
+      "rva": "0x84A45980",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_active_roster_squad_list_data_component",
+      "symbol": "?do_update@c_active_roster_squad_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A459A8",
+      "size_bytes": 704,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_network_active_roster_absolute_player_index@c_header@c_active_roster_list_data_component",
+      "symbol": "?get_network_active_roster_absolute_player_index@c_header@c_active_roster_list_data_component@@QBAJXZ",
+      "rva": "0x84A45C68",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "compare_players_sort@c_active_roster_squad_list_data_component",
+      "symbol": "?compare_players_sort@c_active_roster_squad_list_data_component@@CA_NPBX00@Z",
+      "rva": "0x84A45CD8",
+      "size_bytes": 212,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@Us_network_session_status_data_player",
+      "symbol": "?get_elements@?$s_static_array@Us_network_session_status_data_player@@$0BA@@@QAAPAUs_network_session_status_data_player@@XZ",
+      "rva": "0x84A45DB0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_active_roster_squad_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_active_roster_squad_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A45DC0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_component_create@Vc_active_roster_squad_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A45DD0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_active_roster_squad_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A45E30",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@PAVc_active_roster_list_data_component@@$1?get_active_roster_list_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A45E98",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_active_roster_list_data@c_active_roster_squad_list_data_component",
+      "symbol": "?get_active_roster_list_data@c_active_roster_squad_list_data_component@@QBAPAVc_active_roster_list_data_component@@XZ",
+      "rva": "0x84A45EE0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_active_roster_squad_list_data_component@@PAVc_active_roster_list_data_component@@$1?set_active_roster_list_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A45EF0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "set_active_roster_list_data@c_active_roster_squad_list_data_component",
+      "symbol": "?set_active_roster_list_data@c_active_roster_squad_list_data_component@@QAAXPAVc_active_roster_list_data_component@@@Z",
+      "rva": "0x84A45F58",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@J$1?get_active_roster_list_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A45F70",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_active_roster_list_item_index@c_active_roster_squad_list_data_component",
+      "symbol": "?get_active_roster_list_item_index@c_active_roster_squad_list_data_component@@QBAJXZ",
+      "rva": "0x84A45FB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_active_roster_squad_list_data_component@@J$1?set_active_roster_list_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A45FC8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "set_active_roster_list_item_index@c_active_roster_squad_list_data_component",
+      "symbol": "?set_active_roster_list_item_index@c_active_roster_squad_list_data_component@@QAAXJ@Z",
+      "rva": "0x84A46030",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@J$1?get_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46048",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_count@c_active_roster_squad_list_data_component",
+      "symbol": "?get_player_count@c_active_roster_squad_list_data_component@@QBAJXZ",
+      "rva": "0x84A46090",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_active_roster_squad_list_data_component@@$1?get_player_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84A460A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_roster_squad_list_data_component@@PB_W$1?get_player_count@1@QBAJXZ$1?get_player_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A460D8",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_name@c_active_roster_squad_list_data_component",
+      "symbol": "?get_player_name@c_active_roster_squad_list_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84A46160",
+      "size_bytes": 92,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_information@c_active_roster_squad_list_data_component",
+      "symbol": "?get_player_information@c_active_roster_squad_list_data_component@@ABAPBUs_network_session_status_data_player@@J@Z",
+      "rva": "0x84A461C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_active_roster_squad_list_data_component@@Us_emblem_info@@$1?get_player_count@1@QBAJXZ$1?get_player_emblem_info@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46228",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_emblem_info@c_active_roster_squad_list_data_component",
+      "symbol": "?get_player_emblem_info@c_active_roster_squad_list_data_component@@QBA_NJPAUs_emblem_info@@@Z",
+      "rva": "0x84A462C0",
+      "size_bytes": 188,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_active_roster_squad_list_data_component@@Targb_color@@$1?get_player_count@1@QBAJXZ$1?get_player_bitmap_tint_color@1@QBA_NJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46380",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_bitmap_tint_color@c_active_roster_squad_list_data_component",
+      "symbol": "?get_player_bitmap_tint_color@c_active_roster_squad_list_data_component@@QBA_NJPATargb_color@@@Z",
+      "rva": "0x84A46418",
+      "size_bytes": 280,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_active_roster_squad_list_data_component@@Targb_color@@$1?get_player_count@1@QBAJXZ$1?get_player_text_tint_color@1@QBA_NJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46530",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_text_tint_color@c_active_roster_squad_list_data_component",
+      "symbol": "?get_player_text_tint_color@c_active_roster_squad_list_data_component@@QBA_NJPATargb_color@@@Z",
+      "rva": "0x84A465C8",
+      "size_bytes": 280,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@V?$c_enum@W4e_gui_game_mode@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_activity@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A466E0",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_activity@c_active_roster_squad_list_data_component",
+      "symbol": "?get_activity@c_active_roster_squad_list_data_component@@QBA?AV?$c_enum@W4e_gui_game_mode@@D$0?0$06Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A46730",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@V?$c_enum@W4e_session_game_mode@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_session_game_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46750",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_session_game_mode@c_active_roster_squad_list_data_component",
+      "symbol": "?get_session_game_mode@c_active_roster_squad_list_data_component@@QBA?AV?$c_enum@W4e_session_game_mode@@E$0A@$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A467A0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@V?$c_enum@W4e_network_game_type@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_network_game_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A467C0",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_network_game_type@c_active_roster_squad_list_data_component",
+      "symbol": "?get_network_game_type@c_active_roster_squad_list_data_component@@QBA?AV?$c_enum@W4e_network_game_type@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A46810",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@V?$c_enum@W4e_network_session_quality@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_network_session_quality@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46830",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_network_session_quality@c_active_roster_squad_list_data_component",
+      "symbol": "?get_network_session_quality@c_active_roster_squad_list_data_component@@QBA?AV?$c_enum@W4e_network_session_quality@@E$0A@$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A46880",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_network_session_quality",
+      "symbol": "??0?$c_enum@W4e_network_session_quality@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_network_session_quality@@@Z",
+      "rva": "0x84A468B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@PB_W$1?get_playlist_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A468D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_playlist_name@c_active_roster_squad_list_data_component",
+      "symbol": "?get_playlist_name@c_active_roster_squad_list_data_component@@QBAPB_WXZ",
+      "rva": "0x84A46920",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@V?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@$1?get_game_engine_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46950",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_game_engine_type@c_active_roster_squad_list_data_component",
+      "symbol": "?get_game_engine_type@c_active_roster_squad_list_data_component@@QBA?AV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@XZ",
+      "rva": "0x84A469A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@PB_W$1?get_game_variant_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A469D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_game_variant_name@c_active_roster_squad_list_data_component",
+      "symbol": "?get_game_variant_name@c_active_roster_squad_list_data_component@@QBAPB_WXZ",
+      "rva": "0x84A46A20",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@J$1?get_campaign_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46A50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_id@c_active_roster_squad_list_data_component",
+      "symbol": "?get_campaign_id@c_active_roster_squad_list_data_component@@QBAJXZ",
+      "rva": "0x84A46A98",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_campaign_difficulty_level@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46AC8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_difficulty_level@c_active_roster_squad_list_data_component",
+      "symbol": "?get_campaign_difficulty_level@c_active_roster_squad_list_data_component@@QBA?AV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A46B18",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@J$1?get_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46B50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_map_id@c_active_roster_squad_list_data_component",
+      "symbol": "?get_map_id@c_active_roster_squad_list_data_component@@QBAJXZ",
+      "rva": "0x84A46B98",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@PB_W$1?get_map_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46BA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_map_name@c_active_roster_squad_list_data_component",
+      "symbol": "?get_map_name@c_active_roster_squad_list_data_component@@QBAPB_WXZ",
+      "rva": "0x84A46BF0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@PB_W$1?get_map_variant_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46C20",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_map_variant_name@c_active_roster_squad_list_data_component",
+      "symbol": "?get_map_variant_name@c_active_roster_squad_list_data_component@@QBAPB_WXZ",
+      "rva": "0x84A46C68",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@PB_W$1?get_film_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46C98",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_film_name@c_active_roster_squad_list_data_component",
+      "symbol": "?get_film_name@c_active_roster_squad_list_data_component@@QBAPB_WXZ",
+      "rva": "0x84A46CE0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@_N$1?get_has_teams@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46D10",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_has_teams@c_active_roster_squad_list_data_component",
+      "symbol": "?get_has_teams@c_active_roster_squad_list_data_component@@QBA_NXZ",
+      "rva": "0x84A46D58",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@F$1?get_team_count@1@QBAFXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46D68",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_count@c_active_roster_squad_list_data_component",
+      "symbol": "?get_team_count@c_active_roster_squad_list_data_component@@QBAFXZ",
+      "rva": "0x84A46DB0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@F$1?get_target_score@1@QBAFXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46DC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_target_score@c_active_roster_squad_list_data_component",
+      "symbol": "?get_target_score@c_active_roster_squad_list_data_component@@QBAFXZ",
+      "rva": "0x84A46E08",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@F$1?get_current_score@1@QBAFXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46E18",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_current_score@c_active_roster_squad_list_data_component",
+      "symbol": "?get_current_score@c_active_roster_squad_list_data_component@@QBAFXZ",
+      "rva": "0x84A46E60",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@J$1?get_game_engine_timer_type@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46E70",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_game_engine_timer_type@c_active_roster_squad_list_data_component",
+      "symbol": "?get_game_engine_timer_type@c_active_roster_squad_list_data_component@@QBAJXZ",
+      "rva": "0x84A46EB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@J$1?get_game_engine_timer_seconds@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46EC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "get_game_engine_timer_seconds@c_active_roster_squad_list_data_component",
+      "symbol": "?get_game_engine_timer_seconds@c_active_roster_squad_list_data_component@@QBAJXZ",
+      "rva": "0x84A46F10",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_roster_squad_list_data_component@@_N$1?is_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A46F20",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "is_valid@c_active_roster_squad_list_data_component",
+      "symbol": "?is_valid@c_active_roster_squad_list_data_component@@QBA_NXZ",
+      "rva": "0x84A46F68",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "0c_active_roster_squad_list_data_component",
+      "symbol": "??0c_active_roster_squad_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84A46F78",
+      "size_bytes": 188,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_network_game_type",
+      "symbol": "??$cui_property_value_set@W4e_network_game_type@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_game_type@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A47038",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_network_session_quality",
+      "symbol": "??$cui_property_value_set@W4e_network_session_quality@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_session_quality@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A470C8",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_game_engine_type",
+      "symbol": "??$cui_property_value_set@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@@Z",
+      "rva": "0x84A47158",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_campaign_difficulty_level",
+      "symbol": "??$cui_property_value_set@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A471E8",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_network_session_quality",
+      "symbol": "??B?$c_enum_no_init@W4e_network_session_quality@@E$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_network_session_quality@@XZ",
+      "rva": "0x84A47278",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@F@Z",
+      "rva": "0x84A47288",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850574F0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85057590",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850575C0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850577A0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850577B8",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85057B38",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85057C68",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85057C80",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85057CF0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_active_roster_squad_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_active_roster_squad_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85057DB8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp"
+    }
+  ]
+}

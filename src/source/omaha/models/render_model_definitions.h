@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\geometry\geometry_definitions.h"
+#include "omaha\math\color_math.h"
 #include "omaha\math\real_math.h"
 #include "omaha\tag_files\tag_groups.h"
 
@@ -131,7 +132,19 @@ struct render_model_definition
             s_render_geometry render_geometry; // 0x64
         };
     };
+    union
+    {
     unsigned char unknown_100[0x24C - 0x100];
+        struct
+        {
+            unsigned char unknown_100_to_10C[0x10C - 0x100];
+            s_tag_block sky_sun_data;
+            unsigned char unknown_118_to_1D8[0x1D8 - 0x118];
+            vector4d vmf_constants[4];
+            vector3d sun_direction;
+            real_linear_rgb_color sun_color;
+        };
+    };
     s_tag_block default_node_orientations;
 };
 

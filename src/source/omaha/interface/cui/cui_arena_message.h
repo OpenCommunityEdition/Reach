@@ -59,6 +59,7 @@ public:
 class c_cui_arena_message_pipe : public c_cui_screen_pipe
 {
 public:
+    c_cui_arena_message_pipe(void);
     c_cui_arena_message_pipe(s_cui_arena_message_parameters const & parameters);
 
 private:

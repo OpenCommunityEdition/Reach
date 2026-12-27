@@ -1,0 +1,213 @@
+{
+  "cluster": "subscreen_slider_widget",
+  "description": "Wave 14/15 Batch 17 (1,000-Cluster Milestone!): source/omaha/interface/widgets/subscreen_slider_widget.cpp (28 funcs, 3116B .text)",
+  "tus": [
+    "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_object_component.h",
+    "src/source/omaha/interface/cui/cui_screen_widget.h",
+    "src/source/omaha/interface/cui/cui_widget.h",
+    "src/source/omaha/interface/cui/properties/cui_tag_reference_property.h",
+    "src/source/omaha/interface/widgets/subscreen_slider_widget.h",
+    "src/source/omaha/interface/widgets/subscreen_widget.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_subscreen_slider_widget",
+      "symbol": "??0c_subscreen_slider_widget@@QAA@XZ",
+      "rva": "0x84B95780",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "set_max_subscreen_count@c_subscreen_widget",
+      "symbol": "?set_max_subscreen_count@c_subscreen_widget@@QAAXJ@Z",
+      "rva": "0x84B95838",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "merged_84B95870",
+      "symbol": "merged_84B95870",
+      "rva": "0x84B95870",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "1c_subscreen_slider_widget",
+      "symbol": "??1c_subscreen_slider_widget@@UAA@XZ",
+      "rva": "0x84B958B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "set_initial_screen_reference@c_subscreen_slider_widget",
+      "symbol": "?set_initial_screen_reference@c_subscreen_slider_widget@@QAA_NPBUs_tag_reference@@@Z",
+      "rva": "0x84B958E0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "do_update@c_subscreen_slider_widget",
+      "symbol": "?do_update@c_subscreen_slider_widget@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B959E8",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "cui_screen_get_root_container",
+      "symbol": "?cui_screen_get_root_container@@YAPAVc_cui_container_widget@@PAVc_cui_screen_widget@@@Z",
+      "rva": "0x84B95C10",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "do_initialize@c_subscreen_slider_widget",
+      "symbol": "?do_initialize@c_subscreen_slider_widget@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B95CB0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "do_set_subscreen@c_subscreen_slider_widget",
+      "symbol": "?do_set_subscreen@c_subscreen_slider_widget@@MAAXPAVc_cui_screen_widget@@@Z",
+      "rva": "0x84B95D30",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_subscreen_slider_widget",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_subscreen_slider_widget@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B95E48",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@PBUs_tag_reference@@$1?get_initial_screen_reference@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B95E58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "get_initial_screen_reference@c_subscreen_slider_widget",
+      "symbol": "?get_initial_screen_reference@c_subscreen_slider_widget@@QBAPBUs_tag_reference@@XZ",
+      "rva": "0x84B95EA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_const_pointer@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_try_set_scalar_property_by_const_pointer@Vc_subscreen_slider_widget@@Us_tag_reference@@$1?set_initial_screen_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B95EB0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_initial_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B95F18",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "get_initial_transition_in_animation_name@c_subscreen_slider_widget",
+      "symbol": "?get_initial_transition_in_animation_name@c_subscreen_slider_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B95F68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?set_initial_transition_in_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B95FA0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "set_initial_transition_in_animation_name@c_subscreen_slider_widget",
+      "symbol": "?set_initial_transition_in_animation_name@c_subscreen_slider_widget@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B96010",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_left_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B96048",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "get_on_slide_left_animation_name@c_subscreen_slider_widget",
+      "symbol": "?get_on_slide_left_animation_name@c_subscreen_slider_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B96098",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?set_on_slide_left_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B960D0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "set_on_slide_left_animation_name@c_subscreen_slider_widget",
+      "symbol": "?set_on_slide_left_animation_name@c_subscreen_slider_widget@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B96140",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?get_on_slide_right_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B96178",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "get_on_slide_right_animation_name@c_subscreen_slider_widget",
+      "symbol": "?get_on_slide_right_animation_name@c_subscreen_slider_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B961C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_subscreen_slider_widget@@Vc_cui_string_id@@$1?set_on_slide_right_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B96200",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "set_on_slide_right_animation_name@c_subscreen_slider_widget",
+      "symbol": "?set_on_slide_right_animation_name@c_subscreen_slider_widget@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B96270",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_subscreen_slider_widget",
+      "symbol": "??$cui_component_create@Vc_subscreen_slider_widget@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B962A8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_subscreen_slider_widget",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_subscreen_slider_widget@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850E9EA8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_subscreen_slider_widget",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_subscreen_slider_widget@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850E9F30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/widgets/subscreen_slider_widget.cpp"
+    }
+  ]
+}

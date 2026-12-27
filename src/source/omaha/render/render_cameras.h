@@ -9,6 +9,7 @@
 #include "omaha\math\real_math.h"
 
 #include "omaha\render\camera_fx_settings.h"
+#include "omaha\rasterizer\rasterizer_projection.h"
 
 /* ---------- definitions */
 
@@ -111,6 +112,11 @@ public:
             bool m_stall_cpu_to_wait_for_gpu;
             unsigned char m_reserved_A21[3];
         };
+        struct
+        {
+            unsigned char m_reserved_000_projection[0x480];
+            s_rasterizer_projection m_rasterizer_projection;
+        };
     };
     float m_camera_move_distance;
     unsigned char m_reserved_A28[0x8];
@@ -143,6 +149,7 @@ class c_performance_throttles
 public:
     static s_performance_throttles * get_current_performance_throttles(void);
     static void update_current_performance_throttles(void);
+    static long get_active_player_window_count(void);
 };
 
 /* ---------- prototypes */

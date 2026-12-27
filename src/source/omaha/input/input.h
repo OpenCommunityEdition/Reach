@@ -54,6 +54,22 @@ enum e_input_key_code
 
 enum e_gamepad_button
 {
+    _gamepad_button_left_trigger = 0,
+    _gamepad_button_right_trigger = 1,
+    _gamepad_button_dpad_up = 2,
+    _gamepad_button_dpad_down = 3,
+    _gamepad_button_dpad_left = 4,
+    _gamepad_button_dpad_right = 5,
+    _gamepad_button_start = 6,
+    _gamepad_button_back = 7,
+    _gamepad_button_left_thumb = 8,
+    _gamepad_button_right_thumb = 9,
+    _gamepad_button_a = 10,
+    _gamepad_button_b = 11,
+    _gamepad_button_x = 12,
+    _gamepad_button_y = 13,
+    _gamepad_button_left_bumper = 14,
+    _gamepad_button_right_bumper = 15,
     k_gamepad_button_count = 16,
 };
 

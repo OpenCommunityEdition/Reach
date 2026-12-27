@@ -33,6 +33,11 @@ void user_interface_memory_set_aggressive(bool aggressive);
 
 /* ---------- public code */
 
+inline void *operator new(unsigned int size, char const *file, long line, e_ui_allocation_marker marker)
+{
+    return user_interface_malloc_tracked(size, file, line);
+}
+
 template<typename T>
 void ui_track_delete(T *object)
 {

@@ -625,6 +625,7 @@ extern euler_angles2d * euler_angles2d_from_vector3d(euler_angles2d * angles, ve
 extern bool valid_world_real_point3d(real_point3d const * point);
 
 extern vector4d * set_real_vector4d(vector4d * v, real i, real j, real k, real l);
+extern vector3d * vector3d_from_angle(vector3d * vector, real angle);
 
 
 extern bool accelerate_to_position(

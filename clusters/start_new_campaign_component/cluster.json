@@ -1,0 +1,176 @@
+{
+  "cluster": "start_new_campaign_component",
+  "description": "Wave 14/15 Batch 17 (1,000-Cluster Milestone!): source/omaha/interface/components/start_new_campaign_component.cpp (23 funcs, 3652B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/start_new_campaign_component.h",
+    "src/source/omaha/interface/gui_pregame_setup_manager.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/main/game_preferences.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_start_new_campaign_component",
+      "symbol": "??0c_start_new_campaign_component@@QAA@XZ",
+      "rva": "0x84B92A38",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "merged_84B92AA0",
+      "symbol": "merged_84B92AA0",
+      "rva": "0x84B92AA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "1c_start_new_campaign_component",
+      "symbol": "??1c_start_new_campaign_component@@UAA@XZ",
+      "rva": "0x84B92AE8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_start_new_campaign_component",
+      "symbol": "?do_handle_event@c_start_new_campaign_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B92B10",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_start_new_campaign_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_start_new_campaign_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B92CB8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_new_campaign_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_new_campaign_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_campaign_difficulty@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B92CC8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "get_campaign_difficulty@c_start_new_campaign_component",
+      "symbol": "?get_campaign_difficulty@c_start_new_campaign_component@@QBA?AV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B92D18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_start_new_campaign_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_start_new_campaign_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?set_campaign_difficulty@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B92D50",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "set_campaign_difficulty@c_start_new_campaign_component",
+      "symbol": "?set_campaign_difficulty@c_start_new_campaign_component@@QAAXV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B92DC0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_start_new_campaign_component",
+      "symbol": "??$cui_component_create@Vc_start_new_campaign_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B92DF8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_start_new_campaign_component",
+      "symbol": "??$cui_component_clone@Vc_start_new_campaign_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B92E58",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "0c_start_new_campaign_component",
+      "symbol": "??0c_start_new_campaign_component@@QAA@ABV0@@Z",
+      "rva": "0x84B92EC0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850E9120",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850E91C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850E91F0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850E93D0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850E93E8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850E9768",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850E9898",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850E98B0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850E9920",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_start_new_campaign_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_start_new_campaign_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850E99E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_start_new_campaign_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_start_new_campaign_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850E9A70",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/start_new_campaign_component.cpp"
+    }
+  ]
+}

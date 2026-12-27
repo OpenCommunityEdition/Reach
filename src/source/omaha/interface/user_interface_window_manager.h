@@ -11,6 +11,7 @@
 enum e_window_index
 {
     _player_window_first = 0,
+    k_number_of_player_windows = 4,
     _console_window = 4,
 
     k_number_of_render_windows = 6

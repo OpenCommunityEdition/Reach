@@ -45,4 +45,22 @@ extern bool cui_color_preset_get_team_bitmap_tint(
 
 /* ---------- public code */
 
+extern bool cui_color_preset_get_player_text_tint(
+    long color_index,
+    argb_color * out_color);
+
+extern bool cui_color_preset_get_player_bitmap_tint(
+    long color_index,
+    argb_color * out_color);
+
+extern bool cui_color_preset_get_team_text_tint(
+    c_game_variant const * variant,
+    long team_index,
+    argb_color * out_color);
+
+extern bool cui_color_preset_get_team_bitmap_tint(
+    c_game_variant const * variant,
+    long team_index,
+    argb_color * out_color);
+
 #endif // __CUI_COLOR_PRESET_H__

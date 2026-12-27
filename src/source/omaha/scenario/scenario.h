@@ -356,6 +356,11 @@ struct scenario
         };
         struct
         {
+            unsigned char pad_694_to_704[0x704 - 0x694];
+            s_tag_reference old_atmosphere_globals; // 0x704
+        };
+        struct
+        {
             unsigned char pad_694_to_724[0x724 - 0x694];
             s_tag_reference chocolate_mountain_settings; // 0x724
             s_tag_reference lightmap; // 0x734
@@ -447,7 +452,16 @@ struct s_scenario_sky_reference
 
 struct s_scenario_atmosphere_palette_entry
 {
+    union
+    {
     unsigned char pad_00[0x8];
+        struct
+        {
+            long name;
+            unsigned short old_atmosphere_index;
+            unsigned short pad_06;
+        };
+    };
     s_tag_reference atmosphere_definition;
 };
 

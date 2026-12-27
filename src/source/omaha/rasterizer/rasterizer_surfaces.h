@@ -97,6 +97,8 @@ public:
     static void set(long target_index, D3DSurface * surface, bool tiling_aware);
     static float get_alpha_multiplier(long target_index);
     static e_surface get_surface_accum_LDR(bool hdr);
+    static void set_surface_as_texture(long sampler_index, e_surface surface);
+    static void set_surface_as_vertex_texture(long sampler_index, e_surface surface);
 };
 
 /* ---------- prototypes */

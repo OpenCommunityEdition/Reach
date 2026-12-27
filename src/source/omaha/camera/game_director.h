@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\camera\director.h"
+#include "omaha\math\real_math.h"
 
 /* ---------- constants */
 
@@ -18,6 +19,10 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern bool game_director_get_player_cinematic_camera_position(long player_index, real_point3d * position, vector3d * forward);
+extern bool game_director_get_player_firefight_start_camera_position(long player_index, real_point3d * position, vector3d * forward);
+extern bool game_director_get_player_multiplayer_start_camera_position(long player_index, real_point3d * position, vector3d * forward);
 
 /* ---------- globals */
 

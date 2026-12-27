@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+struct s_cui_property_value;
+struct s_emblem_info;
+extern void cui_property_value_set(s_cui_property_value * property_value, s_emblem_info const & value);
+
 /* ---------- globals */
 
 /* ---------- public code */

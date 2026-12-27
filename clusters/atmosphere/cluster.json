@@ -1,0 +1,419 @@
+{
+  "cluster": "atmosphere",
+  "description": "Wave 14/15 Batch 17 (1,000-Cluster Milestone!): source/omaha/sky_atm/atmosphere.cpp (56 funcs, 12476B .text)",
+  "tus": [
+    "src/source/omaha/sky_atm/atmosphere.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/effects.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/memory/static_arrays.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_projection.h",
+    "src/source/omaha/rasterizer/rasterizer_shaders.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/scenario/scenario_dumplings.h",
+    "src/source/omaha/sky_atm/atmosphere.h",
+    "src/source/omaha/sky_atm/atmosphere_control.h",
+    "src/source/omaha/sky_atm/atmosphere_definition.h",
+    "src/source/omaha/sky_atm/atmosphere_globals.h",
+    "src/source/omaha/sky_atm/sky_atm_definitions.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "get_sun_constants_from_sky",
+      "symbol": "?get_sun_constants_from_sky@@YAXJPAUreal_linear_rgb_color@@PATvector3d@@@Z",
+      "rva": "0x82721C98",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_vmf_constants_from_sky",
+      "symbol": "?get_vmf_constants_from_sky@@YAXJPATvector4d@@@Z",
+      "rva": "0x82721E60",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_sun_parameters@c_atmosphere_fog_interface",
+      "symbol": "?get_sun_parameters@c_atmosphere_fog_interface@@CAXUs_cluster_reference@@PAUreal_linear_rgb_color@@PATvector3d@@@Z",
+      "rva": "0x82721F90",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "render_string",
+      "symbol": "?render_string@@YAXTreal_point2d@@PBDPBTargb_color@@@Z",
+      "rva": "0x82722018",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "render_debug_cluster_blend_info",
+      "symbol": "?render_debug_cluster_blend_info@@YAXXZ",
+      "rva": "0x827220E0",
+      "size_bytes": 1272,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "enable_atmosphere@c_atmosphere_fog_interface",
+      "symbol": "?enable_atmosphere@c_atmosphere_fog_interface@@SAXW4e_atmosphere_constants_type@@H@Z",
+      "rva": "0x827225D8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_cluster_weight_for_effects@c_atmosphere_fog_interface",
+      "symbol": "?get_cluster_weight_for_effects@c_atmosphere_fog_interface@@SAMUs_cluster_reference@@@Z",
+      "rva": "0x82722688",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "initialize_for_new_map@c_atmosphere_fog_interface",
+      "symbol": "?initialize_for_new_map@c_atmosphere_fog_interface@@SAXXZ",
+      "rva": "0x82722698",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "initialize_for_new_structure_bsp@c_atmosphere_fog_interface",
+      "symbol": "?initialize_for_new_structure_bsp@c_atmosphere_fog_interface@@SAXK@Z",
+      "rva": "0x827226D0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "change_pvs@c_atmosphere_fog_interface",
+      "symbol": "?change_pvs@c_atmosphere_fog_interface@@SAXPBUs_game_cluster_bit_vectors@@0_N@Z",
+      "rva": "0x82722738",
+      "size_bytes": 1060,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get@s_atmosphere_definition",
+      "symbol": "?get@s_atmosphere_definition@@SAPBU1@J@Z",
+      "rva": "0x82722B60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "0c_tag_index",
+      "symbol": "??0c_tag_index@@QAA@J@Z",
+      "rva": "0x82722B90",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "compute_scattering@c_atmosphere_fog_interface",
+      "symbol": "?compute_scattering@c_atmosphere_fog_interface@@SAXPBUs_atmosphere_parameters@@ABTreal_point3d@@1MPAUreal_linear_rgb_color@@2@Z",
+      "rva": "0x82722BB0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "render_screen_atm_fog@c_atmosphere_fog_interface",
+      "symbol": "?render_screen_atm_fog@c_atmosphere_fog_interface@@SAXW4e_atmosphere_fog_type@@@Z",
+      "rva": "0x82722C30",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "submit_default_atmosphere@c_atmosphere_fog_interface",
+      "symbol": "?submit_default_atmosphere@c_atmosphere_fog_interface@@SA?AW4e_atmosphere_fog_type@@W4e_atmosphere_constants_type@@@Z",
+      "rva": "0x82722F28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82722F58",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82722FF8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82723048",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x827230A8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82723198",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x827231B0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x827231C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x827231E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x827231F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82723208",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "sample_atmosphere@c_atmosphere_fog_interface",
+      "symbol": "?sample_atmosphere@c_atmosphere_fog_interface@@SAXUs_cluster_reference@@PBTreal_point3d@@PAUs_atmosphere_parameters@@@Z",
+      "rva": "0x82723240",
+      "size_bytes": 992,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "set_default_atmosphere@c_atmosphere_fog_interface",
+      "symbol": "?set_default_atmosphere@c_atmosphere_fog_interface@@SAPBUs_atmosphere_parameters@@PBU2@@Z",
+      "rva": "0x82723620",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "set_constants_internal@c_atmosphere_fog_interface",
+      "symbol": "?set_constants_internal@c_atmosphere_fog_interface@@SA?AW4e_atmosphere_fog_type@@PBUs_atmosphere_parameters@@W4e_atmosphere_constants_type@@@Z",
+      "rva": "0x82723648",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "set_screen_fog_LUT_constants_for_cheap_particles@c_atmosphere_fog_interface",
+      "symbol": "?set_screen_fog_LUT_constants_for_cheap_particles@c_atmosphere_fog_interface@@SAXPBUs_atmosphere_parameters@@@Z",
+      "rva": "0x82723810",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "set_screen_fog_LUT_constants@c_atmosphere_fog_interface",
+      "symbol": "?set_screen_fog_LUT_constants@c_atmosphere_fog_interface@@SAXPBUs_atmosphere_parameters@@@Z",
+      "rva": "0x82723848",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "scenario_fix_fog",
+      "symbol": "?scenario_fix_fog@@YAXPAPAD@Z",
+      "rva": "0x82723880",
+      "size_bytes": 2692,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_modifiable@s_atmosphere_definition",
+      "symbol": "?get_modifiable@s_atmosphere_definition@@SAPAU1@J@Z",
+      "rva": "0x82724308",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_modifiable@s_atmosphere_globals",
+      "symbol": "?get_modifiable@s_atmosphere_globals@@SAPAU1@J@Z",
+      "rva": "0x82724338",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "0?$c_big_flags@$0BA",
+      "symbol": "??0?$c_big_flags@$0BA@@@QAA@XZ",
+      "rva": "0x82724368",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "test@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?test@?$c_big_flags_typed_no_init@J$0BA@@@QBA_NJ@Z",
+      "rva": "0x82724398",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "set@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?set@?$c_big_flags_typed_no_init@J$0BA@@@QAAXJ_N@Z",
+      "rva": "0x82724448",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "0?$c_big_flags_typed@J$0BA",
+      "symbol": "??0?$c_big_flags_typed@J$0BA@@@QAA@XZ",
+      "rva": "0x827245C8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "$element@J@?$s_static_array@V?$c_big_flags_typed_no_init@J$0PP",
+      "symbol": "??$element@J@?$s_static_array@V?$c_big_flags_typed_no_init@J$0PP@@@$0BA@@@QBAABV?$c_big_flags_typed_no_init@J$0PP@@@J@Z",
+      "rva": "0x82724648",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "$?9Vc_tag_index",
+      "symbol": "??$?9Vc_tag_index@@@@YA_NABVc_tag_index@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x827246D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "clear@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?clear@?$c_big_flags_typed_no_init@J$0BA@@@QAAXXZ",
+      "rva": "0x82724710",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "is_clear@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?is_clear@?$c_big_flags_typed_no_init@J$0BA@@@QBA_NXZ",
+      "rva": "0x82724910",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?valid_bit@?$c_big_flags_typed_no_init@J$0BA@@@SA_NJ@Z",
+      "rva": "0x82724978",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "valid@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?valid@?$c_big_flags_typed_no_init@J$0BA@@@QBA_NXZ",
+      "rva": "0x827249C0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@V?$c_big_flags_typed_no_init@J$0PP",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_big_flags_typed_no_init@J$0PP@@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82724A58",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "$?8Vc_tag_index",
+      "symbol": "??$?8Vc_tag_index@@@@YA_NABVc_tag_index@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x82724A98",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0BA@@@KAKJ@Z",
+      "rva": "0x82724AF0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0BA@@@KAJJ@Z",
+      "rva": "0x82724B88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0BA@@@KAJJ@Z",
+      "rva": "0x82724B98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0BA@@@KAKXZ",
+      "rva": "0x82724BA8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0BA",
+      "symbol": "?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0BA@@@KAKJ@Z",
+      "rva": "0x82724BE8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "0s_atmosphere_parameters",
+      "symbol": "??0s_atmosphere_parameters@@QAA@_N@Z",
+      "rva": "0x82724C60",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84E8E8B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84E8E8E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84E8E918",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84E8E948",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    },
+    {
+      "name": "__E?g_disabled_atmosphere@c_atmosphere_fog_interface",
+      "symbol": "??__E?g_disabled_atmosphere@c_atmosphere_fog_interface@@2Us_atmosphere_parameters@@B@@YAXXZ",
+      "rva": "0x84E8E978",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/sky_atm/atmosphere.cpp"
+    }
+  ]
+}

@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+struct s_cui_property_value;
+union argb_color;
+extern void cui_property_value_set(s_cui_property_value * property_value, argb_color const & value);
+
 /* ---------- globals */
 
 /* ---------- public code */

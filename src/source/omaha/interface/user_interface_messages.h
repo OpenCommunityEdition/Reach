@@ -64,6 +64,13 @@ public:
         m_transition_type = transition_type;
     }
 
+    void set_focus_on_load_by_name(long list_name, long item_name, long item_value)
+    {
+        *reinterpret_cast<long *>(m_reserved_1C + 4) = list_name;
+        *reinterpret_cast<long *>(m_reserved_1C + 12) = item_name;
+        *reinterpret_cast<long *>(m_reserved_1C + 16) = item_value;
+    }
+
 private:
     e_screen_transition_type m_transition_type;
     unsigned char m_reserved_1C[0x20];

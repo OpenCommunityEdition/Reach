@@ -22,6 +22,8 @@ public:
     void update_cubemap_sample(float delta);
     void set_defaults(void);
 
+    friend class c_camera_space_cubemaps;
+
 private:
     struct s_sample
     {

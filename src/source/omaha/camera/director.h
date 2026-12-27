@@ -70,6 +70,7 @@ public:
 
 protected:
     e_controller_index get_controller_index(void) const;
+    void update_perspective(void);
     s_observer_command const * get_last_observer_command(void) const;
     bool player_switch_update(void);
     void player_switch_gui_create_or_update(void);
@@ -104,6 +105,10 @@ extern void director_get_position(enum e_output_user_index user_index, union rea
 enum e_director_perspective;
 
 extern void director_render(void);
+extern bool director_get_show_saved_film_control_pad(void);
+extern void director_set_show_saved_film_control_pad(bool show);
+extern void director_set_fade_timer(float timer);
+extern bool director_in_scripted_camera(void);
 
 extern void director_reset(void);
 extern e_director_perspective director_game_desired_perspective(long unit_index, e_seat_state * seat_state);

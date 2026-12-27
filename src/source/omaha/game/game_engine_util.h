@@ -40,6 +40,7 @@ enum e_game_engine_game_object
 
 enum e_weapon_addition_method;
 enum e_weapon_set;
+enum e_game_engine_round_condition;
 
 /* ---------- definitions */
 
@@ -77,6 +78,7 @@ extern void game_engine_get_scenario_string(long string_id, c_static_wchar_strin
 extern bool game_engine_point_within_disc(real_point3d const * point, real_point3d const * center, float radius, float lower_height, float upper_height);
 extern long player_get_composite_score(long player_index);
 extern void get_living_or_connecting_team_count(long * out_living_player_index, long * out_living_or_connecting_team_count, long * out_total_team_count);
+extern bool game_engine_round_condition_test(e_game_engine_round_condition condition);
 
 template<long k_maximum_count>
 void print_timer_seconds_to_string(long seconds, c_static_string<k_maximum_count> * string);

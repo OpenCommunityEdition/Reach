@@ -111,6 +111,7 @@ public:
     real distance_falloff;
     long unknown_28;
     s_tag_block atmosphere_settings;
+    s_tag_block underwater_settings;
 };
 
 /* ---------- prototypes */

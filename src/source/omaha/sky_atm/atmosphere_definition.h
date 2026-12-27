@@ -113,4 +113,14 @@ struct s_atmosphere_definition
 
 /* ---------- public code */
 
+inline s_atmosphere_definition const * s_atmosphere_definition::get(long tag_index)
+{
+    return static_cast<s_atmosphere_definition const *>(tag_get('fogg', tag_index));
+}
+
+inline s_atmosphere_definition * s_atmosphere_definition::get_modifiable(long tag_index)
+{
+    return static_cast<s_atmosphere_definition *>(tag_get('fogg', tag_index));
+}
+
 #endif // __ATMOSPHERE_DEFINITION_H__

@@ -38,6 +38,9 @@ struct s_game_cluster_bit_vectors
 
 extern void game_clusters_set(s_game_cluster_bit_vectors * clusters, struct s_cluster_reference cluster_reference, bool value);
 extern bool game_clusters_test(s_game_cluster_bit_vectors const * clusters, struct s_cluster_reference cluster_reference);
+extern void game_clusters_fill(s_game_cluster_bit_vectors * clusters, bool value);
+extern s_game_cluster_bit_vectors const * game_get_cluster_pvs(void);
+extern s_game_cluster_bit_vectors const * game_get_cluster_pvs_local(void);
 
 extern bool game_is_campaign(void);
 extern bool game_in_editor(void);

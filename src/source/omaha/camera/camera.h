@@ -106,6 +106,8 @@ extern bool camera_input_inhibited(e_controller_index controller_index);
 
 /* ---------- globals */
 
+extern char const * global_camera_mode_names[];
+
 /* ---------- public code */
 
 #endif // __CAMERA_H__

@@ -33,5 +33,10 @@ struct s_atmosphere_globals
 
 /* ---------- public code */
 
+inline s_atmosphere_globals * s_atmosphere_globals::get_modifiable(long tag_index)
+{
+    return static_cast<s_atmosphere_globals *>(tag_get('atgf', tag_index));
+}
+
 #endif // __ATMOSPHERE_GLOBALS_H__
 

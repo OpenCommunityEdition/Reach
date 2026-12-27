@@ -154,6 +154,7 @@ extern bool tag_rename(long tag_index, char const * name);
 extern long tag_new(unsigned long group_tag, char const * name);
 extern long tag_new_explicit(unsigned long group_tag, char const * name, unsigned long flags);
 extern bool tag_exists(unsigned long group_tag, char const * name);
+extern bool tag_save(long tag_index);
 extern bool tag_is_editing(long tag_index);
 extern void tag_reference_set(s_tag_reference * reference, unsigned long group_tag, char const * name);
 extern bool resolve_tag_reference(s_tag_reference * reference);
@@ -168,5 +169,10 @@ extern t_tag_progress_callback tag_set_progress_callback(t_tag_progress_callback
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_tag_index::c_tag_index(long index) :
+    m_index(index)
+{
+}
 
 #endif // __TAG_GROUPS_H__

@@ -8,6 +8,7 @@
 
 enum e_campaign_id;
 enum e_map_id;
+enum e_game_engine_type;
 enum e_language;
 struct s_file_last_modification_date;
 
@@ -20,6 +21,15 @@ struct s_gui_game_setup_storage
         e_campaign_id campaign_id;
         e_map_id map_id;
         bool is_valid(void) const;
+    };
+
+    class c_game_variant_settings
+    {
+    public:
+        void create_default_variant(e_game_engine_type game_engine_type);
+
+    private:
+        unsigned char m_data[0xF940];
     };
 
     s_gui_game_setup_storage(void);
@@ -57,6 +67,7 @@ extern bool global_preferences_set_matchmaking_hopper_id(unsigned short hopper_i
 
 extern bool global_preferences_get_last_game_setup(s_gui_game_setup_storage * out_setup);
 extern void global_preferences_set_last_game_setup(s_gui_game_setup_storage const * setup);
+extern void global_preferences_set_last_title_menu_item(long item_index);
 
 extern e_language global_preferences_get_last_font_language(void);
 extern void global_preferences_set_last_font_language(e_language language);

@@ -784,6 +784,27 @@ void c_big_flags_typed_no_init<t_enum, k_bit_count>::clear(void)
 }
 
 template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::set(t_enum bit, bool value)
+{
+    assert_tag_debug_untracked_jul_11_2011(2362, valid_bit(bit));
+    unsigned long chunk_value;
+    unsigned long result;
+    if (value)
+    {
+        chunk_value = m_storage[bit >> 5] | (1UL << (bit & 31));
+        m_storage[bit >> 5] = chunk_value;
+        result = chunk_value;
+    }
+    else
+    {
+        unsigned long cleared_chunk = m_storage[bit >> 5] & ~(1UL << (bit & 31));
+        m_storage[bit >> 5] = cleared_chunk;
+        result = cleared_chunk;
+    }
+    assert_tag_debug_untracked_jul_11_2011(2366, valid());
+}
+
+template<typename t_enum, long k_bit_count>
 bool c_big_flags_typed_no_init<t_enum, k_bit_count>::test(t_enum bit) const
 {
 #line 2353

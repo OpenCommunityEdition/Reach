@@ -99,4 +99,10 @@ inline c_cui_screen_manager::s_window const * c_cui_screen_manager::get_window(l
     return &m_windows[window_index];
 }
 
+inline bool c_cui_screen_manager::category_closing(e_window_index window_index, e_cui_screen_category category) const
+{
+    s_window const * window = get_window(window_index);
+    return window->m_closing_category_flags.test(category);
+}
+
 #endif // __CUI_SCREEN_MANAGER_H__

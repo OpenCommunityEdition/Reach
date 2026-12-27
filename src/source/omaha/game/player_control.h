@@ -210,6 +210,9 @@ extern void player_control_get_aiming_vector(e_output_user_index user_index, vec
 extern bool player_control_get_machinima_camera_use_old_controls(void);
 extern bool player_control_get_machinima_camera_enabled(void);
 
+extern bool player_control_get_machinima_camera_use_old_controls(void);
+extern bool player_control_get_machinima_camera_enabled(void);
+
 /* ---------- public code */
 
 #endif // __PLAYER_CONTROL_H__

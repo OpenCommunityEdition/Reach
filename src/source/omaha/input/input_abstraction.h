@@ -31,6 +31,11 @@ enum e_abstract_gamepad_button
     _button_lean_left = 15,
     _button_start = 11,
     _button_scope_zoom = 14,
+    _button_action_weapon_secondary = 4,
+    _button_melee_attack = 5,
+    _button_left_bumper = 8,
+    _button_right_bumper = 9,
+    _button_saved_film_control_pad = 12,
     k_abstract_gamepad_button_count = 16
 };
 

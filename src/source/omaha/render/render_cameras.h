@@ -9,7 +9,6 @@
 #include "omaha\math\real_math.h"
 
 #include "omaha\render\camera_fx_settings.h"
-#include "omaha\rasterizer\rasterizer_projection.h"
 
 /* ---------- definitions */
 
@@ -111,11 +110,6 @@ public:
             unsigned char m_reserved_398[0xA20 - 0x398];
             bool m_stall_cpu_to_wait_for_gpu;
             unsigned char m_reserved_A21[3];
-        };
-        struct
-        {
-            unsigned char m_reserved_000_projection[0x480];
-            s_rasterizer_projection m_rasterizer_projection;
         };
     };
     float m_camera_move_distance;

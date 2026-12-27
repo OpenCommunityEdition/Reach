@@ -5392,5 +5392,56 @@
     "unique_bodies": 17126,
     "commit_sha": "7ce634d24fee1781b1e76048c1350926d17d2eb5",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-27",
+    "timestamp_utc": "2026-12-27T20:44:31.690573+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_27",
+    "clusters": [
+      "content_overlapped_tasks",
+      "content_test",
+      "emblem_widget",
+      "havok_blam_memory_system",
+      "file_manager_delete_component",
+      "cui_story"
+    ],
+    "allowed_files": [
+      "src/source/omaha/saved_games/content/content_overlapped_tasks.cpp",
+      "src/source/omaha/saved_games/content/content_test.cpp",
+      "src/source/omaha/interface/components/emblem_widget.cpp",
+      "src/source/omaha/physics/havok_blam_memory_system.cpp",
+      "src/source/interfacelib/file_manager_delete_component.cpp",
+      "src/source/omaha/interface/cui/cui_story.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (38327/38327 BYTE_MATCH, 17246 unique bodies, 7,525,428 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/file_manager_delete_component.cpp",
+      "src/source/omaha/interface/components/emblem_widget.cpp",
+      "src/source/omaha/interface/cui/cui_story.cpp",
+      "src/source/omaha/physics/havok_blam_memory_system.cpp",
+      "src/source/omaha/saved_games/content/content_overlapped_tasks.cpp",
+      "src/source/omaha/saved_games/content/content_test.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 165089,
+    "usage": {
+      "input_tokens": 76737,
+      "output_tokens": 31156,
+      "thinking_tokens": 620,
+      "cache_read_tokens": 87601,
+      "total_tokens": 107893
+    },
+    "conversation_id": "85746176-ea07-40dd-9e3e-cb954b6f7618",
+    "baseline_verified_text_bytes": 7472400,
+    "after_verified_text_bytes": 7525428,
+    "net_new_verified_text_bytes": 53028,
+    "unique_bodies": 17246,
+    "commit_sha": "7d02754099bb3108e3a497c268db6ec1509578d8",
+    "worktree_cleaned": true
   }
 ]

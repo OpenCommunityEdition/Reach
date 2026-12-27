@@ -4638,5 +4638,67 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave15-batch-15-r3",
+    "timestamp_utc": "2026-12-27T06:10:52.433872+00:00",
+    "worker": "agy",
+    "cluster": "wave15_batch_15",
+    "clusters": [
+      "observer_director",
+      "active_transfer_data_component",
+      "render_error_report",
+      "tag_copy_paste",
+      "gui_location_manager",
+      "pgcr_pipe_component",
+      "content_item_data_component_base",
+      "animation_state_container_widget",
+      "active_skulls_list_data_component",
+      "cubemap"
+    ],
+    "allowed_files": [
+      "src/source/omaha/camera/observer_director.cpp",
+      "src/source/interfacelib/active_transfer_data_component.cpp",
+      "src/source/omaha/render/render_error_report.cpp",
+      "src/source/omaha/tag_files/tag_copy_paste.cpp",
+      "src/source/omaha/interface/gui_location_manager.cpp",
+      "src/source/omaha/interface/components/pgcr_pipe_component.cpp",
+      "src/source/omaha/interface/components/content_item_data_component_base.cpp",
+      "src/source/interfacelib/animation_state_container_widget.cpp",
+      "src/source/interfacelib/active_skulls_list_data_component.cpp",
+      "src/source/omaha/cubemaps/cubemap.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (33200/33200 BYTE_MATCH, 15618 unique bodies, 6,626,672 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/active_skulls_list_data_component.cpp",
+      "src/source/interfacelib/active_transfer_data_component.cpp",
+      "src/source/interfacelib/animation_state_container_widget.cpp",
+      "src/source/omaha/camera/observer_director.cpp",
+      "src/source/omaha/interface/components/content_item_data_component_base.cpp",
+      "src/source/omaha/interface/components/pgcr_pipe_component.cpp",
+      "src/source/omaha/interface/gui_location_manager.cpp",
+      "src/source/omaha/render/render_error_report.cpp",
+      "src/source/omaha/tag_files/tag_copy_paste.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 226324,
+    "usage": {
+      "input_tokens": 132245,
+      "output_tokens": 41858,
+      "thinking_tokens": 3212,
+      "cache_read_tokens": 143467,
+      "total_tokens": 174103
+    },
+    "conversation_id": "a7024537-6fde-4044-9344-9e7fe01840fc",
+    "baseline_verified_text_bytes": 6572952,
+    "after_verified_text_bytes": 6626672,
+    "net_new_verified_text_bytes": 53720,
+    "unique_bodies": 15618,
+    "commit_sha": "c64847e4aa51ca60ba82646f811b0fb9169af74a",
+    "worktree_cleaned": true
   }
 ]

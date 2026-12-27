@@ -2,7 +2,20 @@
 
 #include "omaha\interface\components\event_handler_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_property_editor.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_sound.h"
+#include "omaha\tag_files\string_ids.h"
+
 /* ---------- constants */
+
+static char const k_event_handler_component_file[] =
+    "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\event_handler_component.cpp";
 
 /* ---------- definitions */
 
@@ -10,151 +23,163 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_event_handler_component_properties[] =
+{
+    {
+        { 0x000E01FF, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_event_handler_component, bool, &c_event_handler_component::is_enabled>,
+        cui_set_scalar_property_by_value<c_event_handler_component, bool, &c_event_handler_component::set_enabled>,
+    },
+    {
+        { 0x000E0613, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_event_handler_component, bool, &c_event_handler_component::get_suppress_default_sound>,
+        cui_set_scalar_property_by_value<c_event_handler_component, bool, &c_event_handler_component::set_suppress_default_sound>,
+    },
+    {
+        { 0x000E0206, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_event_handler_component, c_event_component *, &c_event_handler_component::get_event>,
+        cui_set_scalar_property_by_value<c_event_handler_component, c_event_component *, &c_event_handler_component::set_event>,
+    },
+    {
+        { 0x000E062E, _cui_property_type_string_id, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_event_handler_component, c_cui_string_id, &c_event_handler_component::get_test_event_name>,
+        cui_set_scalar_property_by_value<c_event_handler_component, c_cui_string_id, &c_event_handler_component::set_test_event_name>,
+    },
+    {
+        { 0x000E020A, _cui_property_type_tag_reference, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_out_pointer<c_event_handler_component, s_tag_reference, &c_event_handler_component::get_sound_reference>,
+        cui_try_set_scalar_property_by_const_pointer<c_event_handler_component, s_tag_reference, &c_event_handler_component::set_sound_reference>,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_event_handler_component>::g_instance(
+    g_event_handler_component_properties,
+    NUMBEROF(g_event_handler_component_properties));
+
 /* ---------- public code */
 
+c_event_handler_component::c_event_handler_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_event_handler_component>::get(),
+        c_cui_class_property_table<c_event_handler_component>::get_instance()),
+    m_suppress_default_sound(false),
+    m_enabled(true),
+    m_event(NULL),
+    m_test_event_name(NONE)
+{
+    tag_reference_initialize(&m_sound_reference);
+}
+
+c_event_handler_component::c_event_handler_component(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_cui_object_component(description, property_table),
+    m_suppress_default_sound(false),
+    m_enabled(true),
+    m_event(NULL),
+    m_test_event_name(NONE)
+{
+    tag_reference_initialize(&m_sound_reference);
+}
+
+c_event_handler_component::c_event_handler_component(c_event_handler_component const & other) :
+    c_cui_object_component(other),
+    m_suppress_default_sound(other.m_suppress_default_sound),
+    m_enabled(other.m_enabled),
+    m_event(NULL),
+    m_test_event_name(other.m_test_event_name)
+{
+    tag_reference_initialize(&m_sound_reference);
+}
+
+void c_event_handler_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (event_valid())
+    {
+        if (test_event())
+        {
+            if (m_enabled)
+            {
+                do_handle_event(update_context, m_event);
+                c_input_event_component * input_event = cui_dynamic_cast<c_input_event_component *>(m_event);
+                if (input_event != NULL && !input_event->is_consumed())
+                {
+                    if (m_sound_reference.index != NONE)
+                    {
+                        user_interface_play_sound(m_sound_reference.index);
+                    }
+                    else if (!m_suppress_default_sound)
+                    {
+                        user_interface_play_input_event_sound(
+                            input_event->get_event_type(),
+                            input_event->get_controller_component(),
+                            NONE);
+                    }
+                    input_event->set_consumed(true);
+                }
+                else
+                {
+                    user_interface_play_sound(m_sound_reference.index);
+                }
+                generate_event(
+                    _event_status,
+                    "cui:event_handler_component: \"%s\" handled event \"%s\"",
+                    string_id_get_string_const(get_name()),
+                    string_id_get_string_const(m_event->get_event_name()));
+                m_event = NULL;
+            }
+            else
+            {
+                generate_event(
+                    _event_status,
+                    "cui:event_handler_component: \"%s\" disabled; ignoring event \"%s\"",
+                    string_id_get_string_const(get_name()),
+                    string_id_get_string_const(m_event->get_event_name()));
+            }
+        }
+        else
+        {
+            generate_event(
+                _event_status,
+                "cui:event_handler_component: \"%s\" ignoring event \"%s\"",
+                string_id_get_string_const(get_name()),
+                string_id_get_string_const(m_event->get_event_name()));
+        }
+    }
+}
+
+void c_event_handler_component::get_sound_reference(s_tag_reference * out_sound_reference) const
+{
+    assert_decomp(out_sound_reference, k_event_handler_component_file, 204);
+    *out_sound_reference = m_sound_reference;
+}
+
+bool c_event_handler_component::set_sound_reference(s_tag_reference const * sound_reference)
+{
+    assert_decomp(sound_reference, k_event_handler_component_file, 214);
+    bool result = false;
+    if (sound_reference != NULL)
+    {
+        static unsigned long const k_valid_sound_groups[] = { 'snd!', 'scmb' };
+        if (cui_tag_reference_one_of(
+            get_name(),
+            "c_event_handler_component::set_sound_reference",
+            sound_reference,
+            k_valid_sound_groups,
+            NUMBEROF(k_valid_sound_groups)))
+        {
+            m_sound_reference = *sound_reference;
+            result = true;
+        }
+    }
+    return result;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_event_handler_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_event_handler_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_event_handler_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_event_handler_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_event_handler_component::c_event_handler_component(void);
-// merged_84BC6488;
-// protected: c_event_handler_component::c_event_handler_component(struct s_cui_component_description const *, class c_cui_object_property_table *);
-// protected: c_event_handler_component::c_event_handler_component(class c_event_handler_component const &);
-// protected: virtual void c_event_handler_component::do_update(class c_cui_update_context *);
-// public: void c_event_handler_component::get_sound_reference(struct s_tag_reference *) const;
-// public: bool c_event_handler_component::set_sound_reference(struct s_tag_reference const *);
-// bool cui_get_scalar_property_by_return_value<class c_event_handler_component, bool, bool & (c_event_handler_component::is_enabled::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_event_handler_component, bool, void & (c_event_handler_component::set_enabled::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_event_handler_component::set_enabled(bool);
-// bool cui_get_scalar_property_by_return_value<class c_event_handler_component, bool, bool & (c_event_handler_component::get_suppress_default_sound::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_event_handler_component::get_suppress_default_sound(void) const;
-// bool cui_set_scalar_property_by_value<class c_event_handler_component, bool, void & (c_event_handler_component::set_suppress_default_sound::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_event_handler_component::set_suppress_default_sound(bool);
-// bool cui_get_scalar_property_by_return_value<class c_event_handler_component, class c_event_component *, class c_event_component *& (c_event_handler_component::get_event::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_event_handler_component, class c_event_component *, void & (c_event_handler_component::set_event::*)(class c_event_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_event_handler_component::set_event(class c_event_component *);
-// ??$cui_get_scalar_property_by_return_value@Vc_event_handler_component@@Vc_cui_string_id@@$1?get_test_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_event_handler_component::get_test_event_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_event_handler_component, class c_cui_string_id, void & (c_event_handler_component::set_test_event_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_event_handler_component::set_test_event_name(class c_cui_string_id);
-// bool cui_get_scalar_property_by_out_pointer<class c_event_handler_component, struct s_tag_reference, void & (c_event_handler_component::get_sound_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_set_scalar_property_by_const_pointer<class c_event_handler_component, struct s_tag_reference, bool & (c_event_handler_component::set_sound_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *);
-
-//public: c_event_handler_component::c_event_handler_component(void)
-//{
-//    mangled_ppc("??0c_event_handler_component@@QAA@XZ");
-//};
-
-//merged_84BC6488
-//{
-//    mangled_ppc("merged_84BC6488");
-//};
-
-//protected: c_event_handler_component::c_event_handler_component(struct s_cui_component_description const *, class c_cui_object_property_table *)
-//{
-//    mangled_ppc("??0c_event_handler_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z");
-//};
-
-//protected: c_event_handler_component::c_event_handler_component(class c_event_handler_component const &)
-//{
-//    mangled_ppc("??0c_event_handler_component@@IAA@ABV0@@Z");
-//};
-
-//protected: virtual void c_event_handler_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_event_handler_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: void c_event_handler_component::get_sound_reference(struct s_tag_reference *) const
-//{
-//    mangled_ppc("?get_sound_reference@c_event_handler_component@@QBAXPAUs_tag_reference@@@Z");
-//};
-
-//public: bool c_event_handler_component::set_sound_reference(struct s_tag_reference const *)
-//{
-//    mangled_ppc("?set_sound_reference@c_event_handler_component@@QAA_NPBUs_tag_reference@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_event_handler_component, bool, bool & (c_event_handler_component::is_enabled::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_event_handler_component@@_N$1?is_enabled@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_event_handler_component, bool, void & (c_event_handler_component::set_enabled::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_event_handler_component@@_N$1?set_enabled@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_event_handler_component::set_enabled(bool)
-//{
-//    mangled_ppc("?set_enabled@c_event_handler_component@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_event_handler_component, bool, bool & (c_event_handler_component::get_suppress_default_sound::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_event_handler_component@@_N$1?get_suppress_default_sound@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_event_handler_component::get_suppress_default_sound(void) const
-//{
-//    mangled_ppc("?get_suppress_default_sound@c_event_handler_component@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_event_handler_component, bool, void & (c_event_handler_component::set_suppress_default_sound::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_event_handler_component@@_N$1?set_suppress_default_sound@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_event_handler_component::set_suppress_default_sound(bool)
-//{
-//    mangled_ppc("?set_suppress_default_sound@c_event_handler_component@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_event_handler_component, class c_event_component *, class c_event_component *& (c_event_handler_component::get_event::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_event_handler_component@@PAVc_event_component@@$1?get_event@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_event_handler_component, class c_event_component *, void & (c_event_handler_component::set_event::*)(class c_event_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_event_handler_component@@PAVc_event_component@@$1?set_event@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_event_handler_component::set_event(class c_event_component *)
-//{
-//    mangled_ppc("?set_event@c_event_handler_component@@QAAXPAVc_event_component@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_event_handler_component@@Vc_cui_string_id@@$1?get_test_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_event_handler_component@@Vc_cui_string_id@@$1?get_test_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_event_handler_component::get_test_event_name(void) const
-//{
-//    mangled_ppc("?get_test_event_name@c_event_handler_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_event_handler_component, class c_cui_string_id, void & (c_event_handler_component::set_test_event_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_event_handler_component@@Vc_cui_string_id@@$1?set_test_event_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_event_handler_component::set_test_event_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_test_event_name@c_event_handler_component@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_event_handler_component, struct s_tag_reference, void & (c_event_handler_component::get_sound_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_event_handler_component@@Us_tag_reference@@$1?get_sound_reference@1@QBAXPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_const_pointer<class c_event_handler_component, struct s_tag_reference, bool & (c_event_handler_component::set_sound_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_const_pointer@Vc_event_handler_component@@Us_tag_reference@@$1?set_sound_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-

@@ -2,7 +2,30 @@
 
 #include "omaha\interface\gui_screens\start_menu\gui_screen_start_menu.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\players.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\cui\cui_component.h"
+#include "omaha\interface\cui\cui_definitions.h"
+#include "omaha\interface\cui\cui_screen_manager.h"
+#include "omaha\interface\cui\cui_screen_widget.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_messages.h"
+#include "omaha\simulation\simulation.h"
+#include "omaha\tag_files\string_ids.h"
+
 /* ---------- constants */
+
+enum
+{
+    _string_id_gui_start_menu = 0x00020090,
+};
+
+#ifndef STRING_ID
+#define STRING_ID(group, name) _string_id_##group##_##name
+#endif
 
 /* ---------- definitions */
 
@@ -12,50 +35,95 @@
 
 /* ---------- public code */
 
+bool c_start_menu_screen_widget::handle_global_start_button_press(c_controller_input_message const * message)
+{
+    bool handled = false;
+    if (message->get_event_type() == _event_type_button_press && message->get_component() == _controller_component_button_start)
+    {
+        c_controller_interface const * controller = controller_get(message->get_controller());
+        if (simulation_starting_up())
+        {
+            generate_event(_event_status, "ui:start_menu: Can't show start menu -- simulation starting up.");
+        }
+        else if (!controller->in_use() || controller->get_output_user_index() == NONE)
+        {
+            generate_event(_event_error, "ui:start_menu: controller not in use.");
+        }
+        else
+        {
+            c_controller_interface const * controller = controller_get(message->get_controller());
+            s_player_identifier target_player_id;
+            controller->get_player_identifier(&target_player_id);
+            unsigned __int64 target_player_xuid = controller->get_player_xuid();
+            handled = load_start_menu(message->get_controller(), &target_player_id, &target_player_xuid, NULL, NULL, 0);
+        }
+    }
+    return handled;
+}
+
+bool c_start_menu_screen_widget::load_start_menu(
+    e_controller_index controller_index,
+    s_player_identifier const * target_player_identifier,
+    unsigned __int64 const * target_player_xuid,
+    s_service_record const * service_record,
+    s_start_menu_breadcrumb const * initial_breadcrumbs,
+    long initial_breadcrumb_count)
+{
+    return load_start_menu_internal(
+        controller_index,
+        target_player_identifier,
+        target_player_xuid,
+        service_record,
+        initial_breadcrumbs,
+        initial_breadcrumb_count,
+        false,
+        true);
+}
+
+void c_start_menu_screen_widget::close_start_menu(void)
+{
+    c_cui_screen_manager * screen_manager = cui_screen_manager_get();
+    screen_manager->close_all_in_category(_cui_screen_category_start_menu);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static bool c_start_menu_screen_widget::handle_global_start_button_press(class c_controller_input_message const *);
-// public: static bool c_start_menu_screen_widget::load_start_menu(enum e_controller_index, struct s_player_identifier const *, unsigned __int64const *, struct s_service_record const *, struct s_start_menu_breadcrumb const *, long);
-// public: static void c_start_menu_screen_widget::close_start_menu(void);
-// private: static bool c_start_menu_screen_widget::load_start_menu_internal(enum e_controller_index, struct s_player_identifier const *, unsigned __int64const *, struct s_service_record const *, struct s_start_menu_breadcrumb const *, long, bool, bool);
-// public: bool c_enum_no_init<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>::operator==(enum e_controller_index) const;
-// public: enum e_event_type c_controller_input_message::get_event_type(void) const;
-// public: enum e_controller_component c_controller_input_message::get_component(void) const;
-
-//public: static bool c_start_menu_screen_widget::handle_global_start_button_press(class c_controller_input_message const *)
-//{
-//    mangled_ppc("?handle_global_start_button_press@c_start_menu_screen_widget@@SA_NPBVc_controller_input_message@@@Z");
-//};
-
-//public: static bool c_start_menu_screen_widget::load_start_menu(enum e_controller_index, struct s_player_identifier const *, unsigned __int64const *, struct s_service_record const *, struct s_start_menu_breadcrumb const *, long)
-//{
-//    mangled_ppc("?load_start_menu@c_start_menu_screen_widget@@SA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record@@PBUs_start_menu_breadcrumb@@J@Z");
-//};
-
-//public: static void c_start_menu_screen_widget::close_start_menu(void)
-//{
-//    mangled_ppc("?close_start_menu@c_start_menu_screen_widget@@SAXXZ");
-//};
-
-//private: static bool c_start_menu_screen_widget::load_start_menu_internal(enum e_controller_index, struct s_player_identifier const *, unsigned __int64const *, struct s_service_record const *, struct s_start_menu_breadcrumb const *, long, bool, bool)
-//{
-//    mangled_ppc("?load_start_menu_internal@c_start_menu_screen_widget@@CA_NW4e_controller_index@@PBUs_player_identifier@@PB_KPBUs_service_record@@PBUs_start_menu_breadcrumb@@J_N5@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>::operator==(enum e_controller_index) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@QBA_NW4e_controller_index@@@Z");
-//};
-
-//public: enum e_event_type c_controller_input_message::get_event_type(void) const
-//{
-//    mangled_ppc("?get_event_type@c_controller_input_message@@QBA?AW4e_event_type@@XZ");
-//};
-
-//public: enum e_controller_component c_controller_input_message::get_component(void) const
-//{
-//    mangled_ppc("?get_component@c_controller_input_message@@QBA?AW4e_controller_component@@XZ");
-//};
-
+bool c_start_menu_screen_widget::load_start_menu_internal(
+    e_controller_index controller_index,
+    s_player_identifier const * target_player_identifier,
+    unsigned __int64 const * target_player_xuid,
+    s_service_record const * service_record,
+    s_start_menu_breadcrumb const * initial_breadcrumbs,
+    long initial_breadcrumb_count,
+    bool load_even_if_already_present,
+    bool show_transition)
+{
+    bool handled = false;
+    if (!get_alpha_is_locked_down())
+    {
+        c_cui_screen_manager * screen_manager = cui_screen_manager_get();
+        c_cui_screen_widget * start_menu_screen = screen_manager->get_active_in_category(_console_window, _cui_screen_category_start_menu);
+        bool current_users_start_menu_already_active = start_menu_screen != NULL && start_menu_screen->get_controller_index() == controller_index;
+        if (!current_users_start_menu_already_active || load_even_if_already_present)
+        {
+            if (start_menu_screen != NULL)
+            {
+                start_menu_screen->close();
+                start_menu_screen = NULL;
+            }
+            start_menu_screen = screen_manager->load_and_add_by_name(_console_window, STRING_ID(gui, start_menu), k_cui_default_theme);
+            if (start_menu_screen != NULL)
+            {
+                c_cui_update_context update_context(screen_manager->get_milliseconds(), screen_manager, start_menu_screen);
+                screen_manager->close_all_in_category(_cui_screen_category_pause_overlay);
+                start_menu_screen->set_controller_index_input(controller_index, true);
+                start_menu_screen->pre_update(&update_context);
+                start_menu_screen->update(&update_context);
+                start_menu_screen->initialize(&update_context);
+                start_menu_screen->transition_in();
+            }
+            handled = true;
+        }
+    }
+    return handled;
+}

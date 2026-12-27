@@ -7452,6 +7452,46 @@
       "size_bytes": 46936,
       "oracle_verdict": "BLOCKED",
       "reason": "Parked at fc08b4c5: oracle @@W3 blocker resolved by aeeb4c35 (330/330 extents resolve), now blocked on parked single_tag_file_backend.cpp (29 calls), monolithic_tag_file_index.cpp (13 calls), scatter_read_stream.cpp (8 calls), and 40/87 missing class definitions in live Reach/src headers."
+    },
+    {
+      "tu_file": "src/source/omaha/sound/platform_sound_effect_definitions.cpp",
+      "category": "frozen_splits_bss_boundary",
+      "matched_without_blocker": "54/55 BYTE_MATCH (3,008/3,064B)",
+      "blocked_function": "??__Esound_effect_playback_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FC1430",
+      "size_bytes": 56,
+      "oracle_verdict": "UNMATCHED (splits.txt .bss starts 0x24B past unnamed static BSS structs)",
+      "reason": "Parked at 856b404c: 0 opcode/reg diffs; splits.txt starts TU .bss at 0x8647D1AC (0x24B past static lbl_8647D188 0x1C + lbl_8647D1A4 0x08). Probe preserved in SCRATCH/w15/platform_sound_effect_definitions/."
+    },
+    {
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "27/34 BYTE_MATCH (9,100/13,336B)",
+      "blocked_function": "__stvx leaf extent + c_quantized_orientation::decompress + 5 /Od slot swaps",
+      "rva": "0x832A0658",
+      "size_bytes": 4236,
+      "oracle_verdict": "UNMATCHED",
+      "reason": "Parked at 856b404c: __stvx @ 0x832A0658 fails bounded_leaf_extent; decompress (112 vs 104B) + 5 exact-size /Od slot diffs. Probe preserved in SCRATCH/w15/pose_blend_channel/."
+    },
+    {
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp",
+      "category": "frozen_oracle_limitation",
+      "matched_without_blocker": "257/274 BYTE_MATCH (23,612B matched)",
+      "blocked_function": "3 .pdata-less pack leaves + 2 effect_globals.h 3QB/3PB + 12 slot/init diffs",
+      "rva": "0x826B5D90 / 0x826B6108 / 0x826B6498",
+      "size_bytes": 11972,
+      "oracle_verdict": "UNMATCHED",
+      "reason": "Parked at 856b404c: 3 .pdata-less pack leaves fail bounded_leaf_extent, 2 funcs hit effect_globals.h 3QB vs 3PB only, 12 remaining slot/init diffs. Probe preserved in SCRATCH/w15/beam_gpu/."
+    },
+    {
+      "tu_file": "src/source/omaha/math/real_math.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "148/206 BYTE_MATCH (39,092B matched, up from 59/206)",
+      "blocked_function": "10 NEAR_MATCH + 48 UNMATCHED + matrix4x3_three_bone_ik_adjust_matrices",
+      "rva": "0x82D69170",
+      "size_bytes": 0,
+      "oracle_verdict": "PARTIAL",
+      "reason": "Parked at 856b404c: lifted from 59/206 (4.2KB) to 148/206 (39.1KB) using cached Hex-Rays pseudocode; remaining 58 involve fsel/slot/splits diffs. Probe preserved in SCRATCH/w15/real_math/."
     }
   ],
   "sprint_clusters": [

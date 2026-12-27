@@ -1,0 +1,116 @@
+{
+  "cluster": "screen_shader",
+  "description": "Wave 14/15 Batch 14: source/blamlib/screen_shader.cpp (14 funcs, 2624B .text)",
+  "tus": [
+    "src/source/blamlib/screen_shader.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/screen_shader.h",
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/rasterizer/rasterizer_profile.h",
+    "src/source/omaha/render/render.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/render_methods/render_method_submit.h",
+    "src/source/omaha/render_methods/render_method_types.h"
+  ],
+  "functions": [
+    {
+      "name": "debug_screen_shaders",
+      "symbol": "?debug_screen_shaders@@YAXPAUs_screen_effect_shader_sample_result@@@Z",
+      "rva": "0x8302A1C0",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "get@c_render_method_shader_screen",
+      "symbol": "?get@c_render_method_shader_screen@@SAPBV1@J@Z",
+      "rva": "0x8302A328",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "render_screen_shaders",
+      "symbol": "?render_screen_shaders@@YAXPAUs_screen_effect_shader_sample_result@@JW4e_surface@@1PBTreal_rectangle2d@@@Z",
+      "rva": "0x8302A358",
+      "size_bytes": 1220,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "screen_shader_context_function_callback",
+      "symbol": "?screen_shader_context_function_callback@@YAMJJJ@Z",
+      "rva": "0x8302A820",
+      "size_bytes": 260,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x8302A928",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x8302A9C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x8302AA18",
+      "size_bytes": 92,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x8302AA78",
+      "size_bytes": 240,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x8302AB68",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x8302AB80",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x8302AB98",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x8302ABB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x8302ABC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x8302ABD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/screen_shader.cpp"
+    }
+  ]
+}

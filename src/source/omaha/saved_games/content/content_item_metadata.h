@@ -171,6 +171,7 @@ class c_content_item_metadata :
 {
 public:
     c_content_item_metadata(void);
+    c_content_item_metadata & operator=(s_content_item_metadata const & rhs);
 };
 
 #pragma pack(pop)
@@ -245,6 +246,12 @@ inline bool operator==(s_content_item_multiplayer_metadata const & lhs, s_conten
 inline bool operator==(s_content_item_forge_metadata const & lhs, s_content_item_forge_metadata const & rhs)
 {
     return true;
+}
+
+inline c_content_item_metadata & c_content_item_metadata::operator=(s_content_item_metadata const & rhs)
+{
+    *static_cast<s_content_item_metadata *>(this) = rhs;
+    return *this;
 }
 
 #endif // __CONTENT_ITEM_METADATA_H__

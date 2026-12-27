@@ -4,7 +4,10 @@
 
 /* ---------- headers */
 
+#include <xtl.h>
+#include <pix.h>
 #include "omaha\profiler\profiler_stopwatch.h"
+#include "omaha\render\views\render_view.h"
 
 /* ---------- constants */
 
@@ -138,5 +141,17 @@ extern c_rasterizer_profile_globals g_rasterizer_profile_globals;
 extern unsigned long g_rasterizer_profile_pix_colors[k_rasterizer_profile_element_count];
 
 /* ---------- public code */
+
+#define RASTERIZER_PIX_BEGIN_EVENT(color, name) \
+    if (render_debug_pix_events) \
+    { \
+        PIXBeginNamedEvent(color, name); \
+    }
+
+#define RASTERIZER_PIX_END_EVENT() \
+    if (render_debug_pix_events) \
+    { \
+        PIXEndNamedEvent(); \
+    }
 
 #endif // __RASTERIZER_PROFILE_H__

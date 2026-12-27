@@ -116,6 +116,66 @@ private:
     c_basic_buffer<void const> m_buffer;
 };
 
+class c_relative_persist_stream_base :
+    public c_simple_persist_stream_base
+{
+public:
+    c_relative_persist_stream_base(c_persist_stream * parent_stream, unsigned long base_position);
+    virtual ~c_relative_persist_stream_base(void);
+    virtual bool read(void * buffer, unsigned long size);
+    virtual bool write(void const * buffer, unsigned long size);
+    virtual bool reserve_write(unsigned long size, unsigned long alignment);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long offset);
+    virtual bool get_absolute_position(unsigned long * out_position);
+    virtual bool get_position_relative_to_stream(c_persist_stream * other, unsigned long * out_position);
+    virtual bool get_absolute_position_relative_to_stream(c_persist_stream * other, unsigned long offset, unsigned long * out_position);
+    virtual c_persist_stream * get_ancestor_stream(void);
+    c_persist_stream * get_parent_stream(void);
+
+protected:
+    unsigned long get_local_position(void) const;
+    unsigned long get_parent_relative_position(void) const;
+    virtual bool validate_range(unsigned long position, long size) = 0;
+
+private:
+    c_persist_stream * m_parent_stream;
+    unsigned long m_base_position;
+    unsigned long m_local_position;
+};
+
+class c_bounded_relative_persist_stream :
+    public c_relative_persist_stream_base
+{
+public:
+    c_bounded_relative_persist_stream(c_persist_stream * parent_stream, unsigned long base_position, unsigned long size);
+    virtual ~c_bounded_relative_persist_stream(void);
+    virtual bool get_total_size(unsigned long * out_total_size);
+    virtual bool write_extend_to_position(void);
+
+protected:
+    virtual bool validate_range(unsigned long position, long size);
+
+private:
+    unsigned long m_size;
+};
+
+class c_unbounded_relative_persist_stream :
+    public c_relative_persist_stream_base
+{
+public:
+    c_unbounded_relative_persist_stream(c_persist_stream * parent_stream, unsigned long base_position);
+    virtual ~c_unbounded_relative_persist_stream(void);
+    virtual bool get_total_size(unsigned long * out_total_size);
+    virtual bool write_extend_to_position(void);
+
+protected:
+    virtual bool validate_range(unsigned long position, long size);
+
+private:
+    unsigned long m_maximum_position;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

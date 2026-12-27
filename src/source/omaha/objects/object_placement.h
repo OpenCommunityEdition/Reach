@@ -43,6 +43,8 @@ extern bool object_placement_data_new_from_scenario_object(
     bool create_at_origin,
     s_object_placement_data * placement_data);
 
+extern long scenario_object_get_object_definition_tag_index(scenario const * scenario_ptr, s_scenario_object const * placement);
+
 /* ---------- globals */
 
 /* ---------- public code */

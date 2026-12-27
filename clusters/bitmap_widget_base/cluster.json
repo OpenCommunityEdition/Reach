@@ -1,0 +1,301 @@
+{
+  "cluster": "bitmap_widget_base",
+  "description": "Wave 14/15 Batch 14: source/interfacelib/bitmap_widget_base.cpp (41 funcs, 3808B .text)",
+  "tus": [
+    "src/source/interfacelib/bitmap_widget_base.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/bitmap_widget_base.h",
+    "src/source/omaha/interface/cui/cui_widget.h",
+    "src/source/omaha/interface/cui/properties/cui_bool_property.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_bitmap_widget_base",
+      "symbol": "??0c_bitmap_widget_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z",
+      "rva": "0x84BC5660",
+      "size_bytes": 116,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "get_adjustment_scale@c_bitmap_widget_base",
+      "symbol": "?get_adjustment_scale@c_bitmap_widget_base@@IBAMXZ",
+      "rva": "0x84BC56D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "get_adjust_for_display_scaling@c_bitmap_widget_base",
+      "symbol": "?get_adjust_for_display_scaling@c_bitmap_widget_base@@QBA_NXZ",
+      "rva": "0x84BC5708",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "adjust_scale_and_aspect@c_bitmap_widget_base",
+      "symbol": "?adjust_scale_and_aspect@c_bitmap_widget_base@@IBAXMMPATreal_rectangle2d@@@Z",
+      "rva": "0x84BC5738",
+      "size_bytes": 780,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "get_scale_to_bounds@c_bitmap_widget_base",
+      "symbol": "?get_scale_to_bounds@c_bitmap_widget_base@@QBA_NXZ",
+      "rva": "0x84BC5A48",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "get_preserve_aspect_ratio@c_bitmap_widget_base",
+      "symbol": "?get_preserve_aspect_ratio@c_bitmap_widget_base@@QBA_NXZ",
+      "rva": "0x84BC5A78",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "??0?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_horizontal_alignment@c_bitmap_widget_base@@@Z",
+      "rva": "0x84BC5AA8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "??B?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_horizontal_alignment@c_bitmap_widget_base@@XZ",
+      "rva": "0x84BC5AC8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "??0?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_vertical_alignment@c_bitmap_widget_base@@@Z",
+      "rva": "0x84BC5AE0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "??B?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_vertical_alignment@c_bitmap_widget_base@@XZ",
+      "rva": "0x84BC5B00",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@_N$1?get_scale_to_bounds@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BC5B18",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@_N$1?set_scale_to_bounds@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BC5B60",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "set_scale_to_bounds@c_bitmap_widget_base",
+      "symbol": "?set_scale_to_bounds@c_bitmap_widget_base@@QAAX_N@Z",
+      "rva": "0x84BC5BC8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@_N$1?get_preserve_aspect_ratio@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BC5C00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@_N$1?set_preserve_aspect_ratio@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BC5C48",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "set_preserve_aspect_ratio@c_bitmap_widget_base",
+      "symbol": "?set_preserve_aspect_ratio@c_bitmap_widget_base@@QAAX_N@Z",
+      "rva": "0x84BC5CB0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@_N$1?get_adjust_for_display_scaling@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BC5CE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@_N$1?set_adjust_for_display_scaling@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BC5D30",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "set_adjust_for_display_scaling@c_bitmap_widget_base",
+      "symbol": "?set_adjust_for_display_scaling@c_bitmap_widget_base@@QAAX_N@Z",
+      "rva": "0x84BC5D98",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_horizontal_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BC5DD0",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "get_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "?get_horizontal_alignment@c_bitmap_widget_base@@QBA?AV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BC5E20",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_horizontal_alignment@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BC5E40",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "set_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "?set_horizontal_alignment@c_bitmap_widget_base@@QAAXV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC5EB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_vertical_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BC5EC8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "get_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "?get_vertical_alignment@c_bitmap_widget_base@@QBA?AV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BC5F18",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_bitmap_widget_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_vertical_alignment@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BC5F38",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "set_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "?set_vertical_alignment@c_bitmap_widget_base@@QAAXV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC5FA8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "??0?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84BC5FC0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "??0?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84BC5FD0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "??$cui_property_value_set@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC5FE0",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "??$cui_property_value_get@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC6070",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "??$cui_property_value_set@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC61A0",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "??$cui_property_value_get@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC6230",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84BC6360",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84BC63A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_bitmap_widget_base",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_bitmap_widget_base@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850F8940",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "__Eg_horizontal_alignment_enum_table",
+      "symbol": "??__Eg_horizontal_alignment_enum_table@@YAXXZ",
+      "rva": "0x850F89C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "__Eg_vertical_alignment_enum_table",
+      "symbol": "??__Eg_vertical_alignment_enum_table@@YAXXZ",
+      "rva": "0x850F8A00",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_bitmap_widget_base",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_bitmap_widget_base@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850F8A40",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "__Fg_horizontal_alignment_enum_table",
+      "symbol": "??__Fg_horizontal_alignment_enum_table@@YAXXZ",
+      "rva": "0x85183360",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    },
+    {
+      "name": "__Fg_vertical_alignment_enum_table",
+      "symbol": "??__Fg_vertical_alignment_enum_table@@YAXXZ",
+      "rva": "0x85183388",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/bitmap_widget_base.cpp"
+    }
+  ]
+}

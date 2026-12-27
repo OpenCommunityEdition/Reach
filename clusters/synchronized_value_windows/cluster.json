@@ -1,0 +1,292 @@
+{
+  "cluster": "synchronized_value_windows",
+  "description": "Wave 14/15 Batch 14: source/baselib/synchronized_value_windows.cpp (40 funcs, 2620B .text)",
+  "tus": [
+    "src/source/baselib/synchronized_value_windows.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/synchronized_value_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "set@c_interlocked_int32",
+      "symbol": "?set@c_interlocked_int32@@QAAJJ@Z",
+      "rva": "0x8371B630",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_if_equal@c_interlocked_int32",
+      "symbol": "?set_if_equal@c_interlocked_int32@@QAAJJJ@Z",
+      "rva": "0x8371B668",
+      "size_bytes": 84,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_if_equal_external@c_interlocked_int32",
+      "symbol": "?set_if_equal_external@c_interlocked_int32@@SAJPCJJJ@Z",
+      "rva": "0x8371B6C0",
+      "size_bytes": 84,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "add@c_interlocked_int32",
+      "symbol": "?add@c_interlocked_int32@@QCAJJ@Z",
+      "rva": "0x8371B718",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "increment@c_interlocked_int32",
+      "symbol": "?increment@c_interlocked_int32@@QCAJXZ",
+      "rva": "0x8371B758",
+      "size_bytes": 52,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "decrement@c_interlocked_int32",
+      "symbol": "?decrement@c_interlocked_int32@@QCAJXZ",
+      "rva": "0x8371B790",
+      "size_bytes": 52,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "and@c_interlocked_int32",
+      "symbol": "?and@c_interlocked_int32@@QCAJJ@Z",
+      "rva": "0x8371B7C8",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "or@c_interlocked_int32",
+      "symbol": "?or@c_interlocked_int32@@QCAJJ@Z",
+      "rva": "0x8371B808",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "xor@c_interlocked_int32",
+      "symbol": "?xor@c_interlocked_int32@@QCAJJ@Z",
+      "rva": "0x8371B848",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_bit@c_interlocked_int32",
+      "symbol": "?set_bit@c_interlocked_int32@@QCAJJ_N@Z",
+      "rva": "0x8371B888",
+      "size_bytes": 112,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "test_bit@c_interlocked_int32",
+      "symbol": "?test_bit@c_interlocked_int32@@QDA_NJ@Z",
+      "rva": "0x8371B8F8",
+      "size_bytes": 84,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set@c_synchronized_int32",
+      "symbol": "?set@c_synchronized_int32@@QAAJJ@Z",
+      "rva": "0x8371B950",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_if_equal@c_synchronized_int32",
+      "symbol": "?set_if_equal@c_synchronized_int32@@QAAJJJ@Z",
+      "rva": "0x8371B990",
+      "size_bytes": 88,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_if_equal_external@c_synchronized_int32",
+      "symbol": "?set_if_equal_external@c_synchronized_int32@@SAJPCJJJ@Z",
+      "rva": "0x8371B9E8",
+      "size_bytes": 88,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "peek@c_synchronized_int32",
+      "symbol": "?peek@c_synchronized_int32@@QDAJXZ",
+      "rva": "0x8371BA40",
+      "size_bytes": 28,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "add@c_synchronized_int32",
+      "symbol": "?add@c_synchronized_int32@@QCAJJ@Z",
+      "rva": "0x8371BA60",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "increment@c_synchronized_int32",
+      "symbol": "?increment@c_synchronized_int32@@QCAJXZ",
+      "rva": "0x8371BAA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "decrement@c_synchronized_int32",
+      "symbol": "?decrement@c_synchronized_int32@@QCAJXZ",
+      "rva": "0x8371BAD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "and@c_synchronized_int32",
+      "symbol": "?and@c_synchronized_int32@@QCAJJ@Z",
+      "rva": "0x8371BB10",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "or@c_synchronized_int32",
+      "symbol": "?or@c_synchronized_int32@@QCAJJ@Z",
+      "rva": "0x8371BB50",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "xor@c_synchronized_int32",
+      "symbol": "?xor@c_synchronized_int32@@QCAJJ@Z",
+      "rva": "0x8371BB90",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_bit@c_synchronized_int32",
+      "symbol": "?set_bit@c_synchronized_int32@@QCAJJ_N@Z",
+      "rva": "0x8371BBD0",
+      "size_bytes": 112,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "test_bit@c_synchronized_int32",
+      "symbol": "?test_bit@c_synchronized_int32@@QDA_NJ@Z",
+      "rva": "0x8371BC40",
+      "size_bytes": 84,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set@c_interlocked_int64",
+      "symbol": "?set@c_interlocked_int64@@QAA_J_J@Z",
+      "rva": "0x8371BC98",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_if_equal@c_interlocked_int64",
+      "symbol": "?set_if_equal@c_interlocked_int64@@QAA_J_J0@Z",
+      "rva": "0x8371BCD0",
+      "size_bytes": 84,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "add@c_interlocked_int64",
+      "symbol": "?add@c_interlocked_int64@@QCA_J_J@Z",
+      "rva": "0x8371BD28",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "increment@c_interlocked_int64",
+      "symbol": "?increment@c_interlocked_int64@@QCA_JXZ",
+      "rva": "0x8371BD68",
+      "size_bytes": 52,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "decrement@c_interlocked_int64",
+      "symbol": "?decrement@c_interlocked_int64@@QCA_JXZ",
+      "rva": "0x8371BDA0",
+      "size_bytes": 52,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "and@c_interlocked_int64",
+      "symbol": "?and@c_interlocked_int64@@QCA_J_J@Z",
+      "rva": "0x8371BDD8",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "or@c_interlocked_int64",
+      "symbol": "?or@c_interlocked_int64@@QCA_J_J@Z",
+      "rva": "0x8371BE18",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "xor@c_interlocked_int64",
+      "symbol": "?xor@c_interlocked_int64@@QCA_J_J@Z",
+      "rva": "0x8371BE58",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set@c_synchronized_int64",
+      "symbol": "?set@c_synchronized_int64@@QAA_J_J@Z",
+      "rva": "0x8371BE98",
+      "size_bytes": 60,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "set_if_equal@c_synchronized_int64",
+      "symbol": "?set_if_equal@c_synchronized_int64@@QAA_J_J0@Z",
+      "rva": "0x8371BED8",
+      "size_bytes": 88,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "peek@c_synchronized_int64",
+      "symbol": "?peek@c_synchronized_int64@@QDA_JXZ",
+      "rva": "0x8371BF30",
+      "size_bytes": 28,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "add@c_synchronized_int64",
+      "symbol": "?add@c_synchronized_int64@@QCA_J_J@Z",
+      "rva": "0x8371BF50",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "increment@c_synchronized_int64",
+      "symbol": "?increment@c_synchronized_int64@@QCA_JXZ",
+      "rva": "0x8371BF90",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "decrement@c_synchronized_int64",
+      "symbol": "?decrement@c_synchronized_int64@@QCA_JXZ",
+      "rva": "0x8371BFC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "and@c_synchronized_int64",
+      "symbol": "?and@c_synchronized_int64@@QCA_J_J@Z",
+      "rva": "0x8371C000",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "or@c_synchronized_int64",
+      "symbol": "?or@c_synchronized_int64@@QCA_J_J@Z",
+      "rva": "0x8371C040",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    },
+    {
+      "name": "xor@c_synchronized_int64",
+      "symbol": "?xor@c_synchronized_int64@@QCA_J_J@Z",
+      "rva": "0x8371C080",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/synchronized_value_windows.cpp"
+    }
+  ]
+}

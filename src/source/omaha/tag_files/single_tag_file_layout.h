@@ -25,9 +25,9 @@ class c_single_tag_file_layout_writer
 {
 public:
     bool write_layout_to_stream_as_chunk(c_persist_stream * stream, s_tag_block_definition const * definition);
-    virtual bool write_layout_to_stream(c_persist_stream * stream, s_tag_block_definition const * definition) = 0;
     virtual unsigned long get_layout_tag(void) = 0;
     virtual long get_layout_version(void) = 0;
+    virtual bool write_layout_to_stream(c_persist_stream * stream, s_tag_block_definition const * definition) = 0;
 };
 
 /* ---------- prototypes */

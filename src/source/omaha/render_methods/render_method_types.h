@@ -94,6 +94,7 @@ public:
     void fix_template_options(c_render_method_definition const *definition, c_render_method const *reference, bool force);
     void append_parameters_from_reference_shader(c_render_method const *reference);
     static c_render_method const *get(long tag_index);
+    static bool get_is_transparent(long tag_index);
     s_render_method_postprocess_definition *get_postprocess_definition();
     s_render_method_postprocess_definition const *get_postprocess_definition() const;
     s_render_method_option_parameter const *get_default_parameter(char const *category, char const *name) const;

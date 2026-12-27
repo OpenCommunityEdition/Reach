@@ -77,6 +77,7 @@ public:
     static unsigned long last_static_instance_bsp_mask;
     static s_rain_parameters g_current_view_rain_parameters;
     static c_player_view * get_global_player_view(long player_window_index);
+    static c_player_view * get_current(void);
     static c_view_stack * get_view_stack_element(void);
     static void set_current(c_player_view * view);
     static void render_setup(void);

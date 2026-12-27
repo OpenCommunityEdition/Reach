@@ -10,6 +10,7 @@
 
 enum e_object_type
 {
+    _object_type_none = -1,
     _object_type_biped = 0,
     _object_type_vehicle = 1,
     _object_type_weapon = 2,
@@ -52,6 +53,9 @@ enum
 class c_object_identifier
 {
 public:
+#ifdef __OBJECT_IDENTIFIER_DECLARE_CONSTRUCTOR__
+    c_object_identifier(void);
+#endif
     e_object_type get_type(void) const;
     long get_unique_id_direct(void) const;
     short get_origin_bsp(void) const;
@@ -77,7 +81,17 @@ struct object_type_definition
 {
     char const * name;
     unsigned long group_tag;
-    unsigned char pad_08[0xBC - 0x08];
+    union
+    {
+        unsigned char pad_08[0xBC - 0x08];
+        struct
+        {
+            short datum_size;
+            short placement_tag_block_offset;
+            short palette_tag_block_offset;
+            short placement_tag_block_element_size;
+        };
+    };
     s_tag_block_definition * scenario_block;
     s_tag_block_definition * scenario_palette_block;
     s_string_list_definition * function_string_list;

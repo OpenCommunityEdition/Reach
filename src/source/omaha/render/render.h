@@ -20,6 +20,9 @@ struct s_render_time
     float real_time_seconds;
     float game_time_seconds;
     float game_time_seconds_repeat;
+    float unknown_10;
+    float unknown_14;
+    float total_time_seconds;
 };
 
 /* ---------- prototypes */
@@ -37,6 +40,7 @@ extern void render_window_reset(e_output_user_index user_index);
 extern void initialize_default_shader_extern_info(s_shader_extern_info * info);
 extern void render_fullscreen_text(s_render_fullscreen_text_context const * context, bool game_has_crashed);
 extern void render_animate_exposure_fade_out(float seconds);
+extern bool screenshot_in_progress(void);
 
 /* ---------- globals */
 

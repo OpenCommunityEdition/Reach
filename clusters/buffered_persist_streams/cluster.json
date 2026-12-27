@@ -1,0 +1,152 @@
+{
+  "cluster": "buffered_persist_streams",
+  "description": "Wave 14/15 Batch 14: source/omaha/toolbox/buffered_persist_streams.cpp (20 funcs, 4236B .text)",
+  "tus": [
+    "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/toolbox/buffered_persist_streams.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_buffered_write_stream",
+      "symbol": "??0c_buffered_write_stream@@QAA@PAVc_persist_stream@@V?$c_basic_buffer@X@@PAUs_buffered_write_stream_stats@@@Z",
+      "rva": "0x833D7560",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833D76E0",
+      "symbol": "merged_833D76E0",
+      "rva": "0x833D76E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "0c_persist_stream",
+      "symbol": "??0c_persist_stream@@QAA@XZ",
+      "rva": "0x833D7728",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "1c_buffered_write_stream",
+      "symbol": "??1c_buffered_write_stream@@UAA@XZ",
+      "rva": "0x833D7748",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_buffered_write_stream",
+      "symbol": "?read@c_buffered_write_stream@@UAA_NPAXK@Z",
+      "rva": "0x833D7830",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_buffered_write_stream",
+      "symbol": "?write@c_buffered_write_stream@@UAA_NPBXK@Z",
+      "rva": "0x833D78A0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_buffered_write_stream",
+      "symbol": "?write_extend_to_position@c_buffered_write_stream@@UAA_NXZ",
+      "rva": "0x833D7918",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_buffered_write_stream",
+      "symbol": "?seek_absolute@c_buffered_write_stream@@UAA_NK@Z",
+      "rva": "0x833D79F8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "reserve_write@c_buffered_write_stream",
+      "symbol": "?reserve_write@c_buffered_write_stream@@UAA_NKK@Z",
+      "rva": "0x833D7A20",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_buffered_write_stream",
+      "symbol": "?seek_relative@c_buffered_write_stream@@UAA_NJ@Z",
+      "rva": "0x833D7B18",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_buffered_write_stream",
+      "symbol": "?get_absolute_position@c_buffered_write_stream@@UAA_NPAK@Z",
+      "rva": "0x833D7B68",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_buffered_write_stream",
+      "symbol": "?get_total_size@c_buffered_write_stream@@UAA_NPAK@Z",
+      "rva": "0x833D7B88",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "needs_byteswapping@c_buffered_write_stream",
+      "symbol": "?needs_byteswapping@c_buffered_write_stream@@UAA_NXZ",
+      "rva": "0x833D7BF0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "set_needs_byteswapping@c_buffered_write_stream",
+      "symbol": "?set_needs_byteswapping@c_buffered_write_stream@@UAAX_N@Z",
+      "rva": "0x833D7C30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "write_internal@c_buffered_write_stream",
+      "symbol": "?write_internal@c_buffered_write_stream@@AAA_NKV?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x833D7C78",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "flush@c_buffered_write_stream",
+      "symbol": "?flush@c_buffered_write_stream@@QAA_NXZ",
+      "rva": "0x833D7E38",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "fill_buffer@c_buffered_write_stream",
+      "symbol": "?fill_buffer@c_buffered_write_stream@@AAA_NKPBXK@Z",
+      "rva": "0x833D7F08",
+      "size_bytes": 1396,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "buffer_bytes_left@c_buffered_write_stream",
+      "symbol": "?buffer_bytes_left@c_buffered_write_stream@@ABAKK@Z",
+      "rva": "0x833D8480",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "is_buffer_window_wholly_uncommitted@c_buffered_write_stream",
+      "symbol": "?is_buffer_window_wholly_uncommitted@c_buffered_write_stream@@ABA_NXZ",
+      "rva": "0x833D8548",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    },
+    {
+      "name": "advance_start@?$c_basic_buffer@$$CBX",
+      "symbol": "?advance_start@?$c_basic_buffer@$$CBX@@QAAXK@Z",
+      "rva": "0x833D8570",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/toolbox/buffered_persist_streams.cpp"
+    }
+  ]
+}

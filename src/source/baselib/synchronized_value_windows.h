@@ -90,6 +90,22 @@ public:
     long volatile m_value;
 };
 
+class __declspec(align(8)) c_synchronized_int64
+{
+public:
+    __int64 peek(void) const volatile;
+    __int64 set(__int64 value);
+    __int64 set_if_equal(__int64 new_value, __int64 comparand);
+    __int64 add(__int64 value) volatile;
+    __int64 increment(void) volatile;
+    __int64 decrement(void) volatile;
+    __int64 and(__int64 value) volatile;
+    __int64 or(__int64 value) volatile;
+    __int64 xor(__int64 value) volatile;
+
+    __int64 volatile m_value;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

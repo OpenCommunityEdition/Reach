@@ -29,6 +29,8 @@ public:
     bool is_enabled(void) const;
     void set_enabled(bool enabled);
     float get_opacity(void) const;
+    float get_width(void) const;
+    float get_height(void) const;
     void get_tint_color(argb_color * out_tint_color) const;
     c_cui_animation_manager * get_animation_manager(void);
     c_cui_widget * get_first_child_widget(void) const;
@@ -45,6 +47,8 @@ protected:
     virtual bool do_handle_input_event(c_cui_update_context * update_context, c_cui_input_event * input_event);
     virtual void render_children(c_cui_render_context * render_context) const;
     virtual void do_render(c_cui_render_context * render_context) const;
+    bool test_flag(long flag) const;
+    void set_flag(long flag, bool value);
 
     long m_widget_flags;
     c_cui_animated_value<argb_color> m_tint_color;

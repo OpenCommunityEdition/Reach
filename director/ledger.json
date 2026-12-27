@@ -5506,5 +5506,71 @@
     "unique_bodies": 17402,
     "commit_sha": "9ebfd505956247f48668b40eb75aaeafb2dc6d56",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-29",
+    "timestamp_utc": "2026-12-27T21:40:57.699139+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_29",
+    "clusters": [
+      "dialog_event_handler_component",
+      "engine_game_options_reader_component",
+      "friend_leaderboard_data_component",
+      "decision_maker_component",
+      "forge_pipe_writer_component",
+      "commendation_info_component",
+      "exit_experience_pipe_writer_component",
+      "event_gate_component",
+      "clear_new_user_armory_flag_event_handler_component",
+      "emblem_update_new_item_record_component",
+      "bump_active_transfer_priority_component"
+    ],
+    "allowed_files": [
+      "src/source/interfacelib/dialog_event_handler_component.cpp",
+      "src/source/interfacelib/engine_game_options_reader_component.cpp",
+      "src/source/interfacelib/friend_leaderboard_data_component.cpp",
+      "src/source/interfacelib/decision_maker_component.cpp",
+      "src/source/interfacelib/forge_pipe_writer_component.cpp",
+      "src/source/interfacelib/commendation_info_component.cpp",
+      "src/source/interfacelib/exit_experience_pipe_writer_component.cpp",
+      "src/source/interfacelib/event_gate_component.cpp",
+      "src/source/interfacelib/clear_new_user_armory_flag_event_handler_component.cpp",
+      "src/source/interfacelib/emblem_update_new_item_record_component.cpp",
+      "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (39119/39119 BYTE_MATCH, 17498 unique bodies, 7,625,504 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/bump_active_transfer_priority_component.cpp",
+      "src/source/interfacelib/clear_new_user_armory_flag_event_handler_component.cpp",
+      "src/source/interfacelib/commendation_info_component.cpp",
+      "src/source/interfacelib/decision_maker_component.cpp",
+      "src/source/interfacelib/dialog_event_handler_component.cpp",
+      "src/source/interfacelib/emblem_update_new_item_record_component.cpp",
+      "src/source/interfacelib/engine_game_options_reader_component.cpp",
+      "src/source/interfacelib/event_gate_component.cpp",
+      "src/source/interfacelib/exit_experience_pipe_writer_component.cpp",
+      "src/source/interfacelib/forge_pipe_writer_component.cpp",
+      "src/source/interfacelib/friend_leaderboard_data_component.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 185199,
+    "usage": {
+      "input_tokens": 122463,
+      "output_tokens": 33589,
+      "thinking_tokens": 3897,
+      "cache_read_tokens": 116823,
+      "total_tokens": 156052
+    },
+    "conversation_id": "5bf3eb0c-5282-4f42-9dcc-a8f4594b247c",
+    "baseline_verified_text_bytes": 7584180,
+    "after_verified_text_bytes": 7625504,
+    "net_new_verified_text_bytes": 41324,
+    "unique_bodies": 17498,
+    "commit_sha": "c948c42f60f43b798c59d6ae472068126232270f",
+    "worktree_cleaned": true
   }
 ]

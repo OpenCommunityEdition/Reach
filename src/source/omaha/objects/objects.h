@@ -53,6 +53,8 @@ enum e_object_physics_flags
 {
     _object_accepted_local_physics_bit = 3,
     _object_physics_frozen_bit = 6,
+    _object_physics_culled_bit = 6,
+    _object_physics_predicted_culled_bit = 7,
     _object_connected_to_physics_bit = 8,
     _object_physics_in_soft_ceiling_bit = 20,
     _object_physics_manipulated_in_editor_bit = 21,
@@ -86,6 +88,7 @@ enum e_object_header_flags
 enum e_object_recycling_flags
 {
     _object_recycling_candidate_bit = 1,
+    _object_recycling_garbage_bit = 1,
     k_object_recycling_flag_count = 6
 };
 

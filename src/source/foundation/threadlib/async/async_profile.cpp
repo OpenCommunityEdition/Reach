@@ -35,11 +35,11 @@ void async_profile_get_statistics_for_thread(long thread_index, s_async_thread_s
     csmemset(statistics, 0, sizeof(*statistics));
     thread_context = async_setup_get_context_for_thread(thread_index);
     statistics->work_list_size = thread_context->work_list.size();
-    statistics->tasks_completed = thread_context->tasks_completed;
-    statistics->full_count = thread_context->full_count.peek();
-    csmemcpy(&statistics->tasks_by_category, &thread_context->tasks_by_category, sizeof(statistics->tasks_by_category));
-    csmemcpy(&statistics->tasks_by_priority, &thread_context->tasks_by_priority, sizeof(statistics->tasks_by_priority));
-    csmemcpy(&statistics->priority_timings, &thread_context->priority_timings, sizeof(statistics->priority_timings));
+    statistics->tasks_completed = thread_context->statistics.tasks_completed;
+    statistics->full_count = thread_context->statistics.full_count.peek();
+    csmemcpy(&statistics->tasks_by_category, &thread_context->statistics.tasks_by_category, sizeof(statistics->tasks_by_category));
+    csmemcpy(&statistics->tasks_by_priority, &thread_context->statistics.tasks_by_priority, sizeof(statistics->tasks_by_priority));
+    csmemcpy(&statistics->priority_timings, &thread_context->statistics.priority_timings, sizeof(statistics->priority_timings));
 }
 
 long async_profile_get_total_tasks_added(void)
@@ -57,7 +57,7 @@ void async_profile_record_task_timings(s_async_thread_context * thread_context, 
 {
     s_async_task_priority_timings * timings = NULL;
     assert_tag_debug_untracked_jul_11_2011(78, thread_context!=NULL);
-    timings = &thread_context->priority_timings[priority];
+    timings = &thread_context->statistics.priority_timings[priority];
     timings->total_milliseconds += milliseconds;
     timings->maximum_milliseconds = int_max(timings->maximum_milliseconds, milliseconds);
     timings->task_count++;

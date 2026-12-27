@@ -45,6 +45,8 @@ protected:
 
 /* ---------- prototypes */
 
+c_cui_container_widget * cui_container_get_replicator(c_cui_component * component);
+
 /* ---------- globals */
 
 /* ---------- public code */

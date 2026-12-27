@@ -110,9 +110,9 @@ bool async_thread_tick(void * context)
                 {
                     work_element->completion_flag->set(1);
                 }
-                thread_context->tasks_completed++;
-                thread_context->tasks_by_category[work_element->category]++;
-                thread_context->tasks_by_priority[priority]++;
+                thread_context->statistics.tasks_completed++;
+                thread_context->statistics.tasks_by_category[work_element->category]++;
+                thread_context->statistics.tasks_by_priority[priority]++;
                 work_element->task_id = k_invalid_async_task_id;
                 thread_context->free_list.add_element_to_front(work_element);
                 running = completion_status != _async_completion_exit_thread;

@@ -49,6 +49,8 @@ private:
 extern void cui_property_value_set(s_cui_property_value * property_value, c_cui_string_id value);
 extern bool cui_property_value_get(s_cui_property_value const * property_value, c_cui_string_id * out_value);
 extern void cui_property_value_set_string_id(s_cui_property_value * property_value, long value);
+extern bool cui_string_id_property_to_string(s_cui_property_value const * property_value, wchar_t * buffer, unsigned int buffer_size);
+extern bool cui_string_id_property_from_string(wchar_t const * string, unsigned int length, s_cui_property_value * out_value);
 
 /* ---------- globals */
 

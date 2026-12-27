@@ -8,6 +8,17 @@
 
 /* ---------- constants */
 
+enum e_cui_component_type_flags
+{
+    _cui_component_type_flags_component_bit = 0,
+    _cui_component_type_flags_widget_bit = 1,
+    _cui_component_type_flags_bit_2 = 2,
+    _cui_component_type_flags_bit_3 = 3,
+    _cui_component_type_flags_container_bit = 4,
+    _cui_component_type_flags_bit_5 = 5,
+    _cui_component_type_flags_replicator_bit = 6,
+};
+
 /* ---------- definitions */
 
 struct s_cui_component_description

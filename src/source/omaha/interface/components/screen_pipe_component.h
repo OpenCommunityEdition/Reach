@@ -11,6 +11,9 @@
 
 /* ---------- definitions */
 
+class c_cui_screen_widget;
+class c_cui_update_context;
+
 class c_screen_pipe_component :
     public c_cui_object_component
 {
@@ -18,6 +21,16 @@ public:
     c_screen_pipe_component(void);
     c_screen_pipe_component(c_screen_pipe_component const & other);
     virtual ~c_screen_pipe_component(void);
+
+    static bool connect(c_screen_pipe_component * left_pipe_component, c_screen_pipe_component * right_pipe_component);
+    static bool connect(c_screen_pipe_component * pipe_component, c_cui_screen_widget * screen);
+
+    bool create_and_connect_pipe(void);
+    bool is_open(void) const;
+    bool get_close_screen_on_disconnect(void) const
+    {
+        return m_close_screen_on_disconnect;
+    }
 
     c_cui_screen_pipe_endpoint * get_endpoint(void)
     {
@@ -47,10 +60,12 @@ class c_screen_pipe_client_component :
     public c_cui_object_component
 {
 public:
+    c_screen_pipe_client_component(void);
     c_screen_pipe_client_component(c_screen_pipe_client_component const & other);
     virtual ~c_screen_pipe_client_component(void);
 
     c_screen_pipe_component * get_pipe_component(void) const;
+    void set_pipe_component(c_screen_pipe_component * pipe_component);
 
 protected:
     c_screen_pipe_client_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);

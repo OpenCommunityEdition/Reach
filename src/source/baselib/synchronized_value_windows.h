@@ -137,4 +137,23 @@ inline __int64 c_interlocked_int64::peek(void) const volatile
     return m_value;
 }
 
+inline c_interlocked_int32::c_interlocked_int32(void) :
+    m_value(0)
+{
+}
+
+inline c_interlocked_int32::~c_interlocked_int32(void)
+{
+}
+
+inline c_interlocked_int32::operator long(void) const
+{
+    return peek();
+}
+
+inline long c_interlocked_int32::peek(void) const volatile
+{
+    return m_value;
+}
+
 #endif // __SYNCHRONIZED_VALUE_WINDOWS_H__

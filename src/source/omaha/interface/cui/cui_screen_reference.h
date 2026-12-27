@@ -56,11 +56,7 @@ private:
         long pipe_type_name,
         void const * pipe_data);
 
-    union
-    {
-        c_cui_screen_pipe_endpoint m_endpoint;
-    long m_handle;
-    };
+    c_cui_screen_pipe_endpoint m_endpoint;
 };
 
 /* ---------- prototypes */

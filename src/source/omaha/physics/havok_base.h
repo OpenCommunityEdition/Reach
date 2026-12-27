@@ -55,6 +55,7 @@ private:
 
 class hkStreamWriter;
 class hkClass;
+class hkStatisticsCollector;
 
 class hkBaseObject
 {
@@ -65,9 +66,10 @@ public:
 class hkReferencedObject : public hkBaseObject
 {
 public:
+    hkReferencedObject(void);
     virtual ~hkReferencedObject(void);
     virtual hkClass const * getClassType(void) const;
-    virtual void deleteThisReferencedObject(void) const;
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
 
     int getReferenceCount(void) const;
     void removeReference(void) const;
@@ -121,6 +123,11 @@ public:
     virtual void blockFree(void * pointer, int size) = 0;
     virtual void * bufAlloc(int & size) = 0;
     virtual void bufFree(void * pointer, int count, int element_size) = 0;
+    virtual void * bufRealloc(void * pold, int oldNumBytes, int & reqNumBytesInOut) = 0;
+    virtual void blockAllocBatch(void ** ptrsOut, int numPtrs, int blockSize) = 0;
+    virtual void blockFreeBatch(void ** ptrsIn, int numPtrs, int blockSize) = 0;
+    virtual void getMemoryStatistics(void * u) = 0;
+    virtual bool canAllocTotal(int numBytes) = 0;
 };
 
 struct hkContainerHeapAllocator
@@ -135,6 +142,8 @@ public:
     ~hkMemoryRouter(void);
     static hkMemoryRouter * getInstancePtr(void);
     static void replaceInstance(hkMemoryRouter * router);
+    static hkMemoryRouter & getInstance(void);
+    hkMemoryAllocator & heap(void);
 
 private:
     unsigned long m_storage[9];

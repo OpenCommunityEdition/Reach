@@ -13,6 +13,11 @@
 
 /* ---------- constants */
 
+enum e_cui_widget_flags
+{
+    _cui_widget_flag_clip_children = 7,
+};
+
 /* ---------- definitions */
 
 class c_cui_animation_manager;

@@ -12,12 +12,57 @@
 /* ---------- definitions */
 
 class hkpEntity;
+class hkpSimulationIsland;
+extern int hkpConstraintSolverSetup_calcBufferSize(hkpSimulationIsland const & island);
 
 class hkpSimulationIsland
 {
 public:
     hkArray<hkpEntity *> const & getEntities(void) const;
+    int getMemUsageForIntegration(void);
+
+    unsigned char m_pad0[0x0C];
+    int m_numConstraints;         // 0x0C
+    unsigned char m_pad10[0x04];
+    int m_numActions;             // 0x14
+    unsigned char m_pad18[0x04];
+    int m_numAgents;              // 0x1C
 };
+
+inline int hkpSimulationIsland::getMemUsageForIntegration(void)
+{
+    int constraintInfoSize = m_numActions * 4 + 8;
+    int entitiesSize = getEntities().getSize() * 128 + 144;
+    int agentInfoSize = m_numConstraints + 16;
+
+    int slabCount = 0;
+    int slabSize = 80;
+    slabCount = m_numAgents / slabSize + 1;
+    slabCount += 3;
+    slabCount *= 2;
+    agentInfoSize += slabCount * 16;
+    constraintInfoSize += slabCount * 12;
+
+    int totalMem = entitiesSize + ((constraintInfoSize + 15) & ~15) + agentInfoSize;
+    int realSize = hkpConstraintSolverSetup_calcBufferSize(*this);
+    if (realSize > totalMem)
+    {
+        char buf[512];
+        hkErrStream errStream(buf, 512);
+        errStream << "realSize <= totalSize" << "\n";
+        errStream << "Inconsistent internal memory check. You can disable this warning but you should contact Havok support";
+        if (hkSingleton<hkError>::getInstance().message(
+                hkError::MESSAGE_ASSERT,
+                0xf0462376,
+                buf,
+                "C:\\SD\\Reach\\Publishing\\Main\\shared\\libraries\\havok\\source\\Physics/Dynamics/World/hkpSimulationIsland.inl",
+                76))
+        {
+            __debugbreak();
+        }
+    }
+    return totalMem;
+}
 
 class hkpWorld
 {
@@ -37,6 +82,8 @@ public:
 
 class hkpEntity : public hkpWorldObject
 {
+public:
+    int getNumConstraints(void) const;
 };
 
 class hkpRigidBodyCinfo
@@ -413,6 +460,8 @@ extern void havok_recover_from_tag_reload(bool rebuild_environment);
 extern long havok_last_state_reset_time_get(void);
 extern void havok_component_force_acquire(long object_index);
 extern void havok_object_rebuild_immediate(long object_index);
+extern void havok_object_rebuild(long object_index);
+extern void havok_object_delete(long object_index);
 
 /* ---------- globals */
 

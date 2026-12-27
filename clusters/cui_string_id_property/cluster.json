@@ -1,0 +1,61 @@
+{
+  "cluster": "cui_string_id_property",
+  "description": "Wave 14/15 Batch 21 (clears all 21 remaining READY TUs!): source/omaha/interface/cui/properties/cui_string_id_property.cpp (7 funcs, 1140B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/properties/cui_string_id_property.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cui_string_id_property_enum_table",
+      "symbol": "??0c_cui_string_id_property_enum_table@@QAA@PBUs_entry@0@I@Z",
+      "rva": "0x84BAA228",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    },
+    {
+      "name": "merged_84BAA2C8",
+      "symbol": "merged_84BAA2C8",
+      "rva": "0x84BAA2C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    },
+    {
+      "name": "get_entry@c_cui_string_id_property_enum_table",
+      "symbol": "?get_entry@c_cui_string_id_property_enum_table@@UBA_NIPAUs_cui_property_value@@PAV?$c_static_string@$0IA@@@PAPBD2@Z",
+      "rva": "0x84BAA310",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    },
+    {
+      "name": "cui_string_id_property_to_string",
+      "symbol": "?cui_string_id_property_to_string@@YA_NPBUs_cui_property_value@@PA_WI@Z",
+      "rva": "0x84BAA4E0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    },
+    {
+      "name": "cui_string_id_property_from_string",
+      "symbol": "?cui_string_id_property_from_string@@YA_NPB_WIPAUs_cui_property_value@@@Z",
+      "rva": "0x84BAA558",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    },
+    {
+      "name": "string_id_property_can_convert_from",
+      "symbol": "?string_id_property_can_convert_from@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84BAA5D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    },
+    {
+      "name": "string_id_property_convert_from",
+      "symbol": "?string_id_property_convert_from@@YA_NPBUs_cui_property_value@@PAU1@@Z",
+      "rva": "0x84BAA610",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/cui/properties/cui_string_id_property.cpp"
+    }
+  ]
+}

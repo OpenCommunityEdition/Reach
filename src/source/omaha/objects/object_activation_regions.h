@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void object_activation_regions_add_region(long object_index, bool active);
+
 /* ---------- globals */
 
 /* ---------- public code */

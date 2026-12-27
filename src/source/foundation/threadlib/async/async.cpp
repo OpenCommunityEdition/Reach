@@ -352,7 +352,7 @@ t_thread_safe_list<s_async_task_element>::s_list_element * async_get_free_task_e
     }
     while (element == NULL && blocking_behavior == _async_block_if_full_block)
     {
-        thread_context->full_count.increment();
+        thread_context->statistics.full_count.increment();
         if (thread_context->full_callback != NULL)
         {
             thread_context->full_callback();

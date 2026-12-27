@@ -178,4 +178,9 @@ c_cui_component * cui_component_clone(c_cui_component const * source)
 
 /* ---------- public code */
 
+inline void c_cui_component::set_parent(c_cui_component * parent)
+{
+    m_parent = parent;
+}
+
 #endif // __CUI_COMPONENT_H__

@@ -18,6 +18,15 @@ struct s_havok_statistics
 	long total_entity_count; // 0x14
 };
 
+struct s_physics_profile_counters
+{
+    long counter_00;
+    long counter_04;
+    long counter_08;
+    long objects_culled;          // 0x0C
+    long predicted_objects_culled; // 0x10
+};
+
 /* ---------- prototypes */
 
 extern void havok_profile_fetch(long * active_entity_count, long * inactive_entity_count, long * fixed_entity_count, long * total_entity_count, long * active_island_count, long * total_island_count);
@@ -27,6 +36,7 @@ extern void havok_profile_update(void);
 extern void havok_simulation_statistics_update(s_havok_statistics * statistics);
 extern void havok_profile_stop(void);
 extern void havok_profile_range(long start_tick, long stop_tick);
+extern s_physics_profile_counters * physics_profile_counters_get(void);
 
 /* ---------- globals */
 

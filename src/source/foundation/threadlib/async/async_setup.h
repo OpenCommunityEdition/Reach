@@ -14,7 +14,15 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_max_async_thread_count = 4,
+    k_maximum_async_work_items_per_thread = 128
+};
+
 /* ---------- definitions */
+
+struct s_async_task_compare_interface;
 
 struct s_async_task_element
 {
@@ -24,6 +32,15 @@ struct s_async_task_element
     unsigned char task_data[k_maximum_async_task_data_size];
     e_async_completion (*work_callback)(void *);
     c_async_completion_flag * completion_flag;
+};
+
+struct s_async_thread_internal_statistics
+{
+    long tasks_completed;
+    c_interlocked_int32 full_count;
+    s_static_array<long, k_maximum_async_category> tasks_by_category;
+    s_static_array<long, k_maximum_async_priority> tasks_by_priority;
+    s_static_array<s_async_task_priority_timings, k_maximum_async_priority> priority_timings;
 };
 
 struct s_async_thread_context
@@ -37,12 +54,17 @@ struct s_async_thread_context
     long unused0[3];
     long thread_index;
     c_synchronized_int32 work_list_size;
-    long tasks_completed;
-    c_interlocked_int32 full_count;
-    s_static_array<long, k_maximum_async_category> tasks_by_category;
-    s_static_array<long, k_maximum_async_priority> tasks_by_priority;
-    s_static_array<s_async_task_priority_timings, k_maximum_async_priority> priority_timings;
+    s_async_thread_internal_statistics statistics;
     c_interlocked_int32 work_delay;
+};
+
+struct s_async_globals
+{
+    s_static_array<long, k_maximum_async_category> category_to_thread_index;
+    s_static_array<s_async_thread_context, k_max_async_thread_count> thread_contexts;
+    long max_thread_count;
+    c_synchronized_int32 total_tasks_added;
+    c_async_profile_interface * registered_profiler;
 };
 
 /* ---------- prototypes */

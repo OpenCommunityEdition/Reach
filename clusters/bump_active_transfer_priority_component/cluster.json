@@ -1,0 +1,260 @@
+{
+  "cluster": "bump_active_transfer_priority_component",
+  "description": "Wave 16 Batch 29 (interfacelib backfill): source/interfacelib/bump_active_transfer_priority_component.cpp (35 funcs, 4912B .text)",
+  "tus": [
+    "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/active_transfer_data_component.h",
+    "src/source/interfacelib/bump_active_transfer_priority_component.h",
+    "src/source/omaha/networking/online/files/online_file_transfer.h",
+    "src/source/omaha/networking/online/files/online_file_transfer_tracker.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_bump_active_transfer_priority_component",
+      "symbol": "??0c_bump_active_transfer_priority_component@@QAA@XZ",
+      "rva": "0x84A55E88",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "merged_84A55F08",
+      "symbol": "merged_84A55F08",
+      "rva": "0x84A55F08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "1c_bump_active_transfer_priority_component",
+      "symbol": "??1c_bump_active_transfer_priority_component@@UAA@XZ",
+      "rva": "0x84A55F50",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_bump_active_transfer_priority_component",
+      "symbol": "?do_handle_event@c_bump_active_transfer_priority_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84A55F78",
+      "size_bytes": 600,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "set_priority@c_online_file_transfer",
+      "symbol": "?set_priority@c_online_file_transfer@@QAAXJ@Z",
+      "rva": "0x84A561D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "get_max_priority@c_online_file_transfer_tracker",
+      "symbol": "?get_max_priority@c_online_file_transfer_tracker@@QBAJXZ",
+      "rva": "0x84A561E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "get_item@c_active_transfer_data_component",
+      "symbol": "?get_item@c_active_transfer_data_component@@QBAABVc_online_file_transfer@@J@Z",
+      "rva": "0x84A561F8",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_bump_active_transfer_priority_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_bump_active_transfer_priority_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A56240",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_bump_active_transfer_priority_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_bump_active_transfer_priority_component@@PAVc_active_transfer_data_component@@$1?get_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A56250",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "get_data@c_bump_active_transfer_priority_component",
+      "symbol": "?get_data@c_bump_active_transfer_priority_component@@QBAPAVc_active_transfer_data_component@@XZ",
+      "rva": "0x84A56298",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_active_transfer_data_component@@@Z",
+      "rva": "0x84A562A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_bump_active_transfer_priority_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_bump_active_transfer_priority_component@@PAVc_active_transfer_data_component@@$1?set_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A56330",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "set_data@c_bump_active_transfer_priority_component",
+      "symbol": "?set_data@c_bump_active_transfer_priority_component@@QAAXPAVc_active_transfer_data_component@@@Z",
+      "rva": "0x84A56398",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_active_transfer_data_component@@@Z",
+      "rva": "0x84A563B0",
+      "size_bytes": 292,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PAVc_active_transfer_data_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_active_transfer_data_component@@@@YAPAVc_active_transfer_data_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84A564D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_bump_active_transfer_priority_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_bump_active_transfer_priority_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A56500",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "get_item_index@c_bump_active_transfer_priority_component",
+      "symbol": "?get_item_index@c_bump_active_transfer_priority_component@@QBAJXZ",
+      "rva": "0x84A56548",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_bump_active_transfer_priority_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_bump_active_transfer_priority_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A56558",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "set_item_index@c_bump_active_transfer_priority_component",
+      "symbol": "?set_item_index@c_bump_active_transfer_priority_component@@QAAXJ@Z",
+      "rva": "0x84A565C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PAVc_active_transfer_data_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_active_transfer_data_component@@@@SAPAVc_active_transfer_data_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84A565D8",
+      "size_bytes": 92,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_bump_active_transfer_priority_component",
+      "symbol": "??$cui_component_create@Vc_bump_active_transfer_priority_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A56638",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_bump_active_transfer_priority_component",
+      "symbol": "??$cui_component_clone@Vc_bump_active_transfer_priority_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A56698",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "0c_bump_active_transfer_priority_component",
+      "symbol": "??0c_bump_active_transfer_priority_component@@QAA@ABV0@@Z",
+      "rva": "0x84A56700",
+      "size_bytes": 116,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8505D2E0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8505D380",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8505D3B0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8505D590",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8505D5A8",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8505D928",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8505DA58",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8505DA70",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8505DAE0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8505DBA8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_bump_active_transfer_priority_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_bump_active_transfer_priority_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8505DC88",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_bump_active_transfer_priority_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_bump_active_transfer_priority_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8505DD10",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/bump_active_transfer_priority_component.cpp"
+    }
+  ]
+}

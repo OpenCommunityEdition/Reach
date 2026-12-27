@@ -1,0 +1,215 @@
+{
+  "cluster": "decision_maker_component",
+  "description": "Wave 16 Batch 29 (interfacelib backfill): source/interfacelib/decision_maker_component.cpp (29 funcs, 3916B .text)",
+  "tus": [
+    "src/source/interfacelib/decision_maker_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/decision_maker_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_decision_maker_component",
+      "symbol": "??0c_decision_maker_component@@QAA@XZ",
+      "rva": "0x84A78840",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "merged_84A788F0",
+      "symbol": "merged_84A788F0",
+      "rva": "0x84A788F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "1c_decision_maker_component",
+      "symbol": "??1c_decision_maker_component@@UAA@XZ",
+      "rva": "0x84A78938",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "do_get_property_count@c_decision_maker_component",
+      "symbol": "?do_get_property_count@c_decision_maker_component@@MBAJXZ",
+      "rva": "0x84A78960",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "do_get_property_index@c_decision_maker_component",
+      "symbol": "?do_get_property_index@c_decision_maker_component@@MBAJJ@Z",
+      "rva": "0x84A789C8",
+      "size_bytes": 248,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "do_get_property_description@c_decision_maker_component",
+      "symbol": "?do_get_property_description@c_decision_maker_component@@MBA_NJPAUs_cui_property_description@@@Z",
+      "rva": "0x84A78AC0",
+      "size_bytes": 364,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "do_get_property_element_count@c_decision_maker_component",
+      "symbol": "?do_get_property_element_count@c_decision_maker_component@@MBAJJ@Z",
+      "rva": "0x84A78C30",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "do_get_property@c_decision_maker_component",
+      "symbol": "?do_get_property@c_decision_maker_component@@MBA_NJJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A78CE0",
+      "size_bytes": 520,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "do_set_property@c_decision_maker_component",
+      "symbol": "?do_set_property@c_decision_maker_component@@MAA_NJJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A78EE8",
+      "size_bytes": 380,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_decision_maker_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_decision_maker_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A79068",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_decision_maker_component",
+      "symbol": "??$cui_component_create@Vc_decision_maker_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A79078",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_decision_maker_component",
+      "symbol": "??$cui_component_clone@Vc_decision_maker_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A790D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_decision_maker_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_decision_maker_component@@V?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@$1?get_property_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A79140",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "get_property_type@c_decision_maker_component",
+      "symbol": "?get_property_type@c_decision_maker_component@@QBA?AV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A79190",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_cui_property_type",
+      "symbol": "??0?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QAA@W4e_cui_property_type@@@Z",
+      "rva": "0x84A791C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_decision_maker_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_decision_maker_component@@V?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@$1?set_property_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A791E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "set_property_type@c_decision_maker_component",
+      "symbol": "?set_property_type@c_decision_maker_component@@QAAXV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A79258",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_cui_property_type",
+      "symbol": "??B?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QBA?AW4e_cui_property_type@@XZ",
+      "rva": "0x84A79320",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_cui_property_type",
+      "symbol": "??8?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QBA_NW4e_cui_property_type@@@Z",
+      "rva": "0x84A79338",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_decision_maker_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_decision_maker_component@@_N$1?get_if@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A79368",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "get_if@c_decision_maker_component",
+      "symbol": "?get_if@c_decision_maker_component@@QBA_NXZ",
+      "rva": "0x84A793B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_decision_maker_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_decision_maker_component@@_N$1?set_if@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A793C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "set_if@c_decision_maker_component",
+      "symbol": "?set_if@c_decision_maker_component@@QAAX_N@Z",
+      "rva": "0x84A79428",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "0c_decision_maker_component",
+      "symbol": "??0c_decision_maker_component@@QAA@ABV0@@Z",
+      "rva": "0x84A79440",
+      "size_bytes": 284,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_cui_property_type",
+      "symbol": "??0?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A79560",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_cui_property_type",
+      "symbol": "??$cui_property_value_set@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A79570",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_cui_property_type",
+      "symbol": "??$cui_property_value_get@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A79600",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_cui_property_type",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_cui_property_type@@F$0?0$0O@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84A79730",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_decision_maker_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_decision_maker_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85068C48",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/decision_maker_component.cpp"
+    }
+  ]
+}

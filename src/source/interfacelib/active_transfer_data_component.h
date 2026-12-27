@@ -49,6 +49,10 @@ public:
     {
         return m_transfer_enumerator.get_transfers().size();
     }
+    c_online_file_transfer const & get_item(long item_index) const
+    {
+        return m_transfer_enumerator.get_transfers()[item_index];
+    }
     t_content_item_type_enum get_item_type(long item_index) const
     {
         return t_content_item_type_enum(m_transfer_enumerator.get_transfers()[item_index].get_metadata_type());
@@ -212,6 +216,26 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool cui_property_value_get(
+    s_cui_property_value const * property_value,
+    c_active_transfer_data_component ** out_active_transfer_data_component)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/active_transfer_data_component.h", 229);
+    assert_decomp(property_value->type == _cui_property_type_component_ptr, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/active_transfer_data_component.h", 230);
+    assert_decomp(out_active_transfer_data_component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/active_transfer_data_component.h", 231);
+    *out_active_transfer_data_component = cui_dynamic_cast<c_active_transfer_data_component *>(property_value->component_ptr_value);
+    return true;
+}
+
+inline void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_active_transfer_data_component * value)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/active_transfer_data_component.h", 242);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = value;
+}
 
 #endif // __ACTIVE_TRANSFER_DATA_COMPONENT_H__
 

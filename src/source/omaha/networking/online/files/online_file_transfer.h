@@ -184,6 +184,10 @@ public:
     {
         return m_priority;
     }
+    void set_priority(long priority)
+    {
+        m_priority = priority;
+    }
     bool is_upload_source_file(void) const
     {
 #line 337

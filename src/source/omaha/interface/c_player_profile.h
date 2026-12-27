@@ -105,6 +105,8 @@ public:
     bool get_recently_advanced_grades(void) const;
     bool get_recently_advanced_sub_grades(void) const;
     bool test_new_user_experience_flag(e_new_user_experience flag) const;
+    c_big_flags<256> get_viewed_purchase_flags(void) const;
+    void set_viewed_purchase_flags(c_big_flags<256> viewed_purchase_flags, bool mark_dirty);
 
 private:
     unsigned char m_pad_000[0x00C];

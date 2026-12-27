@@ -164,6 +164,11 @@ public:
 
     bool is_busy(void) const;
     bool enqueue_insert(c_online_file_transfer const & transfer);
+    bool enqueue_update(c_online_file_transfer const & transfer);
+    long get_max_priority(void) const
+    {
+        return m_max_priority;
+    }
     void start(void)
     {
         m_started = true;

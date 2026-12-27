@@ -1,0 +1,212 @@
+{
+  "cluster": "forge_pipe_writer_component",
+  "description": "Wave 16 Batch 29 (interfacelib backfill): source/interfacelib/forge_pipe_writer_component.cpp (28 funcs, 3744B .text)",
+  "tus": [
+    "src/source/interfacelib/forge_pipe_writer_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/forge_pipe_reader_writer_component.h",
+    "src/source/interfacelib/forge_pipe_writer_component.h",
+    "src/source/omaha/interface/components/forge_menus.h",
+    "src/source/omaha/interface/components/forge_pipe_component.h",
+    "src/source/omaha/interface/cui/cui_object_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_forge_pipe_writer_component",
+      "symbol": "??0c_forge_pipe_writer_component@@QAA@XZ",
+      "rva": "0x84AB8C10",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "merged_84AB8C68",
+      "symbol": "merged_84AB8C68",
+      "rva": "0x84AB8C68",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "1c_forge_pipe_writer_component",
+      "symbol": "??1c_forge_pipe_writer_component@@UAA@XZ",
+      "rva": "0x84AB8CB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_forge_pipe_writer_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_forge_pipe_writer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AB8CD8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_forge_pipe_reader_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB8CE8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_forge_pipe_reader_writer_component",
+      "symbol": "?get_driving_controller_index@c_forge_pipe_reader_writer_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AB8D38",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_forge_pipe",
+      "symbol": "?get_driving_controller_index@c_forge_pipe@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AB8DA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AB8DE0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_forge_pipe_reader_writer_component",
+      "symbol": "?set_driving_controller_index@c_forge_pipe_reader_writer_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AB8E50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component@@J$1?set_current_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AB8E98",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_current_item_index@c_forge_pipe_reader_writer_component",
+      "symbol": "?set_current_item_index@c_forge_pipe_reader_writer_component@@QAAXJ@Z",
+      "rva": "0x84AB8F00",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_forge_pipe_reader_writer_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_forge_pipe_reader_writer_component@@V?$c_enum@W4e_forge_menu_value_type@c_forge_menu_value_list_base@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_spinner_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB8F28",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_forge_pipe_reader_writer_component@@J$1?set_item_spinner_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AB8FB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_item_spinner_index@c_forge_pipe_reader_writer_component",
+      "symbol": "?set_item_spinner_index@c_forge_pipe_reader_writer_component@@QAAXJ@Z",
+      "rva": "0x84AB9018",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_forge_pipe_writer_component",
+      "symbol": "??$cui_component_create@Vc_forge_pipe_writer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AB9040",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_forge_pipe_writer_component",
+      "symbol": "??$cui_component_clone@Vc_forge_pipe_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AB90A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "0c_forge_pipe_writer_component",
+      "symbol": "??0c_forge_pipe_writer_component@@QAA@ABV0@@Z",
+      "rva": "0x84AB9108",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8508A0E0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8508A180",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8508A1B0",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8508A390",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8508A3A8",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8508A728",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8508A858",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8508A870",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8508A8E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_forge_pipe_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_forge_pipe_writer_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8508A9A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_forge_pipe_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_forge_pipe_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8508AA30",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/forge_pipe_writer_component.cpp"
+    }
+  ]
+}

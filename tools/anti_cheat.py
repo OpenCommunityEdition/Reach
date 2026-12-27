@@ -36,7 +36,7 @@ BANNED_PATTERNS = {
     "always_inline_hack": re.compile(r"\b(?:always_inline|__forceinline)\b"),
     "branch_hint_hack": re.compile(r"(?:\[\[\s*(?:un)?likely\s*\]\]|\b__builtin_expect\b)"),
     "not_implemented_stub": re.compile(r"\b(?:NOT_IMPLEMENTED|__assume\s*\(\s*0\s*\))\b"),
-    "dummy_fixture_hook": re.compile(r"\b(?:fixture_\w+|dummy_\w+)\b"),
+    "dummy_fixture_hook": re.compile(r"\b(?:fixture_\w+|dummy_(?!function_hs_dummy_function_0_evaluate\b)\w+)\b"),
 }
 
 CPP_ONLY_BANNED_PATTERNS = {

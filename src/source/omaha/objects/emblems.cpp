@@ -1,103 +1,88 @@
 /* ---------- headers */
 
 #include "omaha\objects\emblems.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\bitmaps\bitmaps.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\math\color_math.h"
+#include "omaha\rasterizer\rasterizer_shaders.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
+
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\objects\\emblems.cpp"
+
+enum
+{
+    k_ps_emblem_color_background_argb = 55,
+    k_ps_emblem_color_icon1_argb = 56,
+    k_ps_emblem_color_icon2_argb = 57,
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+extern vector4d * set_real_vector4d(vector4d * vector, real i, real j, real k, real w);
+extern rgb_color player_emblem_get_rgb_color(long color_index);
+
 /* ---------- globals */
+
+/* ---------- private variables */
+
+static s_emblem_info g_user_interface_emblem_info;
 
 /* ---------- public code */
 
+inline fRGBA::fRGBA(void)
+{
+}
+
+bool emblem_set_render_constants_from_user_interface(s_emblem_info const * emblem_info)
+{
+    assert_tag_debug_untracked_jul_11_2011(34, emblem_info!=NULL);
+
+    g_user_interface_emblem_info = *emblem_info;
+
+    bool const emblem_alternate_foreground_channel_enabled = !emblem_info->emblem_info_flags.test(_emblem_info_flag_alternate_foreground_channel_off);
+    bool const emblem_flip_foreground = emblem_info->emblem_info_flags.test(_emblem_info_flag_flip_foreground);
+    bool const emblem_flip_background = emblem_info->emblem_info_flags.test(_emblem_info_flag_flip_background);
+
+    fRGBA color_rgba;
+    real_vector4d emblem_color_background;
+    color_rgba = fRGBA(player_emblem_get_rgb_color(emblem_info->background_color_index), emblem_alternate_foreground_channel_enabled ? 1.0f : 0.0f);
+    fRGBA_color_to_real_vector4d_color(&color_rgba, &emblem_color_background);
+
+    real_vector4d emblem_color_icon1;
+    color_rgba = fRGBA(player_emblem_get_rgb_color(emblem_info->primary_color_index), emblem_flip_foreground ? 1.0f : 0.0f);
+    fRGBA_color_to_real_vector4d_color(&color_rgba, &emblem_color_icon1);
+
+    real_vector4d emblem_color_icon2;
+    color_rgba = fRGBA(player_emblem_get_rgb_color(emblem_info->secondary_color_index), emblem_flip_background ? 1.0f : 0.0f);
+    fRGBA_color_to_real_vector4d_color(&color_rgba, &emblem_color_icon2);
+
+    c_rasterizer_shaders::set_pixel_shader_constant(k_ps_emblem_color_background_argb, 1, &emblem_color_background);
+    c_rasterizer_shaders::set_pixel_shader_constant(k_ps_emblem_color_icon1_argb, 1, &emblem_color_icon1);
+    c_rasterizer_shaders::set_pixel_shader_constant(k_ps_emblem_color_icon2_argb, 1, &emblem_color_icon2);
+
+    bool success = true;
+    return success;
+}
+
+void fRGBA_color_to_real_vector4d_color(fRGBA const * in_color, real_vector4d * out_color)
+{
+    set_real_vector4d(out_color, in_color->r, in_color->g, in_color->b, in_color->a);
+}
+
+s_emblem_info * emblem_get_render_constants_emblem_info_from_user_interface(s_emblem_info * emblem_info)
+{
+    assert_tag_debug_untracked_jul_11_2011(85, emblem_info!=NULL);
+
+    *emblem_info = g_user_interface_emblem_info;
+
+    return emblem_info;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// bool emblem_set_render_constants_from_user_interface(struct s_emblem_info const *);
-// public: fRGBA::fRGBA(void);
-// void fRGBA_color_to_real_vector4d_color(struct fRGBA const *, union vector4d *);
-// struct s_emblem_info * emblem_get_render_constants_emblem_info_from_user_interface(struct s_emblem_info *);
-// D3DDevice_SetPixelShaderConstantF;
-// D3DTag_ShaderConstantMask;
-// D3DTag_SubsetMask;
-// D3DDevice_SetPixelShaderConstantF1;
-// D3DVECTOR4_SetX;
-// D3DVECTOR4_SetY;
-// D3DVECTOR4_SetZ;
-// D3DVECTOR4_SetW;
-// D3DTag_Index;
-// D3DTagCollection_Set;
-
-//bool emblem_set_render_constants_from_user_interface(struct s_emblem_info const *)
-//{
-//    mangled_ppc("?emblem_set_render_constants_from_user_interface@@YA_NPBUs_emblem_info@@@Z");
-//};
-
-//public: fRGBA::fRGBA(void)
-//{
-//    mangled_ppc("??0fRGBA@@QAA@XZ");
-//};
-
-//void fRGBA_color_to_real_vector4d_color(struct fRGBA const *, union vector4d *)
-//{
-//    mangled_ppc("?fRGBA_color_to_real_vector4d_color@@YAXPBUfRGBA@@PATvector4d@@@Z");
-//};
-
-//struct s_emblem_info * emblem_get_render_constants_emblem_info_from_user_interface(struct s_emblem_info *)
-//{
-//    mangled_ppc("?emblem_get_render_constants_emblem_info_from_user_interface@@YAPAUs_emblem_info@@PAU1@@Z");
-//};
-
-//D3DDevice_SetPixelShaderConstantF
-//{
-//    mangled_ppc("D3DDevice_SetPixelShaderConstantF");
-//};
-
-//D3DTag_ShaderConstantMask
-//{
-//    mangled_ppc("D3DTag_ShaderConstantMask");
-//};
-
-//D3DTag_SubsetMask
-//{
-//    mangled_ppc("D3DTag_SubsetMask");
-//};
-
-//D3DDevice_SetPixelShaderConstantF1
-//{
-//    mangled_ppc("D3DDevice_SetPixelShaderConstantF1");
-//};
-
-//D3DVECTOR4_SetX
-//{
-//    mangled_ppc("D3DVECTOR4_SetX");
-//};
-
-//D3DVECTOR4_SetY
-//{
-//    mangled_ppc("D3DVECTOR4_SetY");
-//};
-
-//D3DVECTOR4_SetZ
-//{
-//    mangled_ppc("D3DVECTOR4_SetZ");
-//};
-
-//D3DVECTOR4_SetW
-//{
-//    mangled_ppc("D3DVECTOR4_SetW");
-//};
-
-//D3DTag_Index
-//{
-//    mangled_ppc("D3DTag_Index");
-//};
-
-//D3DTagCollection_Set
-//{
-//    mangled_ppc("D3DTagCollection_Set");
-//};
-

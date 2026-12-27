@@ -1,218 +1,384 @@
 /* ---------- headers */
 
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\render\\views\\render_view.cpp"
+
 #include "omaha\render\views\render_view.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cache\restricted_memory_regions.h"
+#include "omaha\camera\observer.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\cseries\cseries_strings.h"
+#include "omaha\cseries\location.h"
+#include "omaha\cubemaps\cubemap_sample.h"
+#include "omaha\game\player_mapping.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\game\players.h"
+#include "omaha\input\controllers.h"
+#include "omaha\math\integer_math.h"
+#include "omaha\math\real_math.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+// Live object_types.h/objects.h currently hit C2620 (c_object_identifier(void) added mid-session inside object_datum union)
+#include "omaha\physics\collision_features.h"
+#include "omaha\profiler\profiler.h"
+#include "omaha\rasterizer\rasterizer_main.h"
+#include "omaha\rasterizer\rasterizer_primitives.h"
+#include "omaha\rasterizer\rasterizer_profile.h"
+#include "omaha\rasterizer\rasterizer_states.h"
+#include "omaha\rasterizer\rasterizer_surfaces.h"
+#include "omaha\render\render_cameras.h"
+#include "omaha\render\render_debug.h"
+#include "omaha\render\render_debug_structure.h"
+#include "omaha\render\views\render_view_stack.h"
+#include "omaha\scenario\scenario.h"
+#include "omaha\structures\structure_bsp_definitions.h"
+
+#include <math.h>
+
 /* ---------- constants */
+
+enum e_render_target_type
+{
+    _render_target_type_texture_camera = 1,
+};
+
+#define PIXHasVarArgs(szString, ...) ("" #__VA_ARGS__[0] != 0)
+#define PIXBeginNamedEvent(Color, pFormat, ...) \
+    (PIXHasVarArgs(pFormat, __VA_ARGS__) ? \
+        (PIXBeginNamedEvent_Copy_VarArgs(Color, pFormat, __VA_ARGS__), 0) : \
+        (PIXBeginNamedEvent_Copy_NoVarArgs(Color, pFormat), 0))
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+extern void * object_get_and_verify_type(long object_index, unsigned long type_mask);
+
+extern "C" void PIXBeginNamedEvent_Copy_VarArgs(unsigned long color, char const * name, ...);
+extern "C" void PIXBeginNamedEvent_Copy_NoVarArgs(unsigned long color, char const * name);
+extern "C" void PIXEndNamedEvent(void);
+
+extern void render_debug_begin(void);
+extern void render_debug_structure_draw(void);
+extern void render_debug_clients(e_output_user_index output_user_index);
+extern void render_debug_end(bool render_to_screen);
+
+extern void terminal_draw(short_rectangle2d * screen_bounds, short_rectangle2d * safe_bounds);
+extern void status_line_draw(void);
+extern void cinematic_status_draw(void);
+extern void render_debug_campaign_metagame(void);
+extern void main_time_frame_rate_display(void);
+extern void render_debug_scripting(void);
+extern void render_debug_cluster_blend_info(void);
+extern void profile_render(short_rectangle2d const * screen_bounds, short_rectangle2d const * safe_bounds);
+extern void render_synchronization_stats(void);
+extern void profiler_render_display(void);
+extern void animation_debug_render_post(void);
+extern void player_control_debug_render(void);
+extern void weapons_debug_render(void);
+extern void render_debug_debug_menu(void);
+extern void player_latency_test_render_debug(void);
+extern void game_time_render_debug(void);
+extern void overlapped_render(void);
+extern void controllers_render(void);
+extern void font_cache_debug_render(void);
+extern void megalogamengine_render_debug_profiling_info(void);
+
+extern bool frame_texture_get_source(e_render_target_type render_target_type, s_frame_texture_camera * texture_camera, c_player_view const * view);
+
 /* ---------- globals */
+
+bool render_debug_pix_events = false;
+
+/* ---------- inline helpers owned by this TU */
+
+template<typename t_type>
+inline t_type int_max(t_type const & a, t_type const & b)
+{
+    return a > b ? a : b;
+}
+
+template<typename t_type, typename t_max>
+inline t_type int_ceiling(t_type const & value, t_max const & max_value)
+{
+    return int_min(value, static_cast<t_type>(max_value));
+}
+
+template<>
+inline long int_pin<long, int, long>(long const & value, int const & min_value, long const & max_value)
+{
+    return int_ceiling(int_floor(value, static_cast<long>(min_value)), static_cast<long>(max_value));
+}
+
+inline s_cluster_reference * cluster_reference_invalidate(s_cluster_reference * cluster_reference)
+{
+    cluster_reference->packed_value = NONE;
+    return cluster_reference;
+}
+
+inline s_cluster_reference invalid_cluster_reference_get(void)
+{
+    s_cluster_reference result;
+    return *cluster_reference_invalidate(&result);
+}
+
+inline bool cluster_reference_valid(s_cluster_reference cluster_reference)
+{
+    return cluster_reference.bsp_index != NONE;
+}
+
+inline e_output_user_index first_output_user(void)
+{
+    return _output_user_0;
+}
+
+inline e_output_user_index next_output_user(e_output_user_index output_user)
+{
+    e_output_user_index result = k_output_user_none;
+    if (output_user + 1 >= 0 && output_user + 1 < k_number_of_output_users)
+    {
+        result = static_cast<e_output_user_index>(output_user + 1);
+    }
+    return result;
+}
+
+inline vector3d * vector_from_points3d(real_point3d const * a, real_point3d const * b, vector3d * result)
+{
+    result->i = b->x - a->x;
+    result->j = b->y - a->y;
+    result->k = b->z - a->z;
+    return result;
+}
+
+inline float distance_squared3d(real_point3d const * a, real_point3d const * b)
+{
+    vector3d vector;
+    return magnitude_squared3d(vector_from_points3d(a, b, &vector));
+}
+
+inline bool valid_real_vector3d_axes2(vector3d const * forward, vector3d const * up)
+{
+    return valid_real_normal3d(forward) && valid_real_normal3d(up) && valid_realcmp(dot_product3d(forward, up), 0.0f);
+}
 
 /* ---------- public code */
 
-/* ---------- private code */
+render_camera const * c_view_stack::get_render_camera(void) const
+{
+    return &m_render_camera;
+}
 
-/* ---------- reverse engineering */
+render_camera const * c_view_stack::get_rasterizer_camera(void) const
+{
+    return &m_rasterizer_camera;
+}
 
-// public: static enum e_collision_test_flag const c_flags_no_init<enum e_collision_test_flag, unsigned long, 24, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_collision_test_flag@@K$0BI@Us_default_enum_string_resolver@@@@2W4e_collision_test_flag@@B"
-// public: static enum e_collision_test_objects_flag const c_flags_no_init<enum e_collision_test_objects_flag, unsigned long, 16, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_collision_test_objects_flag@@K$0BA@Us_default_enum_string_resolver@@@@2W4e_collision_test_objects_flag@@B"
-// private: static long const c_render_debug_line_drawer::k_internal_queue_size; // "?k_internal_queue_size@c_render_debug_line_drawer@@0JB"
-// public: static enum e_render_debug_cache_entry_flag const c_flags_no_init<enum e_render_debug_cache_entry_flag, unsigned char, 1, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_render_debug_cache_entry_flag@@E$00Us_default_enum_string_resolver@@@@2W4e_render_debug_cache_entry_flag@@B"
-// public: static enum e_controller_state_flags const c_flags_no_init<enum e_controller_state_flags, unsigned long, 21, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@2W4e_controller_state_flags@@B"
-// public: static enum c_controller_monitor::e_controller_change_notification_flags const c_flags_no_init<enum c_controller_monitor::e_controller_change_notification_flags, unsigned char, 1, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@2W4e_controller_change_notification_flags@c_controller_monitor@@B"
-// public: static long const s_static_array<struct c_controller_monitor::s_controller_monitor_controller, 4>::k_element_count; // "?k_element_count@?$s_static_array@Us_controller_monitor_controller@c_controller_monitor@@$03@@2JB"
-// public: static int const c_enum_no_init<enum e_object_bsp_placement_policy, char, -1, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_object_bsp_placement_policy@@D$0?0$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_object_bsp_placement_policy const c_enum_no_init<enum e_object_bsp_placement_policy, char, -1, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_object_bsp_placement_policy@@D$0?0$02Us_default_enum_string_resolver@@@@2W4e_object_bsp_placement_policy@@B"
-// public: static enum e_object_placement_flags const c_flags_no_init<enum e_object_placement_flags, unsigned long, 12, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_placement_flags@@K$0M@Us_default_enum_string_resolver@@@@2W4e_object_placement_flags@@B"
-// public: static char const c_flags_no_init<char, unsigned char, 4, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@DE$03Us_default_enum_string_resolver@@@@2DB"
-// public: static short const c_flags_no_init<short, unsigned short, 16, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@FG$0BA@Us_default_enum_string_resolver@@@@2FB"
-// public: static enum object_attachment::e_flag const c_flags_no_init<enum object_attachment::e_flag, unsigned char, 1, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_flag@object_attachment@@E$00Us_default_enum_string_resolver@@@@2W4e_flag@object_attachment@@B"
-// public: static enum e_object_data_flags const c_flags_no_init<enum e_object_data_flags, unsigned long, 32, struct s_object_data_flags_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_data_flags@@K$0CA@Us_object_data_flags_string_resolver@@@@2W4e_object_data_flags@@B"
-// public: static enum e_object_serial_motion_task const c_flags_no_init<enum e_object_serial_motion_task, unsigned short, 10, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_serial_motion_task@@G$09Us_default_enum_string_resolver@@@@2W4e_object_serial_motion_task@@B"
-// public: static enum e_object_inhibited_flags const c_flags_no_init<enum e_object_inhibited_flags, unsigned char, 4, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_inhibited_flags@@E$03Us_default_enum_string_resolver@@@@2W4e_object_inhibited_flags@@B"
-// public: static enum e_object_physics_flags const c_flags_no_init<enum e_object_physics_flags, unsigned long, 28, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_physics_flags@@K$0BM@Us_default_enum_string_resolver@@@@2W4e_object_physics_flags@@B"
-// public: static enum e_object_ai_flags const c_flags_no_init<enum e_object_ai_flags, unsigned char, 4, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_ai_flags@@E$03Us_default_enum_string_resolver@@@@2W4e_object_ai_flags@@B"
-// public: static enum e_object_simulation_flags const c_flags_no_init<enum e_object_simulation_flags, unsigned char, 5, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_simulation_flags@@E$04Us_default_enum_string_resolver@@@@2W4e_object_simulation_flags@@B"
-// public: static long const _object_datum::k_ticks_between_multiplayer_properties_updates; // "?k_ticks_between_multiplayer_properties_updates@_object_datum@@2JB"
-// public: static enum e_object_damage_flags const c_flags_no_init<enum e_object_damage_flags, unsigned long, 25, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_damage_flags@@K$0BJ@Us_default_enum_string_resolver@@@@2W4e_object_damage_flags@@B"
-// public: static enum e_object_recycling_flags const c_flags_no_init<enum e_object_recycling_flags, unsigned char, 6, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_recycling_flags@@E$05Us_default_enum_string_resolver@@@@2W4e_object_recycling_flags@@B"
-// public: static long const c_big_flags_typed_no_init<long, 16>::k_maximum_count; // "?k_maximum_count@?$c_big_flags_typed_no_init@J$0BA@@@2JB"
-// public: static long const c_big_flags_typed_no_init<long, 16>::k_flag_chunk_count; // "?k_flag_chunk_count@?$c_big_flags_typed_no_init@J$0BA@@@2JB"
-// public: static enum e_object_collision_cull_flag const c_flags_no_init<enum e_object_collision_cull_flag, unsigned short, 13, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_object_collision_cull_flag@@G$0N@Us_default_enum_string_resolver@@@@2W4e_object_collision_cull_flag@@B"
-// public: static enum e_item_datum_flags const c_flags_no_init<enum e_item_datum_flags, unsigned char, 5, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_item_datum_flags@@E$04Us_default_enum_string_resolver@@@@2W4e_item_datum_flags@@B"
-// public: static enum e_weapon_flags const c_flags_no_init<enum e_weapon_flags, unsigned short, 6, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_weapon_flags@@G$05Us_default_enum_string_resolver@@@@2W4e_weapon_flags@@B"
-// public: static enum e_weapon_control_flags const c_flags_no_init<enum e_weapon_control_flags, unsigned short, 9, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_weapon_control_flags@@G$08Us_default_enum_string_resolver@@@@2W4e_weapon_control_flags@@B"
-// public: static long const s_static_array<struct s_predicted_weapon_fire_projectile_data, 4>::k_element_count; // "?k_element_count@?$s_static_array@Us_predicted_weapon_fire_projectile_data@@$03@@2JB"
-// protected: static unsigned int const c_patchy_fog::k_fog_sheet_offset_steps; // "?k_fog_sheet_offset_steps@c_patchy_fog@@1IB"
-// protected: static unsigned int const c_patchy_fog::k_fog_sheet_types; // "?k_fog_sheet_types@c_patchy_fog@@1IB"
-// public: static long const s_static_array<class c_big_flags_typed_no_init<unsigned long, 8192>, 16>::k_element_count; // "?k_element_count@?$s_static_array@V?$c_big_flags_typed_no_init@K$0CAAA@@@$0BA@@@2JB"
-// public: static unsigned long const c_big_flags_typed_no_init<unsigned long, 8192>::k_maximum_count; // "?k_maximum_count@?$c_big_flags_typed_no_init@K$0CAAA@@@2KB"
-// public: static long const c_big_flags_typed_no_init<unsigned long, 8192>::k_flag_chunk_count; // "?k_flag_chunk_count@?$c_big_flags_typed_no_init@K$0CAAA@@@2JB"
-// public: static long const c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@J_K$0EA@Us_default_enum_string_resolver@@@@2JB"
-// public: static enum e_graph_column const c_flags_no_init<enum e_graph_column, unsigned short, 4, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_graph_column@@G$03Us_default_enum_string_resolver@@@@2W4e_graph_column@@B"
-// bool render_lightmap_shadows_enabled; // "?render_lightmap_shadows_enabled@@3_NA"
-// bool render_rain_enabled; // "?render_rain_enabled@@3_NA"
-// bool render_first_person_enabled; // "?render_first_person_enabled@@3_NA"
-// bool render_dynamic_lights_enabled; // "?render_dynamic_lights_enabled@@3_NA"
-// bool render_rain_occluder_as_normal_object; // "?render_rain_occluder_as_normal_object@@3_NA"
-// bool render_debug_pix_events; // "?render_debug_pix_events@@3_NA"
+c_world_view::c_world_view(void)
+{
+    m_using_stored_cluster = false;
+    *reinterpret_cast<s_cluster_reference *>(&m_stored_cluster[1]) = invalid_cluster_reference_get();
+}
 
-// public: c_world_view::c_world_view(void);
-// public: void c_world_view::get_starting_cluster(class c_view_stack *, struct s_cluster_reference *);
-// public: struct render_camera const * c_view_stack::get_render_camera(void) const;
-// void render_debug_window_render(enum e_output_user_index);
-// public: struct render_camera const * c_view_stack::get_rasterizer_camera(void) const;
-// void render_debug_frame_render(void);
-// float rasterizer_camera_get_fov_scale(void);
-// float rasterizer_camera_get_fov_pixel_linear_scale(void);
-// float tan(float);
-// tanf;
-// bool object_within_visibility_distance_of_any_camera(long, float, float, float *);
-// enum e_output_user_index first_output_user(void);
-// enum e_output_user_index next_output_user(enum e_output_user_index);
-// bool cluster_reference_valid(struct s_cluster_reference);
-// struct s_cluster_reference invalid_cluster_reference_get(void);
-// struct s_cluster_reference * cluster_reference_invalidate(struct s_cluster_reference *);
-// float distance_squared3d(union real_point3d const *, union real_point3d const *);
-// union vector3d * vector_from_points3d(union real_point3d const *, union real_point3d const *, union vector3d *);
-// bool valid_real_vector3d_axes2(union vector3d const *, union vector3d const *);
-// bool operator!=<char>(char const &, enum e_none_sentinel const &);
-// long int_pin<long, int, long>(long const &, int const &, long const &);
-// bool operator==<char>(char const &, enum e_none_sentinel const &);
-// long int_floor<long, long>(long const &, long const &);
-// long int_max<long>(long const &, long const &);
-// long int_ceiling<long, long>(long const &, long const &);
-// long int_min<long>(long const &, long const &);
+void c_world_view::get_starting_cluster(c_view_stack * view, s_cluster_reference * cluster_reference)
+{
+    *cluster_reference = scenario_cluster_reference_from_point(&view->get_render_camera()->position);
+    if (cluster_reference_valid(*cluster_reference))
+    {
+        m_using_stored_cluster = false;
+        *reinterpret_cast<s_cluster_reference *>(&m_stored_cluster[1]) = *cluster_reference;
+    }
+    else
+    {
+        m_using_stored_cluster = true;
+        cluster_reference->bsp_index = static_cast<char>(
+            (reinterpret_cast<s_cluster_reference *>(&m_stored_cluster[1])->bsp_index != NONE && (global_structure_bsp_active_mask_get() & (1UL << reinterpret_cast<s_cluster_reference *>(&m_stored_cluster[1])->bsp_index)))
+            ? static_cast<long>(reinterpret_cast<s_cluster_reference *>(&m_stored_cluster[1])->bsp_index)
+            : global_structure_bsp_first_active_index_get());
 
-//public: c_world_view::c_world_view(void)
-//{
-//    mangled_ppc("??0c_world_view@@QAA@XZ");
-//};
+        cluster_reference->cluster_index = static_cast<unsigned char>(int_pin<long, int, long>(
+            reinterpret_cast<s_cluster_reference *>(&m_stored_cluster[1])->cluster_index,
+            0,
+            global_structure_bsp_get(cluster_reference->bsp_index)->clusters.count - 1));
+    }
+}
 
-//public: void c_world_view::get_starting_cluster(class c_view_stack *, struct s_cluster_reference *)
-//{
-//    mangled_ppc("?get_starting_cluster@c_world_view@@QAAXPAVc_view_stack@@PAUs_cluster_reference@@@Z");
-//};
+void render_debug_window_render(e_output_user_index output_user_index)
+{
+    static long profile_index = profiler_add_new_definition("render_debug_window", 5, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 110);
+    c_profile_instance profile(profile_index);
+    if (g_profiler_collection_enabled)
+    {
+        profile.begin();
+    }
 
-//public: struct render_camera const * c_view_stack::get_render_camera(void) const
-//{
-//    mangled_ppc("?get_render_camera@c_view_stack@@QBAPBUrender_camera@@XZ");
-//};
+    if (render_debug_pix_events)
+    {
+        PIXBeginNamedEvent(g_rasterizer_profile_pix_colors[_rasterizer_profile_element_debug], "window_debug");
+    }
 
-//void render_debug_window_render(enum e_output_user_index)
-//{
-//    mangled_ppc("?render_debug_window_render@@YAXW4e_output_user_index@@@Z");
-//};
+    rasterizer_profile_start_element_timer(_rasterizer_profile_element_debug);
+    c_rasterizer_states::restore_last_viewport();
+    c_surface::set_depth_stencil(static_cast<e_surface>(15));
 
-//public: struct render_camera const * c_view_stack::get_rasterizer_camera(void) const
-//{
-//    mangled_ppc("?get_rasterizer_camera@c_view_stack@@QBAPBUrender_camera@@XZ");
-//};
+    c_view_stack * view = c_view_stack::bottom();
+    if (view != 0)
+    {
+        vassert_tag_debug_untracked_jul_11_2011(128, valid_real_point3d(&view->get_rasterizer_camera()->position), c_string_builder("%s: assert_valid_real_point3d(%f, %f, %f)", "&view->get_rasterizer_camera()->position", view->get_rasterizer_camera()->position.x, view->get_rasterizer_camera()->position.y, view->get_rasterizer_camera()->position.z));
+        vassert_tag_debug_untracked_jul_11_2011(129, valid_real_vector3d_axes2(&view->get_rasterizer_camera()->forward, &view->get_rasterizer_camera()->up), c_string_builder("%s, %s: assert_valid_real_vector3d_axes2(%f, %f, %f / %f, %f, %f)", "&view->get_rasterizer_camera()->forward", "&view->get_rasterizer_camera()->up", view->get_rasterizer_camera()->forward.i, view->get_rasterizer_camera()->forward.j, view->get_rasterizer_camera()->forward.k, view->get_rasterizer_camera()->up.i, view->get_rasterizer_camera()->up.j, view->get_rasterizer_camera()->up.k));
 
-//void render_debug_frame_render(void)
-//{
-//    mangled_ppc("?render_debug_frame_render@@YAXXZ");
-//};
+        render_debug_begin();
+        render_debug_structure_draw();
+        render_debug_clients(output_user_index);
+        render_debug_end(false);
+    }
 
-//float rasterizer_camera_get_fov_scale(void)
-//{
-//    mangled_ppc("?rasterizer_camera_get_fov_scale@@YAMXZ");
-//};
+    rasterizer_profile_stop_element_timer(_rasterizer_profile_element_debug);
+    if (render_debug_pix_events)
+    {
+        PIXEndNamedEvent();
+    }
+}
 
-//float rasterizer_camera_get_fov_pixel_linear_scale(void)
-//{
-//    mangled_ppc("?rasterizer_camera_get_fov_pixel_linear_scale@@YAMXZ");
-//};
+void render_debug_frame_render(void)
+{
+    static long profile_index = profiler_add_new_definition("render_debug_frame", 0, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 149);
+    c_profile_instance profile(profile_index);
+    if (g_profiler_collection_enabled)
+    {
+        profile.begin();
+    }
 
-//float tan(float)
-//{
-//    mangled_ppc("?tan@@YAMM@Z");
-//};
+    if (render_debug_pix_events)
+    {
+        PIXBeginNamedEvent(g_rasterizer_profile_pix_colors[_rasterizer_profile_element_debug], "frame_debug");
+    }
 
-//tanf
-//{
-//    mangled_ppc("tanf");
-//};
+    rasterizer_profile_start_element_timer(_rasterizer_profile_element_debug);
 
-//bool object_within_visibility_distance_of_any_camera(long, float, float, float *)
-//{
-//    mangled_ppc("?object_within_visibility_distance_of_any_camera@@YA_NJMMPAM@Z");
-//};
+    short_rectangle2d screen_pixel_bounds;
+    short_rectangle2d safe_frame_pixel_bounds;
+    c_rasterizer::get_fullscreen_render_pixel_bounds(&screen_pixel_bounds);
+    c_rasterizer::get_fullscreen_render_title_safe_pixel_bounds(&safe_frame_pixel_bounds);
 
-//enum e_output_user_index first_output_user(void)
-//{
-//    mangled_ppc("?first_output_user@@YA?AW4e_output_user_index@@XZ");
-//};
+    render_debug_begin();
+    terminal_draw(&screen_pixel_bounds, &safe_frame_pixel_bounds);
+    status_line_draw();
+    cinematic_status_draw();
+    render_debug_campaign_metagame();
+    main_time_frame_rate_display();
+    render_debug_scripting();
+    render_debug_cluster_blend_info();
+    profile_render(&screen_pixel_bounds, &safe_frame_pixel_bounds);
+    render_synchronization_stats();
+    profiler_render_display();
+    animation_debug_render_post();
+    player_control_debug_render();
+    weapons_debug_render();
+    render_debug_debug_menu();
+    player_latency_test_render_debug();
+    game_time_render_debug();
+    overlapped_render();
+    controllers_render();
+    font_cache_debug_render();
+    megalogamengine_render_debug_profiling_info();
+    render_debug_end(true);
 
-//enum e_output_user_index next_output_user(enum e_output_user_index)
-//{
-//    mangled_ppc("?next_output_user@@YA?AW4e_output_user_index@@W41@@Z");
-//};
+    rasterizer_profile_stop_element_timer(_rasterizer_profile_element_debug);
+    if (render_debug_pix_events)
+    {
+        PIXEndNamedEvent();
+    }
+}
 
-//bool cluster_reference_valid(struct s_cluster_reference)
-//{
-//    mangled_ppc("?cluster_reference_valid@@YA_NUs_cluster_reference@@@Z");
-//};
+float rasterizer_camera_get_fov_scale(void)
+{
+    c_view_stack * view = c_view_stack::bottom();
+    render_camera const * camera = view->get_rasterizer_camera();
+    float fov_scale = camera->field_of_view_scale;
+    fov_scale *= static_cast<float>(
+        c_rasterizer::render_globals.k_render_resolution_x / (camera->window_pixel_bounds.x1 - camera->window_pixel_bounds.x0) +
+        c_rasterizer::render_globals.k_render_resolution_y / (camera->window_pixel_bounds.y1 - camera->window_pixel_bounds.y0)) / 2.0f;
 
-//struct s_cluster_reference invalid_cluster_reference_get(void)
-//{
-//    mangled_ppc("?invalid_cluster_reference_get@@YA?AUs_cluster_reference@@XZ");
-//};
+    if (camera->enlarge_view)
+    {
+        fov_scale *= (camera->enlarge_size_x + camera->enlarge_size_y) / 2.0f;
+    }
 
-//struct s_cluster_reference * cluster_reference_invalidate(struct s_cluster_reference *)
-//{
-//    mangled_ppc("?cluster_reference_invalidate@@YAPAUs_cluster_reference@@PAU1@@Z");
-//};
+    return fov_scale > k_valid_real_epsilon ? fov_scale : k_valid_real_epsilon;
+}
 
-//float distance_squared3d(union real_point3d const *, union real_point3d const *)
-//{
-//    mangled_ppc("?distance_squared3d@@YAMPBTreal_point3d@@0@Z");
-//};
+float rasterizer_camera_get_fov_pixel_linear_scale(void)
+{
+    c_view_stack * view = c_view_stack::bottom();
+    render_camera const * camera = view->get_rasterizer_camera();
+    float half_field_of_view = camera->vertical_field_of_view / 2.0f;
+    float fov_scale = (tan(half_field_of_view) * static_cast<float>(
+        c_rasterizer::render_globals.k_render_resolution_x / (camera->window_pixel_bounds.x1 - camera->window_pixel_bounds.x0) +
+        c_rasterizer::render_globals.k_render_resolution_y / (camera->window_pixel_bounds.y1 - camera->window_pixel_bounds.y0))) / 2.0f;
 
-//union vector3d * vector_from_points3d(union real_point3d const *, union real_point3d const *, union vector3d *)
-//{
-//    mangled_ppc("?vector_from_points3d@@YAPATvector3d@@PBTreal_point3d@@0PAT1@@Z");
-//};
+    if (camera->enlarge_view)
+    {
+        fov_scale *= (camera->enlarge_size_x + camera->enlarge_size_y) / 2.0f;
+    }
 
-//bool valid_real_vector3d_axes2(union vector3d const *, union vector3d const *)
-//{
-//    mangled_ppc("?valid_real_vector3d_axes2@@YA_NPBTvector3d@@0@Z");
-//};
+    return fov_scale > k_valid_real_epsilon ? fov_scale : k_valid_real_epsilon;
+}
 
-//bool operator!=<char>(char const &, enum e_none_sentinel const &)
-//{
-//    mangled_ppc("??$?9D@@YA_NABDABW4e_none_sentinel@@@Z");
-//};
+bool object_within_visibility_distance_of_any_camera(long object_index, float min_view_distance, float max_view_distance, float * estimated_visibility_scale)
+{
+    assert_tag_debug_untracked_jul_11_2011(242, restricted_region_locked_for_current_thread(k_game_state_render_region));
+    assert_tag_debug_untracked_jul_11_2011(243, min_view_distance <= max_view_distance);
 
-//long int_pin<long, int, long>(long const &, int const &, long const &)
-//{
-//    mangled_ppc("??$int_pin@JHJ@@YAJABJABH0@Z");
-//};
+    bool visible = false;
+    s_render_visibility_object_datum const * object = static_cast<s_render_visibility_object_datum const *>(object_get_and_verify_type(object_index, 0xFFFFFFFFUL));
 
-//bool operator==<char>(char const &, enum e_none_sentinel const &)
-//{
-//    mangled_ppc("??$?8D@@YA_NABDABW4e_none_sentinel@@@Z");
-//};
+    min_view_distance += object->object.object_bounding_radius;
+    max_view_distance += object->object.object_bounding_radius;
 
-//long int_floor<long, long>(long const &, long const &)
-//{
-//    mangled_ppc("??$int_floor@JJ@@YAJABJ0@Z");
-//};
+    float min_view_distance_squared = min_view_distance * min_view_distance;
+    float max_view_distance_squared = max_view_distance * max_view_distance;
+    float distance_to_target_squared = k_real_max;
 
-//long int_max<long>(long const &, long const &)
-//{
-//    mangled_ppc("??$int_max@J@@YAJABJ0@Z");
-//};
+    for (e_output_user_index user_index = first_output_user(); user_index != k_output_user_none; user_index = next_output_user(user_index))
+    {
+        if (player_mapping_output_user_is_active(user_index))
+        {
+            s_observer_result const * observer = observer_get_camera(user_index);
+            float fov_scale_squared = observer->field_of_view_scale;
+            float test_distance_squared = distance_squared3d(&observer->position, &object->object.position) * fov_scale_squared;
 
-//long int_ceiling<long, long>(long const &, long const &)
-//{
-//    mangled_ppc("??$int_ceiling@JJ@@YAJABJ0@Z");
-//};
+            if (test_distance_squared < distance_to_target_squared)
+            {
+                distance_to_target_squared = test_distance_squared;
+            }
+        }
+    }
 
-//long int_min<long>(long const &, long const &)
-//{
-//    mangled_ppc("??$int_min@J@@YAJABJ0@Z");
-//};
+    s_frame_texture_camera texture_camera;
+    if (frame_texture_get_source(_render_target_type_texture_camera, &texture_camera, 0))
+    {
+        float texture_camera_distance = distance_squared3d(&texture_camera.position, &object->object.position);
+        distance_to_target_squared = distance_to_target_squared > texture_camera_distance ? texture_camera_distance : distance_to_target_squared;
+    }
 
+    visible = distance_to_target_squared <= max_view_distance_squared;
+    if (estimated_visibility_scale != 0)
+    {
+        *estimated_visibility_scale = visible ? 1.0f : 0.0f;
+        if (distance_to_target_squared >= min_view_distance_squared)
+        {
+            float distance_above_min = distance_to_target_squared - min_view_distance_squared;
+            float visibility_scale_delta = max_view_distance_squared - min_view_distance_squared;
+            if (visibility_scale_delta > k_real_epsilon)
+            {
+                *estimated_visibility_scale = distance_above_min / visibility_scale_delta;
+                *estimated_visibility_scale =
+                    ((1.0f - *estimated_visibility_scale) > 0.0f ? (1.0f - *estimated_visibility_scale) : 0.0f) < 1.0f
+                    ? ((1.0f - *estimated_visibility_scale) > 0.0f ? (1.0f - *estimated_visibility_scale) : 0.0f)
+                    : 1.0f;
+            }
+        }
+    }
+
+    return visible;
+}

@@ -15,37 +15,31 @@
 
 /* ---------- public code */
 
-long register_tracked_assert(char const * arg1, long arg2)
+long register_tracked_assert(char const * file, long line)
 {
     mangled_ppc("?register_tracked_assert@@YAJPBDJ@Z");
 
-    // $todo names for arguments
-
-    long result = -1; // $todo NONE
+    long result = -1;
     if(c_assert_handler_hook::active())
     {
-        result = c_assert_handler_hook::get_handler()->register_tracked_assert(arg1, arg2);
+        result = c_assert_handler_hook::get_handler()->register_tracked_assert(file, line);
     }
     return result;
 };
 
-void log_tracked_assert(long arg1)
+void log_tracked_assert(long tracked_assert_index)
 {
     mangled_ppc("?log_tracked_assert@@YAXJ@Z");
 
-    // $todo names for arguments
-
     if(c_assert_handler_hook::active())
     {
-        c_assert_handler_hook::get_handler()->log_tracked_assert(arg1);
+        c_assert_handler_hook::get_handler()->log_tracked_assert(tracked_assert_index);
     }
 };
 
 bool assert_handle(char const * expression, char const * file, long line)
 {
     mangled_ppc("?assert_handle@@YA_NPBD0J@Z");
-
-    // $todo names for arguments
 
     bool result = false;
     if(c_assert_handler_hook::active())
@@ -92,13 +86,13 @@ void assert_handle_slim_constant(s_slim_assert_info const * info)
     }
 };
 
-void assert_handle_slim_dynamic(s_slim_assert_info const * info, c_assert_string const & arg2)
+void assert_handle_slim_dynamic(s_slim_assert_info const * info, c_assert_string const & assert_string)
 {
     mangled_ppc("?assert_handle_slim_dynamic@@YAXPBUs_slim_assert_info@@ABVc_assert_string@@@Z");
 
     if(c_assert_handler_hook::active())
     {
-        c_assert_handler_hook::get_handler()->handle_slim_assert_dynamic(info, arg2);
+        c_assert_handler_hook::get_handler()->handle_slim_assert_dynamic(info, assert_string);
     }
 };
 

@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "omaha\ai\ai_information.h"
+#include "omaha\sound\game_sound.h"
+
 #include "omaha\game\game_allegiance.h"
 #include "omaha\objects\damage_owner.h"
 #include "omaha\math\real_math.h"
@@ -79,6 +82,17 @@ enum
     k_unit_grenade_types_count
 };
 
+enum e_dialogue_priority
+{
+    _dialogue_priority_none = 0,
+    _dialogue_priority_act = 10,
+    _dialogue_priority_react = 11,
+    _dialogue_priority_involuntary = 12,
+    _dialogue_priority_scream = 13,
+    _dialogue_priority_scripted = 14,
+    _dialogue_priority_death = 15,
+};
+
 /* ---------- definitions */
 
 class c_global_screen_effect_state;
@@ -110,13 +124,56 @@ struct s_unit_animation
     unsigned char pad8[72];
 };
 
+struct unit_speech_item
+{
+    unit_speech_item(void);
+
+    short vocalization_index;                                          // 0x00
+    char priority;                                                     // 0x02
+    bool permutation_valid;                                            // 0x03
+    s_game_sound_deterministic_permutation deterministic_permutation;  // 0x04
+    unsigned char pad_06[2];                                           // 0x06
+    long vocalization_record_index;                                    // 0x08
+    long sound_definition_index;                                       // 0x0C
+    long dialogue_effect_id;                                           // 0x10
+    short ai_notification_delay;                                       // 0x14
+    short pause_time;                                                  // 0x16
+    ai_information_packet ai;                                          // 0x18
+};
+
 struct s_unit_speech
 {
-    unsigned char pad0[0x2C];
-    long m_unknown_2C;
-    unsigned char pad30[0x14];
-    unsigned char pad44[0x14];
-    long m_unknown_58;
+    union
+    {
+        struct
+        {
+            unsigned char pad0[0x2C];
+            long m_unknown_2C;
+            unsigned char pad30[0x14];
+            unsigned char pad44[0x14];
+            long m_unknown_58;
+        };
+        struct
+        {
+            long dialogue_index;            // 0x00
+            long designator;                // 0x04
+            long dialogue_effect_id;        // 0x08
+            unit_speech_item current;       // 0x0C .. 0x43
+            short damage_minor_decay_timer; // 0x44
+            short damage_minor_sounds;      // 0x46
+            short damage_minor_timer;       // 0x48
+            short damage_major_timer;       // 0x4A
+            bool played;                    // 0x4C
+            bool notified_ai;               // 0x4D
+            bool finished;                  // 0x4E
+            unsigned char pad_4F;           // 0x4F
+            short sound_timer;              // 0x50
+            short ai_delay_timer;           // 0x52
+            short post_delay_timer;         // 0x54
+            unsigned char pad_56[2];        // 0x56
+            long impulse_sound_index;       // 0x58
+        };
+    };
 };
 
 typedef c_flags_no_init<e_unit_control_flags, unsigned __int64, k_unit_control_flag_count> t_unit_control_flags_no_init;
@@ -377,6 +434,8 @@ extern void unit_add_initial_loadout(long unit_index, bool add_weapons, bool add
 extern long unit_inventory_get_weapon(long unit_index, short inventory_index);
 extern void unit_networking_handle_grenade_count_change(long unit_index);
 extern float unit_compute_boost_fraction(long unit_index);
+
+extern long const k_unit_marker_name_head;
 
 extern bool unit_does_not_show_readied_weapon(long unit_index);
 

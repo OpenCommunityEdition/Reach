@@ -37,6 +37,7 @@ void status_line_set_flag(struct c_status_line * line, enum e_status_line_flags 
 void status_lines_set_flags(struct c_status_line * lines, enum e_status_line_flags flag, bool value, long count);
 void status_line_set_color(struct c_status_line * line, union rgb_color const & color);
 char const * status_line_printf(struct c_status_line * line, char const * format, ...);
+char const * status_line_appendf(struct c_status_line * line, char const * format, ...);
 extern void status_line_clear_text(struct c_status_line * line);
 extern bool debugging_system_has_focus(void);
 

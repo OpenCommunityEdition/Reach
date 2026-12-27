@@ -6,9 +6,19 @@
 
 /* ---------- constants */
 
+enum
+{
+    _lruv_cache_page_usage_allocated_bit = 0,
+    _lruv_cache_page_usage_used_this_frame_bit = 1,
+    _lruv_cache_page_usage_old_bit = 2,
+};
+
 /* ---------- definitions */
 
+enum e_hole_algorithm;
 struct s_lruv_cache;
+struct s_data_iterator;
+union rgb_color;
 class c_allocation_interface;
 class c_formatted_output;
 
@@ -43,6 +53,8 @@ extern void lruv_set_function_pointers_new(
     bool (* locked_proc)(void *, long),
     void (* move_proc)(void *, long, unsigned long, unsigned long),
     bool (* clone_proc)(void *, long, long, unsigned long, unsigned long));
+extern void lruv_set_hole_algorithm(struct s_lruv_cache * cache, e_hole_algorithm algorithm);
+extern long lruv_allocation_size(long maximum_block_count);
 extern void lruv_delete(struct s_lruv_cache * cache, char const * file, long line);
 extern void lruv_idle(struct s_lruv_cache * cache);
 extern long lruv_block_new(struct s_lruv_cache * cache, long block_index, long page_count);
@@ -64,6 +76,18 @@ extern unsigned long lruv_compact(struct s_lruv_cache * cache);
 extern unsigned long lruv_compact_up(struct s_lruv_cache * cache, long target_size);
 extern unsigned long lruv_compact_down(struct s_lruv_cache * cache, long target_size);
 extern long lruv_get_page_count(struct s_lruv_cache const * cache);
+extern void lruv_iterator_begin(struct s_lruv_cache const * cache, struct s_data_iterator * iterator);
+extern void * lruv_iterator_next(struct s_lruv_cache const * cache, struct s_data_iterator * iterator);
+extern void lruv_render_page_usage(
+    struct s_lruv_cache * cache,
+    char const * label,
+    rgb_color const * (* callback)(void *, long, unsigned char),
+    long row_count,
+    long pages_per_row);
+extern void lruv_render_page_list(
+    struct s_lruv_cache * cache,
+    char const * label,
+    void (* print_proc)(void *, char *, long, long));
 extern void lruv_debug_to_file(
     class c_formatted_output * output,
     char const * header,

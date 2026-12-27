@@ -1,0 +1,597 @@
+{
+  "cluster": "font_cache",
+  "description": "Wave 14/15 Batch 20 (stub-header replacements + additive): source/omaha/text/font_cache.cpp (83 funcs, 14416B .text)",
+  "tus": [
+    "src/source/omaha/text/font_cache.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/hash_table.h",
+    "src/source/omaha/memory/lruv_cache.h",
+    "src/source/omaha/rasterizer/rasterizer_textures_cache.h",
+    "src/source/omaha/text/font_cache.h",
+    "src/source/omaha/text/font_group.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_font_cache_scope_lock",
+      "symbol": "??0c_font_cache_scope_lock@@QAA@XZ",
+      "rva": "0x82DCBAA8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "1c_font_cache_scope_lock",
+      "symbol": "??1c_font_cache_scope_lock@@QAA@XZ",
+      "rva": "0x82DCBB88",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_locked",
+      "symbol": "?font_cache_locked@@YA_NXZ",
+      "rva": "0x82DCBBF8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_new",
+      "symbol": "?font_cache_new@@YAXXZ",
+      "rva": "0x82DCBC18",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_delete",
+      "symbol": "?font_cache_delete@@YAXXZ",
+      "rva": "0x82DCBC98",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_list_print_string",
+      "symbol": "?font_cache_list_print_string@@YAXPAXPADJJ@Z",
+      "rva": "0x82DCBCE0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_get",
+      "symbol": "?character_get@@YAPAUs_character_datum@@W4e_character_data_index@@@Z",
+      "rva": "0x82DCBD88",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_debug_render",
+      "symbol": "?font_cache_debug_render@@YAXXZ",
+      "rva": "0x82DCBE90",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_lruv_render_page_usage_callback",
+      "symbol": "?font_cache_lruv_render_page_usage_callback@@YAPBTrgb_color@@PAXJE@Z",
+      "rva": "0x82DCC0B8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_flush",
+      "symbol": "?font_cache_flush@@YAXXZ",
+      "rva": "0x82DCC180",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_iterator_begin",
+      "symbol": "?character_iterator_begin@@YAXPAUs_character_iterator@@@Z",
+      "rva": "0x82DCC278",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_iterator_next",
+      "symbol": "?character_iterator_next@@YA?AW4e_character_data_index@@PAUs_character_iterator@@@Z",
+      "rva": "0x82DCC300",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_precache",
+      "symbol": "?font_cache_precache@@YAXXZ",
+      "rva": "0x82DCC390",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_get_physical_address_range",
+      "symbol": "?font_cache_get_physical_address_range@@YAXPAPBX0@Z",
+      "rva": "0x82DCC3C8",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_get_virtual_address_range",
+      "symbol": "?font_cache_get_virtual_address_range@@YAXPAPBX0@Z",
+      "rva": "0x82DCC700",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_bitmap_save_to_targa",
+      "symbol": "?font_cache_bitmap_save_to_targa@@YAXPBD@Z",
+      "rva": "0x82DCC8B0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_idle",
+      "symbol": "?font_cache_idle@@YAXXZ",
+      "rva": "0x82DCCA00",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "0c_font_cache_mt_safe",
+      "symbol": "??0c_font_cache_mt_safe@@QAA@XZ",
+      "rva": "0x82DCCB70",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "1c_font_cache_mt_safe",
+      "symbol": "??1c_font_cache_mt_safe@@QAA@XZ",
+      "rva": "0x82DCCBB8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_get_hardware_block_index@c_font_cache_mt_safe",
+      "symbol": "?character_data_get_hardware_block_index@c_font_cache_mt_safe@@UAAJW4e_character_data_index@@@Z",
+      "rva": "0x82DCCBF8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_set_hardware_block_index@c_font_cache_mt_safe",
+      "symbol": "?character_data_set_hardware_block_index@c_font_cache_mt_safe@@UAAXW4e_character_data_index@@J@Z",
+      "rva": "0x82DCCCA8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_hardware_block_touched@c_font_cache_mt_safe",
+      "symbol": "?character_data_hardware_block_touched@c_font_cache_mt_safe@@UAAXW4e_character_data_index@@@Z",
+      "rva": "0x82DCCDD8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "get_pixels@c_font_cache_mt_safe",
+      "symbol": "?get_pixels@c_font_cache_mt_safe@@UAA_NKW4e_character_data_index@@PBUs_font_character@@PAV?$s_static_array@G$0EAAA@@@@Z",
+      "rva": "0x82DCCE70",
+      "size_bytes": 868,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_load@c_font_cache_mt_safe",
+      "symbol": "?character_load@c_font_cache_mt_safe@@UAA_NW4e_font_id@@W4e_utf32@@_NPAKPAW4e_character_data_index@@PAPBUs_font_character@@@Z",
+      "rva": "0x82DCD1D8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_predict@c_font_cache_mt_safe",
+      "symbol": "?character_predict@c_font_cache_mt_safe@@UAA_NW4e_font_id@@W4e_utf32@@@Z",
+      "rva": "0x82DCD278",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "0c_null_font_cache",
+      "symbol": "??0c_null_font_cache@@QAA@XZ",
+      "rva": "0x82DCD3E8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "1c_null_font_cache",
+      "symbol": "??1c_null_font_cache@@QAA@XZ",
+      "rva": "0x82DCD428",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_get_hardware_block_index@c_null_font_cache",
+      "symbol": "?character_data_get_hardware_block_index@c_null_font_cache@@UAAJW4e_character_data_index@@@Z",
+      "rva": "0x82DCD440",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_set_hardware_block_index@c_null_font_cache",
+      "symbol": "?character_data_set_hardware_block_index@c_null_font_cache@@UAAXW4e_character_data_index@@J@Z",
+      "rva": "0x82DCD450",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_hardware_block_touched@c_null_font_cache",
+      "symbol": "?character_data_hardware_block_touched@c_null_font_cache@@UAAXW4e_character_data_index@@@Z",
+      "rva": "0x82DCD460",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "get_pixels@c_null_font_cache",
+      "symbol": "?get_pixels@c_null_font_cache@@UAA_NKW4e_character_data_index@@PBUs_font_character@@PAV?$s_static_array@G$0EAAA@@@@Z",
+      "rva": "0x82DCD470",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_predict@c_null_font_cache",
+      "symbol": "?character_predict@c_null_font_cache@@UAA_NW4e_font_id@@W4e_utf32@@@Z",
+      "rva": "0x82DCD490",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_load@c_null_font_cache",
+      "symbol": "?character_load@c_null_font_cache@@UAA_NW4e_font_id@@W4e_utf32@@_NPAKPAW4e_character_data_index@@PAPBUs_font_character@@@Z",
+      "rva": "0x82DCD4A8",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "tracking_data_initialize",
+      "symbol": "?tracking_data_initialize@@YAXXZ",
+      "rva": "0x82DCD4D0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "tracking_data_terminate",
+      "symbol": "?tracking_data_terminate@@YAXXZ",
+      "rva": "0x82DCD5E0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_cache_initialize",
+      "symbol": "?character_cache_initialize@@YAXXZ",
+      "rva": "0x82DCD688",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_cache_terminate",
+      "symbol": "?character_cache_terminate@@YAXXZ",
+      "rva": "0x82DCD810",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_cache_idle",
+      "symbol": "?character_cache_idle@@YAXXZ",
+      "rva": "0x82DCD8A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_cache_delete_block_proc",
+      "symbol": "?character_cache_delete_block_proc@@YAXPAXJ_N1@Z",
+      "rva": "0x82DCD8D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_cache_locked_block_proc",
+      "symbol": "?character_cache_locked_block_proc@@YA_NPAXJ@Z",
+      "rva": "0x82DCD920",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_detach",
+      "symbol": "?character_data_detach@@YAXPAVc_font_cache_mt_safe@@W4e_character_data_index@@@Z",
+      "rva": "0x82DCD950",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_free",
+      "symbol": "?character_data_free@@YAXPAVc_font_cache_mt_safe@@W4e_character_data_index@@@Z",
+      "rva": "0x82DCDA88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_touch",
+      "symbol": "?character_data_touch@@YAXW4e_character_data_index@@@Z",
+      "rva": "0x82DCDAD0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_describe",
+      "symbol": "?character_data_describe@@YAPBDW4e_character_data_index@@@Z",
+      "rva": "0x82DCDB30",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_locked",
+      "symbol": "?character_data_locked@@YA_NW4e_character_data_index@@@Z",
+      "rva": "0x82DCDBE8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_character_hash_function",
+      "symbol": "?font_character_hash_function@@YAKPBX@Z",
+      "rva": "0x82DCDC78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_character_compare_function",
+      "symbol": "?font_character_compare_function@@YA_NPBX0@Z",
+      "rva": "0x82DCDCB8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_idle_status_lines",
+      "symbol": "?font_cache_idle_status_lines@@YAXXZ",
+      "rva": "0x82DCDD00",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_load_internal",
+      "symbol": "?font_cache_load_internal@@YA?AW4e_character_status@@PAVc_font_cache_mt_safe@@W4e_font_id@@W4e_utf32@@V?$c_flags@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@PAKPAW4e_character_data_index@@PAPBUs_font_character@@@Z",
+      "rva": "0x82DCDED8",
+      "size_bytes": 1124,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_find",
+      "symbol": "?character_data_find@@YA?AW4e_character_data_index@@K@Z",
+      "rva": "0x82DCE340",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_data_allocate",
+      "symbol": "?character_data_allocate@@YA?AW4e_character_data_index@@PAVc_font_cache_mt_safe@@KPBUs_font_character@@JPBX@Z",
+      "rva": "0x82DCE388",
+      "size_bytes": 772,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "character_datum_initialize",
+      "symbol": "?character_datum_initialize@@YAXPAUs_character_datum@@KJFPBUs_font_character@@JPBX@Z",
+      "rva": "0x82DCE690",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "font_cache_retrieve_character",
+      "symbol": "?font_cache_retrieve_character@@YA?AW4e_character_status@@KV?$c_flags@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@PAPBUs_font_character@@PAPBX@Z",
+      "rva": "0x82DCE870",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_font_cache_predicted_datum",
+      "symbol": "?begin@?$c_data_iterator@Us_font_cache_predicted_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x82DCEA40",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_font_cache_predicted_datum",
+      "symbol": "?next@?$c_data_iterator@Us_font_cache_predicted_datum@@@@QAA_NXZ",
+      "rva": "0x82DCEA78",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@Us_font_cache_predicted_datum",
+      "symbol": "?get_datum@?$c_data_iterator@Us_font_cache_predicted_datum@@@@QBAPAUs_font_cache_predicted_datum@@XZ",
+      "rva": "0x82DCEAC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "get_index@?$c_data_iterator@Us_font_cache_predicted_datum",
+      "symbol": "?get_index@?$c_data_iterator@Us_font_cache_predicted_datum@@@@QBAJXZ",
+      "rva": "0x82DCEAD8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@G$0EAAA",
+      "symbol": "?get_count@?$s_static_array@G$0EAAA@@@SAJXZ",
+      "rva": "0x82DCEAE8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "is_created@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?is_created@?$c_hash_table@W4e_character_data_index@@K@@QBA_NXZ",
+      "rva": "0x82DCEAF0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "allocation_size@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?allocation_size@?$c_hash_table@W4e_character_data_index@@K@@QBAIJJ@Z",
+      "rva": "0x82DCEB10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "create@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?create@?$c_hash_table@W4e_character_data_index@@K@@QAA_NPBDJJQ6AKPBX@ZQ6A_N11@Z0JPAVc_allocation_interface@@@Z",
+      "rva": "0x82DCEB48",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "dispose@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?dispose@?$c_hash_table@W4e_character_data_index@@K@@QAAXPBDJ@Z",
+      "rva": "0x82DCEC20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "get_base_address@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?get_base_address@?$c_hash_table@W4e_character_data_index@@K@@QBAPBXXZ",
+      "rva": "0x82DCECC0",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "add@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?add@?$c_hash_table@W4e_character_data_index@@K@@QAA_NPBKPBW4e_character_data_index@@@Z",
+      "rva": "0x82DCED40",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "remove@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?remove@?$c_hash_table@W4e_character_data_index@@K@@QAA_NPBK@Z",
+      "rva": "0x82DCEDD0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "find@?$c_hash_table@W4e_character_data_index",
+      "symbol": "?find@?$c_hash_table@W4e_character_data_index@@K@@QBAPBKPBKPAW4e_character_data_index@@@Z",
+      "rva": "0x82DCEE58",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82DCEEF0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@QBA_NW4e_font_cache_flags@@@Z",
+      "rva": "0x82DCEF08",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@QAAXW4e_font_cache_flags@@_N@Z",
+      "rva": "0x82DCEFB0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_font_cache_flags",
+      "symbol": "??0?$c_flags@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82DCF078",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82DCF0F8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@SA_NW4e_font_cache_flags@@@Z",
+      "rva": "0x82DCF138",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@CAKW4e_font_cache_flags@@@Z",
+      "rva": "0x82DCF180",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x82DCF1A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_font_cache_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_font_cache_flags@@K$02Us_default_enum_string_resolver@@@@CAKW4e_font_cache_flags@@@Z",
+      "rva": "0x82DCF1D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "0s_font_cache_globals",
+      "symbol": "??0s_font_cache_globals@@QAA@XZ",
+      "rva": "0x82DCF1F8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "0?$c_hash_table@W4e_character_data_index",
+      "symbol": "??0?$c_hash_table@W4e_character_data_index@@K@@QAA@XZ",
+      "rva": "0x82DCF248",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "1s_font_cache_globals",
+      "symbol": "??1s_font_cache_globals@@QAA@XZ",
+      "rva": "0x82DCF260",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "1?$c_hash_table@W4e_character_data_index",
+      "symbol": "??1?$c_hash_table@W4e_character_data_index@@K@@QAA@XZ",
+      "rva": "0x82DCF290",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "__Eg_internal_font_cache_globals",
+      "symbol": "??__Eg_internal_font_cache_globals@@YAXXZ",
+      "rva": "0x84F4F380",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "__Eg_font_cache_initialized",
+      "symbol": "??__Eg_font_cache_initialized@@YAXXZ",
+      "rva": "0x84F4F3B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "__Fg_internal_font_cache_globals",
+      "symbol": "??__Fg_internal_font_cache_globals@@YAXXZ",
+      "rva": "0x8517EDB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    },
+    {
+      "name": "__Fg_font_cache_initialized",
+      "symbol": "??__Fg_font_cache_initialized@@YAXXZ",
+      "rva": "0x8517EDD8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/text/font_cache.cpp"
+    }
+  ]
+}

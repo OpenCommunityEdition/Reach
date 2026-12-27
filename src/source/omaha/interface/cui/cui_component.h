@@ -148,6 +148,7 @@ extern c_cui_component * cui_component_get_first_filtered_descendant_of_type(c_c
 extern c_cui_component * cui_component_get_first_descendant(c_cui_component const * component, long name);
 extern c_cui_component * cui_component_replicate(c_cui_component const * component);
 extern void cui_component_destroy(c_cui_component * component);
+extern long cui_component_get_bound_element(c_cui_component const * component);
 
 template<typename t_component_type>
 t_component_type cui_dynamic_cast(c_cui_component * component);

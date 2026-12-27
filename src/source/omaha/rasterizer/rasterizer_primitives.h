@@ -105,6 +105,9 @@ public:
     static bool get_is_high_definition(void);
     static void get_fullscreen_render_pixel_bounds(union short_rectangle2d * bounds);
     static void get_fullscreen_render_title_safe_pixel_bounds(union short_rectangle2d * bounds);
+    static void rasterizer_set_vblank_callback(void (* callback)(void const *));
+    static long get_last_enqueued_swap_index(void);
+    static long get_enqueued_swap_count(void);
     static void draw_primitive(e_primitive_type type, long start_vertex, long primitive_count);
     static void draw_primitive_up(e_primitive_type type, unsigned long primitive_count, void const * vertex_data, unsigned long vertex_stride);
     static void draw_vertices(e_primitive_type type, long start_vertex, long vertex_count);

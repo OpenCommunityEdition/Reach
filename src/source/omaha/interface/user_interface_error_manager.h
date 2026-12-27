@@ -48,6 +48,7 @@ public:
     c_gui_queued_error const * get_error(e_controller_index controller_index, long alert_name, wchar_t const * custom_message) const;
     void clear_error(long alert_name, e_controller_index controller_index);
     bool post_error(long error_name, e_controller_index controller_index, bool a3);
+    bool post_error_with_custom_message(long error_name, wchar_t const * custom_message, e_controller_index controller_index, bool force);
     void clear_all_errors(void);
 };
 

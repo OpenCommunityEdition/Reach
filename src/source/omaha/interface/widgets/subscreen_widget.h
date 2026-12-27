@@ -4,8 +4,11 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries.h"
 #include "omaha\interface\cui\cui_container_widget.h"
 #include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
 
@@ -18,9 +21,9 @@ struct s_tag_reference;
 class c_subscreen_widget : public c_cui_container_widget
 {
 public:
-    virtual ~c_subscreen_widget(void);
 
     c_cui_screen_widget * get_active_subscreen(void) const;
+    c_cui_screen_widget * get_subscreen(void) const;
     c_screen_pipe_component * get_screen_pipe(void) const;
     bool load_subscreen(
         c_cui_update_context * update_context,
@@ -68,6 +71,23 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_screen_pipe_component * c_subscreen_widget::get_screen_pipe(void) const
+{
+    return m_screen_pipe;
+}
+
+inline bool c_subscreen_widget::load_subscreen(
+    c_cui_update_context * update_context,
+    s_tag_reference const * screen_reference,
+    long transition_in_animation_name,
+    c_screen_pipe_component * screen_pipe)
+{
+    assert_decomp(update_context, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/widgets/subscreen_widget.h", 91);
+    assert_decomp(screen_reference, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/widgets/subscreen_widget.h", 92);
+    assert_decomp(screen_reference->index != NONE, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/widgets/subscreen_widget.h", 93);
+    return do_load_subscreen(update_context, screen_reference, transition_in_animation_name, screen_pipe);
+}
 
 #endif // __SUBSCREEN_WIDGET_H__
 

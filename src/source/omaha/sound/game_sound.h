@@ -6,6 +6,7 @@
 
 #include "omaha\math\real_math.h"
 #include "omaha\cseries\location.h"
+#include "omaha\memory\static_arrays.h"
 
 /* ---------- constants */
 
@@ -34,7 +35,10 @@ static s_sound_azimuth_image const k_indentity_azimuth_image =
 
 struct s_game_sound_deterministic_permutation
 {
-    short value;
+    s_game_sound_deterministic_permutation(void);
+
+    c_enum<long, char, -1, 12> pitch_range_index;
+    c_enum<long, char, -1, 32> permutation_index;
 };
 
 struct s_game_sound_impulse_datum
@@ -46,9 +50,24 @@ struct s_game_sound_impulse_datum
         long sound_impulse_index;
         long attached_to_object_index;
     };
-    s_game_sound_deterministic_permutation deterministic_permutation;
+    short deterministic_permutation;
     bool fake_cinematic_lipsync;
     unsigned char pad;
+};
+
+class c_game_sound_impulse_parameters
+{
+public:
+    c_game_sound_impulse_parameters(long sound_definition_index, float scale);
+    c_game_sound_impulse_parameters & set_playback_label(long playback_label);
+    c_game_sound_impulse_parameters & set_deterministic_permutation(s_game_sound_deterministic_permutation const * deterministic_permutation);
+    long submit_attached_sound_from_marker(long object_index, long marker_name);
+
+private:
+    long m_playback_label;
+    long m_sound_definition_index;
+    float m_scale;
+    s_game_sound_deterministic_permutation const * m_deterministic_permutation;
 };
 
 /* ---------- prototypes */

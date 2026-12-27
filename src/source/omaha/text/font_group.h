@@ -56,6 +56,9 @@ extern void font_package_character_byteswap(s_font_package_character * package_c
 extern bool font_package_character_validate(s_font_package const * package, s_font_package_character const * package_character);
 extern void font_character_byteswap(s_font_character * character);
 extern bool font_character_validate(s_font_character const * character);
+extern long font_package_table_find_character(s_font_package_file_header const * package_file_header, unsigned long key);
+extern s_font_character const * font_package_get_character(s_font_package const * package, unsigned long key);
+extern long font_unpack_character_pixels(long packed_size, void const * packed_pixels, long max_pixel_count, unsigned short * out_pixels);
 
 /* ---------- globals */
 

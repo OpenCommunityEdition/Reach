@@ -113,9 +113,19 @@ struct _unit_definition
     float boost_peak_power; // 0x4C4
 };
 
+struct s_unit_object_definition_part
+{
+    unsigned char pad_00[0x64];
+    s_tag_reference model; // 0x64 (index at 0x70)
+};
+
 struct unit_definition
 {
-    _unit_definition unit;
+    union
+    {
+        s_unit_object_definition_part object;
+        _unit_definition unit;
+    };
 };
 
 struct s_unit_seat

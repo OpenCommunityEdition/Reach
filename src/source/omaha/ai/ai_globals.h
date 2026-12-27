@@ -20,6 +20,11 @@ struct s_ai_global_state
             unsigned char pad_000[0x424];
             long last_placed_squad_index;
         };
+        struct
+        {
+            unsigned char pad_00_dialogue[0x48];
+            bool dialogue_enabled; // 0x48
+        };
     };
 };
 
@@ -57,6 +62,8 @@ struct s_ai_globals_data
 /* ---------- prototypes */
 
 extern s_ai_globals_data * ai_globals_try_and_get_data(s_ai_globals_definition const * definition);
+extern bool ai_globals_actor_dialogue_enabled(long actor_index);
+extern bool ai_globals_actor_dialogue_effect_enabled(long actor_index);
 
 /* ---------- globals */
 

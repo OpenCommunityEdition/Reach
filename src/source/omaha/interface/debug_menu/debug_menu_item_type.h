@@ -15,6 +15,12 @@ class c_debug_menu_item_type :
     public c_debug_menu_item_numbered
 {
 public:
+    enum
+    {
+        k_value_width = 60,
+        k_value_margin = 6,
+    };
+
     c_debug_menu_item_type(c_debug_menu * menu, char const * name, bool readonly, bool active);
     virtual void update(void);
     virtual void render(c_font_cache_base * font_cache, int16_point2d const & position);
@@ -34,10 +40,15 @@ class c_debug_menu_item_type_bool :
 {
 public:
     c_debug_menu_item_type_bool(c_debug_menu * menu, char const * name, bool readonly, char const * variable, bool * value);
+    virtual void notify_left(void);
+    virtual void notify_right(void);
+
+protected:
+    virtual void to_string(char * buffer, long buffer_size);
 
 private:
-    c_debug_menu_value_hs_global_external<bool> m_value;
     bool * m_value_pointer;
+    c_debug_menu_value_hs_global_external<bool> m_value;
 };
 
 template<typename t_type, typename t_traits>

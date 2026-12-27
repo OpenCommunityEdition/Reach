@@ -39,6 +39,11 @@ public:
         return m_hash_table != NULL;
     }
 
+    unsigned int allocation_size(long bucket_count, long maximum_count) const
+    {
+        return hash_table_allocation_size(sizeof(t_user_data), bucket_count, maximum_count);
+    }
+
     bool create(
         char const * name,
         long bucket_count,
@@ -68,10 +73,22 @@ public:
         hash_table_reset(m_hash_table);
     }
 
+    void const * get_base_address(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(186, is_created());
+        return m_hash_table;
+    }
+
     bool add(t_key const * key, t_user_data const * user_data)
     {
         assert_tag_debug_untracked_jul_11_2011(209, is_created());
         return hash_table_add(m_hash_table, key, user_data);
+    }
+
+    bool remove(t_key const * key)
+    {
+        assert_tag_debug_untracked_jul_11_2011(217, is_created());
+        return hash_table_remove(m_hash_table, key);
     }
 
     t_key const * find(t_key const * key, t_user_data * user_data) const
@@ -90,6 +107,7 @@ private:
 
 /* ---------- prototypes */
 
+extern unsigned int hash_table_allocation_size(unsigned int user_data_size, long bucket_count, long maximum_count);
 extern s_hash_table_internals * hash_table_create(
     char const * name,
     unsigned int user_data_size,
@@ -103,6 +121,7 @@ extern s_hash_table_internals * hash_table_create(
 extern void hash_table_dispose(s_hash_table_internals * table, char const * file, long line);
 extern void hash_table_reset(s_hash_table_internals * table);
 extern bool hash_table_add(s_hash_table_internals * table, void const * key, void const * user_data);
+extern bool hash_table_remove(s_hash_table_internals * table, void const * key);
 extern void const * hash_table_find(s_hash_table_internals const * table, void const * key, void * user_data);
 extern unsigned long string_hash_table_hash_function(void const * key);
 extern bool string_hash_table_compare_function(void const * key1, void const * key2);

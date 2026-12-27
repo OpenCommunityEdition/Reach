@@ -11,7 +11,25 @@
 
 enum e_damage_definition_flags
 {
+    _damage_causes_flaming_death_bit = 8,
     k_damage_definition_flag_count = 26,
+};
+
+enum e_damage_death_vocalization
+{
+    _damage_death_vocalization_default = 0,
+    _damage_death_vocalization_1,
+    _damage_death_vocalization_2,
+    _damage_death_vocalization_3,
+    _damage_death_vocalization_4,
+    _damage_death_vocalization_5,
+    _damage_death_vocalization_6,
+    _damage_death_vocalization_7,
+    _damage_death_vocalization_8,
+    _damage_death_vocalization_9,
+    _damage_death_vocalization_10,
+    _damage_death_vocalization_11,
+    k_damage_death_vocalization_count = 12,
 };
 
 enum e_damage_effect_definition_flags
@@ -64,7 +82,11 @@ struct s_damage_definition
 {
     short side_effect;
     short category;
-    long death_vocalization;
+    union
+    {
+        long death_vocalization;
+        c_enum_no_init<e_damage_death_vocalization, long, 0, k_damage_death_vocalization_count> death_vocalization_enum;
+    };
     c_flags_no_init<e_damage_definition_flags, unsigned long, k_damage_definition_flag_count, s_default_enum_string_resolver> flags;
     float area_of_effect_core_radius;
     float damage_lower_bound;

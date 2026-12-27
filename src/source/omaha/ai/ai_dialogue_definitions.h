@@ -55,11 +55,22 @@ struct vocalization_definition
     unsigned char pad_04[0x64 - 0x04];
 };
 
+#ifndef __AI_DIALOGUE_DEFINITIONS_STRUCT_DEFINED__
+#define __AI_DIALOGUE_DEFINITIONS_STRUCT_DEFINED__
 struct ai_dialogue_definitions
 {
-    unsigned char pad_00[0x34];
+    union
+    {
+        unsigned char pad_00[0x34];
+        struct
+        {
+            unsigned char pad_00_to_28[0x28];
+            s_tag_block stimuli;
+        };
+    };
     s_tag_block vocalizations;
 };
+#endif
 
 /* ---------- prototypes */
 

@@ -73,6 +73,8 @@ enum e_synchronization_mutexes
 
 enum e_synchronization_events
 {
+    _synchronization_event_main_time_update_vblank = 3,
+    _synchronization_event_main_time_throttle_vblank = 4,
     _synchronization_event_block_detection = 7,
     k_synchronization_event_count = 8
 };

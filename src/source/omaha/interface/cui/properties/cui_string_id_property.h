@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "interfacelib\cui_property_enum_table.h"
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\interface\cui\cui_property_editor.h"
 
 /* ---------- constants */
@@ -48,13 +49,21 @@ private:
 extern void cui_property_value_set(s_cui_property_value * property_value, c_cui_string_id value);
 extern bool cui_property_value_get(s_cui_property_value const * property_value, c_cui_string_id * out_value);
 extern void cui_property_value_set_string_id(s_cui_property_value * property_value, long value);
-extern long cui_property_value_get_string_id(s_cui_property_value const * property_value);
 
 /* ---------- globals */
 
 extern c_cui_string_id_property_enum_table g_input_event_name_enum_table;
 
 /* ---------- public code */
+
+
+
+inline long cui_property_value_get_string_id(s_cui_property_value const * property_value)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/properties/cui_string_id_property.h", 127);
+    assert_decomp(property_value->type == _cui_property_type_string_id, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/properties/cui_string_id_property.h", 128);
+    return *reinterpret_cast<long const *>(&property_value->storage);
+}
 
 #endif // __CUI_STRING_ID_PROPERTY_H__
 

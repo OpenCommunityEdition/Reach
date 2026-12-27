@@ -68,7 +68,7 @@ c_async_profile_block::c_async_profile_block(char const * name)
     c_async_profile_interface * profiler = async_setup_get_registered_profiler();
     if (profiler != NULL)
     {
-        profiler->begin_block(name, this);
+        profiler->start_profile_block(name, this->m_data);
     }
 }
 
@@ -77,7 +77,7 @@ c_async_profile_block::~c_async_profile_block(void)
     c_async_profile_interface * profiler = async_setup_get_registered_profiler();
     if (profiler != NULL)
     {
-        profiler->end_block(this);
+        profiler->end_profile_block(this->m_data);
     }
 }
 

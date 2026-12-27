@@ -100,6 +100,8 @@ public:
     s_sound_definition_playback_parameters playback;
 };
 
+struct s_sound_pitch_range;
+struct s_sound_permutation;
 struct s_sound_permutation_chunk;
 struct s_tag_field;
 struct s_tag_resource;
@@ -153,6 +155,11 @@ extern bool convert_legacy_sound_real_field_tag(
     long new_count,
     long new_element_size,
     void * new_element);
+
+extern s_sound_pitch_range * sound_definition_get_pitch_range(sound_definition const * definition, long pitch_range_index);
+extern s_sound_permutation * sound_pitch_range_get_permutation(sound_definition const * definition, s_sound_pitch_range * pitch_range, long permutation_index);
+extern long sound_permutation_get_name(sound_definition const * definition, s_sound_permutation const * permutation);
+extern float sound_permutation_get_skip_fraction(sound_definition const * definition, s_sound_permutation const * permutation);
 
 /* ---------- globals */
 

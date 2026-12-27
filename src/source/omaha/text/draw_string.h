@@ -87,7 +87,6 @@ class c_hardware_draw_string : public c_draw_string
 {
 public:
     c_hardware_draw_string(void);
-    virtual ~c_hardware_draw_string(void);
 };
 
 /* ---------- prototypes */

@@ -49,6 +49,12 @@ struct s_async_thread_context
 
 extern void async_setup_initialize(void);
 extern void async_setup_dispose(void);
+extern void async_setup_set_thread_count(long thread_count);
+extern void async_setup_set_categories_for_thread(long thread_index, long const * categories, long category_count);
+extern void async_setup_synchronization_for_thread(long thread_index, s_semaphore semaphore, s_critical_section free_list_critical_section, s_critical_section work_list_critical_section, s_virtual_guard_block yield_guard);
+extern void async_setup_set_free_list_blocked_callback_for_thread(long thread_index, void (*free_list_blocked_callback)(void));
+extern void async_setup_set_profiler(c_async_profile_interface * profiler);
+extern void async_setup_set_compare_interface_for_thread(long thread_index, struct s_async_task_compare_interface * compare_interface);
 extern long async_setup_get_thread_count(void);
 extern long async_setup_get_thread_index_for_category(long category);
 extern s_async_thread_context * async_setup_get_context_for_thread(long thread_index);

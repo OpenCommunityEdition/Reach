@@ -20,7 +20,16 @@ struct ai_debug_state
     unsigned char m_data_00[0x3E];
     bool draw_pathfinding_obstacles;
     bool draw_pathfinding_connections;
-    unsigned char m_data_40[0x17C - 0x40];
+    union
+    {
+        unsigned char m_data_40[0x17C - 0x40];
+        struct
+        {
+            unsigned char m_data_40_to_BC[0xBC - 0x40];
+            bool ai_dialogue_test_mode; // 0xBC
+            unsigned char m_data_BD[0x17C - 0xBD];
+        };
+    };
     float pathfinding_radius;
     float pathfinding_height;
     unsigned char m_data_184[0x4B24 - 0x184];

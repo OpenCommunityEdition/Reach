@@ -1,0 +1,393 @@
+{
+  "cluster": "unit_dialogue",
+  "description": "Wave 14/15 Batch 20 (stub-header replacements + additive): source/omaha/units/unit_dialogue.cpp (52 funcs, 13816B .text)",
+  "tus": [
+    "src/source/omaha/units/unit_dialogue.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actor_stimulus.h",
+    "src/source/omaha/ai/actors.h",
+    "src/source/omaha/ai/ai.h",
+    "src/source/omaha/ai/ai_debug.h",
+    "src/source/omaha/ai/ai_dialogue.h",
+    "src/source/omaha/ai/ai_globals.h",
+    "src/source/omaha/ai/ai_information.h",
+    "src/source/omaha/animations/animation_events.h",
+    "src/source/omaha/models/models.h",
+    "src/source/omaha/objects/damage_effect_definitions.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/sound/game_sound.h",
+    "src/source/omaha/sound/game_sound_deterministic.h",
+    "src/source/omaha/sound/sound_definitions.h",
+    "src/source/omaha/units/dialogue_definitions.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/unit_dialogue.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "unit_get_dialogue_variant",
+      "symbol": "?unit_get_dialogue_variant@@YAJJ@Z",
+      "rva": "0x82C7FF70",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_get_dialogue",
+      "symbol": "?unit_get_dialogue@@YAJJ@Z",
+      "rva": "0x82C80008",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_can_vocalize",
+      "symbol": "?unit_can_vocalize@@YA_NJFPAJ@Z",
+      "rva": "0x82C80058",
+      "size_bytes": 1272,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_test_speech",
+      "symbol": "?unit_test_speech@@YA_NJFFPAJ@Z",
+      "rva": "0x82C80550",
+      "size_bytes": 1008,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_get_speech_duration",
+      "symbol": "?unit_dialogue_get_speech_duration@@YAFFJPBUs_game_sound_deterministic_permutation@@@Z",
+      "rva": "0x82C80940",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_speak",
+      "symbol": "?unit_speak@@YAXJPBUunit_speech_item@@@Z",
+      "rva": "0x82C80A88",
+      "size_bytes": 748,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_notify_impulse_sound",
+      "symbol": "?unit_notify_impulse_sound@@YAXJJPBUs_game_sound_deterministic_permutation@@J@Z",
+      "rva": "0x82C80D78",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "0unit_speech_item",
+      "symbol": "??0unit_speech_item@@QAA@XZ",
+      "rva": "0x82C80EF0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "0s_game_sound_deterministic_permutation",
+      "symbol": "??0s_game_sound_deterministic_permutation@@QAA@XZ",
+      "rva": "0x82C80F30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_is_speaking",
+      "symbol": "?unit_is_speaking@@YA_NJ@Z",
+      "rva": "0x82C80F68",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_get_current_dialogue_effect_id",
+      "symbol": "?unit_get_current_dialogue_effect_id@@YAJJ@Z",
+      "rva": "0x82C80FE0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_make_damage_dialogue",
+      "symbol": "?unit_make_damage_dialogue@@YA_NJJ_N0MMJ@Z",
+      "rva": "0x82C81148",
+      "size_bytes": 1908,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_grunt",
+      "symbol": "?unit_grunt@@YA_NJF@Z",
+      "rva": "0x82C818C0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_grunt",
+      "symbol": "?unit_grunt@@YA_NJFFF@Z",
+      "rva": "0x82C81900",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_grunt",
+      "symbol": "?unit_grunt@@YA_NJFFFPAUs_game_sound_deterministic_permutation@@@Z",
+      "rva": "0x82C81948",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_scream",
+      "symbol": "?unit_scream@@YA_NJFFPBUai_information_packet@@@Z",
+      "rva": "0x82C81A18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_scream",
+      "symbol": "?unit_scream@@YA_NJFFFPBUai_information_packet@@@Z",
+      "rva": "0x82C81A60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_scream",
+      "symbol": "?unit_scream@@YA_NJFFFPBUai_information_packet@@PAUs_game_sound_deterministic_permutation@@@Z",
+      "rva": "0x82C81AB0",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_update_loops",
+      "symbol": "?unit_dialogue_update_loops@@YAXJ@Z",
+      "rva": "0x82C81CD0",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_update",
+      "symbol": "?unit_dialogue_update@@YAXJ@Z",
+      "rva": "0x82C81EC8",
+      "size_bytes": 1220,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "set_playback_label@c_game_sound_impulse_parameters",
+      "symbol": "?set_playback_label@c_game_sound_impulse_parameters@@QAAAAV1@J@Z",
+      "rva": "0x82C82390",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "set_deterministic_permutation@c_game_sound_impulse_parameters",
+      "symbol": "?set_deterministic_permutation@c_game_sound_impulse_parameters@@QAAAAV1@PBUs_game_sound_deterministic_permutation@@@Z",
+      "rva": "0x82C823B0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialog_pick_deterministic_sound_permutation",
+      "symbol": "?unit_dialog_pick_deterministic_sound_permutation@@YA_NJF_NJPAJPAUs_game_sound_deterministic_permutation@@PA_N@Z",
+      "rva": "0x82C823D0",
+      "size_bytes": 780,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_interrupt",
+      "symbol": "?unit_dialogue_interrupt@@YAXJ@Z",
+      "rva": "0x82C826E0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_handle_unit_death",
+      "symbol": "?unit_dialogue_handle_unit_death@@YAXJ@Z",
+      "rva": "0x82C82768",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_handle_object_deleted",
+      "symbol": "?unit_dialogue_handle_object_deleted@@YAXJJ@Z",
+      "rva": "0x82C827E0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_handle_animation_dialogue_event",
+      "symbol": "?unit_handle_animation_dialogue_event@@YAXJPBUs_animation_event_data@@@Z",
+      "rva": "0x82C82890",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_describe_speech",
+      "symbol": "?unit_describe_speech@@YAPADJ_NFPAD@Z",
+      "rva": "0x82C82B18",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_set",
+      "symbol": "?unit_dialogue_set@@YAXJJJJ@Z",
+      "rva": "0x82C82CB0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_setup",
+      "symbol": "?unit_dialogue_setup@@YAXJJJ@Z",
+      "rva": "0x82C82D28",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "unit_dialogue_setup_from_model",
+      "symbol": "?unit_dialogue_setup_from_model@@YAXJ_N@Z",
+      "rva": "0x82C82DA0",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "data_mine_insert_unit_dialogue",
+      "symbol": "?data_mine_insert_unit_dialogue@@YAXJPBUs_unit_speech@@_N@Z",
+      "rva": "0x82C82E70",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "0?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82C83128",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@JD$0?0$0M@Us_default_enum_string_resolver",
+      "symbol": "??B?$c_enum_no_init@JD$0?0$0M@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x82C83138",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "0?$c_enum@JD$0?0$0CA@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_enum@JD$0?0$0CA@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82C83150",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@JD$0?0$0CA@Us_default_enum_string_resolver",
+      "symbol": "??B?$c_enum_no_init@JD$0?0$0CA@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x82C83160",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_damage_death_vocalization",
+      "symbol": "??B?$c_enum_no_init@W4e_damage_death_vocalization@@J$0A@$0M@Us_default_enum_string_resolver@@@@QBA?AW4e_damage_death_vocalization@@XZ",
+      "rva": "0x82C83178",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_dialog_definition_stimulus_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_dialog_definition_stimulus_flags@@G$01Us_default_enum_string_resolver@@@@QBA_NW4e_dialog_definition_stimulus_flags@@@Z",
+      "rva": "0x82C83188",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "$?9V?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver",
+      "symbol": "??$?9V?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver@@@@@@YA_NABV?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver@@@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x82C83240",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_dialog_definition_stimulus_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_dialog_definition_stimulus_flags@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_dialog_definition_stimulus_flags@@@Z",
+      "rva": "0x82C83280",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_dialog_definition_stimulus_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_dialog_definition_stimulus_flags@@G$01Us_default_enum_string_resolver@@@@CAGW4e_dialog_definition_stimulus_flags@@@Z",
+      "rva": "0x82C832C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "$?8V?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver",
+      "symbol": "??$?8V?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver@@@@@@YA_NABV?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver@@@@ABW4e_none_sentinel@@@Z",
+      "rva": "0x82C832E8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "0?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_enum@JD$0?0$0M@Us_default_enum_string_resolver@@@@QAA@J@Z",
+      "rva": "0x82C83338",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@JD$0?0$0M@Us_default_enum_string_resolver",
+      "symbol": "??8?$c_enum_no_init@JD$0?0$0M@Us_default_enum_string_resolver@@@@QBA_NJ@Z",
+      "rva": "0x82C83358",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F32348",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F32378",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F323A8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84F32510",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F32530",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F32548",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_leader_ideal_fraction",
+      "symbol": "??__Ek_leader_ideal_fraction@@YAXXZ",
+      "rva": "0x84F32588",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    },
+    {
+      "name": "__Ek_leader_combat_range_scale",
+      "symbol": "??__Ek_leader_combat_range_scale@@YAXXZ",
+      "rva": "0x84F325A0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/units/unit_dialogue.cpp"
+    }
+  ]
+}

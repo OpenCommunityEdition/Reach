@@ -38,6 +38,8 @@ private:
 
 /* ---------- prototypes */
 
+extern void online_guide_show_marketplace_offer(e_controller_index controller_index, unsigned __int64 offer_id);
+
 /* ---------- globals */
 
 /* ---------- public code */

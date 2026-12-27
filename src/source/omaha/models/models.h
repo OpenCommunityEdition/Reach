@@ -28,7 +28,18 @@ struct s_model_definition
     unsigned char padDE[0x120 - 0xDE];
     s_tag_block runtime_regions;        // 0x120 (288)
     s_tag_block runtime_nodes;          // 0x12C (300)
-    unsigned char pad138[0x2C];
+    union
+    {
+        unsigned char pad138[0x2C];
+        struct
+        {
+            unsigned char pad138_dialogue[0x04];
+            s_tag_reference default_dialogue;        // 0x13C (index at 0x148)
+            s_tag_reference default_dialogue_female; // 0x14C (index at 0x158)
+            unsigned char pad15C[0x04];
+            long default_dialogue_sound_effect_id;   // 0x160
+        };
+    };
     c_big_flags_typed_no_init<long, 256> active_nodes; // 0x164 (356)
     unsigned char pad184[0x1C8 - 0x184];
     unsigned char prt_shadow_detail;     // 0x1C8

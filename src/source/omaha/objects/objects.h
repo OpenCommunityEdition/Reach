@@ -350,7 +350,11 @@ struct s_unit_recent_damage
 struct s_unit_data_offsets
 {
     unsigned char pad0[0x1BC];
-    long m_unknown_1BC;
+    union
+    {
+        long m_unknown_1BC;
+        long actor_index;               // 0x1BC
+    };
     unsigned char pad1C0[0x08];
     unsigned char team[2];
     unsigned char pad1CA[0x02];
@@ -358,6 +362,7 @@ struct s_unit_data_offsets
     {
         long m_unknown_1CC;
         long player_index;
+        long parent_seat_unit_index;    // 0x1CC
     };
     long last_player_index; // 0x1D0
     unsigned char pad1D4[0x1D8 - 0x1D4];
@@ -385,7 +390,11 @@ struct s_unit_data_offsets
         short parent_seat_index;
     };
     unsigned char pad330[0x338 - 0x330];
-    float m_unknown_338;
+    union
+    {
+        float m_unknown_338;
+        float mouth_aperture;           // 0x338
+    };
     float m_unknown_33C;
     unsigned char pad340[0x342 - 0x340];
     union

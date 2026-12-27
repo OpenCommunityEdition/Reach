@@ -81,6 +81,14 @@ public:
     virtual void complete();
     virtual void reset();
     virtual bool is_result_successful(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error);
+    long get_result_count(void) const
+    {
+        return m_result_count;
+    }
+    _XMARKETPLACE_ASSET const * get_results(void) const
+    {
+        return m_results;
+    }
 };
 
 class c_online_marketplace_consume_asset_task :
@@ -124,6 +132,14 @@ public:
     virtual char const * get_context_string() const;
     virtual unsigned long start(void * platform_handle);
     virtual void success(unsigned long return_result);
+    e_controller_index get_controller_index(void) const
+    {
+        return m_controller_index;
+    }
+    long get_purchase_result(void) const
+    {
+        return m_purchase_result;
+    }
 };
 
 /* ---------- prototypes */

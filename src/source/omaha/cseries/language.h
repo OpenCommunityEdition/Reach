@@ -39,6 +39,7 @@ enum e_region
 /* ---------- prototypes */
 
 extern e_language get_current_language(void);
+extern e_region get_current_region(void);
 
 extern char const * get_current_language_suffix(bool english_is_empty);
 extern char const * get_language_suffix(e_language language, bool use_fallback);

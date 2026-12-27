@@ -17,11 +17,10 @@ public:
 
 };
 
-class c_rasterizer_draw_string : public c_draw_string
+class c_rasterizer_draw_string : public c_hardware_draw_string
 {
 public:
     c_rasterizer_draw_string(void);
-    virtual ~c_rasterizer_draw_string(void);
     virtual bool draw(class c_font_cache_base * font_cache, char const * string);
     virtual bool draw(class c_font_cache_base * font_cache, wchar_t const * string);
 

@@ -4,7 +4,9 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\networking\tools\network_blf.h"
+#include "omaha\text\static_wchar_string.h"
 
 /* ---------- constants */
 
@@ -70,11 +72,57 @@ private:
     c_http_stored_buffer_downloader<sizeof(t_type) + 2205> m_downloader;
 };
 
+class c_http_game_api_parser
+{
+public:
+    c_http_game_api_parser(char const * data, long data_count);
+
+    bool read_long(char const * key, long * out_value);
+    bool read_qword(char const * key, unsigned __int64 * out_value);
+    bool read_string(char const * key, char * out_value, long max_length);
+    bool read_string_utf8(char const * key, wchar_t * out_value, long max_length);
+
+    template<long k_maximum_count>
+    bool read_string(char const * key, c_static_string<k_maximum_count> * out_value)
+    {
+        char string[k_maximum_count];
+        bool result = false;
+        if (read_string(key, string, k_maximum_count))
+        {
+            out_value->set(string);
+            result = true;
+        }
+        return result;
+    }
+
+    template<long k_maximum_count>
+    bool read_string_utf8(char const * key, c_static_wchar_string<k_maximum_count> * out_value)
+    {
+        wchar_t string[k_maximum_count];
+        bool result = false;
+        if (read_string_utf8(key, string, k_maximum_count))
+        {
+            out_value->set(string);
+            result = true;
+        }
+        return result;
+    }
+
+private:
+    unsigned char m_parser_data[0x10];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<long k_buffer_size>
+c_http_stored_buffer_downloader<k_buffer_size>::c_http_stored_buffer_downloader(void) :
+    c_http_buffer_downloader(m_download_buffer, k_buffer_size)
+{
+}
 
 template<typename t_type>
 c_http_blf_simple_downloader<t_type>::c_http_blf_simple_downloader(void) :

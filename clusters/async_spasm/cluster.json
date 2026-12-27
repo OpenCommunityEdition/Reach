@@ -1,0 +1,318 @@
+{
+  "cluster": "async_spasm",
+  "description": "Wave 14/15 Batch 20 (stub-header replacements + additive): source/omaha/cseries/async_spasm.cpp (43 funcs, 7324B .text)",
+  "tus": [
+    "src/source/omaha/cseries/async_spasm.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/async/async_profile.h",
+    "src/source/foundation/threadlib/async/async_setup.h",
+    "src/source/omaha/cseries/async_spasm.h",
+    "src/source/omaha/main/console.h",
+    "src/source/omaha/multithreading/threads.h",
+    "src/source/omaha/sound/sound_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "async_omaha_initialize",
+      "symbol": "?async_omaha_initialize@@YAXXZ",
+      "rva": "0x82D545F8",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "E@YAAAW4e_registered_threads",
+      "symbol": "??E@YAAAW4e_registered_threads@@AAW40@@Z",
+      "rva": "0x82D54758",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_omaha_dispose",
+      "symbol": "?async_omaha_dispose@@YAXXZ",
+      "rva": "0x82D54778",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_usable",
+      "symbol": "?async_usable@@YA_NXZ",
+      "rva": "0x82D547D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_yield_until_done_internal",
+      "symbol": "?async_yield_until_done_internal@@YAXPAVc_async_completion_flag@@_N1@Z",
+      "rva": "0x82D54800",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_test_hang",
+      "symbol": "?async_test_hang@@YAXMJJ@Z",
+      "rva": "0x82D54838",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "0s_async_test_hang_data",
+      "symbol": "??0s_async_test_hang_data@@QAA@M@Z",
+      "rva": "0x82D548B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_test_hang_callback",
+      "symbol": "?async_test_hang_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x82D548F0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "1s_async_test_hang_data",
+      "symbol": "??1s_async_test_hang_data@@QAA@XZ",
+      "rva": "0x82D54968",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_statistics_display",
+      "symbol": "?async_statistics_display@@YAXXZ",
+      "rva": "0x82D54990",
+      "size_bytes": 2612,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "0c_async_omaha_profiler",
+      "symbol": "??0c_async_omaha_profiler@@QAA@XZ",
+      "rva": "0x82D553C8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "merged_82D55460",
+      "symbol": "merged_82D55460",
+      "rva": "0x82D55460",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "1c_async_omaha_profiler",
+      "symbol": "??1c_async_omaha_profiler@@UAA@XZ",
+      "rva": "0x82D554A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "1c_async_profile_interface",
+      "symbol": "??1c_async_profile_interface@@UAA@XZ",
+      "rva": "0x82D554D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "merged_82D554E8",
+      "symbol": "merged_82D554E8",
+      "rva": "0x82D554E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "0c_async_profile_interface",
+      "symbol": "??0c_async_profile_interface@@QAA@XZ",
+      "rva": "0x82D55530",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "register_profile_blocks@c_async_omaha_profiler",
+      "symbol": "?register_profile_blocks@c_async_omaha_profiler@@UAAXPAPBDJ@Z",
+      "rva": "0x82D55550",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "start_profile_block@c_async_omaha_profiler",
+      "symbol": "?start_profile_block@c_async_omaha_profiler@@UAAXPBDQAE@Z",
+      "rva": "0x82D556A8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "end_profile_block@c_async_omaha_profiler",
+      "symbol": "?end_profile_block@c_async_omaha_profiler@@UAAXQAE@Z",
+      "rva": "0x82D55830",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "_Gc_profile_instance",
+      "symbol": "??_Gc_profile_instance@@QAAPAXI@Z",
+      "rva": "0x82D55878",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_yield_until_done_function",
+      "symbol": "?async_yield_until_done_function@@YAXPAVc_async_completion_flag@@_N1@Z",
+      "rva": "0x82D558C0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_compare_tasks_begin",
+      "symbol": "?async_compare_tasks_begin@@YAXQAE@Z",
+      "rva": "0x82D55A08",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_compare_tasks_compare_function",
+      "symbol": "?async_compare_tasks_compare_function@@YA_NQAEPBUs_async_task_compare_data@@1@Z",
+      "rva": "0x82D55A48",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_compare_tasks_end",
+      "symbol": "?async_compare_tasks_end@@YAXQAE@Z",
+      "rva": "0x82D55D10",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_has_any_async_thread_crashed",
+      "symbol": "?async_has_any_async_thread_crashed@@YA_NXZ",
+      "rva": "0x82D55D18",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_omaha_profile_display_initialize",
+      "symbol": "?async_omaha_profile_display_initialize@@YAXXZ",
+      "rva": "0x82D55DB0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "async_omaha_profile_display_dispose",
+      "symbol": "?async_omaha_profile_display_dispose@@YAXXZ",
+      "rva": "0x82D55DE8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_semaphore",
+      "symbol": "??$?AJ@?$s_static_array@Us_semaphore@@$0L@@@QAAAAUs_semaphore@@J@Z",
+      "rva": "0x82D55E18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_critical_section",
+      "symbol": "??$?AJ@?$s_static_array@Us_critical_section@@$0FE@@@QAAAAUs_critical_section@@J@Z",
+      "rva": "0x82D55EA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_virtual_guard_block",
+      "symbol": "??$?AJ@?$s_static_array@Us_virtual_guard_block@@$02@@QAAAAUs_virtual_guard_block@@J@Z",
+      "rva": "0x82D55F28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_async_test_hang_data",
+      "symbol": "??$async_task_add@Us_async_test_hang_data@@@@YA?AUs_async_task_id@@JPBUs_async_test_hang_data@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x82D55FB0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_semaphore",
+      "symbol": "??$valid@J@?$s_static_array@Us_semaphore@@$0L@@@SA_NJ@Z",
+      "rva": "0x82D56008",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_critical_section",
+      "symbol": "??$valid@J@?$s_static_array@Us_critical_section@@$0FE@@@SA_NJ@Z",
+      "rva": "0x82D56048",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_virtual_guard_block",
+      "symbol": "??$valid@J@?$s_static_array@Us_virtual_guard_block@@$02@@SA_NJ@Z",
+      "rva": "0x82D56088",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_async_test_hang_data",
+      "symbol": "??$async_task_add_ex@Us_async_test_hang_data@@@@YA?AUs_async_task_id@@JPBUs_async_test_hang_data@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x82D560C8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F43BF8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Eg_async_yield_milliseconds",
+      "symbol": "??__Eg_async_yield_milliseconds@@YAXXZ",
+      "rva": "0x84F43C38",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Eg_async_status_lines",
+      "symbol": "??__Eg_async_status_lines@@YAXXZ",
+      "rva": "0x84F43C70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Eg_async_profiler",
+      "symbol": "??__Eg_async_profiler@@YAXXZ",
+      "rva": "0x84F43CA8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Eg_async_test_hang_done",
+      "symbol": "??__Eg_async_test_hang_done@@YAXXZ",
+      "rva": "0x84F43CE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Fg_async_yield_milliseconds",
+      "symbol": "??__Fg_async_yield_milliseconds@@YAXXZ",
+      "rva": "0x8517E6E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Fg_async_profiler",
+      "symbol": "??__Fg_async_profiler@@YAXXZ",
+      "rva": "0x8517E710",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    },
+    {
+      "name": "__Fg_async_test_hang_done",
+      "symbol": "??__Fg_async_test_hang_done@@YAXXZ",
+      "rva": "0x8517E738",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/async_spasm.cpp"
+    }
+  ]
+}

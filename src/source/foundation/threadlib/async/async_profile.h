@@ -41,9 +41,14 @@ struct s_async_thread_statistics
 class c_async_profile_interface
 {
 public:
-    virtual void initialize(char const * const * block_names, long block_count) = 0;
-    virtual void begin_block(char const * name, c_async_profile_block * block) = 0;
-    virtual void end_block(c_async_profile_block * block) = 0;
+    c_async_profile_interface(void);
+    virtual void register_profile_blocks(char const ** block_names, long block_count) = 0;
+    virtual void start_profile_block(char const * block_name, unsigned char * const block_data) = 0;
+    virtual void end_profile_block(unsigned char * const block_data) = 0;
+    virtual ~c_async_profile_interface(void);
+
+    void begin_block(char const * name, c_async_profile_block * block);
+    void end_block(c_async_profile_block * block);
 };
 
 class c_async_profile_block
@@ -54,6 +59,16 @@ public:
 
     unsigned char m_data[128];
 };
+
+inline void c_async_profile_interface::begin_block(char const * name, c_async_profile_block * block)
+{
+    start_profile_block(name, block->m_data);
+}
+
+inline void c_async_profile_interface::end_block(c_async_profile_block * block)
+{
+    end_profile_block(block->m_data);
+}
 
 /* ---------- prototypes */
 

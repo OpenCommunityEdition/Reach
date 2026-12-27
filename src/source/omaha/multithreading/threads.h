@@ -14,6 +14,8 @@ enum e_registered_threads
     _thread_render = 2,
     _registered_thread_render = 2,
     _registered_thread_async_io = 3,
+    _registered_thread_async_first = 4,
+    _registered_thread_async_last = 6,
     _thread_job_manager_first = 12,
     _thread_job_manager_last = 15,
     k_registered_thread_count = 17,
@@ -30,6 +32,7 @@ extern long get_current_thread_index(void);
 extern bool is_render_thread(void);
 extern char const * get_registered_thread_name(long thread_index);
 extern bool is_main_thread(void);
+extern bool is_any_async_thread(void);
 extern void start_thread(e_registered_threads thread);
 extern void stop_thread(e_registered_threads thread);
 extern bool current_thread_should_exit(void);

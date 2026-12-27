@@ -93,6 +93,26 @@ public:
 class __declspec(align(8)) c_synchronized_int64
 {
 public:
+    c_synchronized_int64(void)
+    {
+        m_value = 0;
+    }
+
+    ~c_synchronized_int64(void)
+    {
+    }
+
+    operator __int64(void) const
+    {
+        return peek();
+    }
+
+    c_synchronized_int64 & operator=(c_synchronized_int64 const & other)
+    {
+        set(other.peek());
+        return *this;
+    }
+
     __int64 peek(void) const volatile;
     __int64 set(__int64 value);
     __int64 set_if_equal(__int64 new_value, __int64 comparand);

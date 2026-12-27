@@ -1,0 +1,397 @@
+{
+  "cluster": "c_player_marketplace",
+  "description": "Wave 14/15 Batch 20 (stub-header replacements + additive): source/omaha/interface/c_player_marketplace.cpp (54 funcs, 11200B .text)",
+  "tus": [
+    "src/source/omaha/interface/c_player_marketplace.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/language.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/c_player_marketplace.h",
+    "src/source/omaha/interface/user_interface_error_manager.h",
+    "src/source/omaha/networking/logic/storage/network_http_buffer_downloader.h",
+    "src/source/omaha/networking/online/online_guide.h",
+    "src/source/omaha/networking/online/online_marketplace.h",
+    "src/source/omaha/text/unicode.h"
+  ],
+  "functions": [
+    {
+      "name": "online_marketplace_refresh",
+      "symbol": "?online_marketplace_refresh@@YAXXZ",
+      "rva": "0x849F8AD0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "0c_player_marketplace",
+      "symbol": "??0c_player_marketplace@@QAA@XZ",
+      "rva": "0x849F8B20",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "get@c_player_marketplace",
+      "symbol": "?get@c_player_marketplace@@SAPAV1@W4e_controller_index@@@Z",
+      "rva": "0x849F8C08",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "initialize@c_player_marketplace",
+      "symbol": "?initialize@c_player_marketplace@@QAAXXZ",
+      "rva": "0x849F8CA8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "dispose@c_player_marketplace",
+      "symbol": "?dispose@c_player_marketplace@@QAAXXZ",
+      "rva": "0x849F8CB0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update@c_player_marketplace",
+      "symbol": "?update@c_player_marketplace@@QAAXXZ",
+      "rva": "0x849F8CB8",
+      "size_bytes": 412,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "refresh@c_player_marketplace",
+      "symbol": "?refresh@c_player_marketplace@@QAAXXZ",
+      "rva": "0x849F8E58",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "refresh_if_needed@c_player_marketplace",
+      "symbol": "?refresh_if_needed@c_player_marketplace@@QAAXJ@Z",
+      "rva": "0x849F8E70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update_states@c_player_marketplace",
+      "symbol": "?update_states@c_player_marketplace@@AAA?AW4e_marketplace_state@1@PAVc_controller_interface@@W421@@Z",
+      "rva": "0x849F8EB0",
+      "size_bytes": 704,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "transition_state@c_player_marketplace",
+      "symbol": "?transition_state@c_player_marketplace@@AAAXPAVc_controller_interface@@W4e_marketplace_state@1@1@Z",
+      "rva": "0x849F9170",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "start_subscription_get_details@c_player_marketplace",
+      "symbol": "?start_subscription_get_details@c_player_marketplace@@AAA_NPAVc_controller_interface@@@Z",
+      "rva": "0x849F93F8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update_subscription_get_details@c_player_marketplace",
+      "symbol": "?update_subscription_get_details@c_player_marketplace@@AAA?AW4e_marketplace_state@1@PAVc_controller_interface@@_NW421@@Z",
+      "rva": "0x849F94A0",
+      "size_bytes": 2716,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "start_assets_enumerate@c_player_marketplace",
+      "symbol": "?start_assets_enumerate@c_player_marketplace@@AAA_NPAVc_controller_interface@@@Z",
+      "rva": "0x849F9F40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update_assets_enumerate@c_player_marketplace",
+      "symbol": "?update_assets_enumerate@c_player_marketplace@@AAA?AW4e_marketplace_state@1@PAVc_controller_interface@@_NW421@@Z",
+      "rva": "0x849F9FC8",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "get_result_count@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?get_result_count@c_online_marketplace_enumerate_assets_task@@QBAJXZ",
+      "rva": "0x849FA1E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "get_results@c_online_marketplace_enumerate_assets_task",
+      "symbol": "?get_results@c_online_marketplace_enumerate_assets_task@@QBAPBU_XMARKETPLACE_ASSET@@XZ",
+      "rva": "0x849FA1F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "get_controller_index@c_online_marketplace_purchase_task",
+      "symbol": "?get_controller_index@c_online_marketplace_purchase_task@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x849FA208",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "start_asset_consume_pre_updating_website@c_player_marketplace",
+      "symbol": "?start_asset_consume_pre_updating_website@c_player_marketplace@@AAA_NPAVc_controller_interface@@@Z",
+      "rva": "0x849FA218",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update_asset_consume_pre_updating_website@c_player_marketplace",
+      "symbol": "?update_asset_consume_pre_updating_website@c_player_marketplace@@AAA?AW4e_marketplace_state@1@PAVc_controller_interface@@_NW421@@Z",
+      "rva": "0x849FA2F8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "start_asset_consume@c_player_marketplace",
+      "symbol": "?start_asset_consume@c_player_marketplace@@AAA_NPAVc_controller_interface@@@Z",
+      "rva": "0x849FA3B8",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update_asset_consume@c_player_marketplace",
+      "symbol": "?update_asset_consume@c_player_marketplace@@AAA?AW4e_marketplace_state@1@PAVc_controller_interface@@_NW421@@Z",
+      "rva": "0x849FA490",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "start_asset_consume_post_updating_website@c_player_marketplace",
+      "symbol": "?start_asset_consume_post_updating_website@c_player_marketplace@@AAA_NPAVc_controller_interface@@@Z",
+      "rva": "0x849FA548",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update_asset_consume_post_updating_website@c_player_marketplace",
+      "symbol": "?update_asset_consume_post_updating_website@c_player_marketplace@@AAA?AW4e_marketplace_state@1@PAVc_controller_interface@@_NW421@@Z",
+      "rva": "0x849FA628",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "show_purchase_ui@c_player_marketplace",
+      "symbol": "?show_purchase_ui@c_player_marketplace@@QAA_N_K@Z",
+      "rva": "0x849FA700",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "show_portal_marketplace_ui@c_player_marketplace",
+      "symbol": "?show_portal_marketplace_ui@c_player_marketplace@@QAA_NXZ",
+      "rva": "0x849FA7A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "update_purchase@c_player_marketplace",
+      "symbol": "?update_purchase@c_player_marketplace@@AAAXXZ",
+      "rva": "0x849FA828",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "get_purchase_result@c_online_marketplace_purchase_task",
+      "symbol": "?get_purchase_result@c_online_marketplace_purchase_task@@QBAJXZ",
+      "rva": "0x849FA908",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Vc_player_marketplace@@$03@@QAAAAVc_player_marketplace@@W4e_controller_index@@@Z",
+      "rva": "0x849FA918",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "$read_string_utf8@$0BAA",
+      "symbol": "??$read_string_utf8@$0BAA@@c_http_game_api_parser@@QAA_NPBDPAV?$c_static_wchar_string@$0BAA@@@@Z",
+      "rva": "0x849FA9A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "$read_string@$0BAA",
+      "symbol": "??$read_string@$0BAA@@c_http_game_api_parser@@QAA_NPBDPAV?$c_static_string@$0BAA@@@@Z",
+      "rva": "0x849FAA08",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Vc_player_marketplace@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x849FAA70",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_player_marketplace",
+      "symbol": "??0?$s_static_array@Vc_player_marketplace@@$03@@QAA@XZ",
+      "rva": "0x849FAAB0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0BAAA",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0BAAA@@@QAA@XZ",
+      "rva": "0x849FAAF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "merged_849FAB38",
+      "symbol": "merged_849FAB38",
+      "rva": "0x849FAB38",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0BAAA",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0BAAA@@@UAA@XZ",
+      "rva": "0x849FAB80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8504CA60",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8504CB00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8504CB30",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8504CD10",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8504CD28",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8504D0A8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8504D1D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8504D1F0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8504D260",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8504D328",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__Eg_player_marketplace",
+      "symbol": "??__Eg_player_marketplace@@YAXXZ",
+      "rva": "0x8504D408",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__E?m_downloader@c_player_marketplace",
+      "symbol": "??__E?m_downloader@c_player_marketplace@@0V?$c_http_stored_buffer_downloader@$0BAAA@@@A@@YAXXZ",
+      "rva": "0x8504D430",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__E?m_enumerate_assets_task@c_player_marketplace",
+      "symbol": "??__E?m_enumerate_assets_task@c_player_marketplace@@0Vc_online_marketplace_enumerate_assets_task@@A@@YAXXZ",
+      "rva": "0x8504D468",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__E?m_consume_asset_task@c_player_marketplace",
+      "symbol": "??__E?m_consume_asset_task@c_player_marketplace@@0Vc_online_marketplace_consume_asset_task@@A@@YAXXZ",
+      "rva": "0x8504D4A0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__E?m_purchase_task@c_player_marketplace",
+      "symbol": "??__E?m_purchase_task@c_player_marketplace@@0Vc_online_marketplace_purchase_task@@A@@YAXXZ",
+      "rva": "0x8504D4D8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__F?m_downloader@c_player_marketplace",
+      "symbol": "??__F?m_downloader@c_player_marketplace@@0V?$c_http_stored_buffer_downloader@$0BAAA@@@A@@YAXXZ",
+      "rva": "0x85181830",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__F?m_enumerate_assets_task@c_player_marketplace",
+      "symbol": "??__F?m_enumerate_assets_task@c_player_marketplace@@0Vc_online_marketplace_enumerate_assets_task@@A@@YAXXZ",
+      "rva": "0x85181858",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__F?m_consume_asset_task@c_player_marketplace",
+      "symbol": "??__F?m_consume_asset_task@c_player_marketplace@@0Vc_online_marketplace_consume_asset_task@@A@@YAXXZ",
+      "rva": "0x85181880",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    },
+    {
+      "name": "__F?m_purchase_task@c_player_marketplace",
+      "symbol": "??__F?m_purchase_task@c_player_marketplace@@0Vc_online_marketplace_purchase_task@@A@@YAXXZ",
+      "rva": "0x851818A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_player_marketplace.cpp"
+    }
+  ]
+}

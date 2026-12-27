@@ -48,6 +48,7 @@ class c_controller_interface
 
 public:
     bool in_use(void) const;
+    e_controller_index get_controller_index(void) const;
     bool is_zombie(void) const;
     unsigned __int64 get_hash_bits(long bit_count);
     e_output_user_index get_output_user_index(void) const;

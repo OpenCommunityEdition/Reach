@@ -19,7 +19,15 @@
 
 struct s_actor_meta_data
 {
-    unsigned char pad_00[0x1C];
+    union
+    {
+        unsigned char pad_00[0x1C];
+        struct
+        {
+            unsigned char pad_00_type[0x04];
+            short type; // 0x04
+        };
+    };
     long unit_index;
     long m_unknown_20;
     unsigned char pad_24[0x3C - 0x24];
@@ -145,6 +153,15 @@ struct actor_datum
         };
     };
 };
+
+class c_character_general_properties_internal
+{
+public:
+    unsigned long flags; // 0x00
+    unsigned char pad_04[0x2C - 0x04];
+};
+
+#include "omaha\ai\character_definitions.h"
 
 /* ---------- globals */
 

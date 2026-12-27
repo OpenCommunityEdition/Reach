@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -13,7 +14,28 @@ enum
     DIALOGUE_DEFINITION_TAG = 'udlg',
 };
 
+enum e_dialog_definition_stimulus_flags
+{
+    _dialog_definition_stimulus_flag_0 = 0,
+    _dialog_definition_stimulus_flag_1 = 1,
+    k_dialog_definition_stimulus_flag_count = 2,
+};
+
 /* ---------- definitions */
+
+struct s_dialogue_vocalization_mapping
+{
+    c_flags_no_init<e_dialog_definition_stimulus_flags, unsigned short, k_dialog_definition_stimulus_flag_count> flags; // 0x00
+    unsigned char pad_02[2];
+    long stimulus; // 0x04
+    s_tag_reference sound; // 0x08 (index at 0x14)
+};
+
+struct s_dialogue_vocalization_entry
+{
+    unsigned char pad_00[0x04];
+    s_tag_block mappings; // 0x04
+};
 
 struct s_vocalization_sound_v1
 {

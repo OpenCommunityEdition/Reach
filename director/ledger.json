@@ -5443,5 +5443,68 @@
     "unique_bodies": 17246,
     "commit_sha": "7d02754099bb3108e3a497c268db6ec1509578d8",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-28",
+    "timestamp_utc": "2026-12-27T21:09:22.222363+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_28",
+    "clusters": [
+      "film_control_pad_options_component",
+      "delete_content_item_component",
+      "change_privacy_list_data_component",
+      "game_settings_value_writer_component",
+      "expression_component",
+      "data_size_formatter_component",
+      "dialog_data_component",
+      "content_task",
+      "file_manager_subscribe_bnet_pro_component",
+      "file_manager_listing_change_page_event_handler_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/interface/components/film_control_pad_options_component.cpp",
+      "src/source/omaha/interface/components/delete_content_item_component.cpp",
+      "src/source/interfacelib/change_privacy_list_data_component.cpp",
+      "src/source/interfacelib/game_settings_value_writer_component.cpp",
+      "src/source/omaha/interface/components/expression_component.cpp",
+      "src/source/interfacelib/data_size_formatter_component.cpp",
+      "src/source/interfacelib/dialog_data_component.cpp",
+      "src/source/omaha/saved_games/content/content_task.cpp",
+      "src/source/interfacelib/file_manager_subscribe_bnet_pro_component.cpp",
+      "src/source/interfacelib/file_manager_listing_change_page_event_handler_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (38772/38772 BYTE_MATCH, 17402 unique bodies, 7,584,180 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/change_privacy_list_data_component.cpp",
+      "src/source/interfacelib/data_size_formatter_component.cpp",
+      "src/source/interfacelib/dialog_data_component.cpp",
+      "src/source/interfacelib/file_manager_listing_change_page_event_handler_component.cpp",
+      "src/source/interfacelib/file_manager_subscribe_bnet_pro_component.cpp",
+      "src/source/interfacelib/game_settings_value_writer_component.cpp",
+      "src/source/omaha/interface/components/delete_content_item_component.cpp",
+      "src/source/omaha/interface/components/expression_component.cpp",
+      "src/source/omaha/interface/components/film_control_pad_options_component.cpp",
+      "src/source/omaha/saved_games/content/content_task.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 196426,
+    "usage": {
+      "input_tokens": 134301,
+      "output_tokens": 35507,
+      "thinking_tokens": 1147,
+      "cache_read_tokens": 113461,
+      "total_tokens": 169808
+    },
+    "conversation_id": "3f725c3d-a5f7-4131-a5b0-2b41463abcbf",
+    "baseline_verified_text_bytes": 7525428,
+    "after_verified_text_bytes": 7584180,
+    "net_new_verified_text_bytes": 58752,
+    "unique_bodies": 17402,
+    "commit_sha": "9ebfd505956247f48668b40eb75aaeafb2dc6d56",
+    "worktree_cleaned": true
   }
 ]
